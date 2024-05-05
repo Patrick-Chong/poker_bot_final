@@ -21,7 +21,6 @@ logger = logging.getLogger('amhof')
 class AnalyseMyHandOnRiver:
     def __init__(self, num_list, suit_list, river1, river2):
         # As a learning point, the order that you initialize attribute matters; you cannot reference an attribute inside another if you have not initialized it.
-
         self.num_list = num_list
         self.suit_list = suit_list
 
@@ -59,6 +58,8 @@ class AnalyseMyHandOnRiver:
         2) If the board paired the highest card.
         3) Count of each river nums using Counter from collections library
         """
+        river1_nums = None
+        river2_nums = None
         board_paired_highest_river1_card = False
         board_paired_highest_river2_card = False
         # below crashes out with
@@ -373,18 +374,13 @@ class AnalyseMyHandOnRiver:
 
 class AnalyseRiverDecision(AnalyseMyHandOnRiver):
 
-    def __init__(self, stack_tracker, SPR_tracker, guy_to_right_bet_size,
-                 positions_of_players_to_act_ahead_of_me,
-                 pot_size, num_list, suit_list, river1, river2):
+    def __init__(self, guy_to_right_bet_size, pot_size, num_list, suit_list, river1, river2):
         AnalyseMyHandOnRiver.__init__(self, num_list, suit_list, river1, river2)
         self.num_list = num_list
         self.suit_list = suit_list
 
         self.pot_size = pot_size
         self.guy_to_right_bet_size = guy_to_right_bet_size
-        self.stack_tracker = stack_tracker
-        self.SPR_tracker = SPR_tracker
-        self.positions_of_players_to_act_ahead_of_me_f = positions_of_players_to_act_ahead_of_me
 
     def analyse_my_hand_against_river(self, action_on_turn=None, extra_information=None):
         """
@@ -475,45 +471,46 @@ class AnalyseRiverDecision(AnalyseMyHandOnRiver):
             return 'BET'
 
         # HEADS UP
-        if sum(stack for stack in self.stack_tracker.values() if stack > 0) == 2:
-            # nut straight on river 1
-            if nut_straight_no_flush_no_paired_board_river1:
-                # nut str8 + middle/bottom set => bet   (consider adding top two pair to the below)
-                if not self.did_board_pair_on_river2 and not self.did_flush_completed_on_river2 and not self.did_straight_complete_on_river2:
-                    if did_i_river_set_on_river2 in ('middle', 'bottom'):
-                        if not self.guy_to_right_bet_size:
-                            return 'BET'
-                        else:
-                            return 'CALL'
-                # nut str8 + strong flush
-                if did_i_river_flush_on_river2 == 'some':
-                    if not self.guy_to_right_bet_size:
-                        return 'BET'
-                    else:
-                        return 'CALL'
-
-            # nut straight on river 2
-            if nut_straight_no_flush_no_paired_board_river2:
-                # + middle/bottom set => bet   (consider adding top two pair to the below)
-                if not self.did_board_pair_on_river1 and not self.did_flush_completed_on_river1 and not self.did_straight_complete_on_river1:
-                    if did_i_river_set_on_river1 in ('middle', 'bottom'):
-                        if not self.guy_to_right_bet_size:
-                            return 'BET'
-                        else:
-                            return 'CALL'
-                # nut str8 + strong flush
-                if did_i_river_flush_on_river1 == 'some':
-                    if not self.guy_to_right_bet_size:
-                        return 'BET'
-                    else:
-                        return 'CALL'
-
-            # flush flush
-            if did_i_river_flush_on_river2 == 'some' and did_i_river_flush_on_river1 == 'some':
-                if not self.guy_to_right_bet_size:
-                    return 'BET'
-                else:
-                    return 'CALL'
+        # TO DO: COME BACK AS I AM TAKING stack_tracker away, and it is used below to determine if heads up
+        # if sum(stack for stack in self.stack_tracker.values() if stack > 0) == 2:
+        #     # nut straight on river 1
+        #     if nut_straight_no_flush_no_paired_board_river1:
+        #         # nut str8 + middle/bottom set => bet   (consider adding top two pair to the below)
+        #         if not self.did_board_pair_on_river2 and not self.did_flush_completed_on_river2 and not self.did_straight_complete_on_river2:
+        #             if did_i_river_set_on_river2 in ('middle', 'bottom'):
+        #                 if not self.guy_to_right_bet_size:
+        #                     return 'BET'
+        #                 else:
+        #                     return 'CALL'
+        #         # nut str8 + strong flush
+        #         if did_i_river_flush_on_river2 == 'some':
+        #             if not self.guy_to_right_bet_size:
+        #                 return 'BET'
+        #             else:
+        #                 return 'CALL'
+        #
+        #     # nut straight on river 2
+        #     if nut_straight_no_flush_no_paired_board_river2:
+        #         # + middle/bottom set => bet   (consider adding top two pair to the below)
+        #         if not self.did_board_pair_on_river1 and not self.did_flush_completed_on_river1 and not self.did_straight_complete_on_river1:
+        #             if did_i_river_set_on_river1 in ('middle', 'bottom'):
+        #                 if not self.guy_to_right_bet_size:
+        #                     return 'BET'
+        #                 else:
+        #                     return 'CALL'
+        #         # nut str8 + strong flush
+        #         if did_i_river_flush_on_river1 == 'some':
+        #             if not self.guy_to_right_bet_size:
+        #                 return 'BET'
+        #             else:
+        #                 return 'CALL'
+        #
+        #     # flush flush
+        #     if did_i_river_flush_on_river2 == 'some' and did_i_river_flush_on_river1 == 'some':
+        #         if not self.guy_to_right_bet_size:
+        #             return 'BET'
+        #         else:
+        #             return 'CALL'
 
         # MULTI - WAY
         # any nut straight, and it has not been 3-bet, call it from any position
@@ -522,10 +519,11 @@ class AnalyseRiverDecision(AnalyseMyHandOnRiver):
                 return 'CALL'
 
         # flush flush (call if at most 'bet' before me and no one else to act ahead of me)
+        # TO DO: I removed self.positions_of_players_to_act_ahead_of_me_f see if I need to adjust it
         if did_i_river_flush_on_river1 == 'some' and did_i_river_flush_on_river2 == 'some':
-            if not self.positions_of_players_to_act_ahead_of_me_f:
-                if not has_it_been_three_bet:
-                    return 'CALL'
+            # if not self.positions_of_players_to_act_ahead_of_me_f:
+            #     if not has_it_been_three_bet:
+            return 'CALL'
 
         # any set with no made flush, straight, pair board; and it has not been 3-bet, call it from any position
         if not self.did_board_pair_on_river1 and not self.did_flush_completed_on_river1 and not self.did_straight_complete_on_river1:

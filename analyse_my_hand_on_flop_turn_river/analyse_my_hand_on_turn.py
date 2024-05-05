@@ -10,26 +10,15 @@ logger = logging.getLogger('amhof')
 
 class AnalyseTurnDecision:
 
-    def __init__(self, stack_tracker, SPR_tracker, guy_to_right_bet_size,
-                 positions_of_players_to_act_ahead_of_me, pot_size,
+    def __init__(self, guy_to_right_bet_size,pot_size,
                  my_position, num_list, suit_list, big_blind):
 
-        self.stack_tracker = stack_tracker
-        self.SPR_tracker = SPR_tracker
         self.guy_to_right_bet_size = guy_to_right_bet_size
-        self.positions_of_players_to_act_ahead_of_me = positions_of_players_to_act_ahead_of_me
         self.pot_size = pot_size
         self.my_position = my_position
         self.num_list = num_list
         self.suit_list = suit_list
         self.big_blind = big_blind
-
-        # dynamic information
-        self.positions_of_players_to_act_ahead_of_me = positions_of_players_to_act_ahead_of_me
-        self.guy_to_right_bet_size = guy_to_right_bet_size  # it is a float, it is 0 if checked.
-        self.SPR_tracker = SPR_tracker
-        self.pot_size = pot_size
-        self.stack_tracker = stack_tracker
 
     def analyse_action_on_turn(self, hand_rating_on_turn1, hand_rating_on_turn2, extra_information):
         """
@@ -958,10 +947,8 @@ class AnalyseMyHandOnTurn:
         # self.set_on_turn() - this function is called inside combo_draw
 
         print('##################   Breakdown what I have on turn   ########################:')
-        # Print and log hand_rating on turn1:
         print(f'my hand rating on turn1 looks like: {self.hand_ratings_turn1}')
         logger.info(f'my hand rating on turn1 looks like: {self.hand_ratings_turn1}')
-        # Print and log hand_rating on turn2:
         print(f'my hand rating on turn2 looks like: {self.hand_ratings_turn2}')
         logger.info(f'my hand rating on turn2 looks like: {self.hand_ratings_turn2}')
 

@@ -529,21 +529,17 @@ class FlopHelper:
 
 class AnalyseFlopDecision:
 
-    def __init__(self, stack_tracker, SPR_tracker, guy_to_right_bet_size,
-                 positions_of_players_to_act_ahead_of_me, pot_size,
+    def __init__(self, guy_to_right_bet_size, pot_size,
                  my_position, num_list, suit_list, big_blind):
 
-        self.stack_tracker = stack_tracker
-        self.SPR_tracker = SPR_tracker
         self.guy_to_right_bet_size = guy_to_right_bet_size
-        self.positions_of_players_to_act_ahead_of_me = positions_of_players_to_act_ahead_of_me
         self.pot_size = pot_size
         self.my_position = my_position
         self.num_list = num_list
         self.suit_list = suit_list
         self.big_blind = big_blind
 
-        self.check_raise_f = self.helper_check_raise()
+        # self.check_raise_f = self.helper_check_raise()  # UNUSED CURRENTLY, USE LATER
         self.check_bet_three_bet_behind_me = self.check_bet_three_bet()
 
     def analyse_action_on_flop(self, my_hand_rating_on_flop1, my_hand_rating_on_flop2, possible_exploit, action=None, extra_information=None):
@@ -569,13 +565,9 @@ class AnalyseFlopDecision:
         # The above is what I get when I run bot... but SPR's are not all 0.
         # The issue is that it misdetects a stack, then I set a stack to someone else's stack, which is 0!!
         # WHAT I NEED TO DO TO BE SAFE IT TO SET IT TO MY STACK SIZE.
-        my_spr_on_flop = self.stack_tracker[self.my_position] / self.pot_size
-        if 0 < my_spr_on_flop <= 1.2:
-            print(f'My SPR is below 1.2 and greater than 0, my_SPR is: {my_spr_on_flop} so go all in, '
-                  f'but for now folding because before this was misdetected!')
-            print(f'stack tracker looks like: {self.stack_tracker}')
-            print(f'pot_size looks like: {self.pot_size}')
-            return 'FOLD', extra_information
+        # my_spr_on_flop = self.stack_tracker[self.my_position] / self.pot_size
+        # TO DO: ADD SOMETHING HERE JUST FOR MY_STACK SINCE THIS IS ALL I AM DETECTING AND NO LONGER DETECTING STACK_TRACKER ANY MORE.
+
 
         # rating of 7 one hand and anything on other hand
         if my_hand_rating_on_flop1 == 7 or my_hand_rating_on_flop2 == 7:
@@ -590,30 +582,31 @@ class AnalyseFlopDecision:
                 action = 'BET'
             # if 5.5 one hand and 6 on other
             if (my_hand_rating_on_flop1 == 5.5 or my_hand_rating_on_flop1 == 6) and (my_hand_rating_on_flop2 == 5.5 or my_hand_rating_on_flop2 == 6):
+                pass # COME BACK, BECAUSE I REMOVED self.positions_of_players_to_act_ahead_of_me
                 # if I am last to act
-                if not self.positions_of_players_to_act_ahead_of_me:
-                    if self.guy_to_right_bet_size:
-                        if self.check_bet_three_bet_behind_me == 'bet' and max(self.SPR_tracker.values()) >= 3:
-                            action = 'CALL'
-                    else:
-                        # I am last to act and no one bet, then my hand is strong enough to bet
-                        action = 'BET'
+                # if not self.positions_of_players_to_act_ahead_of_me:
+                #     if self.guy_to_right_bet_size:
+                #         if self.check_bet_three_bet_behind_me == 'bet':
+                #             action = 'CALL'
+                #     else:
+                #         # I am last to act and no one bet, then my hand is strong enough to bet
+                #         action = 'BET'
 
                 # Reminder: ratings of 5 and 6 are NOT hands you want to get it in with on the flop, they consist
                 # of draws and things that you want to see the turn with, so if it is bet into you, you want to
                 # just call, ideally with no one behind. Not because you have a weak hand- well kinda, but moreso
                 # because you want to see what develops as you have potential to hit the nuts on the turn.
-                else:
-                    if self.guy_to_right_bet_size:
-                        if self.check_bet_three_bet_behind_me == 'bet':
-                            action = 'CALL'
-                        elif self.check_bet_three_bet_behind_me == 'three_bet':
-                            # check if I am too shallow to fold
-                            if my_spr_on_flop <= 1.2:
-                                print(f'my spr on flop is less than 1.2, so BET, my SPR is: {my_spr_on_flop}')
-                                action = 'BET'  # get it in
-                            else:
-                                action = 'FOLD'
+                # else:
+                #     if self.guy_to_right_bet_size:
+                #         if self.check_bet_three_bet_behind_me == 'bet':
+                #             action = 'CALL'
+                #         elif self.check_bet_three_bet_behind_me == 'three_bet':
+                #             # check if I am too shallow to fold
+                #             if my_spr_on_flop <= 1.2:
+                #                 print(f'my spr on flop is less than 1.2, so BET, my SPR is: {my_spr_on_flop}')
+                #                 action = 'BET'  # get it in
+                #             else:
+                #                 action = 'FOLD'
 
         # check folding, my hand not strong enough
         if not action and not self.guy_to_right_bet_size:
@@ -625,32 +618,7 @@ class AnalyseFlopDecision:
             logger.info('someone bet, my hand is not strong enough to continue')
             action = 'FOLD'
 
-        # FIRST BETTOR
-        if action == 'CALL':
-            # This CALL is checking not calling a bet, I guarantee this by checking in the function below "not self.guy_to_right_bet_size"
-            self.first_bettor(action, my_hand_rating_on_flop1, my_hand_rating_on_flop2)
-
         return action, extra_information
-
-    def first_bettor(self, action, my_hand_rating_on_flop1, my_hand_rating_on_flop2):
-        """
-        This function will consider the scenario where I have a strong hand (nutted) on one board, but nothing
-        good enough to be rated on other board. If I just play according to hand_ratings, this will tell the
-        computer to check/fold.
-        And normally I would want to do this.
-        But a common caveat, is where I am the first to bet out, when no one behind me has shown any interest in the
-        pot yet- because everyone could have completely missed! and this is often the case when we are 2-3 ways.
-
-        Thinking about it, I would want to apply this when I am last or second last to act.
-        For two reasons, if someone calls then I am in position in later streets. To avoid getting raised ahead of me.
-        Sure by acting in last pos, someone could still check raise, but if we go by the assumption that people
-        check when they don't have much, which is usually the case, then this is the right play.
-        """
-        if not self.guy_to_right_bet_size:
-            if self.positions_of_players_to_act_ahead_of_me <= 1:
-                if my_hand_rating_on_flop1 >= 6 or my_hand_rating_on_flop2 >= 6:
-                    return 'BET'
-        return action
 
     def check_bet_three_bet(self):
         """
@@ -665,22 +633,21 @@ class AnalyseFlopDecision:
         else:
             return 'three_bet'
 
-    def helper_check_raise(self):
-        """
-        This function will return True is the SPR is such that betting pot on every street will
-        not get the money in by the river.
-        It will return False, if betting the pot every street will result in all the money going in.
-
-        Reminder:
-        SPR CONSIDERATIONS
-        1. An SPR of 12x the pot on the flop means if you bet pot on each street all the money can go in by the river.
-        2. An SPR of 27x the pot on the flop, if I go for a check raise on the flop, and bet the pot on every subsequent
-           street, I can get all the money in by the river.
-           Anything inbetween also falls in category 2. of course; 2. is like the upper end, meaning anything
-           above 27x won't go in by the river.
-        """
-        highest_spr_in_play = max(self.SPR_tracker.values())
-        return False if highest_spr_in_play <= 15 else True
+    # def helper_check_raise(self):
+    #     """
+    #     This function will return True is the SPR is such that betting pot on every street will
+    #     not get the money in by the river.
+    #     It will return False, if betting the pot every street will result in all the money going in.
+    #
+    #     Reminder:
+    #     SPR CONSIDERATIONS
+    #     1. An SPR of 12x the pot on the flop means if you bet pot on each street all the money can go in by the river.
+    #     2. An SPR of 27x the pot on the flop, if I go for a check raise on the flop, and bet the pot on every subsequent
+    #        street, I can get all the money in by the river.
+    #        Anything inbetween also falls in category 2. of course; 2. is like the upper end, meaning anything
+    #        above 27x won't go in by the river.
+    #     """
+        # return False if highest_spr_in_play <= 15 else True
 
 
 class AnalyseMyHandOnFlop(FlopHelper):

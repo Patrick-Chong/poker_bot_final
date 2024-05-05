@@ -50,8 +50,7 @@ def go_to_the_right_street(action, street_we_are_on, extra_information, my_hand_
 	elif street_we_are_on == 'on_river':
 		print('Running analysis on_river to see what action to take')
 		logger.info('Running analysis on_river to see what action to take')
-		action, extra_information = run_this_on_the_river_app_dot_py(action, extra_information, my_hand_rating_on_board1, my_hand_rating_on_board2,
-																	 flop_turn_river_cards_board_1, flop_turn_river_cards_board_2, details_about_current_boards)
+		action, extra_information = run_this_on_the_river_app_dot_py(action, extra_information, my_hand_rating_on_board1, my_hand_rating_on_board2)
 
 	print(f'my action on {street_we_are_on} is {action}')
 	return action, extra_information
@@ -70,34 +69,25 @@ def run_this_on_pre_flop_app_dot_py(does_my_hand_meet_5k_strat, extra_pre_flop_h
 
 def run_this_on_the_flop_app_dot_py(action, extra_information, my_hand_rating_on_flop1, my_hand_rating_on_flop2,
 									flop_turn_river_cards_board_1, flop_turn_river_cards_board_2, details_about_current_boards):
-	fold_tracker = plip.detect_if_cards_in_hand(my_position)
-	stack_tracker = get_stack_sizes(my_position, fold_tracker)  # Set stack to 0 if someone folded; make this the universal way to check
 
-	PSABM = PotSizeAndActionBehindMe(my_position, fold_tracker, stack_tracker)
+	PSABM = PotSizeAndActionBehindMe(my_position)
 	pot_size = PSABM.pot_size()
 	guy_to_right_bet_size = PSABM.scan_call_button_to_see_bet_amount(pot_size)
 	if guy_to_right_bet_size:
 		print(f'######DETECTED A BET ON FLOP, guy_to_right_bet_size looks like: {guy_to_right_bet_size}#######')
 	how_much_can_i_bet_or_raise_to = PSABM.how_much_can_i_raise_to(guy_to_right_bet_size, pot_size)
-	SPR_tracker = PSABM.calculate_SPR(how_much_can_i_bet_or_raise_to)
-	positions_of_players_to_act_ahead_of_me = PSABM.are_there_players_to_act_ahead_of_me(guy_to_right_bet_size, pot_size)
 	# possible_exploit_f = possible_exploit(guy_to_right_bet_size, stack_tracker, my_position, positions_of_players_to_act_ahead_of_me, flop_turn_river_cards_board_1,
 	# 									flop_turn_river_cards_board_2, my_hand_rating_on_flop1, my_hand_rating_on_flop2, 'on_flop', pot_size, num_list, details_about_current_boards)
 	possible_exploit_f = 'not exploiting for now - get bot to run 100% perfectly first'
 	print(f'pot_size on_flop is: {pot_size}')
-	print(f'#####stack_tracker on_flop looks like: {stack_tracker}')
 	print(f'guy_to_right_bet_size on_flop is: {guy_to_right_bet_size}')
 	print(f'how_much_can_i_bet_or_raise_to on_flop is: {how_much_can_i_bet_or_raise_to}')
-	print(f'SPR_tracker on_flop is: {SPR_tracker}')
-	print(f'number of players ahead of me to act on_flop is: {positions_of_players_to_act_ahead_of_me}')
 	logger.info(f'pot_size on_flop is: {pot_size}')
 	logger.info(f'guy_to_right_bet_size on_flop is: {guy_to_right_bet_size}')
 	logger.info(f'how_much_can_i_bet_or_raise_to on_flop is: {how_much_can_i_bet_or_raise_to}')
-	logger.info(f'SPR_tracker on_flop is: {SPR_tracker}')
-	logger.info(f'positions_of_players_to_act_ahead_of_me on_flop is: {positions_of_players_to_act_ahead_of_me}')
 
-	AFD = AnalyseFlopDecision(stack_tracker, SPR_tracker, guy_to_right_bet_size,
-							  positions_of_players_to_act_ahead_of_me, pot_size,
+
+	AFD = AnalyseFlopDecision(guy_to_right_bet_size, pot_size,
 							  my_position, num_list, suit_list, big_blind)
 	# if possible_exploit_f:
 	# 	action_on_flop = 'BET'
@@ -110,28 +100,19 @@ def run_this_on_the_flop_app_dot_py(action, extra_information, my_hand_rating_on
 
 def run_this_on_the_turn_app_dot_py(action_on_flop, extra_information, my_hand_rating_on_turn1, my_hand_rating_on_turn2,
 									flop_turn_river_cards_board_1, flop_turn_river_cards_board_2, details_about_current_boards):
-	fold_tracker = plip.detect_if_cards_in_hand(my_position)
-	stack_tracker = get_stack_sizes(my_position, fold_tracker)  # Set stack to 0 if someone folded; make this the universal way to check
 
-	PSABM = PotSizeAndActionBehindMe(my_position, fold_tracker, stack_tracker)
+	PSABM = PotSizeAndActionBehindMe(my_position)
 	pot_size = PSABM.pot_size()
 	guy_to_right_bet_size = PSABM.scan_call_button_to_see_bet_amount(pot_size)
 	how_much_can_i_bet_or_raise_to = PSABM.how_much_can_i_raise_to(guy_to_right_bet_size, pot_size)
-	SPR_tracker = PSABM.calculate_SPR(how_much_can_i_bet_or_raise_to)
-	positions_of_players_to_act_ahead_of_me = PSABM.are_there_players_to_act_ahead_of_me(guy_to_right_bet_size, pot_size)
 	print(f'pot_size on_turn is: {pot_size}')
 	print(f'guy_to_right_bet_size on_turn is: {guy_to_right_bet_size}')
 	print(f'how_much_can_i_bet_or_raise_to on_turn is: {how_much_can_i_bet_or_raise_to}')
-	print(f'SPR_tracker on_turn is: {SPR_tracker}')
-	print(f'number of players ahead of me to act on_turn is: {positions_of_players_to_act_ahead_of_me}')
 	logger.info(f'pot_size on_turn is: {pot_size}')
 	logger.info(f'guy_to_right_bet_size on_turn is: {guy_to_right_bet_size}')
 	logger.info(f'how_much_can_i_bet_or_raise_to on_turn is: {how_much_can_i_bet_or_raise_to}')
-	logger.info(f'SPR_tracker on_turn is: {SPR_tracker}')
-	logger.info(f'positions_of_players_to_act_ahead_of_me on_turn is: {positions_of_players_to_act_ahead_of_me}')
 
-	ATD = AnalyseTurnDecision(stack_tracker, SPR_tracker, guy_to_right_bet_size,
-                              positions_of_players_to_act_ahead_of_me, pot_size,
+	ATD = AnalyseTurnDecision(guy_to_right_bet_size,pot_size,
                               my_position, num_list, suit_list, big_blind)
 
 	# Do not remove below lines, this covers the scenario, where it was bet or raised after I acted, so we need
@@ -139,8 +120,7 @@ def run_this_on_the_turn_app_dot_py(action_on_flop, extra_information, my_hand_r
 	action_on_turn = None
 	if ftr.determine_on_what_street() == 'on_turn':
 		action_on_turn = ATD.analyse_action_on_turn(my_hand_rating_on_turn1, my_hand_rating_on_turn2, extra_information)
-	# Can remove this later, for now leave it because it broke before where action_on_turn is None here, which I
-	# can't see how it is possible
+
 	if not action_on_turn:
 		print('action_on_turn is None when it should not be and I cannot see how it is here')
 		breakpoint()
@@ -150,31 +130,21 @@ def run_this_on_the_turn_app_dot_py(action_on_flop, extra_information, my_hand_r
 	return action_on_turn, extra_information
 
 
-def run_this_on_the_river_app_dot_py(action_on_turn, extra_information, river1, river2, flop_turn_river_cards_board_1, flop_turn_river_cards_board_2, details_about_current_boards):
+def run_this_on_the_river_app_dot_py(action_on_turn, extra_information, river1, river2):
 
-	fold_tracker = plip.detect_if_cards_in_hand(my_position)
-	stack_tracker = get_stack_sizes(my_position, fold_tracker)  # Set stack to 0 if someone folded; make this the universal way to check
 
-	PSABM = PotSizeAndActionBehindMe(my_position, fold_tracker, stack_tracker)
+	PSABM = PotSizeAndActionBehindMe(my_position)
 	pot_size = PSABM.pot_size()
 	guy_to_right_bet_size = PSABM.scan_call_button_to_see_bet_amount(pot_size)
 	how_much_can_i_bet_or_raise_to = PSABM.how_much_can_i_raise_to(guy_to_right_bet_size, pot_size)
-	SPR_tracker = PSABM.calculate_SPR(how_much_can_i_bet_or_raise_to)
-	positions_of_players_to_act_ahead_of_me = PSABM.are_there_players_to_act_ahead_of_me(guy_to_right_bet_size, pot_size)
 	print(f'pot_size on_river is: {pot_size}')
 	print(f'guy_to_right_bet_size on_river is: {guy_to_right_bet_size}')
 	print(f'how_much_can_i_bet_or_raise_to on_river is: {how_much_can_i_bet_or_raise_to}')
-	print(f'SPR_tracker on_river is: {SPR_tracker}')
-	print(f'number of players ahead of me to act on_river is: {positions_of_players_to_act_ahead_of_me}')
 	logger.info(f'pot_size on_river is: {pot_size}')
 	logger.info(f'guy_to_right_bet_size on_river is: {guy_to_right_bet_size}')
 	logger.info(f'how_much_can_i_bet_or_raise_to on_river is: {how_much_can_i_bet_or_raise_to}')
-	logger.info(f'SPR_tracker on_river is: {SPR_tracker}')
-	logger.info(f'positions_of_players_to_act_ahead_of_me on_river is: {positions_of_players_to_act_ahead_of_me}')
 
-	ARD = AnalyseRiverDecision(stack_tracker, SPR_tracker, guy_to_right_bet_size,
-							 positions_of_players_to_act_ahead_of_me,
-							 pot_size, num_list, suit_list, river1, river2)
+	ARD = AnalyseRiverDecision(guy_to_right_bet_size, pot_size, num_list, suit_list, river1, river2)
 
 	action_on_river = None
 	if ftr.determine_on_what_street() == 'on_river':
@@ -184,7 +154,7 @@ def run_this_on_the_river_app_dot_py(action_on_turn, extra_information, river1, 
 	return action_on_river, extra_information
 
 
-def fill_my_hand_rating_on_flop_turn(streets_completed):
+def fill_my_hand_rating_on_flop_turn_river(streets_completed):
 	"""
 	Fill my hand rating before it is my turn to act - I only need to know what is on the flop, turn or river
 	to fill this in.
@@ -233,12 +203,12 @@ def fill_my_hand_rating_on_flop_turn(streets_completed):
 	elif street_we_are_on == 'on_river':
 		TR = TheRiver()
 		river1, river2 = TR.organise_river()
-		flop_turn_river_cards_board_1, flop_turn_river_cards_board_2 = river1, river2
 		print(f'river1 looks like: {river1}')
 		print(f'river2 looks like: {river2}')
 		logger.info(f'river1 looks like: {river1}')
 		logger.info(f'river2 looks like: {river2}')
 		AMHOR = AnalyseMyHandOnRiver(num_list, suit_list, river1, river2)
+		my_hand_rating_on_board1, my_hand_rating_on_board2 = river1, river2
 		details_about_current_boards = AMHOR
 
 	return my_hand_rating_on_board1, my_hand_rating_on_board2, flop_turn_river_cards_board_1, \
@@ -341,7 +311,7 @@ def run_new_hand():
 		# Fill in strength of my hand on each street
 		my_hand_rating_on_board1, my_hand_rating_on_board2, flop_turn_river_cards_board_1, \
 		flop_turn_river_cards_board_2, details_about_current_boards, street_we_are_on, \
-		streets_completed = fill_my_hand_rating_on_flop_turn(streets_completed)
+		streets_completed = fill_my_hand_rating_on_flop_turn_river(streets_completed)
 		print(f'finished filling in my hand rating on street: {street_we_are_on}, waiting for my turn to act.')
 
 		while not is_it_my_turn_to_act.is_it_my_turn_to_act():
