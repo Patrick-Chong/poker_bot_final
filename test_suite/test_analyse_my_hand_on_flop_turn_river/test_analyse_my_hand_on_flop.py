@@ -38,29 +38,33 @@ class TestFlopHelper:
         actual_output = x.made_flush_on_flop()
         assert actual_output == expected_output
 
-    @pytest.mark.parametrize('flop,expected_output', [
-        ([[9, 'C'], [7, 'S'], [5, 'S']], [True, [[8, 6]], 'C']),
-        ([[9, 'C'], [8, 'S'], [7, 'S']], [True, [[11, 10], [10, 6], [6, 5]], 'C']),
-        ([[9, 'C'], [6, 'S'], [5, 'S']], [True, [[8, 7]], 'C']),
-        ([[9, 'C'], [8, 'S'], [5, 'S']], [True, [[7, 6]], 'O']),
-        ([[9, 'C'], [8, 'S'], [6, 'S']], [True, [[10, 7], [7, 5]], 'C']),
-        ([[9, 'C'], [7, 'S'], [6, 'S']], [True, [[10, 8], [8, 5]], 'C']),
-        ([[5, 'C'], [4, 'S'], [2, 'S']], [True, [[6, 3], [3, 1]], 'C']),
-        ([[14, 'C'], [13, 'S'], [12, 'S']], [True, [[11, 10]], 'C']),
-        ([[13, 'C'], [12, 'S'], [10, 'S']], [True, [[14, 11], [11, 9]], 'C']),
-        ([[14, 'C'], [12, 'S'], [11, 'S']], [True, [[13, 10]], 'C']),
-        ([[13, 'C'], [11, 'S'], [10, 'S']], [True, [[14, 12], [12, 9]], 'C']),
-        ([[10, 'C'], [9, 'S'], [7, 'S']], [True, [[11, 8], [8, 6]], 'C']),  # from bot
-        ([[7, 'H'], [7, 'D'], [4, 'C']], [False, [], None]),  # from bot
+    @pytest.mark.parametrize('flop,is_flush_completed_on_flop,expected_output', [
+        ([[9, 'C'], [7, 'S'], [5, 'S']], False, (True, [[8, 6]], 'C', True, [[8, 6]], 'C')),
+        ([[9, 'C'], [8, 'S'], [7, 'S']], False, (True, [[11, 10], [10, 6], [6, 5]], 'C', True, [[11, 10], [10, 6], [6, 5]], 'C')),
+        ([[9, 'C'], [6, 'S'], [5, 'S']], False, (True, [[8, 7]], 'C', True, [[8, 7]], 'C')),
+        ([[9, 'C'], [8, 'S'], [5, 'S']], False, (True, [[7, 6]], 'O', True, [[7, 6]], 'O')),
+        ([[9, 'C'], [8, 'S'], [6, 'S']], False, (True, [[10, 7], [7, 5]], 'C', True, [[10, 7], [7, 5]], 'C')),
+        ([[9, 'C'], [7, 'S'], [6, 'S']], False, (True, [[10, 8], [8, 5]], 'C', True, [[10, 8], [8, 5]], 'C')),
+        ([[5, 'C'], [4, 'S'], [2, 'S']], False, (True, [[6, 3], [3, 1]], 'C', True, [[6, 3], [3, 1]], 'C')),
+        ([[14, 'C'], [13, 'S'], [12, 'S']], False, (True, [[11, 10]], 'C', True, [[11, 10]], 'C')),
+        ([[13, 'C'], [12, 'S'], [10, 'S']], False, (True, [[14, 11], [11, 9]], 'C', True, [[14, 11], [11, 9]], 'C')),
+        ([[14, 'C'], [12, 'S'], [11, 'S']], False, (True, [[13, 10]], 'C', True, [[13, 10]], 'C')),
+        ([[13, 'C'], [11, 'S'], [10, 'S']], False, (True, [[14, 12], [12, 9]], 'C', True, [[14, 12], [12, 9]], 'C')),
+        ([[10, 'C'], [9, 'S'], [7, 'S']], False, (True, [[11, 8], [8, 6]], 'C', True, [[11, 8], [8, 6]], 'C')),  # from bot
+        ([[7, 'H'], [7, 'D'], [4, 'C']], False, (False, [], None, False, [], None)),  # from bot
+        # Testing 14 gets treated as 1 as well as 14
+        ([[14, 'H'], [3, 'D'], [2, 'C']], False, (True, [[5, 4]], 'O', True, [[5, 4]], 'O')),
+        ([[14, 'H'], [4, 'D'], [3, 'C']], False, (True, [[5, 2]], 'O', True, [[5, 2]], 'O')),
+        ([[5, 'H'], [4, 'D'], [3, 'C']], False, (True, [[7, 6], [6, 2], [2, 1]], 'C', True, [[7, 6], [6, 2], [2, 1]], 'C')),
     ])
     @mock.patch('flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
     @mock.patch('analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop.FlopHelper')
-    def test_made_straight_on_flop(self, mock_organise_flop, mock_detect_turn_nums_and_suit, flop, expected_output):
-        x = FlopHelper([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])
-        actual_output = x.made_straight_on_flop(flop)
-        assert actual_output[0] == expected_output[0]
-        assert actual_output[1] == expected_output[1]
-        assert actual_output[2] == expected_output[2]
+    def test_made_straight_on_flop(self, mock_organise_flop, mock_detect_turn_nums_and_suit, flop, is_flush_completed_on_flop, expected_output):
+        x = FlopHelper(flop, flop)
+        x.is_flush_completed_on_flop1 = is_flush_completed_on_flop
+        x.is_flush_completed_on_flop2 = is_flush_completed_on_flop
+        actual_output = x.made_straight_on_flop()
+        assert actual_output == expected_output
 
     @pytest.mark.parametrize('flop1,flop2,is_flush_completed_on_flop,is_board_paired_on_flop,expected_output', [
         ([[9, 'S'], [7, 'S'], [5, 'C']], [[9, 'S'], [7, 'S'], [5, 'C']], False, False, (True, 14, 'S', True, 14, 'S')),
@@ -847,6 +851,7 @@ class TestAnalyseMyHandOnFlop:
         ([[14, 12], [12, 9]], False, [12, 9, 5, 4, 3, 2], (True, True)),  # I have second nut straight
         ([[10, 7], [7, 5]], False, [10, 7, 4, 3, 2, 2], (False, False)),  # I have nut straight only
         ([[10, 7], [7, 5]], True, [10, 7, 4, 3, 2, 2], (False, False)),  # I have second nut straight but flush completed
+        ([[6, 5], [5, 1]], False, [14, 9, 5, 4, 3, 2], (True, True)),  # 14 -> 1 test
     ])
     def test_any_straight_completed(self, two_card_combis_that_complete_the_straight_on_flop, flush_completed, num_list, expected_res):
         amhof = AnalyseMyHandOnFlop(num_list, suit_list, [[13, 'H'], [12, 'C'], [7, 'D']], [[13, 'H'], [12, 'C'], [7, 'D']])
@@ -857,4 +862,5 @@ class TestAnalyseMyHandOnFlop:
         amhof.num_list = num_list
         actual_res = amhof.any_straight_completed()
         assert actual_res == expected_res
+        assert 1 not in amhof.num_list
 

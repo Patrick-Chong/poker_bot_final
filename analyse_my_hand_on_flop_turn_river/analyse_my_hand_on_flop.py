@@ -40,14 +40,13 @@ class FlopHelper:
         if self.is_flush_completed_on_flop2:
             print(f'flop2 flush is completed, nut_flush_num and suit is {self.nut_flush_nums_flop2} and {self.nut_flush_suit_flop2}')
         # Is there a made straight on either flops
-        self.made_straight_on_flop_generator = FlopHelper.made_straight_on_flop(self.flop1)
+        self.made_straight_on_flop_generator = self.made_straight_on_flop()
         self.is_straight_completed_on_flop1 = self.made_straight_on_flop_generator[0]
         self.two_card_combis_that_complete_the_straight_on_flop1 = self.made_straight_on_flop_generator[1]
         self.open_or_closed_straight_flop1 = self.made_straight_on_flop_generator[2]  # open: 2,5,6  ; closed: 2 3 6
-        self.made_straight_on_flop_generator = FlopHelper.made_straight_on_flop(self.flop2)
-        self.is_straight_completed_on_flop2 = self.made_straight_on_flop_generator[0]
-        self.two_card_combis_that_complete_the_straight_on_flop2 = self.made_straight_on_flop_generator[1]
-        self.open_or_closed_straight_flop2 = self.made_straight_on_flop_generator[2]  # open: 2,5,6  ; closed: 2 3 6
+        self.is_straight_completed_on_flop2 = self.made_straight_on_flop_generator[3]
+        self.two_card_combis_that_complete_the_straight_on_flop2 = self.made_straight_on_flop_generator[4]
+        self.open_or_closed_straight_flop2 = self.made_straight_on_flop_generator[5]  # open: 2,5,6  ; closed: 2 3 6
         if self.is_straight_completed_on_flop1:
             print(f'flop1 straight is completed, two card combis are: {self.two_card_combis_that_complete_the_straight_on_flop1}')
         if self.is_straight_completed_on_flop2:
@@ -167,8 +166,7 @@ class FlopHelper:
 
         return is_flush_completed_flop1, is_flush_completed_flop2, nut_flush_nums_flop1, nut_flush_suit_flop1, nut_flush_nums_flop2, nut_flush_suit_flop2
 
-    @staticmethod
-    def made_straight_on_flop(flop):
+    def made_straight_on_flop(self):
         """
         This function returns 3 things:
 
@@ -186,72 +184,109 @@ class FlopHelper:
         then we have a closed straight, otherwise it is open.
 
         A closed straight will change much less often, whereas an open straight will change often, as there is
-        a wrap potential going up, so you won't want to go too crazy unless you are nutted on other baord.
+        a wrap potential going up, so you won't want to go too crazy unless you are nutted on other board.
+
+        For the consideration of 14 for 1, I'll just check that if two cards on the flop are between 2 to 5, and
+        third card is 14, then two other cards must be straight completing.
+        OR
+        If three cards on the flop are between 2-5, then made straight possible with 14 (i.e. 1)
         """
-        # Nullify straight completed if flush is completed
-        flop_suit = [card[1] for card in flop]
-        if len(set(flop_suit)) == 1:
-            # Flush completed already, no flush draw
-            return False, [], None
+        flop1_nums = [card[0] for card in self.flop1]
+        flop2_nums = [card[0] for card in self.flop2]
+        all_two_card_straight_completing_combi_on_flop1 = []
+        all_two_card_straight_completing_combi_on_flop2 = []
+        open_or_closed_straight_flop1 = None
+        open_or_closed_straight_flop2 = None
 
-        flop_nums = [card[0] for card in flop]  # flop looks like [[10, 'S'], [6, 'C'], [2, 'S']]
-        all_two_card_straight_completing_combi_on_flop = []
-        open_or_closed_straight = None
+        for j in range(2):
+            all_two_card_straight_completing_combi_on_flop = []
+            open_or_closed_straight = None
+            if j == 0:
+                flop_nums = flop1_nums
 
-        # check if straight completed on flop
-        total_distance_of_flop_cards = 0
-        total_distance_of_flop_cards += flop_nums[0] - flop_nums[1]
-        total_distance_of_flop_cards += flop_nums[1] - flop_nums[2]
-        if not 4 >= total_distance_of_flop_cards > 1:
-            return False, [], None  # there is no made straight on the flop
+            if j == 1:
+                flop_nums = flop2_nums
 
-        # There is a made straight on flop, find the two card combinations that complete it, and determine if it's open or closed
-        # case 1) one gap between each card, e.g. 9 7 5
-        if flop_nums[0] - flop_nums[1] == 2 and flop_nums[1] - flop_nums[2] == 2:
-            all_two_card_straight_completing_combi_on_flop.append([flop_nums[1]+1, flop_nums[2]+1])
-            open_or_closed_straight = 'C'
-        if flop_nums[0] == 14:  # edge case
-            two_completing_straight_cards = []
-            for i in reversed(range(10, 15)):
-                if i not in flop_nums:
-                    two_completing_straight_cards.append(i)
-            if not all_two_card_straight_completing_combi_on_flop:
+            # check if straight completed on flop
+            total_distance_of_flop_cards = 0
+            total_distance_of_flop_cards += flop_nums[0] - flop_nums[1]
+            total_distance_of_flop_cards += flop_nums[1] - flop_nums[2]
+
+            # There is a made straight on flop, find the two card combinations that complete it, and determine if it's open or closed
+            # case 1) one gap between each card, e.g. 9 7 5
+            if flop_nums[0] - flop_nums[1] == 2 and flop_nums[1] - flop_nums[2] == 2:
+                all_two_card_straight_completing_combi_on_flop.append([flop_nums[1]+1, flop_nums[2]+1])
+                open_or_closed_straight = 'C'
+            if flop_nums[0] == 14 and flop_nums[1] != flop_nums[2] and flop_nums[1] >= 10 and flop_nums[2] >= 10:  # edge case
+                two_completing_straight_cards = []
+                for i in range(10, 15):
+                    if i not in flop_nums:
+                        two_completing_straight_cards.append(i)
+                two_completing_straight_cards = sorted(two_completing_straight_cards, reverse=True)
                 all_two_card_straight_completing_combi_on_flop.append(two_completing_straight_cards)
                 open_or_closed_straight = 'C'
-        else:
-            # case 2) no gaps between each card, e.g. 9 8 7
-            if total_distance_of_flop_cards == 2:
-                if flop_nums[0] == 13:  # edge case
-                    all_two_card_straight_completing_combi_on_flop.append([flop_nums[0]+1, flop_nums[2]-1])  # 14 10
-                    all_two_card_straight_completing_combi_on_flop.append([flop_nums[2]-1, flop_nums[2]-2])  # 10 9
+            else:
+                # case 2) no gaps between each card, e.g. 9 8 7
+                if total_distance_of_flop_cards == 2:
+                    if flop_nums[0] == 13:  # edge case
+                        all_two_card_straight_completing_combi_on_flop.append([flop_nums[0]+1, flop_nums[2]-1])  # 14 10
+                        all_two_card_straight_completing_combi_on_flop.append([flop_nums[2]-1, flop_nums[2]-2])  # 10 9
+                        open_or_closed_straight = 'C'
+                    else:
+                        all_two_card_straight_completing_combi_on_flop.append([flop_nums[0]+2, flop_nums[0]+1])  # 11 10
+                        all_two_card_straight_completing_combi_on_flop.append([flop_nums[0]+1, flop_nums[2]-1])  # 10 6
+                        all_two_card_straight_completing_combi_on_flop.append([flop_nums[2]-1, flop_nums[2]-2])  # 6 5
+                        open_or_closed_straight = 'C'
+                # case 3) two gaps closed, e.g. 10 7 6
+                if flop_nums[0] - flop_nums[1] == 3 and flop_nums[1] - flop_nums[2] == 1:
+                    all_two_card_straight_completing_combi_on_flop.append([flop_nums[0]-1, flop_nums[0]-2])  # 9 8
                     open_or_closed_straight = 'C'
-                else:
-                    all_two_card_straight_completing_combi_on_flop.append([flop_nums[0]+2, flop_nums[0]+1])  # 11 10
-                    all_two_card_straight_completing_combi_on_flop.append([flop_nums[0]+1, flop_nums[2]-1])  # 10 6
-                    all_two_card_straight_completing_combi_on_flop.append([flop_nums[2]-1, flop_nums[2]-2])  # 6 5
+                # case 4) two gaps open, e.g. 10 9 6
+                elif flop_nums[0] - flop_nums[1] == 1 and flop_nums[1] - flop_nums[2] == 3:
+                    all_two_card_straight_completing_combi_on_flop.append([flop_nums[1]-1, flop_nums[1]-2])  # 8 7
+                    open_or_closed_straight = 'O'
+                # case 5) one total gap lower, e.g. 10 9 7
+                elif flop_nums[0] - flop_nums[1] == 1 and flop_nums[1] - flop_nums[2] == 2:
+                    all_two_card_straight_completing_combi_on_flop.append([flop_nums[0]+1, flop_nums[1]-1])  # 11 8
+                    all_two_card_straight_completing_combi_on_flop.append([flop_nums[1]-1, flop_nums[2]-1])  # 8 6
                     open_or_closed_straight = 'C'
-            # case 3) two gaps closed, e.g. 10 7 6
-            if flop_nums[0] - flop_nums[1] == 3 and flop_nums[1] - flop_nums[2] == 1:
-                all_two_card_straight_completing_combi_on_flop.append([flop_nums[0]-1, flop_nums[0]-2])  # 9 8
-                open_or_closed_straight = 'C'
-            # case 4) two gaps open, e.g. 10 9 6
-            elif flop_nums[0] - flop_nums[1] == 1 and flop_nums[1] - flop_nums[2] == 3:
-                all_two_card_straight_completing_combi_on_flop.append([flop_nums[1]-1, flop_nums[1]-2])  # 8 7
-                open_or_closed_straight = 'O'
-            # case 5) one total gap lower, e.g. 10 9 7
-            elif flop_nums[0] - flop_nums[1] == 1 and flop_nums[1] - flop_nums[2] == 2:
-                all_two_card_straight_completing_combi_on_flop.append([flop_nums[0]+1, flop_nums[1]-1])  # 11 8
-                all_two_card_straight_completing_combi_on_flop.append([flop_nums[1]-1, flop_nums[2]-1])  # 8 6
-                open_or_closed_straight = 'C'
-            # case 6) one total gap upper, e.g. 10 8 7
-            elif flop_nums[0] - flop_nums[1] == 2 and flop_nums[1] - flop_nums[2] == 1:
-                all_two_card_straight_completing_combi_on_flop.append([flop_nums[0]+1, flop_nums[0]-1])  # 11 9
-                all_two_card_straight_completing_combi_on_flop.append([flop_nums[0]-1, flop_nums[2]-1])  # 9 6
-                open_or_closed_straight = 'C'
-        if all_two_card_straight_completing_combi_on_flop:
-            return True, all_two_card_straight_completing_combi_on_flop, open_or_closed_straight
-        else:
-            return False, [], None
+                # case 6) one total gap upper, e.g. 10 8 7
+                elif flop_nums[0] - flop_nums[1] == 2 and flop_nums[1] - flop_nums[2] == 1:
+                    all_two_card_straight_completing_combi_on_flop.append([flop_nums[0]+1, flop_nums[0]-1])  # 11 9
+                    all_two_card_straight_completing_combi_on_flop.append([flop_nums[0]-1, flop_nums[2]-1])  # 9 6
+                    open_or_closed_straight = 'C'
+
+            # Consider if there's a straight with 14 (1) consideration, see comments
+            count_of_nums_less_than_five = 0
+            flop_nums_set = set(flop_nums)
+            for num in flop_nums_set:
+                if num <= 5:
+                    count_of_nums_less_than_five += 1
+            if count_of_nums_less_than_five == 2:
+                if flop_nums[0] == 14 and flop_nums[1] != flop_nums[2] and flop_nums[1] <= 5 and flop_nums[2] <= 5:
+                    two_card_straight_making_combi = sorted([i for i in range(1,6) if i != 1 and i != flop_nums[1] and i !=flop_nums[2]], reverse=True)
+                    all_two_card_straight_completing_combi_on_flop.append(two_card_straight_making_combi)
+                    open_or_closed_straight = 'O'
+
+            if j == 0:
+                all_two_card_straight_completing_combi_on_flop1 = all_two_card_straight_completing_combi_on_flop
+                open_or_closed_straight_flop1 = open_or_closed_straight
+            elif j == 1:
+                all_two_card_straight_completing_combi_on_flop2 = all_two_card_straight_completing_combi_on_flop
+                open_or_closed_straight_flop2 = open_or_closed_straight
+
+        # Nullification, if flush on board (board can't be paired if straight is possible)
+        if self.is_flush_completed_on_flop1:
+            all_two_card_straight_completing_combi_on_flop1 = False
+            open_or_closed_straight_flop1 = None
+        if self.is_flush_completed_on_flop2:
+            all_two_card_straight_completing_combi_on_flop2 = False
+            open_or_closed_straight_flop2 = None
+
+        is_straight_completed_on_flop1 = True if all_two_card_straight_completing_combi_on_flop1 else False
+        is_straight_completed_on_flop2 = True if all_two_card_straight_completing_combi_on_flop2 else False
+
+        return is_straight_completed_on_flop1, all_two_card_straight_completing_combi_on_flop1, open_or_closed_straight_flop1, is_straight_completed_on_flop2, all_two_card_straight_completing_combi_on_flop2, open_or_closed_straight_flop2
 
     # DRAWS
     def flush_draw_on_flop(self):
@@ -1909,6 +1944,9 @@ class AnalyseMyHandOnFlop(FlopHelper):
         any_made_straight_in_my_hand_flop1 = False
         any_made_straight_in_my_hand_flop2 = False
 
+        if 14 in self.num_list:
+            self.num_list += [1]
+
         if self.two_card_combis_that_complete_the_straight_on_flop1 and len(self.two_card_combis_that_complete_the_straight_on_flop1) >= 2:
             for i in range(1, len(self.two_card_combis_that_complete_the_straight_on_flop1)):
                 if all(card in self.num_list for card in self.two_card_combis_that_complete_the_straight_on_flop1[i]):
@@ -1923,6 +1961,9 @@ class AnalyseMyHandOnFlop(FlopHelper):
             any_made_straight_in_my_hand_flop1 = False
         if self.is_flush_completed_on_flop2:
             any_made_straight_in_my_hand_flop2 = False
+
+        if 1 in self.num_list:
+            self.num_list.remove(1)
 
         return any_made_straight_in_my_hand_flop1, any_made_straight_in_my_hand_flop2
 

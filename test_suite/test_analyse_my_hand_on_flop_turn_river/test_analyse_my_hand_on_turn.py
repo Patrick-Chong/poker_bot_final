@@ -255,6 +255,7 @@ class TestAnalyseMyHandOnTurn:
         amhot.did_flush_completed_on_turn1 = did_flush_complete
         amhot.is_straight_completed_on_turn()
         assert amhot.hand_ratings_turn1.get('made_straight') == my_hand_rating
+        assert 1 not in amhot.num_list
 
     @pytest.mark.parametrize('num_list,turn1,turn2,did_board_pair_on_turn,expected', [
         ([14, 13, 12, 12, 8, 6], [[14, 'S'], [8, 'C'], [6, 'S'], [5, 'C']], [[14, 'S'], [8, 'S'], [6, 'C'], [5, 'H']], False, (True, True)),  # I have top two pair

@@ -178,7 +178,7 @@ class AnalyseMyHandOnRiver:
         # river 1
         # N.B. we don't care about edge case going over 14, because later on I will just never have it, so no issue here if I don't code
         # something separate for it.
-        for i in range(0, len(river1_numbers)-2):  # check if -2 or -3
+        for i in range(len(river1_numbers)-2):
             curr_three = [river1_numbers[i], river1_numbers[i+1], river1_numbers[i+2]]
             total_gap = (river1_numbers[i] - river1_numbers[i+1]) + (river1_numbers[i+1] - river1_numbers[i+2])
             if total_gap == 4:  # 9 6 5
@@ -186,17 +186,17 @@ class AnalyseMyHandOnRiver:
             if total_gap == 3:  # 9 7 6
                 if river1_numbers[i] - river1_numbers[i+1] == 2:  # 9 7 6
                     two_card_completing_straights_river_1.append([river1_numbers[i]+1, river1_numbers[i]-1])
-                    two_card_completing_straights_river_1.append([river1_numbers[i]+1, river1_numbers[i+2]-1])
+                    two_card_completing_straights_river_1.append([river1_numbers[i]-1, river1_numbers[i+2]-1])
                 elif river1_numbers[i] - river1_numbers[i+1] == 1:  # 9 8 6
                     two_card_completing_straights_river_1.append([river1_numbers[i]+1, river1_numbers[i+1]-1])
                     two_card_completing_straights_river_1.append([river1_numbers[i+1]-1, river1_numbers[i+2]-1])
             if total_gap == 2:  # 9 8 7
                 two_card_completing_straights_river_1.append([river1_numbers[i]+2, river1_numbers[i]+1])
-                two_card_completing_straights_river_1.append([river1_numbers[i]+1, river1_numbers[i-2]-1])
-                two_card_completing_straights_river_1.append([river1_numbers[i-2]-1, river1_numbers[i-2]-2])
+                two_card_completing_straights_river_1.append([river1_numbers[i]+1, river1_numbers[i+2]-1])
+                two_card_completing_straights_river_1.append([river1_numbers[i+2]-1, river1_numbers[i+2]-2])
 
         # river 2
-        for i in range(0, len(river2_numbers)-2):  # check if -2 or -3
+        for i in range(len(river2_numbers)-2):
             curr_three = [river2_numbers[i], river2_numbers[i+1], river2_numbers[i+2]]
             total_gap = (river2_numbers[i] - river2_numbers[i+1]) + (river2_numbers[i+1] - river2_numbers[i+2])
             if total_gap == 4:  # 9 6 5
@@ -204,14 +204,18 @@ class AnalyseMyHandOnRiver:
             if total_gap == 3:  # 9 7 6
                 if river2_numbers[i] - river2_numbers[i+1] == 2:  # 9 7 6
                     two_card_completing_straights_river_2.append([river2_numbers[i]+1, river2_numbers[i]-1])
-                    two_card_completing_straights_river_2.append([river2_numbers[i]+1, river2_numbers[i+2]-1])
+                    two_card_completing_straights_river_2.append([river2_numbers[i]-1, river2_numbers[i+2]-1])
                 elif river2_numbers[i] - river2_numbers[i+1] == 1:  # 9 8 6
                     two_card_completing_straights_river_2.append([river2_numbers[i]+1, river2_numbers[i+1]-1])
                     two_card_completing_straights_river_2.append([river2_numbers[i+1]-1, river2_numbers[i+2]-1])
             if total_gap == 2:  # 9 8 7
                 two_card_completing_straights_river_2.append([river2_numbers[i]+2, river2_numbers[i]+1])
-                two_card_completing_straights_river_2.append([river2_numbers[i]+1, river2_numbers[i-2]-1])
-                two_card_completing_straights_river_2.append([river2_numbers[i-2]-1, river2_numbers[i-2]-2])
+                two_card_completing_straights_river_2.append([river2_numbers[i]+1, river2_numbers[i+2]-1])
+                two_card_completing_straights_river_2.append([river2_numbers[i+2]-1, river2_numbers[i+2]-2])
+
+        # Sort the two_card_combis
+        two_card_completing_straights_river_1 = sorted(two_card_completing_straights_river_1, reverse=True)
+        two_card_completing_straights_river_2 = sorted(two_card_completing_straights_river_2, reverse=True)
 
         # Nullification - if board paired of flush completed
         if self.did_flush_completed_on_river1 or self.did_board_pair_on_river1:
@@ -461,6 +465,9 @@ class AnalyseMyHandOnRiver:
         """
         did_i_river_any_straight_on_river1 = None
         did_i_river_any_straight_on_river2 = None
+        # if 14 is in my hand - add a 1 to self.num_list temporarily and remove at the end of function
+        if self.num_list[0] == 14:
+            self.num_list += [1]
         if self.two_card_combi_completing_straight_on_river1:
             if all(card in self.num_list for card in self.two_card_combi_completing_straight_on_river1[0]):
                 did_i_river_any_straight_on_river1 = 'nut_straight'
@@ -472,6 +479,9 @@ class AnalyseMyHandOnRiver:
                 did_i_river_any_straight_on_river2 = 'nut_straight'
             elif any(all(card in self.num_list for card in combi) for combi in self.two_card_combi_completing_straight_on_river2):
                 did_i_river_any_straight_on_river2 = 'some_straight'
+
+        if 1 in self.num_list:
+            self.num_list.remove(1)
 
         return did_i_river_any_straight_on_river1, did_i_river_any_straight_on_river2
 

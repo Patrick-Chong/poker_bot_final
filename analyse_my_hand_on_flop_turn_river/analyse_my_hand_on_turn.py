@@ -881,8 +881,8 @@ class AnalyseMyHandOnTurn:
         if self.did_board_pair_on_turn2 or self.did_flush_completed_on_turn2:
             self.hand_ratings_turn2['made_straight'] = 0
 
-        if 14 in self.num_list:
-            self.num_list.remove(14)
+        if 1 in self.num_list:
+            self.num_list.remove(1)
 
     def top_two_pair(self):
         """
