@@ -1,5 +1,6 @@
 from collections import Counter
 import logging
+import itertools
 logging.basicConfig(filename='test2.txt',
                     filemode='a',
                     format='%(asctime)s, %(message)s',
@@ -46,7 +47,7 @@ class AnalyseTurnDecision:
         Note the above 'BET' could also be raises if it was bet before me!
 
         MADE HANDS:
-        1. Rated 7's: overhouse, quads, nut flush.
+        1. Rated 7's: overhouse, quads, nut flush, straight_flush
 
         2. Nut straight:
         - On rainbow board: 6.5
@@ -104,11 +105,6 @@ class AnalyseTurnDecision:
 
 
 class AnalyseMyHandOnTurn:
-    """
-    Before I made a distinction between if flush or straight or board paired on the flop vs. on turn.
-    After thinking about it, this distinction is not necessary.
-    I'll just look at each street separately, no need to connect them!
-    """
 
     def __init__(self, num_list, suit_list, turn1, turn2):
 
@@ -131,6 +127,7 @@ class AnalyseMyHandOnTurn:
             print(f'turn1 is paired, is it top card paired: {self.board_pair_top_card_turn1}')
         if self.did_board_pair_on_turn2:
             print(f'turn2 is paired, is it top card paired: {self.board_pair_top_card_turn2}')
+
         # Did flush complete
         self.flush_complete_on_turn = self.flush_completed_on_turn()
         self.did_flush_completed_on_turn1 = self.flush_complete_on_turn[0]
@@ -176,6 +173,10 @@ class AnalyseMyHandOnTurn:
             print(f'turn1 there is a wrap draw, list of three card wrap combi on turn1: {self.list_of_all_three_card_wrap_combi_turn1}')
         if self.is_wrap_draw_on_turn2:
             print(f'turn2 there is a wrap draw, list of three card wrap combi on turn1: {self.list_of_all_three_card_wrap_combi_turn2}')
+
+        # Is straight flush possible on turn, or rather all two card straight flush combis
+        # e.g. [[[8, 'C'], [7, 'C']], [[6, 'D'], [5, 'D']]]
+        self.two_card_straight_flush_on_turn_combis = self.two_card_straight_flush_combis_on_turn_generator()
 
         # CHECK WHAT I HAVE IN MY HAND FROM THE ABOVE!::::
 
@@ -223,6 +224,137 @@ class AnalyseMyHandOnTurn:
         if len(set(turn_nums)) < 4:
             return True, True if count_nums_on_turn[highest_num_on_turn] >= 2 else False  # this returns True, True or True, False
         return False, False
+
+    def two_card_straight_flush_combis_on_turn_generator(self):
+        """
+        Returns all two card combis that make a straight flush on turn.
+        Two big things to consider:
+        1)
+        Exactly the same as on the flop, but one tiny consideration is to look
+        at the 4th card on the turn and see if it coincides with any of the straight flush cards.
+        e.g. if looking at first three turn cards, and straight flush combi is [[8, 'S'], [7, 'S']],
+             but [7, 'S'] is the turn card, then need to do [[8, 'S'], [6, 'S']].
+        The fact that everythign is sorted should help big time; lets us consider first 3 cards then second 3 cards.
+
+        2)
+        One thing I didn't consider with comparing first to third and second to fourth is that other combis can exist,
+        especially if the board is paired.
+        Better approach is to gather all the nums with the same suit (this guarantees no pairs),
+        then check those 3 cards at a time.
+
+        Start with a count of suits, if any suit count >= 3, then look at its nums.
+        n.b. THERE CAN ONLY BE ONE OF SUCH SUIT! - IF THERE IS ONE.
+        """
+        turn1_suit = [card[1] for card in self.turn1]
+        turn2_suit = [card[1] for card in self.turn2]
+        suit_counter_turn1 = Counter(turn1_suit)  # Counter({'C': 2, 'S': 1, 'H': 1})
+        suit_counter_turn2 = Counter(turn2_suit)
+        flush_suit_turn1 = None
+        flush_suit_turn2 = None
+
+        for suit in suit_counter_turn1:
+            if suit_counter_turn1[suit] >= 3:
+                flush_suit_turn1 = suit
+        for suit in suit_counter_turn2:
+            if suit_counter_turn2[suit] >= 3:
+                flush_suit_turn2 = suit
+
+        two_card_straight_flush_combis_on_turn = []
+        # turn1_nums will be of length 0, 3 or 4
+        turn1_nums = [card[0] for card in self.turn1 if card[1] == flush_suit_turn1]
+        turn2_nums = [card[0] for card in self.turn2 if card[1] == flush_suit_turn2]
+
+        if self.did_flush_completed_on_turn1:
+            if turn1_nums:
+                for i in range(2):  # consider first to third cards on turn then second to fourth card
+                    # No need to consider paired cards, because turn1_nums and turn2_nums consist of card of the same suit only
+                    if i == 0:
+                        highest_turn_num = turn1_nums[0]
+                        lowest_turn_num = turn1_nums[2]
+                    elif i == 1 and len(turn1_nums) == 4:
+                        highest_turn_num = turn1_nums[1]
+                        lowest_turn_num = turn1_nums[3]
+                    else:
+                        break
+
+                    # Check for straight flush combis
+                    if highest_turn_num - lowest_turn_num > 4:
+                        # no straight flush, cards are too far apart
+                        pass
+                    else:
+                        # one gapper 9 7 6
+                        if highest_turn_num - lowest_turn_num == 3:
+                            gap_card = None
+                            for gap in range(lowest_turn_num, highest_turn_num + 1):
+                                if gap not in turn1_nums:
+                                    gap_card = gap
+                                    break
+                            # 10, 8
+                            two_card_straight_flush_combis_on_turn.append([[highest_turn_num + 1, flush_suit_turn1], [gap_card, flush_suit_turn1]])
+                            # 8 5
+                            two_card_straight_flush_combis_on_turn.append([[gap_card, flush_suit_turn1], [lowest_turn_num - 1, flush_suit_turn1]])
+
+                        # two gapper 9 6 5
+                        if highest_turn_num - lowest_turn_num == 4:
+                            two_straight_num_card = []  # 7 8
+                            for gap in range(lowest_turn_num, highest_turn_num):
+                                if gap not in turn1_nums:
+                                    two_straight_num_card.append(gap)
+                            two_straight_num_card = two_straight_num_card
+                            two_card_straight_flush_combis_on_turn.append([[two_straight_num_card[1], flush_suit_turn1], [two_straight_num_card[0], flush_suit_turn1]])
+
+                        # no gapper 9 8 7
+                        if highest_turn_num - lowest_turn_num == 2:
+                            two_card_straight_flush_combis_on_turn.append([[highest_turn_num+2, flush_suit_turn1], [highest_turn_num+1, flush_suit_turn1]])
+                            two_card_straight_flush_combis_on_turn.append([[highest_turn_num+1, flush_suit_turn1], [lowest_turn_num-1, flush_suit_turn1]])
+                            two_card_straight_flush_combis_on_turn.append([[lowest_turn_num-1, flush_suit_turn1], [lowest_turn_num-2, flush_suit_turn1]])
+
+        if self.did_flush_completed_on_turn2:
+            if turn2_nums:
+                for i in range(2):  # consider first to third cards on turn then second to fourth card
+                    if i == 0:
+                        highest_turn_num = turn2_nums[0]
+                        lowest_turn_num = turn2_nums[2]
+                    elif i == 1 and len(turn2_nums) == 4:
+                        highest_turn_num = turn2_nums[1]
+                        lowest_turn_num = turn2_nums[3]
+                    else:
+                        break
+
+                    # Check for straight flush combis
+                    if highest_turn_num - lowest_turn_num > 4:
+                        # no straight flush, cards are too far apart
+                        pass
+                    else:
+                        # one gapper 9 7 6
+                        if highest_turn_num - lowest_turn_num == 3:
+                            gap_card = None
+                            for gap in range(lowest_turn_num, highest_turn_num + 1):
+                                if gap not in turn1_nums:
+                                    gap_card = gap
+                                    break
+                            # 10, 8
+                            two_card_straight_flush_combis_on_turn.append([[highest_turn_num + 1, flush_suit_turn2], [gap_card, flush_suit_turn2]])
+                            # 8 5
+                            two_card_straight_flush_combis_on_turn.append([[gap_card, flush_suit_turn2], [lowest_turn_num - 1, flush_suit_turn2]])
+
+                        # two gapper 9 6 5
+                        if highest_turn_num - lowest_turn_num == 4:
+                            two_straight_num_card = []  # 7 8
+                            for gap in range(lowest_turn_num, highest_turn_num):
+                                if gap not in turn1_nums:
+                                    two_straight_num_card.append(gap)
+                            two_straight_num_card = two_straight_num_card
+                            two_card_straight_flush_combis_on_turn.append([[two_straight_num_card[1], flush_suit_turn2], [two_straight_num_card[0], flush_suit_turn2]])
+
+                        # no gapper 9 8 7
+                        if highest_turn_num - lowest_turn_num == 2:
+                            two_card_straight_flush_combis_on_turn.append([[highest_turn_num+2, flush_suit_turn2], [highest_turn_num+1, flush_suit_turn2]])
+                            two_card_straight_flush_combis_on_turn.append([[highest_turn_num+1, flush_suit_turn2], [lowest_turn_num-1, flush_suit_turn2]])
+                            two_card_straight_flush_combis_on_turn.append([[lowest_turn_num-1, flush_suit_turn2], [lowest_turn_num-2, flush_suit_turn2]])
+
+        return two_card_straight_flush_combis_on_turn
+
 
 
     def flush_completed_on_turn(self):
@@ -301,21 +433,29 @@ class AnalyseMyHandOnTurn:
         """
         two_card_completing_straights = []
         turn_numbers = [card[0] for card in turn]
-        num1 = turn_numbers[0]
-        num2 = turn_numbers[1]
-        num3 = turn_numbers[2]
-        num4 = turn_numbers[3]
-        for i in range(2):
+        num1_r = turn_numbers[0]
+        num2_r = turn_numbers[1]
+        num3_r = turn_numbers[2]
+        num4_r = turn_numbers[3]
+        num5_r = None
+        # adjustment to consider Ace as 1 as well
+        if num1_r == 14:
+            num5_r = 1
+            turn_numbers += [1]
+        num1, num2, num3 = num1_r, num2_r, num3_r
+        for i in range(3):
             if i == 1:
                 # checking if there is straight btw second, third and fourth card
-                num1, num2, num3 = num2, num3, num4
+                num1, num2, num3 = num2_r, num3_r, num4_r
+            if i == 2 and num5_r:
+                num1, num2, num3 = num3_r, num4_r, num5_r
             if (num1 - num2) + (num2 - num3) <= 4:
                 # edge case - if 14 is ever part of straight, only one straight combi possible
                 if num1 == 14:
                     two_card_completing_straights += [[num for num in reversed(range(10, 15)) if num not in turn_numbers]]
                 # 10 7 6 or 10 9 6
                 elif (num1 - num2) == 3 or (num2 - num3) == 3:
-                    two_card_completing_straights += [[num for num in reversed(range(num3, num1)) if num not in turn_numbers]]
+                    two_card_completing_straights += [[num for num in range(num3, num1+1) if num not in turn_numbers]]
                 # 10 8 6
                 elif (num1 - num2) == 2 and (num2 - num3) == 2:
                     two_card_completing_straights += [[num1-1, num2-1]]
@@ -334,9 +474,15 @@ class AnalyseMyHandOnTurn:
                         two_card_completing_straights += [[num1+1, num3-1], [num3-1, num3-2]]
                     else:
                         two_card_completing_straights += [[num1+2, num1+1], [num1+1, num3-1], [num3-1, num3-2]]
+
         if two_card_completing_straights:
+            # Next two lines removes duplicates
+            two_card_completing_straights.sort()
+            list(two_card_completing_straights for two_card_completing_straights,_ in itertools.groupby(two_card_completing_straights))
+            for pos, two_card in enumerate(two_card_completing_straights):
+                two_card_completing_straights[pos] = sorted(two_card, reverse=True)
             return True, two_card_completing_straights
-        return False, None
+        return False, two_card_completing_straights
 
 
     def any_flush_draw_on_turn(self):
@@ -570,6 +716,7 @@ class AnalyseMyHandOnTurn:
         board_pair_top_card_turns = [self.board_pair_top_card_turn1, self.board_pair_top_card_turn2]
         turn_nums = [turn1_nums, turn2_nums]
         hand_ratings_turns = [self.hand_ratings_turn1, self.hand_ratings_turn2]
+
         for one_of_two_turns in range(2):
             # Analyse whether each turn is paired and if we have anything
             if did_board_pair_on_turns[one_of_two_turns]:
@@ -588,6 +735,12 @@ class AnalyseMyHandOnTurn:
                             hand_ratings_turns[one_of_two_turns]['board_paired'] = 5  # second nut house, 10 5
                         else:
                             hand_ratings_turns[one_of_two_turns]['board_paired'] = 7  # nut house, 10 7 (board is 10 10 7 7 in this case)
+                    # 7 7 4 4
+                    elif turn_nums[one_of_two_turns].count(turn_nums[one_of_two_turns][2]) == 2:
+                        # Check if I have quads, i.e. 4 4 in this case
+                        if self.num_list.count(turn_nums[one_of_two_turns][2]) == 2:
+                            hand_ratings_turns[one_of_two_turns]['board_paired'] = 7
+
                 else:
                     # middle card paired  10 7 7 5
                     if turn_nums[one_of_two_turns][1] == turn_nums[one_of_two_turns][2]:
@@ -663,11 +816,18 @@ class AnalyseMyHandOnTurn:
         N.B. One thing to consider is that if there is a flush draw on board it is actually not bad, because others
         may be just drawing to the flush only and not have the straight, in which case I am DOMINATING.
         So having just the straight is strong, especially with one card to come. Matters a lot what I have on other board.
+
+        N.B. In this function, where I check if any two_card combis are in my hand, if a two_card_combi consists of
+        # a 1, I will check if I have a 14 in my hand, because this is a 1!
         """
         self.hand_ratings_turn1['made_straight'] = 0
         self.hand_ratings_turn2['made_straight'] = 0
 
         if self.did_straight_complete_on_turn1:
+            # temporarily add a 1 to self.num_list if i have a 14 in my hand
+            # take it out right at the end of this function
+            if 14 in self.num_list:
+                self.num_list += [1]
             # Here if I have the nut straight
             if self.two_card_combi_completing_straight_on_turn1 and all(card in self.num_list for card in self.two_card_combi_completing_straight_on_turn1[0]):
                 if not self.is_flush_draw_on_turn1:
@@ -691,6 +851,8 @@ class AnalyseMyHandOnTurn:
                         self.hand_ratings_turn1['made_straight'] = 5
 
         if self.did_straight_complete_on_turn2:
+            if 14 in self.num_list:
+                self.num_list += [1]
             # Here if I have the nut straight
             if self.two_card_combi_completing_straight_on_turn2 and all(card in self.num_list for card in self.two_card_combi_completing_straight_on_turn2[0]):
                 if not self.is_flush_draw_on_turn2:
@@ -718,6 +880,9 @@ class AnalyseMyHandOnTurn:
             self.hand_ratings_turn1['made_straight'] = 0
         if self.did_board_pair_on_turn2 or self.did_flush_completed_on_turn2:
             self.hand_ratings_turn2['made_straight'] = 0
+
+        if 14 in self.num_list:
+            self.num_list.remove(14)
 
     def top_two_pair(self):
         """
@@ -938,6 +1103,15 @@ class AnalyseMyHandOnTurn:
         if wrap_draw_on_turn2:
             self.hand_ratings_turn2['combo_draw'] = max(5, self.hand_ratings_turn2['combo_draw'])
 
+    def is_straight_flush_on_turn(self):
+        num_suit_list_combined = list(map(list, zip(self.num_list, self.suit_list)))
+        for two_card_combi in self.two_card_straight_flush_on_turn_combis:  # [[8, 'C'], [7, 'C']]
+            if all(combi in num_suit_list_combined for combi in two_card_combi):
+                # just add it to one turn, hand rating of 7 with any other combo is a BET.
+                self.hand_ratings_turn1['straight_flush'] = 7
+        if self.hand_ratings_turn1.get('straight_flush') == None:
+            self.hand_ratings_turn1['straight_flush'] = 0
+
     def my_hand_ratings_on_both_turns(self):
         # Fill out my hand ratings based on what is on board and what I have
         self.is_board_paired_on_turn()
@@ -945,6 +1119,7 @@ class AnalyseMyHandOnTurn:
         self.is_straight_completed_on_turn()
         self.combo_draw()
         # self.set_on_turn() - this function is called inside combo_draw
+        self.is_straight_flush_on_turn()
 
         print('##################   Breakdown what I have on turn   ########################:')
         print(f'my hand rating on turn1 looks like: {self.hand_ratings_turn1}')

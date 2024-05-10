@@ -53,6 +53,9 @@ def go_to_the_right_street(action, street_we_are_on, extra_information, my_hand_
 		action, extra_information = run_this_on_the_river_app_dot_py(action, extra_information, my_hand_rating_on_board1, my_hand_rating_on_board2)
 
 	print(f'my action on {street_we_are_on} is {action}')
+	if street_we_are_on in ('pre_flop_play', 'on_flop, on_turn'):
+		print(f'My hand_rating on board1 is: {my_hand_rating_on_board1}, \n'
+			  f'My hand_rating on board2 is: {my_hand_rating_on_board2}')
 	return action, extra_information
 
 
@@ -345,7 +348,7 @@ def generate_print_and_log_static_info():
 	num_suit_list_generator = rfot.run_num_list_suit_list(1)  # insert table number - can be 1 to 4
 	num_list = num_suit_list_generator[0]
 	suit_list = num_suit_list_generator[1]
-	big_blind = 1
+	big_blind = 0.6
 	# big_blind = rfot.determine_table_blinds()  # it's hard coded to 0.6 because blinds coordinates is different or bomb pot and non bomb pot
 	print(f'my_position:{my_position}')
 	print(f'num_list:{num_list}')

@@ -68,6 +68,19 @@ class TestAnalyseMyHandOnRiver:
         actual = amhor.any_straight_completed_on_river()  # just passing in one of the rivers.
         assert actual == expected
 
+    @pytest.mark.parametrize('river1,river2,did_flush_completed_on_river,expected', [
+        ([[10, 'S'], [10, 'C'], [7, 'S'], [2, 'C'], [2, 'S']], [[10, 'S'], [10, 'C'], [7, 'S'], [2, 'C'], [2, 'H']], True, []),  # no straight flush available
+        ([[10, 'S'], [8, 'S'], [7, 'S'], [2, 'C'], [2, 'S']], [[10, 'S'], [10, 'C'], [8, 'C'], [7, 'C'], [2, 'H']], True, [[[11, 'S'], [9, 'S']], [[9, 'S'], [6, 'S']], [[11, 'C'], [9, 'C']], [[9, 'C'], [6, 'C']]]),  # straight flush available
+        ])
+    def test_two_card_straight_flush_combis_on_river_generator(self, river1, river2, did_flush_completed_on_river, expected):
+        amhor = AnalyseMyHandOnRiver(num_list, suit_list, river1, river2)
+        amhor.did_flush_completed_on_river1 = did_flush_completed_on_river
+        amhor.did_flush_completed_on_river2 = did_flush_completed_on_river
+        actual = amhor.two_card_straight_flush_combis_on_river_generator()
+
+        assert actual == expected
+
+
     @pytest.mark.parametrize('num_list,river,setting_count_of_each_nums_on_river,board_pair_top_card_river,expected', [
         ([12, 12, 10, 9, 8, 7], ([[12, 'S'], [12, 'C'], [6, 'S'], [6, 'C'], [3, 'S']], [[12, 'S'], [12, 'C'], [6, 'S'], [6, 'C'], [3, 'S']]),
          Counter([12, 12, 6, 6, 3]), True,  ('quads', 'quads')),  # quads
@@ -155,6 +168,19 @@ class TestAnalyseMyHandOnRiver:
         amhor.river2 = river[1]
         actual = amhor.did_i_river_set_on_river()
         assert actual == expected
+
+    @pytest.mark.parametrize('num_list,suit_list,two_card_straight_flush_on_river_combis,expected_res', [
+        ([11, 10, 10, 9, 8, 6], ['C', 'S', 'S', 'C', 'S', 'S'], [[[10, 'S'], [8, 'S']], [[8, 'S'], [5, 'S']]], (True, True)),  # I have straight flush
+        ([11, 10, 10, 9, 8, 5], ['C', 'C', 'C', 'C', 'S', 'S'], [[[10, 'S'], [8, 'S']], [[8, 'S'], [5, 'S']]], (True, True)),  # I have straight flush
+        ([11, 10, 10, 9, 8, 6], ['C', 'S', 'S', 'C', 'C', 'S'], [[[10, 'S'], [8, 'S']], [[8, 'S'], [5, 'S']]], (False, False)),  # I DO NOT have straight flush
+    ])
+    def test_did_i_river_straight_flush_on_river(self, num_list, suit_list, two_card_straight_flush_on_river_combis, expected_res):
+        amhor = AnalyseMyHandOnRiver(num_list, suit_list, [[14, 'S'], [8, 'C'], [6, 'S'], [6, 'C'], [6, 'H']], [[14, 'S'], [6, 'S'], [6, 'C'], [2, 'C'], [6, 'H']])
+        amhor.num_list = num_list
+        amhor.suit_list = suit_list
+        amhor.two_card_straight_flush_on_river_combis = two_card_straight_flush_on_river_combis
+        actual = amhor.did_i_river_straight_flush_on_river()
+        assert actual == expected_res
 
 
 # class TestAnalyseRiverDecision:

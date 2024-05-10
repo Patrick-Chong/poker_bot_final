@@ -50,6 +50,9 @@ class AnalyseMyHandOnRiver:
         self.two_card_combi_completing_straight_on_river1 = self.any_straight_completed_on_river_generator[1]
         self.did_straight_complete_on_river2 = self.any_straight_completed_on_river_generator[2]
         self.two_card_combi_completing_straight_on_river2 = self.any_straight_completed_on_river_generator[3]
+        # Did straight flush complete
+        self.two_card_straight_flush_on_turn_combis = self.two_card_straight_flush_combis_on_river_generator()
+
 
     def did_board_pair_on_river(self):
         """
@@ -167,6 +170,11 @@ class AnalyseMyHandOnRiver:
         river1_numbers = [card[0] for card in self.river1]
         river2_numbers = [card[0] for card in self.river2]
 
+        if river1_numbers[0] == 14:
+            river1_numbers += [1]
+        if river2_numbers[0] == 14:
+            river2_numbers += [1]
+
         # river 1
         # N.B. we don't care about edge case going over 14, because later on I will just never have it, so no issue here if I don't code
         # something separate for it.
@@ -215,6 +223,129 @@ class AnalyseMyHandOnRiver:
         straight_completed_on_river2 = True if two_card_completing_straights_river_2 else False
 
         return straight_completed_on_river1, two_card_completing_straights_river_1, straight_completed_on_river2, two_card_completing_straights_river_2
+
+    def two_card_straight_flush_combis_on_river_generator(self):
+        """
+        Returns all two card straight flush combis.
+        Just like on the turn the way to detect is to filter by flush draws, there can only ever
+        be one set of flush cards that make a straight flush!
+        """
+        river1_suit = [card[1] for card in self.river1]
+        river2_suit = [card[1] for card in self.river2]
+        suit_counter_river1 = Counter(river1_suit)  # Counter({'C': 3, 'S': 1, 'H': 1})
+        suit_counter_river2 = Counter(river2_suit)
+        flush_suit_river1 = None
+        flush_suit_river2 = None
+
+        for suit in suit_counter_river1:
+            if suit_counter_river1[suit] >= 3:
+                flush_suit_river1 = suit
+        for suit in suit_counter_river2:
+            if suit_counter_river2[suit] >= 3:
+                flush_suit_river2 = suit
+
+        two_card_straight_flush_combis_on_river = []
+        # river1_nums will be of length 0, 3, 4 or 5 (5 if all cards on river are of the same suit)
+        river1_nums = [card[0] for card in self.river1 if card[1] == flush_suit_river1]
+        river2_nums = [card[0] for card in self.river2 if card[1] == flush_suit_river2]
+
+        if self.did_flush_completed_on_river1:
+            if river1_nums:
+                for i in range(3):  # consider first to third cards, then second to fourth card then third to fifth
+                    # No need to considered paired cards because river1_nums and river2_nums consist of cards of the same suit
+                    if i == 0:
+                        highest_turn_num = river1_nums[0]
+                        lowest_turn_num = river1_nums[2]
+                    elif i == 1 and len(river1_nums) == 4:
+                        highest_turn_num = river1_nums[1]
+                        lowest_turn_num = river1_nums[3]
+                    elif i == 2 and len(river1_nums) == 5:
+                        highest_turn_num = river1_nums[1]
+                        lowest_turn_num = river1_nums[3]
+                    else:
+                        break
+
+                    # Check for straight flush combis
+                    if highest_turn_num - lowest_turn_num > 4:
+                        # no straight flush, cards are too far apart
+                        pass
+                    else:
+                        # one gapper 9 7 6
+                        if highest_turn_num - lowest_turn_num == 3:
+                            gap_card = None
+                            for gap in range(lowest_turn_num, highest_turn_num + 1):
+                                if gap not in river1_nums:
+                                    gap_card = gap
+                                    break
+                            # 10, 8
+                            two_card_straight_flush_combis_on_river.append([[highest_turn_num + 1, flush_suit_river1], [gap_card, flush_suit_river1]])
+                            # 8 5
+                            two_card_straight_flush_combis_on_river.append([[gap_card, flush_suit_river1], [lowest_turn_num - 1, flush_suit_river1]])
+
+                        # two gapper 9 6 5
+                        if highest_turn_num - lowest_turn_num == 4:
+                            two_straight_num_card = []  # 7 8
+                            for gap in range(lowest_turn_num, highest_turn_num):
+                                if gap not in river1_nums:
+                                    two_straight_num_card.append(gap)
+                            two_straight_num_card = two_straight_num_card
+                            two_card_straight_flush_combis_on_river.append([[two_straight_num_card[1], flush_suit_river1], [two_straight_num_card[0], flush_suit_river1]])
+
+                        # no gapper 9 8 7
+                        if highest_turn_num - lowest_turn_num == 2:
+                            two_card_straight_flush_combis_on_river.append([[highest_turn_num+2, flush_suit_river1], [highest_turn_num+1, flush_suit_river1]])
+                            two_card_straight_flush_combis_on_river.append([[highest_turn_num+1, flush_suit_river1], [lowest_turn_num-1, flush_suit_river1]])
+                            two_card_straight_flush_combis_on_river.append([[lowest_turn_num-1, flush_suit_river1], [lowest_turn_num-2, flush_suit_river1]])
+
+        if self.did_flush_completed_on_river2:
+            if river2_nums:
+                for i in range(3):  # consider first to third cards, then second to fourth card then third to fifth
+                    # No need to considered paired cards because river1_nums and river2_nums consist of cards of the same suit
+                    if i == 0:
+                        highest_turn_num = river2_nums[0]
+                        lowest_turn_num = river2_nums[2]
+                    elif i == 1 and len(river2_nums) == 4:
+                        highest_turn_num = river2_nums[1]
+                        lowest_turn_num = river2_nums[3]
+                    elif i == 2 and len(river2_nums) == 5:
+                        highest_turn_num = river2_nums[1]
+                        lowest_turn_num = river2_nums[3]
+                    else:
+                        break
+
+                    # Check for straight flush combis
+                    if highest_turn_num - lowest_turn_num > 4:
+                        # no straight flush, cards are too far apart
+                        pass
+                    else:
+                        # one gapper 9 7 6
+                        if highest_turn_num - lowest_turn_num == 3:
+                            gap_card = None
+                            for gap in range(lowest_turn_num, highest_turn_num + 1):
+                                if gap not in river2_nums:
+                                    gap_card = gap
+                                    break
+                            # 10, 8
+                            two_card_straight_flush_combis_on_river.append([[highest_turn_num + 1, flush_suit_river2], [gap_card, flush_suit_river2]])
+                            # 8 5
+                            two_card_straight_flush_combis_on_river.append([[gap_card, flush_suit_river2], [lowest_turn_num - 1, flush_suit_river2]])
+
+                        # two gapper 9 6 5
+                        if highest_turn_num - lowest_turn_num == 4:
+                            two_straight_num_card = []  # 7 8
+                            for gap in range(lowest_turn_num, highest_turn_num):
+                                if gap not in river2_nums:
+                                    two_straight_num_card.append(gap)
+                            two_straight_num_card = two_straight_num_card
+                            two_card_straight_flush_combis_on_river.append([[two_straight_num_card[1], flush_suit_river2], [two_straight_num_card[0], flush_suit_river2]])
+
+                        # no gapper 9 8 7
+                        if highest_turn_num - lowest_turn_num == 2:
+                            two_card_straight_flush_combis_on_river.append([[highest_turn_num+2, flush_suit_river2], [highest_turn_num+1, flush_suit_river2]])
+                            two_card_straight_flush_combis_on_river.append([[highest_turn_num+1, flush_suit_river2], [lowest_turn_num-1, flush_suit_river2]])
+                            two_card_straight_flush_combis_on_river.append([[lowest_turn_num-1, flush_suit_river2], [lowest_turn_num-2, flush_suit_river2]])
+
+        return two_card_straight_flush_combis_on_river
 
     def did_i_river_quads_or_house_on_river(self):
         """
@@ -371,6 +502,17 @@ class AnalyseMyHandOnRiver:
 
         return which_set_in_my_hand_river1, which_set_in_my_hand_river2
 
+    def did_i_river_straight_flush_on_river(self):
+        """
+        Returns True if I have straight flush on either rivers.
+        """
+        num_suit_list_combined = list(map(list, zip(self.num_list, self.suit_list)))
+        for two_card_combi in self.two_card_straight_flush_on_river_combis:  # [[8, 'C'], [7, 'C']]
+            if all(combi in num_suit_list_combined for combi in two_card_combi):
+                return True, True
+
+        return False, False
+
 
 class AnalyseRiverDecision(AnalyseMyHandOnRiver):
 
@@ -414,6 +556,7 @@ class AnalyseRiverDecision(AnalyseMyHandOnRiver):
         did_i_river_flush_on_river1, did_i_river_flush_on_river2 = self.did_i_river_flush_on_river()
         did_i_river_straight_on_river1, did_i_river_straight_on_river2 = self.did_i_river_straight_on_river()
         did_i_river_set_on_river1, did_i_river_set_on_river2 = self.did_i_river_set_on_river()
+        did_i_river_straight_flush_river1, did_i_river_straight_flush_river2 = self.did_i_river_straight_flush_on_river()
 
         print('I have the following on the river:')
         print(f'did_i_river_quads_or_house_on_river1 has value: {did_i_river_quads_or_house_on_river1}')
@@ -424,6 +567,8 @@ class AnalyseRiverDecision(AnalyseMyHandOnRiver):
         print(f'did_i_river_straight_on_river2 has value: {did_i_river_straight_on_river2}')
         print(f'did_i_river_set_on_river1 has value: {did_i_river_set_on_river1}')
         print(f'did_i_river_set_on_river2 has value: {did_i_river_set_on_river2}')
+        print(f'did_i_river_straight_flush_river1 has value: {did_i_river_straight_flush_river1}')
+        print(f'did_i_river_straight_flush_river2 has value: {did_i_river_straight_flush_river2}')
         logger.info('I have the following on the river:')
         logger.info(f'did_i_river_quads_or_house_on_river1 has value: {did_i_river_quads_or_house_on_river1}')
         logger.info(f'did_i_river_quads_or_house_on_river2 has value: {did_i_river_quads_or_house_on_river2}')
@@ -433,6 +578,8 @@ class AnalyseRiverDecision(AnalyseMyHandOnRiver):
         logger.info(f'did_i_river_straight_on_river2 has value: {did_i_river_straight_on_river2}')
         logger.info(f'did_i_river_set_on_river1 has value: {did_i_river_set_on_river1}')
         logger.info(f'did_i_river_set_on_river2 has value: {did_i_river_set_on_river2}')
+        logger.info(f'did_i_river_straight_flush_river1 has value: {did_i_river_straight_flush_river1}')
+        logger.info(f'did_i_river_straight_flush_river2 has value: {did_i_river_straight_flush_river2}')
 
         # Cases where I have absolute nuts (ie. not shared nuts) on one board - of course BET
         # rivered nut flush - coconuts
@@ -442,6 +589,10 @@ class AnalyseRiverDecision(AnalyseMyHandOnRiver):
         if not self.did_board_pair_on_river2:
             if did_i_river_flush_on_river2 == 'nut':
                 return 'BET'
+
+        # Rivered straight flush on one board
+        if did_i_river_straight_flush_river1 or did_i_river_straight_flush_river2:
+            return 'BET'
 
         # rivered quads or overhouse (not sure overhouse, leave for now) - coconuts
         if did_i_river_quads_or_house_on_river1 in ('quads', 'over_house'):
