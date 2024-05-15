@@ -3249,3 +3249,87 @@
 2024-05-05,17:29:43, guy_to_right_bet_size on_turn is: 1.8
 2024-05-05,17:29:43, how_much_can_i_bet_or_raise_to on_turn is: 7.2
 2024-05-05,17:29:49, #########end of hand detected, moving to new hand#############
+2024-05-12,09:58:31, my_position is: 3
+2024-05-12,09:58:31, num_list is: [14, 13, 12, 12, 8, 8]
+2024-05-12,09:58:31, suit_list is: ['S', 'S', 'S', 'C', 'S', 'D']
+2024-05-12,09:58:31, big_blind is: 1
+2024-05-12,09:58:34, Running analysis pre_flop to see what action to take
+2024-05-12,09:58:40, my hand met the extra_hands to play pre_flop
+2024-05-12,09:58:52, I hit the following on the flop: flopped_top_set_no_made_flush_straight_flop1
+2024-05-12,09:58:52, I hit the following on the flop: flopped_any_set_flop1
+2024-05-12,09:58:52, hand_ratings_flop1 is: {7: False, 6.75: True, 6: False, 5.5: True, 4: False} and hand_ratings_flop2 is: {7: False, 6.75: False, 6: False, 5.5: False, 4: False}
+2024-05-12,09:58:52, flop1 looks like: [(8, 'H'), (4, 'S'), (3, 'C')]
+2024-05-12,09:58:52, flop2 looks like: [(6, 'H'), (4, 'H'), (2, 'C')]
+2024-05-12,09:58:53, Running analysis on_flop to see what action to take
+2024-05-12,09:58:54, pot_size on_flop is: 18.0
+2024-05-12,09:58:54, guy_to_right_bet_size on_flop is: 0
+2024-05-12,09:58:54, how_much_can_i_bet_or_raise_to on_flop is: 18.0
+2024-05-12,09:58:54, everyone checked behind me, so I am checking
+2024-05-12,10:00:06, my_position is: 2
+2024-05-12,10:00:06, num_list is: [14, 13, 12, 10, 9, 3]
+2024-05-12,10:00:06, suit_list is: ['C', 'S', 'D', 'D', 'D', 'H']
+2024-05-12,10:00:06, big_blind is: 1
+2024-05-12,10:00:16, Running analysis pre_flop to see what action to take
+2024-05-12,10:00:32, hand_ratings_flop1 is: {7: False, 6.75: False, 6: False, 5.5: False, 4: False} and hand_ratings_flop2 is: {7: False, 6.75: False, 6: False, 5.5: False, 4: False}
+2024-05-12,10:00:32, flop1 looks like: [(4, 'S'), (2, 'D'), (2, 'S')]
+2024-05-12,10:00:32, flop2 looks like: [(9, 'S'), (6, 'H'), (4, 'H')]
+2024-05-12,10:00:33, Running analysis on_flop to see what action to take
+2024-05-12,10:00:34, pot_size on_flop is: 5.0
+2024-05-12,10:00:34, guy_to_right_bet_size on_flop is: 0
+2024-05-12,10:00:34, how_much_can_i_bet_or_raise_to on_flop is: 5.0
+2024-05-12,10:00:34, everyone checked behind me, so I am checking
+2024-05-12,10:05:50, my_position is: 4
+2024-05-12,10:05:50, num_list is: []
+2024-05-12,10:05:50, suit_list is: ['S', 'S', 'S', 'S', 'S', 'S']
+2024-05-12,10:05:50, big_blind is: 1
+2024-05-12,10:06:20, my_position is: 3
+2024-05-12,10:06:20, num_list is: [14, 13, 11, 10, 10, 3]
+2024-05-12,10:06:20, suit_list is: ['S', 'H', 'C', 'H', 'D', 'S']
+2024-05-12,10:06:20, big_blind is: 1
+2024-05-12,10:06:23, Running analysis pre_flop to see what action to take
+2024-05-12,10:06:47, I hit the following on the flop: flopped_top_set_no_made_flush_straight_flop1
+2024-05-12,10:06:47, I hit the following on the flop: flopped_any_set_flop1
+2024-05-12,10:06:47, I hit the following on the flop: flopped_nut_straight_with_house_or_flush_redraw_flop2
+2024-05-12,10:06:47, I hit the following on the flop: nut_straight_with_AKQJ10_non_rainbow_flop2
+2024-05-12,10:06:47, I hit the following on the flop: any_flush_draw_flop2
+2024-05-12,10:06:47, hand_ratings_flop1 is: {7: False, 6.75: True, 6: False, 5.5: True, 4: False} and hand_ratings_flop2 is: {7: False, 6.75: True, 6: True, 5.5: True, 4: True}
+2024-05-12,10:06:47, flop1 looks like: [(10, 'S'), (7, 'C'), (5, 'D')]
+2024-05-12,10:06:47, flop2 looks like: [(14, 'H'), (12, 'H'), (11, 'D')]
+2024-05-12,10:06:50, Running analysis on_flop to see what action to take
+2024-05-12,10:06:51, pot_size on_flop is: 4.5
+2024-05-12,10:06:51, guy_to_right_bet_size on_flop is: 0
+2024-05-12,10:06:51, how_much_can_i_bet_or_raise_to on_flop is: 4.5
+2024-05-12,10:11:12, my_position is: 3
+2024-05-12,10:11:12, num_list is: [14, 14, 10, 10, 9, 6]
+2024-05-12,10:11:12, suit_list is: ['C', 'D', 'H', 'D', 'S', 'C']
+2024-05-12,10:11:12, big_blind is: 1
+2024-05-12,10:11:16, I hit the following on the flop: flopped_top_set_no_made_flush_straight_flop1
+2024-05-12,10:11:16, I hit the following on the flop: flopped_any_set_flop1
+2024-05-12,10:11:16, hand_ratings_flop1 is: {7: False, 6.75: True, 6: False, 5.5: True, 4: False} and hand_ratings_flop2 is: {7: False, 6.75: False, 6: False, 5.5: False, 4: False}
+2024-05-12,10:11:16, flop1 looks like: [(14, 'H'), (12, 'H'), (5, 'C')]
+2024-05-12,10:11:16, flop2 looks like: [(11, 'S'), (6, 'H'), (3, 'D')]
+2024-05-12,10:11:19, Running analysis on_flop to see what action to take
+2024-05-12,10:11:21, pot_size on_flop is: 14.0
+2024-05-12,10:11:21, guy_to_right_bet_size on_flop is: 0
+2024-05-12,10:11:21, how_much_can_i_bet_or_raise_to on_flop is: 14.0
+2024-05-12,10:11:21, everyone checked behind me, so I am checking
+2024-05-12,10:11:29, flush is completed on turn1
+2024-05-12,10:11:29, my hand rating on turn1 looks like: {'board_paired': 0, 'made_flush': 0, 'made_straight': 0, 'set_with_nothing_completed': 0, 'set_with_something_completed': 5, 'combo_draw': 0, 'straight_flush': 0}
+2024-05-12,10:11:29, my hand rating on turn2 looks like: {'board_paired': 0, 'made_flush': 0, 'made_straight': 0, 'set_with_nothing_completed': 0, 'set_with_something_completed': 0, 'combo_draw': 5}
+2024-05-12,10:11:29, hand_rating_on_turn1 is: 5 and hand_rating_on_turn2 is 5
+2024-05-12,10:11:29, turn1 looks like: [(14, 'H'), (12, 'H'), (5, 'C'), [3, 'H']]
+2024-05-12,10:11:29, turn2 looks like: [(11, 'S'), [7, 'D'], (6, 'H'), (3, 'D')]
+2024-05-12,10:11:35, Running analysis on_turn to see what action to take
+2024-05-12,10:11:37, pot_size on_turn is: 14.0
+2024-05-12,10:11:37, guy_to_right_bet_size on_turn is: 14.0
+2024-05-12,10:11:37, how_much_can_i_bet_or_raise_to on_turn is: 70.0
+2024-05-12,10:11:42, #########end of hand detected, moving to new hand#############
+2024-05-12,10:11:50, my_position is: 3
+2024-05-12,10:11:50, num_list is: []
+2024-05-12,10:11:50, suit_list is: ['S', 'S', 'S', 'S', 'S', 'S']
+2024-05-12,10:11:50, big_blind is: 1
+2024-05-12,10:11:59, my_position is: 2
+2024-05-12,10:11:59, num_list is: [14, 13, 12, 11, 10, 8]
+2024-05-12,10:11:59, suit_list is: ['H', 'H', 'C', 'H', 'H', 'D']
+2024-05-12,10:11:59, big_blind is: 1
+2024-05-12,10:12:12, Running analysis pre_flop to see what action to take

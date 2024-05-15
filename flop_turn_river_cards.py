@@ -5,6 +5,7 @@ from PIL import Image
 import pytesseract
 import pyautogui
 import time
+import os
 from pytesseract import pytesseract
 logging.basicConfig(filename='test2.txt',
                     filemode='a',
@@ -16,11 +17,11 @@ logger = logging.getLogger('something1')
 
 class TheFlop:
 
+	def __init__(self):
+		self.flop1, self.flop2, misdetected_board = self.organise_flop()
+
 	def organise_flop(self):
 		"""
-		Note that when I sort the num of suit, the way I wrote it, the corresponding suits get moved together,
-		which is extremely important!
-
 		flop_nums = [[13, 2, 6], [14, 12, 8]]
 		flop_suits = [['H', 'H', 'C'], ['D', 'D', 'C']]
 
@@ -28,10 +29,16 @@ class TheFlop:
 		flop1 = [[13, 'H'], [6, 'C'], [2, 'H']]
 		flop2 = [[14, 'D'], [12, 'D'], [8, 'C']]
 		"""
-		flop1, flop2 = TheFlop.detect_flop_nums_and_suit()
+		flop1, flop2, misdetected_flop = None, None, False
+		try:
+			flop1, flop2 = TheFlop.detect_flop_nums_and_suit()
+		except:
+			misdetected_flop = True
+			print('############    ALERT    ###############')
+			print(f'One of the flops was misdetected, flop1 looks like: {flop1}, flop2 looks like: {flop2}')
 		flop1 = sorted(flop1, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
 		flop2 = sorted(flop2, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
-		return flop1, flop2
+		return flop1, flop2, misdetected_flop
 
 	@staticmethod
 	def number_corrector(num_list_or_turn_or_river_num):
@@ -58,6 +65,7 @@ class TheFlop:
 	@staticmethod
 	def convert_j_q_k_a(num_list_or_turn_or_river_card):
 		j_q_k_a_converter = {'J': '11', 'Q': '12', 'K': '13', 'A': '14'}
+		misdetected_card_index = None
 
 		if isinstance(num_list_or_turn_or_river_card, list):
 			for pos, i in enumerate(num_list_or_turn_or_river_card):
@@ -68,22 +76,22 @@ class TheFlop:
 				num_list_or_turn_or_river_card = j_q_k_a_converter.get(num_list_or_turn_or_river_card)
 
 		# check that the converted face card(s) can be turned into an integer
+		# n.b. it is a list if we are on the flop, it is an individual card if on turn or river
 		if isinstance(num_list_or_turn_or_river_card, list):
 			# Now everything should be convertable to an integer
 			for pos, i in enumerate(num_list_or_turn_or_river_card):
 				try:
 					num_list_or_turn_or_river_card[pos] = int(i)
 				except:
-					print(f'HITTING A BREAKPOINT!! problem converting a number string on the flop to an integer, num_list: {num_list_or_turn_or_river_card[pos]}')
-					breakpoint()
+					misdetected_card_index = pos
+
 		else:
 			try:
 				num_list_or_turn_or_river_card = int(num_list_or_turn_or_river_card)
 			except:
-				print(f'HITTING A BREAKPOINT!! problem converting a number string on the flop to an integer, num_list: {num_list_or_turn_or_river_card}')
-				breakpoint()
+				misdetected_card_index = pos
 
-		return num_list_or_turn_or_river_card
+		return num_list_or_turn_or_river_card, misdetected_card_index
 
 	@staticmethod
 	def determine_suit_clubs_hearts_diamonds(cropped_im_path):
@@ -154,13 +162,8 @@ class TheFlop:
 		# (R)!!!! NOTE THAT FOR NUMBER OF LETTER DETECTION, THE MORE YOU CENTRALISE!! THE CARD THE BETTER IT DETECTS!
 		# IT'S NOT ABOUT ENLARGING THE IMAGE, IT'S ABOUT MAKING IT MORE CENTAL, SO IF IT LOOKS TOO FAR TO THE LEFT, THE EXTEND THE 
 		# IMAGE LEFT A BIT SO THAT THE NUMBER ITSELF IS MORE IN THE CENTER OF THE OVERALL IMAGE!
-		"""(LEFT, UPPER, RIGHT, LOWER)
+		# (LEFT, UPPER, RIGHT, LOWER)
 
-		N.B. TO DO!!!!!!
-		- All numbers except '7' detects okay. The black seven detects okay, but other 7's do not.
-		In the real app the definition is clear so maybe it will detect it, but otherwise you need to
-		add an extra check; the first thing that came to mind is to scan the larger number on the card as a back up.
-		"""
 		flop1_num = []
 		flop1_suit = []
 		flop2_num = []
@@ -204,39 +207,48 @@ class TheFlop:
 		flop1_num = [i[:len(i)-1] for i in flop1_num]  # screenshot has additional chars, so only choose the number
 		flop1_num = TheFlop.number_corrector(flop1_num)
 
-		# One edge case for bomb pots is that before the flop hits the felt I hit this detection so it breaks because nothing is detected
-		# so I think I can just re-run this function in cases like this, it prints out ['', '', ''] as the flop
-		if all(card == '' for card in flop1_num):
-			time.sleep(1)
-			TheFlop.detect_flop_nums_and_suit()
 		for pos, num in enumerate(flop1_num):
 			if len(num) != 1 and num != '10':
 				flop1_num = TheFlop.replace_misdetected_num_with_seven(flop1_num, pos)
-				print('AAAAAALLLLLLLEEEEEERRRTTTTTTT')
+				print('################  ALERT   #######################')
 				print(f'###### num misdetected in flop1_nums position {pos}, replacing it with 7 ##########')
-				# print('HITTING A BREAKPOINT!! detected a number that is more than 2 chars long that is not a 10 or no number found')
-				# print(f'here what flop1 that was detected as: {flop1_num}')
-				# image_of_flop1_cards.show()
-				# breakpoint()
+				print('Saving picsture of cards to misdetected_Cards directory')
+				logger.info(f'###### num misdetected in flop1_nums position {pos}, replacing it with 7 ##########')
+				logger.info('Saving picsture of cards to misdetected_Cards directory')
+				os.rename(f"{sys.path[0]}/photo_dump/flop1_card.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards')
 
 		flop2_num = [i[:len(i)-1] for i in flop2_num]  # screenshot has additional chars, so only choose the number
 		flop2_num = TheFlop.number_corrector(flop2_num)
 		for pos, num in enumerate(flop2_num):
 			if len(num) != 1 and num != '10':
 				flop2_num = TheFlop.replace_misdetected_num_with_seven(flop2_num, pos)
-				print('AAAAAALLLLLLLEEEEEERRRTTTTTTT')
+				print('################  ALERT   #######################')
 				print(f'###### num misdetected in flop2_nums position {pos}, replacing it with 7 ##########')
-				# print('HITTING A BREAKPOINT!! detected a number that is more than 2 chars long that is not a 10 or no number found')
-				# print(f'here is what flop2 that was detected as: {flop2_num}')
-				# image_of_flop2_cards.show()
-				# breakpoint()
+				print('Saving picsture of cards to misdetected_Cards directory')
+				logger.info(f'###### num misdetected in flop2_nums position {pos}, replacing it with 7 ##########')
+				logger.info('Saving picsture of cards to misdetected_Cards directory')
+				os.rename(f"{sys.path[0]}/photo_dump/flop2_card.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards')
 
 		# converting J Q K A to -> 11, 12, 13, 14 ; it also turns all the values into an integer
-		flop1_num = TheFlop.convert_j_q_k_a(flop1_num)
-		flop2_num = TheFlop.convert_j_q_k_a(flop2_num)
+		flop1_num, misdetected_card_index_flop1 = TheFlop.convert_j_q_k_a(flop1_num)
+		flop2_num, misdetected_card_index_flop2 = TheFlop.convert_j_q_k_a(flop2_num)
 
 		flop1 = zip(flop1_num, flop1_suit)
 		flop2 = zip(flop2_num, flop2_suit)
+
+		# misdetected card, save image of board to misdetected_hand and raise Exception so we fold our current hand
+		if misdetected_card_index_flop1:
+			print('################  ALERT   #######################')
+			print(f'misdetected a card on flop1, flop1 looks like: {flop1_num}, saving flop image to misdetected_cards')
+			logger.info(f'misdetected a card on flop1, flop1 looks like: {flop1_num}, saving flop image to misdetected_cards')
+			os.rename(f"{sys.path[0]}/photo_dump/flop1_card.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards')
+			raise Exception()  # Raising Exception so higher up we fold our current hand
+		if misdetected_card_index_flop2:
+			print('################  ALERT   #######################')
+			print(f'misdetected a card on flop2, flop2 looks like: {flop2_num}, saving flop image to misdetected_cards')
+			logger.info(f'misdetected a card on flop2, flop2 looks like: {flop2_num}, saving flop image to misdetected_cards')
+			os.rename(f"{sys.path[0]}/photo_dump/flop2_card.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards')
+			raise Exception()  # Raising Exception so higher up we fold our current hand
 		return flop1, flop2
 
 
@@ -244,7 +256,6 @@ class TheTurn(TheFlop):
 
 	def __init__(self):
 		TheFlop.__init__(self)
-		self.flop1, self.flop2 = self.organise_flop()
 
 	def detect_turn_nums_and_suit(self):
 		"""
@@ -284,11 +295,25 @@ class TheTurn(TheFlop):
 		turn1_num = TheFlop.number_corrector(turn1_num)
 		turn2_num = TheFlop.number_corrector(turn2_num)
 		# convert the turn num to number if it is a face card
-		turn1_num = self.convert_j_q_k_a(turn1_num)
-		turn2_num = self.convert_j_q_k_a(turn2_num)
+		turn1_num, misdetected_turn1_num = self.convert_j_q_k_a(turn1_num)
+		turn2_num, misdetected_turn2_num = self.convert_j_q_k_a(turn2_num)
 
 		turn1_card = [turn1_num, turn1_suit]
 		turn2_card = [turn2_num, turn2_suit]
+
+		# misdetected card, save image of board to misdetected_hand and raise Exception so we fold our current hand
+		if misdetected_turn1_num:
+			print('################  ALERT   #######################')
+			print(f'misdetected a card on turn1, turn1 looks like: {turn1_num}, saving turn1_num image to misdetected_cards')
+			logger.info(f'misdetected a card on turn1, turn1 looks like: {turn1_num}, saving turn1_num image to misdetected_cards')
+			os.rename(f"{sys.path[0]}/photo_dump/ss_of_turn1.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards')
+			raise Exception()  # Raising Exception so higher up we fold our current hand
+		if misdetected_turn2_num:
+			print('################  ALERT   #######################')
+			print(f'misdetected a card on turn2, turn2 looks like: {turn2_num}, saving turn2_num image to misdetected_cards')
+			logger.info(f'misdetected a card on turn1, turn1 looks like: {turn2_num}, saving turn2_num image to misdetected_cards')
+			os.rename(f"{sys.path[0]}/photo_dump/ss_of_turn2.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards')
+			raise Exception()  # Raising Exception so higher up we fold our current hand
 
 		return turn1_card, turn2_card
 
@@ -297,8 +322,14 @@ class TheTurn(TheFlop):
 		self.flop looks like: [[13, 'S'], [10, 'C'], [9, 'S']]
 		turn will look like: [[13, 'S'], [10, 'C'], [9, 'S'], [8, 'C']] ; after we sort it.
 		"""
-		TT = TheTurn()
-		turn1_card, turn2_card = TT.detect_turn_nums_and_suit()
+		turn1_card, turn2_card, misdetected_turn = None, None, False
+		try:
+			TT = TheTurn()
+			turn1_card, turn2_card = TT.detect_turn_nums_and_suit()
+		except:
+			misdetected_turn = True
+			print('############    ALERT    ###############')
+			print(f'One of the TURN was misdetected, turn1_card looks like: {turn1_card}, turn2_card looks like: {turn1_card}')
 
 		turn1 = self.flop1 + [turn1_card]
 		turn2 = self.flop2 + [turn2_card]
@@ -306,14 +337,13 @@ class TheTurn(TheFlop):
 		# Sort the turn cards with flop so everything is in descending order
 		turn1 = sorted(turn1, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
 		turn2 = sorted(turn2, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
-		return turn1, turn2
+		return turn1, turn2, misdetected_turn
 
 
 class TheRiver(TheTurn):
 
 	def __init__(self):
 		TheTurn.__init__(self)
-		self.turn1, self.turn2 = self.organise_turn()
 
 	def detect_river_nums_and_suit(self):
 		"""
@@ -350,11 +380,25 @@ class TheRiver(TheTurn):
 		river1_num = TheFlop.number_corrector(river1_num)
 		river2_num = TheFlop.number_corrector(river2_num)
 		# convert the river num to number if it is a face card
-		river1_num = self.convert_j_q_k_a(river1_num)
-		river2_num = self.convert_j_q_k_a(river2_num)
+		river1_num, misdetected_river1_num = self.convert_j_q_k_a(river1_num)
+		river2_num, misdetected_river2_num = self.convert_j_q_k_a(river2_num)
 
 		river1_card = [river1_num, river1_suit]
 		river2_card = [river2_num, river2_suit]
+
+		# misdetected card, save image of board to misdetected_hand and raise Exception so we fold our current hand
+		if misdetected_river1_num:
+			print('################  ALERT   #######################')
+			print(f'misdetected a card on river1, river1 looks like: {river1_num}, saving river1_num image to misdetected_cards')
+			logger.info(f'misdetected a card on river2, river2 looks like: {river2_num}, saving river2_num image to misdetected_cards')
+			os.rename(f"{sys.path[0]}/photo_dump/ss_of_river1.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards')
+			raise Exception()  # Raising Exception so higher up we fold our current hand
+		if misdetected_river2_num:
+			print('################  ALERT   #######################')
+			print(f'misdetected a card on turn2, turn2 looks like: {river2_num}, saving river2_num image to misdetected_cards')
+			logger.info(f'misdetected a card on turn1, turn1 looks like: {river2_num}, saving river2_num image to misdetected_cards')
+			os.rename(f"{sys.path[0]}/photo_dump/ss_of_river2.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards')
+			raise Exception()  # Raising Exception so higher up we fold our current hand
 
 		return river1_card, river2_card
 
@@ -362,8 +406,14 @@ class TheRiver(TheTurn):
 		"""
 		river will look like: [[13, 'S'], [10, 'C'], [9, 'S'], [8, 'C'], [2, 'C] ; after we sort it.
 		"""
-		TR = TheRiver()
-		river1_card, river2_card = TR.detect_river_nums_and_suit()
+		river1_card, river2_card, misdetected_river = None, None, False
+		try:
+			TR = TheRiver()
+			river1_card, river2_card, misdetected_board = TR.detect_river_nums_and_suit()
+		except:
+			misdetected_river = True
+			print('############    ALERT    ###############')
+			print(f'One of the RIVER was misdetected, river1_card looks like: {river1_card}, river2_card looks like: {river2_card}')
 
 		river1 = self.turn1 + [river1_card]
 		river2 = self.turn2 + [river2_card]
@@ -371,7 +421,7 @@ class TheRiver(TheTurn):
 		# Sort the turn cards with flop so everything is in descending order
 		river1 = sorted(river1, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
 		river2 = sorted(river2, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
-		return river1, river2
+		return river1, river2, misdetected_river
 
 
 # x = TheFlop()

@@ -127,7 +127,6 @@ def run_this_on_the_turn_app_dot_py(action_on_flop, extra_information, my_hand_r
 	if not action_on_turn:
 		print('action_on_turn is None when it should not be and I cannot see how it is here')
 		breakpoint()
-
 	click_fold_call_bet(action_on_turn)
 	extra_information['my_on_turn_action'] = action_on_turn
 	return action_on_turn, extra_information
@@ -165,11 +164,11 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed):
 	my_hand_rating_on_board1, my_hand_rating_on_board2 = None, None
 	flop_turn_river_cards_board_1, flop_turn_river_cards_board_2 = None, None
 	details_about_current_boards = None
+	misdetected_board = False
 
 	street_we_are_on = ftr.determine_on_what_street()
 	streets_completed[street_we_are_on] = True
 	print(f'marking street as complete, streets completed looks like: {streets_completed}')
-
 	print(f'Filling in my hand_rating strength on street {street_we_are_on}')
 
 	if street_we_are_on == 'pre_flop_play':
@@ -181,7 +180,7 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed):
 
 	if street_we_are_on == 'on_flop':
 		TF = TheFlop()
-		flop1, flop2 = TF.organise_flop()
+		flop1, flop2, misdetected_board = TF.organise_flop()
 		AMHOF = AnalyseMyHandOnFlop(num_list, suit_list, flop1, flop2)
 		my_hand_rating_on_board1, my_hand_rating_on_board2 = AMHOF.my_hand_ratings_on_both_flops()
 		flop_turn_river_cards_board_1, flop_turn_river_cards_board_2 = flop1, flop2
@@ -193,7 +192,7 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed):
 		details_about_current_boards = AMHOF
 	elif street_we_are_on == 'on_turn':
 		TT = TheTurn()
-		turn1, turn2 = TT.organise_turn()
+		turn1, turn2, misdetected_board = TT.organise_turn()
 		AMHOT = AnalyseMyHandOnTurn(num_list, suit_list, turn1, turn2)
 		my_hand_rating_on_board1, my_hand_rating_on_board2 = AMHOT.my_hand_ratings_on_both_turns()  # holds the maximum hand_rating on turn1 and turn2
 		flop_turn_river_cards_board_1, flop_turn_river_cards_board_2 = turn1, turn2
@@ -205,7 +204,7 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed):
 
 	elif street_we_are_on == 'on_river':
 		TR = TheRiver()
-		river1, river2 = TR.organise_river()
+		river1, river2, misdetected_board = TR.organise_river()
 		print(f'river1 looks like: {river1}')
 		print(f'river2 looks like: {river2}')
 		logger.info(f'river1 looks like: {river1}')
@@ -215,7 +214,7 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed):
 		details_about_current_boards = AMHOR
 
 	return my_hand_rating_on_board1, my_hand_rating_on_board2, flop_turn_river_cards_board_1, \
-		   flop_turn_river_cards_board_2, details_about_current_boards, street_we_are_on, streets_completed
+		   flop_turn_river_cards_board_2, details_about_current_boards, street_we_are_on, streets_completed, misdetected_board
 
 
 def need_to_act_in_the_same_street(streets_completed, street_we_are_on, action, extra_information, my_hand_rating_on_board1,
@@ -305,7 +304,6 @@ def run_new_hand():
 					print(f'current street we are on is: {street_we_are_on}')
 					break
 			print(f'street detected is: {[street_to_num_mapper[street] for street in street_to_num_mapper if streets_completed[street]]}')
-
 		if action == 'FOLD':
 			print('#############FOLDing my hand, and breaking out of current while loop###########')
 			click_fold_call_bet('FOLD')
@@ -314,8 +312,13 @@ def run_new_hand():
 		# Fill in strength of my hand on each street
 		my_hand_rating_on_board1, my_hand_rating_on_board2, flop_turn_river_cards_board_1, \
 		flop_turn_river_cards_board_2, details_about_current_boards, street_we_are_on, \
-		streets_completed = fill_my_hand_rating_on_flop_turn_river(streets_completed)
+		streets_completed, misdetected_board = fill_my_hand_rating_on_flop_turn_river(streets_completed)
 		print(f'finished filling in my hand rating on street: {street_we_are_on}, waiting for my turn to act.')
+		if misdetected_board:
+			print('####################    BOARD WAS MISDETECTED, FOLDING CURRENT HAND    ###########################')
+			print(f'We are on street {ftr.determine_on_what_street()}')
+			click_fold_call_bet('FOLD')
+			break
 
 		while not is_it_my_turn_to_act.is_it_my_turn_to_act():
 			time.sleep(2)
@@ -343,43 +346,61 @@ street_to_num_mapper = {
 }
 
 def generate_print_and_log_static_info():
+	my_position = None
+	num_list = None
+	suit_list = None
+	big_blind = None
+	my_pos_in_current_hand = None
+	static_info_detection_failed = False
 	# generate static information
-	my_position = rfot.take_ss_and_determine_position()
-	num_suit_list_generator = rfot.run_num_list_suit_list(1)  # insert table number - can be 1 to 4
-	num_list = num_suit_list_generator[0]
-	suit_list = num_suit_list_generator[1]
-	big_blind = 0.6
-	# big_blind = rfot.determine_table_blinds()  # it's hard coded to 0.6 because blinds coordinates is different or bomb pot and non bomb pot
-	print(f'my_position:{my_position}')
-	print(f'num_list:{num_list}')
-	print(f'suit_list:{suit_list}')
-	print(f'big_blind:{big_blind}')
-	logger.info(f"my_position is: {my_position}")
-	logger.info(f"num_list is: {num_list}")
-	logger.info(f"suit_list is: {suit_list}")
-	logger.info(f"big_blind is: {big_blind}")
-	# my_position_seen used to determine pre_flop edge case - see above for more details
-	my_pos_in_current_hand = my_position
+	try:
+		my_position = rfot.take_ss_and_determine_position()
+		num_suit_list_generator = rfot.run_num_list_suit_list(1)  # insert table number - can be 1 to 4
+		num_list = num_suit_list_generator[0]
+		suit_list = num_suit_list_generator[1]
+		big_blind = 1
+		# big_blind = rfot.determine_table_blinds()  # it's hard coded to 0.6 because blinds coordinates is different or bomb pot and non bomb pot
+		print(f'my_position:{my_position}')
+		print(f'num_list:{num_list}')
+		print(f'suit_list:{suit_list}')
+		print(f'big_blind:{big_blind}')
+		logger.info(f"my_position is: {my_position}")
+		logger.info(f"num_list is: {num_list}")
+		logger.info(f"suit_list is: {suit_list}")
+		logger.info(f"big_blind is: {big_blind}")
+		# my_position_seen used to determine pre_flop edge case - see above for more details
+		my_pos_in_current_hand = my_position
+	except:
+		print('##############ALERT##############')
+		print('SOMETHING BROKE IN generate_print_log_static_info function while generating static info')
+		print('FOLDING current hand and moving onto next one')
+		static_info_detection_failed = True
 
-	return my_position, num_list, suit_list, big_blind, my_pos_in_current_hand
+	return my_position, num_list, suit_list, big_blind, my_pos_in_current_hand, static_info_detection_failed
 
 
 while True:
 	if check_if_my_cards_are_live():
 		print('#################### NOW STARTING A NEW HAND ###############')
-		my_position, num_list, suit_list, big_blind, my_pos_in_current_hand = generate_print_and_log_static_info()
-		if ftr.determine_on_what_street() in ('pre_flop_play', 'on_flop'):  # on_flop in case it is bomb pot
-			run_new_hand()
+		my_position, num_list, suit_list, big_blind, my_pos_in_current_hand, static_info_detection_failed = generate_print_and_log_static_info()
+
+		# if any of static info misdetected, we move to next hand automatically
+		if static_info_detection_failed:
+			print('##############ALERT##############')
+			print('static info generation MISDETECTED, folding current hand')
+			click_fold_call_bet('FOLD')  # Folding current hand to move to next hand
 		else:
-			print('Looks like we started running bot on turn or river, folding and moving to next hand')
-			while ftr.determine_on_what_street() not in ('pre_flop_play', 'on_flop'):
-				time.sleep(2)
-				if is_it_my_turn_to_act.is_it_my_turn_to_act():
-					click_fold_call_bet('FOLD')  # Folding current hand to move to next hand
+			if ftr.determine_on_what_street() in ('pre_flop_play', 'on_flop'):  # on_flop in case it is bomb pot
+				run_new_hand()
+			else:
+				print('Looks like we started running bot on turn or river, folding and moving to next hand')
+				while ftr.determine_on_what_street() not in ('pre_flop_play', 'on_flop'):
+					time.sleep(2)
+					if is_it_my_turn_to_act.is_it_my_turn_to_act():
+						click_fold_call_bet('FOLD')  # Folding current hand to move to next hand
 	else:
 		# print('sleeping for 2 second, my hand is not live')
 		time.sleep(2)
-
 
 
 # BELOW IS TO HELP TRACK TIMING OF FUNCTIONS

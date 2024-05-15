@@ -36,24 +36,24 @@ def click_fold_call_bet(action):
 
 	if action == 'FOLD': 
 		pyautogui.moveTo(320, 815)
-		pyautogui.click(x=320, y=815, clicks=2, interval=0.5)
+		pyautogui.click(x=320, y=815, clicks=2, interval=1)
 		# Sometimes, we need to click an additional 'yes'/'confirm'
-		pyautogui.click(x=593, y=591, clicks=2, interval=0.5)
+		pyautogui.click(x=593, y=591, clicks=2, interval=1)
 
 	elif action == 'CALL': 
 		pyautogui.moveTo(495, 815)
-		pyautogui.click(x=495, y=815, clicks=2, interval=0.5)
+		pyautogui.click(x=495, y=815, clicks=2, interval=1)
 
 	elif action == 'BET': 
 		pyautogui.moveTo(635, 815)
-		pyautogui.click(x=635, y=815, clicks=2, interval=0.5)
+		pyautogui.click(x=635, y=815, clicks=2, interval=1)
 		pyautogui.moveTo(535, 815)  # move to the POT button
-		pyautogui.click(x=535, y=815, clicks=2, interval=0.5)
+		pyautogui.click(x=535, y=815, clicks=2, interval=1)
 		pyautogui.moveTo(635, 815)
-		pyautogui.click(x=635, y=815, clicks=2, interval=0.5)
+		pyautogui.click(x=635, y=815, clicks=2, interval=1)
 
 	else: 
 		print(f'the action is {action}; BET, CALL or FOLD was not detected for some reason')
 		breakpoint()
 
-# print(click_fold_call_bet('BET'))
+print(click_fold_call_bet('BET'))
