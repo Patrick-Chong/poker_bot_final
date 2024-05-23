@@ -72,16 +72,16 @@ def run_this_on_the_flop_app_dot_py(action, extra_information, my_hand_rating_on
 	guy_to_right_bet_size = PSABM.scan_call_button_to_see_bet_amount(pot_size)
 	if guy_to_right_bet_size:
 		print(f'######DETECTED A BET ON FLOP, guy_to_right_bet_size looks like: {guy_to_right_bet_size}#######')
-	how_much_can_i_bet_or_raise_to = PSABM.how_much_can_i_raise_to(guy_to_right_bet_size, pot_size)
+	# how_much_can_i_bet_or_raise_to = PSABM.how_much_can_i_raise_to(guy_to_right_bet_size, pot_size)  # FOR CHECK RAISING - COMMENT OUT FOR NOW
 	# possible_exploit_f = possible_exploit(guy_to_right_bet_size, stack_tracker, my_position, positions_of_players_to_act_ahead_of_me, flop_turn_river_cards_board_1,
 	# 									flop_turn_river_cards_board_2, my_hand_rating_on_flop1, my_hand_rating_on_flop2, 'on_flop', pot_size, num_list, details_about_current_boards)
 	possible_exploit_f = 'not exploiting for now - get bot to run 100% perfectly first'
 	print(f'pot_size on_flop is: {pot_size}')
 	print(f'guy_to_right_bet_size on_flop is: {guy_to_right_bet_size}')
-	print(f'how_much_can_i_bet_or_raise_to on_flop is: {how_much_can_i_bet_or_raise_to}')
+	# print(f'how_much_can_i_bet_or_raise_to on_flop is: {how_much_can_i_bet_or_raise_to}')
 	logger.info(f'pot_size on_flop is: {pot_size}')
 	logger.info(f'guy_to_right_bet_size on_flop is: {guy_to_right_bet_size}')
-	logger.info(f'how_much_can_i_bet_or_raise_to on_flop is: {how_much_can_i_bet_or_raise_to}')
+	# logger.info(f'how_much_can_i_bet_or_raise_to on_flop is: {how_much_can_i_bet_or_raise_to}')
 
 
 	AFD = AnalyseFlopDecision(guy_to_right_bet_size, pot_size,
@@ -101,26 +101,19 @@ def run_this_on_the_turn_app_dot_py(action_on_flop, extra_information, my_hand_r
 	PSABM = PotSizeAndActionBehindMe(my_position)
 	pot_size = PSABM.pot_size()
 	guy_to_right_bet_size = PSABM.scan_call_button_to_see_bet_amount(pot_size)
-	how_much_can_i_bet_or_raise_to = PSABM.how_much_can_i_raise_to(guy_to_right_bet_size, pot_size)
+	# how_much_can_i_bet_or_raise_to = PSABM.how_much_can_i_raise_to(guy_to_right_bet_size, pot_size)  # FOR CHECK RAISING, COMMENTING OUT FOR NOW
 	print(f'pot_size on_turn is: {pot_size}')
 	print(f'guy_to_right_bet_size on_turn is: {guy_to_right_bet_size}')
-	print(f'how_much_can_i_bet_or_raise_to on_turn is: {how_much_can_i_bet_or_raise_to}')
+	# print(f'how_much_can_i_bet_or_raise_to on_turn is: {how_much_can_i_bet_or_raise_to}')
 	logger.info(f'pot_size on_turn is: {pot_size}')
 	logger.info(f'guy_to_right_bet_size on_turn is: {guy_to_right_bet_size}')
-	logger.info(f'how_much_can_i_bet_or_raise_to on_turn is: {how_much_can_i_bet_or_raise_to}')
+	# logger.info(f'how_much_can_i_bet_or_raise_to on_turn is: {how_much_can_i_bet_or_raise_to}')
 
 	ATD = AnalyseTurnDecision(guy_to_right_bet_size,pot_size,
                               my_position, num_list, suit_list, big_blind)
 
-	# Do not remove below lines, this covers the scenario, where it was bet or raised after I acted, so we need
-	# to go into my hand analysis again, and so I set my action (action_on_turn) to None and re-analyse my hand given the action
-	action_on_turn = None
-	if ftr.determine_on_what_street() == 'on_turn':
-		action_on_turn = ATD.analyse_action_on_turn(my_hand_rating_on_turn1, my_hand_rating_on_turn2, extra_information)
+	action_on_turn = ATD.analyse_action_on_turn(my_hand_rating_on_turn1, my_hand_rating_on_turn2, extra_information)
 
-	if not action_on_turn:
-		print('action_on_turn is None when it should not be and I cannot see how it is here')
-		breakpoint()
 	click_fold_call_bet(action_on_turn)
 	extra_information['my_on_turn_action'] = action_on_turn
 	return action_on_turn, extra_information
@@ -128,23 +121,20 @@ def run_this_on_the_turn_app_dot_py(action_on_flop, extra_information, my_hand_r
 
 def run_this_on_the_river_app_dot_py(action_on_turn, extra_information, river1, river2):
 
-
 	PSABM = PotSizeAndActionBehindMe(my_position)
 	pot_size = PSABM.pot_size()
 	guy_to_right_bet_size = PSABM.scan_call_button_to_see_bet_amount(pot_size)
-	how_much_can_i_bet_or_raise_to = PSABM.how_much_can_i_raise_to(guy_to_right_bet_size, pot_size)
+	# how_much_can_i_bet_or_raise_to = PSABM.how_much_can_i_raise_to(guy_to_right_bet_size, pot_size)  # FOR CHECK RAISING - COMMENTING OUT FOR NOW
 	print(f'pot_size on_river is: {pot_size}')
 	print(f'guy_to_right_bet_size on_river is: {guy_to_right_bet_size}')
-	print(f'how_much_can_i_bet_or_raise_to on_river is: {how_much_can_i_bet_or_raise_to}')
+	# print(f'how_much_can_i_bet_or_raise_to on_river is: {how_much_can_i_bet_or_raise_to}')
 	logger.info(f'pot_size on_river is: {pot_size}')
 	logger.info(f'guy_to_right_bet_size on_river is: {guy_to_right_bet_size}')
-	logger.info(f'how_much_can_i_bet_or_raise_to on_river is: {how_much_can_i_bet_or_raise_to}')
+	# logger.info(f'how_much_can_i_bet_or_raise_to on_river is: {how_much_can_i_bet_or_raise_to}')
 
 	ARD = AnalyseRiverDecision(guy_to_right_bet_size, pot_size, num_list, suit_list, river1, river2)
 
-	action_on_river = None
-	if ftr.determine_on_what_street() == 'on_river':
-		action_on_river = ARD.analyse_my_hand_against_river(action_on_turn, extra_information)
+	action_on_river = ARD.analyse_my_hand_against_river(action_on_turn, extra_information)
 	click_fold_call_bet(action_on_river)
 	extra_information['my_on_river_action'] = action_on_river
 	return action_on_river, extra_information
@@ -162,7 +152,6 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed):
 
 	street_we_are_on = ftr.determine_on_what_street()
 	streets_completed[street_we_are_on] = True
-	print(f'marking street as complete, streets completed looks like: {streets_completed}')
 	print(f'Filling in my hand_rating strength on street {street_we_are_on}')
 
 	if street_we_are_on == 'pre_flop_play':
@@ -185,15 +174,10 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed):
 
 		details_about_current_boards = AMHOF
 	elif street_we_are_on == 'on_turn':
-		print('debug1')
 		TT = TheTurn()
-		print('debug2')
 		turn1, turn2, misdetected_board = TT.organise_turn()
-		print('debug3')
 		AMHOT = AnalyseMyHandOnTurn(num_list, suit_list, turn1, turn2)
-		print('debug4')
 		my_hand_rating_on_board1, my_hand_rating_on_board2 = AMHOT.my_hand_ratings_on_both_turns()  # holds the maximum hand_rating on turn1 and turn2
-		print('debug5')
 		flop_turn_river_cards_board_1, flop_turn_river_cards_board_2 = turn1, turn2
 		print(f'turn1 looks like: {flop_turn_river_cards_board_1}')
 		print(f'turn2 looks like: {flop_turn_river_cards_board_2}')
@@ -225,6 +209,7 @@ def need_to_act_in_the_same_street(streets_completed, street_we_are_on, action, 
 	that I have already acted on before.
 	"""
 	latest_street = max(street_to_num_mapper[street] for street in streets_completed if streets_completed[street])
+	print(f'The latest street is {latest_street}') # just for testing - this print line once I know it works as expected
 	while streets_completed[street_we_are_on]:
 		if is_it_my_turn_to_act.is_it_my_turn_to_act():
 			street_we_are_on = ftr.determine_on_what_street()

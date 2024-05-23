@@ -408,7 +408,7 @@ class TheRiver(TheTurn):
 		"""
 		river1_card, river2_card, misdetected_river = None, None, False
 		try:
-			river1_card, river2_card, misdetected_board = self.detect_river_nums_and_suit()
+			river1_card, river2_card = self.detect_river_nums_and_suit()
 		except:
 			misdetected_river = True
 			print('############    ALERT    ###############')
