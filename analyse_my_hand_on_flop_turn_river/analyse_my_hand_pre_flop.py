@@ -859,10 +859,9 @@ def scan_call_button_to_see_bet_amount():
 
 class RunPreFlop(PreFlopHandCombinations):
 
-    def __init__(self, my_position, num_list, suit_list, big_blind, stack_tracker):
+    def __init__(self, my_position, num_list, suit_list, big_blind):
         PreFlopHandCombinations.__init__(self, my_position, num_list, suit_list)
         self.big_blind = big_blind
-        self.stack_tracker = stack_tracker
         self.pre_flop_bet_amount = scan_call_button_to_see_bet_amount()
 
     def limped_or_3_bet_to_me_pre_flop(self):
@@ -874,8 +873,6 @@ class RunPreFlop(PreFlopHandCombinations):
         Then there is a running 'pot' amount, and it includes the bet I am facing.
         So if you subtract the amount I need to call from the running bet, you get a good idea of whether it's been
         bet, 3-bet or more.
-
-        Because before when I just
         """
         if self.pre_flop_bet_amount <= self.big_blind:
             return 'limped'
@@ -887,10 +884,6 @@ class RunPreFlop(PreFlopHandCombinations):
             return 'four_bet'
 
     def action_pre_flop(self, limped_or_3_bet_to_me_pre_flop, does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play):
-        """
-        STRATEGY:
-
-        """
         premium_positions = (5, 6)
         # 1) Very strong hand detected; double_suited_aces all_six_cards_10_or_higher
         # Bet/raise regardless of action or position
@@ -898,9 +891,10 @@ class RunPreFlop(PreFlopHandCombinations):
             print('I have double suited aces pre_flop!!!! ')
             return 'BET'
 
-        # to test flow I'm going to allow pre_flop hands to go thorugh
-        if limped_or_3_bet_to_me_pre_flop == 'limped':
-            print('it was limped to me pre_flop, calling to test flop of code')
+        # TESTING FLOWWWW I'm going to allow pre_flop hands to go thorugh
+        # when running real thing remove this
+        if limped_or_3_bet_to_me_pre_flop in ('limped', 'bet'):
+            print('it was limped to me pre_flop, calling to test flop of code, in analse_my_hand_pre_flop.py')
             return 'CALL'
 
         # 2) 5k strat hands
@@ -913,13 +907,11 @@ class RunPreFlop(PreFlopHandCombinations):
             elif limped_or_3_bet_to_me_pre_flop == 'three_bet':
                 return 'CALL'
             elif limped_or_3_bet_to_me_pre_flop == 'four_bet':
-                # NEED TO CHANGE THIS IF I AM PLAYING AT HIGHER TABLE - ASSUMING I'M PLAYING AT 0.3/0.6
-                # I am hard coding bet amount, which will need to change if I play other stakes.
-                if self.stack_tracker[self.my_position] > 40:
-                    return 'FOLD'
-                else:
-                    # If we are here it means 1/3 of my stack is already in the pot (i.e. 20) so just call off.
-                    return 'CALL'
+                # FOLDING TO FOUR BET, BUT MAYBE I SHOULDN'T?
+                # FOR NOW MY STRAT IS MORE HEAVILY FOCUSED ON POST FLOP EQUITY PLAY
+                # PUTTING TOO MUCH MONEY IN PRE_FLOP IS JUST GAMBLING, AS IT'S 50/50
+                return 'FOLD'
+
 
         # 3) Extra hands; I saw pros like Vidi play and after some thought it makes sense to play
         # especially because it can hit the nuts on the flop or turn 'easily' on the right board
@@ -948,14 +940,8 @@ class RunPreFlop(PreFlopHandCombinations):
         extra_information['three_bet_pre_flop'] = True if limped_or_3_bet_to_me_pre_flop == 'three_bet' else False
         print('three bet pre_flop') if extra_information.get('three_bet_pre_flop') else print('not three bet pre_flop')
         if self.pre_flop_bet_amount == 0 and action == 'FOLD':
-            # EDGE CASE: everyone has checked and I am big blind
+            # EDGE CASE: everyone checked to me, and I am big blind
             action = 'CALL'
-        # JUST FOR TESTING FLOW OF CODE:, REMOVE AFTER
-        if limped_or_3_bet_to_me_pre_flop in ('limped', 'bet'):
-            print('it was limped or bet to me pre_flop, so I am calling to test flow regardless of strength of my hand')
-            action = 'CALL'
-        else:
-            action = 'FOLD'
 
         return action, extra_information
 

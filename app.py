@@ -1,6 +1,4 @@
 from all_the_steps_with_coordinates.step_2_my_hand.is_my_hand_folded import check_if_my_cards_are_live
-from all_the_steps_with_coordinates.step_3_stack_sizes.my_stack import get_stack_sizes
-from all_the_steps_with_coordinates.step_6_number_of_players_in_pot.num_of_players_in_pot import PlayersLeftInPot
 from all_the_steps_with_coordinates.step_4_flop_turn_river.flop_turn_river import FlopTurnRiver
 from all_the_steps_with_coordinates.step_5_how_muchbet_and_in_pot.pot_size_and_action_behind import PotSizeAndActionBehindMe
 from all_the_steps_with_coordinates.step_7_detect_whos_turn_to_act.whos_turn_to_act import IsItMyTurnToAct
@@ -14,7 +12,6 @@ from get_static_info_pre_flop import RunFirstOneTime
 from flop_turn_river_cards import TheFlop, TheTurn, TheRiver
 
 ftr = FlopTurnRiver()
-plip = PlayersLeftInPot()
 rfot = RunFirstOneTime()
 is_it_my_turn_to_act = IsItMyTurnToAct()
 import time
@@ -60,12 +57,8 @@ def go_to_the_right_street(action, street_we_are_on, extra_information, my_hand_
 
 
 def run_this_on_pre_flop_app_dot_py(does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play):
-	plip = PlayersLeftInPot()
-	fold_tracker = plip.detect_if_cards_in_hand(my_position)
-	stack_tracker = get_stack_sizes(my_position, fold_tracker)  # Set stack to 0 if someone folded; make this the universal way to check
-	RPF = RunPreFlop(my_position, num_list, suit_list, big_blind, stack_tracker)
+	RPF = RunPreFlop(my_position, num_list, suit_list, big_blind)
 	action_pre_flop, extra_information = RPF.pre_flop_action(does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play)
-	action_pre_flop = 'BET'
 	click_fold_call_bet(action_pre_flop)
 	extra_information['my_pre_flop_action'] = action_pre_flop
 	return action_pre_flop, extra_information
