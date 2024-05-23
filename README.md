@@ -3,7 +3,7 @@
 
 STRATEGY PLO6 BOT WILL FOLLOW
 
-1) PRE_FLOP: Strong hands only; 5k strat summar
+1) PRE_FLOP: Strong hands only; 5k strat summary
 
 Combos (from screenshots directly): 
     - 4 High running cards (one gap max) + double suited to AK 
