@@ -228,9 +228,10 @@ def need_to_act_in_the_same_street(streets_completed, street_we_are_on, action, 
 	"""
 	This function covers the case where we are in the same street twice or more, and only
 	moves on to the next street once the current one is complete.
-	This can happen if people behind me bet or raise, and it is my turn agian to act on the same street
+	This can happen if people behind me bet or raise, and it is my turn again to act on the same street
 	that I have already acted on before.
 	"""
+	latest_street = max(street_to_num_mapper[street] for street in streets_completed if streets_completed[street])
 	while streets_completed[street_we_are_on]:
 		if is_it_my_turn_to_act.is_it_my_turn_to_act():
 			street_we_are_on = ftr.determine_on_what_street()
@@ -252,6 +253,11 @@ def need_to_act_in_the_same_street(streets_completed, street_we_are_on, action, 
 		if not streets_completed[street_we_are_on]:
 			print(f'new street detected, breaking out of current street, streets_completed looks like: {streets_completed}')
 			break
+		if street_to_num_mapper[street_we_are_on] < latest_street:
+			# we are in a previous street, i.e. new hand, so break
+			# therefore return FOLD so we move onto the next hand!
+			return 'FOLD'
+
 	return action
 
 
@@ -286,10 +292,10 @@ def run_new_hand():
 		# We move from one street to the next inside this while loop and do not break out of it
 		action = None
 		street_we_are_on = ftr.determine_on_what_street()
+		latest_street = max(street_to_num_mapper[street] for street in streets_completed if streets_completed[street])
 
-		# we have acted in current street before, and may need to act again
-		if streets_completed[street_we_are_on]:
-			while streets_completed[street_we_are_on]:
+		if streets_completed[street_we_are_on]:  # we have acted in current street before, and may need to act again
+			while streets_completed[street_we_are_on]:  # remain in this loop as long as we are on current street, but break if new street or previous street
 				if is_it_my_turn_to_act.is_it_my_turn_to_act() and streets_completed[street_we_are_on]:
 					if street_we_are_on == 'pre_flop' and check_pre_flop_edge_case():
 						break
@@ -300,18 +306,21 @@ def run_new_hand():
 
 				street_we_are_on = ftr.determine_on_what_street()
 				if not streets_completed[street_we_are_on]:
+					# we have reached a later street
 					break
+				if street_to_num_mapper[street_we_are_on] < latest_street:
+					# we are in a previous street, i.e. new hand, so break
+					break
+
 			# need to check if we are in a previous street to the latest one seen.
 			# If so, it means we are in a new hand so break out of main while loop.
-			# We should also not be on a street that has been seen! - because if we are
-			# we should have been in the above while loop
 			street_we_are_on = ftr.determine_on_what_street()
-			if [street_to_num_mapper[street] for street in street_to_num_mapper if streets_completed[street]]:
-				if street_to_num_mapper[street_we_are_on] <= max([street_to_num_mapper[street] for street in street_to_num_mapper if streets_completed[street]]):
-					print(f'seen street, streets_completed looks like: {streets_completed}')
-					print(f'current street we are on is: {street_we_are_on}')
-					break
-			print(f'street detected is: {[street_to_num_mapper[street] for street in street_to_num_mapper if streets_completed[street]]}')
+			if street_to_num_mapper[street_we_are_on] < latest_street:
+				# we are in a previous street, i.e. new hand, so break
+				print(f'seen street, streets_completed looks like: {streets_completed}')
+				print(f'current street we are on is: {street_we_are_on}')
+				break
+
 		if action == 'FOLD':
 			print('#############FOLDing my hand, and breaking out of current while loop###########')
 			click_fold_call_bet('FOLD')
@@ -399,7 +408,7 @@ while True:
 			click_fold_call_bet('FOLD')  # Folding current hand to move to next hand
 		else:
 			if ftr.determine_on_what_street() in ('pre_flop_play', 'on_flop'):  # on_flop in case it is bomb pot
-				run_new_hand()
+				run_new_hand()  # ENTRY POINT!!!!
 			else:
 				print('Looks like we started running bot on turn or river, folding and moving to next hand')
 				while ftr.determine_on_what_street() not in ('pre_flop_play', 'on_flop'):
@@ -407,7 +416,6 @@ while True:
 					if is_it_my_turn_to_act.is_it_my_turn_to_act():
 						click_fold_call_bet('FOLD')  # Folding current hand to move to next hand
 	else:
-		# print('sleeping for 2 second, my hand is not live')
 		time.sleep(2)
 
 
