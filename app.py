@@ -53,9 +53,9 @@ def go_to_the_right_street(action, street_we_are_on, extra_information, my_hand_
 		action, extra_information = run_this_on_the_river_app_dot_py(action, extra_information, my_hand_rating_on_board1, my_hand_rating_on_board2)
 
 	print(f'my action on {street_we_are_on} is {action}')
-	if street_we_are_on in ('pre_flop_play', 'on_flop, on_turn'):
-		print(f'My hand_rating on board1 is: {my_hand_rating_on_board1}, \n'
-			  f'My hand_rating on board2 is: {my_hand_rating_on_board2}')
+	if street_we_are_on in ('on_flop, on_turn'):
+		print(f'My hand_rating on {street_we_are_on}_1 is: {my_hand_rating_on_board1}, \n'
+			  f'My hand_rating on {street_we_are_on}_2 is: {my_hand_rating_on_board2}')
 	return action, extra_information
 
 
@@ -65,6 +65,7 @@ def run_this_on_pre_flop_app_dot_py(does_my_hand_meet_5k_strat, extra_pre_flop_h
 	stack_tracker = get_stack_sizes(my_position, fold_tracker)  # Set stack to 0 if someone folded; make this the universal way to check
 	RPF = RunPreFlop(my_position, num_list, suit_list, big_blind, stack_tracker)
 	action_pre_flop, extra_information = RPF.pre_flop_action(does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play)
+	action_pre_flop = 'BET'
 	click_fold_call_bet(action_pre_flop)
 	extra_information['my_pre_flop_action'] = action_pre_flop
 	return action_pre_flop, extra_information
@@ -95,7 +96,7 @@ def run_this_on_the_flop_app_dot_py(action, extra_information, my_hand_rating_on
 	# if possible_exploit_f:
 	# 	action_on_flop = 'BET'
 	# else:
-	action_on_flop, extra_information = AFD.analyse_action_on_flop(my_hand_rating_on_flop1, my_hand_rating_on_flop2, possible_exploit_f, action, extra_information)
+	action_on_flop = AFD.analyse_action_on_flop(my_hand_rating_on_flop1, my_hand_rating_on_flop2, possible_exploit_f, action, extra_information)
 	click_fold_call_bet(action_on_flop)
 	extra_information['my_on_flop_action'] = action_on_flop
 	return action_on_flop, extra_information
@@ -191,10 +192,15 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed):
 
 		details_about_current_boards = AMHOF
 	elif street_we_are_on == 'on_turn':
+		print('debug1')
 		TT = TheTurn()
+		print('debug2')
 		turn1, turn2, misdetected_board = TT.organise_turn()
+		print('debug3')
 		AMHOT = AnalyseMyHandOnTurn(num_list, suit_list, turn1, turn2)
+		print('debug4')
 		my_hand_rating_on_board1, my_hand_rating_on_board2 = AMHOT.my_hand_ratings_on_both_turns()  # holds the maximum hand_rating on turn1 and turn2
+		print('debug5')
 		flop_turn_river_cards_board_1, flop_turn_river_cards_board_2 = turn1, turn2
 		print(f'turn1 looks like: {flop_turn_river_cards_board_1}')
 		print(f'turn2 looks like: {flop_turn_river_cards_board_2}')
@@ -289,6 +295,8 @@ def run_new_hand():
 						break
 					action = need_to_act_in_the_same_street(streets_completed, street_we_are_on, action, extra_information, my_hand_rating_on_board1,
 								  my_hand_rating_on_board2, flop_turn_river_cards_board_1, flop_turn_river_cards_board_2, details_about_current_boards)
+					if action == 'FOLD':
+						break
 
 				street_we_are_on = ftr.determine_on_what_street()
 				if not streets_completed[street_we_are_on]:
@@ -358,7 +366,7 @@ def generate_print_and_log_static_info():
 		num_suit_list_generator = rfot.run_num_list_suit_list(1)  # insert table number - can be 1 to 4
 		num_list = num_suit_list_generator[0]
 		suit_list = num_suit_list_generator[1]
-		big_blind = 1
+		big_blind = 0.6
 		# big_blind = rfot.determine_table_blinds()  # it's hard coded to 0.6 because blinds coordinates is different or bomb pot and non bomb pot
 		print(f'my_position:{my_position}')
 		print(f'num_list:{num_list}')

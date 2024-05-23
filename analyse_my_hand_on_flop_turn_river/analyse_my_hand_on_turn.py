@@ -79,7 +79,6 @@ class AnalyseTurnDecision:
         - Nut flush draw only 5
         - Wrap draw only 5
         """
-
         # STRATEGY FOR MY PLAY:
         # For now I'll ignore SPR for check raising. When I record my plays; much easier to identify where I can go for check raises;
         if hand_rating_on_turn1 == 7 or hand_rating_on_turn2 == 7:
@@ -94,6 +93,7 @@ class AnalyseTurnDecision:
             else:
                 # Consider SPR here? What if guy is going call in, still call? I think so.
                 return 'CALL'
+
 
         if not self.guy_to_right_bet_size:
             print('My hand not strong enough on turn but no one bet, so checking')
@@ -355,8 +355,6 @@ class AnalyseMyHandOnTurn:
 
         return two_card_straight_flush_combis_on_turn
 
-
-
     def flush_completed_on_turn(self):
         """
         This function will return:
@@ -386,7 +384,7 @@ class AnalyseMyHandOnTurn:
                     nut_flush_suit_turn1 = suit
             # Look for the nut flush nums - check on other board, as it could be there
             potential_nut_flush_nums_turn1 = 14
-            while potential_nut_flush_nums_turn1 >= 2:
+            for _ in range(14):
                 if [potential_nut_flush_nums_turn1, nut_flush_suit_turn1] not in self.turn1 and \
                    [potential_nut_flush_nums_turn1, nut_flush_suit_turn1] not in self.turn2:
                     nut_flush_nums_turn1 = potential_nut_flush_nums_turn1
@@ -400,7 +398,7 @@ class AnalyseMyHandOnTurn:
                     nut_flush_suit_turn2 = suit
             # Look for the nut flush nums - check on other board, as it could be there
             potential_nut_flush_nums_turn2 = 14
-            while potential_nut_flush_nums_turn2 >= 2:
+            for _ in range(14):
                 if [potential_nut_flush_nums_turn2, nut_flush_suit_turn2] not in self.turn1 and \
                    [potential_nut_flush_nums_turn2, nut_flush_suit_turn2] not in self.turn2:
                     nut_flush_nums_turn2 = potential_nut_flush_nums_turn2
@@ -487,7 +485,7 @@ class AnalyseMyHandOnTurn:
 
     def any_flush_draw_on_turn(self):
         """
-        This function will return:
+        This function will return two things;:
         1) If there is a flush draw available on the turn
         2) [The nut flush draw num, The nut flush draw suit]
         N.B. 2) is a list of nut flush num,suit ; because there could be up to two flush draws on the turn!
@@ -507,17 +505,18 @@ class AnalyseMyHandOnTurn:
         list_of_nut_flush_draw_num_suit_on_turn1 = []
         list_of_nut_flush_draw_num_suit_on_turn2 = []
 
-        # Collect all the flush_draw_suits (can be at most 2)
+        # Collect all the flush draw suits (can be at most 2)
         list_of_flush_draw_suit_turn1 = []  # can be at most two items in this list
         for suit in suit_counter_turn1:
-            if suit_counter_turn1.get(suit) == 2:
+            if suit_counter_turn1.get(suit) == 2:  # needs to have a count of 2 of a cetain suit to be a flush draw
                 list_of_flush_draw_suit_turn1.append(suit)
         if list_of_flush_draw_suit_turn1:
             for suit in list_of_flush_draw_suit_turn1:
                 nut_flush_suit_turn1 = suit
                 # look for nut flush nums
                 potential_nut_flush_nums = 14
-                while potential_nut_flush_nums >= 2:
+                for _ in range(14):
+                    # looking for the nut flush nums
                     if [potential_nut_flush_nums, nut_flush_suit_turn1] not in self.turn1 and \
                        [potential_nut_flush_nums, nut_flush_suit_turn1] not in self.turn2:
                         list_of_nut_flush_draw_num_suit_on_turn1.append([potential_nut_flush_nums, nut_flush_suit_turn1])
@@ -534,7 +533,7 @@ class AnalyseMyHandOnTurn:
                 nut_flush_suit_turn2 = suit
                 # look for nut flush nums
                 potential_nut_flush_nums = 14
-                while potential_nut_flush_nums >= 2:
+                for _ in range(14):
                     if [potential_nut_flush_nums, nut_flush_suit_turn2] not in self.turn1 and \
                        [potential_nut_flush_nums, nut_flush_suit_turn2] not in self.turn2:
                         list_of_nut_flush_draw_num_suit_on_turn2.append([potential_nut_flush_nums, nut_flush_suit_turn2])

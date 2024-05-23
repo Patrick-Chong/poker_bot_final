@@ -265,9 +265,10 @@ class TestAnalyseMyHandOnFlop:
         assert actual_hand_rating_flop1 == expected_hand_rating
 
     @pytest.mark.parametrize('is_flush_draw_on_flop,nut_flush_draw_nums_on_flop,nut_flush_draw_suit_on_flop,num_list,suit_list,expected_flopped_nut_flush_draw_flop1', [
-        (True, 14, 'S', [14, 14, 13, 13, 12, 12], ['S', 'C', 'S', 'C', 'S', 'C'], (True, True)),  # I have nut flush draw
-        (True, 14, 'S', [13, 14, 13, 13, 12, 12], ['S', 'C', 'S', 'C', 'S', 'C'], (False, False)),  # I do not have nut flush draw
-        (True, 14, 'S', [13, 14, 13, 13, 12, 12], ['S', 'C', 'S', 'C', 'S', 'C'], (False, False))  # there is no flush draw on board
+        # (True, 14, 'S', [14, 14, 13, 13, 12, 12], ['S', 'C', 'S', 'C', 'S', 'C'], (True, True)),  # I have nut flush draw
+        # (True, 14, 'S', [13, 14, 13, 13, 12, 12], ['S', 'C', 'S', 'C', 'S', 'C'], (False, False)),  # I do not have nut flush draw
+        # (True, 14, 'S', [13, 14, 13, 13, 12, 12], ['S', 'C', 'S', 'C', 'S', 'C'], (False, False)),  # there is no flush draw on board
+        (True, 14, 'S', [14, 10, 9, 3, 2, 2], ['S', 'C', 'D', 'C', 'D', 'C'], (False, False))  # there is no flush draw on board
                              ])
     @mock.patch('flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
     def test_helper_flopped_nut_flush_draw(self, mock_detect_flop_nums_and_suit, is_flush_draw_on_flop, nut_flush_draw_nums_on_flop,

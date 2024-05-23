@@ -256,6 +256,7 @@ class TheTurn(TheFlop):
 
 	def __init__(self):
 		TheFlop.__init__(self)
+		self.turn1, self.turn2, misdetected_board = self.organise_turn()
 
 	def detect_turn_nums_and_suit(self):
 		"""
@@ -314,7 +315,7 @@ class TheTurn(TheFlop):
 			logger.info(f'misdetected a card on turn1, turn1 looks like: {turn2_num}, saving turn2_num image to misdetected_cards')
 			os.rename(f"{sys.path[0]}/photo_dump/ss_of_turn2.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards')
 			raise Exception()  # Raising Exception so higher up we fold our current hand
-
+		breakpoint()
 		return turn1_card, turn2_card
 
 	def organise_turn(self):
@@ -324,13 +325,12 @@ class TheTurn(TheFlop):
 		"""
 		turn1_card, turn2_card, misdetected_turn = None, None, False
 		try:
-			TT = TheTurn()
-			turn1_card, turn2_card = TT.detect_turn_nums_and_suit()
+			turn1_card, turn2_card = self.detect_turn_nums_and_suit()
 		except:
 			misdetected_turn = True
 			print('############    ALERT    ###############')
 			print(f'One of the TURN was misdetected, turn1_card looks like: {turn1_card}, turn2_card looks like: {turn1_card}')
-
+		breakpoint()
 		turn1 = self.flop1 + [turn1_card]
 		turn2 = self.flop2 + [turn2_card]
 
@@ -408,8 +408,7 @@ class TheRiver(TheTurn):
 		"""
 		river1_card, river2_card, misdetected_river = None, None, False
 		try:
-			TR = TheRiver()
-			river1_card, river2_card, misdetected_board = TR.detect_river_nums_and_suit()
+			river1_card, river2_card, misdetected_board = self.detect_river_nums_and_suit()
 		except:
 			misdetected_river = True
 			print('############    ALERT    ###############')

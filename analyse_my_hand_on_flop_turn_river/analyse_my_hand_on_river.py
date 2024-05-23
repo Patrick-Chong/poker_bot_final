@@ -697,7 +697,7 @@ class AnalyseRiverDecision(AnalyseMyHandOnRiver):
                     return 'CALL'
 
         # check/fold - I don't have a strong enough hand
-        if self.guy_to_right_bet_size == 0:
+        if not self.guy_to_right_bet_size:
             return 'CALL'
         else:
             return 'FOLD'

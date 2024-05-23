@@ -692,54 +692,38 @@ class AnalyseFlopDecision:
 
         # rating of 7 one hand and anything on other hand
         if my_hand_rating_on_flop1 == 7 or my_hand_rating_on_flop2 == 7:
-            action = 'BET'
+            return 'BET'
         # rating of 6.75 one hand and 5.5 another
         elif (my_hand_rating_on_flop1 == 6.75 and my_hand_rating_on_flop2 >= 5.5) or \
                 (my_hand_rating_on_flop2 == 6.75 and my_hand_rating_on_flop1 >= 5.5):
-            action = 'BET'
+            return 'BET'
         else:
             # Both rating 6
             if my_hand_rating_on_flop1 == 6 and my_hand_rating_on_flop2 == 6:
-                action = 'BET'
+                return 'BET'
             # if 5.5 one hand and 6 on other
             if (my_hand_rating_on_flop1 == 5.5 or my_hand_rating_on_flop1 == 6) and (my_hand_rating_on_flop2 == 5.5 or my_hand_rating_on_flop2 == 6):
-                pass # COME BACK, BECAUSE I REMOVED self.positions_of_players_to_act_ahead_of_me
-                # if I am last to act
-                # if not self.positions_of_players_to_act_ahead_of_me:
-                #     if self.guy_to_right_bet_size:
-                #         if self.check_bet_three_bet_behind_me == 'bet':
-                #             action = 'CALL'
-                #     else:
-                #         # I am last to act and no one bet, then my hand is strong enough to bet
-                #         action = 'BET'
+                # COME BACK, BECAUSE I REMOVED self.positions_of_players_to_act_ahead_of_me
+                # if the bet is at most 'BET' and not a 'RAISE' or anything bigger
+                if self.check_bet_three_bet_behind_me == 'bet':
+                    return 'CALL'
+                elif not self.guy_to_right_bet_size:
+                    return 'BET'
 
                 # Reminder: ratings of 5 and 6 are NOT hands you want to get it in with on the flop, they consist
                 # of draws and things that you want to see the turn with, so if it is bet into you, you want to
                 # just call, ideally with no one behind. Not because you have a weak hand- well kinda, but moreso
                 # because you want to see what develops as you have potential to hit the nuts on the turn.
-                # else:
-                #     if self.guy_to_right_bet_size:
-                #         if self.check_bet_three_bet_behind_me == 'bet':
-                #             action = 'CALL'
-                #         elif self.check_bet_three_bet_behind_me == 'three_bet':
-                #             # check if I am too shallow to fold
-                #             if my_spr_on_flop <= 1.2:
-                #                 print(f'my spr on flop is less than 1.2, so BET, my SPR is: {my_spr_on_flop}')
-                #                 action = 'BET'  # get it in
-                #             else:
-                #                 action = 'FOLD'
 
         # check folding, my hand not strong enough
-        if not action and not self.guy_to_right_bet_size:
+        if not self.guy_to_right_bet_size:
             print('everyone checked behind me, so I am checking')
             logger.info('everyone checked behind me, so I am checking')
-            action = 'CALL'
-        elif not action and self.guy_to_right_bet_size:
+            return 'CALL'
+        else:
             print('someone bet, my hand is not strong enough to continue')
             logger.info('someone bet, my hand is not strong enough to continue')
-            action = 'FOLD'
-
-        return action, extra_information
+            return 'FOLD'
 
     def check_bet_three_bet(self):
         """
@@ -1167,7 +1151,8 @@ class AnalyseMyHandOnFlop(FlopHelper):
                 if card == self.nut_flush_draw_nums_on_flop1:
                     flop1_nut_flush_draw_nums_index_tracker.append(self.num_list.index(card))
         for index in flop1_nut_flush_draw_nums_index_tracker:
-            if self.suit_list[index] == self.nut_flush_draw_suit_on_flop1:
+            # check if we have the nut flush num/suit in our hand and at least two of those suit cards
+            if self.suit_list[index] == self.nut_flush_draw_suit_on_flop1 and self.suit_list.count(self.nut_flush_draw_suit_on_flop1) >=2:
                 flopped_nut_flush_draw_flop1 = True
 
         if self.is_flush_draw_on_flop2:
@@ -1175,7 +1160,7 @@ class AnalyseMyHandOnFlop(FlopHelper):
                 if card == self.nut_flush_draw_nums_on_flop2:
                     flop2_nut_flush_draw_nums_index_tracker.append(self.num_list.index(card))
         for index in flop2_nut_flush_draw_nums_index_tracker:
-            if self.suit_list[index] == self.nut_flush_draw_suit_on_flop1:
+            if self.suit_list[index] == self.nut_flush_draw_suit_on_flop2 and self.suit_list.count(self.nut_flush_draw_suit_on_flop2) >=2:
                 flopped_nut_flush_draw_flop2 = True
 
         return flopped_nut_flush_draw_flop1, flopped_nut_flush_draw_flop2
@@ -1781,9 +1766,9 @@ class AnalyseMyHandOnFlop(FlopHelper):
 
         # check no flush draw and no flush completed on either flops
         flopped_any_wrap_on_rainbow_board_flop1 = True if flopped_any_wrap_flop1 and not self.is_flush_draw_on_flop1 \
-            and not self.is_flush_completed_on_flop1 else False
+            and not self.is_flush_completed_on_flop1 and not self.AKQJ10_wrap_on_flop1_in_my_hand_on_rainbow_board else False
         flopped_any_wrap_on_rainbow_board_flop2 = True if flopped_any_wrap_flop2 and not self.is_flush_draw_on_flop2 \
-            and not self.is_flush_completed_on_flop2 else False
+            and not self.is_flush_completed_on_flop2 and not self.AKQJ10_wrap_on_flop2_in_my_hand_on_rainbow_board else False
 
         return flopped_any_wrap_on_rainbow_board_flop1, flopped_any_wrap_on_rainbow_board_flop2
 
@@ -1871,10 +1856,12 @@ class AnalyseMyHandOnFlop(FlopHelper):
             straight_or_wrap_draw_on_flop2 = True
 
         # nullify if any of these completed: flush, board pair or straight
-        if self.is_straight_completed_on_flop1 or self.is_board_paired_on_flop1 or self.is_flush_completed_on_flop1:
-            straight_or_wrap_draw_on_flop1 = []
-        if self.is_straight_completed_on_flop2 or self.is_board_paired_on_flop2 or self.is_flush_completed_on_flop2:
-            straight_or_wrap_draw_on_flop2 = []
+        if self.is_straight_completed_on_flop1 or self.is_board_paired_on_flop1 or self.is_flush_completed_on_flop1 or \
+                self.any_wrap_on_rainbow_board_flop1 or self.AKQJ10_wrap_on_flop1_in_my_hand_on_rainbow_board or self.flopped_nut_wrap_on_rainbow_board_flop1:
+            straight_or_wrap_draw_on_flop1 = False
+        if self.is_straight_completed_on_flop2 or self.is_board_paired_on_flop2 or self.is_flush_completed_on_flop2 or \
+                self.any_wrap_on_rainbow_board_flop2 or self.AKQJ10_wrap_on_flop2_in_my_hand_on_rainbow_board or self.flopped_nut_wrap_on_rainbow_board_flop2:
+            straight_or_wrap_draw_on_flop2 = False
 
         return straight_or_wrap_draw_on_flop1, straight_or_wrap_draw_on_flop2
 
