@@ -204,6 +204,7 @@ class TestAnalyseMyHandOnTurn:
         (([[10, 'S'], [7, 'C'], [5, 'C'], [5, 'S']], [[10, 'S'], [7, 'C'], [5, 'C'], [5, 'S']]), [10, 7, 5, 3, 2, 2], False, 6.5),
         (([[10, 'S'], [7, 'C'], [5, 'C'], [5, 'S']], [[10, 'S'], [7, 'C'], [5, 'C'], [5, 'S']]), [8, 7, 5, 3, 2, 2], False, 5),
         (([[7, 'S'], [7, 'C'], [4, 'C'], [4, 'S']], [[7, 'S'], [7, 'C'], [4, 'C'], [4, 'S']]), [14, 4, 4, 3, 3, 2], True, 7), # bot
+        (([[7, 'S'], [7, 'C'], [3, 'C'], [2, 'S']], [[7, 'S'], [7, 'C'], [3, 'C'], [2, 'S']]), [14, 13, 12, 11, 10, 7], True, 5), # bot, adding trips to rating
     ])
     def test_is_board_paired_on_turn(self, turns, num_list, did_board_pair_on_turn, my_hand_rating):
         amhot = AnalyseMyHandOnTurn(num_list, suit_list, turns[0], turns[1])

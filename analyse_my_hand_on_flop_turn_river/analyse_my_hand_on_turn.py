@@ -739,6 +739,9 @@ class AnalyseMyHandOnTurn:
                         # Check if I have quads, i.e. 4 4 in this case
                         if self.num_list.count(turn_nums[one_of_two_turns][2]) == 2:
                             hand_ratings_turns[one_of_two_turns]['board_paired'] = 7
+                    # trips
+                    elif turn_nums[one_of_two_turns][1] in self.num_list:
+                        hand_ratings_turns[one_of_two_turns]['board_paired'] = 5
 
                 else:
                     # middle card paired  10 7 7 5
@@ -751,6 +754,8 @@ class AnalyseMyHandOnTurn:
                             hand_ratings_turns[one_of_two_turns]['board_paired'] = 6.5   # 'nutish' house as overhouse is available, 10 7
                         elif turn_nums[one_of_two_turns][1] in self.num_list and turn_nums[one_of_two_turns][2] in self.num_list:
                             hand_ratings_turns[one_of_two_turns]['board_paired'] = 5  # lower house, 7 5
+                        elif turn_nums[one_of_two_turns][1] in self.num_list:  # trips
+                            hand_ratings_turns[one_of_two_turns]['board_paired'] = 5
                     # bottom card paired  10 7 5 5
                     elif turn_nums[one_of_two_turns][2] == turn_nums[one_of_two_turns][3]:
                         if self.num_list.count(turn_nums[one_of_two_turns][2]) == 2:
@@ -763,6 +768,8 @@ class AnalyseMyHandOnTurn:
                             hand_ratings_turns[one_of_two_turns]['board_paired'] = 6.5  # 'nutish' house as overhouse is available, 10 7
                         elif turn_nums[one_of_two_turns][1] in self.num_list and turn_nums[one_of_two_turns][2] in self.num_list:
                             hand_ratings_turns[one_of_two_turns]['board_paired'] = 5  # lower house, 7 5
+                        elif turn_nums[one_of_two_turns][1] in self.num_list:
+                            hand_ratings_turns[one_of_two_turns]['board_paired'] = 5  # trips
 
     def is_flush_completed_on_turn(self):
         """

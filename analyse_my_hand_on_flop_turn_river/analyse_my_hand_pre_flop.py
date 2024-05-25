@@ -100,10 +100,6 @@ class PreFlopHandCombinations:
         self.num_list = num_list
         self.suit_list = suit_list
 
-        # high card
-        self.all_six_cards_above_10_ds_f = self.all_six_cards_above_10_ds()
-        self.all_six_cards_above_10_only_f = self.all_six_cards_above_10_only()
-
         # suited
         self.single_suited_ace_f = self.single_suited_ace()
         self.single_suited_king_f = self.single_suited_king()
@@ -140,6 +136,10 @@ class PreFlopHandCombinations:
         self.three_card_wrap_plus_pair_generator = self.three_card_wrap_and_three_card_wrap_plus_pair()
         self.is_three_card_wrap_in_my_hand = self.three_card_wrap_plus_pair_generator[0]
         self.is_three_card_wrap_plus_pair_in_my_hand = self.three_card_wrap_plus_pair_generator[1]
+
+        # high card
+        self.all_six_cards_above_10_ds_f = self.all_six_cards_above_10_ds()
+        self.all_six_cards_above_10_only_f = self.all_six_cards_above_10_only()
 
 
     def four_high_cards_above_10_with_an_ace(self):
@@ -942,7 +942,6 @@ class RunPreFlop(PreFlopHandCombinations):
         if self.pre_flop_bet_amount == 0 and action == 'FOLD':
             # EDGE CASE: everyone checked to me, and I am big blind
             action = 'CALL'
-
         return action, extra_information
 
 # x = RunPreFlop()

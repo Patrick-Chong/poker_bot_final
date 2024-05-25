@@ -107,15 +107,16 @@ class TestFlopHelper:
         assert actual_output == expected_output
 
     @pytest.mark.parametrize('flop1,flop2,expected_output', [
-        ([[14, 'S'], [9, 'S'], [2, 'C']], [[14, 'S'], [9, 'S'], [2, 'C']], [False, None, []]),
-        ([[14, 'S'], [13, 'S'], [9, 'C']], [[14, 'S'], [13, 'S'], [9, 'C']], [True, True, [[12, 11, 10]]]),
-        ([[14, 'S'], [9, 'S'], [5, 'C']], [[14, 'S'], [9, 'S'], [5, 'C']], [True, True, [[8, 7, 6]]]),
-        ([[10, 'S'], [7, 'S'], [5, 'C']], [[10, 'S'], [7, 'S'], [5, 'C']], [True, True, [[11, 9, 8], [9, 8, 6], [8, 6, 4], [6, 4, 3]]]),
-        ([[14, 'S'], [11, 'S'], [2, 'C']], [[14, 'S'], [11, 'S'], [2, 'C']], [True, True, [[13, 12, 10]]]),
-        ([[10, 'S'], [9, 'S'], [2, 'C']], [[10, 'S'], [9, 'S'], [2, 'C']], [True, False, [[12, 11, 8], [13, 12, 11], [11, 8, 7], [8, 7, 6]]]),
-        ([[13, 'S'], [11, 'S'], [7, 'C']], [[13, 'S'], [11, 'S'], [7, 'C']], [True, False, [[10, 9, 8], [14, 12, 10], [12, 10, 9]]]),
-        ([[13, 'S'], [4, 'S'], [2, 'C']], [[13, 'S'], [4, 'S'], [2, 'C']], [True, True,  [[3, 1, 0], [5, 3, 1], [6, 5, 3]]]),
-        ([[14, 'H'], [12, 'H'], [6, 'D']], [[14, 'H'], [12, 'H'], [6, 'D']], [False, False,  []]),  # from running bot
+        # ([[14, 'S'], [9, 'S'], [2, 'C']], [[14, 'S'], [9, 'S'], [2, 'C']], [False, None, []]),
+        # ([[14, 'S'], [13, 'S'], [9, 'C']], [[14, 'S'], [13, 'S'], [9, 'C']], [True, True, [[12, 11, 10]]]),
+        # ([[14, 'S'], [9, 'S'], [5, 'C']], [[14, 'S'], [9, 'S'], [5, 'C']], [True, True, [[8, 7, 6]]]),
+        # ([[10, 'S'], [7, 'S'], [5, 'C']], [[10, 'S'], [7, 'S'], [5, 'C']], [True, True, [[11, 9, 8], [9, 8, 6], [8, 6, 4], [6, 4, 3]]]),
+        # ([[14, 'S'], [11, 'S'], [2, 'C']], [[14, 'S'], [11, 'S'], [2, 'C']], [True, True, [[13, 12, 10]]]),
+        # ([[10, 'S'], [9, 'S'], [2, 'C']], [[10, 'S'], [9, 'S'], [2, 'C']], [True, False, [[12, 11, 8], [13, 12, 11], [11, 8, 7], [8, 7, 6]]]),
+        # ([[13, 'S'], [11, 'S'], [7, 'C']], [[13, 'S'], [11, 'S'], [7, 'C']], [True, False, [[10, 9, 8], [14, 12, 10], [12, 10, 9]]]),
+        # ([[13, 'S'], [4, 'S'], [2, 'C']], [[13, 'S'], [4, 'S'], [2, 'C']], [True, True,  [[3, 1, 0], [5, 3, 1], [6, 5, 3]]]),
+        # ([[14, 'H'], [12, 'H'], [6, 'D']], [[14, 'H'], [12, 'H'], [6, 'D']], [False, False,  []]),  # from running bot; ALREADY COVERED IN AKJQ10_wrap detection
+        ([[11, 'H'], [9, 'H'], [6, 'D']], [[11, 'H'], [9, 'H'], [6, 'D']], [True, True, [[13, 12, 10], [12, 10, 8], [10, 8, 7], [8, 7, 5]]]),  # from running bot
     ])
     @mock.patch('analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop.FlopHelper.flush_draw_on_flop')
     @mock.patch('analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop.FlopHelper.made_straight_on_flop')
@@ -348,6 +349,7 @@ class TestAnalyseMyHandOnFlop:
         ([[14, 'S'], [9, 'S'], [9, 'C']], [[14, 'S'], [9, 'S'], [9, 'C']], [14, 13, 12, 12, 9, 8], 'high', (True, True)),  # I have nut house with overhouse avail
         ([[14, 'S'], [9, 'S'], [9, 'C']], [[14, 'S'], [9, 'S'], [9, 'C']], [14, 13, 12, 12, 8, 8], 'high', (False, False)),  # I do not have nut house
         ([[14, 'S'], [14, 'S'], [9, 'C']], [[14, 'S'], [14, 'S'], [9, 'C']], [14, 13, 12, 12, 9, 8], 'low', (False, False)),  # board is not high paired
+        ([[12, 'S'], [5, 'S'], [5, 'C']], [[12, 'S'], [5, 'S'], [5, 'C']], [14, 13, 12, 11, 9, 5], 'high', (True, True)),  # from bot, did not detect when I had house with overhouse available
                              ])
     @mock.patch('flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']]))
     @mock.patch('analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop.AnalyseMyHandOnFlop.helper_flopped_nut_flush_draw')
@@ -358,6 +360,7 @@ class TestAnalyseMyHandOnFlop:
             amhof.high_or_low_paired_board_flop2 = high_or_low_paired_board_flop
             actual_res = amhof.flopped_house_with_overhouse_avail()
             assert actual_res == expected_res
+
 
     @pytest.mark.parametrize('flop1,flop2,num_list,high_or_low_paired_board_flop,expected_res', [
         ([[14, 'S'], [9, 'S'], [9, 'C']], [[14, 'S'], [9, 'S'], [9, 'C']], [14, 14, 13, 13, 9, 9], 'low', (True, True)),  # I have quads

@@ -29,16 +29,11 @@ class TheFlop:
 		flop1 = [[13, 'H'], [6, 'C'], [2, 'H']]
 		flop2 = [[14, 'D'], [12, 'D'], [8, 'C']]
 		"""
-		flop1, flop2, misdetected_flop = None, None, False
-		try:
-			flop1, flop2 = TheFlop.detect_flop_nums_and_suit()
-		except:
-			misdetected_flop = True
-			print('############    ALERT    ###############')
-			print(f'One of the flops was misdetected, flop1 looks like: {flop1}, flop2 looks like: {flop2}')
+		flop1, flop2, misdetected_flop_num = TheFlop.detect_flop_nums_and_suit()
+
 		flop1 = sorted(flop1, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
 		flop2 = sorted(flop2, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
-		return flop1, flop2, misdetected_flop
+		return flop1, flop2, misdetected_flop_num
 
 	@staticmethod
 	def number_corrector(num_list_or_turn_or_river_num):
@@ -64,34 +59,34 @@ class TheFlop:
 
 	@staticmethod
 	def convert_j_q_k_a(num_list_or_turn_or_river_card):
-		j_q_k_a_converter = {'J': '11', 'Q': '12', 'K': '13', 'A': '14'}
-		misdetected_card_index = None
+		"""
+		I will catch any misdetection in this function, for the flop, turn and river.
 
+		N.B. I cannot raise an Exception or just try/except because this breaks the flow of the code.
+		"""
+		j_q_k_a_converter = {'J': '11', 'Q': '12', 'K': '13', 'A': '14'}
+		all_acceptable_nums = ['2', '3', '4', '5', '6', '7', '8', '9', '10']
+		misdetected_card = False
+
+		# We go into this if statement if we are on the flop
 		if isinstance(num_list_or_turn_or_river_card, list):
 			for pos, i in enumerate(num_list_or_turn_or_river_card):
 				if i in j_q_k_a_converter:
 					num_list_or_turn_or_river_card[pos] = j_q_k_a_converter.get(i)
+				elif i in all_acceptable_nums:
+					pass
+				else:
+					misdetected_card = True
+		# We are in this else statement if we are on the turn
 		else:
 			if num_list_or_turn_or_river_card in j_q_k_a_converter:
 				num_list_or_turn_or_river_card = j_q_k_a_converter.get(num_list_or_turn_or_river_card)
+			elif num_list_or_turn_or_river_card in all_acceptable_nums:
+				pass
+			else:
+				misdetected_card = True
 
-		# check that the converted face card(s) can be turned into an integer
-		# n.b. it is a list if we are on the flop, it is an individual card if on turn or river
-		if isinstance(num_list_or_turn_or_river_card, list):
-			# Now everything should be convertable to an integer
-			for pos, i in enumerate(num_list_or_turn_or_river_card):
-				try:
-					num_list_or_turn_or_river_card[pos] = int(i)
-				except:
-					misdetected_card_index = pos
-
-		else:
-			try:
-				num_list_or_turn_or_river_card = int(num_list_or_turn_or_river_card)
-			except:
-				misdetected_card_index = pos
-
-		return num_list_or_turn_or_river_card, misdetected_card_index
+		return num_list_or_turn_or_river_card, misdetected_card
 
 	@staticmethod
 	def determine_suit_clubs_hearts_diamonds(cropped_im_path):
@@ -178,8 +173,8 @@ class TheFlop:
 		# image_of_flop2_cards.show()
 
 		# Get the three individual nums and suits from the TWO separate flop cards
-		crop_coordinates_of_flop1_cards = [(2, 0, 30, 47), (98, 0, 129, 45), (197, 1, 226, 54)]
-		crop_coordinates_of_flop2_cards = [(1, 1, 33, 44), (97, 0, 129, 44), (195, 1, 223, 51)]
+		crop_coordinates_of_flop1_cards = [(2, 0, 30, 47), (98, 0, 129, 45), (199, 1, 226, 54)]
+		crop_coordinates_of_flop2_cards = [(1, 1, 33, 44), (98, 0, 129, 44), (196, 1, 223, 51)]
 		two_flop_coordinates = [crop_coordinates_of_flop1_cards, crop_coordinates_of_flop2_cards]
 		for pos, curr_flop in enumerate(two_flop_coordinates):
 			for flop_coord in curr_flop:
@@ -230,26 +225,27 @@ class TheFlop:
 				os.rename(f"{sys.path[0]}/photo_dump/flop2_card.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards')
 
 		# converting J Q K A to -> 11, 12, 13, 14 ; it also turns all the values into an integer
-		flop1_num, misdetected_card_index_flop1 = TheFlop.convert_j_q_k_a(flop1_num)
-		flop2_num, misdetected_card_index_flop2 = TheFlop.convert_j_q_k_a(flop2_num)
+		flop1_num, misdetected_num_on_flop1 = TheFlop.convert_j_q_k_a(flop1_num)
+		flop2_num, misdetected_num_on_flop2 = TheFlop.convert_j_q_k_a(flop2_num)
 
 		flop1 = zip(flop1_num, flop1_suit)
 		flop2 = zip(flop2_num, flop2_suit)
 
 		# misdetected card, save image of board to misdetected_hand and raise Exception so we fold our current hand
-		if misdetected_card_index_flop1:
+		if misdetected_num_on_flop1:
 			print('################  ALERT   #######################')
 			print(f'misdetected a card on flop1, flop1 looks like: {flop1_num}, saving flop image to misdetected_cards')
 			logger.info(f'misdetected a card on flop1, flop1 looks like: {flop1_num}, saving flop image to misdetected_cards')
 			os.rename(f"{sys.path[0]}/photo_dump/flop1_card.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards')
-			raise Exception()  # Raising Exception so higher up we fold our current hand
-		if misdetected_card_index_flop2:
+
+		if misdetected_num_on_flop2:
 			print('################  ALERT   #######################')
 			print(f'misdetected a card on flop2, flop2 looks like: {flop2_num}, saving flop image to misdetected_cards')
 			logger.info(f'misdetected a card on flop2, flop2 looks like: {flop2_num}, saving flop image to misdetected_cards')
 			os.rename(f"{sys.path[0]}/photo_dump/flop2_card.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards')
-			raise Exception()  # Raising Exception so higher up we fold our current hand
-		return flop1, flop2
+		misdetected_flop_card = True if (misdetected_num_on_flop1 or misdetected_num_on_flop2) else False
+
+		return flop1, flop2, misdetected_flop_card
 
 
 class TheTurn(TheFlop):
@@ -308,29 +304,24 @@ class TheTurn(TheFlop):
 			print(f'misdetected a card on turn1, turn1 looks like: {turn1_num}, saving turn1_num image to misdetected_cards')
 			logger.info(f'misdetected a card on turn1, turn1 looks like: {turn1_num}, saving turn1_num image to misdetected_cards')
 			os.rename(f"{sys.path[0]}/photo_dump/ss_of_turn1.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards')
-			raise Exception()  # Raising Exception so higher up we fold our current hand
 		if misdetected_turn2_num:
 			print('################  ALERT   #######################')
 			print(f'misdetected a card on turn2, turn2 looks like: {turn2_num}, saving turn2_num image to misdetected_cards')
 			logger.info(f'misdetected a card on turn1, turn1 looks like: {turn2_num}, saving turn2_num image to misdetected_cards')
 			os.rename(f"{sys.path[0]}/photo_dump/ss_of_turn2.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards')
-			raise Exception()  # Raising Exception so higher up we fold our current hand
-		breakpoint()
-		return turn1_card, turn2_card
+		misdetected_turn = True if (misdetected_turn1_num or misdetected_turn2_num) else False
+
+		return turn1_card, turn2_card, misdetected_turn
 
 	def organise_turn(self):
 		"""
 		self.flop looks like: [[13, 'S'], [10, 'C'], [9, 'S']]
 		turn will look like: [[13, 'S'], [10, 'C'], [9, 'S'], [8, 'C']] ; after we sort it.
 		"""
-		turn1_card, turn2_card, misdetected_turn = None, None, False
-		try:
-			turn1_card, turn2_card = self.detect_turn_nums_and_suit()
-		except:
-			misdetected_turn = True
-			print('############    ALERT    ###############')
-			print(f'One of the TURN was misdetected, turn1_card looks like: {turn1_card}, turn2_card looks like: {turn1_card}')
-		breakpoint()
+		turn1_card, turn2_card = None, None
+
+		turn1_card, turn2_card, misdetected_turn = self.detect_turn_nums_and_suit()
+
 		turn1 = self.flop1 + [turn1_card]
 		turn2 = self.flop2 + [turn2_card]
 
@@ -392,27 +383,23 @@ class TheRiver(TheTurn):
 			print(f'misdetected a card on river1, river1 looks like: {river1_num}, saving river1_num image to misdetected_cards')
 			logger.info(f'misdetected a card on river2, river2 looks like: {river2_num}, saving river2_num image to misdetected_cards')
 			os.rename(f"{sys.path[0]}/photo_dump/ss_of_river1.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards')
-			raise Exception()  # Raising Exception so higher up we fold our current hand
+
 		if misdetected_river2_num:
 			print('################  ALERT   #######################')
 			print(f'misdetected a card on turn2, turn2 looks like: {river2_num}, saving river2_num image to misdetected_cards')
 			logger.info(f'misdetected a card on turn1, turn1 looks like: {river2_num}, saving river2_num image to misdetected_cards')
 			os.rename(f"{sys.path[0]}/photo_dump/ss_of_river2.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards')
-			raise Exception()  # Raising Exception so higher up we fold our current hand
+		misdetected_river_num = True if (misdetected_river1_num or misdetected_river2_num) else False
 
-		return river1_card, river2_card
+		return river1_card, river2_card, misdetected_river_num
 
 	def organise_river(self):
 		"""
 		river will look like: [[13, 'S'], [10, 'C'], [9, 'S'], [8, 'C'], [2, 'C] ; after we sort it.
 		"""
-		river1_card, river2_card, misdetected_river = None, None, False
-		try:
-			river1_card, river2_card = self.detect_river_nums_and_suit()
-		except:
-			misdetected_river = True
-			print('############    ALERT    ###############')
-			print(f'One of the RIVER was misdetected, river1_card looks like: {river1_card}, river2_card looks like: {river2_card}')
+		river1_card, river2_card, misdetected_river_num = None, None, False
+
+		river1_card, river2_card, misdetected_river_num = self.detect_river_nums_and_suit()
 
 		river1 = self.turn1 + [river1_card]
 		river2 = self.turn2 + [river2_card]
@@ -420,7 +407,7 @@ class TheRiver(TheTurn):
 		# Sort the turn cards with flop so everything is in descending order
 		river1 = sorted(river1, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
 		river2 = sorted(river2, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
-		return river1, river2, misdetected_river
+		return river1, river2, misdetected_river_num
 
 
 # x = TheFlop()

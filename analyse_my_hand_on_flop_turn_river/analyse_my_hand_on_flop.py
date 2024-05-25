@@ -441,6 +441,7 @@ class FlopHelper:
             if flop_nums[0] == 14:
                 three_card_wrap_combis_on_flop.append([flop_nums[0]-1, flop_nums[1]-1, flop_nums[1]-2])
             else:
+                three_card_wrap_combis_on_flop.append([flop_nums[0]+2, flop_nums[0]+1, flop_nums[0]-1])
                 three_card_wrap_combis_on_flop.append([flop_nums[0]+1, flop_nums[0]-1, flop_nums[1]-1])
                 three_card_wrap_combis_on_flop.append([flop_nums[0]-1, flop_nums[1]-1, flop_nums[1]-2])
 
@@ -783,9 +784,6 @@ class AnalyseMyHandOnFlop(FlopHelper):
         # 5) Any made straight
         # I am adding the 4 rated hands higher up because the lower functions reference some of these so they
         # need to come before
-        self.any_straight_or_wrap_draw_generator = self.any_straight_or_wrap_draw()
-        self.any_straight_or_wrap_draw_flop1 = self.any_straight_or_wrap_draw_generator[0]
-        self.any_straight_or_wrap_draw_flop2 = self.any_straight_or_wrap_draw_generator[1]
 
         self.any_flush_draw_generator = self.any_flush_draw()
         self.any_flush_draw_flop1 = self.any_flush_draw_generator[0]
@@ -950,6 +948,12 @@ class AnalyseMyHandOnFlop(FlopHelper):
         self.nut_straight_on_closed_non_rainbow_board_flop1 = self.nut_straight_on_closed_non_rainbow_board_generator[0]
         self.nut_straight_on_closed_non_rainbow_board_flop2 = self.nut_straight_on_closed_non_rainbow_board_generator[1]
 
+
+        # Rated 4, just need to be lower down as it references other things
+        self.any_straight_or_wrap_draw_generator = self.any_straight_or_wrap_draw()
+        self.any_straight_or_wrap_draw_flop1 = self.any_straight_or_wrap_draw_generator[0]
+        self.any_straight_or_wrap_draw_flop2 = self.any_straight_or_wrap_draw_generator[1]
+
     def my_hand_ratings_on_both_flops(self):
         """
         This function will hold a dictionary of hand rating to hands that are in that rating.
@@ -1100,8 +1104,8 @@ class AnalyseMyHandOnFlop(FlopHelper):
         print(f'hand_ratings_flop1 is: {hand_ratings_flop1} and hand_ratings_flop2 is: {hand_ratings_flop2}')
         logger.info(f'hand_ratings_flop1 is: {hand_ratings_flop1} and hand_ratings_flop2 is: {hand_ratings_flop2}')
 
-        flop1_hand_ratings = [hand_ratings_flop1[7], hand_ratings_flop1[6.75], hand_ratings_flop1[6], hand_ratings_flop1[5.5]]
-        flop2_hand_ratings = [hand_ratings_flop2[7], hand_ratings_flop2[6.75], hand_ratings_flop2[6], hand_ratings_flop2[5.5]]
+        flop1_hand_ratings = [hand_ratings_flop1[7], hand_ratings_flop1[6.75], hand_ratings_flop1[6], hand_ratings_flop1[5.5], hand_ratings_flop1[4]]
+        flop2_hand_ratings = [hand_ratings_flop2[7], hand_ratings_flop2[6.75], hand_ratings_flop2[6], hand_ratings_flop2[5.5], hand_ratings_flop2[4]]
         max_hand_rating_flop1 = 0
         max_hand_rating_flop2 = 0
         # returning the max hand rating on each flop
@@ -1118,6 +1122,9 @@ class AnalyseMyHandOnFlop(FlopHelper):
             elif hand_rating and pos == 3:
                 max_hand_rating_flop1 = 5.5
                 break
+            elif hand_rating and pos == 4:
+                max_hand_rating_flop1 = 4
+                break
         for pos, hand_rating in enumerate(flop2_hand_ratings):
             if hand_rating and pos == 0:
                 max_hand_rating_flop2 = 7
@@ -1130,6 +1137,9 @@ class AnalyseMyHandOnFlop(FlopHelper):
                 break
             elif hand_rating and pos == 3:
                 max_hand_rating_flop2 = 5.5
+                break
+            elif hand_rating and pos == 4:
+                max_hand_rating_flop2 = 4
                 break
         return max_hand_rating_flop1, max_hand_rating_flop2
 
@@ -1236,9 +1246,9 @@ class AnalyseMyHandOnFlop(FlopHelper):
         """
         e.g. flop: 10 10 4 and I have a 10 and a 4 in my hand.
         """
-        flopped_house_with_overhouse_avail_flop1 = True if self.high_or_low_paired_board_flop1 == 'high' and \
+        flopped_house_with_overhouse_avail_flop1 = True if self.high_or_low_paired_board_flop1 == 'low' and \
             all(card in self.num_list for card in (self.flop1_nums[1], self.flop1_nums[2])) else False
-        flopped_house_with_overhouse_avail_flop2 = True if self.high_or_low_paired_board_flop2 == 'high' and \
+        flopped_house_with_overhouse_avail_flop2 = True if self.high_or_low_paired_board_flop2 == 'low' and \
             all(card in self.num_list for card in (self.flop2_nums[1], self.flop2_nums[2])) else False
 
         return flopped_house_with_overhouse_avail_flop1, flopped_house_with_overhouse_avail_flop2

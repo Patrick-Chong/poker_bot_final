@@ -50,9 +50,6 @@ def go_to_the_right_street(action, street_we_are_on, extra_information, my_hand_
 		action, extra_information = run_this_on_the_river_app_dot_py(action, extra_information, my_hand_rating_on_board1, my_hand_rating_on_board2)
 
 	print(f'my action on {street_we_are_on} is {action}')
-	if street_we_are_on in ('on_flop, on_turn'):
-		print(f'My hand_rating on {street_we_are_on}_1 is: {my_hand_rating_on_board1}, \n'
-			  f'My hand_rating on {street_we_are_on}_2 is: {my_hand_rating_on_board2}')
 	return action, extra_information
 
 
@@ -92,6 +89,7 @@ def run_this_on_the_flop_app_dot_py(action, extra_information, my_hand_rating_on
 	action_on_flop = AFD.analyse_action_on_flop(my_hand_rating_on_flop1, my_hand_rating_on_flop2, possible_exploit_f, action, extra_information)
 	click_fold_call_bet(action_on_flop)
 	extra_information['my_on_flop_action'] = action_on_flop
+	print(f'My hand rating on flop1 is:{my_hand_rating_on_flop1} and on flop2 is:{my_hand_rating_on_flop2}')
 	return action_on_flop, extra_information
 
 
@@ -116,6 +114,7 @@ def run_this_on_the_turn_app_dot_py(action_on_flop, extra_information, my_hand_r
 
 	click_fold_call_bet(action_on_turn)
 	extra_information['my_on_turn_action'] = action_on_turn
+	print(f'My hand rating on turn1 is:{my_hand_rating_on_turn1} and on turn2 is:{my_hand_rating_on_turn2}')
 	return action_on_turn, extra_information
 
 
@@ -209,7 +208,6 @@ def need_to_act_in_the_same_street(streets_completed, street_we_are_on, action, 
 	that I have already acted on before.
 	"""
 	latest_street = max(street_to_num_mapper[street] for street in streets_completed if streets_completed[street])
-	print(f'The latest street is {latest_street}') # just for testing - this print line once I know it works as expected
 	while streets_completed[street_we_are_on]:
 		if is_it_my_turn_to_act.is_it_my_turn_to_act():
 			street_we_are_on = ftr.determine_on_what_street()
@@ -261,7 +259,7 @@ def check_pre_flop_edge_case():
 def run_new_hand():
 	# Our hand should be live here
 	extra_information = dict()
-	streets_completed = {'pre_flop_play': False, 'on_flop': False, 'on_turn': False, 'on_river': False}
+	streets_completed = {'pre_flop_play': False, 'on_flop': False, 'on_turn': False, 'on_river': False, 'first_run': True}
 	my_hand_rating_on_board1, my_hand_rating_on_board2 = None, None
 	flop_turn_river_cards_board_1, flop_turn_river_cards_board_2, details_about_current_boards = None, None, None
 
@@ -334,6 +332,7 @@ def run_new_hand():
 
 
 street_to_num_mapper = {
+	'first_run': -1,
 	'pre_flop_play': 0,
 	'on_flop': 1,
 	'on_turn': 2,
