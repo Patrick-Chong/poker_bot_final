@@ -179,9 +179,9 @@ def detect_river_nums_and_suit():
 # print(get_stack_sizes())  # generates image of everyone's stack size
 
 # print(detect_flop_nums_and_suit())  # generates image of the 3 cards on the flop
-
+#
 # print(detect_turn_nums_and_suit())  # generates image of the turn card by itself
 #
-# print(detect_river_nums_and_suit())  # generates image of the river card by itself
+print(detect_river_nums_and_suit())  # generates image of the river card by itself
 
 

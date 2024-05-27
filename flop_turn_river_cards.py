@@ -33,6 +33,7 @@ class TheFlop:
 
 		flop1 = sorted(flop1, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
 		flop2 = sorted(flop2, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
+
 		return flop1, flop2, misdetected_flop_num
 
 	@staticmethod
@@ -210,7 +211,7 @@ class TheFlop:
 				print('Saving picsture of cards to misdetected_Cards directory')
 				logger.info(f'###### num misdetected in flop1_nums position {pos}, replacing it with 7 ##########')
 				logger.info('Saving picsture of cards to misdetected_Cards directory')
-				os.rename(f"{sys.path[0]}/photo_dump/flop1_card.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards')
+				os.rename(f"{sys.path[0]}/photo_dump/flop1_card.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards/flop1_card.png')
 
 		flop2_num = [i[:len(i)-1] for i in flop2_num]  # screenshot has additional chars, so only choose the number
 		flop2_num = TheFlop.number_corrector(flop2_num)
@@ -222,11 +223,14 @@ class TheFlop:
 				print('Saving picsture of cards to misdetected_Cards directory')
 				logger.info(f'###### num misdetected in flop2_nums position {pos}, replacing it with 7 ##########')
 				logger.info('Saving picsture of cards to misdetected_Cards directory')
-				os.rename(f"{sys.path[0]}/photo_dump/flop2_card.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards')
+				os.rename(f"{sys.path[0]}/photo_dump/flop2_card.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards/flop2_card.png')
 
 		# converting J Q K A to -> 11, 12, 13, 14 ; it also turns all the values into an integer
 		flop1_num, misdetected_num_on_flop1 = TheFlop.convert_j_q_k_a(flop1_num)
 		flop2_num, misdetected_num_on_flop2 = TheFlop.convert_j_q_k_a(flop2_num)
+
+		flop1_num = list(map(int, flop1_num))
+		flop2_num = list(map(int, flop2_num))
 
 		flop1 = zip(flop1_num, flop1_suit)
 		flop2 = zip(flop2_num, flop2_suit)
@@ -295,6 +299,7 @@ class TheTurn(TheFlop):
 		turn1_num, misdetected_turn1_num = self.convert_j_q_k_a(turn1_num)
 		turn2_num, misdetected_turn2_num = self.convert_j_q_k_a(turn2_num)
 
+
 		turn1_card = [turn1_num, turn1_suit]
 		turn2_card = [turn2_num, turn2_suit]
 
@@ -321,6 +326,8 @@ class TheTurn(TheFlop):
 		turn1_card, turn2_card = None, None
 
 		turn1_card, turn2_card, misdetected_turn = self.detect_turn_nums_and_suit()
+		turn1_card[0] = int(turn1_card[0])
+		turn2_card[0] = int(turn2_card[0])
 
 		turn1 = self.flop1 + [turn1_card]
 		turn2 = self.flop2 + [turn2_card]
@@ -374,6 +381,9 @@ class TheRiver(TheTurn):
 		river1_num, misdetected_river1_num = self.convert_j_q_k_a(river1_num)
 		river2_num, misdetected_river2_num = self.convert_j_q_k_a(river2_num)
 
+		river1_num = int(river1_num)
+		river2_num = int(river2_num)
+
 		river1_card = [river1_num, river1_suit]
 		river2_card = [river2_num, river2_suit]
 
@@ -403,6 +413,8 @@ class TheRiver(TheTurn):
 
 		river1 = self.turn1 + [river1_card]
 		river2 = self.turn2 + [river2_card]
+
+
 
 		# Sort the turn cards with flop so everything is in descending order
 		river1 = sorted(river1, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True

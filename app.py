@@ -187,6 +187,7 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed):
 	elif street_we_are_on == 'on_river':
 		TR = TheRiver()
 		river1, river2, misdetected_board = TR.organise_river()
+
 		print(f'river1 looks like: {river1}')
 		print(f'river2 looks like: {river2}')
 		logger.info(f'river1 looks like: {river1}')

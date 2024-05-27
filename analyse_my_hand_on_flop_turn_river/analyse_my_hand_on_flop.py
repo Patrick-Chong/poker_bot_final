@@ -209,6 +209,7 @@ class FlopHelper:
 
             # check if straight completed on flop
             total_distance_of_flop_cards = 0
+
             total_distance_of_flop_cards += flop_nums[0] - flop_nums[1]
             total_distance_of_flop_cards += flop_nums[1] - flop_nums[2]
 

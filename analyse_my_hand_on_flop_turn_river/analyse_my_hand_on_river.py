@@ -51,7 +51,7 @@ class AnalyseMyHandOnRiver:
         self.did_straight_complete_on_river2 = self.any_straight_completed_on_river_generator[2]
         self.two_card_combi_completing_straight_on_river2 = self.any_straight_completed_on_river_generator[3]
         # Did straight flush complete
-        self.two_card_straight_flush_on_turn_combis = self.two_card_straight_flush_combis_on_river_generator()
+        self.two_card_straight_flush_on_river_combis = self.two_card_straight_flush_combis_on_river_generator()
 
 
     def did_board_pair_on_river(self):
