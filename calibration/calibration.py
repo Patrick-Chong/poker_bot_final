@@ -106,6 +106,46 @@ def get_stack_sizes():
 
 ###################################################################
 
+def number_corrector(num_list_or_turn_or_river_num):
+	valid_nums = {'1', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'}
+	corrector = {'T': '7', '1': '10', 'v': '7', 'g': '9', 'c': '9', 'S': '6', 'f': '9', 'a': '7', '&': '8',
+				 'i': '6', 'Ty': '7', 're':'7', 'v4':'7', 'V4':'7', 've':'7', 'if':'7'}
+	# flop
+	if isinstance(num_list_or_turn_or_river_num, list):
+		for pos, i in enumerate(num_list_or_turn_or_river_num):
+			if i not in valid_nums:
+				if i in corrector:
+					num_list_or_turn_or_river_num[pos] = corrector[i]
+	# turn and river card
+	else:
+		if num_list_or_turn_or_river_num in corrector:
+			num_list_or_turn_or_river_num = corrector[num_list_or_turn_or_river_num]
+	return num_list_or_turn_or_river_num
+
+def convert_j_q_k_a(num_list_or_turn_or_river_card):
+	j_q_k_a_converter = {'J': '11', 'Q': '12', 'K': '13', 'A': '14'}
+	all_acceptable_nums = ['2', '3', '4', '5', '6', '7', '8', '9', '10']
+	misdetected_card = False
+
+	# We go into this if statement if we are on the flop
+	if isinstance(num_list_or_turn_or_river_card, list):
+		for pos, i in enumerate(num_list_or_turn_or_river_card):
+			if i in j_q_k_a_converter:
+				num_list_or_turn_or_river_card[pos] = j_q_k_a_converter.get(i)
+			elif i in all_acceptable_nums:
+				pass
+			else:
+				misdetected_card = True
+	# We are in this else statement if we are on the turn
+	else:
+		if num_list_or_turn_or_river_card in j_q_k_a_converter:
+			num_list_or_turn_or_river_card = j_q_k_a_converter.get(num_list_or_turn_or_river_card)
+		elif num_list_or_turn_or_river_card in all_acceptable_nums:
+			pass
+		else:
+			misdetected_card = True
+
+	return num_list_or_turn_or_river_card, misdetected_card
 
 def detect_flop_nums_and_suit():
 	# (LEFT, UPPER, RIGHT, LOWER)
@@ -143,35 +183,83 @@ def detect_flop_nums_and_suit():
 				current_num = pytesseract.image_to_string(cropped_im, config='--psm 6')
 				flop2_num.append(current_num)
 
+	flop1_num = [i[:len(i)-1] for i in flop1_num]  # screenshot has additional chars, so only choose the number
+	flop1_num = number_corrector(flop1_num)
+	flop2_num = [i[:len(i)-1] for i in flop2_num]  # screenshot has additional chars, so only choose the number
+	flop2_num = number_corrector(flop2_num)
+
+	flop1_num, misdetected_num_on_flop1 = convert_j_q_k_a(flop1_num)
+	flop2_num, misdetected_num_on_flop2 = convert_j_q_k_a(flop2_num)
+
+	print(f'flop1_nums looks like {flop1_num}')
+	print(f'flop2_nums looks like {flop2_num}')
 
 def detect_turn_nums_and_suit():
-		"""
-		This function will simply take a picture of the two turn cards, and return them in
-		two lists, so that they can be easily added to self.flop.
+	"""
+	(LEFT, UPPER, RIGHT, LOWER)
+	"""
+	turn1_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_turn1.png", region=(1029, 781, 29, 31))
+	turn2_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_turn2.png", region=(1029, 901, 26, 31))
+	turn1_image_path = f"{sys.path[0]}/photo_dump/ss_of_turn1.png"
+	turn2_image_path = f"{sys.path[0]}/photo_dump/ss_of_turn2.png"
+	turn1_image.show()
+	turn2_image.show()
 
-		Detects perfectly, only thing it misreads is the 7 (that is non-black)
+	# turn card num and suit detection
+	turn1_string = pytesseract.image_to_string(turn1_image_path, config='--psm 6')
+	turn2_string = pytesseract.image_to_string(turn2_image_path, config='--psm 6')
 
-		(LEFT, UPPER, RIGHT, LOWER)
-		"""
-		turn1_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_turn1.png", region=(1029, 781, 29, 31))
-		turn2_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_turn2.png", region=(1029, 902, 26, 31))
-		turn1_image_path = f"{sys.path[0]}/photo_dump/ss_of_turn1.png"
-		turn2_image_path = f"{sys.path[0]}/photo_dump/ss_of_turn2.png"
-		turn1_image.show()
-		turn2_image.show()
+	# here it looks like '6\n' or '10\n'
+	if turn1_string[:2] == '10':
+		turn1_num = '10'
+	else:
+		turn1_num = turn1_string[0]
+	if turn2_string[:2] == '10':
+		turn2_num = '10'
+	else:
+		turn2_num = turn2_string[0]
+
+	# common number recognition problems, try correct
+	turn1_num = number_corrector(turn1_num)
+	turn2_num = number_corrector(turn2_num)
+	turn1_num, misdetected_turn1_num = convert_j_q_k_a(turn1_num)
+	turn2_num, misdetected_turn2_num = convert_j_q_k_a(turn2_num)
+	print(f'turn1_num looks like {turn1_num}')
+	print(f'turn2_num looks like {turn2_num}')
 
 def detect_river_nums_and_suit():
-		"""
-		Basically the same as the turn function above.
+	"""
+	(LEFT, UPPER, RIGHT, LOWER)
+	"""
+	river1_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_river1.png", region=(1130, 780, 26, 31))
+	river2_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_river2.png", region=(1125, 901, 26, 31))
+	river1_image_path = f"{sys.path[0]}/photo_dump/ss_of_river1.png"
+	river2_image_path = f"{sys.path[0]}/photo_dump/ss_of_river2.png"
+	river1_image.show()
+	river2_image.show()
 
-		(LEFT, UPPER, RIGHT, LOWER)
-		"""
-		river1_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_river1.png", region=(1130, 780, 26, 31))
-		river2_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_river2.png", region=(1125, 901, 26, 31))
-		river1_image_path = f"{sys.path[0]}/photo_dump/ss_of_river1.png"
-		river2_image_path = f"{sys.path[0]}/photo_dump/ss_of_river2.png"
-		river1_image.show()
-		river2_image.show()
+	# turn card num and suit detection
+	river1_string = pytesseract.image_to_string(river1_image_path, config='--psm 6')
+	river2_string = pytesseract.image_to_string(river2_image_path, config='--psm 6')
+
+	# here it looks like '6\n' or '10\n'
+	if river1_string[:2] == '10':
+		river1_num = '10'
+	else:
+		river1_num = river1_string[0]
+	if river2_string[:2] == '10':
+		river2_num = '10'
+	else:
+		river2_num = river2_string[0]
+
+	# common number recognition problems, try correct
+	river1_num = number_corrector(river1_num)
+	river2_num = number_corrector(river2_num)
+	# convert the river num to number if it is a face card
+	river1_num, misdetected_river1_num = convert_j_q_k_a(river1_num)
+	river2_num, misdetected_river2_num = convert_j_q_k_a(river2_num)
+	print(f'river1_num looks like {river1_num}')
+	print(f'river2_num looks like {river2_num}')
 
 
 # print(generate_num_list_from_my_hand())  # generated image of 6 cards in my hand and each individual card
@@ -180,8 +268,8 @@ def detect_river_nums_and_suit():
 
 # print(detect_flop_nums_and_suit())  # generates image of the 3 cards on the flop
 #
-# print(detect_turn_nums_and_suit())  # generates image of the turn card by itself
+print(detect_turn_nums_and_suit())  # generates image of the turn card by itself
 #
-print(detect_river_nums_and_suit())  # generates image of the river card by itself
+# print(detect_river_nums_and_suit())  # generates image of the river card by itself
 
 

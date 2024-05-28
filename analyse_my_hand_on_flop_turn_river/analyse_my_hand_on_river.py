@@ -61,31 +61,25 @@ class AnalyseMyHandOnRiver:
         2) If the board paired the highest card.
         3) Count of each river nums using Counter from collections library
         """
-        river1_nums = None
-        river2_nums = None
+        river1_nums = [card[0] for card in self.river1]
+        river2_nums = [card[0] for card in self.river2]
         board_paired_highest_river1_card = False
         board_paired_highest_river2_card = False
         # below crashes out with
         # TypeError: 'int' object is not iterable
         print(f'self.river1 looks like {self.river1}')
         print(f'self.river2 looks like {self.river2}')
-        try:
-            river1_nums = [card[0] for card in self.river1]
-            river2_nums = [card[0] for card in self.river2]
-        except:
-            breakpoint()
-        highest_num_on_river1 = river1_nums[0]
-        highest_num_on_river2 = river2_nums[0]
+
         count_of_each_nums_on_river1 = Counter(river1_nums)  # Counter(10: 2, 7: 1, 4: 1})
         count_of_each_nums_on_river2 = Counter(river2_nums)
         board_paired_river1 = True if any(count_of_each_nums_on_river1[num] >=2 for num in count_of_each_nums_on_river1) else False
         board_paired_river2 = True if any(count_of_each_nums_on_river2[num] >=2 for num in count_of_each_nums_on_river2) else False
 
         if len(set(river1_nums)) <= 4:
-            if count_of_each_nums_on_river1[highest_num_on_river1] >= 2:
+            if count_of_each_nums_on_river1[self.river1[0][0]] >= 2:
                 board_paired_highest_river1_card = True
         if len(set(river2_nums)) <= 4:
-            if count_of_each_nums_on_river2[highest_num_on_river2] >= 2:
+            if count_of_each_nums_on_river2[self.river2[0][0]] >= 2:
                 board_paired_highest_river2_card = True
 
         return board_paired_river1, board_paired_highest_river1_card, count_of_each_nums_on_river1, board_paired_river2, board_paired_highest_river2_card, count_of_each_nums_on_river2
@@ -568,28 +562,30 @@ class AnalyseRiverDecision(AnalyseMyHandOnRiver):
         did_i_river_set_on_river1, did_i_river_set_on_river2 = self.did_i_river_set_on_river()
         did_i_river_straight_flush_river1, did_i_river_straight_flush_river2 = self.did_i_river_straight_flush_on_river()
 
-        print('I have the following on the river:')
-        print(f'did_i_river_quads_or_house_on_river1 has value: {did_i_river_quads_or_house_on_river1}')
-        print(f'did_i_river_quads_or_house_on_river2 has value: {did_i_river_quads_or_house_on_river2}')
-        print(f'did_i_river_flush_on_river1 has value: {did_i_river_flush_on_river1}')
-        print(f'did_i_river_flush_on_river2 has value: {did_i_river_flush_on_river2}')
-        print(f'did_i_river_straight_on_river1 has value: {did_i_river_straight_on_river1}')
-        print(f'did_i_river_straight_on_river2 has value: {did_i_river_straight_on_river2}')
-        print(f'did_i_river_set_on_river1 has value: {did_i_river_set_on_river1}')
-        print(f'did_i_river_set_on_river2 has value: {did_i_river_set_on_river2}')
-        print(f'did_i_river_straight_flush_river1 has value: {did_i_river_straight_flush_river1}')
-        print(f'did_i_river_straight_flush_river2 has value: {did_i_river_straight_flush_river2}')
-        logger.info('I have the following on the river:')
-        logger.info(f'did_i_river_quads_or_house_on_river1 has value: {did_i_river_quads_or_house_on_river1}')
-        logger.info(f'did_i_river_quads_or_house_on_river2 has value: {did_i_river_quads_or_house_on_river2}')
-        logger.info(f'did_i_river_flush_on_river1 has value: {did_i_river_flush_on_river1}')
-        logger.info(f'did_i_river_flush_on_river2 has value: {did_i_river_flush_on_river2}')
-        logger.info(f'did_i_river_straight_on_river1 has value: {did_i_river_straight_on_river1}')
-        logger.info(f'did_i_river_straight_on_river2 has value: {did_i_river_straight_on_river2}')
-        logger.info(f'did_i_river_set_on_river1 has value: {did_i_river_set_on_river1}')
-        logger.info(f'did_i_river_set_on_river2 has value: {did_i_river_set_on_river2}')
-        logger.info(f'did_i_river_straight_flush_river1 has value: {did_i_river_straight_flush_river1}')
-        logger.info(f'did_i_river_straight_flush_river2 has value: {did_i_river_straight_flush_river2}')
+
+        what_I_hit_on_river_for_logger_only = {
+            # river1
+            'did_i_river_quads_or_house_on_river1': True if did_i_river_quads_or_house_on_river1 else False,
+            'did_i_river_flush_on_river1': True if did_i_river_flush_on_river1 else False,
+            'did_i_river_straight_on_river1': True if did_i_river_straight_on_river1 else False,
+            'did_i_river_set_on_river1': True if did_i_river_set_on_river1 else False,
+            'did_i_river_straight_flush_river1': True if did_i_river_straight_flush_river1 else False,
+            # river2
+            'did_i_river_quads_or_house_on_river2': True if did_i_river_quads_or_house_on_river2 else False,
+            'did_i_river_flush_on_river2': True if did_i_river_flush_on_river2 else False,
+            'did_i_river_straight_on_river2': True if did_i_river_straight_on_river2 else False,
+            'did_i_river_set_on_river2': True if did_i_river_set_on_river2 else False,
+            'did_i_river_straight_flush_river2': True if did_i_river_straight_flush_river2 else False,
+        }
+
+        if not any([hand for hand in what_I_hit_on_river_for_logger_only]):
+            print('I hit nothing on river')
+            logger.info('I hit nothing on river')
+        else:
+            for hand in what_I_hit_on_river_for_logger_only:
+                if what_I_hit_on_river_for_logger_only[hand]:
+                    print(f'I hit the following on the river: {hand}')
+                    logger.info(f'I hit the following on the river: {hand}')
 
         # Cases where I have absolute nuts (ie. not shared nuts) on one board - of course BET
         # rivered nut flush - coconuts

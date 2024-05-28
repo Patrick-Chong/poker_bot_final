@@ -475,6 +475,9 @@ class FlopHelper:
         three_card_wrap_combis_on_flop = set(tuple(three_card_combo) for three_card_combo in three_card_wrap_combis_on_flop)
         three_card_wrap_combis_on_flop = [list(three_card_combo) for three_card_combo in three_card_wrap_combis_on_flop]
 
+        # Sorting wrap in order of nuttiness, I rate higher wraps higher, so the order does matter!
+        three_card_wrap_combis_on_flop = sorted(three_card_wrap_combis_on_flop, key=lambda x: x[0], reverse=True)
+
         if not three_card_wrap_combis_on_flop:
             return False, None, []
         return True, closed_wrap, three_card_wrap_combis_on_flop
@@ -924,6 +927,8 @@ class AnalyseMyHandOnFlop(FlopHelper):
         self.nut_wrap_non_nut_flush_draw_generator = self.nut_wrap_non_nut_flush_draw()
         self.nut_wrap_non_nut_flush_draw_flop1 = self.nut_wrap_non_nut_flush_draw_generator[0]
         self.nut_wrap_non_nut_flush_draw_flop2 = self.nut_wrap_non_nut_flush_draw_generator[1]
+        self.nut_wrap_only_flop1 = self.nut_wrap_non_nut_flush_draw_generator[2]
+        self.nut_wrap_only_flop2 = self.nut_wrap_non_nut_flush_draw_generator[3]
 
         self.flopped_underhouse_generator = self.flopped_under_house()
         self.flopped_underhouse_flop1 = self.flopped_underhouse_generator[0]
@@ -988,7 +993,7 @@ class AnalyseMyHandOnFlop(FlopHelper):
 
         hand_ratings_flop1[5.5] = True if any([self.any_set_on_made_flush_straight_board_flop1, self.nut_wrap_non_nut_flush_draw_flop1,
                                                self.flopped_underhouse_flop1, self.flopped_any_set_flop1,
-                                               self.any_wrap_on_rainbow_board_flop1,
+                                               self.any_wrap_on_rainbow_board_flop1, self.nut_wrap_only_flop1,
                                                self.flopped_trips_with_less_than_three_overcards_flop1, self.AKQJ10_wrap_on_flop1_in_my_hand_with_low_no_flush_draw,
                                                self.second_nut_flush_draw_with_two_pair_or_overpair_on_flop1,
                                                self.open_ended_straight_with_overpair_on_rainbow_flop1,
@@ -1012,7 +1017,7 @@ class AnalyseMyHandOnFlop(FlopHelper):
 
         hand_ratings_flop2[5.5] = True if any([self.any_set_on_made_flush_straight_board_flop2, self.nut_wrap_non_nut_flush_draw_flop2,
                                               self.flopped_underhouse_flop2, self.flopped_any_set_flop2,
-                                              self.any_wrap_on_rainbow_board_flop2,
+                                              self.any_wrap_on_rainbow_board_flop2, self.nut_wrap_only_flop2,
                                               self.flopped_trips_with_less_than_three_overcards_flop2, self.AKQJ10_wrap_on_flop2_in_my_hand_with_low_no_flush_draw,
                                               self.second_nut_flush_draw_with_two_pair_or_overpair_on_flop2,
                                               self.open_ended_straight_with_overpair_on_rainbow_flop2,
@@ -1049,6 +1054,7 @@ class AnalyseMyHandOnFlop(FlopHelper):
             'flopped_any_set_flop1': True if self.flopped_any_set_flop1 else False,
             'flopped_house_with_overhouse_avail_flop1': True if self.flopped_house_with_overhouse_avail_flop1 else False,
             'any_wrap_on_rainbow_board_flop1': True if self.any_wrap_on_rainbow_board_flop1 else False,
+            'nut_wrap_only_flop1': True if self.nut_wrap_only_flop1 else False,
             'flopped_trips_with_less_than_three_overcards_flop1': True if self.flopped_trips_with_less_than_three_overcards_flop1 else False,
             'AKQJ10_wrap_on_flop1_in_my_hand_with_low_no_flush_draw': True if self.AKQJ10_wrap_on_flop1_in_my_hand_with_low_no_flush_draw else False,
             'open_ended_straight_with_overpair_on_rainbow_flop1': True if self.open_ended_straight_with_overpair_on_rainbow_flop1 else False,
@@ -1082,6 +1088,7 @@ class AnalyseMyHandOnFlop(FlopHelper):
             'flopped_any_set_flop2': True if self.flopped_any_set_flop2 else False,
             'flopped_house_with_overhouse_avail_flop2': True if self.flopped_house_with_overhouse_avail_flop2 else False,
             'any_wrap_on_rainbow_board_flop2': True if self.any_wrap_on_rainbow_board_flop2 else False,
+            'nut_wrap_only_flop2': True if self.nut_wrap_only_flop2 else False,
             'flopped_trips_with_less_than_three_overcards_flop2': True if self.flopped_trips_with_less_than_three_overcards_flop2 else False,
             'AKQJ10_wrap_on_flop2_in_my_hand_with_low_no_flush_draw': True if self.AKQJ10_wrap_on_flop2_in_my_hand_with_low_no_flush_draw else False,
             'open_ended_straight_with_overpair_on_rainbow_flop2': True if self.open_ended_straight_with_overpair_on_rainbow_flop2 else False,
@@ -1096,11 +1103,11 @@ class AnalyseMyHandOnFlop(FlopHelper):
         if not any([hand for hand in what_I_hit_on_flop_for_logger_only]):
             print('I hit nothing on flop')
             logger.info('I hit nothing on flop')
-
-        for hand in what_I_hit_on_flop_for_logger_only:
-            if what_I_hit_on_flop_for_logger_only[hand]:
-                print(f'I hit the following on the flop: {hand}')
-                logger.info(f'I hit the following on the flop: {hand}')
+        else:
+            for hand in what_I_hit_on_flop_for_logger_only:
+                if what_I_hit_on_flop_for_logger_only[hand]:
+                    print(f'I hit the following on the flop: {hand}')
+                    logger.info(f'I hit the following on the flop: {hand}')
 
         print(f'hand_ratings_flop1 is: {hand_ratings_flop1} and hand_ratings_flop2 is: {hand_ratings_flop2}')
         logger.info(f'hand_ratings_flop1 is: {hand_ratings_flop1} and hand_ratings_flop2 is: {hand_ratings_flop2}')
@@ -1710,7 +1717,7 @@ class AnalyseMyHandOnFlop(FlopHelper):
         flopped_nut_wrap_non_nut_flush_draw_flop2 = True if self.is_flush_draw_on_flop2 and \
             flopped_nut_wrap_flop2 and self.suit_list.count(self.nut_flush_draw_suit_on_flop2) >= 2 else False
 
-        return flopped_nut_wrap_non_nut_flush_draw_flop1, flopped_nut_wrap_non_nut_flush_draw_flop2
+        return flopped_nut_wrap_non_nut_flush_draw_flop1, flopped_nut_wrap_non_nut_flush_draw_flop2, flopped_nut_wrap_flop1, flopped_nut_wrap_flop2
 
     def non_nut_wrap_nut_flush_draw(self):
         # check if there is a wrap possible on flop and if I have any wrap
@@ -1790,20 +1797,22 @@ class AnalyseMyHandOnFlop(FlopHelper):
         flopped_second_nut_flush_draw_with_two_pair_or_overpair_flop1 = False
         flopped_second_nut_flush_draw_with_two_pair_or_overpair_flop2 = False
 
-        # Check I second nut flush draw exists and is in my hand
+        # Check if second nut flush draw exists and is in my hand
         if self.second_nut_flush_draw_nums_flop1:
             for num, suit in zip(self.num_list, self.suit_list):
                 if num == self.second_nut_flush_draw_nums_flop1 and suit == self.second_nut_flush_draw_suit_flop1:
-                    flopped_second_nut_flush_draw_with_two_pair_or_overpair_flop1 = True
+                    if self.suit_list.count(self.second_nut_flush_draw_suit_flop1) >= 2:
+                        flopped_second_nut_flush_draw_with_two_pair_or_overpair_flop1 = True
         # Check if I have overpair or two pair
         if not self.any_two_pair_flop1 and not self.overpair_on_flop1:
             flopped_second_nut_flush_draw_with_two_pair_or_overpair_flop1 = False
 
-        # Check I second nut flush draw exists and is in my hand
+        # same as above but flop2
         if self.second_nut_flush_draw_nums_flop2:
             for num, suit in zip(self.num_list, self.suit_list):
                 if num == self.second_nut_flush_draw_nums_flop2 and suit == self.second_nut_flush_draw_suit_flop2:
-                    flopped_second_nut_flush_draw_with_two_pair_or_overpair_flop2 = True
+                    if self.suit_list.count(self.second_nut_flush_draw_suit_flop2) >= 2:
+                        flopped_second_nut_flush_draw_with_two_pair_or_overpair_flop2 = True
         # Check if I have overpair or two pair
         if not self.any_two_pair_flop2 and not self.overpair_on_flop2:
             flopped_second_nut_flush_draw_with_two_pair_or_overpair_flop2 = False

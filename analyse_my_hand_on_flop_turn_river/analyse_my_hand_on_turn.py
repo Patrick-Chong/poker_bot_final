@@ -475,7 +475,7 @@ class AnalyseMyHandOnTurn:
 
         if two_card_completing_straights:
             # Next two lines removes duplicates
-            two_card_completing_straights.sort()
+            two_card_completing_straights.sort(reverse=True)
             list(two_card_completing_straights for two_card_completing_straights,_ in itertools.groupby(two_card_completing_straights))
             for pos, two_card in enumerate(two_card_completing_straights):
                 two_card_completing_straights[pos] = sorted(two_card, reverse=True)
@@ -765,11 +765,17 @@ class AnalyseMyHandOnTurn:
                         elif self.num_list.count(turn_nums[one_of_two_turns][1]) >= 2:
                             hand_ratings_turns[one_of_two_turns]['board_paired'] = 7  # overhouse, 7 7
                         elif turn_nums[one_of_two_turns][0] in self.num_list and turn_nums[one_of_two_turns][2] in self.num_list:
-                            hand_ratings_turns[one_of_two_turns]['board_paired'] = 6.5  # 'nutish' house as overhouse is available, 10 7
+                            hand_ratings_turns[one_of_two_turns]['board_paired'] = 6.5  # nut house with overhouse available 10, 5
                         elif turn_nums[one_of_two_turns][1] in self.num_list and turn_nums[one_of_two_turns][2] in self.num_list:
                             hand_ratings_turns[one_of_two_turns]['board_paired'] = 5  # lower house, 7 5
-                        elif turn_nums[one_of_two_turns][1] in self.num_list:
+                        elif turn_nums[one_of_two_turns][2] in self.num_list:
                             hand_ratings_turns[one_of_two_turns]['board_paired'] = 5  # trips
+
+                # underhouse
+                if not hand_ratings_turns[one_of_two_turns].get('board_paired'):
+                    for num in turn1_nums:
+                        if self.num_list.count(num) >= 2:
+                            hand_ratings_turns[one_of_two_turns]['board_paired'] = 6
 
     def is_flush_completed_on_turn(self):
         """
@@ -799,6 +805,12 @@ class AnalyseMyHandOnTurn:
                 self.hand_ratings_turn2['made_flush'] = 7
             elif self.suit_list.count(self.nut_flush_suit_turn2) >= 2:
                 self.hand_ratings_turn2['made_flush'] = 5
+
+        # Check if I actually have the flush and not just the nut flush card!
+        if self.suit_list.count(self.nut_flush_suit_turn1) < 2:
+            self.hand_ratings_turn1['made_flush'] = 0
+        if self.suit_list.count(self.nut_flush_suit_turn2) < 2:
+            self.hand_ratings_turn2['made_flush'] = 0
 
         # Nullification: if board is paired, rate flush as None
         if self.did_board_pair_on_turn1:

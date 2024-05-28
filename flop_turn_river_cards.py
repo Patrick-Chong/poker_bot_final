@@ -30,9 +30,9 @@ class TheFlop:
 		flop2 = [[14, 'D'], [12, 'D'], [8, 'C']]
 		"""
 		flop1, flop2, misdetected_flop_num = TheFlop.detect_flop_nums_and_suit()
-
-		flop1 = sorted(flop1, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
-		flop2 = sorted(flop2, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
+		if not misdetected_flop_num:
+			flop1 = sorted(flop1, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
+			flop2 = sorted(flop2, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
 
 		return flop1, flop2, misdetected_flop_num
 
@@ -43,6 +43,7 @@ class TheFlop:
 		I'll map some of the common examples here so that we can correct it, and add to it as I run it on
 		many different scenarios. 
 		"""
+		misdetected_board = False
 		valid_nums = {'1', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'}
 		corrector = {'T': '7', '1': '10', 'v': '7', 'g': '9', 'c': '9', 'S': '6', 'f': '9', 'a': '7', '&': '8',
 					 'i': '6', 'Ty': '7', 're':'7', 'v4':'7', 'V4':'7', 've':'7', 'if':'7'}
@@ -52,11 +53,15 @@ class TheFlop:
 				if i not in valid_nums:
 					if i in corrector:
 						num_list_or_turn_or_river_num[pos] = corrector[i]
+					else:
+						misdetected_board = True
 		# turn and river card
 		else:
 			if num_list_or_turn_or_river_num in corrector:
 				num_list_or_turn_or_river_num = corrector[num_list_or_turn_or_river_num]
-		return num_list_or_turn_or_river_num
+			elif num_list_or_turn_or_river_num not in valid_nums:
+				misdetected_board = True
+		return num_list_or_turn_or_river_num, misdetected_board
 
 	@staticmethod
 	def convert_j_q_k_a(num_list_or_turn_or_river_card):
@@ -144,16 +149,6 @@ class TheFlop:
 			return 'S'
 
 	@staticmethod
-	def replace_misdetected_num_with_seven (flop_turn_or_river_num_list, misdetected_pos):
-		"""
-		So far only 7's have been misdetected, so if something misdetects let's just make it a 7.
-
-		If this isn't right then change it down the line.
-		"""
-		flop_turn_or_river_num_list[misdetected_pos] = '7'
-		return flop_turn_or_river_num_list
-
-	@staticmethod
 	def detect_flop_nums_and_suit():
 		# (R)!!!! NOTE THAT FOR NUMBER OF LETTER DETECTION, THE MORE YOU CENTRALISE!! THE CARD THE BETTER IT DETECTS!
 		# IT'S NOT ABOUT ENLARGING THE IMAGE, IT'S ABOUT MAKING IT MORE CENTAL, SO IF IT LOOKS TOO FAR TO THE LEFT, THE EXTEND THE 
@@ -201,29 +196,34 @@ class TheFlop:
 					flop2_suit.append(TheFlop.determine_black_spades(cropped_im_path))
 
 		flop1_num = [i[:len(i)-1] for i in flop1_num]  # screenshot has additional chars, so only choose the number
-		flop1_num = TheFlop.number_corrector(flop1_num)
+		flop1_num, misdetected_flop = TheFlop.number_corrector(flop1_num)
+		if misdetected_flop:
+			return 'flop1_num_misdetected', 'flop1_num_misdetected', True
 
 		for pos, num in enumerate(flop1_num):
 			if len(num) != 1 and num != '10':
-				flop1_num = TheFlop.replace_misdetected_num_with_seven(flop1_num, pos)
 				print('################  ALERT   #######################')
-				print(f'###### num misdetected in flop1_nums position {pos}, replacing it with 7 ##########')
+				print(f'###### num misdetected in flop1_nums position {pos}, FOLDING AND MOVING TO NEXT HAND ##########')
 				print('Saving picsture of cards to misdetected_Cards directory')
-				logger.info(f'###### num misdetected in flop1_nums position {pos}, replacing it with 7 ##########')
+				logger.info(f'###### num misdetected in flop1_nums position {pos}, FOLDING AND MOVING TO NEXT HAND ##########')
 				logger.info('Saving picsture of cards to misdetected_Cards directory')
 				os.rename(f"{sys.path[0]}/photo_dump/flop1_card.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards/flop1_card.png')
+				return 'flop1_num_misdetected', 'flop1_num_misdetected', True
 
 		flop2_num = [i[:len(i)-1] for i in flop2_num]  # screenshot has additional chars, so only choose the number
-		flop2_num = TheFlop.number_corrector(flop2_num)
+		flop2_num, misdetected_flop = TheFlop.number_corrector(flop2_num)
+		if misdetected_flop:
+			return 'flop2_num_misdetected', 'flop2_num_misdetected', True
+
 		for pos, num in enumerate(flop2_num):
 			if len(num) != 1 and num != '10':
-				flop2_num = TheFlop.replace_misdetected_num_with_seven(flop2_num, pos)
 				print('################  ALERT   #######################')
-				print(f'###### num misdetected in flop2_nums position {pos}, replacing it with 7 ##########')
+				print(f'###### num misdetected in flop2_nums position {pos}, FOLDING AND MOVING TO NEXT HAND ##########')
 				print('Saving picsture of cards to misdetected_Cards directory')
-				logger.info(f'###### num misdetected in flop2_nums position {pos}, replacing it with 7 ##########')
+				logger.info(f'###### num misdetected in flop2_nums position {pos}, FOLDING AND MOVING TO NEXT HAND ##########')
 				logger.info('Saving picsture of cards to misdetected_Cards directory')
 				os.rename(f"{sys.path[0]}/photo_dump/flop2_card.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards/flop2_card.png')
+				return 'flop2_num_misdetected', 'flop2_num_misdetected', True
 
 		# converting J Q K A to -> 11, 12, 13, 14 ; it also turns all the values into an integer
 		flop1_num, misdetected_num_on_flop1 = TheFlop.convert_j_q_k_a(flop1_num)
@@ -268,7 +268,7 @@ class TheTurn(TheFlop):
 		(LEFT, UPPER, RIGHT, LOWER)
 		"""
 		turn1_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_turn1.png", region=(1029, 781, 29, 31))
-		turn2_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_turn2.png", region=(1029, 902, 26, 31))
+		turn2_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_turn2.png", region=(1029, 901, 26, 31))
 		turn1_image_path = f"{sys.path[0]}/photo_dump/ss_of_turn1.png"
 		turn2_image_path = f"{sys.path[0]}/photo_dump/ss_of_turn2.png"
 		# turn1_image.show()
@@ -293,12 +293,14 @@ class TheTurn(TheFlop):
 		turn2_suit = TheFlop.determine_black_spades(turn2_image_path)
 
 		# common number recognition problems, try correct
-		turn1_num = TheFlop.number_corrector(turn1_num)
-		turn2_num = TheFlop.number_corrector(turn2_num)
+		turn1_num, misdetected_turn_num1 = TheFlop.number_corrector(turn1_num)
+		turn2_num, misdetected_turn_num2 = TheFlop.number_corrector(turn2_num)
+		if misdetected_turn_num1 or misdetected_turn_num2:
+			return 'misdetected_turn_num', 'misdetected_turn_num', True
+
 		# convert the turn num to number if it is a face card
 		turn1_num, misdetected_turn1_num = self.convert_j_q_k_a(turn1_num)
 		turn2_num, misdetected_turn2_num = self.convert_j_q_k_a(turn2_num)
-
 
 		turn1_card = [turn1_num, turn1_suit]
 		turn2_card = [turn2_num, turn2_suit]
@@ -308,12 +310,12 @@ class TheTurn(TheFlop):
 			print('################  ALERT   #######################')
 			print(f'misdetected a card on turn1, turn1 looks like: {turn1_num}, saving turn1_num image to misdetected_cards')
 			logger.info(f'misdetected a card on turn1, turn1 looks like: {turn1_num}, saving turn1_num image to misdetected_cards')
-			os.rename(f"{sys.path[0]}/photo_dump/ss_of_turn1.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards')
+			os.rename(f"{sys.path[0]}/photo_dump/ss_of_turn1.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards/ss_of_turn1.png')
 		if misdetected_turn2_num:
 			print('################  ALERT   #######################')
 			print(f'misdetected a card on turn2, turn2 looks like: {turn2_num}, saving turn2_num image to misdetected_cards')
 			logger.info(f'misdetected a card on turn1, turn1 looks like: {turn2_num}, saving turn2_num image to misdetected_cards')
-			os.rename(f"{sys.path[0]}/photo_dump/ss_of_turn2.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards')
+			os.rename(f"{sys.path[0]}/photo_dump/ss_of_turn2.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards/ss_of_turn2.png')
 		misdetected_turn = True if (misdetected_turn1_num or misdetected_turn2_num) else False
 
 		return turn1_card, turn2_card, misdetected_turn
@@ -326,6 +328,9 @@ class TheTurn(TheFlop):
 		turn1_card, turn2_card = None, None
 
 		turn1_card, turn2_card, misdetected_turn = self.detect_turn_nums_and_suit()
+		if misdetected_turn:
+			return 'misdetected_turn_num', 'misdetected_turn_num', True
+
 		turn1_card[0] = int(turn1_card[0])
 		turn2_card[0] = int(turn2_card[0])
 
@@ -356,7 +361,7 @@ class TheRiver(TheTurn):
 		# river1_image.show()
 		# river2_image.show()
 
-		# turn card num and suit detection
+		# river card num and suit detection
 		river1_string = pytesseract.image_to_string(river1_image_path, config='--psm 6')
 		river2_string = pytesseract.image_to_string(river2_image_path, config='--psm 6')
 
@@ -375,8 +380,11 @@ class TheRiver(TheTurn):
 		river2_suit = TheFlop.determine_black_spades(river2_image_path)
 
 		# common number recognition problems, try correct
-		river1_num = TheFlop.number_corrector(river1_num)
-		river2_num = TheFlop.number_corrector(river2_num)
+		river1_num, misdetected_river1 = TheFlop.number_corrector(river1_num)
+		river2_num, misdetected_river2 = TheFlop.number_corrector(river2_num)
+		if misdetected_river1 or misdetected_river2:
+			return 'misdetected_river_num', 'misdetected_river_num', True
+
 		# convert the river num to number if it is a face card
 		river1_num, misdetected_river1_num = self.convert_j_q_k_a(river1_num)
 		river2_num, misdetected_river2_num = self.convert_j_q_k_a(river2_num)
@@ -392,13 +400,13 @@ class TheRiver(TheTurn):
 			print('################  ALERT   #######################')
 			print(f'misdetected a card on river1, river1 looks like: {river1_num}, saving river1_num image to misdetected_cards')
 			logger.info(f'misdetected a card on river2, river2 looks like: {river2_num}, saving river2_num image to misdetected_cards')
-			os.rename(f"{sys.path[0]}/photo_dump/ss_of_river1.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards')
+			os.rename(f"{sys.path[0]}/photo_dump/ss_of_river1.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards/ss_of_river1.png')
 
 		if misdetected_river2_num:
 			print('################  ALERT   #######################')
 			print(f'misdetected a card on turn2, turn2 looks like: {river2_num}, saving river2_num image to misdetected_cards')
 			logger.info(f'misdetected a card on turn1, turn1 looks like: {river2_num}, saving river2_num image to misdetected_cards')
-			os.rename(f"{sys.path[0]}/photo_dump/ss_of_river2.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards')
+			os.rename(f"{sys.path[0]}/photo_dump/ss_of_river2.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards/ss_of_river2.png')
 		misdetected_river_num = True if (misdetected_river1_num or misdetected_river2_num) else False
 
 		return river1_card, river2_card, misdetected_river_num
@@ -407,14 +415,13 @@ class TheRiver(TheTurn):
 		"""
 		river will look like: [[13, 'S'], [10, 'C'], [9, 'S'], [8, 'C'], [2, 'C] ; after we sort it.
 		"""
-		river1_card, river2_card, misdetected_river_num = None, None, False
 
 		river1_card, river2_card, misdetected_river_num = self.detect_river_nums_and_suit()
+		if misdetected_river_num:
+			return 'misdetected_river_num', 'misdetected_river_num', True
 
 		river1 = self.turn1 + [river1_card]
 		river2 = self.turn2 + [river2_card]
-
-
 
 		# Sort the turn cards with flop so everything is in descending order
 		river1 = sorted(river1, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True

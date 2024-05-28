@@ -4828,3 +4828,416 @@
 2024-05-27,08:52:04, suit_list is: ['C', 'C', 'D', 'C', 'C', 'H']
 2024-05-27,08:52:04, big_blind is: 0.6
 2024-05-27,08:52:06, Running analysis pre_flop to see what action to take
+2024-05-28,09:12:29, my_position is: 4
+2024-05-28,09:12:29, num_list is: [12, 10, 9, 7, 6, 2]
+2024-05-28,09:12:29, suit_list is: ['C', 'C', 'C', 'D', 'H', 'D']
+2024-05-28,09:12:29, big_blind is: 0.6
+2024-05-28,09:12:33, I hit the following on the flop: any_straight_or_wrap_draw_flop1
+2024-05-28,09:12:33, I hit the following on the flop: any_straight_or_wrap_draw_flop2
+2024-05-28,09:12:33, hand_ratings_flop1 is: {7: False, 6.75: False, 6: False, 5.5: False, 4: True} and hand_ratings_flop2 is: {7: False, 6.75: False, 6: False, 5.5: False, 4: True}
+2024-05-28,09:12:33, flop1 looks like: [(11, 'H'), (8, 'S'), (4, 'H')]
+2024-05-28,09:12:33, flop2 looks like: [(12, 'D'), (11, 'S'), (5, 'H')]
+2024-05-28,09:12:57, Running analysis on_turn to see what action to take
+2024-05-28,09:12:58, pot_size on_turn is: 1.2
+2024-05-28,09:12:58, guy_to_right_bet_size on_turn is: 0
+2024-05-28,09:12:58, My hand not strong enough on turn but no one bet, so checking
+2024-05-28,09:13:04, my hand rating on turn1 looks like: {'board_paired': 0, 'made_flush': 0, 'made_straight': 0, 'set_with_nothing_completed': 0, 'set_with_something_completed': 0, 'combo_draw': 5, 'straight_flush': 0}
+2024-05-28,09:13:04, my hand rating on turn2 looks like: {'board_paired': 0, 'made_flush': 0, 'made_straight': 0, 'set_with_nothing_completed': 0, 'set_with_something_completed': 0, 'combo_draw': 0}
+2024-05-28,09:13:04, hand_rating_on_turn1 is: 5 and hand_rating_on_turn2 is 0
+2024-05-28,09:13:04, turn1 looks like: [(11, 'H'), (8, 'S'), (4, 'H'), [3, 'S']]
+2024-05-28,09:13:04, turn2 looks like: [(12, 'D'), (11, 'S'), [10, 'S'], (5, 'H')]
+2024-05-28,09:13:25, Running analysis on_river to see what action to take
+2024-05-28,09:13:26, pot_size on_river is: 1.2
+2024-05-28,09:13:26, guy_to_right_bet_size on_river is: 0
+2024-05-28,09:15:35, my_position is: 4
+2024-05-28,09:15:35, num_list is: [14, 12, 11, 10, 10, 9]
+2024-05-28,09:15:35, suit_list is: ['D', 'C', 'D', 'S', 'C', 'C']
+2024-05-28,09:15:35, big_blind is: 0.6
+2024-05-28,09:15:38, Running analysis pre_flop to see what action to take
+2024-05-28,09:16:45, my_position is: 4
+2024-05-28,09:16:45, num_list is: [14, 12, 11, 10, 10, 9]
+2024-05-28,09:16:45, suit_list is: ['D', 'C', 'D', 'S', 'C', 'C']
+2024-05-28,09:16:45, big_blind is: 0.6
+2024-05-28,09:16:53, my_position is: 6
+2024-05-28,09:16:53, num_list is: [14, 14, 13, 13, 4, 2]
+2024-05-28,09:16:53, suit_list is: ['S', 'C', 'H', 'D', 'H', 'S']
+2024-05-28,09:16:53, big_blind is: 0.6
+2024-05-28,09:16:56, Running analysis pre_flop to see what action to take
+2024-05-28,09:17:11, hand_ratings_flop1 is: {7: False, 6.75: False, 6: False, 5.5: False, 4: False} and hand_ratings_flop2 is: {7: False, 6.75: False, 6: False, 5.5: False, 4: False}
+2024-05-28,09:17:11, flop1 looks like: [(10, 'C'), (8, 'C'), (6, 'C')]
+2024-05-28,09:17:11, flop2 looks like: [(7, 'D'), (5, 'S'), (3, 'H')]
+2024-05-28,09:17:14, Running analysis on_flop to see what action to take
+2024-05-28,09:17:16, pot_size on_flop is: 1.2
+2024-05-28,09:17:16, guy_to_right_bet_size on_flop is: 0
+2024-05-28,09:17:16, everyone checked behind me, so I am checking
+2024-05-28,09:17:23, flush is completed on turn1
+2024-05-28,09:17:23, my hand rating on turn1 looks like: {'board_paired': 0, 'made_flush': 7, 'made_straight': 0, 'set_with_nothing_completed': 0, 'set_with_something_completed': 0, 'combo_draw': 0, 'straight_flush': 0}
+2024-05-28,09:17:23, my hand rating on turn2 looks like: {'board_paired': 0, 'made_flush': 0, 'made_straight': 0, 'set_with_nothing_completed': 0, 'set_with_something_completed': 0, 'combo_draw': 0}
+2024-05-28,09:17:23, hand_rating_on_turn1 is: 7 and hand_rating_on_turn2 is 0
+2024-05-28,09:17:23, turn1 looks like: [(10, 'C'), (8, 'C'), (6, 'C'), [3, 'S']]
+2024-05-28,09:17:23, turn2 looks like: [[10, 'H'], (7, 'D'), (5, 'S'), (3, 'H')]
+2024-05-28,09:17:41, Running analysis on_turn to see what action to take
+2024-05-28,09:17:43, pot_size on_turn is: 1.2
+2024-05-28,09:17:43, guy_to_right_bet_size on_turn is: 0
+2024-05-28,09:18:01, #########end of hand detected, moving to new hand#############
+2024-05-28,09:18:06, my_position is: 6
+2024-05-28,09:18:06, num_list is: [14, 14, 13, 13, 4, 2]
+2024-05-28,09:18:06, suit_list is: ['S', 'C', 'H', 'D', 'H', 'S']
+2024-05-28,09:18:06, big_blind is: 0.6
+2024-05-28,09:18:19, my_position is: 4
+2024-05-28,09:18:19, num_list is: [14, 13, 11, 10, 7, 6]
+2024-05-28,09:18:19, suit_list is: ['H', 'D', 'S', 'C', 'C', 'C']
+2024-05-28,09:18:19, big_blind is: 0.6
+2024-05-28,09:18:24, Running analysis pre_flop to see what action to take
+2024-05-28,09:18:51, my_position is: 6
+2024-05-28,09:18:51, num_list is: [14, 13, 8, 5, 4, 2]
+2024-05-28,09:18:51, suit_list is: ['C', 'S', 'C', 'C', 'C', 'C']
+2024-05-28,09:18:51, big_blind is: 0.6
+2024-05-28,09:18:54, I hit the following on the flop: any_two_pair_flop1
+2024-05-28,09:18:54, I hit the following on the flop: any_two_pair_flop2
+2024-05-28,09:18:54, hand_ratings_flop1 is: {7: False, 6.75: False, 6: False, 5.5: False, 4: True} and hand_ratings_flop2 is: {7: False, 6.75: False, 6: False, 5.5: False, 4: True}
+2024-05-28,09:18:54, flop1 looks like: [(13, 'D'), (9, 'C'), (8, 'S')]
+2024-05-28,09:18:54, flop2 looks like: [(13, 'C'), (6, 'H'), (5, 'S')]
+2024-05-28,09:18:58, Running analysis on_flop to see what action to take
+2024-05-28,09:18:59, pot_size on_flop is: 1.2
+2024-05-28,09:18:59, guy_to_right_bet_size on_flop is: 0
+2024-05-28,09:18:59, everyone checked behind me, so I am checking
+2024-05-28,09:19:07, my hand rating on turn1 looks like: {'board_paired': 0, 'made_flush': 0, 'made_straight': 0, 'set_with_nothing_completed': 0, 'set_with_something_completed': 0, 'combo_draw': 0, 'straight_flush': 0}
+2024-05-28,09:19:07, my hand rating on turn2 looks like: {'board_paired': 0, 'made_flush': 0, 'made_straight': 0, 'set_with_nothing_completed': 0, 'set_with_something_completed': 0, 'combo_draw': 0}
+2024-05-28,09:19:07, hand_rating_on_turn1 is: 0 and hand_rating_on_turn2 is 0
+2024-05-28,09:19:07, turn1 looks like: [(13, 'D'), (9, 'C'), (8, 'S'), [5, 'H']]
+2024-05-28,09:19:07, turn2 looks like: [(13, 'C'), [10, 'S'], (6, 'H'), (5, 'S')]
+2024-05-28,09:19:25, Running analysis on_turn to see what action to take
+2024-05-28,09:19:27, pot_size on_turn is: 1.2
+2024-05-28,09:19:27, guy_to_right_bet_size on_turn is: 0
+2024-05-28,09:19:27, My hand not strong enough on turn but no one bet, so checking
+2024-05-28,09:19:34, river1 looks like: [(13, 'D'), [13, 'H'], (9, 'C'), (8, 'S'), [5, 'H']]
+2024-05-28,09:19:34, river2 looks like: [(13, 'C'), [10, 'S'], (6, 'H'), (5, 'S'), [3, 'S']]
+2024-05-28,09:21:27, my_position is: 3
+2024-05-28,09:21:27, num_list is: [14, 8, 7, 4, 3, 2]
+2024-05-28,09:21:27, suit_list is: ['C', 'D', 'H', 'H', 'D', 'D']
+2024-05-28,09:21:27, big_blind is: 0.6
+2024-05-28,09:21:39, Running analysis pre_flop to see what action to take
+2024-05-28,09:21:47, Running analysis on_flop to see what action to take
+2024-05-28,09:21:49, pot_size on_flop is: 1.2
+2024-05-28,09:21:49, guy_to_right_bet_size on_flop is: 0
+2024-05-28,09:21:49, everyone checked behind me, so I am checking
+2024-05-28,09:49:15, my_position is: 6
+2024-05-28,09:49:15, num_list is: [12, 11, 10, 8, 2, 2]
+2024-05-28,09:49:15, suit_list is: ['C', 'H', 'C', 'S', 'H', 'D']
+2024-05-28,09:49:15, big_blind is: 0.6
+2024-05-28,09:49:18, Running analysis pre_flop to see what action to take
+2024-05-28,09:49:29, I hit the following on the flop: flopped_any_set_flop1
+2024-05-28,09:49:29, I hit the following on the flop: any_flush_draw_flop1
+2024-05-28,09:49:29, I hit the following on the flop: any_two_pair_flop1
+2024-05-28,09:49:29, I hit the following on the flop: any_straight_or_wrap_draw_flop2
+2024-05-28,09:49:29, I hit the following on the flop: any_two_pair_flop2
+2024-05-28,09:49:29, hand_ratings_flop1 is: {7: False, 6.75: False, 6: False, 5.5: True, 4: True} and hand_ratings_flop2 is: {7: False, 6.75: False, 6: False, 5.5: False, 4: True}
+2024-05-28,09:49:29, flop1 looks like: [(14, 'C'), (11, 'D'), (2, 'C')]
+2024-05-28,09:49:29, flop2 looks like: [(12, 'S'), (10, 'H'), (5, 'D')]
+2024-05-28,09:49:32, Running analysis on_flop to see what action to take
+2024-05-28,09:49:34, pot_size on_flop is: 1.2
+2024-05-28,09:49:34, guy_to_right_bet_size on_flop is: 0
+2024-05-28,09:49:34, everyone checked behind me, so I am checking
+2024-05-28,09:49:40, board is paired on turn2
+2024-05-28,09:50:17, my hand rating on turn1 looks like: {'board_paired': 0, 'made_flush': 0, 'made_straight': 0, 'set_with_nothing_completed': 0, 'set_with_something_completed': 5, 'combo_draw': 5, 'straight_flush': 0}
+2024-05-28,09:50:17, my hand rating on turn2 looks like: {'board_paired': 7, 'made_flush': 0, 'made_straight': 0, 'set_with_nothing_completed': 0, 'set_with_something_completed': 0, 'combo_draw': 0}
+2024-05-28,09:50:17, hand_rating_on_turn1 is: 5 and hand_rating_on_turn2 is 7
+2024-05-28,09:50:17, turn1 looks like: [(14, 'C'), (11, 'D'), [3, 'D'], (2, 'C')]
+2024-05-28,09:50:17, turn2 looks like: [(12, 'S'), [12, 'H'], (10, 'H'), (5, 'D')]
+2024-05-28,09:50:36, my_position is: 6
+2024-05-28,09:50:36, num_list is: [12, 11, 10, 8, 2, 2]
+2024-05-28,09:50:36, suit_list is: ['C', 'H', 'C', 'S', 'H', 'D']
+2024-05-28,09:50:36, big_blind is: 0.6
+2024-05-28,09:50:53, my_position is: 3
+2024-05-28,09:50:53, num_list is: [13, 13, 9, 7, 6, 2]
+2024-05-28,09:50:53, suit_list is: ['H', 'D', 'S', 'C', 'C', 'S']
+2024-05-28,09:50:53, big_blind is: 0.6
+2024-05-28,09:50:55, Running analysis pre_flop to see what action to take
+2024-05-28,09:51:03, hand_ratings_flop1 is: {7: False, 6.75: False, 6: False, 5.5: False, 4: False} and hand_ratings_flop2 is: {7: False, 6.75: False, 6: False, 5.5: False, 4: False}
+2024-05-28,09:51:03, flop1 looks like: [(14, 'H'), (8, 'D'), (8, 'C')]
+2024-05-28,09:51:03, flop2 looks like: [(14, 'C'), (10, 'D'), (5, 'S')]
+2024-05-28,09:51:04, Running analysis on_flop to see what action to take
+2024-05-28,09:51:05, pot_size on_flop is: 1.2
+2024-05-28,09:51:05, guy_to_right_bet_size on_flop is: 0
+2024-05-28,09:51:05, everyone checked behind me, so I am checking
+2024-05-28,09:51:12, board is paired on turn1
+2024-05-28,09:51:12, board is paired on turn2
+2024-05-28,09:51:12, my hand rating on turn1 looks like: {'board_paired': 0, 'made_flush': 0, 'made_straight': 0, 'set_with_nothing_completed': 0, 'set_with_something_completed': 0, 'combo_draw': 0, 'straight_flush': 0}
+2024-05-28,09:51:12, my hand rating on turn2 looks like: {'board_paired': 0, 'made_flush': 0, 'made_straight': 0, 'set_with_nothing_completed': 0, 'set_with_something_completed': 0, 'combo_draw': 0}
+2024-05-28,09:51:12, hand_rating_on_turn1 is: 0 and hand_rating_on_turn2 is 0
+2024-05-28,09:51:12, turn1 looks like: [(14, 'H'), (8, 'D'), (8, 'C'), [4, 'S']]
+2024-05-28,09:51:12, turn2 looks like: [(14, 'C'), [14, 'D'], (10, 'D'), (5, 'S')]
+2024-05-28,09:51:13, Running analysis on_turn to see what action to take
+2024-05-28,09:51:15, pot_size on_turn is: 1.2
+2024-05-28,09:51:15, guy_to_right_bet_size on_turn is: 0
+2024-05-28,09:51:15, My hand not strong enough on turn but no one bet, so checking
+2024-05-28,09:51:21, river1 looks like: [(14, 'H'), [13, 'S'], (8, 'D'), (8, 'C'), [4, 'S']]
+2024-05-28,09:51:21, river2 looks like: [(14, 'C'), [14, 'D'], (10, 'D'), [9, 'H'], (5, 'S')]
+2024-05-28,09:51:44, my_position is: 3
+2024-05-28,09:51:44, num_list is: [13, 13, 9, 7, 6, 2]
+2024-05-28,09:51:44, suit_list is: ['H', 'D', 'S', 'C', 'C', 'S']
+2024-05-28,09:51:44, big_blind is: 0.6
+2024-05-28,09:51:54, my_position is: 6
+2024-05-28,09:51:54, num_list is: [14, 13, 13, 7, 6, 6]
+2024-05-28,09:51:54, suit_list is: ['S', 'C', 'D', 'S', 'S', 'D']
+2024-05-28,09:51:54, big_blind is: 0.6
+2024-05-28,09:51:57, Running analysis pre_flop to see what action to take
+2024-05-28,09:52:06, I hit the following on the flop: second_nut_flush_draw_with_two_pair_or_overpair_on_flop1
+2024-05-28,09:52:06, I hit the following on the flop: flopped_top_set_no_made_flush_straight_flop2
+2024-05-28,09:52:06, I hit the following on the flop: nut_flush_draw_flop2
+2024-05-28,09:52:06, I hit the following on the flop: flopped_any_set_flop2
+2024-05-28,09:52:06, I hit the following on the flop: any_flush_draw_flop2
+2024-05-28,09:52:06, hand_ratings_flop1 is: {7: False, 6.75: False, 6: False, 5.5: True, 4: False} and hand_ratings_flop2 is: {7: False, 6.75: True, 6: False, 5.5: True, 4: True}
+2024-05-28,09:52:06, flop1 looks like: [(11, 'C'), (9, 'D'), (7, 'C')]
+2024-05-28,09:52:06, flop2 looks like: [(13, 'S'), (12, 'D'), (2, 'S')]
+2024-05-28,09:52:17, Running analysis on_flop to see what action to take
+2024-05-28,09:52:19, pot_size on_flop is: 1.2
+2024-05-28,09:52:19, guy_to_right_bet_size on_flop is: 0
+2024-05-28,09:52:34, I hit the following on the flop: second_nut_flush_draw_with_two_pair_or_overpair_on_flop1
+2024-05-28,09:52:34, I hit the following on the flop: flopped_top_set_no_made_flush_straight_flop2
+2024-05-28,09:52:34, I hit the following on the flop: nut_flush_draw_flop2
+2024-05-28,09:52:34, I hit the following on the flop: flopped_any_set_flop2
+2024-05-28,09:52:34, I hit the following on the flop: any_flush_draw_flop2
+2024-05-28,09:52:34, hand_ratings_flop1 is: {7: False, 6.75: False, 6: False, 5.5: True, 4: False} and hand_ratings_flop2 is: {7: False, 6.75: True, 6: False, 5.5: True, 4: True}
+2024-05-28,09:52:34, flop1 looks like: [(11, 'C'), (9, 'D'), (7, 'C')]
+2024-05-28,09:52:34, flop2 looks like: [(13, 'S'), (12, 'D'), (2, 'S')]
+2024-05-28,09:52:58, Running analysis pre_flop to see what action to take
+2024-05-28,10:00:30, my_position is: 2
+2024-05-28,10:00:30, num_list is: [13, 8, 7, 6, 3, 3]
+2024-05-28,10:00:30, suit_list is: ['C', 'H', 'D', 'S', 'C', 'D']
+2024-05-28,10:00:30, big_blind is: 0.6
+2024-05-28,10:00:40, Running analysis pre_flop to see what action to take
+2024-05-28,10:00:48, Running analysis on_flop to see what action to take
+2024-05-28,10:00:50, pot_size on_flop is: 3.6
+2024-05-28,10:00:50, guy_to_right_bet_size on_flop is: 0
+2024-05-28,10:00:50, everyone checked behind me, so I am checking
+2024-05-28,10:00:55, I hit the following on the flop: any_flush_draw_flop2
+2024-05-28,10:00:55, hand_ratings_flop1 is: {7: False, 6.75: False, 6: False, 5.5: False, 4: False} and hand_ratings_flop2 is: {7: False, 6.75: False, 6: False, 5.5: False, 4: True}
+2024-05-28,10:00:55, flop1 looks like: [(11, 'D'), (9, 'C'), (8, 'S')]
+2024-05-28,10:00:55, flop2 looks like: [(12, 'D'), (11, 'C'), (6, 'D')]
+2024-05-28,10:01:01, Running analysis on_flop to see what action to take
+2024-05-28,10:01:02, pot_size on_flop is: 3.6
+2024-05-28,10:01:02, guy_to_right_bet_size on_flop is: 3.6
+2024-05-28,10:01:02, someone bet, my hand is not strong enough to continue
+2024-05-28,10:01:07, #########end of hand detected, moving to new hand#############
+2024-05-28,10:01:13, my_position is: 6
+2024-05-28,10:01:13, num_list is: [12, 9, 7, 7, 6, 3]
+2024-05-28,10:01:13, suit_list is: ['S', 'D', 'C', 'D', 'C', 'H']
+2024-05-28,10:01:13, big_blind is: 0.6
+2024-05-28,10:01:16, Running analysis pre_flop to see what action to take
+2024-05-28,10:01:25, I hit the following on the flop: any_flush_draw_flop2
+2024-05-28,10:01:25, hand_ratings_flop1 is: {7: False, 6.75: False, 6: False, 5.5: False, 4: False} and hand_ratings_flop2 is: {7: False, 6.75: False, 6: False, 5.5: False, 4: True}
+2024-05-28,10:01:25, flop1 looks like: [(6, 'H'), (2, 'D'), (2, 'H')]
+2024-05-28,10:01:25, flop2 looks like: [(13, 'D'), (5, 'C'), (3, 'D')]
+2024-05-28,10:01:33, Running analysis on_flop to see what action to take
+2024-05-28,10:01:34, pot_size on_flop is: 1.2
+2024-05-28,10:01:34, guy_to_right_bet_size on_flop is: 0
+2024-05-28,10:01:34, everyone checked behind me, so I am checking
+2024-05-28,10:01:41, board is paired on turn1
+2024-05-28,10:01:41, my hand rating on turn1 looks like: {'board_paired': 0, 'made_flush': 0, 'made_straight': 0, 'set_with_nothing_completed': 0, 'set_with_something_completed': 0, 'combo_draw': 0, 'straight_flush': 0}
+2024-05-28,10:01:41, my hand rating on turn2 looks like: {'board_paired': 0, 'made_flush': 0, 'made_straight': 0, 'set_with_nothing_completed': 0, 'set_with_something_completed': 0, 'combo_draw': 0}
+2024-05-28,10:01:41, hand_rating_on_turn1 is: 0 and hand_rating_on_turn2 is 0
+2024-05-28,10:01:41, turn1 looks like: [(6, 'H'), [3, 'C'], (2, 'D'), (2, 'H')]
+2024-05-28,10:01:41, turn2 looks like: [[14, 'C'], (13, 'D'), (5, 'C'), (3, 'D')]
+2024-05-28,10:01:42, Running analysis on_turn to see what action to take
+2024-05-28,10:01:44, pot_size on_turn is: 1.2
+2024-05-28,10:01:44, guy_to_right_bet_size on_turn is: 0
+2024-05-28,10:01:44, My hand not strong enough on turn but no one bet, so checking
+2024-05-28,10:01:51, river1 looks like: [[12, 'H'], (6, 'H'), [3, 'C'], (2, 'D'), (2, 'H')]
+2024-05-28,10:01:51, river2 looks like: [[14, 'C'], (13, 'D'), (5, 'C'), [4, 'S'], (3, 'D')]
+2024-05-28,10:02:45, my_position is: 5
+2024-05-28,10:02:45, num_list is: [13, 12, 11, 8, 5, 4]
+2024-05-28,10:02:45, suit_list is: ['C', 'H', 'H', 'D', 'C', 'S']
+2024-05-28,10:02:45, big_blind is: 0.6
+2024-05-28,10:02:48, Running analysis pre_flop to see what action to take
+2024-05-28,10:03:01, Running analysis on_flop to see what action to take
+2024-05-28,10:03:02, pot_size on_flop is: 1.2
+2024-05-28,10:03:02, guy_to_right_bet_size on_flop is: 0
+2024-05-28,10:03:02, everyone checked behind me, so I am checking
+2024-05-28,10:03:06, ###### num misdetected in flop1_nums position 0, replacing it with 7 ##########
+2024-05-28,10:03:06, Saving picsture of cards to misdetected_Cards directory
+2024-05-28,10:03:08, board is paired on turn2
+2024-05-28,10:03:08, my hand rating on turn1 looks like: {'board_paired': 0, 'made_flush': 0, 'made_straight': 0, 'set_with_nothing_completed': 0, 'set_with_something_completed': 0, 'combo_draw': 0, 'straight_flush': 0}
+2024-05-28,10:03:08, my hand rating on turn2 looks like: {'board_paired': 0, 'made_flush': 0, 'made_straight': 0, 'set_with_nothing_completed': 0, 'set_with_something_completed': 0, 'combo_draw': 0}
+2024-05-28,10:03:08, hand_rating_on_turn1 is: 0 and hand_rating_on_turn2 is 0
+2024-05-28,10:03:08, turn1 looks like: [(14, 'D'), [12, 'S'], (7, 'H'), (5, 'S')]
+2024-05-28,10:03:08, turn2 looks like: [(13, 'D'), (7, 'D'), (6, 'C'), [6, 'D']]
+2024-05-28,10:03:29, Running analysis on_turn to see what action to take
+2024-05-28,10:03:31, pot_size on_turn is: 1.2
+2024-05-28,10:03:31, guy_to_right_bet_size on_turn is: 0
+2024-05-28,10:03:31, My hand not strong enough on turn but no one bet, so checking
+2024-05-28,10:03:36, ###### num misdetected in flop1_nums position 0, replacing it with 7 ##########
+2024-05-28,10:03:36, Saving picsture of cards to misdetected_Cards directory
+2024-05-28,10:03:38, river1 looks like: [(14, 'D'), [12, 'S'], (7, 'H'), [6, 'H'], (5, 'S')]
+2024-05-28,10:03:38, river2 looks like: [(13, 'D'), [9, 'D'], (7, 'D'), (6, 'C'), [6, 'D']]
+2024-05-28,10:08:52, my_position is: 6
+2024-05-28,10:08:52, num_list is: [14, 14, 14, 12, 7, 4]
+2024-05-28,10:08:52, suit_list is: ['S', 'H', 'C', 'C', 'H', 'H']
+2024-05-28,10:08:52, big_blind is: 0.6
+2024-05-28,10:08:56, I hit the following on the flop: flopped_top_set_no_made_flush_straight_flop2
+2024-05-28,10:08:56, I hit the following on the flop: flopped_any_set_flop2
+2024-05-28,10:08:56, I hit the following on the flop: any_two_pair_flop2
+2024-05-28,10:08:56, hand_ratings_flop1 is: {7: False, 6.75: False, 6: False, 5.5: False, 4: False} and hand_ratings_flop2 is: {7: False, 6.75: True, 6: False, 5.5: True, 4: True}
+2024-05-28,10:08:56, flop1 looks like: [(9, 'H'), (9, 'D'), (5, 'H')]
+2024-05-28,10:08:56, flop2 looks like: [(14, 'D'), (8, 'S'), (4, 'D')]
+2024-05-28,10:09:00, Running analysis on_flop to see what action to take
+2024-05-28,10:09:01, pot_size on_flop is: 1.2
+2024-05-28,10:09:01, guy_to_right_bet_size on_flop is: 0
+2024-05-28,10:09:01, everyone checked behind me, so I am checking
+2024-05-28,10:09:08, board is paired on turn1
+2024-05-28,10:09:08, my hand rating on turn1 looks like: {'board_paired': 0, 'made_flush': 0, 'made_straight': 0, 'set_with_nothing_completed': 0, 'set_with_something_completed': 0, 'combo_draw': 0, 'straight_flush': 0}
+2024-05-28,10:09:08, my hand rating on turn2 looks like: {'board_paired': 0, 'made_flush': 0, 'made_straight': 0, 'set_with_nothing_completed': 0, 'set_with_something_completed': 5, 'combo_draw': 0}
+2024-05-28,10:09:08, hand_rating_on_turn1 is: 0 and hand_rating_on_turn2 is 5
+2024-05-28,10:09:08, turn1 looks like: [(9, 'H'), (9, 'D'), [7, 'H'], (5, 'H')]
+2024-05-28,10:09:08, turn2 looks like: [(14, 'D'), (8, 'S'), [6, 'H'], (4, 'D')]
+2024-05-28,10:09:12, Running analysis on_turn to see what action to take
+2024-05-28,10:09:13, pot_size on_turn is: 1.2
+2024-05-28,10:09:13, guy_to_right_bet_size on_turn is: 0
+2024-05-28,10:09:13, My hand not strong enough on turn but no one bet, so checking
+2024-05-28,10:09:20, river1 looks like: [[10, 'H'], (9, 'H'), (9, 'D'), [7, 'H'], (5, 'H')]
+2024-05-28,10:09:20, river2 looks like: [(14, 'D'), (8, 'S'), [7, 'C'], [6, 'H'], (4, 'D')]
+2024-05-28,10:09:21, Running analysis on_river to see what action to take
+2024-05-28,10:09:22, pot_size on_river is: 1.2
+2024-05-28,10:09:22, guy_to_right_bet_size on_river is: 0
+2024-05-28,10:09:22, I have the following on the river:
+2024-05-28,10:09:22, did_i_river_quads_or_house_on_river1 has value: None
+2024-05-28,10:09:22, did_i_river_quads_or_house_on_river2 has value: None
+2024-05-28,10:09:22, did_i_river_flush_on_river1 has value: None
+2024-05-28,10:09:22, did_i_river_flush_on_river2 has value: None
+2024-05-28,10:09:22, did_i_river_straight_on_river1 has value: None
+2024-05-28,10:09:22, did_i_river_straight_on_river2 has value: None
+2024-05-28,10:09:22, did_i_river_set_on_river1 has value: None
+2024-05-28,10:09:22, did_i_river_set_on_river2 has value: top
+2024-05-28,10:09:22, did_i_river_straight_flush_river1 has value: False
+2024-05-28,10:09:22, did_i_river_straight_flush_river2 has value: False
+2024-05-28,10:09:33, #########end of hand detected, moving to new hand#############
+2024-05-28,10:09:40, my_position is: 3
+2024-05-28,10:09:40, num_list is: [11, 10, 9, 7, 5, 2]
+2024-05-28,10:09:40, suit_list is: ['D', 'C', 'H', 'H', 'D', 'C']
+2024-05-28,10:09:40, big_blind is: 0.6
+2024-05-28,10:09:44, I hit the following on the flop: any_two_pair_flop2
+2024-05-28,10:09:44, hand_ratings_flop1 is: {7: False, 6.75: False, 6: False, 5.5: False, 4: True} and hand_ratings_flop2 is: {7: False, 6.75: False, 6: False, 5.5: False, 4: True}
+2024-05-28,10:09:44, flop1 looks like: [(14, 'D'), (12, 'H'), (12, 'C')]
+2024-05-28,10:09:44, flop2 looks like: [(10, 'D'), (5, 'S'), (4, 'H')]
+2024-05-28,10:09:45, Running analysis on_flop to see what action to take
+2024-05-28,10:09:46, pot_size on_flop is: 1.2
+2024-05-28,10:09:46, guy_to_right_bet_size on_flop is: 0
+2024-05-28,10:09:46, everyone checked behind me, so I am checking
+2024-05-28,10:10:10, my_position is: 3
+2024-05-28,10:10:10, num_list is: [11, 10, 9, 7, 5, 2]
+2024-05-28,10:10:10, suit_list is: ['D', 'C', 'H', 'H', 'D', 'C']
+2024-05-28,10:10:10, big_blind is: 0.6
+2024-05-28,10:10:26, my_position is: 6
+2024-05-28,10:10:26, num_list is: [13, 12, 6, 5, 3, 3]
+2024-05-28,10:10:26, suit_list is: ['D', 'S', 'C', 'D', 'S', 'C']
+2024-05-28,10:10:26, big_blind is: 0.6
+2024-05-28,10:10:31, I hit the following on the flop: nut_wrap_non_nut_flush_draw_flop1
+2024-05-28,10:10:31, I hit the following on the flop: any_straight_or_wrap_draw_flop1
+2024-05-28,10:10:31, hand_ratings_flop1 is: {7: False, 6.75: False, 6: False, 5.5: True, 4: True} and hand_ratings_flop2 is: {7: False, 6.75: False, 6: False, 5.5: False, 4: False}
+2024-05-28,10:10:31, flop1 looks like: [(12, 'D'), (4, 'D'), (2, 'H')]
+2024-05-28,10:10:31, flop2 looks like: [(10, 'D'), (10, 'H'), (5, 'H')]
+2024-05-28,10:10:32, Running analysis on_flop to see what action to take
+2024-05-28,10:10:33, pot_size on_flop is: 1.2
+2024-05-28,10:10:33, guy_to_right_bet_size on_flop is: 0
+2024-05-28,10:10:33, everyone checked behind me, so I am checking
+2024-05-28,10:10:39, misdetected a card on turn1, turn1 looks like: ., saving turn2_num image to misdetected_cards
+2024-05-28,10:13:57, my_position is: 3
+2024-05-28,10:13:57, num_list is: [14, 14, 12, 11, 7, 2]
+2024-05-28,10:13:57, suit_list is: ['S', 'D', 'H', 'D', 'D', 'D']
+2024-05-28,10:13:57, big_blind is: 0.6
+2024-05-28,10:14:14, my_position is: 6
+2024-05-28,10:14:14, num_list is: [13, 11, 10, 7, 7, 5]
+2024-05-28,10:14:14, suit_list is: ['D', 'D', 'C', 'S', 'C', 'D']
+2024-05-28,10:14:14, big_blind is: 0.6
+2024-05-28,10:14:18, I hit the following on the flop: flopped_any_set_flop1
+2024-05-28,10:14:18, hand_ratings_flop1 is: {7: False, 6.75: False, 6: False, 5.5: True, 4: False} and hand_ratings_flop2 is: {7: False, 6.75: False, 6: False, 5.5: False, 4: False}
+2024-05-28,10:14:18, flop1 looks like: [(14, 'S'), (7, 'D'), (2, 'S')]
+2024-05-28,10:14:18, flop2 looks like: [(13, 'H'), (3, 'D'), (2, 'C')]
+2024-05-28,10:14:19, Running analysis on_flop to see what action to take
+2024-05-28,10:14:20, pot_size on_flop is: 1.2
+2024-05-28,10:14:20, guy_to_right_bet_size on_flop is: 0
+2024-05-28,10:14:20, everyone checked behind me, so I am checking
+2024-05-28,10:14:28, board is paired on turn2
+2024-05-28,10:14:28, my hand rating on turn1 looks like: {'board_paired': 0, 'made_flush': 0, 'made_straight': 0, 'set_with_nothing_completed': 0, 'set_with_something_completed': 5, 'combo_draw': 0, 'straight_flush': 0}
+2024-05-28,10:14:28, my hand rating on turn2 looks like: {'board_paired': 0, 'made_flush': 0, 'made_straight': 0, 'set_with_nothing_completed': 0, 'set_with_something_completed': 0, 'combo_draw': 0}
+2024-05-28,10:14:28, hand_rating_on_turn1 is: 5 and hand_rating_on_turn2 is 0
+2024-05-28,10:14:28, turn1 looks like: [(14, 'S'), (7, 'D'), [4, 'C'], (2, 'S')]
+2024-05-28,10:14:28, turn2 looks like: [(13, 'H'), (3, 'D'), (2, 'C'), [2, 'H']]
+2024-05-28,10:14:47, Running analysis on_turn to see what action to take
+2024-05-28,10:14:48, pot_size on_turn is: 1.2
+2024-05-28,10:14:48, guy_to_right_bet_size on_turn is: 0
+2024-05-28,10:14:48, My hand not strong enough on turn but no one bet, so checking
+2024-05-28,10:14:55, river1 looks like: [(14, 'S'), [8, 'S'], (7, 'D'), [4, 'C'], (2, 'S')]
+2024-05-28,10:14:55, river2 looks like: [(13, 'H'), [12, 'D'], (3, 'D'), (2, 'C'), [2, 'H']]
+2024-05-28,10:15:14, Running analysis on_river to see what action to take
+2024-05-28,10:15:15, pot_size on_river is: 1.2
+2024-05-28,10:15:15, guy_to_right_bet_size on_river is: 1.2
+2024-05-28,10:15:15, I have the following on the river:
+2024-05-28,10:15:15, did_i_river_quads_or_house_on_river1 has value: None
+2024-05-28,10:15:15, did_i_river_quads_or_house_on_river2 has value: None
+2024-05-28,10:15:15, did_i_river_flush_on_river1 has value: None
+2024-05-28,10:15:15, did_i_river_flush_on_river2 has value: None
+2024-05-28,10:15:15, did_i_river_straight_on_river1 has value: None
+2024-05-28,10:15:15, did_i_river_straight_on_river2 has value: None
+2024-05-28,10:15:15, did_i_river_set_on_river1 has value: bottom
+2024-05-28,10:15:15, did_i_river_set_on_river2 has value: None
+2024-05-28,10:15:15, did_i_river_straight_flush_river1 has value: False
+2024-05-28,10:15:15, did_i_river_straight_flush_river2 has value: False
+2024-05-28,10:15:20, #########end of hand detected, moving to new hand#############
+2024-05-28,10:15:26, my_position is: 3
+2024-05-28,10:15:26, num_list is: [11, 10, 8, 8, 5, 3]
+2024-05-28,10:15:26, suit_list is: ['S', 'D', 'C', 'D', 'D', 'H']
+2024-05-28,10:15:26, big_blind is: 0.6
+2024-05-28,10:15:31, I hit the following on the flop: any_straight_or_wrap_draw_flop2
+2024-05-28,10:15:31, hand_ratings_flop1 is: {7: False, 6.75: False, 6: False, 5.5: False, 4: False} and hand_ratings_flop2 is: {7: False, 6.75: False, 6: False, 5.5: False, 4: True}
+2024-05-28,10:15:31, flop1 looks like: [(14, 'D'), (14, 'H'), (6, 'C')]
+2024-05-28,10:15:31, flop2 looks like: [(14, 'S'), (7, 'H'), (6, 'D')]
+2024-05-28,10:15:32, Running analysis on_flop to see what action to take
+2024-05-28,10:15:33, pot_size on_flop is: 1.2
+2024-05-28,10:15:33, guy_to_right_bet_size on_flop is: 0
+2024-05-28,10:15:33, everyone checked behind me, so I am checking
+2024-05-28,10:15:57, board is paired on turn1
+2024-05-28,10:15:57, my hand rating on turn1 looks like: {'board_paired': 0, 'made_flush': 0, 'made_straight': 0, 'set_with_nothing_completed': 0, 'set_with_something_completed': 0, 'combo_draw': 0, 'straight_flush': 0}
+2024-05-28,10:15:57, my hand rating on turn2 looks like: {'board_paired': 0, 'made_flush': 0, 'made_straight': 0, 'set_with_nothing_completed': 0, 'set_with_something_completed': 0, 'combo_draw': 0}
+2024-05-28,10:15:57, hand_rating_on_turn1 is: 0 and hand_rating_on_turn2 is 0
+2024-05-28,10:15:57, turn1 looks like: [(14, 'D'), (14, 'H'), [8, 'S'], (6, 'C')]
+2024-05-28,10:15:57, turn2 looks like: [(14, 'S'), [12, 'C'], (7, 'H'), (6, 'D')]
+2024-05-28,10:15:58, Running analysis on_turn to see what action to take
+2024-05-28,10:15:59, pot_size on_turn is: 1.2
+2024-05-28,10:15:59, guy_to_right_bet_size on_turn is: 0
+2024-05-28,10:15:59, My hand not strong enough on turn but no one bet, so checking
+2024-05-28,10:16:06, river1 looks like: [(14, 'D'), (14, 'H'), [8, 'S'], (6, 'C'), [4, 'D']]
+2024-05-28,10:16:06, river2 looks like: [(14, 'S'), [12, 'C'], [10, 'H'], (7, 'H'), (6, 'D')]
+2024-05-28,10:16:07, Running analysis on_river to see what action to take
+2024-05-28,10:16:08, pot_size on_river is: 1.2
+2024-05-28,10:16:08, guy_to_right_bet_size on_river is: 0
+2024-05-28,10:16:08, I have the following on the river:
+2024-05-28,10:16:08, did_i_river_quads_or_house_on_river1 has value: nut_house
+2024-05-28,10:16:08, did_i_river_quads_or_house_on_river2 has value: trips
+2024-05-28,10:16:08, did_i_river_flush_on_river1 has value: None
+2024-05-28,10:16:08, did_i_river_flush_on_river2 has value: None
+2024-05-28,10:16:08, did_i_river_straight_on_river1 has value: None
+2024-05-28,10:16:08, did_i_river_straight_on_river2 has value: None
+2024-05-28,10:16:08, did_i_river_set_on_river1 has value: middle
+2024-05-28,10:16:08, did_i_river_set_on_river2 has value: None
+2024-05-28,10:16:08, did_i_river_straight_flush_river1 has value: False
+2024-05-28,10:16:08, did_i_river_straight_flush_river2 has value: False
+2024-05-28,10:16:34, #########end of hand detected, moving to new hand#############
+2024-05-28,10:16:48, my_position is: 6
+2024-05-28,10:16:48, num_list is: [13, 11, 11, 8, 7, 5]
+2024-05-28,10:16:48, suit_list is: ['S', 'S', 'H', 'S', 'S', 'C']
+2024-05-28,10:16:48, big_blind is: 0.6
+2024-05-28,10:16:52, I hit the following on the flop: any_two_pair_flop1
+2024-05-28,10:16:52, I hit the following on the flop: any_straight_completed_flop1
+2024-05-28,10:16:52, I hit the following on the flop: any_set_on_made_flush_straight_board_flop2
+2024-05-28,10:16:52, I hit the following on the flop: flopped_any_set_flop2
+2024-05-28,10:16:52, I hit the following on the flop: any_straight_completed_flop2
+2024-05-28,10:16:52, hand_ratings_flop1 is: {7: False, 6.75: False, 6: False, 5.5: False, 4: True} and hand_ratings_flop2 is: {7: False, 6.75: False, 6: False, 5.5: True, 4: True}
+2024-05-28,10:16:52, flop1 looks like: [(13, 'H'), (8, 'D'), (2, 'H')]
+2024-05-28,10:16:52, flop2 looks like: [(11, 'D'), (10, 'C'), (9, 'D')]
+2024-05-28,10:17:08, Running analysis on_flop to see what action to take
+2024-05-28,10:17:09, pot_size on_flop is: 1.2
+2024-05-28,10:17:09, guy_to_right_bet_size on_flop is: 0
+2024-05-28,10:17:09, everyone checked behind me, so I am checking
+2024-05-28,10:17:16, misdetected a card on turn1, turn1 looks like: ., saving turn2_num image to misdetected_cards
