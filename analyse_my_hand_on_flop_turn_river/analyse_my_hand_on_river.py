@@ -65,10 +65,6 @@ class AnalyseMyHandOnRiver:
         river2_nums = [card[0] for card in self.river2]
         board_paired_highest_river1_card = False
         board_paired_highest_river2_card = False
-        # below crashes out with
-        # TypeError: 'int' object is not iterable
-        print(f'self.river1 looks like {self.river1}')
-        print(f'self.river2 looks like {self.river2}')
 
         count_of_each_nums_on_river1 = Counter(river1_nums)  # Counter(10: 2, 7: 1, 4: 1})
         count_of_each_nums_on_river2 = Counter(river2_nums)

@@ -130,8 +130,8 @@ def determine_suit_clubs_hearts_diamonds(card_number):
 def generate_suit_list_from_my_hand():
 	# crop_rectangle tuple represents (LEFT, UPPER, RIGHT, LOWER).
 	im = Image.open(f"{sys.path[0]}/photo_dump/my_hand.png")
-	rectangle_dimensions_of_six_cards_higher_up = [(2, 0, 23, 80), (28, 0, 52, 80), (54, 0, 79, 80),
-													(79, 0, 104, 80), (106, 0, 130, 80), (133, 0, 156, 80)]
+	rectangle_dimensions_of_six_cards_higher_up = [(3, 0, 25, 80), (28, 0, 52, 80), (54, 0, 79, 80),
+													(80, 0, 104, 80), (106, 0, 130, 80), (135, 0, 156, 80)]
 	for i in range(6):
 		crop_rectangle = rectangle_dimensions_of_six_cards_higher_up[i]
 		cropped_im = im.crop(crop_rectangle)

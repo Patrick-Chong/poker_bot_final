@@ -27,11 +27,11 @@ def generate_num_list_from_my_hand():
 	# Common cards used to fill num list
 	common_num_cards = {'A', 'K', 'Q', 'J', '10', '9', '8', '7', '6', '5', '4', '3', '2'}
 	num_list_detection = []
-	ss_of_my_hand = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/my_hand.png", region=(542, 123, 158, 39))
+	ss_of_my_hand = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/my_hand.png", region=(543, 123, 158, 39))
 	ss_of_my_hand.show()
 
-	num_list_6_cards = [(4, 0, 27, 47), (28, 0, 52, 45), (55, 1, 80, 54),
-						(82, 0, 105, 47), (108, 0, 131, 45), (133, 1, 158, 54)]
+	num_list_6_cards =  [(3, 0, 25, 80), (28, 0, 52, 80), (54, 0, 79, 80),
+						(80, 0, 104, 80), (106, 0, 130, 80), (135, 0, 156, 80)]
 	num_list_image_open = Image.open(f"{sys.path[0]}/photo_dump/my_hand.png")
 	count = 1
 	for coordinate_split in num_list_6_cards:
@@ -262,13 +262,13 @@ def detect_river_nums_and_suit():
 	print(f'river2_num looks like {river2_num}')
 
 
-# print(generate_num_list_from_my_hand())  # generated image of 6 cards in my hand and each individual card
+print(generate_num_list_from_my_hand())  # generated image of 6 cards in my hand and each individual card
 #
 # print(get_stack_sizes())  # generates image of everyone's stack size
 
 # print(detect_flop_nums_and_suit())  # generates image of the 3 cards on the flop
 #
-print(detect_turn_nums_and_suit())  # generates image of the turn card by itself
+# print(detect_turn_nums_and_suit())  # generates image of the turn card by itself
 #
 # print(detect_river_nums_and_suit())  # generates image of the river card by itself
 

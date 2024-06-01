@@ -54,7 +54,9 @@ class TheFlop:
 					if i in corrector:
 						num_list_or_turn_or_river_num[pos] = corrector[i]
 					else:
-						misdetected_board = True
+						if i not in valid_nums:
+							misdetected_board = True
+							break
 		# turn and river card
 		else:
 			if num_list_or_turn_or_river_num in corrector:
