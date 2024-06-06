@@ -69,7 +69,7 @@ class AnalyseMyHandOnRiver:
         count_of_each_nums_on_river1 = Counter(river1_nums)  # Counter(10: 2, 7: 1, 4: 1})
         count_of_each_nums_on_river2 = Counter(river2_nums)
         board_paired_river1 = True if any(count_of_each_nums_on_river1[num] >=2 for num in count_of_each_nums_on_river1) else False
-        board_paired_river2 = True if any(count_of_each_nums_on_river2[num] >=2 for num in count_of_each_nums_on_river2) else False
+        board_paixred_river2 = True if any(count_of_each_nums_on_river2[num] >=2 for num in count_of_each_nums_on_river2) else False
 
         if len(set(river1_nums)) <= 4:
             if count_of_each_nums_on_river1[self.river1[0][0]] >= 2:

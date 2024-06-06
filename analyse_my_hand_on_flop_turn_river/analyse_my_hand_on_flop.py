@@ -97,6 +97,11 @@ class FlopHelper:
         # Is straight flush possible, or rather all two card straight flush combis
         # e.g. [[[8, 'C'], [7, 'C']], [[6, 'D'], [5, 'D']]]
         self.two_card_straight_flush_on_flop_combis = self.two_card_straight_flush_combis_on_flop_generator()
+
+        # Is dry_board; that is no flush draw or straight draw on the flop
+        self.dry_flop_generator = self.dry_flop()
+        self.dry_flop1 = self.dry_flop_generator[0]
+        self.dry_flop2 = self.dry_flop_generator[1]
         print('#############################################')
 
     @staticmethod
@@ -653,6 +658,17 @@ class FlopHelper:
         return two_card_straight_flush_combis
 
 
+    def dry_flop(self):
+        """
+        Will return True if either flops is dry.
+        A dry flop is considered one where there is no flush or straight draw.
+        """
+        flop1_is_dry = True if not self.two_card_straight_draw_combi_flop1 and not self.is_flush_draw_on_flop1 and not self.is_board_paired_on_flop1 else False
+        flop2_is_dry = True if not self.two_card_straight_draw_combi_flop2 and not self.is_flush_draw_on_flop2 and not self.is_board_paired_on_flop2 else False
+
+        return flop1_is_dry, flop2_is_dry
+
+
 class AnalyseFlopDecision:
 
     def __init__(self, guy_to_right_bet_size, pot_size,
@@ -668,7 +684,7 @@ class AnalyseFlopDecision:
         # self.check_raise_f = self.helper_check_raise()  # UNUSED CURRENTLY, USE LATER
         self.check_bet_three_bet_behind_me = self.check_bet_three_bet()
 
-    def analyse_action_on_flop(self, my_hand_rating_on_flop1, my_hand_rating_on_flop2, possible_exploit, action=None, extra_information=None):
+    def analyse_action_on_flop(self, my_hand_rating_on_flop1, my_hand_rating_on_flop2, action=None, extra_information=None):
         """
         Things I should consider when making a decision on what action to take on flop:
         1) my equity on both flops
