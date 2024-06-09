@@ -210,8 +210,8 @@ class TestAnalyseMyHandOnTurn:
         # (([[10, 'S'], [7, 'C'], [5, 'C'], [5, 'S']], [[10, 'S'], [7, 'C'], [5, 'C'], [5, 'S']]), [8, 7, 5, 3, 2, 2], True, False, 5),
         # (([[7, 'S'], [7, 'C'], [4, 'C'], [4, 'S']], [[7, 'S'], [7, 'C'], [4, 'C'], [4, 'S']]), [14, 4, 4, 3, 3, 2], True, True, 7), # bot
         # (([[13, 'S'], [9, 'C'], [8, 'C'], [8, 'S']], [[13, 'S'], [9, 'C'], [8, 'C'], [8, 'S']]), [14, 10, 9, 7, 3, 2], True, False, 0), # bot, rated my hand a 5 when I didn't have any of the board pairing in my hand
-        (([[14, 'S'], [14, 'C'], [8, 'C'], [6, 'S']], [[14, 'S'], [14, 'C'], [8, 'C'], [6, 'S']]), [11, 10, 8, 8, 5, 3], True, True, 6), # bot, did not detect when I had underhouse
-    ])
+        # (([[14, 'S'], [14, 'C'], [8, 'C'], [6, 'S']], [[14, 'S'], [14, 'C'], [8, 'C'], [6, 'S']]), [11, 10, 8, 8, 5, 3], True, True, 6), # bot, did not detect when I had underhouse
+        (([[13, 'S'], [10, 'C'], [5, 'C'], [5, 'S']], [[13, 'S'], [10, 'C'], [5, 'C'], [5, 'S']]), [11, 11, 10, 4, 3, 3], True, False, 0)]) # bot, detected house when I did not have one
     def test_is_board_paired_on_turn(self, turns, num_list, did_board_pair_on_turn,board_pair_top_card_turn, my_hand_rating):
         amhot = AnalyseMyHandOnTurn(num_list, suit_list, turns[0], turns[1])
         amhot.did_board_pair_on_turn1 = did_board_pair_on_turn

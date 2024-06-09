@@ -215,6 +215,7 @@ def need_to_act_in_the_same_street(streets_completed, street_we_are_on, action, 
 	"""
 	latest_street = max(street_to_num_mapper[street] for street in streets_completed if streets_completed[street])
 	if street_to_num_mapper[street_we_are_on] < latest_street:
+		print('we are in a previous street to latest street, i.e a new hand so FOLD and move to new hand')
 		return 'FOLD'
 	while streets_completed[street_we_are_on]:
 		if is_it_my_turn_to_act.is_it_my_turn_to_act():
@@ -234,13 +235,15 @@ def need_to_act_in_the_same_street(streets_completed, street_we_are_on, action, 
 				click_fold_call_bet('FOLD')
 				break
 			street_we_are_on = ftr.determine_on_what_street()
-			if not streets_completed[street_we_are_on]:
+			latest_street = max(street_to_num_mapper[street] for street in streets_completed if streets_completed[street])
+			if street_to_num_mapper[street_we_are_on] < latest_street:
 				print('we are in a previous street then the latest one, i.e. new hand so FOLD and move to next hand')
 				return 'FOLD'
 		street_we_are_on = ftr.determine_on_what_street()
 		if not streets_completed[street_we_are_on]:
 			print(f'new street detected, breaking out of current street, streets_completed looks like: {streets_completed}')
 			break
+	street_we_are_on = ftr.determine_on_what_street()
 	if street_to_num_mapper[street_we_are_on] < latest_street:
 		print('we are in a previous street then the latest one, i.e. new hand so FOLD and move to next hand')
 		return 'FOLD'
@@ -290,8 +293,6 @@ def run_new_hand():
 			if is_it_my_turn_to_act.is_it_my_turn_to_act() and streets_completed[street_we_are_on]:
 				if street_we_are_on == 'pre_flop' and check_pre_flop_edge_case():
 					break
-				if street_to_num_mapper[street_we_are_on] < latest_street:
-					break
 				action = need_to_act_in_the_same_street(streets_completed, street_we_are_on, action, extra_information, my_hand_rating_on_board1,
 							  							my_hand_rating_on_board2, flop_turn_river_cards_board_1, flop_turn_river_cards_board_2,
 														street_to_num_mapper)
@@ -300,7 +301,7 @@ def run_new_hand():
 
 			street_we_are_on = ftr.determine_on_what_street()
 			if street_to_num_mapper[street_we_are_on] < latest_street:
-				# we are in a previous street, i.e. new hand, so break
+				print('we are in previous stree than latest, i.e. new hand so FOLD and move to new hand')
 				break
 
 		# Check if we are in a previous street to the latest one seen.
@@ -308,7 +309,6 @@ def run_new_hand():
 		if street_to_num_mapper[street_we_are_on] < latest_street:
 			print('we are in a previous street to the latest one, i.e. new hand, so FOLD and break out of current hand')
 			break
-
 		if action == 'FOLD':
 			print('#############FOLDing my hand, and breaking out of current while loop###########')
 			click_fold_call_bet('FOLD')

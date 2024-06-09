@@ -643,6 +643,23 @@ class TestAnalyseMyHandOnFlop:
         actual_res = amhof.AKQJ10_wrap_top_two_pair()
         assert actual_res == expected_res
 
+    @pytest.mark.parametrize('AKQJ10_wrap_on_flop_in_my_hand_with_flush_draw,flopped_nut_flush_draw_flop,expected_res', [
+        (True, True, (True, True)),  # I have AKQJ10 wrap and top two pair
+        (True, False, (False, False)),  # I have AKQJ10 wrap but no nut flush
+        (False, True, (False, False)),  # I have nut flush but no AWKJ10 nut wrap
+        (False, False, (False, False)),  # I have neither
+    ])
+    def test_AKQJ10_wrap_nut_flush_draw(self, AKQJ10_wrap_on_flop_in_my_hand_with_flush_draw,flopped_nut_flush_draw_flop,expected_res):
+        amhof = AnalyseMyHandOnFlop(num_list, suit_list, [[5, 'H'], [6, 'C'], [7, 'D']], [[7, 'H'], [6, 'C'], [5, 'D']])
+        amhof.AKQJ10_wrap_on_flop1_in_my_hand_with_flush_draw = AKQJ10_wrap_on_flop_in_my_hand_with_flush_draw
+        amhof.AKQJ10_wrap_on_flop2_in_my_hand_with_flush_draw = AKQJ10_wrap_on_flop_in_my_hand_with_flush_draw
+        amhof.flopped_nut_flush_draw_flop1 = flopped_nut_flush_draw_flop
+        amhof.flopped_nut_flush_draw_flop2 = flopped_nut_flush_draw_flop
+
+        actual_res = amhof.AKQJ10_wrap_nut_flush_draw()
+        assert actual_res == expected_res
+
+
 
     @pytest.mark.parametrize('num_list,suit_list,three_card_wrap_combis_on_flop,is_flush_draw_on_flop,nut_flush_draw_suit_on_flop,expected_res', [
         ([14, 14, 13, 9, 8, 7], ['S', 'C', 'H', 'C', 'S', 'C'], [[9, 8, 7], [8, 7, 4], [7, 4, 3], [4, 3, 2]], True, 'S', (True, True)),  # nut wrap + non nut flush draw
@@ -701,6 +718,23 @@ class TestAnalyseMyHandOnFlop:
         amhof.nut_flush_draw_suit_on_flop2 = nut_flush_draw_suit_on_flop
 
         actual_res = amhof.nut_flush_draw()
+        assert actual_res == expected_res
+
+    @pytest.mark.parametrize('flopped_set_flop,flopped_nut_wrap_on_rainbow_board_flop,flopped_nut_wrap_on_non_rainbow_board_flop,expected_res', [
+        ('middle', True, False, (True, True, False, False)),  # flopped middle set and nut wrap on rainbow
+        ('middle', False, True, (False, False, True, True)),  # flopped middle set nut wrap on non-rainbow board
+        ('middle', False, False, (False, False, False, False)),  # flopped middle set no wrap
+    ])
+    def test_middle_set_with_nut_wrap(self, flopped_set_flop,flopped_nut_wrap_on_rainbow_board_flop,flopped_nut_wrap_on_non_rainbow_board_flop,expected_res):
+        amhof = AnalyseMyHandOnFlop(num_list, suit_list, [[5, 'H'], [6, 'C'], [7, 'D']], [[7, 'H'], [6, 'C'], [5, 'D']])
+        amhof.flopped_set_flop1 = flopped_set_flop
+        amhof.flopped_set_flop2 = flopped_set_flop
+        amhof.flopped_nut_wrap_on_rainbow_board_flop1 = flopped_nut_wrap_on_rainbow_board_flop
+        amhof.flopped_nut_wrap_on_rainbow_board_flop2 = flopped_nut_wrap_on_rainbow_board_flop
+        amhof.flopped_nut_wrap_on_non_rainbow_board_flop1 = flopped_nut_wrap_on_non_rainbow_board_flop
+        amhof.flopped_nut_wrap_on_non_rainbow_board_flop2 = flopped_nut_wrap_on_non_rainbow_board_flop
+
+        actual_res = amhof.middle_set_with_nut_wrap()
         assert actual_res == expected_res
 
     @pytest.mark.parametrize('num_list,three_card_wrap_combis_on_flop,is_flush_draw_on_flop,is_flush_completed_on_flop,expected_res', [
