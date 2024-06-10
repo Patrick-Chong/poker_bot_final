@@ -802,8 +802,7 @@ class AnalyseMyHandOnFlop(FlopHelper):
         # Rated 4
         # 1) Any straight or wrap   2) Any flush draw    3) two pair  4) trips with overcard on board - look in 6 rating added it there
         # 5) Any made straight
-        # I am adding the 4 rated hands higher up because the lower functions reference some of these so they
-        # need to come before
+        # I am adding the 4 rated hands higher up because the lower functions reference some of these so they need to come before
 
         self.any_flush_draw_generator = self.any_flush_draw()
         self.any_flush_draw_flop1 = self.any_flush_draw_generator[0]
@@ -821,9 +820,20 @@ class AnalyseMyHandOnFlop(FlopHelper):
         self.any_straight_completed_flop1 = self.any_straight_completed_generator[0]
         self.any_straight_completed_flop2 = self.any_straight_completed_generator[1]
 
-        # WHAT DO I HAVE
-        # Rated 7
+        # HELPER FUNCTIONS
+        # Two pair helper, don't move it further down because the block just below this references this
+        self.top_twp_pair_generator = self.top_two_pair()
+        self.top_twp_pair_on_flop1 = self.top_twp_pair_generator[0]
+        self.top_twp_pair_on_flop2 = self.top_twp_pair_generator[1]
+        # Overpair helper, check if I have an overpair to the board
+        self.overpair_on_flop_generator = self.overpair_on_flop()
+        self.overpair_on_flop1 = self.overpair_on_flop_generator[0]
+        self.overpair_on_flop2 = self.overpair_on_flop_generator[1]
+
+        # WHAT DO I HAVE - HAND RATINGS
+        # Rated 7 (made)
         # 1) over-house  2) nut flush  3) quads  4) Nut flush draw both boards (neither boards paired)
+        # 5) straight flush
         self.overhouse_check_on_flop_generator = self.over_house_check()
         self.overhouse_on_flop1 = self.overhouse_check_on_flop_generator[0]
         self.overhouse_on_flop2 = self.overhouse_check_on_flop_generator[1]
@@ -844,17 +854,13 @@ class AnalyseMyHandOnFlop(FlopHelper):
 
         self.flopped_straight_flush_on_either_flops = self.straight_flush()
 
-        # Rated 6.75
-        # 1) top set no made straight/flush  2) nut flush nut wrap (should change to any wrap)
-        # 3) Flopped nut straight with flush/house redraw   4) nut full house   5) AKQJ10 straight (on rainbow board)
-        # 6) AKQJ10 wrap top two pair
+        # Rated 6.75 (made)
+        # 1) top set no made straight/flush     2) nut straight with flush/house redraw
+        # 3) nut full house   5) AKQJ10 straight (on rainbow board)
+
         self.top_set_no_made_flush_straight_generator = self.top_set_no_made_flush_straight_checker()
         self.flopped_top_set_no_made_flush_straight_flop1 = self.top_set_no_made_flush_straight_generator[0]
         self.flopped_top_set_no_made_flush_straight_flop2 = self.top_set_no_made_flush_straight_generator[1]
-
-        self.nut_flush_draw_any_wrap_generator = self.nut_flush_draw_any_wrap()
-        self.flopped_nut_flush_draw_any_wrap_flop1 = self.nut_flush_draw_any_wrap_generator[0]
-        self.flopped_nut_flush_draw_any_wrap_flop2 = self.nut_flush_draw_any_wrap_generator[1]
 
         self.flopped_nut_straight_with_house_or_flush_redraw_generator = self.flopped_nut_straight_with_house_or_flush_redraw()
         self.flopped_nut_straight_with_house_or_flush_redraw_flop1 = self.flopped_nut_straight_with_house_or_flush_redraw_generator[0]
@@ -864,59 +870,84 @@ class AnalyseMyHandOnFlop(FlopHelper):
         self.nut_house_on_flop1 = self.nut_house_on_flop_generator[0]
         self.nut_house_on_flop2 = self.nut_house_on_flop_generator[1]
 
-        self.nut_straight_with_AKQJ10_rainbow_generator = self.nut_straight_with_AKQJ10()
-        self.nut_straight_with_AKQJ10_rainbow_flop1 = self.nut_straight_with_AKQJ10_rainbow_generator[0]
-        self.nut_straight_with_AKQJ10_rainbow_flop2 = self.nut_straight_with_AKQJ10_rainbow_generator[1]
+        self.nut_straight_with_AKQJ10_generator = self.nut_straight_with_AKQJ10()
+        self.nut_straight_with_AKQJ10_rainbow_flop1 = self.nut_straight_with_AKQJ10_generator[0]
+        self.nut_straight_with_AKQJ10_rainbow_flop2 = self.nut_straight_with_AKQJ10_generator[1]
 
-        self.wrap_with_AKQJ10_rainbow_generator = self.wrap_with_AKQJ10()
-        self.AKQJ10_wrap_on_flop1_in_my_hand_on_rainbow_board = self.wrap_with_AKQJ10_rainbow_generator[0]
-        self.AKQJ10_wrap_on_flop2_in_my_hand_on_rainbow_board = self.wrap_with_AKQJ10_rainbow_generator[1]
-        self.AKQJ10_wrap_on_flop1_in_my_hand_with_flush_draw = self.wrap_with_AKQJ10_rainbow_generator[2]
-        self.AKQJ10_wrap_on_flop2_in_my_hand_with_flush_draw = self.wrap_with_AKQJ10_rainbow_generator[3]
+        # Rated 6 (made)
+        # 1) AKQJ10 straight (on non_rainbow board)  # 2) house with overhouse available
+        # 3) Nut straight on closed rainbow board  # 4) Middle set with nut wrap redraw
+        # 5) Underhouse (not sure how to rate this one)
+        self.nut_straight_with_AKQJ10_non_rainbow_flop1 = self.nut_straight_with_AKQJ10_generator[2]
+        self.nut_straight_with_AKQJ10_non_rainbow_flop2 = self.nut_straight_with_AKQJ10_generator[3]
 
-        # Two pair helper, don't move it further down because the block just below this references this
-        self.top_twp_pair_generator = self.top_two_pair()
-        self.top_twp_pair_on_flop1 = self.top_twp_pair_generator[0]
-        self.top_twp_pair_on_flop2 = self.top_twp_pair_generator[1]
+        self.flopped_house_with_overhouse_avail_generator = self.flopped_house_with_overhouse_avail()
+        self.flopped_house_with_overhouse_avail_flop1 = self.flopped_house_with_overhouse_avail_generator[0]
+        self.flopped_house_with_overhouse_avail_flop2 = self.flopped_house_with_overhouse_avail_generator[1]
 
-        # Overpair helper, check if I have an overpair to the board
-        self.overpair_on_flop_generator = self.overpair_on_flop()
-        self.overpair_on_flop1 = self.overpair_on_flop_generator[0]
-        self.overpair_on_flop2 = self.overpair_on_flop_generator[1]
+        self.nut_straight_on_closed_rainbow_board_generator = self.nut_straight_on_closed_rainbow_board()
+        self.nut_straight_on_closed_rainbow_board_flop1 = self.nut_straight_on_closed_rainbow_board_generator[0]
+        self.nut_straight_on_closed_rainbow_board_flop2 = self.nut_straight_on_closed_rainbow_board_generator[1]
 
-        # AKQJ10 wrap with top two pair on rainbow board = 6.75
-        self.AKQJ10_wrap_top_two_pair_rainbow_board_on_flop_generator = self.AKQJ10_wrap_top_two_pair()
-        self.AKQJ10_wrap_top_two_pair_rainbow_board_on_flop1 = self.AKQJ10_wrap_top_two_pair_rainbow_board_on_flop_generator[0]
-        self.AKQJ10_wrap_top_two_pair_rainbow_board_on_flop2 = self.AKQJ10_wrap_top_two_pair_rainbow_board_on_flop_generator[1]
+        self.middle_set_with_nut_wrap_generator = self.middle_set_with_nut_wrap()
+        self.middle_set_with_nut_wrap_rainbow_board_flop1 = self.middle_set_with_nut_wrap_generator[0]
+        self.middle_set_with_nut_wrap_rainbow_board_flop2 = self.middle_set_with_nut_wrap_generator[1]
+        self.middle_set_with_nut_wrap_non_rainbow_board_flop1 = self.middle_set_with_nut_wrap_generator[2]
+        self.middle_set_with_nut_wrap_non_rainbow_board_flop2 = self.middle_set_with_nut_wrap_generator[3]
 
-        # AKQJ10 wrap with nut_flush_draw = 6.75
-        self.AKQJ10_wrap_nut_flush_draw_on_flop_generator = self.AKQJ10_wrap_nut_flush_draw()
-        self.AKQJ10_wrap_nut_flush_draw_on_flop1 = self.AKQJ10_wrap_nut_flush_draw_on_flop_generator[0]
-        self.AKQJ10_wrap_nut_flush_draw_on_flop2 = self.AKQJ10_wrap_nut_flush_draw_on_flop_generator[1]
+        self.flopped_underhouse_generator = self.flopped_under_house()
+        self.flopped_underhouse_flop1 = self.flopped_underhouse_generator[0]
+        self.flopped_underhouse_flop2 = self.flopped_underhouse_generator[1]
+        # nullifying any set if underhouse on board
+        self.flopped_any_set_flop1 = self.flopped_set_flop1 if not self.flopped_underhouse_flop1 else False
+        self.flopped_any_set_flop2 = self.flopped_set_flop2 if not self.flopped_underhouse_flop2 else False
 
-        # Rated 6
-        # 1) AKQJ10 straight (on non-rainbow board)   2) Trips with at least 3 overcards
-        # 3) AKQJ10 wrap (on rainbow board)           4) AKQJ10 wrap (on non-rainbow board and I have flush draw within the wrap)
-        # 5) nut wrap top two pair                    6) Closed nut straight on rainbow board
-        # 7) A house with overhouse avail             8) Nut wrap on rainbow board
-        self.nut_straight_with_AKQJ10_non_rainbow_flop1 = self.nut_straight_with_AKQJ10_rainbow_generator[2]
-        self.nut_straight_with_AKQJ10_non_rainbow_flop2 = self.nut_straight_with_AKQJ10_rainbow_generator[3]
+        # Rated 5.5 (made)
+        # 1) Nut straight on closed non-rainbow board
+        self.nut_straight_on_closed_non_rainbow_board_generator = self.nut_straight_on_closed_non_rainbow_board()
+        self.nut_straight_on_closed_non_rainbow_board_flop1 = self.nut_straight_on_closed_non_rainbow_board_generator[0]
+        self.nut_straight_on_closed_non_rainbow_board_flop2 = self.nut_straight_on_closed_non_rainbow_board_generator[1]
 
-        # TRIPS
+
+        # Rated 6.75 (draw)
+        #  1) nut flush any wrap   # 2) AKQJ10 wrap with nut flush draw
+        #  3) AKQJ10 wrap with top two pair
+        self.nut_flush_draw_any_wrap_generator = self.nut_flush_draw_any_wrap()
+        self.flopped_nut_flush_draw_any_wrap_flop1 = self.nut_flush_draw_any_wrap_generator[0]
+        self.flopped_nut_flush_draw_any_wrap_flop2 = self.nut_flush_draw_any_wrap_generator[1]
+
+        self.AKQJ10_wrap_nut_flush_draw_generator = self.AKQJ10_wrap_nut_flush_draw()
+        self.AKQJ10_wrap_nut_flush_draw_flop1 = self.AKQJ10_wrap_nut_flush_draw_generator[0]
+        self.AKQJ10_wrap_nut_flush_draw_flop2 = self.AKQJ10_wrap_nut_flush_draw_generator[1]
+
+        self.AKQJ10_wrap_top_two_pair_generator = self.AKQJ10_wrap_top_two_pair()
+        self.AKQJ10_wrap_top_two_pair_flop1 = self.AKQJ10_wrap_top_two_pair_generator[0]
+        self.AKQJ10_wrap_top_two_pair_flop2 = self.AKQJ10_wrap_top_two_pair_generator[1]
+
+        # Rated 6 (draw)
+        #  1) AKQJ10_wrap rainbow board   # 2) AKQJ10_wrap on non-rainbow board with Q high flush redraw
+        #  3) trips with 3 or more overcards in hand   4) Nut flush + non-nut wrap draw
+        self.AKQJ10_wrap_generator = self.AKQJ10_wrap()
+        self.AKQJ10_wrap_on_rainbow_flop1_board = self.AKQJ10_wrap_generator[0]
+        self.AKQJ10_wrap_on_rainbow_flop2_board = self.AKQJ10_wrap_generator[1]
+
+        self.AKQJ10_wrap_with_flush_redraw_flop1 = self.AKQJ10_wrap_generator[2]
+        self.AKQJ10_wrap_with_flush_redraw_flop2 = self.AKQJ10_wrap_generator[3]
+
         self.trips_checker_generator = self.trips_checker()
         self.flopped_trips_with_three_or_more_overcards_flop1 = self.trips_checker_generator[0]
         self.flopped_trips_with_three_or_more_overcards_flop2 = self.trips_checker_generator[1]
         self.flopped_trips_with_less_than_three_overcards_flop1 = self.trips_checker_generator[2]
         self.flopped_trips_with_less_than_three_overcards_flop2 = self.trips_checker_generator[3]
-        # Rating the below a 4 - trips only with an overcard on board (and I don't have that overcard)
-        self.flopped_trips_flop1_with_overcard_on_board = self.trips_checker_generator[4]
-        self.flopped_trips_flop2_with_overcard_on_board = self.trips_checker_generator[5]
-        # HOUSE WITH OVERHOUSE AVAIL
-        self.flopped_house_with_overhouse_avail_generator = self.flopped_house_with_overhouse_avail()
-        self.flopped_house_with_overhouse_avail_flop1 = self.flopped_house_with_overhouse_avail_generator[0]
-        self.flopped_house_with_overhouse_avail_flop2 = self.flopped_house_with_overhouse_avail_generator[1]
 
-        # Flopped nut wrap
+        self.non_nut_wrap_nut_flush_draw_generator = self.non_nut_wrap_nut_flush_draw()
+        self.non_nut_wrap_nut_flush_draw_flop1 = self.non_nut_wrap_nut_flush_draw_generator[0]
+        self.non_nut_wrap_nut_flush_draw_flop2 = self.non_nut_wrap_nut_flush_draw_generator[1]
+
+        # Rated 5 (draw)
+        # 1) nut wrap on rainbow board  # 2) nut flush draw only
+        # 3) AKQJ10 wrap with no or low flush draw  # 4) any set on a made flush or straight board
+        # 5) nut wrap non nut flush draw   # 6) nut wrap on a rainbow or non rainbow flop
         self.flopped_nut_wrap_on_rainbow_board_generator = self.flopped_nut_wrap_on_rainbow_board()
         self.flopped_nut_wrap_on_rainbow_board_flop1 = self.flopped_nut_wrap_on_rainbow_board_generator[0]
         self.flopped_nut_wrap_on_rainbow_board_flop2 = self.flopped_nut_wrap_on_rainbow_board_generator[1]
@@ -924,32 +955,12 @@ class AnalyseMyHandOnFlop(FlopHelper):
         self.flopped_nut_wrap_on_non_rainbow_board_flop1 = self.flopped_nut_wrap_on_rainbow_board_generator[2]
         self.flopped_nut_wrap_on_non_rainbow_board_flop2 = self.flopped_nut_wrap_on_rainbow_board_generator[3]
 
-        # Nut straight on closed rainbow board
-        self.nut_straight_on_closed_rainbow_board_generator = self.nut_straight_on_closed_rainbow_board()
-        self.nut_straight_on_closed_rainbow_board_flop1 = self.nut_straight_on_closed_rainbow_board_generator[0]
-        self.nut_straight_on_closed_rainbow_board_flop2 = self.nut_straight_on_closed_rainbow_board_generator[1]
-
-        # Nut flush draw with other stuff or on its own
-        self.non_nut_wrap_nut_flush_draw_generator = self.non_nut_wrap_nut_flush_draw()
-        self.non_nut_wrap_nut_flush_draw_flop1 = self.non_nut_wrap_nut_flush_draw_generator[0]
-        self.non_nut_wrap_nut_flush_draw_flop2 = self.non_nut_wrap_nut_flush_draw_generator[1]
         self.nut_flush_draw_generator = self.nut_flush_draw()
         self.nut_flush_draw_flop1 = self.nut_flush_draw_generator[0]
         self.nut_flush_draw_flop2 = self.nut_flush_draw_generator[1]
 
-        # Middle set with nut wrap (top set would be already rated in top_set_nothing_completed)
-        self.middle_set_with_nut_wrap_generator = self.middle_set_with_nut_wrap()
-        self.middle_set_with_nut_wrap_rainbow_board_flop1 = self.middle_set_with_nut_wrap_generator[0]
-        self.middle_set_with_nut_wrap_rainbow_board_flop2 = self.middle_set_with_nut_wrap_generator[1]
-        self.middle_set_with_nut_wrap_non_rainbow_board_flop1 = self.middle_set_with_nut_wrap_generator[2]
-        self.middle_set_with_nut_wrap_non_rainbow_board_flop2 = self.middle_set_with_nut_wrap_generator[3]
-
-        # Rated 5.5
-        # 1) top set on made straight/flush  2) nut wrap with non nut flush draw  / or nut flush draw non nut wrap / (add non nut wrap non nut flush)
-        # 3) underhouse  4) any set  5) wrap on rainbow board   6) trips with less than 3 overcards
-        # 7) AKQJ10 wrap (with flush draw on flop but I don't have flush draw)
-        self.AKQJ10_wrap_on_flop1_in_my_hand_with_low_no_flush_draw = self.wrap_with_AKQJ10_rainbow_generator[4]
-        self.AKQJ10_wrap_on_flop2_in_my_hand_with_low_no_flush_draw = self.wrap_with_AKQJ10_rainbow_generator[5]
+        self.AKQJ10_wrap_on_flop1_in_my_hand_with_low_no_flush_draw = self.AKQJ10_wrap_generator[4]
+        self.AKQJ10_wrap_on_flop2_in_my_hand_with_low_no_flush_draw = self.AKQJ10_wrap_generator[5]
 
         self.any_set_on_made_flush_straight_board_generator = self.any_set_on_made_flush_straight_board()
         self.any_set_on_made_flush_straight_board_flop1 = self.any_set_on_made_flush_straight_board_generator[0]
@@ -958,15 +969,16 @@ class AnalyseMyHandOnFlop(FlopHelper):
         self.nut_wrap_non_nut_flush_draw_generator = self.nut_wrap_non_nut_flush_draw()
         self.nut_wrap_non_nut_flush_draw_flop1 = self.nut_wrap_non_nut_flush_draw_generator[0]
         self.nut_wrap_non_nut_flush_draw_flop2 = self.nut_wrap_non_nut_flush_draw_generator[1]
+
         self.nut_wrap_only_flop1 = self.nut_wrap_non_nut_flush_draw_generator[2]
         self.nut_wrap_only_flop2 = self.nut_wrap_non_nut_flush_draw_generator[3]
 
-        self.flopped_underhouse_generator = self.flopped_under_house()
-        self.flopped_underhouse_flop1 = self.flopped_underhouse_generator[0]
-        self.flopped_underhouse_flop2 = self.flopped_underhouse_generator[1]
-        # nullifying any set if underhouse on board
-        self.flopped_any_set_flop1 = self.flopped_set_flop1 if not self.flopped_underhouse_flop1 else False
-        self.flopped_any_set_flop2 = self.flopped_set_flop2 if not self.flopped_underhouse_flop2 else False
+        # Rated 4 (draw)
+        # 1) trips with overcard on board (and I don't have that overcard)
+        # 2) any wrap on rainbow board  # 3) second nut flush draw with two pair or overpair
+        # 4) open ended straight draw with overpair  5) any straight or wrap draw
+        self.flopped_trips_flop1_with_overcard_on_board = self.trips_checker_generator[4]
+        self.flopped_trips_flop2_with_overcard_on_board = self.trips_checker_generator[5]
 
         self.any_wrap_on_rainbow_board_generator = self.any_wrap_on_rainbow_board()
         self.any_wrap_on_rainbow_board_flop1 = self.any_wrap_on_rainbow_board_generator[0]
@@ -976,15 +988,9 @@ class AnalyseMyHandOnFlop(FlopHelper):
         self.second_nut_flush_draw_with_two_pair_or_overpair_on_flop1 = self.second_nut_flush_draw_with_two_pair_or_overpair_on_flop_generator[0]
         self.second_nut_flush_draw_with_two_pair_or_overpair_on_flop2 = self.second_nut_flush_draw_with_two_pair_or_overpair_on_flop_generator[1]
 
-        self.open_ended_straight_with_overpair_on_rainbow_flop_generator = self.open_ended_straight_with_overpair_on_rainbow_flop()
-        self.open_ended_straight_with_overpair_on_rainbow_flop1 = self.open_ended_straight_with_overpair_on_rainbow_flop_generator[0]
-        self.open_ended_straight_with_overpair_on_rainbow_flop2 = self.open_ended_straight_with_overpair_on_rainbow_flop_generator[1]
-
-        # Nut straight on closed non-rainbow board
-        self.nut_straight_on_closed_non_rainbow_board_generator = self.nut_straight_on_closed_non_rainbow_board()
-        self.nut_straight_on_closed_non_rainbow_board_flop1 = self.nut_straight_on_closed_non_rainbow_board_generator[0]
-        self.nut_straight_on_closed_non_rainbow_board_flop2 = self.nut_straight_on_closed_non_rainbow_board_generator[1]
-
+        self.open_ended_straight_draw_with_overpair_on_rainbow_flop_generator = self.open_ended_straight_draw_with_overpair_on_rainbow_flop()
+        self.open_ended_straight_draw_with_overpair_on_rainbow_flop1 = self.open_ended_straight_draw_with_overpair_on_rainbow_flop_generator[0]
+        self.open_ended_straight_draw_with_overpair_on_rainbow_flop2 = self.open_ended_straight_draw_with_overpair_on_rainbow_flop_generator[1]
 
         # Rated 4, just need to be lower down as it references other things
         self.any_straight_or_wrap_draw_generator = self.any_straight_or_wrap_draw()
@@ -1006,61 +1012,97 @@ class AnalyseMyHandOnFlop(FlopHelper):
         - Both 5.5, call a bet if 1) I am in position; no one to act ahead of me 2) it is only bet and not 3-bet 3) SPR is >= 3. Being last to act is big.
         - Check fold anything less
         """
-        hand_ratings_flop1 = dict()
-        hand_ratings_flop2 = dict()
-        # N.B. some of the 7 rated hands I only add to flop1, no need to add to flop2, because rating of 7 means I BET regardless of what I have on the other flop.
-        hand_ratings_flop1[7] = True if any([self.overhouse_on_flop1, self.nut_flush_on_flop1, self.flopped_quads_flop1,
-                                             self.same_nut_flush_draw_on_both_flop1_and_flop2, self.flopped_straight_flush_on_either_flops]) else False
 
-        hand_ratings_flop1[6.75] = True if any([self.flopped_top_set_no_made_flush_straight_flop1, self.flopped_nut_flush_draw_any_wrap_flop1,
-                                                self.flopped_nut_straight_with_house_or_flush_redraw_flop1, self.nut_house_on_flop1,
-                                                self.nut_straight_with_AKQJ10_rainbow_flop1, self.AKQJ10_wrap_top_two_pair_rainbow_board_on_flop1,
-                                                self.middle_set_with_nut_wrap_rainbow_board_flop1, self.AKQJ10_wrap_with_nut_flush_draw_flop1]) else False
+        hand_ratings_flop1_made = dict()
+        hand_ratings_flop2_made = dict()
+        hand_ratings_flop1_draw = dict()
+        hand_ratings_flop2_draw = dict()
 
-        hand_ratings_flop1[6] = True if any([self.nut_straight_with_AKQJ10_non_rainbow_flop1, self.flopped_trips_with_three_or_more_overcards_flop1,
-                                             self.AKQJ10_wrap_on_flop1_in_my_hand_on_rainbow_board, self.AKQJ10_wrap_on_flop1_in_my_hand_with_flush_draw,
-                                             self.non_nut_wrap_nut_flush_draw_flop1, self.flopped_house_with_overhouse_avail_flop1,
-                                             self.nut_straight_on_closed_rainbow_board_flop1, self.middle_set_with_nut_wrap_non_rainbow_board_flop1
+        # MADE HANDS FLOP1
+        hand_ratings_flop1_made[7] = True if any([self.overhouse_on_flop1,
+                                                  self.nut_flush_on_flop1,
+                                                  self.flopped_quads_flop1,
+                                                  self.same_nut_flush_draw_on_both_flop1_and_flop2,
+                                                  self.flopped_straight_flush_on_either_flops]) else False
+        hand_ratings_flop1_made[6.75] = True if any([self.flopped_top_set_no_made_flush_straight_flop1,
+                                                     self.flopped_nut_straight_with_house_or_flush_redraw_flop1,
+                                                     self.nut_house_on_flop1,
+                                                     self.nut_straight_with_AKQJ10_rainbow_flop1,]) else False
+        hand_ratings_flop1_made[6] = True if any([self.nut_straight_with_AKQJ10_non_rainbow_flop1,
+                                                  self.flopped_house_with_overhouse_avail_flop1,
+                                                  self.nut_straight_on_closed_rainbow_board_flop1,
+                                                  self.middle_set_with_nut_wrap_rainbow_board_flop1,
+                                                  self.middle_set_with_nut_wrap_non_rainbow_board_flop1,
+                                                  self.flopped_underhouse_flop1,
                                              ]) else False
+        hand_ratings_flop1_made[5.5] = True if any([self.nut_straight_on_closed_non_rainbow_board_flop1]) else False
 
-        hand_ratings_flop1[5.5] = True if any([self.any_set_on_made_flush_straight_board_flop1, self.nut_wrap_non_nut_flush_draw_flop1,
-                                               self.flopped_underhouse_flop1, self.flopped_any_set_flop1,
-                                               self.any_wrap_on_rainbow_board_flop1, self.nut_wrap_only_flop1,
-                                               self.flopped_trips_with_less_than_three_overcards_flop1, self.AKQJ10_wrap_on_flop1_in_my_hand_with_low_no_flush_draw,
-                                               self.second_nut_flush_draw_with_two_pair_or_overpair_on_flop1,
-                                               self.open_ended_straight_with_overpair_on_rainbow_flop1,
-                                               self.nut_straight_on_closed_non_rainbow_board_flop1,
-                                               self.nut_flush_draw_flop1,]) else False
+        # MADE HANDS FLOP2
+        hand_ratings_flop2_made[7] = True if any([self.overhouse_on_flop2,
+                                                  self.nut_flush_on_flop2,
+                                                  self.flopped_quads_flop2,
+                                                  self.same_nut_flush_draw_on_both_flop1_and_flop2,
+                                                  self.flopped_straight_flush_on_either_flops]) else False
+        hand_ratings_flop2_made[6.75] = True if any([self.flopped_top_set_no_made_flush_straight_flop2,
+                                                     self.flopped_nut_straight_with_house_or_flush_redraw_flop2,
+                                                     self.nut_house_on_flop2,
+                                                     self.nut_straight_with_AKQJ10_rainbow_flop2,]) else False
+        hand_ratings_flop2_made[6] = True if any([self.nut_straight_with_AKQJ10_non_rainbow_flop2,
+                                                  self.flopped_house_with_overhouse_avail_flop2,
+                                                  self.nut_straight_on_closed_rainbow_board_flop2,
+                                                  self.middle_set_with_nut_wrap_rainbow_board_flop2,
+                                                  self.middle_set_with_nut_wrap_non_rainbow_board_flop2,
+                                                  self.flopped_underhouse_flop2,
+                                             ]) else False
+        hand_ratings_flop2_made[5.5] = True if any([self.nut_straight_on_closed_non_rainbow_board_flop2]) else False
 
-        hand_ratings_flop1[4] = True if any([self.any_straight_or_wrap_draw_flop1, self.any_flush_draw_flop1, self.any_two_pair_flop1,
-                                             self.flopped_trips_flop1_with_overcard_on_board, self.any_straight_completed_flop1,
-                                             self.any_made_flush_flop1]) else False
+        # DRAW HANDS FLOP1
+        hand_ratings_flop1_draw[6.75] = True if any([self.flopped_nut_flush_draw_any_wrap_flop1,
+                                                     self.AKQJ10_wrap_nut_flush_draw_flop1,
+                                                     self.AKQJ10_wrap_top_two_pair_flop1
+                                                     ]) else False
+        hand_ratings_flop1_draw[6] = True if any([self.AKQJ10_wrap_on_rainbow_flop1_board,
+                                                  self.AKQJ10_wrap_with_flush_redraw_flop1,
+                                                  self.flopped_trips_with_three_or_more_overcards_flop1,
+                                                  self.flopped_trips_with_less_than_three_overcards_flop1,
+                                                  self.non_nut_wrap_nut_flush_draw_flop1,
+                                             ]) else False
+        hand_ratings_flop1_draw[5.5] = True if any([self.flopped_nut_wrap_on_rainbow_board_flop1,
+                                                    self.nut_flush_draw_flop1,
+                                                    self.AKQJ10_wrap_on_flop1_in_my_hand_with_low_no_flush_draw,
+                                                    self.any_set_on_made_flush_straight_board_flop1,
+                                                    self.nut_wrap_non_nut_flush_draw_flop1,
+                                                    self.nut_wrap_only_flop1]) else False
 
-        hand_ratings_flop2[7] = True if any([self.overhouse_on_flop2, self.nut_flush_on_flop2, self.flopped_quads_flop2]) else False
+        hand_ratings_flop1_draw[4] = True if any([self.flopped_trips_flop1_with_overcard_on_board,
+                                                  self.any_wrap_on_rainbow_board_flop1,
+                                                  self.second_nut_flush_draw_with_two_pair_or_overpair_on_flop1,
+                                                  self.open_ended_straight_draw_with_overpair_on_rainbow_flop1,
+                                                  self.any_straight_or_wrap_draw_flop1]) else False
 
-        hand_ratings_flop2[6.75] = True if any([self.flopped_top_set_no_made_flush_straight_flop2, self.flopped_nut_flush_draw_any_wrap_flop2,
-                                                self.flopped_nut_straight_with_house_or_flush_redraw_flop2, self.nut_house_on_flop2,
-                                                self.nut_straight_with_AKQJ10_rainbow_flop2, self.AKQJ10_wrap_top_two_pair_rainbow_board_on_flop2,
-                                                self.middle_set_with_nut_wrap_rainbow_board_flop2]) else False
+        # DRAW HANDS FLOP2
+        hand_ratings_flop2_draw[6.75] = True if any([self.flopped_nut_flush_draw_any_wrap_flop2,
+                                                     self.AKQJ10_wrap_nut_flush_draw_flop2,
+                                                     self.AKQJ10_wrap_top_two_pair_flop2
+                                                     ]) else False
+        hand_ratings_flop2_draw[6] = True if any([self.AKQJ10_wrap_on_rainbow_flop2_board,
+                                                  self.AKQJ10_wrap_with_flush_redraw_flop2,
+                                                  self.flopped_trips_with_three_or_more_overcards_flop2,
+                                                  self.flopped_trips_with_less_than_three_overcards_flop2,
+                                                  self.non_nut_wrap_nut_flush_draw_flop2,
+                                             ]) else False
+        hand_ratings_flop2_draw[5.5] = True if any([self.flopped_nut_wrap_on_rainbow_board_flop2,
+                                                    self.nut_flush_draw_flop2,
+                                                    self.AKQJ10_wrap_on_flop2_in_my_hand_with_low_no_flush_draw,
+                                                    self.any_set_on_made_flush_straight_board_flop2,
+                                                    self.nut_wrap_non_nut_flush_draw_flop2,
+                                                    self.nut_wrap_only_flop2]) else False
 
-        hand_ratings_flop2[6] = True if any([self.nut_straight_with_AKQJ10_non_rainbow_flop2, self.flopped_trips_with_three_or_more_overcards_flop2,
-                                             self.AKQJ10_wrap_on_flop2_in_my_hand_on_rainbow_board, self.AKQJ10_wrap_on_flop2_in_my_hand_with_flush_draw,
-                                             self.non_nut_wrap_nut_flush_draw_flop2, self.flopped_house_with_overhouse_avail_flop2,
-                                             self.nut_straight_on_closed_rainbow_board_flop2, self.flopped_nut_wrap_on_rainbow_board_flop2,
-                                             self.middle_set_with_nut_wrap_non_rainbow_board_flop1]) else False
-
-        hand_ratings_flop2[5.5] = True if any([self.any_set_on_made_flush_straight_board_flop2, self.nut_wrap_non_nut_flush_draw_flop2,
-                                              self.flopped_underhouse_flop2, self.flopped_any_set_flop2,
-                                              self.any_wrap_on_rainbow_board_flop2, self.nut_wrap_only_flop2,
-                                              self.flopped_trips_with_less_than_three_overcards_flop2, self.AKQJ10_wrap_on_flop2_in_my_hand_with_low_no_flush_draw,
-                                              self.second_nut_flush_draw_with_two_pair_or_overpair_on_flop2,
-                                              self.open_ended_straight_with_overpair_on_rainbow_flop2,
-                                              self.nut_straight_on_closed_non_rainbow_board_flop2,
-                                              self.nut_flush_draw_flop2]) else False
-
-        hand_ratings_flop2[4] = True if any([self.any_straight_or_wrap_draw_flop2, self.any_flush_draw_flop2, self.any_two_pair_flop2,
-                                             self.flopped_trips_flop2_with_overcard_on_board, self.any_straight_completed_flop2,
-                                             self.any_made_flush_flop2]) else False
+        hand_ratings_flop2_draw[4] = True if any([self.flopped_trips_flop2_with_overcard_on_board,
+                                                  self.any_wrap_on_rainbow_board_flop2,
+                                                  self.second_nut_flush_draw_with_two_pair_or_overpair_on_flop2,
+                                                  self.open_ended_straight_draw_with_overpair_on_rainbow_flop2,
+                                                  self.any_straight_or_wrap_draw_flop2]) else False
 
 
         what_I_hit_on_flop_for_logger_only = {
@@ -1072,12 +1114,12 @@ class AnalyseMyHandOnFlop(FlopHelper):
             'flopped_nut_flush_draw_any_wrap_flop1': True if self.flopped_nut_flush_draw_any_wrap_flop1 else False,
             'flopped_nut_straight_with_house_or_flush_redraw_flop1': True if self.flopped_nut_straight_with_house_or_flush_redraw_flop1 else False,
             'nut_house_on_flop1': True if self.nut_house_on_flop1 else False,
-            'AKQJ10_wrap_top_two_pair_rainbow_board_on_flop1': True if self.AKQJ10_wrap_top_two_pair_rainbow_board_on_flop1 else False,
+            'AKQJ10_wrap_top_two_pair_flop1': True if self.AKQJ10_wrap_top_two_pair_flop1 else False,
             'nut_straight_with_AKQJ10_rainbow_flop1': True if self.nut_straight_with_AKQJ10_rainbow_flop1 else False,
             'nut_straight_with_AKQJ10_non_rainbow_flop1': True if self.nut_straight_with_AKQJ10_non_rainbow_flop1 else False,
             'flopped_trips_with_three_or_more_overcards_flop1': True if self.flopped_trips_with_three_or_more_overcards_flop1 else False,
-            'AKQJ10_wrap_on_flop1_in_my_hand_on_rainbow_board': True if self.AKQJ10_wrap_on_flop1_in_my_hand_on_rainbow_board else False,
-            'AKQJ10_wrap_on_flop1_in_my_hand_with_flush_draw': True if self.AKQJ10_wrap_on_flop1_in_my_hand_with_flush_draw else False,
+            'AKQJ10_wrap_on_rainbow_flop1_board': True if self.AKQJ10_wrap_on_rainbow_flop1_board else False,
+            'AKQJ10_wrap_with_flush_redraw_flop1': True if self.AKQJ10_wrap_with_flush_redraw_flop1 else False,
             'nut_straight_on_closed_rainbow_board_flop1': True if self.nut_straight_on_closed_rainbow_board_flop1 else False,
             'flopped_nut_wrap_on_rainbow_board_flop1': True if self.flopped_nut_wrap_on_rainbow_board_flop1 else False,
             'any_set_on_made_flush_straight_board_flop1': True if self.any_set_on_made_flush_straight_board_flop1 else False,
@@ -1091,7 +1133,7 @@ class AnalyseMyHandOnFlop(FlopHelper):
             'nut_wrap_only_flop1': True if self.nut_wrap_only_flop1 else False,
             'flopped_trips_with_less_than_three_overcards_flop1': True if self.flopped_trips_with_less_than_three_overcards_flop1 else False,
             'AKQJ10_wrap_on_flop1_in_my_hand_with_low_no_flush_draw': True if self.AKQJ10_wrap_on_flop1_in_my_hand_with_low_no_flush_draw else False,
-            'open_ended_straight_with_overpair_on_rainbow_flop1': True if self.open_ended_straight_with_overpair_on_rainbow_flop1 else False,
+            'open_ended_straight_draw_with_overpair_on_rainbow_flop1': True if self.open_ended_straight_draw_with_overpair_on_rainbow_flop1 else False,
             'second_nut_flush_draw_with_two_pair_or_overpair_on_flop1': True if self.second_nut_flush_draw_with_two_pair_or_overpair_on_flop1 else False,
             'any_straight_or_wrap_draw_flop1': True if self.any_straight_or_wrap_draw_flop1 else False,
             'any_flush_draw_flop1': True if self.any_flush_draw_flop1 else False,
@@ -1106,12 +1148,12 @@ class AnalyseMyHandOnFlop(FlopHelper):
             'flopped_nut_flush_draw_any_wrap_flop2': True if self.flopped_nut_flush_draw_any_wrap_flop2 else False,
             'flopped_nut_straight_with_house_or_flush_redraw_flop2': True if self.flopped_nut_straight_with_house_or_flush_redraw_flop2 else False,
             'nut_house_on_flop2': True if self.nut_house_on_flop2 else False,
-            'AKQJ10_wrap_top_two_pair_rainbow_board_on_flop2': True if self.AKQJ10_wrap_top_two_pair_rainbow_board_on_flop2 else False,
+            'AKQJ10_wrap_top_two_pair_flop2': True if self.AKQJ10_wrap_top_two_pair_flop2 else False,
             'nut_straight_with_AKQJ10_rainbow_flop2': True if self.nut_straight_with_AKQJ10_rainbow_flop2 else False,
             'nut_straight_with_AKQJ10_non_rainbow_flop2': True if self.nut_straight_with_AKQJ10_non_rainbow_flop2 else False,
             'flopped_trips_with_three_or_more_overcards_flop2': True if self.flopped_trips_with_three_or_more_overcards_flop2 else False,
-            'AKQJ10_wrap_on_flop2_in_my_hand_on_rainbow_board': True if self.AKQJ10_wrap_on_flop2_in_my_hand_on_rainbow_board else False,
-            'AKQJ10_wrap_on_flop2_in_my_hand_with_flush_draw': True if self.AKQJ10_wrap_on_flop2_in_my_hand_with_flush_draw else False,
+            'AKQJ10_wrap_on_rainbow_flop2_board': True if self.AKQJ10_wrap_on_rainbow_flop2_board else False,
+            'AKQJ10_wrap_with_flush_redraw_flop2': True if self.AKQJ10_wrap_with_flush_redraw_flop2 else False,
             'nut_straight_on_closed_rainbow_board_flop2': True if self.nut_straight_on_closed_rainbow_board_flop2 else False,
             'flopped_nut_wrap_on_rainbow_board_flop2': True if self.flopped_nut_wrap_on_rainbow_board_flop2 else False,
             'any_set_on_made_flush_straight_board_flop2': True if self.any_set_on_made_flush_straight_board_flop2 else False,
@@ -1125,7 +1167,7 @@ class AnalyseMyHandOnFlop(FlopHelper):
             'nut_wrap_only_flop2': True if self.nut_wrap_only_flop2 else False,
             'flopped_trips_with_less_than_three_overcards_flop2': True if self.flopped_trips_with_less_than_three_overcards_flop2 else False,
             'AKQJ10_wrap_on_flop2_in_my_hand_with_low_no_flush_draw': True if self.AKQJ10_wrap_on_flop2_in_my_hand_with_low_no_flush_draw else False,
-            'open_ended_straight_with_overpair_on_rainbow_flop2': True if self.open_ended_straight_with_overpair_on_rainbow_flop2 else False,
+            'open_ended_straight_draw_with_overpair_on_rainbow_flop2': True if self.open_ended_straight_draw_with_overpair_on_rainbow_flop2 else False,
             'second_nut_flush_draw_with_two_pair_or_overpair_on_flop2': True if self.second_nut_flush_draw_with_two_pair_or_overpair_on_flop2 else False,
             'any_straight_or_wrap_draw_flop2': True if self.any_straight_or_wrap_draw_flop2 else False,
             'any_flush_draw_flop2': True if self.any_flush_draw_flop2 else False,
@@ -1643,7 +1685,7 @@ class AnalyseMyHandOnFlop(FlopHelper):
 
         return flopped_nut_AKQJ10_straight_rainbow_board_flop1, flopped_nut_AKQJ10_straight_rainbow_board_flop2, flopped_nut_AKQJ10_straight_non_rainbow_board_flop1, flopped_nut_AKQJ10_straight_non_rainbow_board_flop2
 
-    def wrap_with_AKQJ10(self):
+    def AKQJ10_wrap(self):
         """
         This function will consider the scenario where I have an AKQJ10 wrap on:
         1) rainbow board - rate it a 6
@@ -1675,12 +1717,12 @@ class AnalyseMyHandOnFlop(FlopHelper):
                 AKQJ10_wrap_on_flop2_in_my_hand = True
 
         # check if rainbow board
-        AKQJ10_wrap_on_flop1_in_my_hand_on_rainbow_board = True if AKQJ10_wrap_on_flop1_in_my_hand and not self.is_flush_draw_on_flop1 else False
-        AKQJ10_wrap_on_flop2_in_my_hand_on_rainbow_board = True if AKQJ10_wrap_on_flop2_in_my_hand and not self.is_flush_draw_on_flop2 else False
+        AKQJ10_wrap_on_rainbow_flop1_board = True if AKQJ10_wrap_on_flop1_in_my_hand and not self.is_flush_draw_on_flop1 else False
+        AKQJ10_wrap_on_rainbow_flop2_board = True if AKQJ10_wrap_on_flop2_in_my_hand and not self.is_flush_draw_on_flop2 else False
 
         # check if non-rainbow board and if so if I have the flush draw (Q' high at least)
-        AKQJ10_wrap_on_flop1_in_my_hand_with_flush_draw = False
-        AKQJ10_wrap_on_flop2_in_my_hand_with_flush_draw = False
+        AKQJ10_wrap_with_flush_redraw_flop1 = False
+        AKQJ10_wrap_with_flush_redraw_flop2 = False
         AKQJ10_wrap_on_flop1_in_my_hand_with_low_no_flush_draw = False
         AKQJ10_wrap_on_flop2_in_my_hand_with_low_no_flush_draw = False
 
@@ -1689,7 +1731,7 @@ class AnalyseMyHandOnFlop(FlopHelper):
             if self.suit_list.count(self.nut_flush_draw_suit_on_flop1) >= 2:
                 if index_of_flush_suit:
                     if self.num_list[index_of_flush_suit[0]] >= 12:
-                        AKQJ10_wrap_on_flop1_in_my_hand_with_flush_draw = True
+                        AKQJ10_wrap_with_flush_redraw_flop1 = True
                     else:
                         AKQJ10_wrap_on_flop1_in_my_hand_with_low_no_flush_draw = True
             else:
@@ -1700,7 +1742,7 @@ class AnalyseMyHandOnFlop(FlopHelper):
             if self.suit_list.count(self.nut_flush_draw_suit_on_flop2) >= 2:
                 if index_of_flush_suit:
                     if self.num_list[index_of_flush_suit[0]] >= 12:
-                        AKQJ10_wrap_on_flop2_in_my_hand_with_flush_draw = True
+                        AKQJ10_wrap_with_flush_redraw_flop2 = True
                     else:
                         AKQJ10_wrap_on_flop2_in_my_hand_with_low_no_flush_draw = True
             else:
@@ -1708,25 +1750,25 @@ class AnalyseMyHandOnFlop(FlopHelper):
 
         # if flush or paired board, rate this hand/function as 0, because the wrap is worthless
         if self.is_flush_completed_on_flop1 or self.is_board_paired_on_flop1:
-            AKQJ10_wrap_on_flop1_in_my_hand_on_rainbow_board = False
-            AKQJ10_wrap_on_flop1_in_my_hand_with_flush_draw = False
+            AKQJ10_wrap_on_rainbow_flop1_board = False
+            AKQJ10_wrap_with_flush_redraw_flop1 = False
             AKQJ10_wrap_on_flop1_in_my_hand_with_low_no_flush_draw = False
         if self.is_flush_completed_on_flop2 or self.is_board_paired_on_flop2:
-            AKQJ10_wrap_on_flop2_in_my_hand_on_rainbow_board = False
-            AKQJ10_wrap_on_flop2_in_my_hand_with_flush_draw = False
+            AKQJ10_wrap_on_rainbow_flop2_board = False
+            AKQJ10_wrap_with_flush_redraw_flop2 = False
             AKQJ10_wrap_on_flop2_in_my_hand_with_low_no_flush_draw = False
 
-        return AKQJ10_wrap_on_flop1_in_my_hand_on_rainbow_board, AKQJ10_wrap_on_flop2_in_my_hand_on_rainbow_board, AKQJ10_wrap_on_flop1_in_my_hand_with_flush_draw, AKQJ10_wrap_on_flop2_in_my_hand_with_flush_draw, AKQJ10_wrap_on_flop1_in_my_hand_with_low_no_flush_draw, AKQJ10_wrap_on_flop2_in_my_hand_with_low_no_flush_draw
+        return AKQJ10_wrap_on_rainbow_flop1_board, AKQJ10_wrap_on_rainbow_flop2_board, AKQJ10_wrap_with_flush_redraw_flop1, AKQJ10_wrap_with_flush_redraw_flop2, AKQJ10_wrap_on_flop1_in_my_hand_with_low_no_flush_draw, AKQJ10_wrap_on_flop2_in_my_hand_with_low_no_flush_draw
 
     def AKQJ10_wrap_top_two_pair(self):
         AKQJ10_wrap_top_two_pair_flop1 = False
         AKQJ10_wrap_top_two_pair_flop2 = False
-        if self.AKQJ10_wrap_on_flop1_in_my_hand_on_rainbow_board and self.top_twp_pair_on_flop1:
+        if self.AKQJ10_wrap_on_rainbow_flop1_board and self.top_twp_pair_on_flop1:
             AKQJ10_wrap_top_two_pair_flop1 = True
-        if self.AKQJ10_wrap_on_flop2_in_my_hand_on_rainbow_board and self.top_twp_pair_on_flop2:
+        if self.AKQJ10_wrap_on_rainbow_flop2_board and self.top_twp_pair_on_flop2:
             AKQJ10_wrap_top_two_pair_flop2 = True
 
-        # Nullify if board paired or flush completed
+        # NULLIFICATION if board paired or flush completed
         flop_suit = [card[1] for card in self.flop1]
         if len(set(flop_suit)) == 1:
             # Flush completed already, no flush draw
@@ -1745,8 +1787,8 @@ class AnalyseMyHandOnFlop(FlopHelper):
         return AKQJ10_wrap_top_two_pair_flop1, AKQJ10_wrap_top_two_pair_flop2
 
     def AKQJ10_wrap_nut_flush_draw(self):
-        AKQJ10_wrap_nut_flush_draw_flop1 = True if self.AKQJ10_wrap_on_flop1_in_my_hand_with_flush_draw and self.flopped_nut_flush_draw_flop1 else False
-        AKQJ10_wrap_nut_flush_draw_flop2 = True if self.AKQJ10_wrap_on_flop2_in_my_hand_with_flush_draw and self.flopped_nut_flush_draw_flop2 else False
+        AKQJ10_wrap_nut_flush_draw_flop1 = True if self.AKQJ10_wrap_with_flush_redraw_flop1 and self.flopped_nut_flush_draw_flop1 else False
+        AKQJ10_wrap_nut_flush_draw_flop2 = True if self.AKQJ10_wrap_with_flush_redraw_flop2 and self.flopped_nut_flush_draw_flop2 else False
         return AKQJ10_wrap_nut_flush_draw_flop1, AKQJ10_wrap_nut_flush_draw_flop2
 
     def nut_wrap_non_nut_flush_draw(self):
@@ -1837,9 +1879,9 @@ class AnalyseMyHandOnFlop(FlopHelper):
 
         # check no flush draw and no flush completed on either flops
         flopped_any_wrap_on_rainbow_board_flop1 = True if flopped_any_wrap_flop1 and not self.is_flush_draw_on_flop1 \
-            and not self.is_flush_completed_on_flop1 and not self.AKQJ10_wrap_on_flop1_in_my_hand_on_rainbow_board else False
+            and not self.is_flush_completed_on_flop1 and not self.AKQJ10_wrap_on_rainbow_flop1_board else False
         flopped_any_wrap_on_rainbow_board_flop2 = True if flopped_any_wrap_flop2 and not self.is_flush_draw_on_flop2 \
-            and not self.is_flush_completed_on_flop2 and not self.AKQJ10_wrap_on_flop2_in_my_hand_on_rainbow_board else False
+            and not self.is_flush_completed_on_flop2 and not self.AKQJ10_wrap_on_rainbow_flop2_board else False
 
         return flopped_any_wrap_on_rainbow_board_flop1, flopped_any_wrap_on_rainbow_board_flop2
 
@@ -1872,7 +1914,7 @@ class AnalyseMyHandOnFlop(FlopHelper):
 
         return flopped_second_nut_flush_draw_with_two_pair_or_overpair_flop1, flopped_second_nut_flush_draw_with_two_pair_or_overpair_flop2
 
-    def open_ended_straight_with_overpair_on_rainbow_flop(self):
+    def open_ended_straight_draw_with_overpair_on_rainbow_flop(self):
         """
         Returns True if I have an open ended straight draw on a rainbow board with an overpair to the board.
         I MUST have the nut straight draw for this to be True.
@@ -1930,10 +1972,10 @@ class AnalyseMyHandOnFlop(FlopHelper):
 
         # nullify if any of these completed: flush, board pair or straight
         if self.is_straight_completed_on_flop1 or self.is_board_paired_on_flop1 or self.is_flush_completed_on_flop1 or \
-                self.any_wrap_on_rainbow_board_flop1 or self.AKQJ10_wrap_on_flop1_in_my_hand_on_rainbow_board or self.flopped_nut_wrap_on_rainbow_board_flop1:
+                self.any_wrap_on_rainbow_board_flop1 or self.AKQJ10_wrap_on_rainbow_flop1_board or self.flopped_nut_wrap_on_rainbow_board_flop1:
             straight_or_wrap_draw_on_flop1 = False
         if self.is_straight_completed_on_flop2 or self.is_board_paired_on_flop2 or self.is_flush_completed_on_flop2 or \
-                self.any_wrap_on_rainbow_board_flop2 or self.AKQJ10_wrap_on_flop2_in_my_hand_on_rainbow_board or self.flopped_nut_wrap_on_rainbow_board_flop2:
+                self.any_wrap_on_rainbow_board_flop2 or self.AKQJ10_wrap_on_rainbow_flop2_board or self.flopped_nut_wrap_on_rainbow_board_flop2:
             straight_or_wrap_draw_on_flop2 = False
 
         return straight_or_wrap_draw_on_flop1, straight_or_wrap_draw_on_flop2
