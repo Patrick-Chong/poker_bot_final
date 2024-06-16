@@ -891,6 +891,11 @@ class RunPreFlop(PreFlopHandCombinations):
             print('I have double suited aces pre_flop!!!! ')
             return 'BET'
 
+        # if in position and my hand is decent and checked or limped to me, raise
+        if limped_or_3_bet_to_me_pre_flop == 'limped' and self.my_position in premium_positions:
+            if does_my_hand_meet_5k_strat or extra_pre_flop_hands_to_play:
+                return 'BET'
+
         # TESTING FLOWWWW I'm going to allow pre_flop hands to go thorugh
         # when running real thing remove this
         if limped_or_3_bet_to_me_pre_flop in ('limped', 'bet'):

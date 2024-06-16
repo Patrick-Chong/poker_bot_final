@@ -79,6 +79,13 @@ class AnalyseTurnDecision:
         - Nut flush draw only 5
         - Wrap draw only 5
         """
+        # TO DO / N.B.
+        # with only one card to come, if I have nuts on turn in general it is powerful, so if I have like top set
+        # with nothing much on other board, but other board is not complete, go ham.
+        # even if I have something like a '4' rating on the other board - this is missing from here.
+        # in particular because I don't rate '4' or smaller stuff.
+
+
         # STRATEGY FOR MY PLAY:
         # For now I'll ignore SPR for check raising. When I record my plays; much easier to identify where I can go for check raises;
         if hand_rating_on_turn1 == 7 or hand_rating_on_turn2 == 7:
@@ -92,6 +99,13 @@ class AnalyseTurnDecision:
                 return 'BET'
             else:
                 # Consider SPR here? What if guy is going call in, still call? I think so.
+                return 'CALL'
+
+        # NEED TO ATT IF IT IS THREE-BET SOMEWHERE HERE.
+        # ALSO NEED TO SEE HOW DEEP OR NOT DEEP WE ARE - I.E. SPR
+        if hand_rating_on_turn1 == 6.75 or hand_rating_on_turn2 == 6.75:
+            # add here if three-bet and we are deep then potentially fold.
+            if self.guy_to_right_bet_size:
                 return 'CALL'
 
 
