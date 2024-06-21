@@ -208,8 +208,7 @@ class TheFlop:
 				print(f'###### num misdetected in flop1_nums position {pos}, FOLDING AND MOVING TO NEXT HAND ##########')
 				print('Saving picsture of cards to misdetected_Cards directory')
 				logger.info(f'###### num misdetected in flop1_nums position {pos}, FOLDING AND MOVING TO NEXT HAND ##########')
-				logger.info('Saving picsture of cards to misdetected_Cards directory')
-				os.rename(f"{sys.path[0]}/photo_dump/flop1_card.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards/flop1_card.png')
+				# os.rename(f"{sys.path[0]}/photo_dump/flop1_card.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards/flop1_card.png')
 				return 'flop1_num_misdetected', 'flop1_num_misdetected', True
 
 		flop2_num = [i[:len(i)-1] for i in flop2_num]  # screenshot has additional chars, so only choose the number
@@ -223,8 +222,10 @@ class TheFlop:
 				print(f'###### num misdetected in flop2_nums position {pos}, FOLDING AND MOVING TO NEXT HAND ##########')
 				print('Saving picsture of cards to misdetected_Cards directory')
 				logger.info(f'###### num misdetected in flop2_nums position {pos}, FOLDING AND MOVING TO NEXT HAND ##########')
-				logger.info('Saving picsture of cards to misdetected_Cards directory')
-				os.rename(f"{sys.path[0]}/photo_dump/flop2_card.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards/flop2_card.png')
+				# it breaks when I save it; because the latter is a directory; if I change it to a file the latter it will
+				# just replace the current file that is saved with that name- too much headache. I'll capture
+				# the misdetects in the video recording
+				# os.rename(f"{sys.path[0]}/photo_dump/flop2_card.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards/flop2_card.png')
 				return 'flop2_num_misdetected', 'flop2_num_misdetected', True
 
 		# converting J Q K A to -> 11, 12, 13, 14 ; it also turns all the values into an integer
@@ -241,14 +242,14 @@ class TheFlop:
 		if misdetected_num_on_flop1:
 			print('################  ALERT   #######################')
 			print(f'misdetected a card on flop1, flop1 looks like: {flop1_num}, saving flop image to misdetected_cards')
-			logger.info(f'misdetected a card on flop1, flop1 looks like: {flop1_num}, saving flop image to misdetected_cards')
-			os.rename(f"{sys.path[0]}/photo_dump/flop1_card.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards')
+			logger.info(f'misdetected a card on flop1, flop1 looks like: {flop1_num}')
+			# os.rename(f"{sys.path[0]}/photo_dump/flop1_card.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards')
 
 		if misdetected_num_on_flop2:
 			print('################  ALERT   #######################')
 			print(f'misdetected a card on flop2, flop2 looks like: {flop2_num}, saving flop image to misdetected_cards')
-			logger.info(f'misdetected a card on flop2, flop2 looks like: {flop2_num}, saving flop image to misdetected_cards')
-			os.rename(f"{sys.path[0]}/photo_dump/flop2_card.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards')
+			logger.info(f'misdetected a card on flop2, flop2 looks like: {flop2_num}')
+			# os.rename(f"{sys.path[0]}/photo_dump/flop2_card.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards')
 		misdetected_flop_card = True if (misdetected_num_on_flop1 or misdetected_num_on_flop2) else False
 
 		return flop1, flop2, misdetected_flop_card
@@ -311,13 +312,13 @@ class TheTurn(TheFlop):
 		if misdetected_turn1_num:
 			print('################  ALERT   #######################')
 			print(f'misdetected a card on turn1, turn1 looks like: {turn1_num}, saving turn1_num image to misdetected_cards')
-			logger.info(f'misdetected a card on turn1, turn1 looks like: {turn1_num}, saving turn1_num image to misdetected_cards')
-			os.rename(f"{sys.path[0]}/photo_dump/ss_of_turn1.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards/ss_of_turn1.png')
+			logger.info(f'misdetected a card on turn1, turn1 looks like: {turn1_num}')
+			# os.rename(f"{sys.path[0]}/photo_dump/ss_of_turn1.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards/ss_of_turn1.png')
 		if misdetected_turn2_num:
 			print('################  ALERT   #######################')
 			print(f'misdetected a card on turn2, turn2 looks like: {turn2_num}, saving turn2_num image to misdetected_cards')
-			logger.info(f'misdetected a card on turn1, turn1 looks like: {turn2_num}, saving turn2_num image to misdetected_cards')
-			os.rename(f"{sys.path[0]}/photo_dump/ss_of_turn2.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards/ss_of_turn2.png')
+			logger.info(f'misdetected a card on turn1, turn1 looks like: {turn2_num}')
+			# os.rename(f"{sys.path[0]}/photo_dump/ss_of_turn2.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards/ss_of_turn2.png')
 		misdetected_turn = True if (misdetected_turn1_num or misdetected_turn2_num) else False
 
 		return turn1_card, turn2_card, misdetected_turn
@@ -401,14 +402,14 @@ class TheRiver(TheTurn):
 		if misdetected_river1_num:
 			print('################  ALERT   #######################')
 			print(f'misdetected a card on river1, river1 looks like: {river1_num}, saving river1_num image to misdetected_cards')
-			logger.info(f'misdetected a card on river2, river2 looks like: {river2_num}, saving river2_num image to misdetected_cards')
-			os.rename(f"{sys.path[0]}/photo_dump/ss_of_river1.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards/ss_of_river1.png')
+			logger.info(f'misdetected a card on river2, river2 looks like: {river2_num}')
+			# os.rename(f"{sys.path[0]}/photo_dump/ss_of_river1.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards/ss_of_river1.png')
 
 		if misdetected_river2_num:
 			print('################  ALERT   #######################')
 			print(f'misdetected a card on turn2, turn2 looks like: {river2_num}, saving river2_num image to misdetected_cards')
-			logger.info(f'misdetected a card on turn1, turn1 looks like: {river2_num}, saving river2_num image to misdetected_cards')
-			os.rename(f"{sys.path[0]}/photo_dump/ss_of_river2.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards/ss_of_river2.png')
+			logger.info(f'misdetected a card on turn1, turn1 looks like: {river2_num}')
+			# os.rename(f"{sys.path[0]}/photo_dump/ss_of_river2.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards/ss_of_river2.png')
 		misdetected_river_num = True if (misdetected_river1_num or misdetected_river2_num) else False
 
 		return river1_card, river2_card, misdetected_river_num

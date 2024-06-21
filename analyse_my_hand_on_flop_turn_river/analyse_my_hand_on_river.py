@@ -61,6 +61,9 @@ class AnalyseMyHandOnRiver:
         2) If the board paired the highest card.
         3) Count of each river nums using Counter from collections library
         """
+        # # I get an error in the line directly below this - TypeError: 'int' object is not iterable
+        # second time runnign with breakpoint didn't break...
+        # breakpoint()
         river1_nums = [card[0] for card in self.river1]
         river2_nums = [card[0] for card in self.river2]
         board_paired_highest_river1_card = False
@@ -69,7 +72,7 @@ class AnalyseMyHandOnRiver:
         count_of_each_nums_on_river1 = Counter(river1_nums)  # Counter(10: 2, 7: 1, 4: 1})
         count_of_each_nums_on_river2 = Counter(river2_nums)
         board_paired_river1 = True if any(count_of_each_nums_on_river1[num] >=2 for num in count_of_each_nums_on_river1) else False
-        board_paixred_river2 = True if any(count_of_each_nums_on_river2[num] >=2 for num in count_of_each_nums_on_river2) else False
+        board_paired_river2 = True if any(count_of_each_nums_on_river2[num] >=2 for num in count_of_each_nums_on_river2) else False
 
         if len(set(river1_nums)) <= 4:
             if count_of_each_nums_on_river1[self.river1[0][0]] >= 2:
@@ -524,7 +527,7 @@ class AnalyseRiverDecision(AnalyseMyHandOnRiver):
         self.pot_size = pot_size
         self.guy_to_right_bet_size = guy_to_right_bet_size
 
-    def analyse_my_hand_against_river(self, action_on_turn=None, extra_information=None):
+    def analyse_my_hand_against_river(self, extra_information):
         """
         action_on_turn will be 'BET' or 'CALL' - tells us what we did on the flop; who aggressor was on last street.
 

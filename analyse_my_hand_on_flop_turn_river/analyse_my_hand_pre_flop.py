@@ -888,15 +888,16 @@ class RunPreFlop(PreFlopHandCombinations):
         # 1) Very strong hand detected; double_suited_aces all_six_cards_10_or_higher
         # Bet/raise regardless of action or position
         if self.double_suited_aces_f:
-            print('I have double suited aces pre_flop!!!! ')
+            print('I have double suited aces pre_flop!!!! BETTING')
             return 'BET'
 
         # if in position and my hand is decent and checked or limped to me, raise
         if limped_or_3_bet_to_me_pre_flop == 'limped' and self.my_position in premium_positions:
             if does_my_hand_meet_5k_strat or extra_pre_flop_hands_to_play:
+                print('I a in position 5 or 6 and limped to me and I have decent hand, BETTING')
                 return 'BET'
 
-        # TESTING FLOWWWW I'm going to allow pre_flop hands to go thorugh
+        # TESTING FLOW I'm going to allow pre_flop hands to go thorugh
         # when running real thing remove this
         if limped_or_3_bet_to_me_pre_flop in ('limped', 'bet'):
             print('it was limped to me pre_flop, calling to test flop of code, in analse_my_hand_pre_flop.py')

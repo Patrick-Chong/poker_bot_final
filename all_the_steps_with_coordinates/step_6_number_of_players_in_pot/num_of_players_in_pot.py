@@ -81,6 +81,7 @@ class PlayersLeftInPot:
 		if my_position == 0: 
 			my_position = 1
 		for image in images:
+			# Player has folded
 			if self.calcdiff(image, f"{sys.path[0]}/photo_dump/not_folded.png") > 65 and \
 					self.calcdiff(image, f"{sys.path[0]}/photo_dump/folded.png") < 45:
 				fold_tracker[my_position] = True
@@ -89,6 +90,7 @@ class PlayersLeftInPot:
 				if my_position == 0: 
 					my_position = 1
 			else:
+				# player has not folded
 				fold_tracker[my_position] = False
 				my_position += 1
 				my_position %= 7

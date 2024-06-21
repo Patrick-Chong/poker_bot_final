@@ -697,7 +697,7 @@ class AnalyseFlopDecision:
         return False
 
     def analyse_action_on_flop(self, my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1,
-                               my_hand_rating_draw_on_board2, action=None, extra_information=None):
+                               my_hand_rating_draw_on_board2, extra_information):
         """
         For one-bet:
         6.75 MADE;
@@ -719,15 +719,18 @@ class AnalyseFlopDecision:
         # my hand is high enough to continue - in particular that I CANNOT be 'dead' on one board.
         # If my rating on both boards is e.g. 6 or above, then I know I can't be dead on either.
         if self.has_it_been_three_bet_or_more():
-            if not (my_hand_rating_made_on_board1 >= 6 or my_hand_rating_made_on_board2 >= 6) and (
-                    my_hand_rating_draw_on_board1 >= 6 or my_hand_rating_draw_on_board2 >= 6):
+            if not all([(my_hand_rating_made_on_board1 >= 6 or my_hand_rating_made_on_board2 >= 6) and (
+                    my_hand_rating_draw_on_board1 >= 6 or my_hand_rating_draw_on_board2 >= 6)]):
                 return 'FOLD'
-
-        if my_hand_rating_made_on_board1 == 6.75 and my_hand_rating_made_on_board2 == 6.75:
+        # both made > 6.75 and > 6
+        if my_hand_rating_made_on_board1 == 6.75 and my_hand_rating_made_on_board2 >= 6:
             return 'BET'
-        if my_hand_rating_made_on_board1 == 6.75 and my_hand_rating_draw_on_board2 == 6.75:
+        if my_hand_rating_made_on_board2 == 6.75 and my_hand_rating_made_on_board1 >= 6:
             return 'BET'
-        if my_hand_rating_made_on_board2 == 6.75 and my_hand_rating_draw_on_board1 == 6.75:
+        # made 6.75 + draw >= 6
+        if my_hand_rating_made_on_board1 == 6.75 and my_hand_rating_draw_on_board2 >= 6:
+            return 'BET'
+        if my_hand_rating_made_on_board2 == 6.75 and my_hand_rating_draw_on_board1 >= 6:
             return 'BET'
 
         # bet if no one bet, else call
@@ -946,6 +949,10 @@ class AnalyseMyHandOnFlop(FlopHelper):
         self.nut_straight_on_closed_non_rainbow_board_flop1 = self.nut_straight_on_closed_non_rainbow_board_generator[0]
         self.nut_straight_on_closed_non_rainbow_board_flop2 = self.nut_straight_on_closed_non_rainbow_board_generator[1]
 
+        self.any_set_on_a_non_completed_flop_generator = self.any_set_on_a_non_completed_flop()
+        self.any_set_on_a_non_completed_flop1 = self.any_set_on_a_non_completed_flop_generator[0]
+        self.any_set_on_a_non_completed_flop2 = self.any_set_on_a_non_completed_flop_generator[1]
+
         # Rated 6 (draw) - needs ot be above 6.75 because 6 uses some of 6.75 stuff
         #  1) AKQJ10_wrap rainbow board   # 2) AKQJ10_wrap on non-rainbow board with Q high flush redraw
         #  3) trips with 3 or more overcards in hand   4) Nut flush + non-nut wrap draw
@@ -1072,7 +1079,8 @@ class AnalyseMyHandOnFlop(FlopHelper):
                                                   self.middle_set_with_nut_wrap_non_rainbow_board_flop1,
                                                   self.flopped_underhouse_flop1,
                                              ]) else False
-        hand_ratings_flop1_made[5.5] = True if any([self.nut_straight_on_closed_non_rainbow_board_flop1]) else False
+        hand_ratings_flop1_made[5.5] = True if any([self.nut_straight_on_closed_non_rainbow_board_flop1,
+                                                    self.any_set_on_a_non_completed_flop1]) else False
 
         # MADE HANDS FLOP2
         hand_ratings_flop2_made[7] = True if any([self.overhouse_on_flop2,
@@ -1091,7 +1099,8 @@ class AnalyseMyHandOnFlop(FlopHelper):
                                                   self.middle_set_with_nut_wrap_non_rainbow_board_flop2,
                                                   self.flopped_underhouse_flop2,
                                              ]) else False
-        hand_ratings_flop2_made[5.5] = True if any([self.nut_straight_on_closed_non_rainbow_board_flop2]) else False
+        hand_ratings_flop2_made[5.5] = True if any([self.nut_straight_on_closed_non_rainbow_board_flop2,
+                                                    self.any_set_on_a_non_completed_flop2]) else False
 
         # DRAW HANDS FLOP1
         hand_ratings_flop1_draw[6.75] = True if any([self.flopped_nut_flush_draw_any_wrap_flop1,
@@ -2014,7 +2023,10 @@ class AnalyseMyHandOnFlop(FlopHelper):
 
         return flopped_nut_straight_on_closed_non_rainbow_flop1, flopped_nut_straight_on_closed_non_rainbow_flop2
 
-
+    def any_set_on_a_non_completed_flop(self):
+        any_set_nothing_completed_flop1 = True if self.flopped_set_flop1 and not self.any_straight_completed_flop1 and not self.is_flush_completed_on_flop1 and not self.is_board_paired_on_flop1 else False
+        any_set_nothing_completed_flop2 = True if self.flopped_set_flop2 and not self.any_straight_completed_flop2 and not self.is_flush_completed_on_flop2 and not self.is_board_paired_on_flop2 else False
+        return any_set_nothing_completed_flop1, any_set_nothing_completed_flop2
 
     def any_straight_or_wrap_draw(self):
         """Returns True if I have ANY straight or wrap draw on the flop"""
