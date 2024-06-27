@@ -21,63 +21,21 @@ class AnalyseTurnDecision:
         self.suit_list = suit_list
         self.big_blind = big_blind
 
+    def first_bettor_on_turn(self, hand_rating_on_turn1, hand_rating_on_turn2):
+        """
+        This function will cover the case where it is checked to me on the flop and I have something decent on one
+        board and not much/nothing on the other board.
+        Basically not enough for hand_rating to say 'BET'.
+
+        #1) if all checked on flop and checked to me on turn and I hit any sort of house -> BET
+        (I generalised this to any 6.5 rated hand, rather than just house but house was the intention)
+        this will be better when I split DRAW and MADE strat on the turn, but for now any 6.5 rated, bet it if it was passive before me.
+        """
+        return hand_rating_on_turn1 >= 6.5 or hand_rating_on_turn2 >= 6.5
+
     def analyse_action_on_turn(self, hand_rating_on_turn1, hand_rating_on_turn2, extra_information):
         """
-        action_on_flop will be 'BET' or 'CALL' - tells us what we did on the flop; who aggressor was on last street.
-
-        TO DO: It's quite important to know on the turn in general the SPR of the person who bet and anyone who called.
-        Because if it is small, then a fold should be a call many times.
-
-        Here are all the possibilities for my hand_ratings:
-        self.hand_ratings_turn1['board_paired']
-        self.hand_ratings_turn1['made_flush']
-        self.hand_ratings_turn1['made_straight']
-        self.hand_ratings_turn1['set_with_nothing_completed']
-        self.hand_ratings_turn1['set_with_something_completed']
-        self.hand_ratings_turn1['combo_draw']
-
-        Ratings:
-        (GENERALLY 6.5 and above is MADE hands, i.e. hands that are winning at the moment, or highly likely to be winning on the river.
-        Anything below 6.5 are more speculative hands)
-        - 7 on any board-> BET
-        - 6.75 + any other rating -> BET
-        - 6.5 + 6 -> BET
-        - 6.5 + Lower rating -> CALL
-
-        Note the above 'BET' could also be raises if it was bet before me!
-
-        MADE HANDS:
-        1. Rated 7's: overhouse, quads, nut flush, straight_flush
-
-        2. Nut straight:
-        - On rainbow board: 6.5
-        - On flush board if I have flush redraw 6.5, if not then 6
-        - Nut straight with set on any board 6.5
-        - Lower straights not completed on flop 5 
-        3. Set:
-        - Top set no made straight or flush 6.75
-        - Any other set no made straight or flush 6 if no aggression on flop (need to add the last part to the code- the aggression)
-        - Any set on made flush 5 
-        4. Flush completed:
-        -  Any  flush 5
-        5. Two pair:
-        - Two pair no made flush straight 5
-        6. Board paired
-        - 6.5 nut house with overhouse available
-        - 5 for all other houses  
-
-        COMBO DRAWS:
-        - Nut flush + any wrap 6.5
-        - Any flush + any wrap 5
-        - Double wrap on rainbow 6.5 (TO DO LATER: NEED TO ADD)
-
-        - Nut flush draw +  top set 6.5
-        - Any flush draw + any set 5
-        - Nut flush draw + top two pair 6.5
-
-        INDIVIDUAL DRAWS:
-        - Nut flush draw only 5
-        - Wrap draw only 5
+        See my notes in the notepad on strategy
         """
         # TO DO / N.B.
         # with only one card to come, if I have nuts on turn in general it is powerful, so if I have like top set
@@ -85,37 +43,40 @@ class AnalyseTurnDecision:
         # even if I have something like a '4' rating on the other board - this is missing from here.
         # in particular because I don't rate '4' or smaller stuff.
 
+        first_bettor = self.first_bettor_on_turn(hand_rating_on_turn1, hand_rating_on_turn2)
 
         # STRATEGY FOR MY PLAY:
         # For now I'll ignore SPR for check raising. When I record my plays; much easier to identify where I can go for check raises;
         if hand_rating_on_turn1 == 7 or hand_rating_on_turn2 == 7:
-            return 'BET'
+            return 'BET', first_bettor
         if (hand_rating_on_turn1 == 6.75 and hand_rating_on_turn2 >= 5) or (hand_rating_on_turn2 == 6.75 and hand_rating_on_turn1 >= 5):
-            return 'BET'
+            return 'BET', first_bettor
         if (hand_rating_on_turn1 == 6.5 and hand_rating_on_turn2 == 6) or (hand_rating_on_turn2 == 6.5 and hand_rating_on_turn1 == 6):
-            return 'BET'
-        if (hand_rating_on_turn1 == 6.5 and hand_rating_on_turn2 >= 5) or (hand_rating_on_turn2 == 6.5 and hand_rating_on_turn1 >= 5):
+            return 'BET', first_bettor
+        if (hand_rating_on_turn1 == 6 and hand_rating_on_turn2 >= 5) or (hand_rating_on_turn2 == 6 and hand_rating_on_turn1 >= 5):
             if not self.guy_to_right_bet_size:
-                return 'BET'
+                return 'BET', first_bettor
             else:
                 # Consider SPR here? What if guy is going call in, still call? I think so.
-                return 'CALL'
+                # call a bet, fold to three-bet!
+                # should also add that if I am position to call it, OOP, fold - I think?
+                if self.guy_to_right_bet_size <= self.pot_size:
+                    return 'CALL', first_bettor
 
         # NEED TO ATT IF IT IS THREE-BET SOMEWHERE HERE.
         # ALSO NEED TO SEE HOW DEEP OR NOT DEEP WE ARE - I.E. SPR
         if hand_rating_on_turn1 == 6.75 or hand_rating_on_turn2 == 6.75:
             # add here if three-bet and we are deep then potentially fold.
             if self.guy_to_right_bet_size:
-                return 'CALL'
-
+                return 'CALL', first_bettor
 
         if not self.guy_to_right_bet_size:
             print('My hand not strong enough on turn but no one bet, so checking')
             logger.info('My hand not strong enough on turn but no one bet, so checking')
             # Checking
-            return 'CALL'
+            return 'CALL', first_bettor
         else:
-            return 'FOLD'
+            return 'FOLD', first_bettor
 
 
 class AnalyseMyHandOnTurn:

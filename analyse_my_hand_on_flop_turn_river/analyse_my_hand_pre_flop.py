@@ -900,8 +900,10 @@ class RunPreFlop(PreFlopHandCombinations):
         # TESTING FLOW I'm going to allow pre_flop hands to go thorugh
         # when running real thing remove this
         if limped_or_3_bet_to_me_pre_flop in ('limped', 'bet'):
-            print('it was limped to me pre_flop, calling to test flop of code, in analse_my_hand_pre_flop.py')
-            return 'CALL'
+            if self.my_position in premium_positions:
+                print('it was limped to me pre_flop and I am in position 5 or 6 calling to test flop of code, '
+                      'in analse_my_hand_pre_flop.py')
+                return 'CALL'
 
         # 2) 5k strat hands
         elif does_my_hand_meet_5k_strat:

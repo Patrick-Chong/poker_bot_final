@@ -281,15 +281,20 @@ class TheTurn(TheFlop):
 		turn1_string = pytesseract.image_to_string(turn1_image_path, config='--psm 6')
 		turn2_string = pytesseract.image_to_string(turn2_image_path, config='--psm 6')
 
-		# here it looks like '6\n' or '10\n'
-		if turn1_string[:2] == '10':
-			turn1_num = '10'
-		else:
-			turn1_num = turn1_string[0]
-		if turn2_string[:2] == '10':
-			turn2_num = '10'
-		else:
-			turn2_num = turn2_string[0]
+		try:
+			# here it looks like '6\n' or '10\n'
+			if turn1_string[:2] == '10':
+				turn1_num = '10'
+			else:
+				turn1_num = turn1_string[0]
+			if turn2_string[:2] == '10':
+				turn2_num = '10'
+			else:
+				turn2_num = turn2_string[0]
+		except:
+			# to block against when someone is all in before river and the cards just run out; the above breaks
+			# so instead just 'fold' the current hand - nothing will happen because someone is all in
+			return 'filler', 'filler', True
 
 		# get suit of the card
 		turn1_suit = TheFlop.determine_black_spades(turn1_image_path)

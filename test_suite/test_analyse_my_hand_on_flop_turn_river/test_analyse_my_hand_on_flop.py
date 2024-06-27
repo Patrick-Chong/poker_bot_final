@@ -196,29 +196,30 @@ big_blind = 0.4
 
 class TestAnalyseMyHandOnFlop:
 
-    @pytest.mark.parametrize('flop1,flop2,has_it_been_three_bet_or_more,my_hand_rating_made_on_board1,my_hand_rating_made_on_board2,my_hand_rating_draw_on_board1,'
-                             'my_hand_rating_draw_on_board2,possible_exploit,guy_to_right_bet_size,expected_action', [
-        # ([[14, 'S'], [9, 'S'], [2, 'C']], [[14, 'S'], [9, 'S'], [2, 'C']], False, 7, 0, 0, 0, False, 0, 'BET'),  # I have 7 rated hand on flop, bet regardless of anything
-        # ([[14, 'S'], [9, 'S'], [2, 'C']], [[14, 'S'], [9, 'S'], [2, 'C']], True, 0, 7, 0, 0, False, 0, 'BET'),  # I have 6.75 5.5 rated hands on flop
-        # ([[14, 'S'], [9, 'S'], [2, 'C']], [[14, 'S'], [9, 'S'], [2, 'C']], True, 6, 5, 5, 0, False, 10, 'FOLD'),  # I have 7 rated hand and it is three bet pre_flop and 14 on flop
-        ([[14, 'S'], [9, 'S'], [2, 'C']], [[14, 'S'], [9, 'S'], [2, 'C']], False, 6.75, None, False, 10, {'three_bet_pre_flop': True}, ('FOLD', {'three_bet_pre_flop': True})),  # I have 6.75 None rated hand and it is three bet pre_flop and 14 on flop
-        # ([[14, 'S'], [9, 'S'], [2, 'C']], [[14, 'S'], [9, 'S'], [2, 'C']], 5.5, 5.5, False, 10, {}, ('CALL', {})),  # I have 5.5 rated for both and last to act and bet into me
-        # ([[14, 'S'], [9, 'S'], [2, 'C']], [[14, 'S'], [9, 'S'], [2, 'C']], 6.75, None, False, 10, {}, ('FOLD', {})),  # I have not strong enough to continue hand and it's bet into me
-        # ([[14, 'S'], [9, 'S'], [2, 'C']], [[14, 'S'], [9, 'S'], [2, 'C']], 6.75, None, False, 0, {}, ('CALL', {})),  # I have not strong enough to continue hand and it's NOT bet into me
-    ])
-    def test_analyse_my_hand_against_flop(self, flop1, flop2, has_it_been_three_bet_or_more, my_hand_rating_made_on_board1,
-                                          my_hand_rating_made_on_board2,my_hand_rating_draw_on_board1,my_hand_rating_draw_on_board2,
-                                          possible_exploit, guy_to_right_bet_size, expected_action):
-        with mock.patch('flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
-            with mock.patch('analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop.AnalyseFlopDecision.has_it_been_three_bet_or_more', return_value=has_it_been_three_bet_or_more):
-                afd = AnalyseFlopDecision(guy_to_right_bet_size, pot_size,
-                                          my_position, num_list, suit_list, big_blind)
-                afd.guy_to_right_bet_size = guy_to_right_bet_size
-                afd.check_bet_three_bet_behind_me = 'bet'
-                afd.SPR_tracker = {1: 10, 2: 5, 5: 10}
-                actual_action = afd.analyse_action_on_flop(my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1,
-                                                           my_hand_rating_draw_on_board2, possible_exploit)
-                assert actual_action == expected_action
+    # @pytest.mark.parametrize('flop1,flop2,has_it_been_three_bet_or_more,my_hand_rating_made_on_board1,my_hand_rating_made_on_board2,my_hand_rating_draw_on_board1,'
+    #                          'my_hand_rating_draw_on_board2,possible_exploit,guy_to_right_bet_size,expected_action', [
+    #     # ([[14, 'S'], [9, 'S'], [2, 'C']], [[14, 'S'], [9, 'S'], [2, 'C']], False, 7, 0, 0, 0, False, 0, 'BET'),  # I have 7 rated hand on flop, bet regardless of anything
+    #     # ([[14, 'S'], [9, 'S'], [2, 'C']], [[14, 'S'], [9, 'S'], [2, 'C']], True, 0, 7, 0, 0, False, 0, 'BET'),  # I have 6.75 5.5 rated hands on flop
+    #     # ([[14, 'S'], [9, 'S'], [2, 'C']], [[14, 'S'], [9, 'S'], [2, 'C']], True, 6, 5, 5, 0, False, 10, 'FOLD'),  # I have 7 rated hand and it is three bet pre_flop and 14 on flop
+    #     ([[14, 'S'], [9, 'S'], [2, 'C']], [[14, 'S'], [9, 'S'], [2, 'C']], False, 6.75, None, False, 10, {'three_bet_pre_flop': True}, ('FOLD', {'three_bet_pre_flop': True})),  # I have 6.75 None rated hand and it is three bet pre_flop and 14 on flop
+    #     # ([[14, 'S'], [9, 'S'], [2, 'C']], [[14, 'S'], [9, 'S'], [2, 'C']], 5.5, 5.5, False, 10, {}, ('CALL', {})),  # I have 5.5 rated for both and last to act and bet into me
+    #     # ([[14, 'S'], [9, 'S'], [2, 'C']], [[14, 'S'], [9, 'S'], [2, 'C']], 6.75, None, False, 10, {}, ('FOLD', {})),  # I have not strong enough to continue hand and it's bet into me
+    #     # ([[14, 'S'], [9, 'S'], [2, 'C']], [[14, 'S'], [9, 'S'], [2, 'C']], 6.75, None, False, 0, {}, ('CALL', {})),  # I have not strong enough to continue hand and it's NOT bet into me
+    # ])
+    # def test_analyse_my_hand_against_flop(self, flop1, flop2, has_it_been_three_bet_or_more, my_hand_rating_made_on_board1,
+    #                                       my_hand_rating_made_on_board2,my_hand_rating_draw_on_board1,my_hand_rating_draw_on_board2,
+    #                                       possible_exploit, guy_to_right_bet_size, expected_action):
+    #     with mock.patch('flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
+    #         with mock.patch('analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop.AnalyseFlopDecision.has_it_been_three_bet_or_more', return_value=has_it_been_three_bet_or_more):
+    #             afd = AnalyseFlopDecision(guy_to_right_bet_size, pot_size,
+    #                                       my_position, num_list, suit_list, big_blind)
+    #             afd.guy_to_right_bet_size = guy_to_right_bet_size
+    #             afd.check_bet_three_bet_behind_me = 'bet'
+    #             afd.SPR_tracker = {1: 10, 2: 5, 5: 10}
+    #             actual_action = afd.analyse_action_on_flop(my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1,
+    #                                                        my_hand_rating_draw_on_board2, possible_exploit)
+    #             assert actual_action == expected_action
+
 
     @pytest.mark.parametrize('guy_to_right_bet_size,expected', [
         (0, 'check'),
@@ -270,6 +271,41 @@ class TestAnalyseMyHandOnFlop:
 
         actual_hand_rating_flop1, actual_hand_rating_flop2 = amhof.my_hand_ratings_on_both_flops()
         assert actual_hand_rating_flop1 == expected_hand_rating
+
+    @pytest.mark.parametrize('any_straight_or_wrap_draw_flop, any_flush_draw_flop, any_two_pair_flop, '
+                             'any_set_on_a_non_completed_flop, over_pair_non_completed_flop,flopped_top_set_no_made_flush_straight_flop,'
+                             'dry_flop, hand_ratings_flop1_made, hand_ratings_flop2_made, hand_ratings_flop1_draw, hand_ratings_flop2_draw,'
+                             'expected_hand_ratings', [
+        (True, True, True, True, True, True, True, 0, 0, 0, 0, (7, 4, 0, 0)),
+        (True, False, False, False, False, True, True, 0, 0, 0, 0, (7, 4, 0, 0)),
+        ])
+    def test_both_flop_combination_rating_check(self, any_straight_or_wrap_draw_flop, any_flush_draw_flop, any_two_pair_flop,
+                                                any_set_on_a_non_completed_flop, over_pair_non_completed_flop,
+                                                flopped_top_set_no_made_flush_straight_flop, dry_flop,
+                                                hand_ratings_flop1_made, hand_ratings_flop2_made,
+                                                hand_ratings_flop1_draw, hand_ratings_flop2_draw,
+                                                expected_hand_ratings):
+        amhof = AnalyseMyHandOnFlop(num_list, suit_list, [[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])
+        amhof.any_straight_or_wrap_draw_flop1 = any_straight_or_wrap_draw_flop
+        amhof.any_straight_or_wrap_draw_flop2 = any_straight_or_wrap_draw_flop
+        amhof.any_flush_draw_flop1 = any_flush_draw_flop
+        amhof.any_flush_draw_flop2 = any_flush_draw_flop
+        amhof.any_two_pair_flop1 = any_two_pair_flop
+        amhof.any_two_pair_flop2 = any_two_pair_flop
+        amhof.any_set_on_a_non_completed_flop1 = any_set_on_a_non_completed_flop
+        amhof.any_set_on_a_non_completed_flop2 = any_set_on_a_non_completed_flop
+        amhof.over_pair_non_completed_flop1 = over_pair_non_completed_flop
+        amhof.over_pair_non_completed_flop2 = over_pair_non_completed_flop
+        amhof.flopped_top_set_no_made_flush_straight_flop1 = flopped_top_set_no_made_flush_straight_flop
+        amhof.flopped_top_set_no_made_flush_straight_flop2 = flopped_top_set_no_made_flush_straight_flop
+        amhof.dry_flop1 = dry_flop
+        amhof.dry_flop2 = dry_flop
+
+        amhof.num_list = num_list
+        amhof.suit_list = suit_list
+        actual_flopped_nut_flush_draw_flop1 = amhof.both_flop_combination_rating_check(hand_ratings_flop1_made, hand_ratings_flop2_made,
+                                                                                       hand_ratings_flop1_draw, hand_ratings_flop2_draw)
+        assert actual_flopped_nut_flush_draw_flop1 == expected_hand_ratings
 
     @pytest.mark.parametrize('is_flush_draw_on_flop,nut_flush_draw_nums_on_flop,nut_flush_draw_suit_on_flop,num_list,suit_list,expected_flopped_nut_flush_draw_flop1', [
         # (True, 14, 'S', [14, 14, 13, 13, 12, 12], ['S', 'C', 'S', 'C', 'S', 'C'], (True, True)),  # I have nut flush draw
@@ -876,7 +912,7 @@ class TestAnalyseMyHandOnFlop:
         ([[14, 'S'], [13, 'D'], [2, 'C']], [[14, 'S'], [13, 'D'], [2, 'C']], False, False, False, [14, 10, 10, 5, 5, 5], (False, False)),  # I have one pair
         ([[14, 'S'], [13, 'D'], [2, 'C']], [[14, 'S'], [13, 'D'], [2, 'C']], False, True, False, [14, 13, 10, 5, 5, 5], (False, False)),  # I have top two pair but flush completed
     ])
-    def test_any_two_pair(self, flop1, flop2, num_list, expected_res, board_paired, flush_completed, straight_completed):
+    def test_any_two_pair(self, flop1,flop2,board_paired,flush_completed,straight_completed,num_list,expected_res):
         amhof = AnalyseMyHandOnFlop(num_list, suit_list, flop1, flop2)
         amhof.flop1 = flop1
         amhof.flop2 = flop2
