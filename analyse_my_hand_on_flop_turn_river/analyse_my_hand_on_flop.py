@@ -992,7 +992,8 @@ class AnalyseMyHandOnFlop(FlopHelper):
         self.flopped_any_set_flop2 = self.flopped_set_flop2 if not self.flopped_underhouse_flop2 else False
 
         # Rated 5.5 (made)
-        # 1) Nut straight on closed non-rainbow board
+        # 1) Nut straight on closed non-rainbow board  # 2) any set on a non-completed board (i.e. bottom or middle)
+        # 3) nut straight on ANY board
         self.nut_straight_on_closed_non_rainbow_board_generator = self.nut_straight_on_closed_non_rainbow_board()
         self.nut_straight_on_closed_non_rainbow_board_flop1 = self.nut_straight_on_closed_non_rainbow_board_generator[0]
         self.nut_straight_on_closed_non_rainbow_board_flop2 = self.nut_straight_on_closed_non_rainbow_board_generator[1]
@@ -1000,6 +1001,10 @@ class AnalyseMyHandOnFlop(FlopHelper):
         self.any_set_on_a_non_completed_flop_generator = self.any_set_on_a_non_completed_flop()
         self.any_set_on_a_non_completed_flop1 = self.any_set_on_a_non_completed_flop_generator[0]
         self.any_set_on_a_non_completed_flop2 = self.any_set_on_a_non_completed_flop_generator[1]
+
+        self.nut_straight_on_any_board_flop_generator = self.nut_straight_on_any_board_flop()
+        self.nut_straight_on_any_board_flop1 = self.nut_straight_on_any_board_flop_generator[0]
+        self.nut_straight_on_any_board_flop2 = self.nut_straight_on_any_board_flop_generator[1]
 
         # Rated 6 (draw) - needs ot be above 6.75 because 6 uses some of 6.75 stuff
         #  1) AKQJ10_wrap rainbow board   # 2) AKQJ10_wrap on non-rainbow board with Q high flush redraw
@@ -1161,7 +1166,8 @@ class AnalyseMyHandOnFlop(FlopHelper):
                                                   self.flopped_underhouse_flop1,
                                              ]) else False
         hand_ratings_flop1_made[5.5] = True if any([self.nut_straight_on_closed_non_rainbow_board_flop1,
-                                                    self.any_set_on_a_non_completed_flop1]) else False
+                                                    self.any_set_on_a_non_completed_flop1,
+                                                    self.nut_straight_on_any_board_flop1]) else False
 
         # MADE HANDS FLOP2
         hand_ratings_flop2_made[7] = True if any([self.overhouse_on_flop2,
@@ -1182,7 +1188,8 @@ class AnalyseMyHandOnFlop(FlopHelper):
                                                   self.flopped_underhouse_flop2,
                                              ]) else False
         hand_ratings_flop2_made[5.5] = True if any([self.nut_straight_on_closed_non_rainbow_board_flop2,
-                                                    self.any_set_on_a_non_completed_flop2]) else False
+                                                    self.any_set_on_a_non_completed_flop2,
+                                                    self.nut_straight_on_any_board_flop2]) else False
 
         # DRAW HANDS FLOP1
         hand_ratings_flop1_draw[6.75] = True if any([self.flopped_nut_flush_draw_any_wrap_flop1,
@@ -1255,6 +1262,8 @@ class AnalyseMyHandOnFlop(FlopHelper):
             'middle_set_with_nut_wrap_non_rainbow_board_flop1': True if self.middle_set_with_nut_wrap_non_rainbow_board_flop1 else False,
             'flopped_underhouse_flop1': True if self.flopped_underhouse_flop1 else False,
             'nut_straight_on_closed_non_rainbow_board_flop1': True if self.nut_straight_on_closed_non_rainbow_board_flop1 else False,
+            'any_set_on_a_non_completed_flop1': True if self.any_set_on_a_non_completed_flop1 else False,
+            'nut_straight_on_any_board_flop1': True if self.nut_straight_on_any_board_flop1 else False,
             'nut_flush_draw_any_set_flop1': True if self.nut_flush_draw_any_set_flop1 else False,
             # MADE hands flop2
             'overhouse_on_flop2': True if self.overhouse_on_flop2 else False,
@@ -1271,6 +1280,8 @@ class AnalyseMyHandOnFlop(FlopHelper):
             'middle_set_with_nut_wrap_non_rainbow_board_flop2': True if self.middle_set_with_nut_wrap_non_rainbow_board_flop2 else False,
             'flopped_underhouse_flop2': True if self.flopped_underhouse_flop2 else False,
             'nut_straight_on_closed_non_rainbow_board_flop2': True if self.nut_straight_on_closed_non_rainbow_board_flop2 else False,
+            'any_set_on_a_non_completed_flop2': True if self.any_set_on_a_non_completed_flop2 else False,
+            'nut_straight_on_any_board_flop2': True if self.nut_straight_on_any_board_flop2 else False,
             'nut_flush_draw_any_set_flop2': True if self.nut_flush_draw_any_set_flop2 else False,
 
             # DRAW hands flop1
@@ -2132,6 +2143,18 @@ class AnalyseMyHandOnFlop(FlopHelper):
         any_set_nothing_completed_flop1 = True if self.flopped_set_flop1 and not self.any_straight_completed_flop1 and not self.is_flush_completed_on_flop1 and not self.is_board_paired_on_flop1 else False
         any_set_nothing_completed_flop2 = True if self.flopped_set_flop2 and not self.any_straight_completed_flop2 and not self.is_flush_completed_on_flop2 and not self.is_board_paired_on_flop2 else False
         return any_set_nothing_completed_flop1, any_set_nothing_completed_flop2
+
+    def nut_straight_on_any_board_flop(self):
+        flopped_nut_straight_flop1 = False
+        flopped_nut_straight_flop2 = False
+        if self.is_straight_completed_on_flop1:
+            nut_straight_nums_flop1 = self.two_card_combis_that_complete_the_straight_on_flop1[0]
+            flopped_nut_straight_flop1 = True if all(num in self.num_list for num in nut_straight_nums_flop1) else False
+        if self.is_straight_completed_on_flop2:
+            nut_straight_nums_flop2 = self.two_card_combis_that_complete_the_straight_on_flop2[0]
+            flopped_nut_straight_flop2 = True if all(num in self.num_list for num in nut_straight_nums_flop2) else False
+        return flopped_nut_straight_flop1, flopped_nut_straight_flop2
+
 
     def any_straight_or_wrap_draw(self):
         """Returns True if I have ANY straight or wrap draw on the flop"""

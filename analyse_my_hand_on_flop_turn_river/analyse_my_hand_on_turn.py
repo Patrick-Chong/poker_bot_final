@@ -748,9 +748,14 @@ class AnalyseMyHandOnTurn:
 
                 # underhouse
                 if not hand_ratings_turns[one_of_two_turns].get('board_paired'):
-                    for num in turn1_nums:
-                        if self.num_list.count(num) >= 2:
-                            hand_ratings_turns[one_of_two_turns]['board_paired'] = 6
+                    if one_of_two_turns == 0:
+                        for num in turn1_nums:
+                            if self.num_list.count(num) >= 2:
+                                hand_ratings_turns[one_of_two_turns]['board_paired'] = 6
+                    if one_of_two_turns == 1:
+                        for num in turn2_nums:
+                            if self.num_list.count(num) >= 2:
+                                hand_ratings_turns[one_of_two_turns]['board_paired'] = 6
 
     def is_flush_completed_on_turn(self):
         """

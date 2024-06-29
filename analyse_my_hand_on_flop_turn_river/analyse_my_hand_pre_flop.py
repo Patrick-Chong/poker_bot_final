@@ -118,6 +118,8 @@ class PreFlopHandCombinations:
         self.high_pair_at_least_Q_f = self.high_pair_at_least_Q()
         self.medium_pair_at_least_7_f = self.medium_pair_at_least_7()
         self.two_pair_at_least_10_f = self.two_pair_at_least_10()
+        self.aces_in_my_hand_f = self.aces_in_my_hand()
+        self.number_of_unique_nums_above_10_in_my_hand_f = self.number_of_cards_above_10_in_my_hand()
 
         # helper for extra_pre_flop_hand
         self.no_of_pairs_in_my_hand_f = self.no_of_pairs_in_my_hand()
@@ -137,10 +139,22 @@ class PreFlopHandCombinations:
         self.is_three_card_wrap_in_my_hand = self.three_card_wrap_plus_pair_generator[0]
         self.is_three_card_wrap_plus_pair_in_my_hand = self.three_card_wrap_plus_pair_generator[1]
 
-        # high card
+        # four card wrap with at most one gap
+        self.four_card_wrap_with_at_most_one_gap_f = self.four_card_wrap_with_at_most_one_gap()
+        self.four_card_wrap_with_at_most_one_gap_with_pair_double_suited_f = self.four_card_wrap_with_at_most_one_gap_with_pair_double_suited()
+
+        # all high cards in my hand
         self.all_six_cards_above_10_ds_f = self.all_six_cards_above_10_ds()
         self.all_six_cards_above_10_only_f = self.all_six_cards_above_10_only()
 
+        # Hands to three-bet pre_flop from any position (very strong/potentially nutted hands)
+        """
+        Aces single suited, but double suited overall with:
+        1) 3 other big cards (above 10) that are not paired, so something like AAKQJ or AAKQ10. 
+        2) Have another pair that is 10 or higher and still have the double suited condition in place.
+        """
+        self.aces_with_other_high_cards_double_suited_f = self.aces_with_other_high_cards_double_suited()
+        self.aces_with_one_other_high_pair_double_suited_f = self.aces_with_one_other_high_pair_double_suited()
 
     def four_high_cards_above_10_with_an_ace(self):
         """
@@ -389,6 +403,17 @@ class PreFlopHandCombinations:
                 no_pairs_ten_or_above += 1
         return no_pairs_ten_or_above >= 2
 
+    def number_of_cards_above_10_in_my_hand(self):
+        count_of_cards_10_or_higher_in_my_hand = 0
+        num_list_set = set(self.num_list)
+        for num in num_list_set:
+            if num >= 10:
+                count_of_cards_10_or_higher_in_my_hand += 1
+        return count_of_cards_10_or_higher_in_my_hand
+
+    def aces_in_my_hand(self):
+        return True if self.num_list.count(14) >= 2 else False
+
     def no_of_pairs_in_my_hand(self):
         """
         Simply returns the number of pairs in my hand.
@@ -524,6 +549,10 @@ class PreFlopHandCombinations:
         """
         if self.three_running_cards_no_gap_two_pair or self.four_running_cards_no_gap_one_pair or self.five_running_cards_one_gap_one_pair:
             return True
+        if self.four_card_wrap_with_at_most_one_gap_with_pair_double_suited_f:
+            # e.g. KKQJ93 double suited to K and Q
+            return True
+        return False
 
     def high_pair_at_least_Q(self):
         """
@@ -618,6 +647,50 @@ class PreFlopHandCombinations:
 
         return any_three_card_wrap_combo, is_three_card_wrap_plus_pair_in_my_hand
 
+    def four_card_wrap_with_at_most_one_gap(self):
+        num_list_unique_nums = sorted(list(set(self.num_list)), reverse=True)
+        if len(num_list_unique_nums) < 4:
+            return False
+        for i in range(len(num_list_unique_nums)):
+            total_gap = 0
+            if i + 4 > len(num_list_unique_nums)-1:
+                break
+            if num_list_unique_nums[i+4] < 4:
+                # Limit it to 4-card wraps where lowest card is 4 at least
+                break
+            for j in range(i, i+4):
+                total_gap += num_list_unique_nums[j] - num_list_unique_nums[j+1]
+            if total_gap <= 5:
+                return True
+        return False
+
+    def four_card_wrap_with_at_most_one_gap_with_pair_double_suited(self):
+        num_list_unique_nums = sorted(list(set(self.num_list)), reverse=True)
+        four_card_wraps = []
+        if len(num_list_unique_nums) < 4:
+            return False
+        for i in range(len(num_list_unique_nums)):
+            total_gap = 0
+            if i + 4 > len(num_list_unique_nums)-1:
+                break
+            if num_list_unique_nums[i+4] < 4:
+                # Limit it to 4-card wraps where lowest card is 4 at least
+                break
+            for j in range(i, i+4):
+                total_gap += num_list_unique_nums[j] - num_list_unique_nums[j+1]
+            if total_gap <= 5:
+                four_card_wraps.append(num_list_unique_nums[i:i+4])
+
+        # check if any of the four_card_wraps are paired
+        if not four_card_wraps:
+            return False
+        if not self.double_suited_f:
+            return False
+        for four_cards in four_card_wraps:
+            if self.num_list.count(four_cards) >= 2:
+                return True
+        return False
+
     def all_six_cards_above_10_ds(self):
         """
         If all 6 cards are above 10 and double suited.
@@ -632,6 +705,27 @@ class PreFlopHandCombinations:
         """
         if all([card >= 10 for card in self.num_list]):
             return True
+        return False
+
+    def aces_with_other_high_cards_double_suited(self):
+        """Returns True if I have aces in my hand, I am double suited with one suit ace, and have 3 other cards
+        10 or above that are NOT paired.
+        e.g. AAKQJ or AAKJ10
+        """
+        if self.aces_in_my_hand_f and self.single_suited_ace_f and self.double_suited_f:
+            if self.number_of_unique_nums_above_10_in_my_hand_f >= 4:
+                # need to factor the aces in my hand
+                return True
+        return False
+
+    def aces_with_one_other_high_pair_double_suited(self):
+        """Returns True if I have aces in my hand, I am double suited with one suit to ace, and on other high pair
+        that is above 10.
+        e.g. AAQQxx
+        """
+        if self.aces_in_my_hand_f and self.single_suited_ace_f and self.double_suited_f:
+            if self.no_of_pair_above_10_f >= 2:
+                return True
         return False
 
 
@@ -686,6 +780,7 @@ class ShouldWePlayThisPreFlopHand(PreFlopHandCombinations):
         3) Double suited A X (think if I want to make X suited to 10 high at least) with:
             - 4 High running cards with ace, one pair 10
 
+        4)
         - Double suited to KJ, Two pair K J, 4 card wrap to Ace
         - Three pair K 10 9, double suited to K 10,
 
@@ -724,9 +819,6 @@ class ShouldWePlayThisPreFlopHand(PreFlopHandCombinations):
                 print('5k strat qualified: Two pair above 10 + one pair above 7 + double suited J high')
                 return True
 
-        # LATER Add printing and logger here
-        # print(f'pre_flop 5k strat: {pillars_of_a_strong_starting_hand}')
-        # logger.info(f'the pillars pre_flop is: {pillars_of_a_strong_starting_hand}')
         return False
 
     def extra_pre_flop_hands_to_play(self):
@@ -766,6 +858,11 @@ class ShouldWePlayThisPreFlopHand(PreFlopHandCombinations):
         # Because more of the cards are taken! So the opp cannot have much of it, or if he does it's not as strong! at least on one of the boards
         if self.single_suited_ace_f and self.is_three_card_wrap_plus_pair_in_my_hand:
             print('extra_pre_flop_hand qualified: suited ace + three card wrap plus pair in my hand')
+            extra_pre_flop_hand_to_play = True
+
+        if self.single_suited_ace_f and self.four_card_wrap_with_at_most_one_gap_f:
+            # e.g A97654
+            print('extra_pre_flop_hand qualified: suited ace + four_card_wrap_with_at_most_one_gap')
             extra_pre_flop_hand_to_play = True
 
         # AK suited with smaller cards that make a wrap with no more than one gap
@@ -885,33 +982,24 @@ class RunPreFlop(PreFlopHandCombinations):
 
     def action_pre_flop(self, limped_or_3_bet_to_me_pre_flop, does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play):
         premium_positions = (5, 6)
-        # 1) Very strong hand detected; double_suited_aces all_six_cards_10_or_higher
-        # Bet/raise regardless of action or position
+        # 1) Very strong hands- willing to get it all in pre_flop with these hands
         if self.double_suited_aces_f:
             print('I have double suited aces pre_flop!!!! BETTING')
             return 'BET'
-
-        # if in position and my hand is decent and checked or limped to me, raise
-        if limped_or_3_bet_to_me_pre_flop == 'limped' and self.my_position in premium_positions:
-            if does_my_hand_meet_5k_strat or extra_pre_flop_hands_to_play:
-                print('I a in position 5 or 6 and limped to me and I have decent hand, BETTING')
-                return 'BET'
-
-        # TESTING FLOW I'm going to allow pre_flop hands to go thorugh
-        # when running real thing remove this
-        if limped_or_3_bet_to_me_pre_flop in ('limped', 'bet'):
-            if self.my_position in premium_positions:
-                print('it was limped to me pre_flop and I am in position 5 or 6 calling to test flop of code, '
-                      'in analse_my_hand_pre_flop.py')
-                return 'CALL'
+        elif self.aces_with_other_high_cards_double_suited_f:
+            print('I have aces double suited with only one suit to ace but with three other high unpaired cards in my hand, BETTING')
+            return 'BET'
+        elif self.aces_with_one_other_high_pair_double_suited_f:
+            print('I have aces double suited with only one suit to ace but with another high pair, BETTING')
+            return 'BET'
 
         # 2) 5k strat hands
         elif does_my_hand_meet_5k_strat:
             print('my hand met the pre_flop 5k strat')
             logger.info('my hand met the pre_flop 5k strat')
 
-            if limped_or_3_bet_to_me_pre_flop in ('bet', 'limped'):
-                return 'BET'  # I am 3-betting
+            if limped_or_3_bet_to_me_pre_flop in ('limped', 'bet'):
+                return 'BET'  # I am betting or 3-betting
             elif limped_or_3_bet_to_me_pre_flop == 'three_bet':
                 return 'CALL'
             elif limped_or_3_bet_to_me_pre_flop == 'four_bet':
@@ -919,7 +1007,6 @@ class RunPreFlop(PreFlopHandCombinations):
                 # FOR NOW MY STRAT IS MORE HEAVILY FOCUSED ON POST FLOP EQUITY PLAY
                 # PUTTING TOO MUCH MONEY IN PRE_FLOP IS JUST GAMBLING, AS IT'S 50/50
                 return 'FOLD'
-
 
         # 3) Extra hands; I saw pros like Vidi play and after some thought it makes sense to play
         # especially because it can hit the nuts on the flop or turn 'easily' on the right board

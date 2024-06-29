@@ -29,8 +29,8 @@ logger = logging.getLogger('amhof')
 
 def go_to_the_right_street(action, street_we_are_on, extra_information, my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
                            my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2, flop_turn_river_cards_board_1,
-                           flop_turn_river_cards_board_2, is_board_exploitable_on_flop, is_board_exploitable_on_turn,
-                           AMHOF, AMHOT, AMHOR):
+                           flop_turn_river_cards_board_2, is_board_exploitable_on_flop, AMHOF, AMHOT, AMHOR):
+
 
     if street_we_are_on == 'pre_flop_play':
         print('Running analysis pre_flop to see what action to take')
@@ -50,8 +50,7 @@ def go_to_the_right_street(action, street_we_are_on, extra_information, my_hand_
         print('Running analysis on_turn to see what action to take')
         logger.info('Running analysis on_turn to see what action to take')
         action, extra_information = run_this_on_the_turn_app_dot_py(extra_information, my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
-                                                                    flop_turn_river_cards_board_1, flop_turn_river_cards_board_2, is_board_exploitable_on_turn,
-                                                                    AMHOF, AMHOT)
+                                                                    flop_turn_river_cards_board_1, flop_turn_river_cards_board_2, AMHOF, AMHOT)
     elif street_we_are_on == 'on_river':
         print('Running analysis on_river to see what action to take')
         logger.info('Running analysis on_river to see what action to take')
@@ -81,8 +80,9 @@ def run_this_on_the_flop_app_dot_py(extra_information, my_hand_rating_made_on_bo
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
     exploit_on_flop = possible_exploit_on_flop(fold_tracker, my_position, guy_to_right_bet_size, is_board_exploitable, AMHOF,
                                                flop1, flop2, num_list, suit_list)
+    print('exploit conditions have been met on flop!!!!!')
 
-    AFD = AnalyseFlopDecision(guy_to_right_bet_size, pot_size,my_position, num_list, suit_list, big_blind)
+    AFD = AnalyseFlopDecision(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind)
 
     action_on_flop, first_bettor = AFD.analyse_action_on_flop(my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
                                                 my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
@@ -92,13 +92,13 @@ def run_this_on_the_flop_app_dot_py(extra_information, my_hand_rating_made_on_bo
 
     if action_on_flop == 'CALL' and not guy_to_right_bet_size and exploit_on_flop:
         # Run the exploit if my my_hand_rating is not enough to BET, and all conditions of exploits met.
-        print('###### EXPLOIT CONDITIONS HAVE BEEN MET ON THE FLOP, BETTING!!! ##### ')
+        print('###### BETTING BECAUSE EXPLOIT SAYS SO!!! ##### ')
         action_on_flop = 'BET'
 
     # FIRST BETTOR
     if action_on_flop == 'CALL' and not guy_to_right_bet_size:
         if first_bettor:
-            print('betting because first_bettor says so!!! ')
+            print('BETTING because first_bettor says so!!! ')
             action_on_flop = 'BET'
 
     click_fold_call_bet(action_on_flop)
@@ -111,7 +111,7 @@ def run_this_on_the_flop_app_dot_py(extra_information, my_hand_rating_made_on_bo
 
 
 def run_this_on_the_turn_app_dot_py(extra_information, my_hand_rating_on_turn1, my_hand_rating_on_turn2,
-                                    turn1, turn2, is_board_exploitable, AMHOF, AMHOT):
+                                    turn1, turn2, AMHOF, AMHOT):
 
     PSABM = PotSizeAndActionBehindMe(my_position)
     pot_size = PSABM.pot_size()
@@ -121,9 +121,8 @@ def run_this_on_the_turn_app_dot_py(extra_information, my_hand_rating_on_turn1, 
     print(f'guy_to_right_bet_size on_turn is: {guy_to_right_bet_size}')
     logger.info(f'pot_size on_turn is: {pot_size}')
     logger.info(f'guy_to_right_bet_size on_turn is: {guy_to_right_bet_size}')
-    pos_of_plyrs_still_in_pot = dict()  # need to fill this in
-    exploit_on_turn = possible_exploit_on_turn(pos_of_plyrs_still_in_pot, my_position, guy_to_right_bet_size, is_board_exploitable,
-                                               extra_information, AMHOF, AMHOT)
+    fold_tracker = plip.detect_if_cards_in_hand(my_position)
+    exploit_on_turn = possible_exploit_on_turn(fold_tracker, my_position, guy_to_right_bet_size, extra_information, AMHOF, AMHOT)
 
     ATD = AnalyseTurnDecision(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind)
 
@@ -158,15 +157,20 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
     logger.info(f'pot_size on_river is: {pot_size}')
     logger.info(f'guy_to_right_bet_size on_river is: {guy_to_right_bet_size}')
     # logger.info(f'how_much_can_i_bet_or_raise_to on_river is: {how_much_can_i_bet_or_raise_to}')
+    fold_tracker = plip.detect_if_cards_in_hand(my_position)
 
     ARD = AnalyseRiverDecision(guy_to_right_bet_size, pot_size, num_list, suit_list, river1, river2)
 
-    action_on_river, first_bettor = ARD.analyse_my_hand_against_river(extra_information)
+    # exploiting inside the analyse function because my hand rating is computed in there, unlike on the flop and turn
+    # where it is pre-computed on fill_my_hand_rating
+    action_on_river, first_bettor, exploit_on_river = ARD.analyse_my_hand_against_river(fold_tracker, my_position,
+                                                                                        guy_to_right_bet_size, extra_information,
+                                                                                        AMHOF, AMHOT, AMHOR)
 
     if action_on_river == 'CALL' and not guy_to_right_bet_size:
-        # if exploit_on_rover:
-        #     print('BETTING because exploit_on_turn says so')
-        #     action_on_river = 'BET'
+        if exploit_on_river:
+            print('BETTING because exploit_on_river says so')
+            action_on_river = 'BET'
         if first_bettor and extra_information.get('checked_on_turn'):
             print('BETTING because first_bettor says so')
             action_on_river = 'BET'
@@ -183,7 +187,7 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information,
     """
     my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2, = 0, 0, 0, 0
     response_to_three_bet, flop_turn_river_cards_board_1, flop_turn_river_cards_board_2 = None, None, None
-    misdetected_board, is_board_exploitable_on_flop, is_board_exploitable_on_turn = False, False, False
+    misdetected_board, is_board_exploitable_on_flop = False, False
 
     street_we_are_on = ftr.determine_on_what_street()
     streets_completed[street_we_are_on] = True
@@ -226,8 +230,6 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information,
             print(f'turn2 looks like: {flop_turn_river_cards_board_2}')
             logger.info(f'turn1 looks like: {flop_turn_river_cards_board_1}')
             logger.info(f'turn2 looks like: {flop_turn_river_cards_board_2}')
-            is_board_exploitable_on_turn = exploitable_board('on_turn', AMHOT, my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, extra_information)
-            print(f'is turn exploitable: {is_board_exploitable_on_turn}')
 
     elif street_we_are_on == 'on_river':
         TR = TheRiver()
@@ -242,13 +244,13 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information,
 
     return my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2, \
            flop_turn_river_cards_board_1, flop_turn_river_cards_board_2, street_we_are_on, streets_completed, misdetected_board, \
-           is_board_exploitable_on_flop, is_board_exploitable_on_turn, AMHOF, AMHOT, AMHOR
+           is_board_exploitable_on_flop, AMHOF, AMHOT, AMHOR
 
 
 def need_to_act_in_the_same_street(streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
                                    my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
                                    flop_turn_river_cards_board_1, flop_turn_river_cards_board_2,
-                                   street_to_num_mapper, AMHOF, AMHOT, AMHOR):
+                                   street_to_num_mapper, is_board_exploitable_on_flop, AMHOF, AMHOT, AMHOR):
     """
     This function covers the case where we are in the same street twice or more, and only
     moves on to the next street once the current one is complete.
@@ -270,10 +272,9 @@ def need_to_act_in_the_same_street(streets_completed, street_we_are_on, action, 
                                                                my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
                                                                my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
                                                                flop_turn_river_cards_board_1, flop_turn_river_cards_board_2,
-                                                               # below two represents is board is exploitable on flop/turn,
-                                                               # if we are on the same street twice, it is not, as opp has bet.
-                                                               False, False,
+                                                               is_board_exploitable_on_flop,
                                                                AMHOF, AMHOT, AMHOR)
+
             if action == 'FOLD':
                 click_fold_call_bet('FOLD')
                 break
@@ -319,7 +320,7 @@ def run_new_hand():
     streets_completed = {'pre_flop_play': False, 'on_flop': False, 'on_turn': False, 'on_river': False, 'first_run': True}
     # downstream I do comparisons with my_hand_ratings, so initialise 0 instead of None
     my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2 = 0, 0, 0, 0
-    is_board_exploitable_on_flop, is_board_exploitable_on_turn = False, False
+    is_board_exploitable_on_flop = False
     flop_turn_river_cards_board_1, flop_turn_river_cards_board_2 = None, None
     AMHOF, AMHOT, AMHOR = None, None, None
     street_to_num_mapper = {'first_run': -1, 'pre_flop_play': 0, 'on_flop': 1, 'on_turn': 2, 'on_river': 3}
@@ -341,6 +342,7 @@ def run_new_hand():
                 action, extra_information = need_to_act_in_the_same_street(streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
                                                                            my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
                                                                            flop_turn_river_cards_board_1, flop_turn_river_cards_board_2, street_to_num_mapper,
+                                                                           is_board_exploitable_on_flop,
                                                                            AMHOF, AMHOT, AMHOR)
                 if action == 'FOLD':
                     break
@@ -363,7 +365,7 @@ def run_new_hand():
         if not streets_completed[street_we_are_on]:
             my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2, \
             flop_turn_river_cards_board_1, flop_turn_river_cards_board_2, street_we_are_on, \
-            streets_completed, misdetected_board, is_board_exploitable_on_flop, is_board_exploitable_on_turn, \
+            streets_completed, misdetected_board, is_board_exploitable_on_flop, \
             AMHOF, AMHOT, AMHOR = fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information, AMHOF, AMHOT, AMHOR)
 
             print(f'finished filling in my hand rating on street: {street_we_are_on}, waiting for my turn to act.')
@@ -386,7 +388,7 @@ def run_new_hand():
                                                            my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
                                                            my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
                                                            flop_turn_river_cards_board_1, flop_turn_river_cards_board_2,
-                                                           is_board_exploitable_on_flop, is_board_exploitable_on_turn,
+                                                           is_board_exploitable_on_flop,
                                                            AMHOF, AMHOT, AMHOR)
         if action == 'FOLD':
             click_fold_call_bet('FOLD')

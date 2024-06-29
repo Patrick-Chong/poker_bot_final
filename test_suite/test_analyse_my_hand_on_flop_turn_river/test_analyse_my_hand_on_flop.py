@@ -56,6 +56,8 @@ class TestFlopHelper:
         ([[14, 'H'], [3, 'D'], [2, 'C']], False, (True, [[5, 4]], 'O', True, [[5, 4]], 'O')),
         ([[14, 'H'], [4, 'D'], [3, 'C']], False, (True, [[5, 2]], 'O', True, [[5, 2]], 'O')),
         ([[5, 'H'], [4, 'D'], [3, 'C']], False, (True, [[7, 6], [6, 2], [2, 1]], 'C', True, [[7, 6], [6, 2], [2, 1]], 'C')),
+        # from bot
+        ([[6, 'H'], [5, 'D'], [2, 'C']], False, (True, [[4, 3]], 'O', True, [[4, 3]], 'O')),
     ])
     @mock.patch('flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
     @mock.patch('analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop.FlopHelper')
