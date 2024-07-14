@@ -424,6 +424,7 @@ class TestAnalyseMyHandOnFlop:
         ([[13, 'C'], [9, 'C'], [8, 'D']], [[12, 'C'], [11, 'C'], [10, 'S']], [14, 14, 13, 13, 9, 8], ['C', 'S', 'S', 'S', 'S', 'C'], False, True),  # same nut flush draw on both boards
         ([[13, 'C'], [9, 'D'], [8, 'D']], [[12, 'C'], [11, 'C'], [10, 'D']], [14, 14, 13, 13, 9, 8], ['C', 'D', 'S', 'S', 'C', 'C'], False, False),  # same nut flush draw on both boards but they are not the same
         ([[13, 'C'], [9, 'C'], [8, 'D']], [[12, 'C'], [11, 'C'], [10, 'S']], [14, 14, 13, 13, 9, 8], ['C', 'S', 'S', 'S', 'S', 'C'], True, False),  # same nut flush draw on both boards but board paired
+        ([[8, 'D'], [3, 'D'], [2, 'C']], [[11, 'D'], [3, 'D'], [2, 'C']], [14, 14, 12, 11, 6, 4], ['H', 'D', 'C', 'H', 'C', 'S'], False, False),  # issue with bot I didn't have nut flush draw but it marked it as such
     ])
     def test_nut_flush_draw_both_flops(self, flop1, flop2, num_list, suit_list, is_board_paired_on_flop, expected_res):
         amhof = AnalyseMyHandOnFlop(num_list, suit_list, flop1, flop2)

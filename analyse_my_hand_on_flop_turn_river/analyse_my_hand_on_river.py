@@ -528,10 +528,14 @@ class AnalyseRiverDecision(AnalyseMyHandOnRiver):
         self.pot_size = pot_size
         self.guy_to_right_bet_size = guy_to_right_bet_size
 
+        self.did_i_river_quads_or_house_on_river1, self.did_i_river_quads_or_house_on_river2 = self.did_i_river_quads_or_house_on_river()
+        self.did_i_river_flush_on_river1, self.did_i_river_flush_on_river2 = self.did_i_river_flush_on_river()
+        self.did_i_river_straight_on_river1, self.did_i_river_straight_on_river2 = self.did_i_river_straight_on_river()
+        self.did_i_river_set_on_river1, self.did_i_river_set_on_river2 = self.did_i_river_set_on_river()
+        self.did_i_river_straight_flush_river1, self.did_i_river_straight_flush_river2 = self.did_i_river_straight_flush_on_river()
+
     def analyse_my_hand_against_river(self, fold_tracker, my_position, guy_to_right_bet_size, extra_information, AMHOF, AMHOT, AMHOR):
         """
-        action_on_turn will be 'BET' or 'CALL' - tells us what we did on the flop; who aggressor was on last street.
-
         Absolute coconuts is like nut flush, NOT nut straight. Anything where pot cannot be split. (unless nut straight on both boards and nothing copleted on both)
         - did_i_river_flush_on_river: 'nut' / 'some'
         - did_i_river_quads_or_house_on_river : 'trips' / 'some_house' / 'over_house' / 'under_house' / 'nut_house' / 'quads'
@@ -546,29 +550,21 @@ class AnalyseRiverDecision(AnalyseMyHandOnRiver):
         this will make things much clearer to read.
         """
         has_it_been_three_bet = True if self.guy_to_right_bet_size > self.pot_size else False
-
-        # Do I have absolute nuts on either boards, any of: nut flush, quads, top set nothing completed, nut straight on both boards nothing completed
-        did_i_river_quads_or_house_on_river1, did_i_river_quads_or_house_on_river2 = self.did_i_river_quads_or_house_on_river()
-        did_i_river_flush_on_river1, did_i_river_flush_on_river2 = self.did_i_river_flush_on_river()
-        did_i_river_straight_on_river1, did_i_river_straight_on_river2 = self.did_i_river_straight_on_river()
-        did_i_river_set_on_river1, did_i_river_set_on_river2 = self.did_i_river_set_on_river()
-        did_i_river_straight_flush_river1, did_i_river_straight_flush_river2 = self.did_i_river_straight_flush_on_river()
-
         exploit_on_river = possible_exploit_on_river(fold_tracker, my_position, guy_to_right_bet_size, extra_information, AMHOF, AMHOT, AMHOR)
 
         what_I_hit_on_river_for_logger_only = {
             # river1
-            'did_i_river_quads_or_house_on_river1': True if did_i_river_quads_or_house_on_river1 else False,
-            'did_i_river_flush_on_river1': True if did_i_river_flush_on_river1 else False,
-            'did_i_river_straight_on_river1': True if did_i_river_straight_on_river1 else False,
-            'did_i_river_set_on_river1': True if did_i_river_set_on_river1 else False,
-            'did_i_river_straight_flush_river1': True if did_i_river_straight_flush_river1 else False,
+            'did_i_river_quads_or_house_on_river1': True if self.did_i_river_quads_or_house_on_river1 else False,
+            'did_i_river_flush_on_river1': True if self.did_i_river_flush_on_river1 else False,
+            'did_i_river_straight_on_river1': True if self.did_i_river_straight_on_river1 else False,
+            'did_i_river_set_on_river1': True if self.did_i_river_set_on_river1 else False,
+            'did_i_river_straight_flush_river1': True if self.did_i_river_straight_flush_river1 else False,
             # river2
-            'did_i_river_quads_or_house_on_river2': True if did_i_river_quads_or_house_on_river2 else False,
-            'did_i_river_flush_on_river2': True if did_i_river_flush_on_river2 else False,
-            'did_i_river_straight_on_river2': True if did_i_river_straight_on_river2 else False,
-            'did_i_river_set_on_river2': True if did_i_river_set_on_river2 else False,
-            'did_i_river_straight_flush_river2': True if did_i_river_straight_flush_river2 else False,
+            'did_i_river_quads_or_house_on_river2': True if self.did_i_river_quads_or_house_on_river2 else False,
+            'did_i_river_flush_on_river2': True if self.did_i_river_flush_on_river2 else False,
+            'did_i_river_straight_on_river2': True if self.did_i_river_straight_on_river2 else False,
+            'did_i_river_set_on_river2': True if self.did_i_river_set_on_river2 else False,
+            'did_i_river_straight_flush_river2': True if self.did_i_river_straight_flush_river2 else False,
         }
 
         if not any([hand for hand in what_I_hit_on_river_for_logger_only]):
@@ -585,44 +581,74 @@ class AnalyseRiverDecision(AnalyseMyHandOnRiver):
         # Cases where I have absolute nuts (ie. not shared nuts) on one board - of course BET
         # rivered nut flush - coconuts
         if not self.did_board_pair_on_river1:
-            if did_i_river_flush_on_river1 == 'nut':
+            if self.did_i_river_flush_on_river1 == 'nut':
                 return 'BET', False, exploit_on_river
         if not self.did_board_pair_on_river2:
-            if did_i_river_flush_on_river2 == 'nut':
+            if self.did_i_river_flush_on_river2 == 'nut':
                 return 'BET', False, exploit_on_river
 
         # Rivered straight flush on one board
-        if did_i_river_straight_flush_river1 or did_i_river_straight_flush_river2:
+        if self.did_i_river_straight_flush_river1 or self.did_i_river_straight_flush_river2:
             return 'BET', False, exploit_on_river
 
         # rivered quads or overhouse (not sure overhouse, leave for now) - coconuts
-        if did_i_river_quads_or_house_on_river1 in ('quads', 'over_house'):
+        if self.did_i_river_quads_or_house_on_river1 in ('quads', 'over_house'):
             return 'BET', False, exploit_on_river
-        if did_i_river_quads_or_house_on_river2 in ('quads', 'over_house'):
+        if self.did_i_river_quads_or_house_on_river2 in ('quads', 'over_house'):
             return 'BET', False, exploit_on_river
 
         # rivered top set, no flush, board pair or made straight on board - coconuts
         if not self.did_board_pair_on_river1 and not self.did_flush_completed_on_river1 and not self.did_straight_complete_on_river1:
-            if did_i_river_set_on_river1 == 'top':
+            if self.did_i_river_set_on_river1 == 'top':
                 return 'BET', False, exploit_on_river
         if not self.did_board_pair_on_river2 and not self.did_flush_completed_on_river2 and not self.did_straight_complete_on_river2:
-            if did_i_river_set_on_river2 == 'top':
+            if self.did_i_river_set_on_river2 == 'top':
                 return 'BET', False, exploit_on_river
 
         # Nut straight on one or both boards
         nut_straight_no_flush_no_paired_board_river1 = None
         nut_straight_no_flush_no_paired_board_river2 = None
         if not self.did_board_pair_on_river1 and not self.did_flush_completed_on_river1:
-            if did_i_river_straight_on_river1 == 'nut_straight':
+            if self.did_i_river_straight_on_river1 == 'nut_straight':
                 nut_straight_no_flush_no_paired_board_river1 = True
         if not self.did_board_pair_on_river2 and not self.did_flush_completed_on_river2:
-            if did_i_river_straight_on_river2 == 'nut_straight':
+            if self.did_i_river_straight_on_river2 == 'nut_straight':
                 nut_straight_no_flush_no_paired_board_river2 = True
         # nut straight + nut straight - i.e. absolute nuts
         if nut_straight_no_flush_no_paired_board_river1 and nut_straight_no_flush_no_paired_board_river2:
             return 'BET', False, exploit_on_river
 
-        # HEADS UP
+        # MULTI - WAY
+        # any nut straight, and it has not been 3-bet, call it from any position
+        if self.did_i_river_straight_on_river1 == 'nut_straight' or self.did_i_river_straight_on_river2 == 'nut_straight':
+            if not has_it_been_three_bet:
+                return 'CALL', True, exploit_on_river
+
+        # flush flush (call if at most 'bet' before me and no one else to act ahead of me)
+        # TO DO: I removed self.positions_of_players_to_act_ahead_of_me_f see if I need to adjust it
+        if self.did_i_river_flush_on_river1 == 'some' and self.did_i_river_flush_on_river2 == 'some':
+            # if not self.positions_of_players_to_act_ahead_of_me_f:
+            #     if not has_it_been_three_bet:
+            return 'CALL', True, exploit_on_river
+
+        # any set with no made flush, straight, pair board; and it has not been 3-bet, call it from any position
+        if not self.did_board_pair_on_river1 and not self.did_flush_completed_on_river1 and not self.did_straight_complete_on_river1:
+            if self.did_i_river_set_on_river1:
+                if not has_it_been_three_bet:
+                    return 'CALL', True, exploit_on_river
+        if not self.did_board_pair_on_river2 and not self.did_flush_completed_on_river2 and not self.did_straight_complete_on_river2:
+            if self.did_i_river_set_on_river2:
+                if not has_it_been_three_bet:
+                    return 'CALL', True, exploit_on_river
+
+        # check/fold - I don't have a strong enough hand
+        if not self.guy_to_right_bet_size:
+            return 'CALL', False, exploit_on_river
+        else:
+            return 'FOLD', False, exploit_on_river
+
+
+    # HEADS UP
         # TO DO: COME BACK AS I AM TAKING stack_tracker away, and it is used below to determine if heads up
         # if sum(stack for stack in self.stack_tracker.values() if stack > 0) == 2:
         #     # nut straight on river 1
@@ -664,31 +690,3 @@ class AnalyseRiverDecision(AnalyseMyHandOnRiver):
         #         else:
         #             return 'CALL'
 
-        # MULTI - WAY
-        # any nut straight, and it has not been 3-bet, call it from any position
-        if did_i_river_straight_on_river1 == 'nut_straight' or did_i_river_straight_on_river2 == 'nut_straight':
-            if not has_it_been_three_bet:
-                return 'CALL', True, exploit_on_river
-
-        # flush flush (call if at most 'bet' before me and no one else to act ahead of me)
-        # TO DO: I removed self.positions_of_players_to_act_ahead_of_me_f see if I need to adjust it
-        if did_i_river_flush_on_river1 == 'some' and did_i_river_flush_on_river2 == 'some':
-            # if not self.positions_of_players_to_act_ahead_of_me_f:
-            #     if not has_it_been_three_bet:
-            return 'CALL', True, exploit_on_river
-
-        # any set with no made flush, straight, pair board; and it has not been 3-bet, call it from any position
-        if not self.did_board_pair_on_river1 and not self.did_flush_completed_on_river1 and not self.did_straight_complete_on_river1:
-            if did_i_river_set_on_river1:
-                if not has_it_been_three_bet:
-                    return 'CALL', True, exploit_on_river
-        if not self.did_board_pair_on_river2 and not self.did_flush_completed_on_river2 and not self.did_straight_complete_on_river2:
-            if did_i_river_set_on_river2:
-                if not has_it_been_three_bet:
-                    return 'CALL', True, exploit_on_river
-
-        # check/fold - I don't have a strong enough hand
-        if not self.guy_to_right_bet_size:
-            return 'CALL', False, exploit_on_river
-        else:
-            return 'FOLD', False, exploit_on_river

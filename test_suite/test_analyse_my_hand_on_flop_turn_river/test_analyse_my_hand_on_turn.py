@@ -24,7 +24,7 @@ class TestAnalyseTurnDecision:
         atd = AnalyseTurnDecision(stack_tracker, SPR_tracker, guy_to_right_bet_size,
                                  positions_of_players_to_act_ahead_of_me, pot_size,
                                  my_position, num_list, suit_list, big_blind)
-        actual = atd.analyse_action_on_turn(hand_rating_turn1, hand_rating_turn2, {})
+        actual = atd.analyse_action_on_turn(hand_rating_turn1, hand_rating_turn2, {}, AMHOT)
         assert actual == expected_action
 
 

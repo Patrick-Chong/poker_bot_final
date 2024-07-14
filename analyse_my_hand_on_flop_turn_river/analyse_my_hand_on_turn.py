@@ -33,18 +33,62 @@ class AnalyseTurnDecision:
         """
         return hand_rating_on_turn1 >= 6.5 or hand_rating_on_turn2 >= 6.5
 
-    def analyse_action_on_turn(self, hand_rating_on_turn1, hand_rating_on_turn2, extra_information):
+    def both_turn_combination_rating_check(self, hand_rating_on_turn1, hand_rating_on_turn2, AMHOT, turn1, turn2,
+                                           extra_information):
         """
-        See my notes in the notepad on strategy
+        #1.
+        If I have AKQJ10 straight on turn (no board pair or flush completed), and two pair on other board
+        where one of the cards is A or K OR top two pair with nothing completed in both cases, then BET and get it in.
+
+        #2. If I have top set with nothing completed on one board and nothing is completed on other board.
+        OR I was aggressor on flop OR I have something weak on other baord that could turn into something on the river.
+
+        #3. If I have big draws on both boards - see SPR in this vid, I think it is perfect to set up for jam on the river.
+        Sometimes, if opp bet on turn, and nuts change on river and I missed, I still pot it, it is enough to get them to fold
+        if it is a full pot bet.
+        NEED TO SPLIT TURN INTO MADE AND DRAW!!! to code this
         """
-        # TO DO / N.B.
-        # with only one card to come, if I have nuts on turn in general it is powerful, so if I have like top set
-        # with nothing much on other board, but other board is not complete, go ham.
-        # even if I have something like a '4' rating on the other board - this is missing from here.
-        # in particular because I don't rate '4' or smaller stuff.
+        nothing_completed_turn1 = True if (not AMHOT.did_board_pair_on_turn1 and not AMHOT.did_straight_complete_on_turn1 and not AMHOT.did_flush_completed_on_turn1) else False
+        nothing_completed_turn2 = True if (not AMHOT.did_board_pair_on_turn2 and not AMHOT.did_straight_complete_on_turn2 and not AMHOT.did_flush_completed_on_turn2) else False
+        turn1_weak_made_stuff_or_draw = True if any([AMHOT.is_flush_draw_in_my_hand_turn1, AMHOT.is_top_two_pair_in_my_hand_turn1,
+                                                     AMHOT.any_two_pair_in_my_hand_turn1, AMHOT.any_wrap_in_my_hand_turn1]) else False
+        turn2_weak_made_stuff_or_draw = True if any([AMHOT.is_flush_draw_in_my_hand_turn2, AMHOT.is_top_two_pair_in_my_hand_turn2,
+                                                     AMHOT.any_two_pair_in_my_hand_turn2, AMHOT.any_wrap_in_my_hand_turn2]) else False
+
+        # 1.
+        if AMHOT.AKQJ10_nut_straight_in_my_hand_turn1:
+            if nothing_completed_turn2:
+                if AMHOT.is_top_two_pair_in_my_hand_turn2 or (AMHOT.any_two_pair_in_my_hand_turn2 and AMHOT.any_two_pair_with_A_K_top_pair_turn2):
+                    return True
+        if AMHOT.AKQJ10_nut_straight_in_my_hand_turn2:
+            if nothing_completed_turn1:
+                if AMHOT.is_top_two_pair_in_my_hand_turn1 or (AMHOT.any_two_pair_in_my_hand_turn1 and AMHOT.any_two_pair_with_A_K_top_pair_turn1):
+                    return True
+
+        # 2.
+        if nothing_completed_turn1 and AMHOT.is_top_set_in_my_hand_turn1:
+            if turn2_weak_made_stuff_or_draw:
+                return True
+            if extra_information['i_bet_on_flop']:
+                return True
+            if nothing_completed_turn2:
+                return True
+        if nothing_completed_turn2 and AMHOT.is_top_set_in_my_hand_turn2:
+            if turn1_weak_made_stuff_or_draw:
+                return True
+            if extra_information['i_bet_on_flop']:
+                return True
+            if nothing_completed_turn1:
+                return True
+
+        return False
+
+    def analyse_action_on_turn(self, hand_rating_on_turn1, hand_rating_on_turn2, extra_information, AMHOT, turn1, turn2):
 
         first_bettor = self.first_bettor_on_turn(hand_rating_on_turn1, hand_rating_on_turn2)
 
+        both_turn_ratings = self.both_turn_combination_rating_check(hand_rating_on_turn1, hand_rating_on_turn2, AMHOT,
+                                                                    turn1, turn2, extra_information)
         # STRATEGY FOR MY PLAY:
         # For now I'll ignore SPR for check raising. When I record my plays; much easier to identify where I can go for check raises;
         if hand_rating_on_turn1 == 7 or hand_rating_on_turn2 == 7:
@@ -56,24 +100,19 @@ class AnalyseTurnDecision:
         if (hand_rating_on_turn1 == 6 and hand_rating_on_turn2 >= 5) or (hand_rating_on_turn2 == 6 and hand_rating_on_turn1 >= 5):
             if not self.guy_to_right_bet_size:
                 return 'BET', first_bettor
-            else:
-                # Consider SPR here? What if guy is going call in, still call? I think so.
-                # call a bet, fold to three-bet!
-                # should also add that if I am position to call it, OOP, fold - I think?
-                if self.guy_to_right_bet_size <= self.pot_size:
-                    return 'CALL', first_bettor
+
+        if both_turn_ratings:
+            return 'BET', first_bettor
 
         # NEED TO ATT IF IT IS THREE-BET SOMEWHERE HERE.
         # ALSO NEED TO SEE HOW DEEP OR NOT DEEP WE ARE - I.E. SPR
+        # TO DO: LOOK AT NEW RATINGS AND SEE IF THIS PLAY MAKES SENSE HERE.
         if hand_rating_on_turn1 == 6.75 or hand_rating_on_turn2 == 6.75:
             # add here if three-bet and we are deep then potentially fold.
             if self.guy_to_right_bet_size:
                 return 'CALL', first_bettor
 
         if not self.guy_to_right_bet_size:
-            print('My hand not strong enough on turn but no one bet, so checking')
-            logger.info('My hand not strong enough on turn but no one bet, so checking')
-            # Checking
             return 'CALL', first_bettor
         else:
             return 'FOLD', first_bettor
@@ -122,6 +161,9 @@ class AnalyseMyHandOnTurn:
         self.any_straight_completed_on_turn_generator = AnalyseMyHandOnTurn.any_straight_completed_on_turn(self.turn2)
         self.did_straight_complete_on_turn2 = self.any_straight_completed_on_turn_generator[0]
         self.two_card_combi_completing_straight_on_turn2 = self.any_straight_completed_on_turn_generator[1]
+        self.two_cards_completing_AKQJ10_straight_turn_generator = self.two_cards_completing_AKQJ10_straight_turn()
+        self.two_cards_completing_AKQJ10_straight_turn1 = self.two_cards_completing_AKQJ10_straight_turn_generator[0]
+        self.two_cards_completing_AKQJ10_straight_turn2 = self.two_cards_completing_AKQJ10_straight_turn_generator[1]
         if self.did_straight_complete_on_turn1:
             print(f'turn1 straight completed, all two cards straight completing combis are: {self.two_card_combi_completing_straight_on_turn1}')
         if self.did_straight_complete_on_turn2:
@@ -173,6 +215,25 @@ class AnalyseMyHandOnTurn:
         self.top_two_pair_generator = self.top_two_pair()
         self.is_top_two_pair_in_my_hand_turn1 = self.top_two_pair_generator[0]
         self.is_top_two_pair_in_my_hand_turn2 = self.top_two_pair_generator[1]
+
+        # Check if I have two pair on the turn
+        self.any_two_pair_on_turn_generator = self.any_two_pair_on_turn()
+        self.any_two_pair_in_my_hand_turn1 = self.any_two_pair_on_turn_generator[0]
+        self.any_two_pair_in_my_hand_turn2 = self.any_two_pair_on_turn_generator[1]
+        self.any_two_pair_with_A_K_top_pair_turn1 = self.any_two_pair_on_turn_generator[2]
+        self.any_two_pair_with_A_K_top_pair_turn2 = self.any_two_pair_on_turn_generator[3]
+
+        # Check if I have the nut AKQJ10 straight
+        self.AKQJ10_nut_straight_in_my_hand_turn_generator = self.AKQJ10_nut_straight_in_my_hand_turn()
+        self.AKQJ10_nut_straight_in_my_hand_turn1 = self.AKQJ10_nut_straight_in_my_hand_turn_generator[0]
+        self.AKQJ10_nut_straight_in_my_hand_turn2 = self.AKQJ10_nut_straight_in_my_hand_turn_generator[1]
+
+        # Check if I have the nut wrap or any wraps
+        self.nut_wrap_or_any_wrap_in_my_hand_turn_generator = self.nut_wrap_or_any_wrap_in_my_hand_turn()
+        self.nut_wrap_in_my_hand_turn1 = self.nut_wrap_or_any_wrap_in_my_hand_turn_generator[0]
+        self.nut_wrap_in_my_hand_turn2 = self.nut_wrap_or_any_wrap_in_my_hand_turn_generator[1]
+        self.any_wrap_in_my_hand_turn1 = self.nut_wrap_or_any_wrap_in_my_hand_turn_generator[2]
+        self.any_wrap_in_my_hand_turn2 = self.nut_wrap_or_any_wrap_in_my_hand_turn_generator[3]
 
         """
         (R)!!!!! 
@@ -389,7 +450,6 @@ class AnalyseMyHandOnTurn:
 
         return is_flush_completed_turn1, nut_flush_nums_turn1, nut_flush_suit_turn1, is_flush_completed_turn2, nut_flush_nums_turn2, nut_flush_suit_turn2
 
-
     @staticmethod
     def any_straight_completed_on_turn(turn):
         """
@@ -456,6 +516,54 @@ class AnalyseMyHandOnTurn:
                 two_card_completing_straights[pos] = sorted(two_card, reverse=True)
             return True, two_card_completing_straights
         return False, two_card_completing_straights
+
+    def two_cards_completing_AKQJ10_straight_turn(self):
+        """Returns all two card combinations that make the nut straight AKQJ10.
+        Note one edge-ish case is if we have AKQ10 for example, or any four of the five
+        cards on the turn, then a lot of combinations make the nut straight."""
+        two_cards_completing_AKQJ10_straight_turn1 = []
+        two_cards_completing_AKQJ10_straight_turn2 = []
+        turn1_nums_set = set([card[0] for card in self.turn1])
+        turn2_nums_set = set([card[0] for card in self.turn2])
+        turn1_nums_in_AKQJ10 = set()
+        turn2_nums_in_AKQJ10 = set()
+        AKQJ10_numbers = {14, 13, 12, 11, 10}
+        count_of_num_in_AKQJ10_turn1 = 0
+        count_of_num_in_AKQJ10_turn2 = 0
+
+        for num in turn1_nums_set:
+            if num in AKQJ10_numbers:
+                count_of_num_in_AKQJ10_turn1 += 1
+                turn1_nums_in_AKQJ10.add(num)
+        for num in turn2_nums_set:
+            if num in AKQJ10_numbers:
+                count_of_num_in_AKQJ10_turn2 += 1
+                turn2_nums_in_AKQJ10.add(num)
+
+        if count_of_num_in_AKQJ10_turn1 == 3:
+            two_cards_completing_AKQJ10_straight_turn1 = list(AKQJ10_numbers - turn1_nums_in_AKQJ10)
+        if count_of_num_in_AKQJ10_turn2 == 3:
+            two_cards_completing_AKQJ10_straight_turn2 = list(AKQJ10_numbers - turn2_nums_in_AKQJ10)
+        if count_of_num_in_AKQJ10_turn1 == 4:
+            the_one_AKQJ10_num_not_in_turn1 = AKQJ10_numbers - turn1_nums_in_AKQJ10
+            the_one_AKQJ10_num_not_in_turn1 = the_one_AKQJ10_num_not_in_turn1.pop()  # popping the one item in the set out
+            for num in AKQJ10_numbers:
+                if num != the_one_AKQJ10_num_not_in_turn1:
+                    two_cards_completing_AKQJ10_straight_turn1.append([num,the_one_AKQJ10_num_not_in_turn1])
+        if count_of_num_in_AKQJ10_turn2 == 4:
+            the_one_AKQJ10_num_not_in_turn2 = AKQJ10_numbers - turn2_nums_in_AKQJ10
+            the_one_AKQJ10_num_not_in_turn2 = the_one_AKQJ10_num_not_in_turn2.pop()  # popping the one item in the set out
+            for num in AKQJ10_numbers:
+                if num != the_one_AKQJ10_num_not_in_turn2:
+                    two_cards_completing_AKQJ10_straight_turn2.append([num,the_one_AKQJ10_num_not_in_turn2])
+
+        # Nullifying
+        if self.did_board_pair_on_turn1 or self.did_flush_completed_on_turn1:
+            two_cards_completing_AKQJ10_straight_turn1 = []
+        if self.did_board_pair_on_turn2 or self.did_flush_completed_on_turn2:
+            two_cards_completing_AKQJ10_straight_turn2 = []
+
+        return two_cards_completing_AKQJ10_straight_turn1, two_cards_completing_AKQJ10_straight_turn2
 
 
     def any_flush_draw_on_turn(self):
@@ -905,13 +1013,67 @@ class AnalyseMyHandOnTurn:
         if turn2_pair1 in self.num_list and turn2_pair2 in self.num_list:
             turn2_top_two_pair_in_my_hand = True
 
-        # Nullify two pair if board is paired
-        if self.did_board_pair_on_turn1:
+        # Nullify two pair if board is paired or flush completed
+        if self.did_board_pair_on_turn1 or self.did_flush_completed_on_turn1:
             turn1_top_two_pair_in_my_hand = False
-        if self.did_board_pair_on_turn2:
+        if self.did_board_pair_on_turn2 or self.did_flush_completed_on_turn2:
             turn2_top_two_pair_in_my_hand = False
 
         return turn1_top_two_pair_in_my_hand, turn2_top_two_pair_in_my_hand
+
+    def any_two_pair_on_turn(self):
+        """Returns if I have two pair on either Turns.
+        Also return if I have two pair with A or K as the highest card."""
+        num_list_set = set(self.num_list)
+        turn1_nums_set = set([card[0] for card in self.turn1])
+        turn2_nums_set = set([card[0] for card in self.turn2])
+        any_two_pair_turn1 = True if len(turn1_nums_set.intersection(num_list_set)) >= 2 else False
+        any_two_pair_turn2 = True if len(turn2_nums_set.intersection(num_list_set)) >= 2 else False
+
+        any_two_pair_with_A_or_K_top_card_turn1 = False
+        any_two_pair_with_A_or_K_top_card_turn2 = False
+
+        if (14 in turn1_nums_set and 14 in self.num_list) or (13 in turn1_nums_set and 13 in self.num_list and 14 not in turn1_nums_set):
+            if any_two_pair_turn1:
+                any_two_pair_with_A_or_K_top_card_turn1 = True
+        if (14 in turn2_nums_set and 14 in self.num_list) or (13 in turn2_nums_set and 13 in self.num_list and 14 not in turn1_nums_set):
+            if any_two_pair_turn2:
+                any_two_pair_with_A_or_K_top_card_turn2 = True
+
+        return any_two_pair_turn1, any_two_pair_turn2, any_two_pair_with_A_or_K_top_card_turn1, any_two_pair_with_A_or_K_top_card_turn2
+
+    def AKQJ10_nut_straight_in_my_hand_turn(self):
+        # N.B. Nullification is done when generating the two card completing combis, so no need to do it here
+        AKQJ10_nut_straight_in_my_hand_turn1 = False
+        AKQJ10_nut_straight_in_my_hand_turn2 = False
+        if self.two_cards_completing_AKQJ10_straight_turn1:
+            if any(all(card in self.num_list for card in two_card_combi) for two_card_combi in self.two_cards_completing_AKQJ10_straight_turn1):
+                AKQJ10_nut_straight_in_my_hand_turn1 = True
+        if self.two_cards_completing_AKQJ10_straight_turn2:
+            if any(all(card in self.num_list for card in two_card_combi) for two_card_combi in self.two_cards_completing_AKQJ10_straight_turn2):
+                AKQJ10_nut_straight_in_my_hand_turn2 = True
+
+        return AKQJ10_nut_straight_in_my_hand_turn1, AKQJ10_nut_straight_in_my_hand_turn2
+
+    def nut_wrap_or_any_wrap_in_my_hand_turn(self):
+        """Returns if I have the nut wrap or any wrap on the turn"""
+        nut_wrap_in_my_hand_turn1 = False
+        nut_wrap_in_my_hand_turn2 = False
+        any_wrap_in_my_hand_turn1 = False
+        any_wrap_in_my_hand_turn2 = False
+
+        if self.list_of_all_three_card_wrap_combi_turn1:
+            if all(card in self.num_list for card in self.list_of_all_three_card_wrap_combi_turn1[0]):
+                nut_wrap_in_my_hand_turn1 = True
+            elif any(all(card in self.num_list for card in wrap) for wrap in self.list_of_all_three_card_wrap_combi_turn1):
+                any_wrap_in_my_hand_turn1 = True
+        if self.list_of_all_three_card_wrap_combi_turn2:
+            if all(card in self.num_list for card in self.list_of_all_three_card_wrap_combi_turn2[0]):
+                nut_wrap_in_my_hand_turn2 = True
+            elif any(all(card in self.num_list for card in wrap) for wrap in self.list_of_all_three_card_wrap_combi_turn2):
+                any_wrap_in_my_hand_turn2 = True
+
+        return nut_wrap_in_my_hand_turn1, nut_wrap_in_my_hand_turn2, any_wrap_in_my_hand_turn1, any_wrap_in_my_hand_turn2
 
     def set_on_turn(self):
         """

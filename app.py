@@ -27,10 +27,28 @@ logging.basicConfig(filename='test2.txt',
 logger = logging.getLogger('amhof')
 
 
+def calculate_no_players_to_act(fold_tracker, my_position):
+    """
+    If there is opp is between me and the button, or if opp is on the button of course,
+    then I am NOT in position.
+
+    I think it is more helpful to change am_i_in_position to how_many_players_to_act_ahead_of_me
+    """
+    # Gather positions between me and button
+    if my_position == 6:
+        return 0
+    players_to_act_ahead_of_me = 0
+    positions_between_me_and_button = [i for i in range(my_position+1, 7)]
+    # Check if those positions have folded
+    for position in positions_between_me_and_button:
+        if not fold_tracker[position]:
+            players_to_act_ahead_of_me += 1
+    return players_to_act_ahead_of_me
+
+
 def go_to_the_right_street(action, street_we_are_on, extra_information, my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
                            my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2, flop_turn_river_cards_board_1,
                            flop_turn_river_cards_board_2, is_board_exploitable_on_flop, AMHOF, AMHOT, AMHOR):
-
 
     if street_we_are_on == 'pre_flop_play':
         print('Running analysis pre_flop to see what action to take')
@@ -78,23 +96,22 @@ def run_this_on_the_flop_app_dot_py(extra_information, my_hand_rating_made_on_bo
     guy_to_right_bet_size = PSABM.scan_call_button_to_see_bet_amount(pot_size)
     # how_much_can_i_bet_or_raise_to = PSABM.how_much_can_i_raise_to(guy_to_right_bet_size, pot_size)  # FOR CHECK RAISING - COMMENT OUT FOR NOW
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
+    no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position)
     exploit_on_flop = possible_exploit_on_flop(fold_tracker, my_position, guy_to_right_bet_size, is_board_exploitable, AMHOF,
-                                               flop1, flop2, num_list, suit_list)
-    print('exploit conditions have been met on flop!!!!!')
+                                               flop1, flop2, num_list, suit_list, no_players_to_act_ahead_of_me)
 
     AFD = AnalyseFlopDecision(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind)
 
     action_on_flop, first_bettor = AFD.analyse_action_on_flop(my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
                                                 my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
-                                                extra_information)
+                                                AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me)
     print(f'My MADE hand rating on flop1 is:{my_hand_rating_made_on_board1} and on flop2 is:{my_hand_rating_made_on_board2}')
     print(f'My DRAW hand rating on flop1 is:{my_hand_rating_draw_on_board1} and on flop2 is:{my_hand_rating_draw_on_board2}')
 
+    # EXPLOIT
     if action_on_flop == 'CALL' and not guy_to_right_bet_size and exploit_on_flop:
-        # Run the exploit if my my_hand_rating is not enough to BET, and all conditions of exploits met.
-        print('###### BETTING BECAUSE EXPLOIT SAYS SO!!! ##### ')
+        print('###### BETTING because exploit on flop says so!!!')
         action_on_flop = 'BET'
-
     # FIRST BETTOR
     if action_on_flop == 'CALL' and not guy_to_right_bet_size:
         if first_bettor:
@@ -105,7 +122,7 @@ def run_this_on_the_flop_app_dot_py(extra_information, my_hand_rating_made_on_bo
     extra_information['my_on_flop_action'] = action_on_flop
 
     extra_information['i_bet_on_flop'] = True if action_on_flop == 'BET' else False
-    extra_information['opp_bet_on_flop'] = True if guy_to_right_bet_size else False
+    extra_information['opp_bet_on_flop'] = True if (guy_to_right_bet_size and action_on_flop == 'CALL') else False
     extra_information['checked_on_flop'] = True if (not guy_to_right_bet_size and action_on_flop == 'CALL') else False
     return action_on_flop, extra_information
 
@@ -122,13 +139,13 @@ def run_this_on_the_turn_app_dot_py(extra_information, my_hand_rating_on_turn1, 
     logger.info(f'pot_size on_turn is: {pot_size}')
     logger.info(f'guy_to_right_bet_size on_turn is: {guy_to_right_bet_size}')
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
-    exploit_on_turn = possible_exploit_on_turn(fold_tracker, my_position, guy_to_right_bet_size, extra_information, AMHOF, AMHOT)
+    exploit_on_turn = possible_exploit_on_turn(fold_tracker, my_position, guy_to_right_bet_size, extra_information, AMHOF, AMHOT, turn1, turn2)
 
     ATD = AnalyseTurnDecision(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind)
 
-    action_on_turn, first_bettor = ATD.analyse_action_on_turn(my_hand_rating_on_turn1, my_hand_rating_on_turn2, extra_information)
-
-    if action_on_turn == 'CALL' and not guy_to_right_bet_size:
+    action_on_turn, first_bettor = ATD.analyse_action_on_turn(my_hand_rating_on_turn1, my_hand_rating_on_turn2, extra_information,
+                                                              AMHOT, turn1, turn2)
+    if action_on_turn == 'CALL':
         if exploit_on_turn:
             print('BETTING because exploit_on_turn says so')
             action_on_turn = 'BET'
@@ -136,7 +153,6 @@ def run_this_on_the_turn_app_dot_py(extra_information, my_hand_rating_on_turn1, 
             print('BETTING because first_bettor says so')
             action_on_turn = 'BET'
     click_fold_call_bet(action_on_turn)
-    extra_information['my_on_turn_action'] = action_on_turn
     print(f'My hand rating on turn1 is:{my_hand_rating_on_turn1} and on turn2 is:{my_hand_rating_on_turn2}')
 
     extra_information['i_bet_on_turn'] = True if action_on_turn == 'BET' else False
@@ -166,7 +182,6 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
     action_on_river, first_bettor, exploit_on_river = ARD.analyse_my_hand_against_river(fold_tracker, my_position,
                                                                                         guy_to_right_bet_size, extra_information,
                                                                                         AMHOF, AMHOT, AMHOR)
-
     if action_on_river == 'CALL' and not guy_to_right_bet_size:
         if exploit_on_river:
             print('BETTING because exploit_on_river says so')

@@ -7,21 +7,26 @@ logging.basicConfig(filename='test2.txt',
                     level=logging.DEBUG)
 logger = logging.getLogger('amhof')
 
+
 class FlopHelper:
     # Note this class can and should be used on the turn and river too!
-    def __init__(self, flop1, flop2):
+    def __init__(self, num_list, suit_list, flop1, flop2):
         self.flop1 = flop1
         self.flop2 = flop2
         # self.flop1 = [[14, 'S'], [6, 'S'], [5, 'C']]
+        self.num_list = num_list
+        self.suit_list = suit_list
 
         # ANYTHING COMPLETED ON FLOP (board_pair, flush, or straight?)
         # Is the board paired on either flops
-        self.is_any_board_paired_on_flop_generator = FlopHelper.is_any_board_paired_on_flop(self.flop1)
+        self.is_any_board_paired_on_flop_generator = self.is_any_board_paired_on_flop(self.flop1)
         self.is_board_paired_on_flop1 = self.is_any_board_paired_on_flop_generator[0]
         self.high_or_low_paired_board_flop1 = self.is_any_board_paired_on_flop_generator[1]
-        self.is_any_board_paired_on_flop_generator = FlopHelper.is_any_board_paired_on_flop(self.flop2)
+        self.paired_num_flop1 = self.is_any_board_paired_on_flop_generator[2]
+        self.is_any_board_paired_on_flop_generator = self.is_any_board_paired_on_flop(self.flop2)
         self.is_board_paired_on_flop2 = self.is_any_board_paired_on_flop_generator[0]
         self.high_or_low_paired_board_flop2 = self.is_any_board_paired_on_flop_generator[1]
+        self.paired_num_flop2 =  self.is_any_board_paired_on_flop_generator[2]
         print('###########BELOW I AM PRINTING WHAT IS AVAILABLE ON THE FLOP:###############')
         if self.is_board_paired_on_flop1:
             print(f'flop1 is paired, it is {self.high_or_low_paired_board_flop1} card paired')
@@ -65,11 +70,15 @@ class FlopHelper:
             print(f'flop1 flush draw available, nut flush draw nums and suit are: {self.nut_flush_draw_nums_on_flop1} and {self.nut_flush_draw_suit_on_flop1}')
         if self.is_flush_draw_on_flop2:
             print(f'flop2 flush draw available, nut flush draw nums and suit are: {self.nut_flush_draw_nums_on_flop2} and {self.nut_flush_draw_suit_on_flop2}')
-        self.second_nut_flush_draw_generator = self.second_nut_flush_draw()
-        self.second_nut_flush_draw_nums_flop1 = self.second_nut_flush_draw_generator[0]
-        self.second_nut_flush_draw_suit_flop1 = self.second_nut_flush_draw_generator[1]
-        self.second_nut_flush_draw_nums_flop2 = self.second_nut_flush_draw_generator[2]
-        self.second_nut_flush_draw_suit_flop2 = self.second_nut_flush_draw_generator[3]
+        self.second_and_third_nut_flush_draw_generator = self.second_nut_flush_draw()
+        self.second_nut_flush_draw_nums_flop1 = self.second_and_third_nut_flush_draw_generator[0]
+        self.second_nut_flush_draw_suit_flop1 = self.nut_flush_draw_suit_on_flop1
+        self.second_nut_flush_draw_nums_flop2 = self.second_and_third_nut_flush_draw_generator[1]
+        self.second_nut_flush_draw_suit_flop2 = self.nut_flush_draw_suit_on_flop2
+        self.third_nut_flush_draw_nums_flop1 = self.second_and_third_nut_flush_draw_generator[2]
+        self.third_nut_flush_draw_suit_flop1 = self.nut_flush_draw_suit_on_flop1
+        self.third_nut_flush_draw_nums_flop2 = self.second_and_third_nut_flush_draw_generator[3]
+        self.third_nut_flush_draw_suit_flop2 = self.nut_flush_draw_suit_on_flop2
 
         # Is there a wrap draw on either flops
         self.wrap_draw_on_flop_generator = FlopHelper.wrap_draw_on_flop(self.flop1)
@@ -110,24 +119,28 @@ class FlopHelper:
         self.nothing_completed_generator = self.nothing_completed()
         self.nothing_completed_flop1 = self.nothing_completed_generator[0]
         self.nothing_completed_flop2 = self.nothing_completed_generator[1]
+        
+        # This is to help the wrap condition for both_flop_combination_rating_check #3
+        self.wrap_condition_for_very_connected_board = self.wrap_condition_for_very_connected_board_gen()
         print('#############################################')
 
-    @staticmethod
-    def is_any_board_paired_on_flop(flop):
+    def is_any_board_paired_on_flop(self, flop):
         """
         This function will return:
          1) if the given flop is paired,
-         2) if it is an 'low' paired or 'high' paied.  'low' paired 10 3 3 board, and 'high' paired 10 10 3 board
+         2) if it is an 'low' paired or 'high' paired.  'low' paired 10 3 3 board, and 'high' paired 10 10 3 board
         """
         # self.flop1 = [[14, 'S'], [6, 'S'], [5, 'C']]
         flop_nums = [card[0] for card in flop]
         is_flop_paired = True if len(set(flop_nums)) < 3 else False
+        paired_card = None
         if is_flop_paired:
             high_or_low_paired_board = 'high' if flop_nums[0] == flop_nums[1] else 'low'
+            paired_card = flop_nums[0] if self.num_list.count(flop_nums[0]) >= 2 else flop_nums[1]
         else:
             high_or_low_paired_board = None
 
-        return is_flop_paired, high_or_low_paired_board
+        return is_flop_paired, high_or_low_paired_board, paired_card
 
     def made_flush_on_flop(self):
         """
@@ -365,40 +378,40 @@ class FlopHelper:
     def second_nut_flush_draw(self):
         """
         Returns the second nut flush draw nums and suit.
+
+        No computation needed, on the flop only one flush draw possible.
+        So use the nut flush draw num and suit, and just do num -1, but with the check that num -1 isn't on either flops,
+        otherwise second nut flush draw is num -2, etc.
         """
         second_nut_flush_draw_nums_flop1 = None
-        second_nut_flush_draw_suit_flop1 = None
         second_nut_flush_draw_nums_flop2 = None
-        second_nut_flush_draw_suit_flop2 = None
-        # First check that there is a flush draw, by seeing if for example self.nut_flush_draw_nums_on_flop1 exists,
-        # if it does it means there is a flush draw available and flush has not been completed.
-        if self.nut_flush_draw_nums_on_flop1 and self.nut_flush_draw_suit_on_flop1:
-            potential_second_nut_flush_draw_nums_flop1 = self.nut_flush_draw_nums_on_flop1 - 1
-            while potential_second_nut_flush_draw_nums_flop1 >= 2:
-                pot_second_nut_flush_draw_num_suit_flop1 = [potential_second_nut_flush_draw_nums_flop1, self.nut_flush_draw_suit_on_flop1]
-                if pot_second_nut_flush_draw_num_suit_flop1 not in self.flop1 and pot_second_nut_flush_draw_num_suit_flop1 not in self.flop2:
-                    second_nut_flush_draw_nums_flop1, second_nut_flush_draw_suit_flop1 = pot_second_nut_flush_draw_num_suit_flop1
+        third_nut_flush_draw_nums_flop1 = None
+        third_nut_flush_draw_nums_flop2 = None
+        flop1_flop2_combined = self.flop1 + self.flop2  # will just be a big list of [[num1, suit1], [num2, suit2], ...]
+
+        if self.nut_flush_nums_flop1:
+            for num in reversed(range(self.nut_flush_nums_flop1)):
+                if [num, self.nut_flush_draw_suit_on_flop1] not in flop1_flop2_combined:
+                    second_nut_flush_draw_nums_flop1 = num
                     break
-                else:
-                    potential_second_nut_flush_draw_nums_flop1 -= 1
-
-        if self.nut_flush_draw_nums_on_flop2 and self.nut_flush_draw_suit_on_flop2:
-            potential_second_nut_flush_draw_nums_flop2 = self.nut_flush_draw_nums_on_flop2 - 1
-            while potential_second_nut_flush_draw_nums_flop2 >= 2:
-                pot_second_nut_flush_draw_num_suit_flop2 = [potential_second_nut_flush_draw_nums_flop2, self.nut_flush_draw_suit_on_flop2]
-                if pot_second_nut_flush_draw_num_suit_flop2 not in self.flop1 and pot_second_nut_flush_draw_num_suit_flop2 not in self.flop2:
-                    second_nut_flush_draw_nums_flop2, second_nut_flush_draw_suit_flop2 = pot_second_nut_flush_draw_num_suit_flop2
+        if self.nut_flush_nums_flop2:
+            for num in reversed(range(self.nut_flush_nums_flop2)):
+                if [num, self.nut_flush_draw_suit_on_flop2] not in flop1_flop2_combined:
+                    second_nut_flush_draw_nums_flop2 = num
                     break
-                else:
-                    potential_second_nut_flush_draw_nums_flop2 -= 1
 
-        # Nullify if board is paired
-        if self.is_board_paired_on_flop1:
-            second_nut_flush_draw_nums_flop1, second_nut_flush_draw_suit_flop1 = None, None
-        if self.is_board_paired_on_flop2:
-            second_nut_flush_draw_nums_flop2, second_nut_flush_draw_suit_flop2 = None, None
+        if second_nut_flush_draw_nums_flop1:
+            for num in reversed(range(second_nut_flush_draw_nums_flop1)):
+                if [num, self.nut_flush_draw_suit_on_flop1] not in flop1_flop2_combined:
+                    third_nut_flush_draw_nums_flop1 = num
+                    break
+        if second_nut_flush_draw_nums_flop2:
+            for num in reversed(range(second_nut_flush_draw_nums_flop2)):
+                if [num, self.nut_flush_draw_suit_on_flop2] not in flop1_flop2_combined:
+                    third_nut_flush_draw_nums_flop2 = num
+                    break
 
-        return second_nut_flush_draw_nums_flop1, second_nut_flush_draw_suit_flop1, second_nut_flush_draw_nums_flop2, second_nut_flush_draw_suit_flop2
+        return second_nut_flush_draw_nums_flop1, second_nut_flush_draw_nums_flop2, third_nut_flush_draw_nums_flop1, third_nut_flush_draw_nums_flop2
 
     @staticmethod
     def wrap_draw_on_flop(flop):
@@ -665,7 +678,6 @@ class FlopHelper:
                     two_card_straight_flush_combis.append([[lowest_flop_num-1, made_flush_suit], [lowest_flop_num-2, made_flush_suit]])
         return two_card_straight_flush_combis
 
-
     def dry_flop(self):
         """
         Will return True if either flops is dry.
@@ -690,6 +702,41 @@ class FlopHelper:
         flop1_nothing_completed = True if not all([self.is_flush_completed_on_flop1, self.is_straight_completed_on_flop1, self.is_board_paired_on_flop1]) else False
         flop2_nothing_completed = True if not all([self.is_flush_completed_on_flop2, self.is_straight_completed_on_flop2, self.is_board_paired_on_flop2]) else False
         return flop1_nothing_completed, flop2_nothing_completed
+    
+    def wrap_condition_for_very_connected_board_gen(self):
+        """This is to help check the wrap condition for both_flop_combination_rating_check # 3
+
+        For now, I'll just do first two flop cards, because if it is second two, could be dominated...
+        But maybe add later.
+        """
+
+        # Nullification- flush or board pair on either flops
+        if self.is_flush_completed_on_flop1 or self.is_board_paired_on_flop1 or self.is_flush_completed_on_flop2 or self.is_board_paired_on_flop2:
+            return False
+
+        flop1_nums = [card[0] for card in self.flop1]
+        flop2_nums = [card[0] for card in self.flop2]
+        # Check super wrap with first two flop cards
+        if flop1_nums[0]-flop1_nums[1] == 2 and flop1_nums[0] <= 13:  # J 9 in flop1
+            if flop1_nums[1]-1 in flop2_nums and flop1_nums[1]-2 in flop2_nums:  # 8 7 in flop2
+                if flop1_nums[0]-1 in self.num_list:  # 10 in my hand
+                    # if 8 9 10 J or
+                    if all(card in self.num_list for card in [flop1_nums[1]-1, flop1_nums[1], flop1_nums[1]+1, flop1_nums[1]+2]):
+                        return True
+                    # if 9 10 J Q in my hand, return True
+                    if all(card in self.num_list for card in [flop1_nums[1], flop1_nums[1]+1, flop1_nums[1]+2, flop1_nums[1]+3]):
+                        return True
+
+        if flop2_nums[0]-flop2_nums[1] == 2 and flop2_nums[0] <= 13:  # J 9 in flop1
+            if flop2_nums[1]-1 in flop1_nums and flop2_nums[1]-2 in flop1_nums:  # 8 7 in flop2
+                if flop2_nums[0]-1 in self.num_list:  # 10 in my hand
+                    # if 8 9 10 J or
+                    if all(card in self.num_list for card in [flop2_nums[1]-1, flop2_nums[1], flop2_nums[1]+1, flop2_nums[1]+2]):
+                        return True
+                    # if 9 10 J Q in my hand, return True
+                    if all(card in self.num_list for card in [flop2_nums[1], flop2_nums[1]+1, flop2_nums[1]+2, flop2_nums[1]+3]):
+                        return True
+        return False
 
 
 class AnalyseFlopDecision:
@@ -719,17 +766,41 @@ class AnalyseFlopDecision:
             return True
         return False
 
-    def first_bettor_on_flop(self, my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1,
-                             my_hand_rating_draw_on_board2):
+    def first_bettor_on_flop(self, my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2, my_hand_rating_draw_on_flop1,
+                             my_hand_rating_draw_on_flop2, AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me):
         """
+        # 1.
         This function will cover the case where it is checked to me on the flop and I have something decent on one
         board and not much/nothing on the other board.
         Basically not enough for hand_rating to say 'BET'.
-        """
-        return my_hand_rating_made_on_board1 >= 6 or my_hand_rating_made_on_board2 >= 6 or my_hand_rating_draw_on_board1 >= 6 or my_hand_rating_draw_on_board2 >= 6
 
-    def analyse_action_on_flop(self, my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1,
-                               my_hand_rating_draw_on_board2, extra_information):
+        # 2.
+        If I have a closed straight on one board;
+        - and any rating on other board
+        - OR I am last to act and checked to me
+        """
+        # 1.
+        if my_hand_rating_made_on_flop1 >= 6 or my_hand_rating_made_on_flop2 >= 6 or my_hand_rating_draw_on_flop1 >= 6 or my_hand_rating_draw_on_flop2 >= 6:
+            if no_players_to_act_ahead_of_me <= 1:
+                # if I am in position or one from position
+                # there was instance where I had top set and a flush draw on straight made board,
+                # and in first position with full ring table and I bet out, which is not right
+                return True
+        #2.
+        if AMHOF.nut_straight_on_closed_non_rainbow_board_flop1:
+            if my_hand_rating_made_on_flop2:
+                return True
+            if not guy_to_right_bet_size and no_players_to_act_ahead_of_me==0:
+                return True
+        if AMHOF.nut_straight_on_closed_non_rainbow_board_flop2:
+            if my_hand_rating_made_on_flop1:
+                return True
+            if not guy_to_right_bet_size and no_players_to_act_ahead_of_me==0:
+                return True
+        return False
+
+    def analyse_action_on_flop(self, my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2, my_hand_rating_draw_on_flop1,
+                               my_hand_rating_draw_on_flop2, AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me):
         """
         For one-bet:
         6.75 MADE;
@@ -744,37 +815,38 @@ class AnalyseFlopDecision:
         As a reminder, look at ''both_flop_combination_rating_check'' - this also rated my hands in special cases,
         where one hand is super strong and other is not as strong.
         """
-        first_bettor = self.first_bettor_on_flop(my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
-                                                 my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2)
+        first_bettor = self.first_bettor_on_flop(my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
+                                                 my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
+                                                 AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me)
 
         # TO DO: If my SPR is <= 1.2 on the flop, then pot and go all in regardless, too shallow to do anything else
 
         # Rated 7 should only be nutted hands where I dominate solely
         # TO DO: need to remove double nut flush draw from 7 rating
-        if my_hand_rating_made_on_board1 == 7 or my_hand_rating_made_on_board2 == 7:
+        if my_hand_rating_made_on_flop1 == 7 or my_hand_rating_made_on_flop2 == 7:
             return 'BET', first_bettor
 
         # If it has been three-bet I'll assume opp is willing to go all-in, so make sure that the strength of
         # my hand is high enough to continue - in particular that I CANNOT be 'dead' on one board.
         # If my rating on both boards is e.g. 6 or above, then I know I can't be dead on either.
         if self.has_it_been_three_bet_or_more():
-            if not all([(my_hand_rating_made_on_board1 >= 6 or my_hand_rating_made_on_board2 >= 6) and (
-                    my_hand_rating_draw_on_board1 >= 6 or my_hand_rating_draw_on_board2 >= 6)]):
+            if not all([(my_hand_rating_made_on_flop1 >= 6 or my_hand_rating_made_on_flop2 >= 6) and (
+                    my_hand_rating_draw_on_flop1 >= 6 or my_hand_rating_draw_on_flop2 >= 6)]):
                 return 'FOLD', first_bettor
         # both made > 6.75 and > 6
-        if my_hand_rating_made_on_board1 == 6.75 and my_hand_rating_made_on_board2 >= 6:
+        if my_hand_rating_made_on_flop1 == 6.75 and my_hand_rating_made_on_flop2 >= 6:
             return 'BET', first_bettor
-        if my_hand_rating_made_on_board2 == 6.75 and my_hand_rating_made_on_board1 >= 6:
+        if my_hand_rating_made_on_flop2 == 6.75 and my_hand_rating_made_on_flop1 >= 6:
             return 'BET', first_bettor
         # made 6.75 + draw >= 6
-        if my_hand_rating_made_on_board1 == 6.75 and my_hand_rating_draw_on_board2 >= 6:
+        if my_hand_rating_made_on_flop1 == 6.75 and my_hand_rating_draw_on_flop2 >= 6:
             return 'BET', first_bettor
-        if my_hand_rating_made_on_board2 == 6.75 and my_hand_rating_draw_on_board1 >= 6:
+        if my_hand_rating_made_on_flop2 == 6.75 and my_hand_rating_draw_on_flop1 >= 6:
             return 'BET', first_bettor
 
         # bet if no one bet, else call
         # made 6.75 + any made hand on other board
-        if (my_hand_rating_made_on_board1 == 6.75 and my_hand_rating_made_on_board2) or (my_hand_rating_made_on_board2 == 6.75 and my_hand_rating_made_on_board1):
+        if (my_hand_rating_made_on_flop1 == 6.75 and my_hand_rating_made_on_flop2) or (my_hand_rating_made_on_flop2 == 6.75 and my_hand_rating_made_on_flop1):
             if not self.guy_to_right_bet_size:
                 return 'BET', first_bettor
             else:
@@ -782,7 +854,7 @@ class AnalyseFlopDecision:
                 return 'CALL', first_bettor
 
         # made 6.75 + draw 6 or 5.5
-        if (my_hand_rating_made_on_board1 == 6.75 and my_hand_rating_draw_on_board2 in (6, 5.5)) or (my_hand_rating_made_on_board2 == 6.75 and my_hand_rating_draw_on_board1 in (6, 5.5)):
+        if (my_hand_rating_made_on_flop1 == 6.75 and my_hand_rating_draw_on_flop2 in (6, 5.5)) or (my_hand_rating_made_on_flop2 == 6.75 and my_hand_rating_draw_on_flop1 in (6, 5.5)):
             if not self.guy_to_right_bet_size:
                 return 'BET', first_bettor
             else:
@@ -790,22 +862,19 @@ class AnalyseFlopDecision:
                 return 'CALL', first_bettor
 
         # any 6 + x combo
-        if (my_hand_rating_made_on_board1 == 6 or my_hand_rating_draw_on_board1 == 6) and any([my_hand_rating_made_on_board2, my_hand_rating_draw_on_board2]):
+        if (my_hand_rating_made_on_flop1 == 6 or my_hand_rating_draw_on_flop1 == 6) and any([my_hand_rating_made_on_flop2, my_hand_rating_draw_on_flop2]):
             if not self.guy_to_right_bet_size:
                 return 'BET', first_bettor
             else:
                 # three-bet is handled above so if here I am facing a BET
                 return 'CALL', first_bettor
 
-        if (my_hand_rating_made_on_board2 == 6 or my_hand_rating_draw_on_board2 == 6) and any([my_hand_rating_made_on_board1, my_hand_rating_draw_on_board1]):
+        if (my_hand_rating_made_on_flop2 == 6 or my_hand_rating_draw_on_flop2 == 6) and any([my_hand_rating_made_on_flop1, my_hand_rating_draw_on_flop1]):
             if not self.guy_to_right_bet_size:
                 return 'BET', first_bettor
             else:
                 # three-bet is handled above so if here I am facing a BET
                 return 'CALL', first_bettor
-
-        # ADD RAINBOW/DRY BOARD HERE - IF I HAVE SOMETHING STRONG ON NON-RAINBOW BOARD
-        # see the function ''both_flop_combination_rating_check''
 
         # check fold, my hand not strong enough to continue
         if not self.guy_to_right_bet_size:
@@ -852,7 +921,7 @@ class AnalyseMyHandOnFlop(FlopHelper):
     def __init__(self, num_list, suit_list, flop1, flop2):
         # As a learning point, the order of the below matters; if you use an attribute in a function before
         # the attribute was initialised, you will of course get an error.
-        FlopHelper.__init__(self, flop1, flop2)
+        FlopHelper.__init__(self, num_list, suit_list, flop1, flop2)
         self.num_list = num_list
         self.suit_list = suit_list
         self.flop1 = flop1
@@ -904,8 +973,10 @@ class AnalyseMyHandOnFlop(FlopHelper):
         # HELPER FUNCTIONS
         # Two pair helper, don't move it further down because the block just below this references this
         self.top_two_pair_generator = self.top_two_pair()
-        self.top_two_pair_on_flop1 = self.top_two_pair_generator[0]
-        self.top_two_pair_on_flop2 = self.top_two_pair_generator[1]
+        self.flopped_top_two_pair_on_flop1 = self.top_two_pair_generator[0]
+        self.flopped_top_two_pair_on_flop2 = self.top_two_pair_generator[1]
+        self.top_two_pair_cards_flop1 = self.top_two_pair_generator[2]
+        self.top_two_pair_cards_flop2 = self.top_two_pair_generator[3]
         # Overpair helper, check if I have an overpair to the board
         self.overpair_on_flop_generator = self.overpair_on_flop()
         self.overpair_on_flop1 = self.overpair_on_flop_generator[0]
@@ -991,9 +1062,13 @@ class AnalyseMyHandOnFlop(FlopHelper):
         self.flopped_any_set_flop1 = self.flopped_set_flop1 if not self.flopped_underhouse_flop1 else False
         self.flopped_any_set_flop2 = self.flopped_set_flop2 if not self.flopped_underhouse_flop2 else False
 
+        self.flopped_any_set_nothing_completed_flop_generator = self.flopped_any_set_nothing_completed_flop()
+        self.flopped_any_set_nothing_completed_flop1 = self.flopped_any_set_nothing_completed_flop_generator[0]
+        self.flopped_any_set_nothing_completed_flop2 = self.flopped_any_set_nothing_completed_flop_generator[1]
+
         # Rated 5.5 (made)
         # 1) Nut straight on closed non-rainbow board  # 2) any set on a non-completed board (i.e. bottom or middle)
-        # 3) nut straight on ANY board
+        # 3) nut straight on ANY board   4) top two pair where both cards are J+ and it is a rainbow board
         self.nut_straight_on_closed_non_rainbow_board_generator = self.nut_straight_on_closed_non_rainbow_board()
         self.nut_straight_on_closed_non_rainbow_board_flop1 = self.nut_straight_on_closed_non_rainbow_board_generator[0]
         self.nut_straight_on_closed_non_rainbow_board_flop2 = self.nut_straight_on_closed_non_rainbow_board_generator[1]
@@ -1006,14 +1081,15 @@ class AnalyseMyHandOnFlop(FlopHelper):
         self.nut_straight_on_any_board_flop1 = self.nut_straight_on_any_board_flop_generator[0]
         self.nut_straight_on_any_board_flop2 = self.nut_straight_on_any_board_flop_generator[1]
 
+        self.top_two_pair_on_flop_rainbow_board_generator = self.high_two_pair_on_flop_rainbow_board()
+        self.flopped_top_two_pair_jacks_plus_on_rainbow_flop1 = self.top_two_pair_on_flop_rainbow_board_generator[0]
+        self.flopped_top_two_pair_jacks_plus_on_rainbow_flop2 = self.top_two_pair_on_flop_rainbow_board_generator[1]
+
         # Rated 6 (draw) - needs ot be above 6.75 because 6 uses some of 6.75 stuff
-        #  1) AKQJ10_wrap rainbow board   # 2) AKQJ10_wrap on non-rainbow board with Q high flush redraw
+        #  2) AKQJ10_wrap on non-rainbow board with Q high flush redraw
         #  3) trips with 3 or more overcards in hand   4) Nut flush + non-nut wrap draw
         #  5) nut flush draw + open-ended straight draw
         self.AKQJ10_wrap_generator = self.AKQJ10_wrap()
-        self.AKQJ10_wrap_on_rainbow_flop1_board = self.AKQJ10_wrap_generator[0]
-        self.AKQJ10_wrap_on_rainbow_flop2_board = self.AKQJ10_wrap_generator[1]
-
         self.AKQJ10_wrap_with_flush_redraw_flop1 = self.AKQJ10_wrap_generator[2]
         self.AKQJ10_wrap_with_flush_redraw_flop2 = self.AKQJ10_wrap_generator[3]
 
@@ -1038,7 +1114,7 @@ class AnalyseMyHandOnFlop(FlopHelper):
 
         # Rated 6.75 (draw)
         #  1) nut flush any wrap   # 2) AKQJ10 wrap with nut flush draw
-        #  3) AKQJ10 wrap with top two pair
+        #  3) AKQJ10 wrap with top two pair  4) AKQJ10_wrap rainbow board
         self.nut_flush_draw_any_wrap_generator = self.nut_flush_draw_any_wrap()
         self.flopped_nut_flush_draw_any_wrap_flop1 = self.nut_flush_draw_any_wrap_generator[0]
         self.flopped_nut_flush_draw_any_wrap_flop2 = self.nut_flush_draw_any_wrap_generator[1]
@@ -1051,6 +1127,8 @@ class AnalyseMyHandOnFlop(FlopHelper):
         self.AKQJ10_wrap_top_two_pair_flop1 = self.AKQJ10_wrap_top_two_pair_generator[0]
         self.AKQJ10_wrap_top_two_pair_flop2 = self.AKQJ10_wrap_top_two_pair_generator[1]
 
+        self.AKQJ10_wrap_on_rainbow_flop1_board = self.AKQJ10_wrap_generator[0]
+        self.AKQJ10_wrap_on_rainbow_flop2_board = self.AKQJ10_wrap_generator[1]
 
         # Rated 5 (draw)
         # 1) nut wrap on rainbow board  # 2) nut flush draw only (moved higher up)
@@ -1068,8 +1146,8 @@ class AnalyseMyHandOnFlop(FlopHelper):
         self.nut_wrap_non_nut_flush_draw_flop1 = self.nut_wrap_non_nut_flush_draw_generator[0]
         self.nut_wrap_non_nut_flush_draw_flop2 = self.nut_wrap_non_nut_flush_draw_generator[1]
 
-        self.nut_wrap_only_flop1 = self.nut_wrap_non_nut_flush_draw_generator[2]
-        self.nut_wrap_only_flop2 = self.nut_wrap_non_nut_flush_draw_generator[3]
+        self.nut_wrap_flop1 = self.nut_wrap_non_nut_flush_draw_generator[2]
+        self.nut_wrap_flop2 = self.nut_wrap_non_nut_flush_draw_generator[3]
 
         # Rated 4 (draw)
         # 1) trips with overcard on board (and I don't have that overcard)
@@ -1095,6 +1173,15 @@ class AnalyseMyHandOnFlop(FlopHelper):
         self.any_straight_or_wrap_draw_flop1 = self.any_straight_or_wrap_draw_generator[0]
         self.any_straight_or_wrap_draw_flop2 = self.any_straight_or_wrap_draw_generator[1]
 
+        # What flush draw do I have: first, second, third or baby?
+        self.how_nutted_is_my_flush_generator = self.how_nutted_is_my_flush()
+        self.how_nutted_is_my_flush_flop1 = self.how_nutted_is_my_flush_generator[0]
+        self.how_nutted_is_my_flush_flop2 = self.how_nutted_is_my_flush_generator[1]
+
+        self.flopped_nut_straight_generator = self.flopped_nut_straight()
+        self.flopped_nut_straight_flop1 = self.flopped_nut_straight_generator[0]
+        self.flopped_nut_straight_flop2 = self.flopped_nut_straight_generator[1]
+
     def both_flop_combination_rating_check(self, hand_ratings_flop1_made, hand_ratings_flop2_made,
                                            hand_ratings_flop1_draw, hand_ratings_flop2_draw):
         """
@@ -1105,8 +1192,57 @@ class AnalyseMyHandOnFlop(FlopHelper):
         If other board was completed I would only want to raise if I had a redraw on other board;
         like a set on a flush completed board.
 
-        TO DO: for weaker hand - can add backdoor flushes too!! And straights!! - they come in enough to consider.
+        2) if I have top two pair on one board that is dry or one toned (flush),
+        and two pair on both board with one of the pairs being top pair.
+        Where both top pairs are at least A,K or Q.
+
+        2.5) I have an ace in my hand and there is one ace on each flop, and I have top two pair on at least one board.
+        Nothing is completed on either boards.
+
+        3) Where I have wrap on one board and straight draw/wrap on other and the straight/wrap cards overlap.
+        In particular the middle of the wrap card overlaps with the other straight/wrap card on other flop.
+        e.g. flop1 J 9 , flop2 7 8  -> I have 9 10 J Q in my hand.
+        The 9 10 J wrap on flop2, and Q 10 straight on flop1, the 10 overlaps; it is the middle card of the
+        wrap, so it qualifies.
+        (I need to have the overlapping card 10 in my hand***)
+        (I thought middle and top, but I think for it to be truly connected it should be middle only; will code
+        middle top overlap cards for now)
+        ALSO, I have flush draw, set or two pair. One of these three things on both boards.
+
+        4) self.same_nut_flush_draw_on_both_flop1_and_flop2
+
+        5) Similar to 3, but I have high wrap and flush cards and pairs across both boards.
+        - One board: top and bottom pair Q high, with KK overpair, second nut flush draw K high.
+        - Other board: Nut wrap draw KQ10 and Q high flush draw and KK overpair to board.
+        I think overpair is a bonus, nut don't code it, code others though.
+        Make it at least third nut flush draws for both flops, two pair one high card or a set, and nut wrap high wrap,
+        where highest wrap card is at least Q.
+        (I want to have a nut wrap on at least one of the flops)
+
+        6) I have the nut straight on one board (closed straight), and TOP two pair on other board where the board is one-toned
+        straight or flush; AND crucially, where one of my straight making cards consists of one of the
+        two pairs. I think this is important because it removed the likelihood of opp having the nut straight!!
+
+        7) I have nut AKQJ10 straight on one board, and the two cards that I have that complete that straight
+        is two pair on other flop, where no flush or board pair on other board.
+        N.B. the AKQJ10 straight in the screenshot is complete on the board where I have two pair, but
+        it is unlikely that other player has both, so you should definitely at least bet.
+        Rating this a 6.5 / 6
+
+        8) I have nut straight (closed) on one board.
+        And the two straight making cards make up the nut wrap on the other board.
+        I would want at least one of these boards to NOT have the flush draw. Otherwise equity is TOO close.
+        (Nah, for now just bet it, later on I can add the condition that one board should be non-flush at least)
+
+        9) Nut house on one board J J 5 flop and i have J 5, and nothing completed on other flop.
+        Rate it 6.5 / 6
+        Maybe second 9.5 Scenario if it is closed like Q Q J and i have Q J then get it in.
+
+        10) AKQJ10 wrap with nut flush draw and on other board rainbow board top two pair jacks plus for top two pair.
+        (doing 7 + 4, maybe I shouldn't get this in on the flop, and should be 6.5/6 but lets see)
         """
+        flop1_nothing_completed = True if (not self.is_board_paired_on_flop1 and not self.is_flush_completed_on_flop1 and not self.is_straight_completed_on_flop1) else False
+        flop2_nothing_completed = True if (not self.is_board_paired_on_flop2 and not self.is_flush_completed_on_flop2 and not self.is_straight_completed_on_flop2) else False
         flop1_weak_made_stuff_or_draw = True if any([self.any_straight_or_wrap_draw_flop1, self.any_flush_draw_flop1,
                                                      self.any_two_pair_flop1, self.any_set_on_a_non_completed_flop1,
                                                      self.over_pair_non_completed_flop1,
@@ -1118,12 +1254,112 @@ class AnalyseMyHandOnFlop(FlopHelper):
         # 1)
         if self.flopped_top_set_no_made_flush_straight_flop1 and (self.dry_flop1 or self.one_toned_flop1):
             if flop2_weak_made_stuff_or_draw:
+                print('BETTING, both_flop_combination_rating_check condition 1 is MET!! ')
                 return 7, 4, hand_ratings_flop1_draw, hand_ratings_flop2_draw
+            # if I have nothing on other board, play it as a call if someone bet or bet if no one bets.
+            return 6.5, 6, hand_ratings_flop1_draw, hand_ratings_flop2_draw
         if self.flopped_top_set_no_made_flush_straight_flop2 and (self.dry_flop2 or self.one_toned_flop2):
             if flop1_weak_made_stuff_or_draw:
+                print('BETTING, both_flop_combination_rating_check condition 1 is MET!! ')
                 return 4, 7, hand_ratings_flop1_draw, hand_ratings_flop2_draw
-        print('both_flop_combination_rating_check one hand is super strong- top set dry board and other '
-              'not as strong, but strong enough to get it in!!!!')
+
+        # 2)
+        if self.flopped_top_two_pair_on_flop1 and self.flop1_nums[0] in (14,13,12):
+            if self.dry_flop1 or self.is_flush_draw_on_flop1 and not self.two_card_straight_draw_combi_flop1:
+                if self.any_two_pair_flop2 and self.flop2_nums[0] in self.num_list and not self.two_card_straight_draw_combi_flop2:
+                    print('BETTING, both_flop_combination_rating_check condition 3 is MET!! ')
+                    return 6.5, 6, hand_ratings_flop1_draw, hand_ratings_flop2_draw
+        if self.flopped_top_two_pair_on_flop2 and self.flop2_nums[0] in (14,13,12):
+            if self.dry_flop2 or self.is_flush_draw_on_flop2 and not self.two_card_straight_draw_combi_flop2:
+                if self.any_two_pair_flop1 and self.flop1_nums[0] in self.num_list and not not self.two_card_straight_draw_combi_flop1:
+                    print('BETTING, both_flop_combination_rating_check condition 2 is MET!! ')
+                    return 6.5, 6, hand_ratings_flop1_draw, hand_ratings_flop2_draw
+
+        # 2.5)
+        if 14 in self.num_list and 14 in self.flop1_nums and 14 in self.flop2_nums:
+            if flop1_nothing_completed and flop2_nothing_completed:
+                if self.flopped_top_two_pair_on_flop1 or self.flopped_top_two_pair_on_flop2:
+                    # MAYBE GET IT IN? - CAN CHANGE LATER
+                    return 6.5, 6, hand_ratings_flop1_draw, hand_ratings_flop2_draw
+
+        # 3)
+        flop1_condition = [self.dry_flop1, self.any_flush_draw_flop1, self.flopped_any_set_flop1, self.any_two_pair_flop1]
+        flop2_condition = [self.dry_flop2, self.any_flush_draw_flop2, self.flopped_any_set_flop2, self.any_two_pair_flop2]
+        if self.wrap_condition_for_very_connected_board:
+            if any(flop1_condition) and any(flop2_condition):
+                print('BETTING, both_flop_combination_rating_check condition 3 is MET!! ')
+                return 6.5, 6.5, hand_ratings_flop1_draw, hand_ratings_flop2_draw  # I would get this all in
+
+        # 4)
+        if self.same_nut_flush_draw_on_both_flop1_and_flop2:
+            return 6.5, 6, hand_ratings_flop1_draw, hand_ratings_flop2_draw
+
+        # 5) very connected hands (high cards; flush plus wrap or pairs/sets)
+        if self.how_nutted_is_my_flush_flop1 in ('first', 'second', 'third') and self.how_nutted_is_my_flush_flop2 in ('first', 'second', 'third'):
+            flop1_nut_wrap_condition_satisfied = False
+            flop2_nut_wrap_condition_satisfied = False
+            # check nut wrap on at least one of the flops
+            if self.three_card_wrap_combis_on_flop1:
+                if all(card in self.num_list for card in self.three_card_wrap_combis_on_flop1[0]):
+                    flop1_nut_wrap_condition_satisfied = True
+            if self.three_card_wrap_combis_on_flop2:
+                if all(card in self.num_list for card in self.three_card_wrap_combis_on_flop2[0]):
+                    flop2_nut_wrap_condition_satisfied = True
+            if flop1_nut_wrap_condition_satisfied:
+                if self.flopped_any_set_flop2 or self.any_two_pair_flop2 and self.flop2[0][0] in self.num_list and self.nothing_completed_flop2:
+                    return 7, 7, hand_ratings_flop1_draw, hand_ratings_flop2_draw
+            if flop2_nut_wrap_condition_satisfied:
+                if self.flopped_any_set_flop1 or self.any_two_pair_flop1 and self.flop1[0][0] in self.num_list and self.nothing_completed_flop1:
+                    return 7, 7, hand_ratings_flop1_draw, hand_ratings_flop2_draw
+
+        # 6)
+        if self.open_or_closed_straight_flop1 == 'C' and self.flopped_nut_straight_flop1:
+            if any(card in self.top_two_pair_cards_flop2 for card in self.two_card_combis_that_complete_the_straight_on_flop1[0]):
+                if self.one_toned_flop2:
+                    return True
+        if self.open_or_closed_straight_flop2 == 'C' and self.flopped_nut_straight_flop2:
+            if any(card in self.top_two_pair_cards_flop1 for card in self.two_card_combis_that_complete_the_straight_on_flop2[0]):
+                if self.one_toned_flop1:
+                    return True
+
+        # 7)
+        if self.nut_straight_with_AKQJ10_rainbow_flop1 and self.flopped_top_two_pair_on_flop2 and not self.is_flush_completed_on_flop2 and not self.is_board_paired_on_flop2:
+            # Just an FYI nut AKQJ10 is rated 6.75, but two pair is not rated
+            return 6.5, 6, hand_ratings_flop1_draw, hand_ratings_flop2_draw
+        if self.nut_straight_with_AKQJ10_rainbow_flop2 and self.flopped_top_two_pair_on_flop1 and not self.is_flush_completed_on_flop1 and not self.is_board_paired_on_flop1:
+            # Just an FYI nut AKQJ10 is rated 6.75, but two pair is not rated
+            return 6, 6.5, hand_ratings_flop1_draw, hand_ratings_flop2_draw
+
+        # 8)
+        if self.open_or_closed_straight_flop1 == 'C' and self.flopped_nut_straight_flop1 and self.nut_wrap_flop2:
+            if all(card in self.three_card_wrap_combis_on_flop1[0] for card in self.two_card_combis_that_complete_the_straight_on_flop1[0]):
+                return True
+        if self.open_or_closed_straight_flop2 == 'C' and self.flopped_nut_straight_flop2 and self.nut_wrap_flop1:
+            if all(card in self.three_card_wrap_combis_on_flop2[0] for card in self.two_card_combis_that_complete_the_straight_on_flop2[0]):
+                return True
+
+        # 9)
+        if self.nut_house_on_flop1:
+            if flop2_nothing_completed:
+                return 6, 6.5, hand_ratings_flop1_draw, hand_ratings_flop2_draw
+            if flop2_weak_made_stuff_or_draw:
+                return 6, 6.5, hand_ratings_flop1_draw, hand_ratings_flop2_draw
+        if self.nut_house_on_flop2:
+            if flop1_nothing_completed:
+                return 6, 6.5, hand_ratings_flop1_draw, hand_ratings_flop2_draw
+            if flop1_weak_made_stuff_or_draw:
+                return 6, 6.5, hand_ratings_flop1_draw, hand_ratings_flop2_draw
+
+        # 10)
+        if self.AKQJ10_wrap_with_flush_redraw_flop1 and self.flopped_nut_flush_draw_flop1:
+            if self.flopped_top_two_pair_on_flop2 and all(card in [14, 13, 12, 11] for card in self.top_two_pair_cards_flop2):
+                # I believe get it in.
+                return 7, 4, hand_ratings_flop1_draw, hand_ratings_flop2_draw
+        if self.AKQJ10_wrap_with_flush_redraw_flop2 and self.flopped_nut_flush_draw_flop2:
+            if self.flopped_top_two_pair_on_flop1 and all(card in [14, 13, 12, 11] for card in self.top_two_pair_cards_flop1):
+                # I believe get it in.
+                return 4, 7, hand_ratings_flop1_draw, hand_ratings_flop2_draw
+
         return hand_ratings_flop1_made, hand_ratings_flop2_made, hand_ratings_flop1_draw, hand_ratings_flop2_draw
 
     def my_hand_ratings_on_both_flops(self):
@@ -1151,7 +1387,6 @@ class AnalyseMyHandOnFlop(FlopHelper):
         hand_ratings_flop1_made[7] = True if any([self.overhouse_on_flop1,
                                                   self.nut_flush_on_flop1,
                                                   self.flopped_quads_flop1,
-                                                  self.same_nut_flush_draw_on_both_flop1_and_flop2,
                                                   self.flopped_straight_flush_on_either_flops]) else False
         hand_ratings_flop1_made[6.75] = True if any([self.flopped_top_set_no_made_flush_straight_flop1,
                                                      self.flopped_nut_straight_with_house_or_flush_redraw_flop1,
@@ -1164,6 +1399,7 @@ class AnalyseMyHandOnFlop(FlopHelper):
                                                   self.middle_set_with_nut_wrap_rainbow_board_flop1,
                                                   self.middle_set_with_nut_wrap_non_rainbow_board_flop1,
                                                   self.flopped_underhouse_flop1,
+                                                  self.flopped_any_set_nothing_completed_flop1,
                                              ]) else False
         hand_ratings_flop1_made[5.5] = True if any([self.nut_straight_on_closed_non_rainbow_board_flop1,
                                                     self.any_set_on_a_non_completed_flop1,
@@ -1173,7 +1409,6 @@ class AnalyseMyHandOnFlop(FlopHelper):
         hand_ratings_flop2_made[7] = True if any([self.overhouse_on_flop2,
                                                   self.nut_flush_on_flop2,
                                                   self.flopped_quads_flop2,
-                                                  self.same_nut_flush_draw_on_both_flop1_and_flop2,
                                                   self.flopped_straight_flush_on_either_flops]) else False
         hand_ratings_flop2_made[6.75] = True if any([self.flopped_top_set_no_made_flush_straight_flop2,
                                                      self.flopped_nut_straight_with_house_or_flush_redraw_flop2,
@@ -1186,6 +1421,7 @@ class AnalyseMyHandOnFlop(FlopHelper):
                                                   self.middle_set_with_nut_wrap_rainbow_board_flop2,
                                                   self.middle_set_with_nut_wrap_non_rainbow_board_flop2,
                                                   self.flopped_underhouse_flop2,
+                                                  self.flopped_any_set_nothing_completed_flop2,
                                              ]) else False
         hand_ratings_flop2_made[5.5] = True if any([self.nut_straight_on_closed_non_rainbow_board_flop2,
                                                     self.any_set_on_a_non_completed_flop2,
@@ -1194,10 +1430,10 @@ class AnalyseMyHandOnFlop(FlopHelper):
         # DRAW HANDS FLOP1
         hand_ratings_flop1_draw[6.75] = True if any([self.flopped_nut_flush_draw_any_wrap_flop1,
                                                      self.AKQJ10_wrap_nut_flush_draw_flop1,
-                                                     self.AKQJ10_wrap_top_two_pair_flop1
+                                                     self.AKQJ10_wrap_top_two_pair_flop1,
+                                                     self.AKQJ10_wrap_on_rainbow_flop1_board
                                                      ]) else False
-        hand_ratings_flop1_draw[6] = True if any([self.AKQJ10_wrap_on_rainbow_flop1_board,
-                                                  self.AKQJ10_wrap_with_flush_redraw_flop1,
+        hand_ratings_flop1_draw[6] = True if any([self.AKQJ10_wrap_with_flush_redraw_flop1,
                                                   self.flopped_trips_with_three_or_more_overcards_flop1,
                                                   self.flopped_trips_with_less_than_three_overcards_flop1,
                                                   self.non_nut_wrap_nut_flush_draw_flop1,
@@ -1208,7 +1444,7 @@ class AnalyseMyHandOnFlop(FlopHelper):
                                                     self.AKQJ10_wrap_on_flop1_in_my_hand_with_low_no_flush_draw,
                                                     self.any_set_on_made_flush_straight_board_flop1,
                                                     self.nut_wrap_non_nut_flush_draw_flop1,
-                                                    self.nut_wrap_only_flop1]) else False
+                                                    self.nut_wrap_flop1]) else False
 
         hand_ratings_flop1_draw[4] = True if any([self.flopped_trips_flop1_with_overcard_on_board,
                                                   self.any_wrap_on_rainbow_board_flop1,
@@ -1219,10 +1455,10 @@ class AnalyseMyHandOnFlop(FlopHelper):
         # DRAW HANDS FLOP2
         hand_ratings_flop2_draw[6.75] = True if any([self.flopped_nut_flush_draw_any_wrap_flop2,
                                                      self.AKQJ10_wrap_nut_flush_draw_flop2,
-                                                     self.AKQJ10_wrap_top_two_pair_flop2
+                                                     self.AKQJ10_wrap_top_two_pair_flop2,
+                                                     self.AKQJ10_wrap_on_rainbow_flop2_board,
                                                      ]) else False
-        hand_ratings_flop2_draw[6] = True if any([self.AKQJ10_wrap_on_rainbow_flop2_board,
-                                                  self.AKQJ10_wrap_with_flush_redraw_flop2,
+        hand_ratings_flop2_draw[6] = True if any([self.AKQJ10_wrap_with_flush_redraw_flop2,
                                                   self.flopped_trips_with_three_or_more_overcards_flop2,
                                                   self.flopped_trips_with_less_than_three_overcards_flop2,
                                                   self.non_nut_wrap_nut_flush_draw_flop2,
@@ -1232,7 +1468,7 @@ class AnalyseMyHandOnFlop(FlopHelper):
                                                     self.AKQJ10_wrap_on_flop2_in_my_hand_with_low_no_flush_draw,
                                                     self.any_set_on_made_flush_straight_board_flop2,
                                                     self.nut_wrap_non_nut_flush_draw_flop2,
-                                                    self.nut_wrap_only_flop2,
+                                                    self.nut_wrap_flop2,
                                                     self.nut_flush_draw_and_open_ended_straight_flop2,
                                                     ]) else False
 
@@ -1250,7 +1486,6 @@ class AnalyseMyHandOnFlop(FlopHelper):
             'nut_flush_on_flop1': True if self.nut_flush_on_flop1 else False,
             'flopped_quads_flop1': True if self.flopped_quads_flop1 else False,
             'flopped_straight_flush_on_either_flops': True if self.flopped_straight_flush_on_either_flops else False,
-            'same_nut_flush_draw_on_both_flop1_and_flop2': True if self.same_nut_flush_draw_on_both_flop1_and_flop2 else False,
             'flopped_top_set_no_made_flush_straight_flop1': True if self.flopped_top_set_no_made_flush_straight_flop1 else False,
             'flopped_nut_straight_with_house_or_flush_redraw_flop1': True if self.flopped_nut_straight_with_house_or_flush_redraw_flop1 else False,
             'nut_house_on_flop1': True if self.nut_house_on_flop1 else False,
@@ -1261,10 +1496,12 @@ class AnalyseMyHandOnFlop(FlopHelper):
             'middle_set_with_nut_wrap_rainbow_board_flop1': True if self.middle_set_with_nut_wrap_rainbow_board_flop1 else False,
             'middle_set_with_nut_wrap_non_rainbow_board_flop1': True if self.middle_set_with_nut_wrap_non_rainbow_board_flop1 else False,
             'flopped_underhouse_flop1': True if self.flopped_underhouse_flop1 else False,
+            'flopped_any_set_nothing_completed_flop1': True if self.flopped_any_set_nothing_completed_flop1 else False,
             'nut_straight_on_closed_non_rainbow_board_flop1': True if self.nut_straight_on_closed_non_rainbow_board_flop1 else False,
             'any_set_on_a_non_completed_flop1': True if self.any_set_on_a_non_completed_flop1 else False,
             'nut_straight_on_any_board_flop1': True if self.nut_straight_on_any_board_flop1 else False,
             'nut_flush_draw_any_set_flop1': True if self.nut_flush_draw_any_set_flop1 else False,
+            'flopped_top_two_pair_jacks_plus_on_rainbow_flop1': True if self.flopped_top_two_pair_jacks_plus_on_rainbow_flop1 else False,
             # MADE hands flop2
             'overhouse_on_flop2': True if self.overhouse_on_flop2 else False,
             'nut_flush_on_flop2': True if self.nut_flush_on_flop2 else False,
@@ -1278,11 +1515,13 @@ class AnalyseMyHandOnFlop(FlopHelper):
             'nut_straight_on_closed_rainbow_board_flop2': True if self.nut_straight_on_closed_rainbow_board_flop2 else False,
             'middle_set_with_nut_wrap_rainbow_board_flop2': True if self.middle_set_with_nut_wrap_rainbow_board_flop2 else False,
             'middle_set_with_nut_wrap_non_rainbow_board_flop2': True if self.middle_set_with_nut_wrap_non_rainbow_board_flop2 else False,
+            'flopped_any_set_nothing_completed_flop2': True if self.flopped_any_set_nothing_completed_flop2 else False,
             'flopped_underhouse_flop2': True if self.flopped_underhouse_flop2 else False,
             'nut_straight_on_closed_non_rainbow_board_flop2': True if self.nut_straight_on_closed_non_rainbow_board_flop2 else False,
             'any_set_on_a_non_completed_flop2': True if self.any_set_on_a_non_completed_flop2 else False,
             'nut_straight_on_any_board_flop2': True if self.nut_straight_on_any_board_flop2 else False,
             'nut_flush_draw_any_set_flop2': True if self.nut_flush_draw_any_set_flop2 else False,
+            'flopped_top_two_pair_jacks_plus_on_rainbow_flop2': True if self.flopped_top_two_pair_jacks_plus_on_rainbow_flop2 else False,
 
             # DRAW hands flop1
             'flopped_nut_flush_draw_any_wrap_flop1': True if self.flopped_nut_flush_draw_any_wrap_flop1 else False,
@@ -1298,7 +1537,7 @@ class AnalyseMyHandOnFlop(FlopHelper):
             'AKQJ10_wrap_on_flop1_in_my_hand_with_low_no_flush_draw': True if self.AKQJ10_wrap_on_flop1_in_my_hand_with_low_no_flush_draw else False,
             'any_set_on_made_flush_straight_board_flop1': True if self.any_set_on_made_flush_straight_board_flop1 else False,
             'nut_wrap_non_nut_flush_draw_flop1': True if self.nut_wrap_non_nut_flush_draw_flop1 else False,
-            'nut_wrap_only_flop1': True if self.nut_wrap_only_flop1 else False,
+            'nut_wrap_flop1': True if self.nut_wrap_flop1 else False,
             'flopped_trips_flop1_with_overcard_on_board': True if self.flopped_trips_flop1_with_overcard_on_board else False,
             'any_wrap_on_rainbow_board_flop1': True if self.any_wrap_on_rainbow_board_flop1 else False,
             'second_nut_flush_draw_with_two_pair_or_overpair_on_flop1': True if self.second_nut_flush_draw_with_two_pair_or_overpair_on_flop1 else False,
@@ -1319,7 +1558,7 @@ class AnalyseMyHandOnFlop(FlopHelper):
             'AKQJ10_wrap_on_flop2_in_my_hand_with_low_no_flush_draw': True if self.AKQJ10_wrap_on_flop2_in_my_hand_with_low_no_flush_draw else False,
             'any_set_on_made_flush_straight_board_flop2': True if self.any_set_on_made_flush_straight_board_flop2 else False,
             'nut_wrap_non_nut_flush_draw_flop2': True if self.nut_wrap_non_nut_flush_draw_flop2 else False,
-            'nut_wrap_only_flop2': True if self.nut_wrap_only_flop2 else False,
+            'nut_wrap_flop2': True if self.nut_wrap_flop2 else False,
             'flopped_trips_flop2_with_overcard_on_board': True if self.flopped_trips_flop2_with_overcard_on_board else False,
             'any_wrap_on_rainbow_board_flop2': True if self.any_wrap_on_rainbow_board_flop2 else False,
             'second_nut_flush_draw_with_two_pair_or_overpair_on_flop2': True if self.second_nut_flush_draw_with_two_pair_or_overpair_on_flop2 else False,
@@ -1437,6 +1676,15 @@ class AnalyseMyHandOnFlop(FlopHelper):
         elif self.num_list.count(self.flop2_nums[2]) >= 2:
             flopped_set_flop2 = 'bottom'
 
+        # Special case - if I have AKK in my hand and on the flop there is AKx
+        # I will consider this top set
+        if 14 in self.flop1_nums and 13 in self.flop1_nums:
+            if 14 in self.num_list and self.num_list.count(13) >= 2:
+                flopped_set_flop1 = 'top'
+        if 14 in self.flop2_nums and 13 in self.flop2_nums:
+            if 14 in self.num_list and self.num_list.count(13) >= 2:
+                flopped_set_flop2 = 'top'
+
         return flopped_set_flop1, flopped_set_flop2
 
     def over_house_check(self):
@@ -1486,6 +1734,19 @@ class AnalyseMyHandOnFlop(FlopHelper):
             self.num_list.count(self.flop2_nums[2]) >= 2 else False
 
         return flopped_underhouse_flop1, flopped_underhouse_flop2
+
+    def flopped_any_set_nothing_completed_flop(self):
+        flopped_any_set_flop1_nothing_completed = False
+        flopped_any_set_flop2_nothing_completed = False
+
+        if self.flopped_any_set_flop1:
+            if not self.is_board_paired_on_flop1 and not self.is_flush_completed_on_flop1 and not self.is_straight_completed_on_flop1:
+                flopped_any_set_flop1_nothing_completed = True
+        if self.flopped_any_set_flop2:
+            if not self.is_board_paired_on_flop2 and not self.is_flush_completed_on_flop2 and not self.is_straight_completed_on_flop2:
+                flopped_any_set_flop2_nothing_completed = True
+
+        return flopped_any_set_flop1_nothing_completed, flopped_any_set_flop2_nothing_completed
 
     def flopped_house_with_overhouse_avail(self):
         """
@@ -1550,8 +1811,9 @@ class AnalyseMyHandOnFlop(FlopHelper):
         same_nut_flush_draw_on_both_boards_in_my_hand = False
         if [self.nut_flush_draw_nums_on_flop1, self.nut_flush_draw_suit_on_flop1] == [self.nut_flush_draw_nums_on_flop2, self.nut_flush_draw_suit_on_flop2]:
             for num,suit in zip(self.num_list, self.suit_list):
-                if [num, suit] == [self.nut_flush_draw_nums_on_flop1, self.nut_flush_draw_suit_on_flop1]:
-                    same_nut_flush_draw_on_both_boards_in_my_hand = True
+                if [num, suit] == [self.nut_flush_draw_nums_on_flop1, self.nut_flush_draw_suit_on_flop1]:  # check nut flush card is in my hand
+                    if self.suit_list.count(self.nut_flush_draw_suit_on_flop1) >= 2:  # check I do have the flush draw
+                        same_nut_flush_draw_on_both_boards_in_my_hand = True
 
         # Nullify if either boards are paired
         if self.is_board_paired_on_flop1 or self.is_board_paired_on_flop2:
@@ -1641,10 +1903,13 @@ class AnalyseMyHandOnFlop(FlopHelper):
 
     def top_two_pair(self):
         """
-        Simply returns True if I have top two pair.
+        Returns True if I have top two pair.
+        Also returns the two cards that make up the top two pair.
         """
         top_two_pair_flop1 = False
         top_two_pair_flop2 = False
+        top_two_pair_cards_flop1 = []
+        top_two_pair_cards_flop2 = []
         flop1_nums = [card[0] for card in self.flop1]
         flop2_nums = [card[0] for card in self.flop2]
 
@@ -1669,7 +1934,12 @@ class AnalyseMyHandOnFlop(FlopHelper):
         if len(set(flop_nums)) < 3:
             top_two_pair_flop2 = False
 
-        return top_two_pair_flop1, top_two_pair_flop2
+        if top_two_pair_flop1:
+            top_two_pair_cards_flop1 = [flop1_nums[0], flop1_nums[1]]
+        if top_two_pair_flop2:
+            top_two_pair_cards_flop2 = [flop2_nums[0], flop2_nums[1]]
+
+        return top_two_pair_flop1, top_two_pair_flop2, top_two_pair_cards_flop1, top_two_pair_cards_flop2
 
     def overpair_on_flop(self):
         """
@@ -1844,6 +2114,14 @@ class AnalyseMyHandOnFlop(FlopHelper):
         elif len(set(flop2_suits)) == 2 and flopped_nut_AKQJ10_straight_flop2:
             flopped_nut_AKQJ10_straight_non_rainbow_board_flop2 = True
 
+        # Nullification if flush - board cannot be paired if I have straight on the flop
+        if self.is_flush_completed_on_flop1:
+            flopped_nut_AKQJ10_straight_rainbow_board_flop1 = False
+            flopped_nut_AKQJ10_straight_non_rainbow_board_flop1 = False
+        if self.is_flush_completed_on_flop2:
+            flopped_nut_AKQJ10_straight_rainbow_board_flop2 = False
+            flopped_nut_AKQJ10_straight_non_rainbow_board_flop2 = False
+
         return flopped_nut_AKQJ10_straight_rainbow_board_flop1, flopped_nut_AKQJ10_straight_rainbow_board_flop2, flopped_nut_AKQJ10_straight_non_rainbow_board_flop1, flopped_nut_AKQJ10_straight_non_rainbow_board_flop2
 
     def AKQJ10_wrap(self):
@@ -1967,6 +2245,14 @@ class AnalyseMyHandOnFlop(FlopHelper):
             flopped_nut_wrap_flop1 and self.suit_list.count(self.nut_flush_draw_suit_on_flop1) >= 2 else False
         flopped_nut_wrap_non_nut_flush_draw_flop2 = True if self.is_flush_draw_on_flop2 and \
             flopped_nut_wrap_flop2 and self.suit_list.count(self.nut_flush_draw_suit_on_flop2) >= 2 else False
+
+        # Nullification - if board paired or flush completed; straight completed I think is okay as I could have higher wrap but not the straight
+        if self.is_board_paired_on_flop1 or self.is_flush_completed_on_flop1:
+            flopped_nut_wrap_non_nut_flush_draw_flop1 = False
+            flopped_nut_wrap_flop1 = False
+        if self.is_board_paired_on_flop2 or self.is_flush_completed_on_flop2:
+            flopped_nut_wrap_non_nut_flush_draw_flop2 = False
+            flopped_nut_wrap_flop2 = False
 
         return flopped_nut_wrap_non_nut_flush_draw_flop1, flopped_nut_wrap_non_nut_flush_draw_flop2, flopped_nut_wrap_flop1, flopped_nut_wrap_flop2
 
@@ -2154,7 +2440,17 @@ class AnalyseMyHandOnFlop(FlopHelper):
             nut_straight_nums_flop2 = self.two_card_combis_that_complete_the_straight_on_flop2[0]
             flopped_nut_straight_flop2 = True if all(num in self.num_list for num in nut_straight_nums_flop2) else False
         return flopped_nut_straight_flop1, flopped_nut_straight_flop2
-
+    
+    def high_two_pair_on_flop_rainbow_board(self):
+        top_two_pair_jacks_plus_rainbow_flop1 = False
+        top_two_pair_jacks_plus_rainbow_flop2 = False
+        if self.flopped_top_two_pair_on_flop1 and all(card in [11, 12, 13, 14] for card in self.top_two_pair_cards_flop1):
+            if self.is_flop1_rainbow:
+                top_two_pair_jacks_plus_rainbow_flop1 = True
+        if self.flopped_top_two_pair_on_flop2 and all(card in [11, 12, 13, 14] for card in self.top_two_pair_cards_flop2):
+            if self.is_flop2_rainbow:
+                top_two_pair_jacks_plus_rainbow_flop2 = True
+        return top_two_pair_jacks_plus_rainbow_flop1, top_two_pair_jacks_plus_rainbow_flop2
 
     def any_straight_or_wrap_draw(self):
         """Returns True if I have ANY straight or wrap draw on the flop"""
@@ -2179,6 +2475,44 @@ class AnalyseMyHandOnFlop(FlopHelper):
                 self.any_wrap_on_rainbow_board_flop2 or self.AKQJ10_wrap_on_rainbow_flop2_board or self.flopped_nut_wrap_on_rainbow_board_flop2:
             straight_or_wrap_draw_on_flop2 = False
         return straight_or_wrap_draw_on_flop1, straight_or_wrap_draw_on_flop2
+
+    def how_nutted_is_my_flush(self):
+        """Returns how nutted my flush draw is: first, second, third or baby
+        Where first is the nut flush draw of course"""
+        how_nutted_is_my_flush_draw_flop1 = None
+        how_nutted_is_my_flush_draw_flop2 = None
+        num_suit_list = list(zip(self.num_list, self.suit_list))
+
+        if [self.nut_flush_draw_nums_on_flop1, self.nut_flush_draw_suit_on_flop1] in num_suit_list:
+            how_nutted_is_my_flush_draw_flop1 = 'first'
+        elif [self.second_nut_flush_draw_nums_flop1, self.second_nut_flush_draw_suit_flop1] in num_suit_list:
+            how_nutted_is_my_flush_draw_flop1 = 'second'
+        elif [self.third_nut_flush_draw_nums_flop1, self.third_nut_flush_draw_suit_flop1] in num_suit_list:
+            how_nutted_is_my_flush_draw_flop1 = 'third'
+        elif self.any_flush_draw_flop1:
+            how_nutted_is_my_flush_draw_flop1 = 'baby'
+        if [self.nut_flush_draw_nums_on_flop2, self.nut_flush_draw_suit_on_flop2] in num_suit_list:
+            how_nutted_is_my_flush_draw_flop2 = 'first'
+        elif [self.second_nut_flush_draw_nums_flop2, self.second_nut_flush_draw_suit_flop2] in num_suit_list:
+            how_nutted_is_my_flush_draw_flop2 = 'second'
+        elif [self.third_nut_flush_draw_nums_flop2, self.third_nut_flush_draw_suit_flop2] in num_suit_list:
+            how_nutted_is_my_flush_draw_flop2 = 'third'
+        elif self.any_flush_draw_flop2:
+            how_nutted_is_my_flush_draw_flop2 = 'baby'
+
+        return how_nutted_is_my_flush_draw_flop1, how_nutted_is_my_flush_draw_flop2
+
+    def flopped_nut_straight(self):
+        """Returns if I have the nut straight on either flops"""
+        flopped_nut_straight_flop1 = False
+        flopped_nut_straight_flop2 = False
+        if self.two_card_combis_that_complete_the_straight_on_flop1:
+            if all(card in self.num_list for card in self.two_card_combis_that_complete_the_straight_on_flop1[0]):
+                flopped_nut_straight_flop1 = True
+        if self.two_card_combis_that_complete_the_straight_on_flop2:
+            if all(card in self.num_list for card in self.two_card_combis_that_complete_the_straight_on_flop2[0]):
+                flopped_nut_straight_flop2 = True
+        return flopped_nut_straight_flop1, flopped_nut_straight_flop2
 
     def any_flush_draw(self):
         """Returns True if I have ANY flush draw on the flop"""
