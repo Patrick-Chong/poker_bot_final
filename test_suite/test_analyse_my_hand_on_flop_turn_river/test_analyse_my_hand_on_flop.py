@@ -17,8 +17,8 @@ class TestFlopHelper:
     ])
     @mock.patch('flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
     def test_is_any_board_paired_on_flop(self, mock_detect_turn_nums_and_suit, flop, expected_output):
-        x = FlopHelper([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])
-        actual_output = x.is_any_board_paired_on_flop(flop)
+        x = FlopHelper([10, 10, 10, 10, 10, 10], ['S', 'S', 'S', 'S', 'S', 'S'], flop, flop)
+        actual_output = x.is_any_board_paired_on_flop()
         assert actual_output[0] == expected_output[0]
         assert actual_output[1] == expected_output[1]
 
@@ -34,7 +34,7 @@ class TestFlopHelper:
     ])
     @mock.patch('flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
     def test_made_flush_on_flop(self, mock_detect_turn_nums_and_suit, flop1, flop2, expected_output):
-        x = FlopHelper(flop1, flop2)
+        x = FlopHelper([10, 10, 10, 10, 10, 10], ['S', 'S', 'S', 'S', 'S', 'S'], flop1, flop2)
         actual_output = x.made_flush_on_flop()
         assert actual_output == expected_output
 
@@ -62,7 +62,7 @@ class TestFlopHelper:
     @mock.patch('flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
     @mock.patch('analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop.FlopHelper')
     def test_made_straight_on_flop(self, mock_organise_flop, mock_detect_turn_nums_and_suit, flop, is_flush_completed_on_flop, expected_output):
-        x = FlopHelper(flop, flop)
+        x = FlopHelper([10, 10, 10, 10, 10, 10], ['S', 'S', 'S', 'S', 'S', 'S'], flop, flop)
         x.is_flush_completed_on_flop1 = is_flush_completed_on_flop
         x.is_flush_completed_on_flop2 = is_flush_completed_on_flop
         actual_output = x.made_straight_on_flop()
@@ -81,7 +81,7 @@ class TestFlopHelper:
     ])
     @mock.patch('flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
     def test_flush_draw_on_flop(self, mock_detect_turn_nums_and_suit, flop1, flop2, is_flush_completed_on_flop, is_board_paired_on_flop, expected_output):
-        x = FlopHelper(flop1, flop2)
+        x = FlopHelper([10, 10, 10, 10, 10, 10], ['S', 'S', 'S', 'S', 'S', 'S'], flop1, flop2)
         x.is_flush_completed_on_flop1 = is_flush_completed_on_flop
         x.is_flush_completed_on_flop2 = is_flush_completed_on_flop
         x.is_board_paired_on_flop1 = is_board_paired_on_flop
@@ -89,46 +89,51 @@ class TestFlopHelper:
         actual_output = x.flush_draw_on_flop()
         assert actual_output == expected_output
 
-    @pytest.mark.parametrize('flop1,flop2,nut_flush_draw_nums_on_flop,nut_flush_draw_suit_on_flop,is_board_paired_on_flop,expected_output', [
-        ([[9, 'S'], [7, 'S'], [5, 'C']], [[9, 'S'], [7, 'S'], [5, 'C']], 14, 'S', False, (13, 'S', 13, 'S')),
+    @pytest.mark.parametrize('flop1,flop2,nut_flush_draw_nums_on_flop,nut_flush_draw_suit_on_flop,'
+                             'is_board_paired_on_flop,expected_output', [
+        ([[9, 'S'], [7, 'S'], [5, 'C']], [[9, 'S'], [7, 'S'], [5, 'C']], 14, 'S', False, (13, 13, 12, 12)),
         # Test if second nut flush draw nums is on other board
-        ([[9, 'S'], [7, 'S'], [5, 'C']], [[13, 'S'], [7, 'S'], [5, 'C']], 14, 'S', False, (12, 'S', 12, 'S')),
-        # Test if board is paired - nufflication
-        ([[9, 'S'], [7, 'S'], [5, 'C']], [[13, 'S'], [7, 'S'], [5, 'C']], 14, 'S', True, (None, None, None, None)),
-
+        ([[9, 'S'], [7, 'S'], [5, 'C']], [[13, 'S'], [7, 'S'], [5, 'C']], 14, 'S', False, (12, 12, 11, 11)),
+        # # Test if the second nut flush is on one of the boards (13, 'S') in this case
+        ([[9, 'S'], [7, 'S'], [5, 'C']], [[13, 'S'], [7, 'S'], [5, 'C']], 14, 'S', False, (12, 12, 11, 11)),
+        # # Test if the a few of the nutted flush draws are on both flops
+        ([[9, 'S'], [11, 'S'], [5, 'C']], [[13, 'S'], [12, 'S'], [5, 'C']], 14, 'S', False, (10, 10, 8, 8)),
+        # # Test nullificaiton if board paired
+        ([[9, 'S'], [8, 'S'], [9, 'C']], [[13, 'S'], [7, 'S'], [7, 'C']], 14, 'S', True, (False, False, False, False)),
     ])
-    def test_second_nut_flush_draw(self, flop1, flop2, nut_flush_draw_nums_on_flop, nut_flush_draw_suit_on_flop, is_board_paired_on_flop, expected_output):
-        x = FlopHelper(flop1, flop2)
+    def test_second_nut_flush_draw(self, flop1, flop2, nut_flush_draw_nums_on_flop, nut_flush_draw_suit_on_flop,
+                                   is_board_paired_on_flop, expected_output):
+        x = FlopHelper([10, 10, 10, 10, 10, 10], ['S', 'S', 'S', 'S', 'S', 'S'], flop1, flop2)
         x.is_board_paired_on_flop1 = is_board_paired_on_flop
         x.is_board_paired_on_flop2 = is_board_paired_on_flop
         x.nut_flush_draw_nums_on_flop1 = nut_flush_draw_nums_on_flop
         x.nut_flush_draw_nums_on_flop2 = nut_flush_draw_nums_on_flop
         x.nut_flush_draw_suit_on_flop1 = nut_flush_draw_suit_on_flop
         x.nut_flush_draw_suit_on_flop2 = nut_flush_draw_suit_on_flop
-        actual_output = x.second_nut_flush_draw()
+        actual_output = x.second_and_third_nut_flush_draw()
         assert actual_output == expected_output
 
     @pytest.mark.parametrize('flop1,flop2,expected_output', [
-        # ([[14, 'S'], [9, 'S'], [2, 'C']], [[14, 'S'], [9, 'S'], [2, 'C']], [False, None, []]),
-        # ([[14, 'S'], [13, 'S'], [9, 'C']], [[14, 'S'], [13, 'S'], [9, 'C']], [True, True, [[12, 11, 10]]]),
-        # ([[14, 'S'], [9, 'S'], [5, 'C']], [[14, 'S'], [9, 'S'], [5, 'C']], [True, True, [[8, 7, 6]]]),
-        # ([[10, 'S'], [7, 'S'], [5, 'C']], [[10, 'S'], [7, 'S'], [5, 'C']], [True, True, [[11, 9, 8], [9, 8, 6], [8, 6, 4], [6, 4, 3]]]),
-        # ([[14, 'S'], [11, 'S'], [2, 'C']], [[14, 'S'], [11, 'S'], [2, 'C']], [True, True, [[13, 12, 10]]]),
-        # ([[10, 'S'], [9, 'S'], [2, 'C']], [[10, 'S'], [9, 'S'], [2, 'C']], [True, False, [[12, 11, 8], [13, 12, 11], [11, 8, 7], [8, 7, 6]]]),
-        # ([[13, 'S'], [11, 'S'], [7, 'C']], [[13, 'S'], [11, 'S'], [7, 'C']], [True, False, [[10, 9, 8], [14, 12, 10], [12, 10, 9]]]),
-        # ([[13, 'S'], [4, 'S'], [2, 'C']], [[13, 'S'], [4, 'S'], [2, 'C']], [True, True,  [[3, 1, 0], [5, 3, 1], [6, 5, 3]]]),
-        # ([[14, 'H'], [12, 'H'], [6, 'D']], [[14, 'H'], [12, 'H'], [6, 'D']], [False, False,  []]),  # from running bot; ALREADY COVERED IN AKJQ10_wrap detection
+        ([[14, 'S'], [9, 'S'], [2, 'C']], [[14, 'S'], [9, 'S'], [2, 'C']], [False, None, []]),
+        ([[14, 'S'], [13, 'S'], [9, 'C']], [[14, 'S'], [13, 'S'], [9, 'C']], [True, True, [[12, 11, 10]]]),
+        ([[14, 'S'], [9, 'S'], [5, 'C']], [[14, 'S'], [9, 'S'], [5, 'C']], [True, True, [[8, 7, 6]]]),
+        ([[10, 'S'], [7, 'S'], [5, 'C']], [[10, 'S'], [7, 'S'], [5, 'C']], [True, True, [[11, 9, 8], [9, 8, 6], [8, 6, 4], [6, 4, 3]]]),
+        ([[14, 'S'], [11, 'S'], [2, 'C']], [[14, 'S'], [11, 'S'], [2, 'C']], [True, True, [[13, 12, 10]]]),
+        ([[10, 'S'], [9, 'S'], [2, 'C']], [[10, 'S'], [9, 'S'], [2, 'C']], [True, False, [[12, 11, 8], [13, 12, 11], [11, 8, 7], [8, 7, 6]]]),
+        ([[13, 'S'], [11, 'S'], [7, 'C']], [[13, 'S'], [11, 'S'], [7, 'C']], [True, False, [[10, 9, 8], [14, 12, 10], [12, 10, 9]]]),
+        ([[13, 'S'], [4, 'S'], [2, 'C']], [[13, 'S'], [4, 'S'], [2, 'C']], [True, True,  [[3, 1, 0], [5, 3, 1], [6, 5, 3]]]),
+        ([[14, 'H'], [12, 'H'], [6, 'D']], [[14, 'H'], [12, 'H'], [6, 'D']], [False, False,  []]),  # from running bot; ALREADY COVERED IN AKJQ10_wrap detection
         ([[11, 'H'], [9, 'H'], [6, 'D']], [[11, 'H'], [9, 'H'], [6, 'D']], [True, True, [[13, 12, 10], [12, 10, 8], [10, 8, 7], [8, 7, 5]]]),  # from running bot
     ])
     @mock.patch('analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop.FlopHelper.flush_draw_on_flop')
     @mock.patch('analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop.FlopHelper.made_straight_on_flop')
     @mock.patch('analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop.FlopHelper.made_flush_on_flop')
     @mock.patch('analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop.FlopHelper.is_any_board_paired_on_flop')
-    @mock.patch('analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop.FlopHelper.second_nut_flush_draw', return_value=[None, None, None, None])
+    @mock.patch('analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop.FlopHelper.second_and_third_nut_flush_draw', return_value=[None, None, None, None])
     def test_wrap_draw_on_flop(self, mock_second_nut_flush_draw, mock_is_any_board_paired_on_flop, mock_made_flush_on_flop, mock_made_straight_on_flop,
                                mock_flush_draw_on_flop, flop1, flop2, expected_output):
         with mock.patch('flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
-            x = FlopHelper(flop1, flop2)  # filling flop1 and flop2 with anything as we do not use these
+            x = FlopHelper([10, 10, 10, 10, 10, 10], ['S', 'S', 'S', 'S', 'S', 'S'], flop1, flop2)  # filling flop1 and flop2 with anything as we do not use these
             actual_output = x.wrap_draw_on_flop(flop1)
             for combi in expected_output[2]:
                 if combi not in actual_output[2]:
@@ -146,14 +151,13 @@ class TestFlopHelper:
     @mock.patch('analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop.FlopHelper.flush_draw_on_flop')
     @mock.patch('analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop.FlopHelper.made_straight_on_flop', return_value=[False,False, False, False,False, False])
     @mock.patch('analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop.FlopHelper.made_flush_on_flop', return_value=[False,False, False, False,False, False])
-    @mock.patch('analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop.FlopHelper.is_any_board_paired_on_flop', return_value=[False,False])
-    @mock.patch('analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop.FlopHelper.second_nut_flush_draw', return_value=[None, None, None, None])
+    @mock.patch('analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop.FlopHelper.is_any_board_paired_on_flop', return_value=[False,False, False, False,False, False])
+    @mock.patch('analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop.FlopHelper.second_and_third_nut_flush_draw', return_value=[None, None, None, None])
     def test_straight_draw_on_flop(self, mock_second_nut_flush_draw, mock_is_any_board_paired_on_flop, mock_made_flush_on_flop, mock_made_straight_on_flop,
                                mock_flush_draw_on_flop, flop1, flop2, expected_output):
         with mock.patch('flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
-            x = FlopHelper(flop1, flop2)  # filling flop1 and flop2 with anything as we do not use these
+            x = FlopHelper([10, 10, 10, 10, 10, 10], ['S', 'S', 'S', 'S', 'S', 'S'], flop1, flop2)  # filling flop1 and flop2 with anything as we do not use these
             actual_output = x.straight_draw_on_flop()
-
             assert actual_output == expected_output
 
     @pytest.mark.parametrize('flop1,flop2,expected_output', [
@@ -163,7 +167,7 @@ class TestFlopHelper:
     ])
     def test_is_flop_rainbow(self,flop1, flop2, expected_output):
         with mock.patch('flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
-            x = FlopHelper(flop1, flop2)
+            x = FlopHelper([10, 10, 10, 10, 10, 10], ['S', 'S', 'S', 'S', 'S', 'S'], flop1, flop2)
             actual_output = x.is_flop_rainbow()
             assert actual_output == expected_output
 
@@ -176,13 +180,83 @@ class TestFlopHelper:
     def test_two_card_straight_flush_combis_on_flop_generator(self, flop1, flop2, nut_flush_suit, is_flush_completed_on_flop, expected_output):
 
         with mock.patch('flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
-            x = FlopHelper(flop1, flop2)  # filling flop1 and flop2 with anything as we do not use these
+            x = FlopHelper([10, 10, 10, 10, 10, 10], ['S', 'S', 'S', 'S', 'S', 'S'], flop1, flop2)  # filling flop1 and flop2 with anything as we do not use these
             actual_output = x.two_card_straight_flush_combis_on_flop_generator()
             for combi in actual_output:
                 assert combi in expected_output
             for combi in expected_output:
                 assert combi in actual_output
 
+    @pytest.mark.parametrize('flop1,flop2,two_card_straight_draw_combi_flop,is_flush_draw_on_flop,is_board_paired_on_flop,expected_output', [
+        ([[6, 'D'], [6, 'D'], [6, 'D']], [[6, 'D'], [6, 'D'], [6, 'D']], [], False, False, (True, True)),  # flops are dry
+        ([[6, 'D'], [6, 'D'], [6, 'D']], [[6, 'D'], [6, 'D'], [6, 'D']], [[10, 9]], False, False, (False, False)),  # flops not dry because of straight draw
+        ([[6, 'D'], [6, 'D'], [6, 'D']], [[6, 'D'], [6, 'D'], [6, 'D']], [], True, False, (False, False)),  # flops not dry because of straight draw
+        ([[6, 'D'], [6, 'D'], [6, 'D']], [[6, 'D'], [6, 'D'], [6, 'D']], [], False, True, (False, False)),  # flops not dry because of straight draw
+    ])
+    def test_dry_flop(self, flop1, flop2, two_card_straight_draw_combi_flop,is_flush_draw_on_flop,is_board_paired_on_flop, expected_output):
+
+        with mock.patch('flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
+            x = FlopHelper([10, 10, 10, 10, 10, 10], ['S', 'S', 'S', 'S', 'S', 'S'], flop1, flop2)
+            x.two_card_straight_draw_combi_flop1 = two_card_straight_draw_combi_flop
+            x.two_card_straight_draw_combi_flop2 = two_card_straight_draw_combi_flop
+            x.is_flush_draw_on_flop1 = is_flush_draw_on_flop
+            x.is_flush_draw_on_flop2 = is_flush_draw_on_flop
+            x.is_board_paired_on_flop1 = is_board_paired_on_flop
+            x.is_board_paired_on_flop2 = is_board_paired_on_flop
+            actual_output = x.dry_flop()
+            assert actual_output == expected_output
+
+    @pytest.mark.parametrize('flop1,flop2,is_flush_draw_on_flop,two_card_straight_draw_combi_flop,expected_output', [
+        ([[6, 'D'], [6, 'D'], [6, 'D']], [[6, 'D'], [6, 'D'], [6, 'D']], True, [], (True, True)),  # one toned-flop flush draw only
+        ([[6, 'D'], [6, 'D'], [6, 'D']], [[6, 'D'], [6, 'D'], [6, 'D']], False, [[10, 9]], (True, True)),  # one toned-flop straight draw only
+        ([[6, 'D'], [6, 'D'], [6, 'D']], [[6, 'D'], [6, 'D'], [6, 'D']], True, [[10, 9]], (False, False)),  # two toned flop; flush and striagh draw
+    ])
+    def test_one_toned_flop(self, flop1, flop2, is_flush_draw_on_flop,two_card_straight_draw_combi_flop, expected_output):
+
+        with mock.patch('flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
+            x = FlopHelper([10, 10, 10, 10, 10, 10], ['S', 'S', 'S', 'S', 'S', 'S'], flop1, flop2)
+            x.is_flush_draw_on_flop1 = is_flush_draw_on_flop
+            x.is_flush_draw_on_flop2 = is_flush_draw_on_flop
+            x.two_card_straight_draw_combi_flop1 = two_card_straight_draw_combi_flop
+            x.two_card_straight_draw_combi_flop2 = two_card_straight_draw_combi_flop
+            actual_output = x.one_toned_flop()
+            assert actual_output == expected_output
+
+    @pytest.mark.parametrize('flop1,flop2,is_flush_completed_on_flop,is_straight_completed_on_flop,is_board_paired_on_flop,expected_output', [
+        ([[6, 'D'], [6, 'D'], [6, 'D']], [[6, 'D'], [6, 'D'], [6, 'D']], False, False, False, (True, True)),  # nothing completed on flop
+        ([[6, 'D'], [6, 'D'], [6, 'D']], [[6, 'D'], [6, 'D'], [6, 'D']], True, False, False, (False, False)),  # something completed on flop
+        ([[6, 'D'], [6, 'D'], [6, 'D']], [[6, 'D'], [6, 'D'], [6, 'D']], False, True, True, (False, False)),  # something completed on flop
+    ])
+    def test_nothing_completed(self, flop1, flop2, is_flush_completed_on_flop, is_straight_completed_on_flop, is_board_paired_on_flop, expected_output):
+
+        with mock.patch('flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
+            x = FlopHelper([10, 10, 10, 10, 10, 10], ['S', 'S', 'S', 'S', 'S', 'S'], flop1, flop2)
+            x.is_flush_completed_on_flop1 = is_flush_completed_on_flop
+            x.is_flush_completed_on_flop2 = is_flush_completed_on_flop
+            x.is_straight_completed_on_flop1 = is_straight_completed_on_flop
+            x.is_straight_completed_on_flop2 = is_straight_completed_on_flop
+            x.is_board_paired_on_flop1 = is_board_paired_on_flop
+            x.is_board_paired_on_flop2 = is_board_paired_on_flop
+            actual_output = x.nothing_completed()
+            assert actual_output == expected_output
+
+    # need to finish off the below unit test- I just copied the above unit test, ahven't changed anything except thename
+    @pytest.mark.parametrize('flop1,flop2,num_list,is_flush_completed_on_flop,is_straight_completed_on_flop,is_board_paired_on_flop,expected_output', [
+        ([[11, 'D'], [9, 'C'], [2, 'C']], [[8, 'D'], [7, 'C'], [2, 'C']], [11, 10, 9, 8, 4, 3], False, False, False, True),  # I have the super wrap across both boards
+        ([[11, 'D'], [9, 'C'], [2, 'C']], [[8, 'D'], [7, 'C'], [2, 'C']], [12, 11, 10, 9, 4, 3], False, False, False, True),
+    ])
+    def test_wrap_condition_for_very_connected_board_gen(self, flop1, flop2, num_list, is_flush_completed_on_flop, is_straight_completed_on_flop, is_board_paired_on_flop, expected_output):
+
+        with mock.patch('flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
+            x = FlopHelper(num_list, ['S', 'S', 'S', 'S', 'S', 'S'], flop1, flop2)
+            x.is_flush_completed_on_flop1 = is_flush_completed_on_flop
+            x.is_flush_completed_on_flop2 = is_flush_completed_on_flop
+            x.is_straight_completed_on_flop1 = is_straight_completed_on_flop
+            x.is_straight_completed_on_flop2 = is_straight_completed_on_flop
+            x.is_board_paired_on_flop1 = is_board_paired_on_flop
+            x.is_board_paired_on_flop2 = is_board_paired_on_flop
+            actual_output = x.wrap_condition_for_very_connected_board_gen()
+            assert actual_output == expected_output
 
 
 stack_tracker = {1:356, 2:356, 3:377.10, 4:100, 5:331.40, 6:0}
