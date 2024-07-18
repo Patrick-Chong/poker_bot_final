@@ -43,7 +43,11 @@ class AnalyseTurnDecision:
         #2. If I have top set with nothing completed on one board and nothing is completed on other board.
         OR I was aggressor on flop OR I have something weak on other baord that could turn into something on the river.
 
-        #3. If I have big draws on both boards - see SPR in this vid, I think it is perfect to set up for jam on the river.
+        #3.
+        If I have a set on one board with nothing completed and it is ONE-TONED straight or flush.
+        And I also have a set on other board with straight completed.
+
+        #4. TO BE ADDED: If I have big draws on both boards - see SPR in this vid, I think it is perfect to set up for jam on the river.
         Sometimes, if opp bet on turn, and nuts change on river and I missed, I still pot it, it is enough to get them to fold
         if it is a full pot bet.
         NEED TO SPLIT TURN INTO MADE AND DRAW!!! to code this
@@ -79,6 +83,20 @@ class AnalyseTurnDecision:
             if extra_information['i_bet_on_flop']:
                 return True
             if nothing_completed_turn1:
+                return True
+
+        # 3.
+        flop1_one_toned = True if (AMHOT.is_flush_draw_on_turn1 and not AMHOT.two_card_combi_completing_straight_on_turn1) \
+        or (not AMHOT.is_flush_draw_on_turn1 and AMHOT.two_card_combi_completing_straight_on_turn1) else False
+        flop2_one_toned = True if (AMHOT.is_flush_draw_on_turn2 and not AMHOT.two_card_combi_completing_straight_on_turn2) \
+            or (not AMHOT.is_flush_draw_on_turn2 and AMHOT.two_card_combi_completing_straight_on_turn2) else False
+        if AMHOT.hand_ratings_turn1['set_with_nothing_completed'] and flop1_one_toned:
+            if AMHOT.hand_ratings_turn2['set_with_something_completed']:
+                print('exploit 3 met, heads up in position, three high cards on both turns and it was checked on flop')
+                logger.info('exploit 2 met, heads up in position, three high cards on both turns and it was checked on flop')
+                return True
+        if AMHOT.hand_ratings_turn2['set_with_nothing_completed'] and flop2_one_toned:
+            if AMHOT.hand_ratings_turn1['set_with_something_completed']:
                 return True
 
         return False
@@ -1282,18 +1300,14 @@ class AnalyseMyHandOnTurn:
         self.is_straight_flush_on_turn()
 
         print('##################   Breakdown what I have on turn   ########################:')
-        print(f'my hand rating on turn1 looks like: {self.hand_ratings_turn1}')
-        logger.info(f'my hand rating on turn1 looks like: {self.hand_ratings_turn1}')
-        print(f'my hand rating on turn2 looks like: {self.hand_ratings_turn2}')
-        logger.info(f'my hand rating on turn2 looks like: {self.hand_ratings_turn2}')
+        print(f'hand rating on turn1 looks like: {self.hand_ratings_turn1}')
+        logger.info(f'hand rating on turn1 looks like: {self.hand_ratings_turn1}')
+        print(f'hand rating on turn2 looks like: {self.hand_ratings_turn2}')
+        logger.info(f'hand rating on turn2 looks like: {self.hand_ratings_turn2}')
 
         # Before taking the max value below, convert None -> 0
-        for rating in self.hand_ratings_turn1:
-            if self.hand_ratings_turn1[rating] is None:
-                self.hand_ratings_turn1[rating] = 0
-        for rating in self.hand_ratings_turn2:
-            if self.hand_ratings_turn2[rating] is None:
-                self.hand_ratings_turn2[rating] = 0
+        # Take this note away once I run bot and it doesn't break, I've set the default for all of them
+        # to 0 instead of None
 
         # Add logic here to check both my hand ratings and then return 'BET', 'CALL' or 'FOLD'.
         hand_rating_on_turn1 = max(self.hand_ratings_turn1.values())

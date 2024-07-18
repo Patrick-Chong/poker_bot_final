@@ -862,6 +862,9 @@ class AnalyseFlopDecision:
             return 'BET', first_bettor
         if my_hand_rating_made_on_flop2 == 6.75 and my_hand_rating_made_on_flop1 >= 6:
             return 'BET', first_bettor
+        # both draw 6.75
+        if my_hand_rating_draw_on_flop1 == 6.75 and my_hand_rating_draw_on_flop2 == 6.75:
+            return 'BET', first_bettor
         # made 6.75 + draw >= 6
         if my_hand_rating_made_on_flop1 == 6.75 and my_hand_rating_draw_on_flop2 >= 6:
             return 'BET', first_bettor
@@ -1264,6 +1267,8 @@ class AnalyseMyHandOnFlop(FlopHelper):
 
         10) AKQJ10 wrap with nut flush draw and on other board rainbow board top two pair jacks plus for top two pair.
         (doing 7 + 4, maybe I shouldn't get this in on the flop, and should be 6.5/6 but lets see)
+
+        11) Top set nothing completed one board and nut flush draw on other board.
         """
         flop1_nothing_completed = True if (not self.is_board_paired_on_flop1 and not self.is_flush_completed_on_flop1 and not self.is_straight_completed_on_flop1) else False
         flop2_nothing_completed = True if (not self.is_board_paired_on_flop2 and not self.is_flush_completed_on_flop2 and not self.is_straight_completed_on_flop2) else False
@@ -1275,48 +1280,47 @@ class AnalyseMyHandOnFlop(FlopHelper):
         flop2_weak_made_stuff_or_draw = True if any([self.any_straight_or_wrap_draw_flop2, self.any_flush_draw_flop2,
                                                      self.any_two_pair_flop2, self.any_set_on_a_non_completed_flop2,
                                                      self.over_pair_non_completed_flop2]) else False
+
+        call_bet_or_bet_if_checked_to_me = False
+        bet_get_it_in = False
+
         # 1)
         if self.flopped_top_set_no_made_flush_straight_flop1 and (self.dry_flop1 or self.one_toned_flop1):
             if flop2_weak_made_stuff_or_draw:
-                print('BETTING, both_flop_combination_rating_check condition 1 is MET!! ')
-                return 7, 4, hand_ratings_flop1_draw, hand_ratings_flop2_draw
+                bet_get_it_in = True
             # if I have nothing on other board, play it as a call if someone bet or bet if no one bets.
-            return 6.5, 6, hand_ratings_flop1_draw, hand_ratings_flop2_draw
+            call_bet_or_bet_if_checked_to_me = True
         if self.flopped_top_set_no_made_flush_straight_flop2 and (self.dry_flop2 or self.one_toned_flop2):
             if flop1_weak_made_stuff_or_draw:
-                print('BETTING, both_flop_combination_rating_check condition 1 is MET!! ')
-                return 4, 7, hand_ratings_flop1_draw, hand_ratings_flop2_draw
+                bet_get_it_in = True
 
         # 2)
         if self.flopped_top_two_pair_on_flop1 and self.flop1_nums[0] in (14,13,12):
             if self.dry_flop1 or self.is_flush_draw_on_flop1 and not self.two_card_straight_draw_combi_flop1:
                 if self.any_two_pair_flop2 and self.flop2_nums[0] in self.num_list and not self.two_card_straight_draw_combi_flop2:
-                    print('BETTING, both_flop_combination_rating_check condition 3 is MET!! ')
-                    return 6.5, 6, hand_ratings_flop1_draw, hand_ratings_flop2_draw
+                    call_bet_or_bet_if_checked_to_me = True
         if self.flopped_top_two_pair_on_flop2 and self.flop2_nums[0] in (14,13,12):
             if self.dry_flop2 or self.is_flush_draw_on_flop2 and not self.two_card_straight_draw_combi_flop2:
                 if self.any_two_pair_flop1 and self.flop1_nums[0] in self.num_list and not not self.two_card_straight_draw_combi_flop1:
-                    print('BETTING, both_flop_combination_rating_check condition 2 is MET!! ')
-                    return 6.5, 6, hand_ratings_flop1_draw, hand_ratings_flop2_draw
+                    call_bet_or_bet_if_checked_to_me = True
 
         # 2.5)
         if 14 in self.num_list and 14 in self.flop1_nums and 14 in self.flop2_nums:
             if flop1_nothing_completed and flop2_nothing_completed:
                 if self.flopped_top_two_pair_on_flop1 or self.flopped_top_two_pair_on_flop2:
-                    # MAYBE GET IT IN? - CAN CHANGE LATER
-                    return 6.5, 6, hand_ratings_flop1_draw, hand_ratings_flop2_draw
+                    # GET this in??
+                    call_bet_or_bet_if_checked_to_me = True
 
         # 3)
         flop1_condition = [self.dry_flop1, self.any_flush_draw_flop1, self.flopped_any_set_flop1, self.any_two_pair_flop1]
         flop2_condition = [self.dry_flop2, self.any_flush_draw_flop2, self.flopped_any_set_flop2, self.any_two_pair_flop2]
         if self.wrap_condition_for_very_connected_board:
             if any(flop1_condition) and any(flop2_condition):
-                print('BETTING, both_flop_combination_rating_check condition 3 is MET!! ')
-                return 6.5, 6.5, hand_ratings_flop1_draw, hand_ratings_flop2_draw  # I would get this all in
+                bet_get_it_in = True
 
         # 4)
         if self.same_nut_flush_draw_on_both_flop1_and_flop2:
-            return 6.5, 6, hand_ratings_flop1_draw, hand_ratings_flop2_draw
+            call_bet_or_bet_if_checked_to_me = True
 
         # 5) very connected hands (high cards; flush plus wrap or pairs/sets)
         if self.how_nutted_is_my_flush_flop1 in ('first', 'second', 'third') and self.how_nutted_is_my_flush_flop2 in ('first', 'second', 'third'):
@@ -1331,58 +1335,73 @@ class AnalyseMyHandOnFlop(FlopHelper):
                     flop2_nut_wrap_condition_satisfied = True
             if flop1_nut_wrap_condition_satisfied:
                 if self.flopped_any_set_flop2 or self.any_two_pair_flop2 and self.flop2[0][0] in self.num_list and self.nothing_completed_flop2:
-                    return 7, 7, hand_ratings_flop1_draw, hand_ratings_flop2_draw
+                    bet_get_it_in = True
             if flop2_nut_wrap_condition_satisfied:
                 if self.flopped_any_set_flop1 or self.any_two_pair_flop1 and self.flop1[0][0] in self.num_list and self.nothing_completed_flop1:
-                    return 7, 7, hand_ratings_flop1_draw, hand_ratings_flop2_draw
+                    bet_get_it_in = True
 
         # 6)
         if self.open_or_closed_straight_flop1 == 'C' and self.flopped_nut_straight_flop1:
             if any(card in self.top_two_pair_cards_flop2 for card in self.two_card_combis_that_complete_the_straight_on_flop1[0]):
                 if self.one_toned_flop2:
-                    return True
+                    call_bet_or_bet_if_checked_to_me = True
         if self.open_or_closed_straight_flop2 == 'C' and self.flopped_nut_straight_flop2:
             if any(card in self.top_two_pair_cards_flop1 for card in self.two_card_combis_that_complete_the_straight_on_flop2[0]):
                 if self.one_toned_flop1:
-                    return True
+                    call_bet_or_bet_if_checked_to_me = True
 
         # 7)
         if self.nut_straight_with_AKQJ10_rainbow_flop1 and self.flopped_top_two_pair_on_flop2 and not self.is_flush_completed_on_flop2 and not self.is_board_paired_on_flop2:
             # Just an FYI nut AKQJ10 is rated 6.75, but two pair is not rated
-            return 6.5, 6, hand_ratings_flop1_draw, hand_ratings_flop2_draw
+            call_bet_or_bet_if_checked_to_me = True
         if self.nut_straight_with_AKQJ10_rainbow_flop2 and self.flopped_top_two_pair_on_flop1 and not self.is_flush_completed_on_flop1 and not self.is_board_paired_on_flop1:
             # Just an FYI nut AKQJ10 is rated 6.75, but two pair is not rated
-            return 6, 6.5, hand_ratings_flop1_draw, hand_ratings_flop2_draw
+            call_bet_or_bet_if_checked_to_me = True
 
         # 8)
         if self.open_or_closed_straight_flop1 == 'C' and self.flopped_nut_straight_flop1 and self.nut_wrap_flop2:
             if all(card in self.three_card_wrap_combis_on_flop1[0] for card in self.two_card_combis_that_complete_the_straight_on_flop1[0]):
-                return True
+                call_bet_or_bet_if_checked_to_me = True
         if self.open_or_closed_straight_flop2 == 'C' and self.flopped_nut_straight_flop2 and self.nut_wrap_flop1:
             if all(card in self.three_card_wrap_combis_on_flop2[0] for card in self.two_card_combis_that_complete_the_straight_on_flop2[0]):
-                return True
+                call_bet_or_bet_if_checked_to_me = True
 
         # 9)
         if self.nut_house_on_flop1:
             if flop2_nothing_completed:
-                return 6, 6.5, hand_ratings_flop1_draw, hand_ratings_flop2_draw
+                call_bet_or_bet_if_checked_to_me = True
             if flop2_weak_made_stuff_or_draw:
-                return 6, 6.5, hand_ratings_flop1_draw, hand_ratings_flop2_draw
+                call_bet_or_bet_if_checked_to_me = True
         if self.nut_house_on_flop2:
             if flop1_nothing_completed:
-                return 6, 6.5, hand_ratings_flop1_draw, hand_ratings_flop2_draw
+                call_bet_or_bet_if_checked_to_me = True
             if flop1_weak_made_stuff_or_draw:
-                return 6, 6.5, hand_ratings_flop1_draw, hand_ratings_flop2_draw
+                call_bet_or_bet_if_checked_to_me = True
 
         # 10)
         if self.AKQJ10_wrap_with_flush_redraw_flop1 and self.flopped_nut_flush_draw_flop1:
             if self.flopped_top_two_pair_on_flop2 and all(card in [14, 13, 12, 11] for card in self.top_two_pair_cards_flop2):
                 # I believe get it in.
-                return 7, 4, hand_ratings_flop1_draw, hand_ratings_flop2_draw
+                bet_get_it_in = True
         if self.AKQJ10_wrap_with_flush_redraw_flop2 and self.flopped_nut_flush_draw_flop2:
             if self.flopped_top_two_pair_on_flop1 and all(card in [14, 13, 12, 11] for card in self.top_two_pair_cards_flop1):
                 # I believe get it in.
-                return 4, 7, hand_ratings_flop1_draw, hand_ratings_flop2_draw
+                bet_get_it_in = True
+
+        # 11)
+        if self.flopped_top_set_no_made_flush_straight_flop1 and self.flopped_nut_flush_draw_flop2:
+            bet_get_it_in = True
+        if self.flopped_top_set_no_made_flush_straight_flop2 and self.flopped_nut_flush_draw_flop1:
+            bet_get_it_in = True
+
+        if bet_get_it_in:
+            print('A scenario in both_hands was met and we are BET/GETTING IT IN')
+            logger.info('A scenario in both_hands was met and we are BET/GETTING IT IN')
+            return 7, 4, hand_ratings_flop1_draw, hand_ratings_flop2_draw
+        elif call_bet_or_bet_if_checked_to_me:
+            print('A scenario in both_hands was met and we are BET/CALLING')
+            logger.info('A scenario in both_hands was met and we are BET/CALLING')
+            return 6, 6.5, hand_ratings_flop1_draw, hand_ratings_flop2_draw
 
         return hand_ratings_flop1_made, hand_ratings_flop2_made, hand_ratings_flop1_draw, hand_ratings_flop2_draw
 
@@ -1606,14 +1625,10 @@ class AnalyseMyHandOnFlop(FlopHelper):
         max_hand_ratings_flop1_draw = max([hand_rating for hand_rating in hand_ratings_flop1_draw if hand_ratings_flop1_draw[hand_rating]] + [0])
         max_hand_ratings_flop2_draw = max([hand_rating for hand_rating in hand_ratings_flop2_draw if hand_ratings_flop2_draw[hand_rating]] + [0])
 
-        print(f'max_hand_ratings_flop1_made is: {max_hand_ratings_flop1_made} and max_hand_ratings_flop1_made is: {max_hand_ratings_flop1_made}')
-        logger.info(f'max_hand_ratings_flop1_made is: {max_hand_ratings_flop1_made} and max_hand_ratings_flop1_made is: {max_hand_ratings_flop1_made}')
-        print(f'max_hand_ratings_flop2_made is: {max_hand_ratings_flop2_made} and max_hand_ratings_flop2_made is: {max_hand_ratings_flop2_made}')
-        logger.info(f'max_hand_ratings_flop2_made is: {max_hand_ratings_flop2_made} and max_hand_ratings_flop2_made is: {max_hand_ratings_flop2_made}')
-        print(f'max_hand_ratings_flop1_draw is: {max_hand_ratings_flop1_draw} and max_hand_ratings_flop1_draw is: {max_hand_ratings_flop1_draw}')
-        logger.info(f'max_hand_ratings_flop1_draw is: {max_hand_ratings_flop1_draw} and max_hand_ratings_flop1_draw is: {max_hand_ratings_flop1_draw}')
-        print(f'max_hand_ratings_flop2_draw is: {max_hand_ratings_flop2_draw} and max_hand_ratings_flop2_draw is: {max_hand_ratings_flop2_draw}')
-        logger.info(f'max_hand_ratings_flop2_draw is: {max_hand_ratings_flop2_draw} and max_hand_ratings_flop2_draw is: {max_hand_ratings_flop2_draw}')
+        print(f'max_hand_ratings_flop1_made is: {max_hand_ratings_flop1_made} and max_hand_ratings_flop2_made is: {max_hand_ratings_flop2_made}')
+        logger.info(f'max_hand_ratings_flop1_made is: {max_hand_ratings_flop1_made} and max_hand_ratings_flop1_made is: {max_hand_ratings_flop2_made}')
+        print(f'max_hand_ratings_flop1_draw is: {max_hand_ratings_flop1_draw} and max_hand_ratings_flop2_draw is: {max_hand_ratings_flop2_draw}')
+        logger.info(f'max_hand_ratings_flop1_draw is: {max_hand_ratings_flop1_draw} and max_hand_ratings_flop1_draw is: {max_hand_ratings_flop2_draw}')
 
         """
         BELOW COMMENTS ARE MY THOUGHTS ON HOW TO DEAL WITH 3-BETS (I'll assume they will go all-in in this case), 
