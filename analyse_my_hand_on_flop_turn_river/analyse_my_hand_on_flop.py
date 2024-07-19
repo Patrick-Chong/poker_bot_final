@@ -1610,8 +1610,8 @@ class AnalyseMyHandOnFlop(FlopHelper):
         }
 
         if not any([hand for hand in what_I_hit_on_flop_for_logger_only]):
-            print('I hit nothing on flop')
-            logger.info('I hit nothing on flop')
+            print('I hit nothing on flop from main equity hand rating')
+            logger.info('I hit nothing on flop from main equity hand rating')
         else:
             for hand in what_I_hit_on_flop_for_logger_only:
                 if what_I_hit_on_flop_for_logger_only[hand]:

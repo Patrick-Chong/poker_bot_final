@@ -150,8 +150,8 @@ def run_this_on_the_turn_app_dot_py(extra_information, my_hand_rating_on_turn1, 
 
     ATD = AnalyseTurnDecision(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind)
 
-    action_on_turn, first_bettor = ATD.analyse_action_on_turn(my_hand_rating_on_turn1, my_hand_rating_on_turn2, extra_information,
-                                                              AMHOT, turn1, turn2)
+    action_on_turn, first_bettor = ATD.analyse_action_on_turn(my_hand_rating_on_turn1, my_hand_rating_on_turn2,
+                                                              extra_information, AMHOT, turn1, turn2)
     if action_on_turn == 'CALL':
         if exploit_on_turn:
             print('BETTING because exploit_on_turn says so')
@@ -251,7 +251,7 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information,
         turn1, turn2, misdetected_board = TT.organise_turn()
         if not misdetected_board:
             AMHOT = AnalyseMyHandOnTurn(num_list, suit_list, turn1, turn2)
-            my_hand_rating_made_on_board1, my_hand_rating_made_on_board2 = AMHOT.my_hand_ratings_on_both_turns()  # holds the maximum hand_rating on turn1 and turn2
+            my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2 = AMHOT.my_hand_ratings_on_both_turns()  # holds the maximum hand_rating on turn1 and turn2
             flop_turn_river_cards_board_1, flop_turn_river_cards_board_2 = turn1, turn2
             print(f'turn1 looks like: {flop_turn_river_cards_board_1} and turn2 looks like: {flop_turn_river_cards_board_2}')
             logger.info(f'turn1 looks like: {flop_turn_river_cards_board_1} and turn2 looks like: {flop_turn_river_cards_board_2}')
