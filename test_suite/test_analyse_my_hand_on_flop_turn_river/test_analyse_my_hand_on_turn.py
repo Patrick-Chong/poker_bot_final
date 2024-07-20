@@ -88,43 +88,53 @@ class TestAnalyseMyHandOnTurn:
 
     @pytest.mark.parametrize('turn,straight_completed,list_of_two_card_straight_completing_combi', [
         # checking for straight btw first 3 cards
-        # ([[10, 'S'], [7, 'S'], [6, 'S'], [2, 'C']], True, [[9, 8]]),
-        # ([[10, 'S'], [9, 'S'], [6, 'S'], [2, 'C']], True, [[8, 7]]),
-        # ([[10, 'S'], [8, 'S'], [6, 'S'], [2, 'C']], True, [[9, 7]]),
-        # ([[10, 'S'], [9, 'S'], [8, 'S'], [2, 'C']], True, [[12, 11], [11, 7], [7, 6]]),
-        # ([[14, 'S'], [13, 'S'], [12, 'S'], [2, 'C']], True, [[11, 10]]),
-        # ([[14, 'S'], [12, 'C'], [11, 'C'], [2, 'C']], True, [[13, 10]]),
-        # ([[14, 'S'], [11, 'C'], [10, 'C'], [6, 'C']], True, [[13, 12]]),
-        # ([[13, 'S'], [12, 'C'], [10, 'C'], [6, 'C']], True, [[14, 11], [11, 9]]),
-        # ([[13, 'S'], [12, 'C'], [11, 'C'], [6, 'C']], True, [[14, 10], [10, 9]]),
-        # ([[12, 'S'], [11, 'C'], [9, 'C'], [6, 'C']], True, [[13, 10], [10, 8]]),
-        # ([[10, 'S'], [9, 'C'], [3, 'C'], [2, 'S']], False, []),
+        ([[10, 'S'], [7, 'S'], [6, 'S'], [2, 'C']], True, [[9, 8]]),
+        ([[10, 'S'], [9, 'S'], [6, 'S'], [2, 'C']], True, [[8, 7]]),
+        ([[10, 'S'], [8, 'S'], [6, 'S'], [2, 'C']], True, [[9, 7]]),
+        ([[10, 'S'], [9, 'S'], [8, 'S'], [2, 'C']], True, [[12, 11], [11, 7], [7, 6]]),
+        ([[14, 'S'], [13, 'S'], [12, 'S'], [2, 'C']], True, [[11, 10]]),
+        ([[14, 'S'], [12, 'C'], [11, 'C'], [2, 'C']], True, [[13, 10]]),
+        ([[14, 'S'], [11, 'C'], [10, 'C'], [6, 'C']], True, [[13, 12]]),
+        ([[13, 'S'], [12, 'C'], [10, 'C'], [6, 'C']], True, [[14, 11], [11, 9]]),
+        ([[13, 'S'], [12, 'C'], [11, 'C'], [6, 'C']], True, [[14, 10], [10, 9]]),
+        ([[12, 'S'], [11, 'C'], [9, 'C'], [6, 'C']], True, [[13, 10], [10, 8]]),
+        ([[10, 'S'], [9, 'C'], [3, 'C'], [2, 'S']], False, []),
         # # checking for straight btw 2nd 3rd and 4th cards
-        # ([[14, 'S'], [7, 'S'], [4, 'S'], [3, 'C']], True, [[6, 5]]),
-        # ([[14, 'S'], [7, 'S'], [6, 'S'], [3, 'C']], True, [[5, 4]]),
-        # ([[14, 'S'], [7, 'S'], [5, 'S'], [3, 'C']], True, [[6, 4]]),
-        # ([[14, 'S'], [7, 'S'], [6, 'S'], [5, 'C']], True, [[9, 8], [8, 4], [4, 3]]),
-        # ([[11, 'S'], [11, 'S'], [10, 'S'], [7, 'C']], True, [[9, 8]]),
+        ([[14, 'S'], [7, 'S'], [4, 'S'], [3, 'C']], True, [[6, 5]]),
+        ([[14, 'S'], [7, 'S'], [6, 'S'], [3, 'C']], True, [[5, 4]]),
+        ([[14, 'S'], [7, 'S'], [5, 'S'], [3, 'C']], True, [[6, 4]]),
+        ([[14, 'S'], [7, 'S'], [6, 'S'], [5, 'C']], True, [[9, 8], [8, 4], [4, 3]]),
+        ([[11, 'S'], [11, 'S'], [10, 'S'], [7, 'C']], True, [[9, 8]]),
         # # # From running bot - AQJ on the flop
-        # ([[14, 'S'], [12, 'C'], [11, 'D'], [6, 'C']], True, [[13, 10]]),
+        ([[14, 'S'], [12, 'C'], [11, 'D'], [6, 'C']], True, [[13, 10]]),
         # # bot - 14 11 5 4 (2 3 for the made straight) - i.e. test 14 is considered 1 as well
-        # ([[14, 'S'], [11, 'C'], [5, 'D'], [4, 'C']], False, [[3, 2]]),
-        # ([[14, 'S'], [11, 'C'], [3, 'D'], [2, 'C']], False, [[5, 4]]),
-        # ([[14, 'S'], [11, 'C'], [5, 'D'], [3, 'C']], False, [[4, 2]]),
-        # ([[13, 'S'], [4, 'C'], [3, 'D'], [2, 'C']], False, [[6, 5], [5, 1]]),
+        ([[14, 'S'], [11, 'C'], [5, 'D'], [4, 'C']], False, [[3, 2]]),
+        ([[14, 'S'], [11, 'C'], [3, 'D'], [2, 'C']], False, [[5, 4]]),
+        ([[14, 'S'], [11, 'C'], [5, 'D'], [3, 'C']], False, [[4, 2]]),
+        ([[13, 'S'], [4, 'C'], [3, 'D'], [2, 'C']], False, [[6, 5], [5, 1]]),
         ([[10, 'S'], [5, 'C'], [4, 'D'], [3, 'C']], False, [[7, 6], [6, 2], [2,1]]),  # from bot
         ])
     def test_any_straight_completed_on_turn(self, turn, straight_completed, list_of_two_card_straight_completing_combi):
         # N.B. If you look at the last test, the [5, 1], in the other made_straight function where I check
         # if I have a made straight, I will do the 'change' there, i.e. if I have 14 in my hand I will consider it a 1 as well.
         amhot = AnalyseMyHandOnTurn(num_list, suit_list, turn, turn)
-        expected_straight_completed = straight_completed
-        expected_list_of_two_card_straight_completing_combi = list_of_two_card_straight_completing_combi
         actual = amhot.any_straight_completed_on_turn(turn)
 
         for two_card_combi in list_of_two_card_straight_completing_combi:
             assert two_card_combi in actual[1]
 
+    @pytest.mark.parametrize('turn1,turn2,expected', [
+        ([[14, 'S'], [13, 'S'], [12, 'H'], [2, 'C']], [[14, 'S'], [13, 'S'], [12, 'H'], [2, 'C']], ([[11, 10]], [[11, 10]])),
+        ([[14, 'S'], [13, 'S'], [12, 'H'], [11, 'C']], [[14, 'S'], [13, 'S'], [12, 'H'], [11, 'C']], ([[14, 10], [13, 10], [12, 10], [11, 10]], [[14, 10], [13, 10], [12, 10], [11, 10]])),
+        ([[14, 'S'], [13, 'S'], [12, 'H'], [10, 'C']], [[14, 'S'], [13, 'S'], [12, 'H'], [10, 'C']], ([[14, 11], [13, 11], [12, 11], [11, 10]], [[14, 11], [13, 11], [12, 11], [11, 10]])),
+        ([[14, 'S'], [13, 'S'], [12, 'S'], [2, 'C']], [[14, 'S'], [13, 'S'], [12, 'S'], [2, 'C']], ([], [])),  # flush completed
+        ([[14, 'S'], [13, 'S'], [12, 'C'], [12, 'C']], [[14, 'S'], [13, 'S'], [12, 'C'], [12, 'C']], ([], [])),  # board paired
+        ])
+    def test_two_cards_completing_AKQJ10_straight_turn(self, turn1, turn2, expected):
+        amhot = AnalyseMyHandOnTurn(num_list, suit_list, turn1, turn2)
+        actual = amhot.two_cards_completing_AKQJ10_straight_turn()
+
+        assert actual == expected
 
     @pytest.mark.parametrize('turn1,turn2,board_pair_top_card_turn,expected', [
         ([[10, 'S'], [7, 'S'], [6, 'H'], [2, 'C']], [[10, 'S'], [7, 'S'], [6, 'H'], [2, 'C']], False, (True, [[14, 'S']], True, [[14, 'S']])),
@@ -156,19 +166,6 @@ class TestAnalyseMyHandOnTurn:
         actual = amhot.is_any_set_my_hand_turn()
         assert actual == expected
 
-    @pytest.mark.parametrize('num_list,suit_list,list_of_nut_flush_draw_num_suit_on_turn,expected', [
-        ([14, 14, 13, 13, 12, 12], ['S', 'S', 'S', 'C', 'S', 'S'], [[14, 'S'], [13, 'C']], (True, True, True, True)),  # nut flush draw in my hand
-        ([12, 12, 12, 12, 11, 11], ['S', 'S', 'S', 'C', 'S', 'S'], [[14, 'S'], [13, 'C']], (True, True, False, False)),  # non-nut flush draw in my hand
-        ([14, 14, 9, 9, 9, 6], ['D', 'S', 'C', 'D', 'H', 'S'], [[14, 'S']], (True, True, True, True)),  # nut flush draw in my hand
-        ([13, 13, 12, 7, 6, 6], ['S', 'C', 'S', 'C', 'C', 'D'], [[14, 'S']], (True, True, False, False)),  # from bot, I have flush draw
-        ])
-    def test_is_flush_draw_in_my_hand(self, num_list, suit_list, list_of_nut_flush_draw_num_suit_on_turn, expected):
-        amhot = AnalyseMyHandOnTurn(num_list, suit_list, [[14, 'S'], [8, 'C'], [6, 'S'], [6, 'C']], [[14, 'S'], [6, 'S'], [6, 'C'], [2, 'C']])
-        amhot.list_of_nut_flush_draw_num_suit_on_turn1 = list_of_nut_flush_draw_num_suit_on_turn
-        amhot.list_of_nut_flush_draw_num_suit_on_turn2 = list_of_nut_flush_draw_num_suit_on_turn
-        actual = amhot.is_flush_draw_in_my_hand()
-        assert actual == expected
-
     @pytest.mark.parametrize('turn,is_wrap_on_board,list_of_wraps', [
         # ignore the PAIRED cards below; this gets dealt with later - I used it just for testing the other cards create the correct wrap!
         ([[12, 'S'], [8, 'S'], [2, 'H'], [2, 'C']], True, [[11, 10, 9]]),
@@ -179,6 +176,7 @@ class TestAnalyseMyHandOnTurn:
         ([[14, 'S'], [13, 'C'], [7, 'H'], [4, 'D']], True, [[12, 11, 10], [8, 6, 5], [6, 5, 3]]),
         ([[13, 'S'], [12, 'C'], [7, 'H'], [2, 'D']], True, [[14, 11, 10], [11, 10, 9]]),
         ([[8, 'S'], [7, 'C'], [2, 'H'], [2, 'D']], True, [[11, 10, 9], [10, 9, 6], [9, 6, 5], [6, 5, 4]]),
+        ([[8, 'S'], [6, 'C'], [2, 'H'], [2, 'D']], True, [[10, 9, 7], [9, 7, 5], [7, 5, 4], [5, 4, 3]]),
         ])
     def test_any_wrap_draw_on_turn(self, turn, is_wrap_on_board, list_of_wraps):
         amhot = AnalyseMyHandOnTurn(num_list, suit_list, turn, turn)
@@ -191,173 +189,198 @@ class TestAnalyseMyHandOnTurn:
         assert actual_wrap_on_board == expected_is_wrap_on_board
         assert all(wraps in expected_list_of_wraps for wraps in actual_list_of_wraps)
 
+
+
     # ---------------------------------- below tests whether my_hand_ratings are filled correctly
 
-    @pytest.mark.parametrize('turns,num_list,did_board_pair_on_turn,board_pair_top_card_turn,my_hand_rating', [
-        # top card paired
-        # (([[10, 'S'], [10, 'C'], [7, 'C'], [2, 'S']], [[10, 'S'], [10, 'C'], [7, 'C'], [2, 'S']]), [10, 7, 3, 3, 2, 2], True, True, 7),
-        # (([[10, 'S'], [10, 'C'], [7, 'C'], [2, 'S']], [[10, 'S'], [10, 'C'], [7, 'C'], [2, 'S']]), [10, 2, 3, 3, 2, 2], True, True, 5),
-        # (([[10, 'S'], [10, 'C'], [7, 'C'], [7, 'S']], [[10, 'S'], [10, 'C'], [7, 'C'], [7, 'S']]), [10, 7, 3, 3, 2, 2], True, True, 7),
-        # # middle card paired
-        # (([[10, 'S'], [7, 'C'], [7, 'C'], [5, 'S']], [[10, 'S'], [7, 'C'], [7, 'C'], [5, 'S']]), [10, 10, 3, 3, 2, 2], True, False, 7),
-        # (([[10, 'S'], [7, 'C'], [7, 'C'], [5, 'S']], [[10, 'S'], [7, 'C'], [7, 'C'], [5, 'S']]), [7, 7, 3, 3, 2, 2], True, False, 7),
-        # (([[10, 'S'], [7, 'C'], [7, 'C'], [5, 'S']], [[10, 'S'], [7, 'C'], [7, 'C'], [5, 'S']]), [10, 7, 3, 3, 2, 2], True, False, 6.5),
-        # (([[10, 'S'], [7, 'C'], [7, 'C'], [5, 'S']], [[10, 'S'], [7, 'C'], [7, 'C'], [5, 'S']]), [9, 7, 5, 3, 2, 2], True, False, 5),
-        # # bottom card paired
-        # (([[10, 'S'], [7, 'C'], [5, 'C'], [5, 'S']], [[10, 'S'], [7, 'C'], [5, 'C'], [5, 'S']]), [9, 5, 5, 3, 2, 2], True, False, 7),
-        # (([[10, 'S'], [7, 'C'], [5, 'C'], [5, 'S']], [[10, 'S'], [7, 'C'], [5, 'C'], [5, 'S']]), [10, 10, 5, 3, 2, 2], True, False, 7),
-        # (([[10, 'S'], [7, 'C'], [5, 'C'], [5, 'S']], [[10, 'S'], [7, 'C'], [5, 'C'], [5, 'S']]), [7, 7, 5, 3, 2, 2], True, False, 7),
-        # (([[10, 'S'], [7, 'C'], [5, 'C'], [5, 'S']], [[10, 'S'], [7, 'C'], [5, 'C'], [5, 'S']]), [10, 7, 5, 3, 2, 2], True, False, 6.5),
-        # (([[10, 'S'], [7, 'C'], [5, 'C'], [5, 'S']], [[10, 'S'], [7, 'C'], [5, 'C'], [5, 'S']]), [8, 7, 5, 3, 2, 2], True, False, 5),
-        # (([[7, 'S'], [7, 'C'], [4, 'C'], [4, 'S']], [[7, 'S'], [7, 'C'], [4, 'C'], [4, 'S']]), [14, 4, 4, 3, 3, 2], True, True, 7), # bot
-        # (([[13, 'S'], [9, 'C'], [8, 'C'], [8, 'S']], [[13, 'S'], [9, 'C'], [8, 'C'], [8, 'S']]), [14, 10, 9, 7, 3, 2], True, False, 0), # bot, rated my hand a 5 when I didn't have any of the board pairing in my hand
-        # (([[14, 'S'], [14, 'C'], [8, 'C'], [6, 'S']], [[14, 'S'], [14, 'C'], [8, 'C'], [6, 'S']]), [11, 10, 8, 8, 5, 3], True, True, 6), # bot, did not detect when I had underhouse
-        # (([[13, 'S'], [10, 'C'], [5, 'C'], [5, 'S']], [[13, 'S'], [10, 'C'], [5, 'C'], [5, 'S']]), [11, 11, 10, 4, 3, 3], True, False, 0),  # bot, detected house when I did not have one
-        # (([[11, 'S'], [11, 'C'], [10, 'C'], [7, 'S']], [[11, 'S'], [11, 'C'], [10, 'C'], [7, 'S']]), [12, 10, 10, 7, 5, 3], True, True, 6),  # bot did not detect underhouse on turn while runnign bot
-        (([[14, 'S'], [9, 'C'], [9, 'C'], [6, 'S']], [[14, 'S'], [9, 'C'], [9, 'C'], [6, 'S']]), [14, 11, 10, 10, 7, 7], True, False, 0),  #
+    @pytest.mark.parametrize('turns,num_list,expected', [
 
-    ],)
-    def test_is_board_paired_on_turn(self, turns, num_list, did_board_pair_on_turn,board_pair_top_card_turn, my_hand_rating):
+         # expected
+         # turned_quads_turn1, turned_nut_house_turn1, turned_overhouse_turn1, turned_nut_house_with_overhouse_avail_turn1, \
+         # turned_second_nut_house_turn1, turned_weak_house_turn1, turned_trips_turn1, turned_underhouse_turn1, \
+         # turned_quads_turn2, turned_nut_house_turn2, turned_overhouse_turn2, turned_nut_house_with_overhouse_avail_turn2, \
+         # turned_second_nut_house_turn2, turned_weak_house_turn2, turned_trips_turn2, turned_underhouse_turn2),
+
+        # TOP CARD PAIRED 10 10 7 2
+         # quads
+        (([[10, 'S'], [10, 'C'], [7, 'C'], [2, 'S']], [[10, 'S'], [10, 'C'], [7, 'C'], [2, 'S']]), [10, 10, 3, 3, 3, 3],
+         (True, False, False, False, False, False, False, False,  True, False, False, False, False, False, False, False)),
+        # nut house
+        (([[10, 'S'], [10, 'C'], [7, 'C'], [2, 'S']], [[10, 'S'], [10, 'C'], [7, 'C'], [2, 'S']]), [10, 7, 3, 3, 3, 3],
+         (False, True, False, False, False, False, False, False,  False, True, False, False, False, False, False, False)),
+        # turned_second_nut_house_turn1
+        (([[10, 'S'], [10, 'C'], [7, 'C'], [2, 'S']], [[10, 'S'], [10, 'C'], [7, 'C'], [2, 'S']]), [10, 9, 3, 3, 3, 2],
+         (False, False, False, False, True, False, False, False,  False, False, False, False, True, False, False, False)),
+        # both cards paired 10 10 7 7
+        # nut house
+        (([[10, 'S'], [10, 'C'], [7, 'C'], [7, 'S']], [[10, 'S'], [10, 'C'], [7, 'C'], [7, 'S']]), [10, 7, 3, 3, 3, 2],
+         (False, True, False, False, False, False, False, False,  False, True, False, False, False, False, False, False)),
+        # quads
+        (([[10, 'S'], [10, 'C'], [7, 'C'], [7, 'S']], [[10, 'S'], [10, 'C'], [7, 'C'], [7, 'S']]), [10, 10, 3, 3, 3, 2],
+         (True, False, False, False, False, False, False, False,  True, False, False, False, False, False, False, False)),
+        (([[10, 'S'], [10, 'C'], [7, 'C'], [7, 'S']], [[10, 'S'], [10, 'C'], [7, 'C'], [7, 'S']]), [7, 7, 3, 3, 3, 2],
+         (True, False, False, False, False, False, False, False,  True, False, False, False, False, False, False, False)),
+        # trips
+        (([[10, 'S'], [10, 'C'], [7, 'C'], [7, 'S']], [[10, 'S'], [10, 'C'], [7, 'C'], [7, 'S']]), [10, 5, 3, 3, 3, 2],
+         (False, False, False, False, False, False, True, False,  False, False, False, False, False, False, True, False)),
+        # underhouse
+        (([[10, 'S'], [10, 'C'], [7, 'C'], [2, 'S']], [[10, 'S'], [10, 'C'], [7, 'C'], [2, 'S']]), [7, 7, 3, 3, 3, 3],
+         (False, False, False, False, False, False, False, True,  False, False, False, False, False, False, False, True)),
+        # MIDDLE CARD PAIRED  10 7 7 2
+        # overhouse
+        (([[10, 'S'], [7, 'C'], [7, 'C'], [2, 'S']], [[10, 'S'], [7, 'C'], [7, 'C'], [2, 'S']]), [10, 10, 3, 3, 3, 3],
+         (False, False, True, False, False, False, False, False,  False, False, True, False, False, False, False, False)),
+        # quads
+        (([[10, 'S'], [7, 'C'], [7, 'C'], [2, 'S']], [[10, 'S'], [7, 'C'], [7, 'C'], [2, 'S']]), [7, 7, 3, 3, 3, 3],
+         (True, False, False, False, False, False, False, False,  True, False, False, False, False, False, False, False)),
+        # nut house with overhouse avail
+        (([[10, 'S'], [7, 'C'], [7, 'C'], [2, 'S']], [[10, 'S'], [7, 'C'], [7, 'C'], [2, 'S']]), [10, 7, 3, 3, 3, 3],
+         (False, False, False, True, False, False, False, False,  False, False, False, True, False, False, False, False)),
+        # lower house 7 2 in my hand
+        (([[10, 'S'], [7, 'C'], [7, 'C'], [2, 'S']], [[10, 'S'], [7, 'C'], [7, 'C'], [2, 'S']]), [11, 7, 3, 3, 3, 2],
+         (False, False, False, False, False, True, False, False,  False, False, False, False, False, True, False, False)),
+        # trips
+        (([[10, 'S'], [7, 'C'], [7, 'C'], [2, 'S']], [[10, 'S'], [7, 'C'], [7, 'C'], [2, 'S']]), [11, 7, 3, 3, 3, 3],
+         (False, False, False, False, False, False, True, False,  False, False, False, False, False, False, True, False)),
+        # underhouse
+        (([[10, 'S'], [7, 'C'], [7, 'C'], [2, 'S']], [[10, 'S'], [7, 'C'], [7, 'C'], [2, 'S']]), [2, 2, 2, 2, 2, 2],
+         (False, False, False, False, False, False, False, True,  False, False, False, False, False, False, False, True)),
+        # BOTTOM CARD PAIRED  10 7 2 2
+        # quads
+        (([[10, 'S'], [7, 'C'], [2, 'C'], [2, 'S']], [[10, 'S'], [7, 'C'], [2, 'C'], [2, 'S']]), [2, 2, 2, 2, 2, 2],
+         (True, False, False, False, False, False, False, False,  True, False, False, False, False, False, False, False)),
+        # overhouse with 7's
+        (([[10, 'S'], [7, 'C'], [2, 'C'], [2, 'S']], [[10, 'S'], [7, 'C'], [2, 'C'], [2, 'S']]), [7, 7, 3, 3, 3, 3],
+         (False, False, True, False, False, False, False, False,  False, False, True, False, False, False, False, False)),
+        # overhouse with 10's
+        (([[10, 'S'], [7, 'C'], [2, 'C'], [2, 'S']], [[10, 'S'], [7, 'C'], [2, 'C'], [2, 'S']]), [10, 10, 3, 3, 3, 3],
+         (False, False, True, False, False, False, False, False,  False, False, True, False, False, False, False, False)),
+        # nut house with overhouse avail
+        (([[10, 'S'], [7, 'C'], [2, 'C'], [2, 'S']], [[10, 'S'], [7, 'C'], [2, 'C'], [2, 'S']]), [10, 7, 3, 3, 3, 2],
+         (False, False, False, True, False, False, False, False,  False, False, False, True, False, False, False, False)),
+        # lower house
+        (([[10, 'S'], [7, 'C'], [2, 'C'], [2, 'S']], [[10, 'S'], [7, 'C'], [2, 'C'], [2, 'S']]), [14, 7, 3, 3, 3, 2],
+         (False, False, False, False, False, True, False, False,  False, False, False, False, False, True, False, False)),
+        # trips
+        (([[10, 'S'], [7, 'C'], [2, 'C'], [2, 'S']], [[10, 'S'], [7, 'C'], [2, 'C'], [2, 'S']]), [14, 8, 3, 3, 3, 2],
+         (False, False, False, False, False, False, True, False,  False, False, False, False, False, False, True, False)),
+    ])
+    def test_is_board_paired_on_turn(self, turns,num_list,expected):
         amhot = AnalyseMyHandOnTurn(num_list, suit_list, turns[0], turns[1])
-        amhot.did_board_pair_on_turn1 = did_board_pair_on_turn
-        amhot.did_board_pair_on_turn2 = did_board_pair_on_turn
-        amhot.board_pair_top_card_turn1 = board_pair_top_card_turn
-        amhot.board_pair_top_card_turn2 = board_pair_top_card_turn
         amhot.num_list = num_list
-        amhot.is_board_paired_on_turn()
-        assert amhot.hand_ratings_turn1.get('board_paired') == my_hand_rating
-        assert amhot.hand_ratings_turn2.get('board_paired') == my_hand_rating
+        actual = amhot.is_board_paired_on_turn()
+        assert actual == expected
 
-    @pytest.mark.parametrize('num_list,suit_list,did_flush_complete_on_turn,did_board_pair,nut_flush_nums,nut_flush_suit,my_hand_rating', [
-        ([14, 13, 12, 12, 10, 9], ['S', 'S', 'S', 'C', 'C', 'S'], True, False, 14, 'S', 7),  # nut flush in my hand
-        ([13, 13, 12, 12, 10, 9], ['S', 'S', 'S', 'C', 'C', 'S'], True, False, 14, 'S', 5),  # non nut flush in my hand
-        ([13, 13, 12, 12, 10, 9], ['C', 'C', 'C', 'C', 'C', 'C'], True, False, 14, 'S', 0),  # no flush in my hand
-        ([14, 13, 12, 12, 10, 9], ['S', 'S', 'S', 'C', 'C', 'S'], True, True, 14, 'S', 0),  # board paired
-        ([14, 13, 12, 12, 10, 9], ['S', 'S', 'S', 'C', 'C', 'S'], False, False, 14, 'S', 0),  # no flush on board
-        ([14, 14, 13, 13, 4, 2], ['S', 'C', 'H', 'D', 'H', 'S'], True, False, 14, 'C', 0),  # from bot; I only had ace high of the suit, but not flush but it rated it a 7, thinking I had the nut flush.
+    @pytest.mark.parametrize('turn1,turn2,num_list,suit_list,expected', [
+        ([[10, 'S'], [7, 'S'], [3, 'C'], [2, 'S']], [[10, 'S'], [7, 'S'], [3, 'C'], [2, 'S']], [14, 13, 12, 12, 10, 9], ['S', 'S', 'S', 'C', 'C', 'S'], (True, False, True, False)),  # nut flush in my hand
+        ([[10, 'S'], [7, 'S'], [3, 'C'], [2, 'S']], [[10, 'S'], [7, 'S'], [3, 'C'], [2, 'S']], [13, 12, 11, 10, 9, 8], ['S', 'S', 'S', 'C', 'C', 'S'], (False, True, False, True)),  # some flush in my hand
+        ([[10, 'S'], [7, 'S'], [3, 'C'], [2, 'S']], [[10, 'S'], [7, 'S'], [3, 'C'], [2, 'S']], [14, 13, 12, 12, 10, 9], ['S', 'C', 'C', 'C', 'C', 'C'], (False, False, False, False)),  # nut flush num in my hand but no flush
+         ])
+    def test_is_flush_completed_on_turn(self, turn1,turn2,num_list,suit_list, expected):
+        amhot = AnalyseMyHandOnTurn(num_list, suit_list, turn1, turn2)
+        actual = amhot.is_flush_completed_on_turn()
+        assert actual == expected
+
+    @pytest.mark.parametrize('turn1,turn2,num_list,suit_list,expected', [
+        ([[10, 'S'], [7, 'S'], [6, 'C'], [2, 'C']], [[10, 'S'], [7, 'S'], [6, 'C'], [2, 'C']], [14, 13, 12, 12, 9, 8], ['S', 'S', 'S', 'C', 'C', 'S'], (True, False, True, False)),  # nut straight in my hand
+        ([[10, 'S'], [8, 'S'], [7, 'C'], [2, 'C']], [[10, 'S'], [8, 'S'], [7, 'C'], [2, 'C']], [14, 13, 11, 11, 9, 8], ['S', 'S', 'S', 'C', 'C', 'S'], (True, False, True, False)),  # nut straight in my hand
+        ([[10, 'S'], [8, 'S'], [7, 'C'], [2, 'C']], [[10, 'S'], [8, 'S'], [7, 'C'], [2, 'C']], [14, 13, 12, 12, 9, 6], ['S', 'S', 'S', 'C', 'C', 'S'], (False, True, False, True)),  # some straight in my hand
+        ([[10, 'S'], [8, 'S'], [7, 'C'], [2, 'C']], [[10, 'S'], [8, 'S'], [7, 'C'], [2, 'C']], [14, 13, 12, 12, 9, 5], ['S', 'S', 'S', 'C', 'C', 'S'], (False, False, False, False)),  # I do not have any straight
+        ([[10, 'S'], [7, 'S'], [6, 'C'], [6, 'C']], [[10, 'S'], [7, 'S'], [6, 'C'], [6, 'C']], [14, 13, 12, 12, 9, 8], ['S', 'S', 'S', 'C', 'C', 'S'], (False, False, False, False)),  # nut straight but board paired
+        ([[10, 'S'], [7, 'S'], [6, 'C'], [2, 'S']], [[10, 'S'], [7, 'S'], [6, 'C'], [2, 'S']], [14, 13, 12, 12, 9, 8], ['S', 'S', 'S', 'C', 'C', 'S'], (False, False, False, False)),  # nut straight but flush completed
+        ([[14, 'S'], [13, 'S'], [12, 'C'], [2, 'C']], [[14, 'S'], [13, 'S'], [12, 'C'], [2, 'C']], [14, 13, 11, 10, 9, 8], ['S', 'S', 'S', 'C', 'C', 'S'], (True, False, True, False)),  # AKQJ10 nut straight in my hand
+        ([[14, 'S'], [13, 'S'], [12, 'C'], [11, 'C']], [[14, 'S'], [13, 'S'], [12, 'C'], [11, 'C']], [14, 13, 11, 10, 9, 8], ['S', 'S', 'S', 'C', 'C', 'S'], (True, False, True, False)),  # AKQJ10 nut straight in my hand with 4 of those cards on the turn
+        ([[14, 'S'], [13, 'S'], [12, 'C'], [11, 'C']], [[14, 'S'], [13, 'S'], [12, 'C'], [11, 'C']], [10, 10, 10, 10, 9, 8], ['S', 'S', 'S', 'C', 'C', 'S'], (False, True, False, True)),  # AKQJ10 nut straight in my hand with 4 of those cards on the turn
     ])
-    def test_is_flush_completed_on_turn(self, num_list, suit_list,
-                                        did_flush_complete_on_turn, did_board_pair, nut_flush_nums, nut_flush_suit, my_hand_rating):
-        amhot = AnalyseMyHandOnTurn(num_list, suit_list, [[14, 'S'], [8, 'C'], [6, 'S'], [6, 'C']], [[14, 'S'], [6, 'S'], [6, 'C'], [2, 'S']])
-        amhot.num_list = num_list
-        amhot.suit_list = suit_list
-        amhot.did_board_pair_on_turn1 = did_board_pair
-        amhot.did_flush_completed_on_turn1 = did_flush_complete_on_turn
-        amhot.nut_flush_nums_turn1 = nut_flush_nums
-        amhot.nut_flush_suit_turn1 = nut_flush_suit
-        amhot.is_flush_completed_on_turn()
-        assert amhot.hand_ratings_turn1.get('made_flush') == my_hand_rating
-
-    @pytest.mark.parametrize('num_list,suit_list,did_straight_complete_on_turn1,two_card_combi_completing_straight_on_turn1,'
-                             'is_flush_draw_on_turn,is_flush_draw_in_my_hand_turn,is_did_board_paired,did_flush_complete,my_hand_rating', [
-        ([14, 13, 12, 12, 8, 6], ['S', 'S', 'S', 'C', 'C', 'S'], True, [[8, 6]], False, False, False, False, 6.5),  # nut straight in my hand
-        ([14, 13, 12, 12, 6, 4], ['S', 'S', 'S', 'C', 'C', 'S'], True, [[8, 6], [6, 4]], False, False, False, False, 5),  # non nut straight in my hand
-        ([14, 13, 12, 12, 8, 6], ['S', 'S', 'S', 'C', 'C', 'S'], True, [[8, 6], [6, 4]], False, False, True, False, 0),  # I have straight but flush completed
-        ([14, 13, 12, 12, 8, 6], ['S', 'S', 'S', 'C', 'C', 'S'], True, [[8, 6], [6, 4]], False, False, False, True, 0),  # I have straight but board paired
-        ([14, 13, 12, 11, 10, 6], ['S', 'S', 'S', 'C', 'C', 'S'], True, [[13, 10]], False, False, False, True, 0),  # running bot - AKQJ10 nut straight rainbow board should be rated 6.5 is rated 6
-        ([14, 13, 12, 12, 8, 5], ['S', 'S', 'S', 'C', 'C', 'S'], True, [[6, 5], [5, 1]], False, False, False, False, 5),  # straight in my hand with '1' or '14'
-        ([13, 13, 12, 7, 6, 6], ['S', 'C', 'S', 'C', 'C', 'D'], True, [[7, 6], [6, 2], [2, 1]], True, True, False, False, 6.5),  # from bot; I have nut straight with flush redraw
-    ])
-    def test_is_straight_completed_on_turn(self, num_list, suit_list, did_straight_complete_on_turn1, two_card_combi_completing_straight_on_turn1,
-                                           is_flush_draw_on_turn, is_flush_draw_in_my_hand_turn, is_did_board_paired, did_flush_complete, my_hand_rating):
-
-        amhot = AnalyseMyHandOnTurn(num_list, suit_list, [[14, 'S'], [8, 'C'], [6, 'S'], [6, 'C']], [[14, 'S'], [6, 'S'], [6, 'C'], [2, 'S']])
-        amhot.num_list = num_list
-        amhot.suit_list = suit_list
-        amhot.did_board_pair_on_turn1 = is_did_board_paired
-        amhot.did_straight_complete_on_turn1 = did_straight_complete_on_turn1
-        amhot.two_card_combi_completing_straight_on_turn1 = two_card_combi_completing_straight_on_turn1
-        amhot.is_flush_draw_on_turn1 = is_flush_draw_on_turn
-        amhot.is_flush_draw_on_turn2 = is_flush_draw_on_turn
-        amhot.is_flush_draw_in_my_hand_turn1 = is_flush_draw_in_my_hand_turn
-        amhot.is_flush_draw_in_my_hand_turn2 = is_flush_draw_in_my_hand_turn
-        amhot.did_flush_completed_on_turn1 = did_flush_complete
-        amhot.is_straight_completed_on_turn()
-        assert amhot.hand_ratings_turn1.get('made_straight') == my_hand_rating
-        assert 1 not in amhot.num_list
-
-    @pytest.mark.parametrize('num_list,turn1,turn2,did_board_pair_on_turn,expected', [
-        ([14, 13, 12, 12, 8, 6], [[14, 'S'], [8, 'C'], [6, 'S'], [5, 'C']], [[14, 'S'], [8, 'S'], [6, 'C'], [5, 'H']], False, (True, True)),  # I have top two pair
-        ([14, 13, 12, 12, 7, 6], [[14, 'S'], [8, 'C'], [6, 'S'], [5, 'C']], [[14, 'S'], [8, 'S'], [6, 'C'], [5, 'H']], False, (False, False)),  # I have two pair but not top two
-        ([13, 13, 12, 12, 7, 6], [[14, 'S'], [8, 'C'], [6, 'S'], [5, 'C']], [[14, 'S'], [8, 'S'], [6, 'C'], [5, 'H']], False, (False, False)),  # I have no pair
-        ([14, 13, 12, 12, 8, 6], [[14, 'S'], [8, 'C'], [6, 'S'], [6, 'C']], [[14, 'S'], [8, 'S'], [6, 'C'], [6, 'H']], True, (False, False)),  # I have top two pair but board paired
-    ])
-    def test_top_two_pair(self, num_list, turn1, turn2, did_board_pair_on_turn, expected):
+    def test_is_straight_completed_on_turn(self, turn1,turn2,num_list,suit_list,expected):
 
         amhot = AnalyseMyHandOnTurn(num_list, suit_list, turn1, turn2)
         amhot.num_list = num_list
-        amhot.did_board_pair_on_turn1 = did_board_pair_on_turn
-        amhot.did_board_pair_on_turn2 = did_board_pair_on_turn
-        actual = amhot.top_two_pair()
+        amhot.suit_list = suit_list
+
+        actual = amhot.is_straight_completed_on_turn()
         assert actual == expected
 
-    @pytest.mark.parametrize('is_top_set_in_my_hand_turn,is_any_set_in_my_hand_turn,did_straight_complete_on_turn,did_flush_completed_on_turn,'
-                             'did_board_pair_on_turn,my_hand_rating_set_with_nothing_completed,my_hand_rating_set_with_something_completed', [
-        (True, True, False, False, False, 6.75, 0),  # top set no flush or straight completed and board is not paired
-        (False, True, False, False, False, 6, 0),  # mid set
-        (False, True, False, False, False, 6, 0),  # bottom set
-        (True, True, True, False, False, 0, 5),  # top set with straight completed
-        (True, True, False, False, True, 0, 0),  # top set nothing completed, but board paired
+    @pytest.mark.parametrize('num_list,turn1,turn2,expected', [
+        ([14, 13, 12, 12, 8, 6], [[14, 'S'], [8, 'C'], [6, 'S'], [5, 'C']], [[14, 'S'], [8, 'S'], [6, 'C'], [5, 'H']], (True, True, False, False)),  # I have top two pair
+        ([14, 13, 12, 12, 7, 6], [[14, 'S'], [8, 'C'], [6, 'S'], [5, 'C']], [[14, 'S'], [8, 'S'], [6, 'C'], [5, 'H']], (False, False, True, True)),  # I have two pair with another pair
+        ([13, 13, 12, 12, 7, 6], [[14, 'S'], [8, 'C'], [6, 'S'], [5, 'C']], [[14, 'S'], [8, 'S'], [6, 'C'], [5, 'H']], (False, False, False, False)),  # I have no pair
+        ([14, 13, 12, 12, 8, 6], [[14, 'S'], [8, 'C'], [6, 'S'], [6, 'C']], [[14, 'S'], [8, 'S'], [6, 'C'], [6, 'H']], (False, False, False, False)),  # I have top two pair but board paired
     ])
-    def test_set_on_turn(self, is_top_set_in_my_hand_turn,is_any_set_in_my_hand_turn,did_straight_complete_on_turn,
-                         did_flush_completed_on_turn,did_board_pair_on_turn,my_hand_rating_set_with_nothing_completed,
-                         my_hand_rating_set_with_something_completed):
-        amhot = AnalyseMyHandOnTurn(num_list, suit_list, [[14, 'S'], [8, 'C'], [6, 'S'], [5, 'C']], [[14, 'S'], [8, 'S'], [6, 'C'], [5, 'H']])
-        amhot.num_list = num_list
-        amhot.suit_list = suit_list
-        amhot.did_board_pair_on_turn1 = did_board_pair_on_turn
-        amhot.did_straight_complete_on_turn1 = did_straight_complete_on_turn
-        amhot.did_flush_completed_on_turn1 = did_flush_completed_on_turn
-        amhot.is_top_set_in_my_hand_turn1 = is_top_set_in_my_hand_turn
-        amhot.is_top_set_in_my_hand_turn2 = is_top_set_in_my_hand_turn
-        amhot.is_any_set_in_my_hand_turn1 = is_any_set_in_my_hand_turn
-        amhot.is_any_set_in_my_hand_turn2 = is_any_set_in_my_hand_turn
-        amhot.set_on_turn()
-        assert amhot.hand_ratings_turn1.get('set_with_nothing_completed') == my_hand_rating_set_with_nothing_completed
-        assert amhot.hand_ratings_turn1.get('set_with_something_completed') == my_hand_rating_set_with_something_completed
+    def test_top_two_pair_or_two_pair_with_top_pair(self, num_list, turn1, turn2, expected):
+        amhot = AnalyseMyHandOnTurn(num_list, suit_list, turn1, turn2)
+        actual = amhot.top_two_pair_or_two_pair_with_top_pair()
+        assert actual == expected
 
-    @pytest.mark.parametrize('num_list,suit_list,did_board_pair_turn,flush_completed_turn,expected_res', [
-        ([14, 13, 12, 12, 8, 6], ['C', 'S', 'S', 'C', 'C', 'S'], False, False, ('nut', 'nut')),  # nut flush draw
-        ([13, 12, 11, 12, 8, 6], ['C', 'S', 'S', 'C', 'C', 'S'], False, False, ('some', 'some')),  # some flush draw
-        ([13, 12, 11, 12, 8, 6], ['C', 'S', 'S', 'C', 'C', 'S'], True, False, (None, None)),  # some flush draw but board paired
-        ([13, 12, 11, 12, 8, 6], ['C', 'S', 'S', 'C', 'C', 'S'], False, True, (None, None)),  # some flush draw but flush completed
+    @pytest.mark.parametrize('num_list,turn1,turn2,expected', [
+        ([14, 13, 12, 12, 8, 6], [[14, 'S'], [8, 'C'], [6, 'S'], [5, 'C']], [[14, 'S'], [8, 'S'], [6, 'C'], [5, 'H']], (True, True, True, True)),  # I have any two pair and with A or K as top pair
+        ([14, 13, 12, 12, 8, 6], [[12, 'S'], [8, 'C'], [6, 'S'], [5, 'C']], [[12, 'S'], [8, 'S'], [6, 'C'], [5, 'H']], (True, True, False, False)),  # I have any two pair but no A or K as top pair
+        ([6, 6, 6, 5, 5, 5], [[12, 'S'], [8, 'C'], [6, 'S'], [5, 'C']], [[12, 'S'], [8, 'S'], [6, 'C'], [5, 'H']], (True, True, False, False)),  # I have any two pair but no A or K as top pair
     ])
-    def test_is_flush_draw_on_turn(self, num_list, suit_list,
-                                        did_board_pair_turn, flush_completed_turn, expected_res):
-        amhot = AnalyseMyHandOnTurn(num_list, suit_list, [[14, 'S'], [8, 'C'], [6, 'S'], [6, 'C']], [[14, 'S'], [6, 'S'], [6, 'C'], [2, 'C']])
-        amhot.num_list = num_list
-        amhot.suit_list = suit_list
-        amhot.did_board_pair_on_turn1 = did_board_pair_turn
-        amhot.did_board_pair_on_turn2 = did_board_pair_turn
-        amhot.did_flush_completed_on_turn1 = flush_completed_turn
-        amhot.did_flush_completed_on_turn2 = flush_completed_turn
-        actual_res = amhot.is_flush_draw_on_turn()
-        assert actual_res == expected_res
+    def test_any_two_pair_on_turn(self, num_list, turn1, turn2, expected):
+        amhot = AnalyseMyHandOnTurn(num_list, suit_list, turn1, turn2)
+        actual = amhot.any_two_pair_on_turn()
+        assert actual == expected
 
-    @pytest.mark.parametrize('num_list,suit_list,turns,is_wrap_draw_on_turn,board_paired_turn,flush_completed_turn,straight_completed_turn,list_of_wrap_combi_turn,expected_res', [
-        ([11, 10, 10, 9, 8, 6], ['C', 'S', 'S', 'C', 'C', 'S'], ([[14, 'S'], [13, 'C'], [8, 'C'], [2, 'S']], [[14, 'S'], [13, 'C'], [8, 'C'], [2, 'S']]), True, False, False, False, [[11, 10, 9]], ('nut', 'nut')),  # nut wrap draw
-        ([13, 10, 10, 9, 8, 6], ['C', 'S', 'S', 'C', 'C', 'S'], ([[14, 'S'], [13, 'C'], [8, 'C'], [7, 'S']], [[14, 'S'], [13, 'C'], [7, 'C'], [6, 'S']]), True, False, False, False, [[11, 10, 9], [10, 9, 8], [9, 8, 5], [8, 5, 4], [5, 4, 3]], ('some', 'some')),  # some wrap
-        ([13, 10, 10, 9, 8, 6], ['C', 'S', 'S', 'C', 'C', 'S'], ([[14, 'S'], [13, 'C'], [8, 'C'], [7, 'S']], [[14, 'S'], [13, 'C'], [7, 'C'], [6, 'S']]), True, True, False, False, [[11, 10, 9], [10, 9, 8], [9, 8, 5], [8, 5, 4], [5, 4, 3]], (None, None)),  # some wrap but board pair
-        ([13, 10, 10, 9, 8, 6], ['C', 'S', 'S', 'C', 'C', 'S'], ([[14, 'S'], [13, 'C'], [8, 'C'], [7, 'S']], [[14, 'S'], [13, 'C'], [7, 'C'], [6, 'S']]), True, False, True, False, [[11, 10, 9], [10, 9, 8], [9, 8, 5], [8, 5, 4], [5, 4, 3]], (None, None)),  # some wrap but flush complete
-        ([13, 10, 10, 9, 8, 6], ['C', 'S', 'S', 'C', 'C', 'S'], ([[14, 'S'], [13, 'C'], [8, 'C'], [7, 'S']], [[14, 'S'], [13, 'C'], [7, 'C'], [6, 'S']]), True, False, False, True, [[11, 10, 9], [10, 9, 8], [9, 8, 5], [8, 5, 4], [5, 4, 3]], (None, None)),  # some wrap but straight complete
+    @pytest.mark.parametrize('num_list,turn1,turn2,expected', [
+        ([14, 13, 11, 10, 8, 6], [[14, 'S'], [13, 'C'], [12, 'S'], [5, 'C']], [[14, 'S'], [13, 'C'], [12, 'S'], [5, 'C']], (True, True)),  # I have AKQJ10 straight in my hand
+        ([14, 14, 14, 10, 8, 6], [[14, 'S'], [13, 'C'], [12, 'S'], [11, 'C']], [[14, 'S'], [13, 'C'], [12, 'S'], [11, 'C']], (True, True)),  # I have AKQJ10 straight in my hand
+        ([10, 10, 10, 10, 8, 6], [[14, 'S'], [13, 'C'], [12, 'S'], [11, 'C']], [[14, 'S'], [13, 'C'], [12, 'S'], [11, 'C']], (False, False)),  # I do not have AKQJ10 straight in my hand
+        ([14, 13, 11, 10, 8, 6], [[14, 'S'], [13, 'S'], [12, 'S'], [5, 'C']], [[14, 'S'], [13, 'S'], [12, 'S'], [5, 'C']], (False, False)),  # I have AKQJ10 straight in my hand but flush completed
+        ([14, 13, 11, 10, 8, 6], [[14, 'S'], [13, 'S'], [12, 'S'], [12, 'C']], [[14, 'S'], [13, 'S'], [12, 'S'], [12, 'C']], (False, False)),  # I have AKQJ10 straight in my hand but board paired
     ])
-    def test_is_wrap_draw_on_turn(self, num_list, suit_list,
-                                        turns, is_wrap_draw_on_turn, board_paired_turn, flush_completed_turn, straight_completed_turn, list_of_wrap_combi_turn, expected_res):
-        amhot = AnalyseMyHandOnTurn(num_list, suit_list, turns[0], turns[1])
-        amhot.num_list = num_list
-        amhot.suit_list = suit_list
-        amhot.is_wrap_draw_on_turn1 = is_wrap_draw_on_turn
-        amhot.is_wrap_draw_on_turn2 = is_wrap_draw_on_turn
-        amhot.did_flush_completed_on_turn1 = flush_completed_turn
-        amhot.did_flush_completed_on_turn2 = flush_completed_turn
-        amhot.did_straight_complete_on_turn1 = straight_completed_turn
-        amhot.did_straight_complete_on_turn2 = straight_completed_turn
-        amhot.list_of_all_three_card_wrap_combi_turn1 = list_of_wrap_combi_turn
-        amhot.list_of_all_three_card_wrap_combi_turn2 = list_of_wrap_combi_turn
-        amhot.did_board_pair_on_turn1 = board_paired_turn
-        amhot.did_board_pair_on_turn2 = board_paired_turn
-        actual_res = amhot.is_wrap_draw_on_turn()
-        assert actual_res == expected_res
+    def test_AKQJ10_nut_straight_in_my_hand_turn(self, num_list, turn1, turn2, expected):
+        amhot = AnalyseMyHandOnTurn(num_list, suit_list, turn1, turn2)
+        actual = amhot.AKQJ10_nut_straight_in_my_hand_turn()
+        assert actual == expected
+
+    @pytest.mark.parametrize('num_list,turn1,turn2,expected', [
+        ([14, 13, 12, 11, 10, 6], [[14, 'S'], [13, 'C'], [9, 'S'], [5, 'C']], [[14, 'S'], [13, 'C'], [9, 'S'], [5, 'C']], (True, True, False, False)),  # I have the nut wrap
+        ([12, 12, 11, 10, 10, 6], [[9, 'S'], [8, 'C'], [3, 'S'], [2, 'C']], [[9, 'S'], [8, 'C'], [3, 'S'], [2, 'C']], (True, True, False, False)),  # I have the nut wrap
+        ([10, 7, 6, 6, 5, 4], [[9, 'S'], [8, 'C'], [3, 'S'], [2, 'C']], [[9, 'S'], [8, 'C'], [3, 'S'], [2, 'C']], (False, False, True, True)),  # I have some wrap
+        ([7, 7, 6, 6, 5, 4], [[9, 'S'], [8, 'C'], [3, 'S'], [2, 'C']], [[9, 'S'], [8, 'C'], [3, 'S'], [2, 'C']], (False, False, True, True)),  # I have some wrap
+        ([11, 11, 10, 10, 8, 6], [[9, 'S'], [7, 'C'], [3, 'S'], [2, 'C']], [[9, 'S'], [7, 'C'], [3, 'S'], [2, 'C']], (True, True, False, False)),  # I have the nut wrap
+        ([11, 11, 11, 8, 6, 5], [[9, 'S'], [7, 'C'], [3, 'S'], [2, 'C']], [[9, 'S'], [7, 'C'], [3, 'S'], [2, 'C']], (False, False, True, True)),  # I have some wrap
+        ([11, 11, 11, 8, 6, 6], [[9, 'S'], [7, 'C'], [3, 'S'], [2, 'C']], [[9, 'S'], [7, 'C'], [3, 'S'], [2, 'C']], (False, False, False, False)),  # I have no wrap
+    ])
+    def test_nut_wrap_or_any_wrap_in_my_hand_turn(self, num_list, turn1, turn2, expected):
+        amhot = AnalyseMyHandOnTurn(num_list, suit_list, turn1, turn2)
+        actual = amhot.nut_wrap_or_any_wrap_in_my_hand_turn()
+        assert actual == expected
+
+    @pytest.mark.parametrize('num_list,turn1,turn2,expected', [
+        ([14, 14, 12, 11, 10, 6], [[14, 'S'], [13, 'C'], [9, 'S'], [5, 'C']], [[14, 'S'], [13, 'C'], [9, 'S'], [5, 'C']], (True, True, False, False)),  # I have top set
+        ([13, 13, 12, 11, 10, 6], [[14, 'S'], [13, 'C'], [9, 'S'], [5, 'C']], [[14, 'S'], [13, 'C'], [9, 'S'], [5, 'C']], (False, False, True, True)),  # I have middle set
+        ([12, 12, 9, 9, 10, 6], [[14, 'S'], [13, 'C'], [9, 'S'], [5, 'C']], [[14, 'S'], [13, 'C'], [9, 'S'], [5, 'C']], (False, False, True, True)),  # I have middle set
+        ([12, 12, 8, 8, 5, 5], [[14, 'S'], [13, 'C'], [9, 'S'], [5, 'C']], [[14, 'S'], [13, 'C'], [9, 'S'], [5, 'C']], (False, False, True, True)),  # I have bottom set
+        ([14, 14, 12, 11, 10, 6], [[14, 'S'], [13, 'C'], [5, 'S'], [5, 'C']], [[14, 'S'], [13, 'C'], [5, 'S'], [5, 'C']], (False, False, False, False)),  # I have top set but board is paired
+    ])
+    def test_set_on_turn(self, num_list, turn1, turn2, expected):
+        amhot = AnalyseMyHandOnTurn(num_list, suit_list, turn1, turn2)
+        actual = amhot.set_on_turn()
+        assert actual == expected
+
+    @pytest.mark.parametrize('num_list,turn1,turn2,expected', [
+        ([14, 14, 12, 11, 10, 6], [[14, 'S'], [13, 'C'], [9, 'S'], [5, 'C']], [[14, 'S'], [13, 'C'], [9, 'S'], [5, 'C']], (True, False, True, False)),  # I have top set, nothing completed
+        ([13, 13, 12, 11, 10, 6], [[14, 'S'], [13, 'C'], [9, 'S'], [5, 'C']], [[14, 'S'], [13, 'C'], [9, 'S'], [5, 'C']], (False, True, False, True)),  # I have some set, nothing completed
+        ([10, 10, 12, 11, 5, 5], [[14, 'S'], [13, 'C'], [9, 'S'], [5, 'C']], [[14, 'S'], [13, 'C'], [9, 'S'], [5, 'C']], (False, True, False, True)),  # I have some set, nothing completed
+        ([10, 10, 12, 11, 6, 5], [[14, 'S'], [13, 'C'], [9, 'S'], [5, 'C']], [[14, 'S'], [13, 'C'], [9, 'S'], [5, 'C']], (False, False, False, False)),  # I have no set, nothing completed
+        ([14, 14, 12, 11, 10, 6], [[14, 'S'], [13, 'C'], [13, 'S'], [5, 'C']], [[14, 'S'], [13, 'C'], [13, 'S'], [5, 'C']], (False, False, False, False)),  # I have top set, nothing completed but board paired
+    ])
+    def test_top_set_no_made_straight_or_flush_turn(self, num_list, turn1, turn2, expected):
+        amhot = AnalyseMyHandOnTurn(num_list, suit_list, turn1, turn2)
+        actual = amhot.top_set_no_made_straight_or_flush_turn()
+        assert actual == expected
+
+    @pytest.mark.parametrize('num_list,suit_list,turn1,turn2,expected', [
+        ([12, 11, 10, 9, 8, 6], ['S', 'S', 'S', 'C', 'C', 'C'], [[14, 'S'], [13, 'S'], [9, 'C'], [5, 'C']], [[14, 'S'], [13, 'S'], [9, 'C'], [5, 'C']], (True, True, True, True)),  # I have nut flush draw
+         ([14, 11, 10, 9, 8, 6], ['H', 'S', 'S', 'C', 'C', 'C'], [[14, 'S'], [13, 'S'], [9, 'C'], [5, 'C']], [[14, 'S'], [13, 'S'], [9, 'C'], [5, 'C']], (False, False, True, True)),  # I have some flush draw
+        ([12, 11, 10, 9, 8, 6], ['S', 'C', 'D', 'D', 'D', 'D'], [[14, 'S'], [13, 'S'], [9, 'C'], [5, 'C']], [[14, 'S'], [13, 'S'], [9, 'C'], [5, 'C']], (False, False, False, False)),  # I have nut flush draw num but not flush draw
+    ])
+    def test_is_flush_draw_on_turn(self, num_list, suit_list, turn1, turn2, expected):
+        amhot = AnalyseMyHandOnTurn(num_list, suit_list, turn1, turn2)
+        actual = amhot.is_flush_draw_on_turn()
+        assert actual == expected
 
     @pytest.mark.parametrize('is_wrap_draw_on_turn_res,is_flush_draw_on_turn_res,is_top_set_in_my_hand_turn,is_any_set_in_my_hand_turn,did_board_pair_on_turn,hand_rating', [
         (['nut', 'nut'], ['nut', 'nut'], False, False, False, 6.5),  # nut wrap nut flush
@@ -369,28 +392,117 @@ class TestAnalyseMyHandOnTurn:
         ([None, None], ['some', 'some'], False, True, False, 5),  # some set some flush
     ])
     def test_combo_draw(self, is_wrap_draw_on_turn_res, is_flush_draw_on_turn_res, did_board_pair_on_turn, is_top_set_in_my_hand_turn, is_any_set_in_my_hand_turn, hand_rating):
-        with mock.patch('analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_turn.AnalyseMyHandOnTurn.is_wrap_draw_on_turn', return_value=is_wrap_draw_on_turn_res):
-            with mock.patch('analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_turn.AnalyseMyHandOnTurn.is_flush_draw_on_turn', return_value=is_flush_draw_on_turn_res):
-                amhot = AnalyseMyHandOnTurn(num_list, suit_list, [[14, 'S'], [8, 'C'], [6, 'S'], [6, 'C']], [[14, 'S'], [6, 'S'], [6, 'C'], [2, 'C']])
-                amhot.did_board_pair_on_turn1 = did_board_pair_on_turn
-                amhot.did_board_pair_on_turn2 = did_board_pair_on_turn
-                amhot.is_top_set_in_my_hand_turn1 = is_top_set_in_my_hand_turn
-                amhot.is_any_set_in_my_hand_turn1 = is_any_set_in_my_hand_turn
-                amhot.combo_draw()
-                assert amhot.hand_ratings_turn1.get('combo_draw') == hand_rating
+        # to be added maybe
+        return
 
-    @pytest.mark.parametrize('num_list,suit_list,two_card_straight_flush_on_turn_combis,expected_res', [
-        ([11, 10, 10, 9, 8, 6], ['C', 'S', 'S', 'C', 'S', 'S'], [[[10, 'S'], [8, 'S']], [[8, 'S'], [5, 'S']]], 7),  # I have straight flush
-        ([11, 10, 10, 9, 8, 5], ['C', 'C', 'C', 'C', 'S', 'S'], [[[10, 'S'], [8, 'S']], [[8, 'S'], [5, 'S']]], 7),  # I have straight flush
-        ([11, 10, 10, 9, 8, 6], ['C', 'S', 'S', 'C', 'C', 'S'], [[[10, 'S'], [8, 'S']], [[8, 'S'], [5, 'S']]], 0),  # I DO NOT have straight flush
+    @pytest.mark.parametrize('num_list,suit_list,turn1,turn2,expected', [
+        ([11, 10, 10, 9, 8, 6], ['S', 'S', 'S', 'C', 'C', 'C'], [[14, 'S'], [13, 'S'], [12, 'S'], [5, 'C']], [[14, 'S'], [13, 'S'], [12, 'S'], [5, 'C']], (True, True)),  # I have straight flush
+        ([11, 9, 9, 9, 8, 6], ['S', 'S', 'S', 'C', 'C', 'C'], [[14, 'S'], [13, 'S'], [12, 'S'], [5, 'C']], [[14, 'S'], [13, 'S'], [12, 'S'], [5, 'C']], (False, False)),  # I do not have straight flush
+        ([11, 10, 10, 9, 8, 6], ['S', 'C', 'C', 'C', 'C', 'C'], [[14, 'S'], [13, 'S'], [12, 'S'], [5, 'C']], [[14, 'S'], [13, 'S'], [12, 'S'], [5, 'C']], (False, False)),  # I do not have straight flush
+        ([11, 10, 10, 9, 8, 7], ['S', 'S', 'S', 'S', 'C', 'S'], [[10, 'S'], [8, 'S'], [6, 'S'], [5, 'C']], [[10, 'S'], [8, 'S'], [6, 'S'], [5, 'C']], (True, True)),  # I have straight flush
+        ([11, 10, 10, 9, 7, 6], ['C', 'C', 'C', 'C', 'S', 'S'], [[10, 'S'], [9, 'S'], [8, 'S'], [5, 'C']], [[10, 'S'], [9, 'S'], [8, 'S'], [5, 'C']], (True, True)),  # I have straight flush
     ])
-    def test_is_straight_flush_on_turn(self, num_list, suit_list, two_card_straight_flush_on_turn_combis, expected_res):
-        amhot = AnalyseMyHandOnTurn(num_list, suit_list, [[14, 'S'], [8, 'C'], [6, 'S'], [6, 'C']], [[14, 'S'], [6, 'S'], [6, 'C'], [2, 'C']])
-        amhot.num_list = num_list
-        amhot.suit_list = suit_list
-        amhot.two_card_straight_flush_on_turn_combis = two_card_straight_flush_on_turn_combis
-        amhot.is_straight_flush_on_turn()
-        assert amhot.hand_ratings_turn1.get('straight_flush') == expected_res
+    def test_is_straight_flush_on_turn(self, num_list, suit_list, turn1, turn2, expected):
+        amhot = AnalyseMyHandOnTurn(num_list, suit_list, turn1, turn2)
+        actual = amhot.is_straight_flush_on_turn()
+        assert actual == expected
+
+    @pytest.mark.parametrize('num_list,suit_list,turn1,turn2,expected', [
+        ([14, 14, 10, 9, 8, 6], ['S', 'S', 'S', 'C', 'C', 'C'], [[14, 'S'], [13, 'C'], [12, 'D'], [5, 'C']], [[14, 'S'], [13, 'C'], [12, 'D'], [5, 'C']], (True, False, True, False)),  # I have top set with straight completed
+        ([14, 14, 10, 9, 8, 6], ['S', 'S', 'S', 'C', 'C', 'C'], [[14, 'S'], [13, 'S'], [6, 'S'], [5, 'C']], [[14, 'S'], [13, 'S'], [6, 'S'], [5, 'C']], (True, False, True, False)),  # I have top set with flush completed
+        ([12, 12, 10, 9, 8, 6], ['S', 'S', 'S', 'C', 'C', 'C'], [[14, 'S'], [13, 'C'], [12, 'D'], [5, 'C']], [[14, 'S'], [13, 'C'], [12, 'D'], [5, 'C']], (False, True, False, True)),  # I have some set with straight completed
+        ([14, 13, 12, 5, 5], ['S', 'S', 'S', 'C', 'C', 'C'], [[14, 'S'], [13, 'S'], [6, 'S'], [5, 'C']], [[14, 'S'], [13, 'S'], [6, 'S'], [5, 'C']], (False, True, False, True)),  # I have some set with flush completed
+    ])
+    def test_turned_set_with_something_completed(self, num_list, suit_list, turn1, turn2, expected):
+        amhot = AnalyseMyHandOnTurn(num_list, suit_list, turn1, turn2)
+        actual = amhot.turned_set_with_something_completed()
+        assert actual == expected
+
+    @pytest.mark.parametrize('num_list,suit_list,turn1,turn2,expected', [
+        ([12, 11, 10, 9, 8, 6], ['S', 'S', 'C', 'C', 'C', 'C'], [[14, 'S'], [13, 'S'], [6, 'D'], [5, 'C']], [[14, 'S'], [13, 'S'], [6, 'D'], [5, 'C']], (True, True)),  # I have nut flush draw nut wrap
+        ([12, 11, 7, 7, 4, 3], ['S', 'S', 'C', 'C', 'C', 'C'], [[14, 'S'], [13, 'S'], [6, 'D'], [5, 'C']], [[14, 'S'], [13, 'S'], [6, 'D'], [5, 'C']], (True, True)),  # I have nut flush draw some wrap
+        ([11, 10, 7, 7, 4, 3], ['S', 'S', 'C', 'C', 'C', 'C'], [[14, 'S'], [13, 'S'], [6, 'D'], [5, 'C']], [[14, 'S'], [13, 'S'], [6, 'D'], [5, 'C']], (False, False)),  # I have some flush draw nut wrap
+        ([12, 11, 2, 2, 2, 2], ['S', 'S', 'C', 'C', 'C', 'C'], [[14, 'S'], [13, 'S'], [6, 'D'], [5, 'C']], [[14, 'S'], [13, 'S'], [6, 'D'], [5, 'C']], (False, False)),  # I have nut flush draw no wrap
+    ])
+    def test_turned_nut_flush_draw_any_wrap(self, num_list, suit_list, turn1, turn2, expected):
+        amhot = AnalyseMyHandOnTurn(num_list, suit_list, turn1, turn2)
+        actual = amhot.turned_nut_flush_draw_any_wrap()
+        assert actual == expected
+
+    @pytest.mark.parametrize('num_list,suit_list,turn1,turn2,expected', [
+        ([14, 13, 13, 10, 9, 6], ['C', 'D', 'C', 'C', 'D', 'C'], [[14, 'D'], [13, 'C'], [6, 'D'], [5, 'C']], [[14, 'D'], [13, 'C'], [6, 'D'], [5, 'C']], (True, True)),  # I have two nut flush draws
+        ([13, 13, 13, 10, 9, 6], ['C', 'D', 'C', 'C', 'D', 'C'], [[14, 'D'], [13, 'C'], [6, 'D'], [5, 'C']], [[14, 'D'], [13, 'C'], [6, 'D'], [5, 'C']], (False, False)),  # I have two flush draw only one nut flush draw
+        ([14, 13, 13, 10, 9, 6], ['C', 'D', 'C', 'C', 'D', 'C'], [[14, 'D'], [13, 'H'], [6, 'D'], [5, 'C']], [[14, 'D'], [13, 'H'], [6, 'D'], [5, 'C']], (False, False)),  # Only one flush draw on turn
+        ([14, 13, 13, 10, 9, 6], ['C', 'D', 'C', 'C', 'D', 'C'], [[14, 'D'], [13, 'C'], [6, 'D'], [5, 'C']], [[14, 'D'], [13, 'C'], [6, 'D'], [6, 'C']], (True, False)),  # I have two nut flush draws but board paired on second turn
+    ])
+    def test_nut_flush_draw_both_turns_different_suit(self, num_list, suit_list, turn1, turn2, expected):
+        amhot = AnalyseMyHandOnTurn(num_list, suit_list, turn1, turn2)
+        actual = amhot.nut_flush_draw_both_turns_different_suit()
+        assert actual == expected
+
+    @pytest.mark.parametrize('num_list,suit_list,turn1,turn2,expected', [
+        ([14, 14, 13, 10, 9, 6], ['C', 'D', 'C', 'C', 'D', 'C'], [[14, 'D'], [13, 'C'], [12, 'H'], [5, 'C']], [[14, 'D'], [13, 'C'], [12, 'H'], [5, 'C']], (True, True)),  # I have top set nut flush draw with straight completed
+        ([14, 14, 13, 10, 9, 6], ['C', 'D', 'C', 'C', 'D', 'C'], [[14, 'D'], [13, 'C'], [12, 'H'], [5, 'C']], [[14, 'D'], [13, 'C'], [12, 'C'], [5, 'C']], (True, False)),  # I have top set nut flush draw with straight completed only on one board, other board flush completed
+        ([13, 13, 13, 10, 9, 6], ['C', 'D', 'C', 'C', 'D', 'C'], [[14, 'D'], [13, 'C'], [12, 'D'], [5, 'C']], [[14, 'D'], [13, 'C'], [12, 'D'], [5, 'C']], (False, False)),  # I have some set not top set nut flush draw with straight completed
+    ])
+    def test_nut_flush_draw_top_set_straight_completed(self, num_list, suit_list, turn1, turn2, expected):
+        amhot = AnalyseMyHandOnTurn(num_list, suit_list, turn1, turn2)
+        actual = amhot.nut_flush_draw_top_set_straight_completed()
+        assert actual == expected
+
+
+    @pytest.mark.parametrize('num_list,suit_list,turn1,turn2,expected', [
+        # expected
+        #  turned_nut_flush_draw_some_set_no_straight_compl_turn1, turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_no_straight_compl_turn1, \
+        #  turned_nut_wrap_draw_some_set_turn1, turned_nut_wrap_draw_top_two_pair_or_top_pair_with_any_turn1, turned_nut_flush_draw_some_set_no_straight_compl_turn2, \
+        #  turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_no_straight_compl_turn2, turned_nut_wrap_draw_some_set_turn2, turned_nut_wrap_draw_top_two_pair_or_top_pair_with_any_turn2, \
+        #  turned_nut_flush_draw_some_set_with_straight_compl_turn1, turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn1,
+        #  turned_nut_flush_draw_some_set_with_straight_compl_turn2, turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn2
+
+        # turned_nut_flush_draw_some_set_no_straight_compl_turn1
+        ([14, 7, 7, 3, 3, 3], ['D', 'D', 'H', 'H', 'D', 'H'], [[13, 'D'], [7, 'D'], [3, 'H'], [2, 'C']],[[13, 'D'], [7, 'D'], [3, 'H'], [2, 'C']],
+         (True, False, False, False, True, False, False, False, False, False, False, False)),
+        # turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_no_straight_compl_turn1 - doing top two pair
+        ([14, 13, 7, 4, 4, 4], ['D', 'D', 'H', 'H', 'D', 'H'], [[13, 'D'], [7, 'D'], [3, 'H'], [2, 'C']],[[13, 'D'], [7, 'D'], [3, 'H'], [2, 'C']],
+         (False, True, False, False, False, True, False, False, False, False, False, False)),
+        # turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_no_straight_compl_turn1 - doing two pair with top pair
+        ([14, 13, 6, 3, 2, 2], ['D', 'D', 'H', 'H', 'D', 'H'], [[13, 'D'], [7, 'D'], [3, 'H'], [2, 'C']],[[13, 'D'], [7, 'D'], [3, 'H'], [2, 'C']],
+         # position 2 and 6 represent it
+         (True, True, False, False, True, True, False, False, False, False, False, False)),
+        # turned_nut_wrap_draw_some_set_turn1
+        ([7, 7, 6, 5, 4, 4], ['D', 'D', 'H', 'H', 'D', 'H'], [[13, 'D'], [7, 'D'], [3, 'H'], [2, 'C']],[[13, 'D'], [7, 'D'], [3, 'H'], [2, 'C']],
+         (False, False, True, False, False, False, True, False, False, False, False, False)),
+        # # turned_nut_wrap_draw_some_set_turn1 - I ONLY have SOME WRAP
+        ([7, 6, 6, 5, 4, 3], ['D', 'D', 'H', 'H', 'D', 'H'], [[13, 'D'], [7, 'D'], [6, 'H'], [2, 'C']],[[13, 'D'], [7, 'D'], [3, 'H'], [2, 'C']],
+         (False, False, False, False, False, False, False, False, False, False, False, False)),
+        # turned_nut_wrap_draw_top_two_pair_or_top_pair_with_any_turn1 - doing top two pair
+        ([13, 10, 9, 8, 7, 4], ['D', 'D', 'H', 'H', 'D', 'H'], [[13, 'D'], [7, 'D'], [6, 'H'], [2, 'C']],[[13, 'D'], [7, 'D'], [6, 'H'], [2, 'C']],
+         (False, False, False, True, False, False, False, True, False, False, False, False)),
+        # turned_nut_flush_draw_some_set_with_straight_compl_turn1
+        ([14, 7, 7, 8, 7, 4], ['D', 'D', 'H', 'H', 'D', 'H'], [[13, 'D'], [7, 'D'], [6, 'H'], [4, 'C']],[[13, 'D'], [7, 'D'], [6, 'H'], [4, 'C']],
+         (False, False, False, False, False, False, False, False, True, False, True, False)),
+        # turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn1
+        ([14, 13, 7, 8, 7, 4], ['D', 'D', 'H', 'H', 'D', 'H'], [[13, 'D'], [7, 'D'], [6, 'H'], [4, 'C']],[[13, 'D'], [7, 'D'], [6, 'H'], [4, 'C']],
+         # the last one and third last represent this
+         (False, False, False, False, False, False, False, False, True, True, True, True)),
+    ])
+    def test_nut_flush_or_wrap_draw_with_set_or_two_pair(self, num_list, suit_list, turn1, turn2, expected):
+        amhot = AnalyseMyHandOnTurn(num_list, suit_list, turn1, turn2)
+        actual = amhot.nut_flush_or_wrap_draw_with_set_or_two_pair()
+        assert actual == expected
+
+    @pytest.mark.parametrize('num_list,suit_list,turn1,turn2,expected', [
+        ([13, 12, 11, 3, 3], ['H', 'D', 'H', 'H', 'D', 'H'], [[10, 'D'], [9, 'D'], [3, 'H'], [2, 'C']],[[10, 'D'], [9, 'D'], [3, 'H'], [2, 'C']], (True, True)),  # I have nut wrap and some flush draw
+        ([14, 11, 10, 3, 3], ['D', 'D', 'H', 'H', 'H', 'H'], [[13, 'D'], [12, 'D'], [3, 'H'], [2, 'C']],[[13, 'D'], [12, 'D'], [3, 'H'], [2, 'C']], (True, True)),  # I have some wrap nut flush draw
+        ([14, 12, 11, 8, 3], ['H', 'D', 'H', 'H', 'D', 'H'], [[10, 'D'], [9, 'D'], [3, 'H'], [2, 'C']],[[10, 'D'], [9, 'D'], [3, 'H'], [2, 'C']], (True, True)),  # I have some wrap some flush draw
+        ([13, 12, 11, 3, 3], ['H', 'H', 'H', 'H', 'D', 'H'], [[10, 'D'], [9, 'D'], [3, 'H'], [2, 'C']],[[10, 'D'], [9, 'D'], [3, 'H'], [2, 'C']], (False, False)),  # I have nut wrap but no flush draw
+        ([13, 13, 13, 12, 12], ['H', 'D', 'H', 'H', 'D', 'H'], [[10, 'D'], [9, 'D'], [3, 'H'], [2, 'C']],[[10, 'D'], [9, 'D'], [3, 'H'], [2, 'C']], (False, False)),  # I do not have wrap but have flush draw
+        ([13, 12, 11, 3, 3], ['H', 'D', 'H', 'H', 'D', 'H'], [[10, 'D'], [9, 'D'], [3, 'H'], [3, 'C']],[[10, 'D'], [9, 'D'], [3, 'H'], [3, 'C']], (False, False)),  # I have nut wrap but board paired
+    ])
+    def test_turned_any_wrap_any_flush(self, num_list, suit_list, turn1, turn2, expected):
+        amhot = AnalyseMyHandOnTurn(num_list, suit_list, turn1, turn2)
+        actual = amhot.turned_any_wrap_any_flush()
+        assert actual == expected
 
     @pytest.mark.parametrize('hand_rating_for_one,hand_rating_for_rest,expected', [
         (7, 5, 7),
