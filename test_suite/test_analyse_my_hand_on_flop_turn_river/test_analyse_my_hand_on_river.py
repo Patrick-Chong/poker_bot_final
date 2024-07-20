@@ -17,15 +17,19 @@ big_blind = 0.4
 
 class TestAnalyseMyHandOnRiver:
 
-    @pytest.mark.parametrize('river,expected', [
-        ([[14, 'S'], [8, 'C'], [6, 'S'], [6, 'C'], [3, 'S']], (True, False, Counter([14, 8, 6, 6, 3]), True, False, Counter([14, 8, 6, 6, 3]))),  # board paired not highest card
-        ([[8, 'S'], [8, 'C'], [6, 'S'], [6, 'C'], [3, 'S']], (True, True, Counter([8, 8, 6, 6, 3]), True, True, Counter([8, 8, 6, 6, 3]))),  # board paired highest card
-        ([[8, 'S'], [7, 'C'], [6, 'S'], [5, 'C'], [3, 'S']], (False, False, Counter([8, 7, 6, 5, 3]), False, False, Counter([8, 7, 6, 5, 3]))),  # board did not pair
+    @pytest.mark.parametrize('river1,river2,expected', [
+        # board paired highest card
+        ([[14, 'S'], [14, 'C'], [6, 'S'], [6, 'C'], [3, 'S']], [[14, 'S'], [14, 'C'], [6, 'S'], [6, 'C'], [3, 'S']],
+         (True, True, Counter({14: 2, 6: 2, 3: 1}), True, True, Counter({14: 2, 6: 2, 3: 1}))),
+        # board paired but not highest card
+        ([[14, 'S'], [13, 'C'], [6, 'S'], [6, 'C'], [3, 'S']], [[14, 'S'], [13, 'C'], [6, 'S'], [6, 'C'], [3, 'S']],
+         (True, False, Counter({14: 1, 13:1, 6: 2, 3: 1}), True, False, Counter({14: 1, 13:1, 6: 2, 3: 1}))),
+        # board is not paired
+        ([[14, 'S'], [13, 'C'], [6, 'S'], [5, 'C'], [3, 'S']], [[14, 'S'], [13, 'C'], [6, 'S'], [5, 'C'], [3, 'S']],
+         (False, False, Counter({14: 1, 13:1, 6: 1, 5:1, 3: 1}), False, False, Counter({14: 1, 13:1, 6: 1, 5:1, 3: 1}))),
     ])
-    def test_did_board_pair_on_river(self, river, expected):
+    def test_did_board_pair_on_river(self, river1,river2, expected):
         amhor = AnalyseMyHandOnRiver(num_list, suit_list, river1, river2)
-        amhor.river1 = river
-        amhor.river2 = river
         actual = amhor.did_board_pair_on_river()
 
         assert actual == expected
@@ -47,7 +51,7 @@ class TestAnalyseMyHandOnRiver:
         assert actual == expected
 
     @pytest.mark.parametrize('river,did_board_pair_on_river,did_flush_completed_on_river,expected', [
-        (([[14, 'S'], [13, 'C'], [12, 'S'], [6, 'C'], [3, 'S']], [[14, 'S'], [13, 'C'], [12, 'S'], [6, 'C'], [3, 'S']]), False, False, (True, [[16, 15], [15, 11], [11, 10]], True, [[16, 15], [15, 11], [11, 10]])),  # One straight completed on river
+        (([[14, 'S'], [13, 'C'], [12, 'S'], [6, 'C'], [3, 'S']], [[14, 'S'], [13, 'C'], [12, 'S'], [6, 'C'], [3, 'S']]), False, False, (True, [[11, 10]], True, [[11, 10]])),  # One straight completed on river
         (([[13, 'S'], [12, 'C'], [11, 'S'], [9, 'C'], [8, 'S']], [[13, 'S'], [12, 'C'], [11, 'S'], [9, 'C'], [8, 'S']]), False, False, (True, [[14, 10], [10, 9], [13, 10], [10, 8], [12, 10], [10, 7]], True, [[14, 10], [10, 9], [13, 10], [10, 8], [12, 10], [10, 7]])),  # Many straight completed on river
         (([[10, 'S'], [7, 'C'], [6, 'S'], [2, 'C'], [2, 'S']], [[10, 'S'], [7, 'C'], [6, 'S'], [2, 'C'], [2, 'S']]), False, False, (True, [[9, 8]], True, [[9, 8]])),
         (([[10, 'S'], [9, 'C'], [6, 'S'], [2, 'C'], [2, 'S']], [[10, 'S'], [9, 'C'], [6, 'S'], [2, 'C'], [2, 'S']]), False, False, (True, [[8, 7]], True, [[8, 7]])),
@@ -94,7 +98,6 @@ class TestAnalyseMyHandOnRiver:
 
         assert actual == expected
 
-
     @pytest.mark.parametrize('num_list,river,setting_count_of_each_nums_on_river,board_pair_top_card_river,expected', [
         ([12, 12, 10, 9, 8, 7], ([[12, 'S'], [12, 'C'], [6, 'S'], [6, 'C'], [3, 'S']], [[12, 'S'], [12, 'C'], [6, 'S'], [6, 'C'], [3, 'S']]),
          Counter([12, 12, 6, 6, 3]), True,  ('quads', 'quads')),  # quads
@@ -126,43 +129,48 @@ class TestAnalyseMyHandOnRiver:
         actual = amhor.did_i_river_quads_or_house_on_river()
         assert actual == expected
 
-    @pytest.mark.parametrize('num_list,suit_list,nut_flush_nums_river,nut_flush_suit_river,expected', [
-        # ([13, 12, 10, 9, 8, 7], ['S', 'S', 'C', 'C', 'H', 'H'], 13, 'S', ('nut', 'nut')),  # nut flush on river
-        ([12, 11, 10, 9, 8, 7], ['S', 'S', 'C', 'C', 'H', 'H'], 13, 'S', ('some', 'some')),  # some flush on river
-        # ([12, 11, 10, 9, 8, 7], ['D', 'D', 'C', 'C', 'H', 'H'], 13, 'S', (None, None))  # no flush on river
+    @pytest.mark.parametrize('river1,river2,num_list,suit_list,expected', [
+        # I rivered nut flush
+        ([[14, 'S'], [13, 'S'], [12, 'S'], [6, 'C'], [3, 'S']], [[14, 'S'], [13, 'S'], [12, 'S'], [6, 'C'], [3, 'S']],
+         [11, 10, 9, 8, 7, 6], ['S', 'S', 'C', 'C', 'C', 'C'], ('nut','nut')),
+        # I rivered some flush
+        ([[14, 'S'], [13, 'S'], [12, 'S'], [6, 'C'], [3, 'S']], [[14, 'S'], [13, 'S'], [12, 'S'], [6, 'C'], [3, 'S']],
+         [10, 9, 9, 8, 7, 6], ['S', 'S', 'C', 'C', 'C', 'C'], ('some','some')),
+        # I did not river flush
+        ([[14, 'S'], [13, 'S'], [12, 'S'], [6, 'C'], [3, 'S']], [[14, 'S'], [13, 'S'], [12, 'S'], [6, 'C'], [3, 'S']],
+         [11, 10, 9, 8, 7, 6], ['S', 'C', 'C', 'C', 'C', 'C'], (None, None)),
     ])
-    def test_did_i_river_flush_on_river(self, num_list, suit_list, nut_flush_nums_river, nut_flush_suit_river, expected):
-        river1 = [[12, 'S'], [12, 'C'], [6, 'S'], [6, 'C'], [3, 'S']]  # fillers - river1 and 2 don't matter for this test
-        river2 = [[12, 'S'], [12, 'C'], [6, 'S'], [6, 'C'], [3, 'S']]
+    def test_did_i_river_flush_on_river(self, river1,river2, num_list,suit_list, expected):
         amhor = AnalyseMyHandOnRiver(num_list, suit_list, river1, river2)
-        amhor.nut_flush_nums_river = nut_flush_nums_river
-        amhor.num_list = num_list
-        amhor.suit_list = suit_list
-        amhor.nut_flush_nums_river1 = nut_flush_nums_river
-        amhor.nut_flush_nums_river2 = nut_flush_nums_river
-        amhor.nut_flush_suit_river1 = nut_flush_suit_river
-        amhor.nut_flush_suit_river2 = nut_flush_suit_river
         actual = amhor.did_i_river_flush_on_river()
+
         assert actual == expected
 
-    @pytest.mark.parametrize('num_list,two_card_combi_completing_straight_on_river,expected', [
-        ([13, 12, 11, 9, 8, 6],  [[11, 8], [8, 6]], ('nut_straight', 'nut_straight')),  # nut straight
-        ([13, 12, 12, 9, 8, 6],  [[11, 8], [8, 6]], ('some_straight', 'some_straight')),  # some straight
-        ([13, 12, 12, 9, 5, 4],  [[11, 8], [8, 6], [5, 4]], ('some_straight', 'some_straight')),  # some straight
-        ([13, 12, 12, 9, 9, 6],  [[11, 8], [8, 6]], (None, None)),  # no straight
-        # Test when I have 14 in my hand it is also considered a 1
-        ([14, 12, 11, 9, 8, 5],  [[6, 5], [5, 1]], ('some_straight', 'some_straight')),  # some straight
+    @pytest.mark.parametrize('river1,river2,num_list,suit_list,expected', [
+        # I rivered nut straight
+        ([[14, 'S'], [13, 'S'], [12, 'C'], [6, 'C'], [3, 'D']], [[14, 'S'], [13, 'S'], [12, 'C'], [6, 'C'], [3, 'D']],
+         [11, 10, 9, 8, 7, 6], ['S', 'S', 'C', 'C', 'C', 'C'], ('nut_straight','nut_straight')),
+        # I rivered some straight
+        ([[13, 'S'], [12, 'S'], [11, 'C'], [6, 'C'], [3, 'D']], [[13, 'S'], [12, 'S'], [11, 'C'], [6, 'C'], [3, 'D']],
+         [10, 9, 8, 7, 6, 5], ['S', 'S', 'C', 'C', 'C', 'C'], ('some_straight','some_straight')),
+        # I rivered nut straight
+        ([[13, 'S'], [12, 'S'], [11, 'C'], [6, 'C'], [3, 'D']], [[13, 'S'], [12, 'S'], [11, 'C'], [6, 'C'], [3, 'D']],
+         [14, 10, 8, 7, 6, 5], ['S', 'S', 'C', 'C', 'C', 'C'], ('nut_straight','nut_straight')),
+        # I rivered nut straight but board paired
+        ([[14, 'S'], [13, 'S'], [12, 'C'], [6, 'C'], [6, 'D']], [[14, 'S'], [13, 'S'], [12, 'C'], [6, 'C'], [6, 'D']],
+         [11, 10, 9, 8, 7, 6], ['S', 'S', 'C', 'C', 'C', 'C'], (False, False)),
+        # I rivered nut straight but board paired
+        ([[14, 'S'], [13, 'S'], [5, 'C'], [4, 'C'], [3, 'D']], [[14, 'S'], [13, 'S'], [5, 'C'], [4, 'C'], [3, 'D']],
+         [14, 10, 10, 10, 10, 2], ['S', 'S', 'C', 'C', 'C', 'C'], ('some_straight','some_straight')),
+        # I rivered nut straight but flush completed
+        ([[14, 'S'], [13, 'S'], [12, 'S'], [6, 'C'], [6, 'D']], [[14, 'S'], [13, 'S'], [12, 'S'], [6, 'C'], [6, 'D']],
+         [11, 10, 9, 8, 7, 6], ['S', 'S', 'C', 'C', 'C', 'C'], (False, False)),
     ])
-    def test_did_i_river_straight_on_river(self, num_list, two_card_combi_completing_straight_on_river, expected):
-        river1 = [[12, 'S'], [12, 'C'], [6, 'S'], [6, 'C'], [3, 'S']]  # fillers - river1 and 2 don't matter for this test
-        river2 = [[12, 'S'], [12, 'C'], [6, 'S'], [6, 'C'], [3, 'S']]
+    def test_did_i_river_straight_on_river(self, river1,river2, num_list,suit_list, expected):
         amhor = AnalyseMyHandOnRiver(num_list, suit_list, river1, river2)
-        amhor.num_list = num_list
-        amhor.two_card_combi_completing_straight_on_river1 = two_card_combi_completing_straight_on_river
-        amhor.two_card_combi_completing_straight_on_river2 = two_card_combi_completing_straight_on_river
         actual = amhor.did_i_river_straight_on_river()
+
         assert actual == expected
-        assert 1 not in amhor.num_list
 
     @pytest.mark.parametrize('num_list,river,expected', [
         ([12, 12, 11, 9, 8, 6],  ([[12, 'S'], [11, 'C'], [6, 'S'], [6, 'C'], [3, 'S']], [[12, 'S'], [11, 'C'], [6, 'S'], [6, 'C'], [3, 'S']]),
@@ -197,9 +205,3 @@ class TestAnalyseMyHandOnRiver:
         amhor.two_card_straight_flush_on_river_combis = two_card_straight_flush_on_river_combis
         actual = amhor.did_i_river_straight_flush_on_river()
         assert actual == expected_res
-
-
-# class TestAnalyseRiverDecision:
-#
-#     def test_analyse_my_hand_against_river(self):
-

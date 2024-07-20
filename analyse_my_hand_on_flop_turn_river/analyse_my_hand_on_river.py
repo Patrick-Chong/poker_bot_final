@@ -54,7 +54,6 @@ class AnalyseMyHandOnRiver:
         # Did straight flush complete
         self.two_card_straight_flush_on_river_combis = self.two_card_straight_flush_combis_on_river_generator()
 
-
     def did_board_pair_on_river(self):
         """
         This function returns:
@@ -67,8 +66,8 @@ class AnalyseMyHandOnRiver:
         # breakpoint()
         river1_nums = [card[0] for card in self.river1]
         river2_nums = [card[0] for card in self.river2]
-        board_paired_highest_river1_card = False
-        board_paired_highest_river2_card = False
+        board_paired_highest_card_river1 = False
+        board_paired_highest_card_river2 = False
 
         count_of_each_nums_on_river1 = Counter(river1_nums)  # Counter(10: 2, 7: 1, 4: 1})
         count_of_each_nums_on_river2 = Counter(river2_nums)
@@ -77,12 +76,12 @@ class AnalyseMyHandOnRiver:
 
         if len(set(river1_nums)) <= 4:
             if count_of_each_nums_on_river1[self.river1[0][0]] >= 2:
-                board_paired_highest_river1_card = True
+                board_paired_highest_card_river1 = True
         if len(set(river2_nums)) <= 4:
             if count_of_each_nums_on_river2[self.river2[0][0]] >= 2:
-                board_paired_highest_river2_card = True
+                board_paired_highest_card_river2 = True
 
-        return board_paired_river1, board_paired_highest_river1_card, count_of_each_nums_on_river1, board_paired_river2, board_paired_highest_river2_card, count_of_each_nums_on_river2
+        return board_paired_river1, board_paired_highest_card_river1, count_of_each_nums_on_river1, board_paired_river2, board_paired_highest_card_river2, count_of_each_nums_on_river2
 
     def flush_completed_on_river(self):
         """
@@ -220,7 +219,23 @@ class AnalyseMyHandOnRiver:
         straight_completed_on_river1 = True if two_card_completing_straights_river_1 else False
         straight_completed_on_river2 = True if two_card_completing_straights_river_2 else False
 
-        return straight_completed_on_river1, two_card_completing_straights_river_1, straight_completed_on_river2, two_card_completing_straights_river_2
+        # Any not real combis in two_card_completing_straights_river_1, remove, because I reference two_card_completing_straights_river_1[0] in other functions
+        final_two_card_completing_straights_river_1 = []
+        if two_card_completing_straights_river_1:
+            for enum,combi in enumerate(two_card_completing_straights_river_1):
+                if any(card > 14 for card in combi):
+                    pass
+                else:
+                    final_two_card_completing_straights_river_1.append(combi)
+        final_two_card_completing_straights_river_2 = []
+        if two_card_completing_straights_river_2:
+            for enum,combi in enumerate(two_card_completing_straights_river_2):
+                if any(card > 14 for card in combi):
+                    pass
+                else:
+                    final_two_card_completing_straights_river_2.append(combi)
+
+        return straight_completed_on_river1, final_two_card_completing_straights_river_1, straight_completed_on_river2, final_two_card_completing_straights_river_2
 
     def two_card_straight_flush_combis_on_river_generator(self):
         """
@@ -437,16 +452,18 @@ class AnalyseMyHandOnRiver:
         did_i_river_any_flush_river2 = None
         my_hand = list(zip(self.num_list, self.suit_list))
         if self.did_flush_completed_on_river1:
-            if (self.nut_flush_nums_river1, self.nut_flush_suit_river1) in my_hand:
-                did_i_river_any_flush_river1 = 'nut'
-            elif self.suit_list.count(self.nut_flush_suit_river1) >= 2:
-                did_i_river_any_flush_river1 = 'some'
+            if self.suit_list.count(self.nut_flush_suit_river1)>=2:
+                if (self.nut_flush_nums_river1, self.nut_flush_suit_river1) in my_hand:
+                    did_i_river_any_flush_river1 = 'nut'
+                elif self.suit_list.count(self.nut_flush_suit_river1) >= 2:
+                    did_i_river_any_flush_river1 = 'some'
         if self.did_flush_completed_on_river2:
-            if (self.nut_flush_nums_river2, self.nut_flush_suit_river2) in my_hand:
-                did_i_river_any_flush_river2 = 'nut'
-            elif self.suit_list.count(self.nut_flush_suit_river2) >= 2:
-                did_i_river_any_flush_river2 = 'some'
-
+            if self.suit_list.count(self.nut_flush_suit_river2)>=2:
+                if (self.nut_flush_nums_river2, self.nut_flush_suit_river2) in my_hand:
+                    did_i_river_any_flush_river2 = 'nut'
+                elif self.suit_list.count(self.nut_flush_suit_river2) >= 2:
+                    did_i_river_any_flush_river2 = 'some'
+        # Nullification done in did_flush_completed_on_river1
         return did_i_river_any_flush_river1, did_i_river_any_flush_river2
 
     def did_i_river_straight_on_river(self):
@@ -476,6 +493,10 @@ class AnalyseMyHandOnRiver:
 
         if 1 in self.num_list:
             self.num_list.remove(1)
+
+        # Nullification
+        did_i_river_any_straight_on_river1 = False if self.did_flush_completed_on_river1 or self.did_board_pair_on_river1 else did_i_river_any_straight_on_river1
+        did_i_river_any_straight_on_river2 = False if self.did_flush_completed_on_river2 or self.did_board_pair_on_river2 else did_i_river_any_straight_on_river2
 
         return did_i_river_any_straight_on_river1, did_i_river_any_straight_on_river2
 
