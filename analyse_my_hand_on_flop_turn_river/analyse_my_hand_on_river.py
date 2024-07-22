@@ -572,7 +572,7 @@ class AnalyseRiverDecision(AnalyseMyHandOnRiver):
         this will make things much clearer to read.
         """
         has_it_been_three_bet = True if self.guy_to_right_bet_size > self.pot_size else False
-        exploit_on_river = possible_exploit_on_river(fold_tracker, my_position, guy_to_right_bet_size, extra_information, AMHOF, AMHOT, AMHOR)
+        exploit_on_river = possible_exploit_on_river(fold_tracker, my_position, guy_to_right_bet_size, extra_information, AMHOF, AMHOT, AMHOR, self)
 
         what_I_hit_on_river_for_logger_only = {
             # river1

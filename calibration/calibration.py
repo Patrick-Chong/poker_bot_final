@@ -264,9 +264,9 @@ def detect_river_nums_and_suit():
 
 print(generate_num_list_from_my_hand())  # generated image of 6 cards in my hand and each individual card
 #
-# print(get_stack_sizes())  # generates image of everyone's stack size
+print(get_stack_sizes())  # generates image of everyone's stack size
 
-# print(detect_flop_nums_and_suit())  # generates image of the 3 cards on the flop
+print(detect_flop_nums_and_suit())  # generates image of the 3 cards on the flop
 #
 # print(detect_turn_nums_and_suit())  # generates image of the turn card by itself
 #

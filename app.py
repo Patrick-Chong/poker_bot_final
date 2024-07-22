@@ -235,7 +235,7 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information,
         TF = TheFlop()
         flop1, flop2, misdetected_board = TF.organise_flop()
         if not misdetected_board:
-            AMHOF = AnalyseMyHandOnFlop(num_list, suit_list, flop1, flop2)
+            AMHOF = AnalyseMyHandOnFlop(num_list, suit_list, flop1, flop2, my_position)
             my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, \
             my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2 = AMHOF.my_hand_ratings_on_both_flops()
             flop_turn_river_cards_board_1, flop_turn_river_cards_board_2 = flop1, flop2

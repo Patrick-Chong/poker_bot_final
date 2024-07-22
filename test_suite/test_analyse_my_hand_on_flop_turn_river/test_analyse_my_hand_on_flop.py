@@ -31,6 +31,8 @@ class TestFlopHelper:
         ([[14, 'S'], [13, 'S'], [12, 'S']], [[11, 'S'], [10, 'S'], [2, 'S']], (True, True, 9, 'S', 9, 'S')),
         ([[14, 'S'], [13, 'S'], [12, 'S']], [[11, 'C'], [10, 'C'], [11, 'S']], (True, False, 10, 'S', None, None)),
         ([[14, 'S'], [13, 'S'], [6, 'S']], [[14, 'S'], [13, 'S'], [6, 'S']], (True, True, 12, 'S', 12, 'S')),
+        # no flush
+        ([[14, 'S'], [13, 'C'], [6, 'C']], [[14, 'S'], [13, 'C'], [6, 'C']], (False, False, None, None, None, None)),
     ])
     @mock.patch('flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
     def test_made_flush_on_flop(self, mock_detect_turn_nums_and_suit, flop1, flop2, expected_output):
@@ -70,6 +72,7 @@ class TestFlopHelper:
 
     @pytest.mark.parametrize('flop1,flop2,is_flush_completed_on_flop,is_board_paired_on_flop,expected_output', [
         ([[9, 'S'], [7, 'S'], [5, 'C']], [[9, 'S'], [7, 'S'], [5, 'C']], False, False, (True, 14, 'S', True, 14, 'S')),
+        # Test no flush draw
         ([[9, 'S'], [8, 'C'], [7, 'D']], [[9, 'S'], [8, 'C'], [7, 'D']], False, False, (False, None, None, False, None, None)),
         ([[14, 'S'], [6, 'S'], [5, 'C']], [[14, 'S'], [6, 'S'], [5, 'C']], False, False, (True, 13, 'S', True, 13, 'S')),
         ([[14, 'S'], [13, 'S'], [5, 'C']], [[14, 'S'], [13, 'S'], [5, 'C']], False, False, (True, 12, 'S', True, 12, 'S')),
@@ -100,6 +103,8 @@ class TestFlopHelper:
         ([[9, 'S'], [11, 'S'], [5, 'C']], [[13, 'S'], [12, 'S'], [5, 'C']], 14, 'S', False, (10, 10, 8, 8)),
         # # Test nullificaiton if board paired
         ([[9, 'S'], [8, 'S'], [9, 'C']], [[13, 'S'], [7, 'S'], [7, 'C']], 14, 'S', True, (False, False, False, False)),
+        # Test if no flush draw
+        ([[9, 'S'], [7, 'H'], [5, 'C']], [[9, 'S'], [7, 'H'], [5, 'C']], None, None, False, (None, None, None, None)),
     ])
     def test_second_nut_flush_draw(self, flop1, flop2, nut_flush_draw_nums_on_flop, nut_flush_draw_suit_on_flop,
                                    is_board_paired_on_flop, expected_output):
@@ -391,7 +396,6 @@ class TestAnalyseMyHandOnFlop:
         actual = amhof.over_pair_non_completed_flop()
         assert actual == expected
 
-
     @pytest.mark.parametrize('any_straight_or_wrap_draw_flop, any_flush_draw_flop, any_two_pair_flop, '
                              'any_set_on_a_non_completed_flop, over_pair_non_completed_flop,flopped_top_set_no_made_flush_straight_flop,'
                              'dry_flop, hand_ratings_flop1_made, hand_ratings_flop2_made, hand_ratings_flop1_draw, hand_ratings_flop2_draw,'
@@ -603,6 +607,7 @@ class TestAnalyseMyHandOnFlop:
         ([[13, 'C'], [9, 'D'], [8, 'D']], [[12, 'C'], [11, 'C'], [10, 'D']], [14, 14, 13, 13, 9, 8], ['C', 'D', 'S', 'S', 'C', 'C'], False, False),  # same nut flush draw on both boards but they are not the same
         ([[13, 'C'], [9, 'C'], [8, 'D']], [[12, 'C'], [11, 'C'], [10, 'S']], [14, 14, 13, 13, 9, 8], ['C', 'S', 'S', 'S', 'S', 'C'], True, False),  # same nut flush draw on both boards but board paired
         ([[8, 'D'], [3, 'D'], [2, 'C']], [[11, 'D'], [3, 'D'], [2, 'C']], [14, 14, 12, 11, 6, 4], ['H', 'D', 'C', 'H', 'C', 'S'], False, False),  # issue with bot I didn't have nut flush draw but it marked it as such
+        ([[13, 'H'], [9, 'C'], [8, 'D']], [[12, 'H'], [11, 'C'], [10, 'S']], [14, 14, 13, 13, 9, 8], ['C', 'S', 'S', 'S', 'S', 'C'], False, False),  # no flush draw
     ])
     def test_nut_flush_draw_both_flops(self, flop1, flop2, num_list, suit_list, is_board_paired_on_flop, expected_res):
         amhof = AnalyseMyHandOnFlop(num_list, suit_list, flop1, flop2)
@@ -656,7 +661,6 @@ class TestAnalyseMyHandOnFlop:
 
         actual = amhof.nut_straight_on_closed_rainbow_board()
         assert actual == expected_res
-
 
     @pytest.mark.parametrize('flop1,flop2,num_list,expected_res', [
         ([[10, 'S'], [9, 'D'], [2, 'C']], [[10, 'S'], [9, 'D'], [2, 'C']], [14, 13, 12, 11, 10, 9], (True, True, [10, 9], [10, 9])),  # I have top two pair
@@ -900,6 +904,7 @@ class TestAnalyseMyHandOnFlop:
         ([14, 14, 13, 9, 8, 7], ['S', 'C', 'H', 'C', 'S', 'C'], [[9, 8, 7], [8, 7, 4], [7, 4, 3], [4, 3, 2]], True, 'S', (True, True, True, True)),  # nut wrap + non nut flush draw
         ([14, 14, 13, 8, 7, 4], ['S', 'C', 'H', 'C', 'S', 'C'], [[9, 8, 7], [8, 7, 4], [7, 4, 3], [4, 3, 2]], True, 'S', (False, False, False, False)),  # non nut wrap + non nut flush draw
         ([14, 14, 13, 9, 8, 7], ['S', 'C', 'H', 'C', 'S', 'C'], [[9, 8, 7], [8, 7, 4], [7, 4, 3], [4, 3, 2]], False, None, (False, False, True, True)),  # nut wrap but no flush draw on flop
+
     ])
     @mock.patch('flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
     def test_nut_wrap_non_nut_flush_draw(self, mock_detect_flop_nums_and_suit, num_list, suit_list, three_card_wrap_combis_on_flop,
@@ -940,6 +945,7 @@ class TestAnalyseMyHandOnFlop:
         ([[10, 'S'], [9, 'S'], [2, 'C']], [[10, 'S'], [9, 'S'], [2, 'C']],[13, 11, 8, 8, 7, 4], ['S', 'S', 'C', 'C', 'C', 'C'], (False, False)),  # no nut flush draw + do have straight draw
         ([[10, 'S'], [9, 'S'], [2, 'C']], [[10, 'S'], [9, 'S'], [2, 'C']],[14, 12, 8, 8, 6, 4], ['S', 'S', 'C', 'C', 'C', 'C'], (False, False)),  # nut flush draw + do not have straight draw
         ([[10, 'S'], [9, 'S'], [2, 'C']], [[10, 'S'], [9, 'S'], [2, 'C']],[14, 11, 8, 8, 7, 4], ['S', 'C', 'C', 'C', 'C', 'C'], (False, False)),  # nut flush draw nums but no flush draw + straight open-ended
+        ([[10, 'S'], [9, 'H'], [2, 'C']], [[10, 'S'], [9, 'H'], [2, 'C']],[14, 11, 8, 8, 7, 4], ['S', 'S', 'C', 'C', 'C', 'C'], (False, False)),  # no flush draw
     ])
     @mock.patch('flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
     def test_nut_flush_draw_and_open_ended_straight(self, mock_detect_flop_nums_and_suit, flop1,flop2,num_list,suit_list,expected_res):
@@ -1011,6 +1017,7 @@ class TestAnalyseMyHandOnFlop:
         ([[10, 'S'], [9, 'S'], [2, 'C']], [[10, 'S'], [9, 'S'], [2, 'C']],[13, 12, 8, 9, 7, 2], ['S', 'C', 'S', 'C', 'C', 'C'], (True, True)),  # second nut flush draw with two pair
         ([[10, 'S'], [9, 'S'], [2, 'C']], [[10, 'S'], [9, 'S'], [2, 'C']],[13, 13, 8, 8, 7, 4], ['S', 'C', 'C', 'C', 'C', 'C'], (False, False)),  # only second nut flush nums but no flush draw
         ([[10, 'S'], [9, 'S'], [2, 'C']], [[10, 'S'], [9, 'S'], [2, 'C']],[13, 12, 8, 8, 7, 4], ['S', 'C', 'S', 'C', 'C', 'C'], (False, False)),  # second nut flush draw but no two pair or overpair
+        ([[10, 'S'], [9, 'H'], [2, 'C']], [[10, 'S'], [9, 'H'], [2, 'C']],[13, 13, 8, 8, 7, 4], ['S', 'C', 'S', 'C', 'C', 'C'], (False, False)),  # no flush draw
     ])
     @mock.patch('flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
     def test_second_nut_flush_draw_with_two_pair_or_overpair_on_flop(self, mock_detect_flop_nums_and_suit, flop1,flop2,num_list,suit_list,expected_res):

@@ -72,6 +72,7 @@ class TestAnalyseMyHandOnTurn:
     @pytest.mark.parametrize('turn1,turn2,did_board_pair_on_turn,expected', [
         ([[10, 'S'], [10, 'S'], [7, 'S'], [2, 'C']], [[10, 'S'], [10, 'S'], [7, 'S'], [2, 'C']], False, (True, 14, 'S', True, 14, 'S')),
         ([[14, 'C'], [13, 'S'], [2, 'C'], [2, 'C']], [[14, 'C'], [13, 'S'], [2, 'C'], [2, 'C']], False, (True, 13, 'C', True, 13, 'C')),
+        # Test no flush completed
         ([[10, 'S'], [9, 'C'], [7, 'C'], [2, 'S']], [[10, 'S'], [9, 'C'], [7, 'C'], [2, 'S']], False, (False, None, None, False, None, None)),
         # Test if the other board contains the nut flush nums
         ([[14, 'S'], [13, 'S'], [12, 'S'], [2, 'C']], [[11, 'S'], [10, 'C'], [3, 'S'], [2, 'S']], False, (True, 10, 'S', True, 10, 'S')),
@@ -139,6 +140,7 @@ class TestAnalyseMyHandOnTurn:
     @pytest.mark.parametrize('turn1,turn2,board_pair_top_card_turn,expected', [
         ([[10, 'S'], [7, 'S'], [6, 'H'], [2, 'C']], [[10, 'S'], [7, 'S'], [6, 'H'], [2, 'C']], False, (True, [[14, 'S']], True, [[14, 'S']])),
         ([[14, 'S'], [13, 'S'], [8, 'H'], [2, 'H']], [[14, 'S'], [13, 'S'], [8, 'H'], [2, 'H']], False, (True, [[12, 'S'], [14, 'H']], True, [[12, 'S'], [14, 'H']])),
+        # Test no flush draw
         ([[14, 'S'], [13, 'C'], [8, 'H'], [2, 'D']], [[14, 'S'], [13, 'C'], [8, 'H'], [2, 'D']], False, (False, [], False, [])),
         # Test board paired
         ([[14, 'S'], [13, 'S'], [8, 'H'], [2, 'H']], [[14, 'S'], [13, 'S'], [8, 'H'], [2, 'H']], True, (False, [], False, [])),
