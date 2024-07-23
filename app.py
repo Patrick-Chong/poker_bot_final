@@ -12,6 +12,7 @@ from exploit import possible_exploit_on_flop, possible_exploit_on_turn
 from exploitable_board_check import exploitable_board
 from get_static_info_pre_flop import RunFirstOneTime
 from flop_turn_river_cards import TheFlop, TheTurn, TheRiver
+import os
 
 ftr = FlopTurnRiver()
 rfot = RunFirstOneTime()
@@ -68,6 +69,7 @@ def go_to_the_right_street(action, street_we_are_on, extra_information, my_hand_
         print('Running analysis on_turn to see what action to take')
         logger.info('Running analysis on_turn to see what action to take')
         action, extra_information = run_this_on_the_turn_app_dot_py(extra_information, my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
+                                                                    my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
                                                                     flop_turn_river_cards_board_1, flop_turn_river_cards_board_2, AMHOF, AMHOT)
     elif street_we_are_on == 'on_river':
         print('Running analysis on_river to see what action to take')
@@ -132,7 +134,7 @@ def run_this_on_the_flop_app_dot_py(extra_information, my_hand_rating_made_on_bo
 
 
 def run_this_on_the_turn_app_dot_py(extra_information, my_hand_rating_on_turn1, my_hand_rating_on_turn2,
-                                    turn1, turn2, AMHOF, AMHOT):
+                                    my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2, turn1, turn2, AMHOF, AMHOT):
 
     PSABM = PotSizeAndActionBehindMe(my_position)
     pot_size = PSABM.pot_size()
@@ -151,6 +153,7 @@ def run_this_on_the_turn_app_dot_py(extra_information, my_hand_rating_on_turn1, 
     ATD = AnalyseTurnDecision(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind)
 
     action_on_turn, first_bettor = ATD.analyse_action_on_turn(my_hand_rating_on_turn1, my_hand_rating_on_turn2,
+                                                              my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
                                                               extra_information, AMHOT, turn1, turn2)
     if action_on_turn == 'CALL':
         if exploit_on_turn:
@@ -476,7 +479,13 @@ while True:
             click_fold_call_bet('FOLD')  # Folding current hand to move to next hand
         else:
             if ftr.determine_on_what_street() in ('pre_flop_play', 'on_flop'):  # on_flop in case it is bomb pot
-                run_new_hand()  # ENTRY POINT!!!!
+                # Below will keep the bot running even if an Exception is hit
+                try:
+                    run_new_hand()  # ENTRY POINT!!!!
+                except Exception as e:
+                    os.system("echo 'BEER TIME!'")
+                    os.system("say 'BEER TIME!'")
+                    logging.exception('Hit an Exception in code, see test2.txt for more details')
             else:
                 print('Looks like we started running bot on turn or river, folding and moving to next hand')
                 while ftr.determine_on_what_street() not in ('pre_flop_play', 'on_flop'):

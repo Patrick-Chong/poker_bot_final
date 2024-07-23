@@ -33,8 +33,8 @@ class AnalyseTurnDecision:
         """
         return hand_rating_on_turn1 >= 6.5 or hand_rating_on_turn2 >= 6.5
 
-    def both_turn_combination_rating_check(self, hand_rating_on_turn1, hand_rating_on_turn2, AMHOT, turn1, turn2,
-                                           extra_information):
+    def both_turn_combination_rating_check(self, hand_rating_on_turn1, hand_rating_on_turn2, hand_rating_on_turn1_draw,
+                                           hand_rating_on_turn2_draw, AMHOF, AMHOT, turn1, turn2, extra_information):
         """
         #1.
         If I have AKQJ10 straight on turn (no board pair or flush completed), and two pair on other board
@@ -81,7 +81,7 @@ class AnalyseTurnDecision:
         if AMHOT.AKQJ10_nut_straight_in_my_hand_turn1:
             if nothing_completed_turn2:
                 if AMHOT.turned_top_two_pair_turn2 or (AMHOT.any_two_pair_in_my_hand_turn2 and AMHOT.any_two_pair_with_A_K_top_pair_turn2):
-                    return True
+                    return 6, 6.5, hand_ratings_turn1_draw, hand_ratings_turn2_draw
         if AMHOT.AKQJ10_nut_straight_in_my_hand_turn2:
             if nothing_completed_turn1:
                 if AMHOT.turned_top_two_pair_turn1 or (AMHOT.any_two_pair_in_my_hand_turn1 and AMHOT.any_two_pair_with_A_K_top_pair_turn1):
@@ -115,33 +115,41 @@ class AnalyseTurnDecision:
 
         return False
 
-    def analyse_action_on_turn(self, hand_rating_on_turn1, hand_rating_on_turn2, extra_information, AMHOT, turn1, turn2):
+    def analyse_action_on_turn(self, hand_rating_on_turn1_made, hand_rating_on_turn2_made, hand_rating_on_turn1_draw,
+                               hand_rating_on_turn2_draw, extra_information, AMHOT, turn1, turn2):
 
-        first_bettor = self.first_bettor_on_turn(hand_rating_on_turn1, hand_rating_on_turn2)
-        both_turn_ratings = self.both_turn_combination_rating_check(hand_rating_on_turn1, hand_rating_on_turn2, AMHOT,
-                                                                    turn1, turn2, extra_information)
-        # STRATEGY FOR MY PLAY:
+        first_bettor = self.first_bettor_on_turn(hand_rating_on_turn1_made, hand_rating_on_turn2_made)
+        both_turn_ratings = self.both_turn_combination_rating_check(hand_rating_on_turn1_made, hand_rating_on_turn2_made,
+                                                                    hand_rating_on_turn1_draw, hand_rating_on_turn2_draw,
+                                                                    AMHOF, AMHOT, turn1, turn2, extra_information)
         # For now I'll ignore SPR for check raising. When I record my plays; much easier to identify where I can go for check raises;
-        if hand_rating_on_turn1 == 7 or hand_rating_on_turn2 == 7:
+        # STRATEGY FOR MY PLAY:
+
+        # REMINDER: for the ratings here, it should ONLY be both hands having something solid, otherwise other things will
+        # be picked up in on both_hands_... or exploit functions.
+
+        # BET/get in RATINGS
+        if hand_rating_on_turn1_made == 7 or hand_rating_on_turn2_made == 7:
             return 'BET', first_bettor
-        if (hand_rating_on_turn1 == 6.75 and hand_rating_on_turn2 >= 5) or (hand_rating_on_turn2 == 6.75 and hand_rating_on_turn1 >= 5):
+        if (hand_rating_on_turn1_made == 6.75 and (hand_rating_on_turn2_made >= 6.75 or hand_rating_on_turn2_draw >= 6.75)) or \
+                (hand_rating_on_turn2_made == 6.75 and (hand_rating_on_turn1_made >= 6.75 or hand_rating_on_turn1_draw >= 6.75)):
             return 'BET', first_bettor
-        if (hand_rating_on_turn1 == 6.5 and hand_rating_on_turn2 == 6) or (hand_rating_on_turn2 == 6.5 and hand_rating_on_turn1 == 6):
-            return 'BET', first_bettor
-        if (hand_rating_on_turn1 == 6 and hand_rating_on_turn2 >= 5) or (hand_rating_on_turn2 == 6 and hand_rating_on_turn1 >= 5):
-            if not self.guy_to_right_bet_size:
+
+        # BET if not BET or CALL a bet, (call a thee-bet?- only one card to come)
+        if hand_rating_on_turn1_made >= 6:
+            if hand_rating_on_turn2_made >= 6 or hand_rating_on_turn2_draw >= 6:
+                return 'BET', first_bettor
+        if hand_rating_on_turn2_made >= 6:
+            if hand_rating_on_turn1_made >= 6 or hand_rating_on_turn1_draw >= 6:
                 return 'BET', first_bettor
 
-        if both_turn_ratings:
-            return 'BET', first_bettor
-
-        # NEED TO ATT IF IT IS THREE-BET SOMEWHERE HERE.
-        # ALSO NEED TO SEE HOW DEEP OR NOT DEEP WE ARE - I.E. SPR
-        # TO DO: LOOK AT NEW RATINGS AND SEE IF THIS PLAY MAKES SENSE HERE.
-        if hand_rating_on_turn1 == 6.75 or hand_rating_on_turn2 == 6.75:
-            # add here if three-bet and we are deep then potentially fold.
-            if self.guy_to_right_bet_size:
-                return 'CALL', first_bettor
+        # # NEED TO ATT IF IT IS THREE-BET SOMEWHERE HERE.
+        # # ALSO NEED TO SEE HOW DEEP OR NOT DEEP WE ARE - I.E. SPR
+        # # TO DO: LOOK AT NEW RATINGS AND SEE IF THIS PLAY MAKES SENSE HERE.
+        # if hand_rating_on_turn1 == 6.75 or hand_rating_on_turn2 == 6.75:
+        #     # add here if three-bet and we are deep then potentially fold.
+        #     if self.guy_to_right_bet_size:
+        #         return 'CALL', first_bettor
 
         if not self.guy_to_right_bet_size:
             return 'CALL', first_bettor
@@ -979,7 +987,6 @@ class AnalyseMyHandOnTurn:
 
         # Analyse whether each turn is paired and if we have anything
         # turn 1
-
         if self.board_pair_top_card_turn1:
             # top card paired 10 10 7 5
             if turn1_nums[1] in self.num_list and turn1_nums[2] in self.num_list:  # 10 7 in my hand
