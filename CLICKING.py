@@ -1,16 +1,12 @@
 import pyautogui
 import time
+import sys
 
 
 
-# print(pyautogui.position()) # tells you the position of where your mouse currently is on screen.
+from pynput.mouse import Button, Controller
 
-# pyautogui.moveTo(536, 869) # used to move the mouse to this point, the third arg is the number of second to get to that position, 
-#                            # nothing is passed, the mouse moves there instantaneously.
 
-# pyautogui.dragTo(100, 200, button='left') # drag mouse to X of 100, Y of 200 while holding down left mouse button
-
-# pyautogui.click() # click the mouse
 
 
 def click_fold_call_bet(action): 
@@ -36,30 +32,30 @@ def click_fold_call_bet(action):
 
 	if action == 'FOLD': 
 		pyautogui.moveTo(320, 815)
-		pyautogui.click(x=320, y=815, clicks=2, interval=0.5)
+		pyautogui.write('9')
+		time.sleep(1.3)
 		# Sometimes, we need to click an additional 'yes'/'confirm'
-		pyautogui.click(x=593, y=591, clicks=2, interval=0.5)
+		pyautogui.moveTo(578, 588)  # coordinates are not right change it here
+		pyautogui.write('9')
 
 	elif action == 'CALL': 
 		pyautogui.moveTo(495, 815)
-		pyautogui.click(x=495, y=815, clicks=2, interval=0.5)
+		pyautogui.write('9')
 
 	elif action == 'BET': 
 		pyautogui.moveTo(635, 815)
-		pyautogui.moveTo(635, 815)
-		time.sleep(0.5)
-		pyautogui.click(x=635, y=815, clicks=2, interval=0)  # only can click on this one time
-		time.sleep(0.5)
+		pyautogui.write('9')
+		time.sleep(1.3)
 		pyautogui.moveTo(535, 815)  # move to the POT button
-		pyautogui.moveTo(535, 815)
-		pyautogui.moveTo(535, 815)
-		pyautogui.click(x=535, y=815, clicks=2, interval=0)
-		time.sleep(0.5)
+		pyautogui.write('9')
+		time.sleep(1.3)
 		pyautogui.moveTo(635, 815)
-		pyautogui.click(x=635, y=815, clicks=2, interval=0)
+		pyautogui.write('9')
 
 	else: 
 		print(f'the action is {action}; BET, CALL or FOLD was not detected for some reason')
 		breakpoint()
 
-# print(click_fold_call_bet('BET'))
+
+# click_fold_call_bet('BET')
+# print(pyautogui.position())

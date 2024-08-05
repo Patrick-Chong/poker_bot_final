@@ -131,6 +131,10 @@ class PreFlopHandCombinations:
         # extra pre_flop hands helper functions
         self.four_running_cards_with_at_most_two_gaps_generator = self.four_running_cards_with_at_most_two_gaps()
 
+        # four card wrap with at most one gap
+        self.four_card_wrap_with_at_most_one_gap_f = self.four_card_wrap_with_at_most_one_gap()
+        self.four_card_wrap_with_at_most_one_gap_with_pair_double_suited_f = self.four_card_wrap_with_at_most_one_gap_with_pair_double_suited()
+
         # 6 cards connected
         self.six_cards_connected_generator = self.six_cards_connected()
 
@@ -138,10 +142,6 @@ class PreFlopHandCombinations:
         self.three_card_wrap_plus_pair_generator = self.three_card_wrap_and_three_card_wrap_plus_pair()
         self.is_three_card_wrap_in_my_hand = self.three_card_wrap_plus_pair_generator[0]
         self.is_three_card_wrap_plus_pair_in_my_hand = self.three_card_wrap_plus_pair_generator[1]
-
-        # four card wrap with at most one gap
-        self.four_card_wrap_with_at_most_one_gap_f = self.four_card_wrap_with_at_most_one_gap()
-        self.four_card_wrap_with_at_most_one_gap_with_pair_double_suited_f = self.four_card_wrap_with_at_most_one_gap_with_pair_double_suited()
 
         # all high cards in my hand
         self.all_six_cards_above_10_ds_f = self.all_six_cards_above_10_ds()
@@ -981,6 +981,9 @@ class RunPreFlop(PreFlopHandCombinations):
             return 'four_bet'
 
     def action_pre_flop(self, limped_or_3_bet_to_me_pre_flop, does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play):
+        """
+        N.B. I have given thought to playing in position pre_flop given my exploit and first_bettor rely on being in position.
+        """
         premium_positions = (5, 6)
         # 1) Very strong hands- willing to get it all in pre_flop with these hands
         if self.double_suited_aces_f:
@@ -995,6 +998,7 @@ class RunPreFlop(PreFlopHandCombinations):
 
         # 2) 5k strat hands
         elif does_my_hand_meet_5k_strat:
+            # I have thought about including my_position to this play, but I would act the same in position or OOP.
             print('my hand met the pre_flop 5k strat')
             logger.info('my hand met the pre_flop 5k strat')
 
@@ -1008,9 +1012,6 @@ class RunPreFlop(PreFlopHandCombinations):
                 # PUTTING TOO MUCH MONEY IN PRE_FLOP IS JUST GAMBLING, AS IT'S 50/50
                 return 'FOLD'
 
-        # 3) Extra hands; I saw pros like Vidi play and after some thought it makes sense to play
-        # especially because it can hit the nuts on the flop or turn 'easily' on the right board
-        # I think for now just play it if it has been limped or single bet, any more, fold it because it is not that strong
         elif extra_pre_flop_hands_to_play:
             print('my hand met the extra_hands to play pre_flop')
             logger.info('my hand met the extra_hands to play pre_flop')
@@ -1020,24 +1021,32 @@ class RunPreFlop(PreFlopHandCombinations):
                 elif limped_or_3_bet_to_me_pre_flop == 'bet':
                     return 'CALL'
 
-        # THINK ABOUT ADDING MORE 'MEDIOCRE' BUT STILL VERY STRONG HANDS HERE AS PART OF 5K STRAT
-        # TO BE PLAYED PRE_FLOP ONLY IN POSITION 5 OR 6!!!
-        # (see extra pre_flop hands to play above)
-        print('my hand did not meet 5k strat or extra_hands strat pre_flop, so folding')
+        print('my hand did not meet criteria for 5k strat or extra_hands strat pre_flop, so folding')
         logger.info('my hand did not meet 5k strat or extra_hands strat pre_flop, so folding')
         return 'FOLD'
 
     def pre_flop_action(self, does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play):
         limped_or_3_bet_to_me_pre_flop = self.limped_or_3_bet_to_me_pre_flop()
 
-        action = self.action_pre_flop(limped_or_3_bet_to_me_pre_flop, does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play)
-        extra_information = dict()  # store if someone 3-bet pre_flop ; commenting out for now
-        extra_information['three_bet_pre_flop'] = True if limped_or_3_bet_to_me_pre_flop == 'three_bet' else False
-        print('three bet pre_flop') if extra_information.get('three_bet_pre_flop') else print('not three bet pre_flop')
-        if self.pre_flop_bet_amount == 0 and action == 'FOLD':
+        pre_flop_action = self.action_pre_flop(limped_or_3_bet_to_me_pre_flop, does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play)
+        extra_information = dict()
+        extra_information['opp_bet_pre_flop'] = False
+        extra_information['opp_bet_pre_flop'] = False
+        extra_information['i_bet_pre_flop'] = False
+
+        # Record the action pre_flop in extra_information
+        if pre_flop_action == 'BET':
+            extra_information['i_bet_pre_flop'] = True
+        if pre_flop_action == 'CALL':
+            if limped_or_3_bet_to_me_pre_flop in ('bet', 'three_bet', 'four_bet'):
+                extra_information['opp_bet_pre_flop'] = True
+            else:  # limped_or_3_bet_to_me_pre_flop == limped
+                extra_information['limped_pre_flop'] = True
+
+        if self.pre_flop_bet_amount == 0 and pre_flop_action == 'FOLD':
             # EDGE CASE: everyone checked to me, and I am big blind
-            action = 'CALL'
-        return action, extra_information
+            pre_flop_action = 'CALL'
+        return pre_flop_action, extra_information
 
 # x = RunPreFlop()
 # print(scan_call_button_to_see_bet_amount())

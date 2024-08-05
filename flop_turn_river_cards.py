@@ -163,7 +163,7 @@ class TheFlop:
 		flop2_suit = []
 
 		# REAL APP COORDINATES
-		pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_flop1.png", region=(731, 780, 233, 30))
+		pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_flop1.png", region=(732, 780, 233, 30))
 		pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_flop2.png", region=(735, 900, 233, 31))
 		image_of_flop1_cards = Image.open(f"{sys.path[0]}/photo_dump/ss_of_flop1.png")
 		image_of_flop2_cards = Image.open(f"{sys.path[0]}/photo_dump/ss_of_flop2.png")

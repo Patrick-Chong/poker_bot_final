@@ -23,15 +23,17 @@ class AnalyseTurnDecision:
 
     def first_bettor_on_turn(self, hand_rating_on_turn1, hand_rating_on_turn2):
         """
-        This function will cover the case where it is checked to me on the flop and I have something decent on one
+        This function will cover the case where it is ***checked on the flop*** and I have something decent on one
         board and not much/nothing on the other board.
         Basically not enough for hand_rating to say 'BET'.
 
         #1) if all checked on flop and checked to me on turn and I hit any sort of house -> BET
         (I generalised this to any 6.5 rated hand, rather than just house but house was the intention)
         this will be better when I split DRAW and MADE strat on the turn, but for now any 6.5 rated, bet it if it was passive before me.
+        X2 - twice this scenario was hit.
+
         """
-        return hand_rating_on_turn1 >= 6.5 or hand_rating_on_turn2 >= 6.5
+        return hand_rating_on_turn1 >= 6 or hand_rating_on_turn2 >= 6
 
     def both_turn_combination_rating_check(self, hand_rating_on_turn1, hand_rating_on_turn2, hand_rating_on_turn1_draw,
                                            hand_rating_on_turn2_draw, AMHOF, AMHOT, turn1, turn2, extra_information):
@@ -116,7 +118,7 @@ class AnalyseTurnDecision:
         return False
 
     def analyse_action_on_turn(self, hand_rating_on_turn1_made, hand_rating_on_turn2_made, hand_rating_on_turn1_draw,
-                               hand_rating_on_turn2_draw, extra_information, AMHOT, turn1, turn2):
+                               hand_rating_on_turn2_draw, extra_information, AMHOF, AMHOT, turn1, turn2):
 
         first_bettor = self.first_bettor_on_turn(hand_rating_on_turn1_made, hand_rating_on_turn2_made)
         both_turn_ratings = self.both_turn_combination_rating_check(hand_rating_on_turn1_made, hand_rating_on_turn2_made,

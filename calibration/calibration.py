@@ -153,7 +153,7 @@ def detect_flop_nums_and_suit():
 	flop2_num = []
 
 	# REAL APP COORDINATES
-	pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_flop1.png", region=(731, 780, 233, 30))
+	pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_flop1.png", region=(732, 780, 233, 30))
 	pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_flop2.png", region=(735, 900, 233, 31))
 	image_of_flop1_cards = Image.open(f"{sys.path[0]}/photo_dump/ss_of_flop1.png")
 	image_of_flop2_cards = Image.open(f"{sys.path[0]}/photo_dump/ss_of_flop2.png")
@@ -262,12 +262,12 @@ def detect_river_nums_and_suit():
 	print(f'river2_num looks like {river2_num}')
 
 
-print(generate_num_list_from_my_hand())  # generated image of 6 cards in my hand and each individual card
+# print(generate_num_list_from_my_hand())  # generated image of 6 cards in my hand and each individual card
 #
-print(get_stack_sizes())  # generates image of everyone's stack size
+# print(get_stack_sizes())  # generates image of everyone's stack size
+#
+# print(detect_flop_nums_and_suit())  # generates image of the 3 cards on the flop
 
-print(detect_flop_nums_and_suit())  # generates image of the 3 cards on the flop
-#
 # print(detect_turn_nums_and_suit())  # generates image of the turn card by itself
 #
 # print(detect_river_nums_and_suit())  # generates image of the river card by itself

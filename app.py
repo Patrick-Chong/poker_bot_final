@@ -74,7 +74,8 @@ def go_to_the_right_street(action, street_we_are_on, extra_information, my_hand_
     elif street_we_are_on == 'on_river':
         print('Running analysis on_river to see what action to take')
         logger.info('Running analysis on_river to see what action to take')
-        action, extra_information = run_this_on_the_river_app_dot_py(extra_information, my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
+        # Note signature of run_this_on_the_river_app_dot_py is different to flop and turn, don't go change it.
+        action, extra_information = run_this_on_the_river_app_dot_py(extra_information, flop_turn_river_cards_board_1, flop_turn_river_cards_board_2,
                                                                      AMHOF, AMHOT, AMHOR)
 
     print(f'my action on {street_we_are_on} is {action}')
@@ -85,6 +86,11 @@ def run_this_on_pre_flop_app_dot_py(does_my_hand_meet_5k_strat, extra_pre_flop_h
     RPF = RunPreFlop(my_position, num_list, suit_list, big_blind)
     action_pre_flop, extra_information = RPF.pre_flop_action(does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play)
     click_fold_call_bet(action_pre_flop)
+
+    # Available for me to use in future streets:
+    # extra_information['i_bet_pre_flop']
+    # extra_information['opp_bet_pre_flop']
+    # extra_information['limped_pre_flop']
 
     return action_pre_flop, extra_information
 
@@ -100,7 +106,7 @@ def run_this_on_the_flop_app_dot_py(extra_information, my_hand_rating_made_on_bo
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
     no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position)
     exploit_on_flop = possible_exploit_on_flop(fold_tracker, my_position, guy_to_right_bet_size, is_board_exploitable, AMHOF,
-                                               flop1, flop2, num_list, suit_list, no_players_to_act_ahead_of_me)
+                                               flop1, flop2, num_list, suit_list, no_players_to_act_ahead_of_me, extra_information)
 
     AFD = AnalyseFlopDecision(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind)
 
@@ -154,7 +160,7 @@ def run_this_on_the_turn_app_dot_py(extra_information, my_hand_rating_on_turn1, 
 
     action_on_turn, first_bettor = ATD.analyse_action_on_turn(my_hand_rating_on_turn1, my_hand_rating_on_turn2,
                                                               my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
-                                                              extra_information, AMHOT, turn1, turn2)
+                                                              extra_information, AMHOF, AMHOT, turn1, turn2)
     if action_on_turn == 'CALL':
         if exploit_on_turn:
             print('BETTING because exploit_on_turn says so')
@@ -202,7 +208,7 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
             print('BETTING because exploit_on_river says so')
             logger.info('BETTING because exploit_on_river says so')
             action_on_river = 'BET'
-        if first_bettor and extra_information.get('checked_on_turn'):
+        elif first_bettor and extra_information.get('checked_on_turn'):
             print('BETTING because first_bettor on river says so')
             logger.info('BETTING because first_bettor on river says so')
             action_on_river = 'BET'
@@ -258,15 +264,19 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information,
             flop_turn_river_cards_board_1, flop_turn_river_cards_board_2 = turn1, turn2
             print(f'turn1 looks like: {flop_turn_river_cards_board_1} and turn2 looks like: {flop_turn_river_cards_board_2}')
             logger.info(f'turn1 looks like: {flop_turn_river_cards_board_1} and turn2 looks like: {flop_turn_river_cards_board_2}')
+            # Exploitable turn moved forward to run when it is my turn to act,same with river
 
     elif street_we_are_on == 'on_river':
+        # N.B. for the river I just 'set up' what I have, I don't actually fill in strength of my hands.
+        # I also generate what the two river cards are of course.
+        # Keep in mind this is done before it is my turn to act in most cases.
         TR = TheRiver()
         river1, river2, misdetected_board = TR.organise_river()
         if not misdetected_board:
             print(f'river1 looks like: {river1} and river2 looks like: {river2}')
             logger.info(f'river1 looks like: {river1} and river2 looks like: {river2}')
             AMHOR = AnalyseMyHandOnRiver(num_list, suit_list, river1, river2)
-            my_hand_rating_made_on_board1, my_hand_rating_made_on_board2 = river1, river2
+            flop_turn_river_cards_board_1, flop_turn_river_cards_board_2 = river1, river2
 
     return my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2, \
            flop_turn_river_cards_board_1, flop_turn_river_cards_board_2, street_we_are_on, streets_completed, misdetected_board, \
@@ -486,6 +496,7 @@ while True:
                     os.system("echo 'BEER TIME!'")
                     os.system("say 'BEER TIME!'")
                     logging.exception('Hit an Exception in code, see test2.txt for more details')
+
             else:
                 print('Looks like we started running bot on turn or river, folding and moving to next hand')
                 while ftr.determine_on_what_street() not in ('pre_flop_play', 'on_flop'):
