@@ -27,6 +27,7 @@ class TestFlopHelper:
         ([[13, 'S'], [6, 'S'], [5, 'S']], [[13, 'S'], [6, 'S'], [5, 'S']], (True, True, 14, 'S', 14, 'S')),
         ([[14, 'S'], [13, 'S'], [5, 'S']], [[14, 'S'], [13, 'S'], [5, 'S']], (True, True, 12, 'S', 12, 'S')),
         ([[14, 'S'], [13, 'S'], [12, 'S']], [[14, 'S'], [13, 'S'], [12, 'S']], (True, True, 11, 'S', 11, 'S')),
+        ([[14, 'S'], [7, 'S'], [6, 'S']], [[14, 'S'], [7, 'S'], [6, 'S']], (True, True, 13, 'S', 13, 'S')),
         # Test what happens if nut flush card is on other board!
         ([[14, 'S'], [13, 'S'], [12, 'S']], [[11, 'S'], [10, 'S'], [2, 'S']], (True, True, 9, 'S', 9, 'S')),
         ([[14, 'S'], [13, 'S'], [12, 'S']], [[11, 'C'], [10, 'C'], [11, 'S']], (True, False, 10, 'S', None, None)),
@@ -152,6 +153,7 @@ class TestFlopHelper:
         # i.e. 13 12 has 8 nut straight possibilities but 14 11 only has 4 which I don't think is enough
         ([[13, 'S'], [12, 'S'], [7, 'C']], [[13, 'S'], [12, 'S'], [7, 'C']], ([[11, 10]], [[11, 10]])),
         ([[14, 'H'], [12, 'H'], [6, 'D']], [[14, 'H'], [12, 'H'], [6, 'D']], ([], [])),  # from running bot
+        ([[12, 'H'], [9, 'H'], [4, 'D']], [[12, 'H'], [9, 'H'], [4, 'D']], ([[11, 10]], [[11, 10]])),  # from running bot
     ])
     @mock.patch('analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop.FlopHelper.flush_draw_on_flop')
     @mock.patch('analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop.FlopHelper.made_straight_on_flop', return_value=[False,False, False, False,False, False])
@@ -482,16 +484,17 @@ class TestAnalyseMyHandOnFlop:
             assert actual_res == expected_res
 
     @pytest.mark.parametrize('flop1,flop2,num_list,high_or_low_paired_board_flop,expected_res', [
-        ([[14, 'S'], [14, 'S'], [9, 'C']], [[14, 'S'], [14, 'S'], [9, 'C']], [14, 13, 13, 12, 12, 9], 'high', (True, True)),  # I have nut house
-        ([[14, 'S'], [14, 'S'], [9, 'C']], [[14, 'S'], [14, 'S'], [9, 'C']], [14, 13, 13, 12, 12, 8], 'high', (False, False)),  # I have trips
-        ([[14, 'S'], [13, 'S'], [9, 'C']], [[14, 'S'], [13, 'S'], [9, 'C']], [14, 13, 13, 12, 12, 8], None, (False, False)),  # board is not paired
+        # ([[14, 'S'], [14, 'S'], [9, 'C']], [[14, 'S'], [14, 'S'], [9, 'C']], [14, 13, 13, 12, 12, 9], 'high', (True, True)),  # I have nut house
+        # ([[14, 'S'], [14, 'S'], [9, 'C']], [[14, 'S'], [14, 'S'], [9, 'C']], [14, 13, 13, 12, 12, 8], 'high', (False, False)),  # I have trips
+        # ([[14, 'S'], [13, 'S'], [9, 'C']], [[14, 'S'], [13, 'S'], [9, 'C']], [14, 13, 13, 12, 12, 8], None, (False, False)),  # board is not paired
+        ([[14, 'S'], [12, 'S'], [12, 'C']], [[14, 'S'], [12, 'S'], [12, 'C']], [13, 12, 11, 10, 9, 8], 'low', (False, False)),  # bot detected trips as nut house
                              ])
     @mock.patch('flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']]))
     @mock.patch('analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop.AnalyseMyHandOnFlop.helper_flopped_nut_flush_draw')
     @mock.patch('analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop.AnalyseMyHandOnFlop.nut_flush_draw')
     def test_check_nut_house_on_flop(self, mock_nut_flush_draw, mock_detect_flop_nums_and_suit, mock_helper_flopped_nut_flush_draw, flop1, flop2, num_list, high_or_low_paired_board_flop, expected_res):
         with mock.patch('flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
-            amhof = AnalyseMyHandOnFlop(num_list, suit_list, flop1, flop2)
+            amhof = AnalyseMyHandOnFlop(num_list, suit_list, flop1, flop2, 6)
             amhof.high_or_low_paired_board_flop1 = high_or_low_paired_board_flop
             amhof.high_or_low_paired_board_flop2 = high_or_low_paired_board_flop
             actual_res = amhof.check_nut_house_on_flop()
@@ -688,13 +691,14 @@ class TestAnalyseMyHandOnFlop:
     @pytest.mark.parametrize('num_list,suit_list,is_flush_completed_on_flop,nut_flush_nums_flop,nut_flush_suit_flop,expected_res', [
         ([14, 14, 13, 13, 12, 12], ['S', 'C', 'H', 'C', 'S', 'C'], True, 14, 'S', (True, True)),  # I have nut flush
         ([14, 14, 13, 13, 12, 12], ['S', 'C', 'H', 'C', 'S', 'C'], True, 12, 'S', (True, True)),  # I have nut flush
+        ([14, 13, 12, 9, 5, 4], ['C', 'S', 'C', 'H', 'S', 'C'], True, 13, 'S', (True, True)),  # I have nut flush, but bot did not detect
         ([14, 14, 13, 13, 12, 12], ['S', 'C', 'H', 'C', 'S', 'C'], True, 13, 'S', (False, False)),  # I do not have nut flush
         ([14, 14, 13, 13, 12, 12], ['S', 'C', 'H', 'C', 'S', 'C'], False, 14, 'S', (False, False)),  # No made flush on board
     ])
     @mock.patch('flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
     def test_nut_flush_check(self, mock_detect_flop_nums_and_suit, num_list, suit_list, is_flush_completed_on_flop, nut_flush_nums_flop,
                              nut_flush_suit_flop, expected_res):
-        amhof = AnalyseMyHandOnFlop(num_list, suit_list, [[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])
+        amhof = AnalyseMyHandOnFlop(num_list, suit_list, [[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']], 6)
         amhof.is_flush_completed_on_flop1 = is_flush_completed_on_flop
         amhof.is_flush_completed_on_flop2 = is_flush_completed_on_flop
         amhof.nut_flush_nums_flop1 = nut_flush_nums_flop

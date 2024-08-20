@@ -93,4 +93,4 @@ def get_stack_sizes(my_position, fold_tracker):
 
 # Note that when running this script in isolation the below will set every stack that cannot be detected (i.e. an empty seat) it will set it to
 # the value of an existing stack that is in the hand.
-# print(get_stack_sizes(1, {1: False, 2: False, 3: False, 4: False, 5: False, 6: False}))
+# print(9999(4, {1: False, 2: False, 3: False, 4: False, 5: False, 6: False}))

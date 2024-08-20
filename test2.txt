@@ -1,277 +1,2067 @@
-2024-07-25,14:29:34, my_position is: 5
-2024-07-25,14:29:34, num_list is: [14, 12, 11, 10, 4, 2]
-2024-07-25,14:29:34, suit_list is: ['H', 'S', 'S', 'C', 'C', 'C']
-2024-07-25,14:29:34, big_blind is: 0.6
-2024-07-25,14:29:36, Filling in my hand_rating strength on street pre_flop_play
-2024-07-25,14:29:38, Hit an Exception in code, see test2.txt for more details
+2024-08-16,15:24:21, my_position is: 4
+2024-08-16,15:24:21, num_list is: [14, 12, 10, 7, 4, 2]
+2024-08-16,15:24:21, suit_list is: ['D', 'H', 'C', 'S', 'H', 'H']
+2024-08-16,15:24:21, big_blind is: 0.1
+2024-08-16,15:24:23, Filling in my hand_rating strength on street on_flop
+2024-08-16,15:24:25, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
+2024-08-16,15:24:25, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 0
+2024-08-16,15:24:25, flop1 looks like: [(8, 'D'), (3, 'D'), (2, 'C')] and flop2 looks like: [(10, 'H'), (8, 'H'), (4, 'D')]
+2024-08-16,15:24:26, Running analysis on_flop to see what action to take
+2024-08-16,15:24:31, everyone checked behind me, so I am checking
+2024-08-16,15:24:31, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:24:31, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:24:56, Running analysis on_flop to see what action to take
+2024-08-16,15:25:00, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-16,15:25:00, someone bet, my hand is not strong enough to continue
+2024-08-16,15:25:00, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:25:00, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:25:06, #########end of hand detected, moving to new hand#############
+2024-08-16,15:25:15, my_position is: 1
+2024-08-16,15:25:15, num_list is: [14, 12, 9, 8, 7, 6]
+2024-08-16,15:25:15, suit_list is: ['S', 'D', 'H', 'C', 'S', 'H']
+2024-08-16,15:25:15, big_blind is: 0.1
+2024-08-16,15:25:17, Filling in my hand_rating strength on street on_flop
+2024-08-16,15:25:20, I hit the following on the flop: any_straight_or_wrap_draw_flop1
+2024-08-16,15:25:20, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
+2024-08-16,15:25:20, max_hand_ratings_flop1_draw is: 4 and max_hand_ratings_flop1_draw is: 0
+2024-08-16,15:25:20, flop1 looks like: [(13, 'D'), (11, 'D'), (3, 'C')] and flop2 looks like: [(14, 'D'), (8, 'H'), (3, 'H')]
+2024-08-16,15:25:21, Running analysis on_flop to see what action to take
+2024-08-16,15:25:25, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-16,15:25:25, everyone checked behind me, so I am checking
+2024-08-16,15:25:25, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:25:25, My DRAW hand rating on flop1 is:4 and on flop2 is:0
+2024-08-16,15:25:50, Running analysis on_turn to see what action to take
+2024-08-16,15:36:19, my_position is: 4
+2024-08-16,15:36:19, num_list is: [13, 10, 9, 7, 5, 4]
+2024-08-16,15:36:19, suit_list is: ['H', 'D', 'C', 'S', 'D', 'H']
+2024-08-16,15:36:19, big_blind is: 0.1
+2024-08-16,15:36:20, Filling in my hand_rating strength on street on_flop
+2024-08-16,15:36:23, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
+2024-08-16,15:36:23, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 0
+2024-08-16,15:36:23, flop1 looks like: [(14, 'S'), (13, 'C'), (7, 'H')] and flop2 looks like: [(8, 'D'), (8, 'S'), (8, 'H')]
+2024-08-16,15:36:29, Running analysis on_flop to see what action to take
+2024-08-16,15:36:33, exploit 1.5 condition met, I am in position, it is multi-way, and flop is exploitable
+2024-08-16,15:36:33, everyone checked behind me, so I am checking
+2024-08-16,15:36:33, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:36:33, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:36:33, BETTING because exploit on flop says so
+2024-08-16,15:36:39, Hit an Exception in code, see test2.txt for more details
 Traceback (most recent call last):
-  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/app.py", line 494, in <module>
+  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/app.py", line 539, in <module>
     run_new_hand()  # ENTRY POINT!!!!
-  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/app.py", line 413, in run_new_hand
-    AMHOF, AMHOT, AMHOR = fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information, AMHOF, AMHOT, AMHOR)
-  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/app.py", line 236, in fill_my_hand_rating_on_flop_turn_river
-    SWPTPFH = ShouldWePlayThisPreFlopHand(my_position, num_list, suit_list)
-  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/analyse_my_hand_on_flop_turn_river/analyse_my_hand_pre_flop.py", line 735, in __init__
-    PreFlopHandCombinations.__init__(self, my_position, num_list, suit_list)
-  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/analyse_my_hand_on_flop_turn_river/analyse_my_hand_pre_flop.py", line 135, in __init__
-    self.six_cards_connected_generator = self.six_cards_connected()
-  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/analyse_my_hand_on_flop_turn_river/analyse_my_hand_pre_flop.py", line 552, in six_cards_connected
-    if self.four_card_wrap_with_at_most_one_gap_with_pair_double_suited_f:
-AttributeError: 'ShouldWePlayThisPreFlopHand' object has no attribute 'four_card_wrap_with_at_most_one_gap_with_pair_double_suited_f'
-2024-07-25,14:29:42, my_position is: 5
-2024-07-25,14:29:42, num_list is: [14, 12, 11, 10, 4, 2]
-2024-07-25,14:29:42, suit_list is: ['H', 'S', 'S', 'C', 'C', 'C']
-2024-07-25,14:29:42, big_blind is: 0.6
-2024-07-25,14:29:44, Filling in my hand_rating strength on street pre_flop_play
-2024-07-25,14:29:45, Hit an Exception in code, see test2.txt for more details
+  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/app.py", line 418, in run_new_hand
+    if ftr.determine_on_what_street() > latest_street:
+TypeError: '>' not supported between instances of 'str' and 'int'
+2024-08-16,15:36:43, my_position is: 4
+2024-08-16,15:36:43, num_list is: [13, 10, 9, 7, 5, 4]
+2024-08-16,15:36:43, suit_list is: ['H', 'D', 'C', 'S', 'D', 'H']
+2024-08-16,15:36:43, big_blind is: 0.1
+2024-08-16,15:36:45, Filling in my hand_rating strength on street on_flop
+2024-08-16,15:39:32, my_position is: 4
+2024-08-16,15:39:32, num_list is: [14, 13, 12, 9, 8, 4]
+2024-08-16,15:39:32, suit_list is: ['H', 'S', 'D', 'H', 'D', 'H']
+2024-08-16,15:39:32, big_blind is: 0.1
+2024-08-16,15:39:34, Filling in my hand_rating strength on street on_flop
+2024-08-16,15:39:36, I hit the following on the flop: flopped_nut_straight_with_house_or_flush_redraw_flop1
+2024-08-16,15:39:36, I hit the following on the flop: nut_straight_on_closed_non_rainbow_board_flop1
+2024-08-16,15:39:36, I hit the following on the flop: nut_straight_on_any_board_flop1
+2024-08-16,15:39:36, I hit the following on the flop: flopped_any_non_nut_straight_flop1
+2024-08-16,15:39:36, max_hand_ratings_flop1_made is: 6.75 and max_hand_ratings_flop1_made is: 0
+2024-08-16,15:39:36, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 0
+2024-08-16,15:39:36, flop1 looks like: [(7, 'D'), (6, 'D'), (5, 'S')] and flop2 looks like: [(3, 'H'), (3, 'S'), (3, 'D')]
+2024-08-16,15:39:37, Running analysis on_flop to see what action to take
+2024-08-16,15:39:42, someone bet, my hand is not strong enough to continue
+2024-08-16,15:39:42, My MADE hand rating on flop1 is:6.75 and on flop2 is:0
+2024-08-16,15:39:42, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:39:45, #########end of hand detected, moving to new hand#############
+2024-08-16,15:39:57, my_position is: 1
+2024-08-16,15:39:57, num_list is: [14, 14, 13, 11, 6, 3]
+2024-08-16,15:39:57, suit_list is: ['H', 'D', 'D', 'D', 'C', 'D']
+2024-08-16,15:39:57, big_blind is: 0.1
+2024-08-16,15:39:59, Filling in my hand_rating strength on street on_flop
+2024-08-16,15:40:01, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
+2024-08-16,15:40:01, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 0
+2024-08-16,15:40:01, flop1 looks like: [(12, 'S'), (9, 'H'), (7, 'H')] and flop2 looks like: [(11, 'C'), (10, 'C'), (10, 'H')]
+2024-08-16,15:40:02, Running analysis on_flop to see what action to take
+2024-08-16,15:40:06, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-16,15:40:06, everyone checked behind me, so I am checking
+2024-08-16,15:40:06, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:40:06, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:40:24, Running analysis on_flop to see what action to take
+2024-08-16,15:40:29, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-16,15:40:29, someone bet, my hand is not strong enough to continue
+2024-08-16,15:40:29, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:40:29, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:40:35, #########end of hand detected, moving to new hand#############
+2024-08-16,15:40:44, my_position is: 6
+2024-08-16,15:40:44, num_list is: [14, 12, 6, 5, 5, 3]
+2024-08-16,15:40:44, suit_list is: ['H', 'S', 'C', 'H', 'C', 'H']
+2024-08-16,15:40:44, big_blind is: 0.1
+2024-08-16,15:40:46, Filling in my hand_rating strength on street on_flop
+2024-08-16,15:40:49, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
+2024-08-16,15:40:49, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 0
+2024-08-16,15:40:49, flop1 looks like: [(11, 'D'), (10, 'H'), (3, 'C')] and flop2 looks like: [(14, 'S'), (13, 'C'), (4, 'C')]
+2024-08-16,15:40:49, Running analysis on_flop to see what action to take
+2024-08-16,15:40:54, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-16,15:40:54, someone bet, my hand is not strong enough to continue
+2024-08-16,15:40:54, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:40:54, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:40:57, #########end of hand detected, moving to new hand#############
+2024-08-16,15:41:11, my_position is: 4
+2024-08-16,15:41:11, num_list is: [6, 5, 5, 5, 4, 2]
+2024-08-16,15:41:11, suit_list is: ['D', 'H', 'C', 'D', 'H', 'S']
+2024-08-16,15:41:11, big_blind is: 0.1
+2024-08-16,15:41:13, Filling in my hand_rating strength on street on_flop
+2024-08-16,15:41:16, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
+2024-08-16,15:41:16, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 0
+2024-08-16,15:41:16, flop1 looks like: [(12, 'D'), (8, 'D'), (8, 'C')] and flop2 looks like: [(11, 'C'), (4, 'C'), (2, 'H')]
+2024-08-16,15:41:19, Running analysis on_flop to see what action to take
+2024-08-16,15:41:24, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-16,15:41:24, someone bet, my hand is not strong enough to continue
+2024-08-16,15:41:24, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:41:24, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:41:28, #########end of hand detected, moving to new hand#############
+2024-08-16,15:41:59, my_position is: 2
+2024-08-16,15:41:59, num_list is: [14, 13, 12, 10, 8, 5]
+2024-08-16,15:41:59, suit_list is: ['H', 'H', 'S', 'S', 'C', 'H']
+2024-08-16,15:41:59, big_blind is: 0.1
+2024-08-16,15:42:01, Filling in my hand_rating strength on street on_flop
+2024-08-16,15:42:04, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
+2024-08-16,15:42:04, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 0
+2024-08-16,15:42:04, flop1 looks like: [(9, 'D'), (9, 'S'), (4, 'C')] and flop2 looks like: [(13, 'S'), (10, 'C'), (2, 'S')]
+2024-08-16,15:42:05, Running analysis on_flop to see what action to take
+2024-08-16,15:42:09, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-16,15:42:09, everyone checked behind me, so I am checking
+2024-08-16,15:42:09, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:42:09, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:42:11, Running analysis on_flop to see what action to take
+2024-08-16,15:42:16, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-16,15:42:16, someone bet, my hand is not strong enough to continue
+2024-08-16,15:42:16, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:42:16, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:42:22, #########end of hand detected, moving to new hand#############
+2024-08-16,15:42:26, my_position is: 2
+2024-08-16,15:42:26, num_list is: [14, 13, 12, 10, 8, 5]
+2024-08-16,15:42:26, suit_list is: ['H', 'H', 'S', 'S', 'C', 'H']
+2024-08-16,15:42:26, big_blind is: 0.1
+2024-08-16,15:42:28, Filling in my hand_rating strength on street on_flop
+2024-08-16,15:42:30, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
+2024-08-16,15:42:30, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 0
+2024-08-16,15:42:30, flop1 looks like: [(9, 'D'), (9, 'S'), (4, 'C')] and flop2 looks like: [(13, 'S'), (10, 'C'), (2, 'S')]
+2024-08-16,15:43:02, my_position is: 1
+2024-08-16,15:43:02, num_list is: [12, 11, 9, 8, 6, 6]
+2024-08-16,15:43:02, suit_list is: ['H', 'C', 'C', 'S', 'S', 'D']
+2024-08-16,15:43:02, big_blind is: 0.1
+2024-08-16,15:43:04, Filling in my hand_rating strength on street on_flop
+2024-08-16,15:43:06, I hit the following on the flop: flopped_trips_with_three_or_more_overcards_flop1
+2024-08-16,15:43:06, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
+2024-08-16,15:43:06, max_hand_ratings_flop1_draw is: 6 and max_hand_ratings_flop1_draw is: 0
+2024-08-16,15:43:06, flop1 looks like: [(8, 'H'), (8, 'C'), (3, 'D')] and flop2 looks like: [(13, 'D'), (9, 'H'), (4, 'H')]
+2024-08-16,15:43:07, Running analysis on_flop to see what action to take
+2024-08-16,15:43:12, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-16,15:43:12, everyone checked behind me, so I am checking
+2024-08-16,15:43:12, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:43:12, My DRAW hand rating on flop1 is:6 and on flop2 is:0
+2024-08-16,15:43:32, Filling in my hand_rating strength on street on_turn
+2024-08-16,15:43:35, I hit the following on the turn: turned_trips_turn1
+2024-08-16,15:43:35, rating for hand_ratings_turn1_made is 6
+2024-08-16,15:43:35, rating for hand_ratings_turn2_made is 0
+2024-08-16,15:43:35, rating for hand_ratings_turn1_draw is 0
+2024-08-16,15:43:35, rating for hand_ratings_turn2_draw is 0
+2024-08-16,15:43:35, turn1 looks like: [(8, 'H'), (8, 'C'), [7, 'H'], (3, 'D')] and turn2 looks like: [(13, 'D'), [13, 'S'], (9, 'H'), (4, 'H')]
+2024-08-16,15:43:36, Running analysis on_turn to see what action to take
+2024-08-16,15:43:37, pot_size on_turn is: 2.0
+2024-08-16,15:43:37, guy_to_right_bet_size on_turn is: 0
+2024-08-16,15:43:40, BETTING because first_bettor on turn says so
+2024-08-16,15:43:44, My hand rating on turn1 is:6 and on turn2 is:0
+2024-08-16,15:44:06, Running analysis on_turn to see what action to take
+2024-08-16,15:44:08, pot_size on_turn is: 2.0
+2024-08-16,15:44:08, guy_to_right_bet_size on_turn is: 2.0
+2024-08-16,15:44:12, My hand rating on turn1 is:6 and on turn2 is:0
+2024-08-16,15:44:17, #########end of hand detected, moving to new hand#############
+2024-08-16,15:44:26, my_position is: 6
+2024-08-16,15:44:26, num_list is: [11, 10, 8, 4, 4, 3]
+2024-08-16,15:44:26, suit_list is: ['H', 'S', 'H', 'H', 'D', 'D']
+2024-08-16,15:44:26, big_blind is: 0.1
+2024-08-16,15:44:28, Filling in my hand_rating strength on street on_flop
+2024-08-16,15:44:30, I hit the following on the flop: any_straight_or_wrap_draw_flop1
+2024-08-16,15:44:30, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
+2024-08-16,15:44:30, max_hand_ratings_flop1_draw is: 4 and max_hand_ratings_flop1_draw is: 0
+2024-08-16,15:44:30, flop1 looks like: [(13, 'D'), (9, 'S'), (8, 'S')] and flop2 looks like: [(13, 'C'), (7, 'D'), (3, 'H')]
+2024-08-16,15:44:56, Running analysis on_flop to see what action to take
+2024-08-16,15:45:01, someone bet, my hand is not strong enough to continue
+2024-08-16,15:45:01, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:45:01, My DRAW hand rating on flop1 is:4 and on flop2 is:0
+2024-08-16,15:45:04, #########end of hand detected, moving to new hand#############
+2024-08-16,15:45:16, my_position is: 4
+2024-08-16,15:45:16, num_list is: [6, 5, 4, 4, 3, 2]
+2024-08-16,15:45:16, suit_list is: ['S', 'H', 'S', 'H', 'H', 'D']
+2024-08-16,15:45:16, big_blind is: 0.1
+2024-08-16,15:45:18, Filling in my hand_rating strength on street on_flop
+2024-08-16,15:45:20, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
+2024-08-16,15:45:20, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 0
+2024-08-16,15:45:20, flop1 looks like: [(11, 'H'), (9, 'C'), (6, 'C')] and flop2 looks like: [(14, 'H'), (11, 'D'), (9, 'H')]
+2024-08-16,15:45:39, Running analysis on_flop to see what action to take
+2024-08-16,15:45:43, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-16,15:45:43, everyone checked behind me, so I am checking
+2024-08-16,15:45:43, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:45:43, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:46:14, Running analysis on_flop to see what action to take
+2024-08-16,15:46:18, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-16,15:46:18, someone bet, my hand is not strong enough to continue
+2024-08-16,15:46:18, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:46:18, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:46:24, #########end of hand detected, moving to new hand#############
+2024-08-16,15:46:33, my_position is: 2
+2024-08-16,15:46:33, num_list is: [11, 7, 5, 3, 2, 2]
+2024-08-16,15:46:33, suit_list is: ['S', 'C', 'C', 'D', 'S', 'H']
+2024-08-16,15:46:33, big_blind is: 0.1
+2024-08-16,15:46:35, Filling in my hand_rating strength on street on_flop
+2024-08-16,15:46:38, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
+2024-08-16,15:46:38, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 0
+2024-08-16,15:46:38, flop1 looks like: [(12, 'S'), (9, 'D'), (8, 'S')] and flop2 looks like: [(10, 'S'), (6, 'H'), (5, 'H')]
+2024-08-16,15:46:39, Running analysis on_flop to see what action to take
+2024-08-16,15:46:43, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-16,15:46:43, everyone checked behind me, so I am checking
+2024-08-16,15:46:43, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:46:43, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:46:45, Running analysis on_flop to see what action to take
+2024-08-16,15:46:50, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-16,15:46:50, someone bet, my hand is not strong enough to continue
+2024-08-16,15:46:50, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:46:50, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:46:56, #########end of hand detected, moving to new hand#############
+2024-08-16,15:47:00, my_position is: 2
+2024-08-16,15:47:00, num_list is: [11, 7, 5, 3, 2, 2]
+2024-08-16,15:47:00, suit_list is: ['S', 'C', 'C', 'D', 'S', 'H']
+2024-08-16,15:47:00, big_blind is: 0.1
+2024-08-16,15:47:02, Filling in my hand_rating strength on street on_flop
+2024-08-16,15:47:04, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
+2024-08-16,15:47:04, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 0
+2024-08-16,15:47:04, flop1 looks like: [(12, 'S'), (9, 'D'), (8, 'S')] and flop2 looks like: [(10, 'S'), (6, 'H'), (5, 'H')]
+2024-08-16,15:47:08, Running analysis on_flop to see what action to take
+2024-08-16,15:47:12, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-16,15:47:12, someone bet, my hand is not strong enough to continue
+2024-08-16,15:47:12, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:47:12, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:47:15, #########end of hand detected, moving to new hand#############
+2024-08-16,15:47:27, my_position is: 1
+2024-08-16,15:47:27, num_list is: [14, 13, 13, 12, 5, 2]
+2024-08-16,15:47:27, suit_list is: ['C', 'S', 'C', 'H', 'D', 'S']
+2024-08-16,15:47:27, big_blind is: 0.1
+2024-08-16,15:47:29, Filling in my hand_rating strength on street on_flop
+2024-08-16,15:47:31, I hit the following on the flop: flopped_top_set_no_made_flush_straight_flop2
+2024-08-16,15:47:31, I hit the following on the flop: flopped_any_set_nothing_completed_flop2
+2024-08-16,15:47:31, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 6.75
+2024-08-16,15:47:31, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 0
+2024-08-16,15:47:31, flop1 looks like: [(14, 'D'), (8, 'C'), (6, 'S')] and flop2 looks like: [(13, 'D'), (10, 'S'), (8, 'D')]
+2024-08-16,15:47:32, Running analysis on_flop to see what action to take
+2024-08-16,15:47:36, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-16,15:47:36, everyone checked behind me, so I am checking
+2024-08-16,15:47:36, My MADE hand rating on flop1 is:0 and on flop2 is:6.75
+2024-08-16,15:47:36, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:47:45, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2024-08-16,15:47:47, we are in a previous street to the latest one, i.e. new hand, so FOLDING
+2024-08-16,15:47:47, #########end of hand detected, moving to new hand#############
+2024-08-16,15:47:51, my_position is: 1
+2024-08-16,15:47:51, num_list is: [14, 13, 13, 12, 5, 2]
+2024-08-16,15:47:51, suit_list is: ['C', 'S', 'C', 'H', 'D', 'S']
+2024-08-16,15:47:51, big_blind is: 0.1
+2024-08-16,15:48:39, my_position is: 5
+2024-08-16,15:48:39, num_list is: [9, 9, 8, 8, 6, 3]
+2024-08-16,15:48:39, suit_list is: ['H', 'C', 'H', 'C', 'D', 'D']
+2024-08-16,15:48:39, big_blind is: 0.1
+2024-08-16,15:48:41, Filling in my hand_rating strength on street on_flop
+2024-08-16,15:48:43, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
+2024-08-16,15:48:43, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 0
+2024-08-16,15:48:43, flop1 looks like: [(14, 'C'), (12, 'D'), (6, 'C')] and flop2 looks like: [(14, 'H'), (10, 'S'), (5, 'C')]
+2024-08-16,15:48:44, Running analysis on_flop to see what action to take
+2024-08-16,15:48:49, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-16,15:48:49, everyone checked behind me, so I am checking
+2024-08-16,15:48:49, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:48:49, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:48:53, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2024-08-16,15:48:55, Filling in my hand_rating strength on street on_turn
+2024-08-16,15:48:58, rating for hand_ratings_turn1_made is 0
+2024-08-16,15:48:58, rating for hand_ratings_turn2_made is 0
+2024-08-16,15:48:58, rating for hand_ratings_turn1_draw is 0
+2024-08-16,15:48:58, rating for hand_ratings_turn2_draw is 0
+2024-08-16,15:48:58, turn1 looks like: [(14, 'C'), (12, 'D'), [10, 'C'], (6, 'C')] and turn2 looks like: [(14, 'H'), (10, 'S'), (5, 'C'), [4, 'S']]
+2024-08-16,15:49:04, Running analysis on_turn to see what action to take
+2024-08-16,15:49:05, pot_size on_turn is: 1.0
+2024-08-16,15:49:05, guy_to_right_bet_size on_turn is: 0
+2024-08-16,15:49:08, My hand rating on turn1 is:0 and on turn2 is:0
+2024-08-16,15:50:02, my_position is: 5
+2024-08-16,15:50:02, num_list is: [14, 8, 6, 6, 5, 2]
+2024-08-16,15:50:02, suit_list is: ['D', 'H', 'S', 'H', 'H', 'H']
+2024-08-16,15:50:02, big_blind is: 0.1
+2024-08-16,15:50:04, Filling in my hand_rating strength on street on_flop
+2024-08-16,15:50:07, I hit the following on the flop: flopped_any_wrap_on_rainbow_board_flop1
+2024-08-16,15:50:07, I hit the following on the flop: any_wrap_on_rainbow_board_flop1
+2024-08-16,15:50:07, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
+2024-08-16,15:50:07, max_hand_ratings_flop1_draw is: 6 and max_hand_ratings_flop1_draw is: 0
+2024-08-16,15:50:07, flop1 looks like: [(9, 'C'), (7, 'H'), (4, 'D')] and flop2 looks like: [(10, 'C'), (9, 'D'), (3, 'S')]
+2024-08-16,15:50:08, Running analysis on_flop to see what action to take
+2024-08-16,15:50:12, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-16,15:50:12, someone bet, my hand is not strong enough to continue
+2024-08-16,15:50:12, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:50:12, My DRAW hand rating on flop1 is:6 and on flop2 is:0
+2024-08-16,15:50:16, #########end of hand detected, moving to new hand#############
+2024-08-16,15:51:15, my_position is: 4
+2024-08-16,15:51:15, num_list is: [14, 13, 12, 10, 7, 2]
+2024-08-16,15:51:15, suit_list is: ['D', 'C', 'H', 'D', 'S', 'S']
+2024-08-16,15:51:15, big_blind is: 0.1
+2024-08-16,15:51:17, Filling in my hand_rating strength on street on_flop
+2024-08-16,15:51:19, I hit the following on the flop: AKQJ10_wrap_on_rainbow_flop1_board
+2024-08-16,15:51:19, I hit the following on the flop: flopped_any_wrap_on_rainbow_board_flop1
+2024-08-16,15:51:19, I hit the following on the flop: nut_flush_draw_flop2
+2024-08-16,15:51:19, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
+2024-08-16,15:51:19, max_hand_ratings_flop1_draw is: 6.75 and max_hand_ratings_flop1_draw is: 5.5
+2024-08-16,15:51:19, flop1 looks like: [(13, 'D'), (11, 'H'), (5, 'S')] and flop2 looks like: [(7, 'D'), (6, 'D'), (5, 'C')]
+2024-08-16,15:51:25, Running analysis on_flop to see what action to take
+2024-08-16,15:51:30, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-16,15:51:30, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:51:30, My DRAW hand rating on flop1 is:6.75 and on flop2 is:5.5
+2024-08-16,15:51:39, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2024-08-16,15:51:41, Filling in my hand_rating strength on street on_turn
+2024-08-16,15:51:45, I hit the following on the turn: turned_top_pair_with_another_pair_turn1
+2024-08-16,15:51:45, I hit the following on the turn: turned_nut_flush_turn2
+2024-08-16,15:51:45, I hit the following on the turn: turned_nut_wrap_draw_top_two_pair_or_top_pair_with_any_turn1
+2024-08-16,15:51:45, rating for hand_ratings_turn1_made is 5
+2024-08-16,15:51:45, rating for hand_ratings_turn2_made is 7
+2024-08-16,15:51:45, rating for hand_ratings_turn1_draw is 6.75
+2024-08-16,15:51:45, rating for hand_ratings_turn2_draw is 0
+2024-08-16,15:51:45, turn1 looks like: [(13, 'D'), (11, 'H'), (5, 'S'), [2, 'C']] and turn2 looks like: [[8, 'D'], (7, 'D'), (6, 'D'), (5, 'C')]
+2024-08-16,15:51:48, Running analysis on_turn to see what action to take
+2024-08-16,15:51:49, pot_size on_turn is: 9.0
+2024-08-16,15:51:49, guy_to_right_bet_size on_turn is: 9.0
+2024-08-16,15:51:56, My hand rating on turn1 is:5 and on turn2 is:7
+2024-08-16,15:52:03, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': True, 'on_river': False, 'first_run': True}
+2024-08-16,15:52:05, Filling in my hand_rating strength on street on_river
+2024-08-16,15:52:10, Hit an Exception in code, see test2.txt for more details
 Traceback (most recent call last):
-  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/app.py", line 494, in <module>
+  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/app.py", line 540, in <module>
     run_new_hand()  # ENTRY POINT!!!!
-  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/app.py", line 413, in run_new_hand
+  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/app.py", line 459, in run_new_hand
     AMHOF, AMHOT, AMHOR = fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information, AMHOF, AMHOT, AMHOR)
-  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/app.py", line 236, in fill_my_hand_rating_on_flop_turn_river
-    SWPTPFH = ShouldWePlayThisPreFlopHand(my_position, num_list, suit_list)
-  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/analyse_my_hand_on_flop_turn_river/analyse_my_hand_pre_flop.py", line 735, in __init__
-    PreFlopHandCombinations.__init__(self, my_position, num_list, suit_list)
-  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/analyse_my_hand_on_flop_turn_river/analyse_my_hand_pre_flop.py", line 135, in __init__
-    self.six_cards_connected_generator = self.six_cards_connected()
-  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/analyse_my_hand_on_flop_turn_river/analyse_my_hand_pre_flop.py", line 552, in six_cards_connected
-    if self.four_card_wrap_with_at_most_one_gap_with_pair_double_suited_f:
-AttributeError: 'ShouldWePlayThisPreFlopHand' object has no attribute 'four_card_wrap_with_at_most_one_gap_with_pair_double_suited_f'
-2024-07-25,14:31:29, my_position is: 4
-2024-07-25,14:31:29, num_list is: [14, 11, 9, 7, 2, 2]
-2024-07-25,14:31:29, suit_list is: ['H', 'C', 'C', 'D', 'S', 'D']
-2024-07-25,14:31:29, big_blind is: 0.6
-2024-07-25,14:31:31, Filling in my hand_rating strength on street on_flop
-2024-07-25,14:31:33, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
-2024-07-25,14:31:33, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 0
-2024-07-25,14:31:33, flop1 looks like: [(11, 'S'), (8, 'C'), (5, 'D')] and flop2 looks like: [(10, 'S'), (5, 'C'), (4, 'C')]
-2024-07-25,14:31:33, is flop exploitable: False, this print statement is in app.py line 230
-2024-07-25,14:31:34, Running analysis on_flop to see what action to take
-2024-07-25,14:31:39, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
-2024-07-25,14:31:39, everyone checked behind me, so I am checking
-2024-07-25,14:31:39, My MADE hand rating on flop1 is:0 and on flop2 is:0
-2024-07-25,14:31:39, My DRAW hand rating on flop1 is:0 and on flop2 is:0
-2024-07-25,14:31:53, Filling in my hand_rating strength on street on_flop
-2024-07-25,14:31:55, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
-2024-07-25,14:31:55, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 0
-2024-07-25,14:31:55, flop1 looks like: [(11, 'S'), (8, 'C'), (5, 'D')] and flop2 looks like: [(10, 'S'), (5, 'C'), (4, 'C')]
-2024-07-25,14:31:55, is flop exploitable: False, this print statement is in app.py line 230
-2024-07-25,14:32:16, Running analysis on_flop to see what action to take
-2024-07-25,14:32:20, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
-2024-07-25,14:32:20, someone bet, my hand is not strong enough to continue
-2024-07-25,14:32:20, My MADE hand rating on flop1 is:0 and on flop2 is:0
-2024-07-25,14:32:20, My DRAW hand rating on flop1 is:0 and on flop2 is:0
-2024-07-25,14:32:25, #########end of hand detected, moving to new hand#############
-2024-07-25,14:32:34, my_position is: 3
-2024-07-25,14:32:34, num_list is: [14, 13, 12, 12, 9, 4]
-2024-07-25,14:32:34, suit_list is: ['C', 'H', 'S', 'H', 'C', 'H']
-2024-07-25,14:32:34, big_blind is: 0.6
-2024-07-25,14:32:36, Filling in my hand_rating strength on street pre_flop_play
-2024-07-25,14:32:37, Hit an Exception in code, see test2.txt for more details
+  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/app.py", line 310, in fill_my_hand_rating_on_flop_turn_river
+    river1, river2, misdetected_board = TR.organise_river()
+  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/flop_turn_river_cards.py", line 427, in organise_river
+    river1_card, river2_card, misdetected_river_num = self.detect_river_nums_and_suit()
+  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/flop_turn_river_cards.py", line 384, in detect_river_nums_and_suit
+    river2_num = river2_string[0]
+IndexError: string index out of range
+2024-08-16,15:52:19, my_position is: 3
+2024-08-16,15:52:19, num_list is: [14, 13, 13, 8, 6, 4]
+2024-08-16,15:52:19, suit_list is: ['S', 'H', 'D', 'D', 'C', 'C']
+2024-08-16,15:52:19, big_blind is: 0.1
+2024-08-16,15:52:21, Filling in my hand_rating strength on street on_flop
+2024-08-16,15:52:23, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
+2024-08-16,15:52:23, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 0
+2024-08-16,15:52:23, flop1 looks like: [(9, 'D'), (6, 'S'), (5, 'C')] and flop2 looks like: [(14, 'H'), (12, 'H'), (3, 'H')]
+2024-08-16,15:52:32, Running analysis on_flop to see what action to take
+2024-08-16,15:52:36, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-16,15:52:36, everyone checked behind me, so I am checking
+2024-08-16,15:52:36, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:52:36, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:52:51, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2024-08-16,15:52:53, Filling in my hand_rating strength on street on_turn
+2024-08-16,15:52:56, rating for hand_ratings_turn1_made is 0
+2024-08-16,15:52:56, rating for hand_ratings_turn2_made is 0
+2024-08-16,15:52:56, rating for hand_ratings_turn1_draw is 0
+2024-08-16,15:52:56, rating for hand_ratings_turn2_draw is 0
+2024-08-16,15:52:56, turn1 looks like: [(9, 'D'), (6, 'S'), (5, 'C'), [5, 'D']] and turn2 looks like: [(14, 'H'), (12, 'H'), [8, 'H'], (3, 'H')]
+2024-08-16,15:52:59, Running analysis on_turn to see what action to take
+2024-08-16,15:53:01, pot_size on_turn is: 6.0
+2024-08-16,15:53:01, guy_to_right_bet_size on_turn is: 0
+2024-08-16,15:53:04, My hand rating on turn1 is:0 and on turn2 is:0
+2024-08-16,15:53:25, Running analysis on_turn to see what action to take
+2024-08-16,15:53:27, pot_size on_turn is: 6.0
+2024-08-16,15:53:27, guy_to_right_bet_size on_turn is: 6.0
+2024-08-16,15:53:31, My hand rating on turn1 is:0 and on turn2 is:0
+2024-08-16,15:53:36, #########end of hand detected, moving to new hand#############
+2024-08-16,15:53:55, my_position is: 2
+2024-08-16,15:53:55, num_list is: [14, 13, 6, 5, 2, 2]
+2024-08-16,15:53:55, suit_list is: ['C', 'D', 'C', 'D', 'H', 'D']
+2024-08-16,15:53:55, big_blind is: 0.1
+2024-08-16,15:53:57, Filling in my hand_rating strength on street on_flop
+2024-08-16,15:53:59, I hit the following on the flop: flopped_nut_straight_with_house_or_flush_redraw_flop2
+2024-08-16,15:53:59, I hit the following on the flop: nut_straight_on_closed_non_rainbow_board_flop2
+2024-08-16,15:53:59, I hit the following on the flop: nut_straight_on_any_board_flop2
+2024-08-16,15:53:59, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 6.75
+2024-08-16,15:53:59, max_hand_ratings_flop1_draw is: 5.5 and max_hand_ratings_flop1_draw is: 5.5
+2024-08-16,15:53:59, flop1 looks like: [(12, 'D'), (10, 'S'), (8, 'D')] and flop2 looks like: [(7, 'D'), (4, 'D'), (3, 'S')]
+2024-08-16,15:54:00, Running analysis on_flop to see what action to take
+2024-08-16,15:54:05, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-16,15:54:05, My MADE hand rating on flop1 is:0 and on flop2 is:6.75
+2024-08-16,15:54:05, My DRAW hand rating on flop1 is:5.5 and on flop2 is:5.5
+2024-08-16,15:54:23, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2024-08-16,15:54:24, Filling in my hand_rating strength on street on_turn
+2024-08-16,15:54:28, I hit the following on the turn: turned_nut_straight_turn2
+2024-08-16,15:54:28, rating for hand_ratings_turn1_made is 0
+2024-08-16,15:54:28, rating for hand_ratings_turn2_made is 6.75
+2024-08-16,15:54:28, rating for hand_ratings_turn1_draw is 0
+2024-08-16,15:54:28, rating for hand_ratings_turn2_draw is 0
+2024-08-16,15:54:28, turn1 looks like: [(12, 'D'), [12, 'C'], (10, 'S'), (8, 'D')] and turn2 looks like: [[12, 'H'], (7, 'D'), (4, 'D'), (3, 'S')]
+2024-08-16,15:54:29, Running analysis on_turn to see what action to take
+2024-08-16,15:54:30, pot_size on_turn is: 5.4
+2024-08-16,15:54:30, guy_to_right_bet_size on_turn is: 0
+2024-08-16,15:54:33, BETTING because first_bettor on turn says so
+2024-08-16,15:54:36, My hand rating on turn1 is:0 and on turn2 is:6.75
+2024-08-16,15:54:41, Running analysis on_turn to see what action to take
+2024-08-16,15:54:42, pot_size on_turn is: 5.4
+2024-08-16,15:54:42, guy_to_right_bet_size on_turn is: 5.4
+2024-08-16,15:55:01, my_position is: 1
+2024-08-16,15:55:01, num_list is: [13, 13, 11, 7, 5, 4]
+2024-08-16,15:55:01, suit_list is: ['C', 'D', 'D', 'C', 'C', 'D']
+2024-08-16,15:55:01, big_blind is: 0.1
+2024-08-16,15:55:03, Filling in my hand_rating strength on street on_flop
+2024-08-16,15:55:05, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
+2024-08-16,15:55:05, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 0
+2024-08-16,15:55:05, flop1 looks like: [(11, 'C'), (8, 'H'), (2, 'S')] and flop2 looks like: [(10, 'S'), (8, 'S'), (5, 'D')]
+2024-08-16,15:55:06, Running analysis on_flop to see what action to take
+2024-08-16,15:55:10, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-16,15:55:10, everyone checked behind me, so I am checking
+2024-08-16,15:55:10, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:55:10, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:55:38, Running analysis on_flop to see what action to take
+2024-08-16,15:55:43, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-16,15:55:43, someone bet, my hand is not strong enough to continue
+2024-08-16,15:55:43, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:55:43, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:55:49, #########end of hand detected, moving to new hand#############
+2024-08-16,15:56:06, my_position is: 6
+2024-08-16,15:56:06, num_list is: [12, 9, 7, 6, 6, 4]
+2024-08-16,15:56:06, suit_list is: ['D', 'C', 'C', 'S', 'D', 'S']
+2024-08-16,15:56:06, big_blind is: 0.1
+2024-08-16,15:56:07, Filling in my hand_rating strength on street on_flop
+2024-08-16,15:56:10, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
+2024-08-16,15:56:10, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 0
+2024-08-16,15:56:10, flop1 looks like: [(13, 'C'), (10, 'D'), (2, 'H')] and flop2 looks like: [(13, 'S'), (4, 'H'), (3, 'C')]
+2024-08-16,15:56:26, Running analysis on_flop to see what action to take
+2024-08-16,15:56:30, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-16,15:56:30, everyone checked behind me, so I am checking
+2024-08-16,15:56:30, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:56:30, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:56:33, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2024-08-16,15:56:35, Filling in my hand_rating strength on street on_turn
+2024-08-16,15:56:38, rating for hand_ratings_turn1_made is 0
+2024-08-16,15:56:38, rating for hand_ratings_turn2_made is 0
+2024-08-16,15:56:38, rating for hand_ratings_turn1_draw is 0
+2024-08-16,15:56:38, rating for hand_ratings_turn2_draw is 0
+2024-08-16,15:56:38, turn1 looks like: [(13, 'C'), (10, 'D'), [8, 'S'], (2, 'H')] and turn2 looks like: [(13, 'S'), [10, 'H'], (4, 'H'), (3, 'C')]
+2024-08-16,15:57:28, my_position is: 5
+2024-08-16,15:57:28, num_list is: [12, 12, 4, 4, 3, 2]
+2024-08-16,15:57:28, suit_list is: ['H', 'H', 'H', 'D', 'D', 'D']
+2024-08-16,15:57:28, big_blind is: 0.1
+2024-08-16,15:57:30, Filling in my hand_rating strength on street on_flop
+2024-08-16,15:57:33, I hit the following on the flop: flopped_trips_flop1_with_overcard_on_board
+2024-08-16,15:57:33, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
+2024-08-16,15:57:33, max_hand_ratings_flop1_draw is: 4 and max_hand_ratings_flop1_draw is: 0
+2024-08-16,15:57:33, flop1 looks like: [(5, 'S'), (3, 'H'), (3, 'C')] and flop2 looks like: [(13, 'C'), (10, 'H'), (2, 'H')]
+2024-08-16,15:57:36, Running analysis on_flop to see what action to take
+2024-08-16,15:57:40, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-16,15:57:40, someone bet, my hand is not strong enough to continue
+2024-08-16,15:57:40, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:57:40, My DRAW hand rating on flop1 is:4 and on flop2 is:0
+2024-08-16,15:57:44, #########end of hand detected, moving to new hand#############
+2024-08-16,15:58:11, my_position is: 4
+2024-08-16,15:58:11, num_list is: [14, 11, 11, 8, 5, 3]
+2024-08-16,15:58:11, suit_list is: ['H', 'H', 'C', 'D', 'S', 'S']
+2024-08-16,15:58:11, big_blind is: 0.1
+2024-08-16,15:58:13, Filling in my hand_rating strength on street on_flop
+2024-08-16,15:58:15, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
+2024-08-16,15:58:15, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 0
+2024-08-16,15:58:15, flop1 looks like: [(13, 'S'), (10, 'S'), (8, 'C')] and flop2 looks like: [(13, 'C'), (7, 'S'), (2, 'S')]
+2024-08-16,15:58:24, Running analysis on_flop to see what action to take
+2024-08-16,15:58:28, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-16,15:58:28, someone bet, my hand is not strong enough to continue
+2024-08-16,15:58:28, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:58:28, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,15:58:31, #########end of hand detected, moving to new hand#############
+2024-08-16,15:59:01, my_position is: 3
+2024-08-16,15:59:01, num_list is: [13, 12, 8, 5, 3, 2]
+2024-08-16,15:59:01, suit_list is: ['H', 'H', 'S', 'C', 'S', 'D']
+2024-08-16,15:59:01, big_blind is: 0.1
+2024-08-16,15:59:02, Filling in my hand_rating strength on street on_flop
+2024-08-16,15:59:05, I hit the following on the flop: nut_house_on_flop1
+2024-08-16,15:59:05, I hit the following on the flop: nut_house_on_flop2
+2024-08-16,15:59:05, I hit the following on the flop: flopped_trips_flop1_with_overcard_on_board
+2024-08-16,15:59:05, I hit the following on the flop: flopped_trips_flop2_with_overcard_on_board
+2024-08-16,15:59:05, max_hand_ratings_flop1_made is: 6.75 and max_hand_ratings_flop1_made is: 6.75
+2024-08-16,15:59:05, max_hand_ratings_flop1_draw is: 4 and max_hand_ratings_flop1_draw is: 4
+2024-08-16,15:59:05, flop1 looks like: [(14, 'D'), (12, 'D'), (12, 'H')] and flop2 looks like: [(14, 'S'), (3, 'H'), (3, 'D')]
+2024-08-16,15:59:06, Running analysis on_flop to see what action to take
+2024-08-16,15:59:10, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-16,15:59:10, My MADE hand rating on flop1 is:6.75 and on flop2 is:6.75
+2024-08-16,15:59:10, My DRAW hand rating on flop1 is:4 and on flop2 is:4
+2024-08-16,15:59:14, we are in a previous street to the latest one, i.e. new hand, so FOLDING
+2024-08-16,15:59:14, #########end of hand detected, moving to new hand#############
+2024-08-16,16:01:02, my_position is: 1
+2024-08-16,16:01:02, num_list is: [14, 12, 11, 10, 6, 5]
+2024-08-16,16:01:02, suit_list is: ['S', 'H', 'S', 'D', 'H', 'C']
+2024-08-16,16:01:02, big_blind is: 0.1
+2024-08-16,16:01:04, Filling in my hand_rating strength on street on_flop
+2024-08-16,16:01:07, I hit the following on the flop: flopped_house_with_overhouse_avail_flop1
+2024-08-16,16:01:07, I hit the following on the flop: flopped_trips_flop1_with_overcard_on_board
+2024-08-16,16:01:07, I hit the following on the flop: nut_flush_draw_flop2
+2024-08-16,16:01:07, max_hand_ratings_flop1_made is: 6 and max_hand_ratings_flop1_made is: 0
+2024-08-16,16:01:07, max_hand_ratings_flop1_draw is: 4 and max_hand_ratings_flop1_draw is: 5.5
+2024-08-16,16:01:07, flop1 looks like: [(6, 'S'), (5, 'H'), (5, 'S')] and flop2 looks like: [(14, 'D'), (10, 'S'), (8, 'S')]
+2024-08-16,16:01:08, Running analysis on_flop to see what action to take
+2024-08-16,16:01:12, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-16,16:01:12, My MADE hand rating on flop1 is:6 and on flop2 is:0
+2024-08-16,16:01:12, My DRAW hand rating on flop1 is:4 and on flop2 is:5.5
+2024-08-16,16:01:35, Filling in my hand_rating strength on street on_turn
+2024-08-16,16:01:41, #########end of hand detected, moving to new hand#############
+2024-08-16,16:01:57, my_position is: 6
+2024-08-16,16:01:57, num_list is: [11, 6, 6, 5, 5, 2]
+2024-08-16,16:01:57, suit_list is: ['C', 'S', 'C', 'S', 'C', 'S']
+2024-08-16,16:01:57, big_blind is: 0.1
+2024-08-16,16:01:59, Filling in my hand_rating strength on street on_flop
+2024-08-16,16:02:02, I hit the following on the flop: flopped_any_set_nothing_completed_flop1
+2024-08-16,16:02:02, max_hand_ratings_flop1_made is: 6 and max_hand_ratings_flop1_made is: 0
+2024-08-16,16:02:02, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 0
+2024-08-16,16:02:02, flop1 looks like: [(11, 'D'), (6, 'H'), (4, 'D')] and flop2 looks like: [(14, 'C'), (8, 'D'), (3, 'C')]
+2024-08-16,16:02:10, Running analysis on_flop to see what action to take
+2024-08-16,16:02:15, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-16,16:02:15, someone bet, my hand is not strong enough to continue
+2024-08-16,16:02:15, My MADE hand rating on flop1 is:6 and on flop2 is:0
+2024-08-16,16:02:15, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-16,16:02:19, #########end of hand detected, moving to new hand#############
+2024-08-18,09:57:27, my_position is: 4
+2024-08-18,09:57:27, num_list is: [8, 7, 4, 4, 2, 2]
+2024-08-18,09:57:27, suit_list is: ['D', 'C', 'S', 'D', 'H', 'C']
+2024-08-18,09:57:27, big_blind is: 0.4
+2024-08-18,09:57:29, Filling in my hand_rating strength on street pre_flop_play
+2024-08-18,09:57:29, 5k strat nor extra hand qualified will check fold this pre_flop hand
+2024-08-18,09:57:30, Running analysis pre_flop to see what action to take
+2024-08-18,09:57:30, my hand did not meet 5k strat or extra_hands strat pre_flop, so folding
+2024-08-18,09:57:34, #########end of hand detected, moving to new hand#############
+2024-08-18,09:57:38, my_position is: 4
+2024-08-18,09:57:38, num_list is: [8, 7, 4, 4, 2, 2]
+2024-08-18,09:57:38, suit_list is: ['D', 'C', 'S', 'D', 'H', 'C']
+2024-08-18,09:57:38, big_blind is: 0.4
+2024-08-18,09:57:40, Filling in my hand_rating strength on street pre_flop_play
+2024-08-18,09:57:40, 5k strat nor extra hand qualified will check fold this pre_flop hand
+2024-08-18,09:57:41, Running analysis pre_flop to see what action to take
+2024-08-18,09:57:41, my hand did not meet 5k strat or extra_hands strat pre_flop, so folding
+2024-08-18,09:57:45, #########end of hand detected, moving to new hand#############
+2024-08-18,09:58:44, my_position is: 3
+2024-08-18,09:58:44, num_list is: [12, 10, 10, 10, 9, 9]
+2024-08-18,09:58:44, suit_list is: ['D', 'H', 'C', 'D', 'H', 'D']
+2024-08-18,09:58:44, big_blind is: 0.4
+2024-08-18,09:58:46, Filling in my hand_rating strength on street pre_flop_play
+2024-08-18,09:58:46, 5k strat nor extra hand qualified will check fold this pre_flop hand
+2024-08-18,09:58:47, Running analysis pre_flop to see what action to take
+2024-08-18,09:58:47, my hand did not meet 5k strat or extra_hands strat pre_flop, so folding
+2024-08-18,09:58:51, #########end of hand detected, moving to new hand#############
+2024-08-18,09:58:55, my_position is: 3
+2024-08-18,09:58:55, num_list is: []
+2024-08-18,09:58:55, suit_list is: ['S', 'S', 'S', 'S', 'S', 'S']
+2024-08-18,09:58:55, big_blind is: 0.4
+2024-08-18,09:58:57, Filling in my hand_rating strength on street pre_flop_play
+2024-08-18,09:58:58, Hit an Exception in code, see test2.txt for more details
 Traceback (most recent call last):
-  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/app.py", line 494, in <module>
+  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/app.py", line 540, in <module>
     run_new_hand()  # ENTRY POINT!!!!
-  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/app.py", line 413, in run_new_hand
+  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/app.py", line 459, in run_new_hand
     AMHOF, AMHOT, AMHOR = fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information, AMHOF, AMHOT, AMHOR)
-  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/app.py", line 236, in fill_my_hand_rating_on_flop_turn_river
+  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/app.py", line 274, in fill_my_hand_rating_on_flop_turn_river
     SWPTPFH = ShouldWePlayThisPreFlopHand(my_position, num_list, suit_list)
-  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/analyse_my_hand_on_flop_turn_river/analyse_my_hand_pre_flop.py", line 735, in __init__
-    PreFlopHandCombinations.__init__(self, my_position, num_list, suit_list)
-  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/analyse_my_hand_on_flop_turn_river/analyse_my_hand_pre_flop.py", line 135, in __init__
-    self.six_cards_connected_generator = self.six_cards_connected()
-  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/analyse_my_hand_on_flop_turn_river/analyse_my_hand_pre_flop.py", line 552, in six_cards_connected
-    if self.four_card_wrap_with_at_most_one_gap_with_pair_double_suited_f:
-AttributeError: 'ShouldWePlayThisPreFlopHand' object has no attribute 'four_card_wrap_with_at_most_one_gap_with_pair_double_suited_f'
-2024-07-25,14:35:49, my_position is: 1
-2024-07-25,14:35:49, num_list is: [14, 13, 11, 10, 7, 2]
-2024-07-25,14:35:49, suit_list is: ['H', 'H', 'C', 'D', 'H', 'H']
-2024-07-25,14:35:49, big_blind is: 0.6
-2024-07-25,14:35:51, Filling in my hand_rating strength on street pre_flop_play
-2024-07-25,14:35:51, 5k strat nor extra hand qualified will check fold this pre_flop hand
-2024-07-25,14:35:52, Running analysis pre_flop to see what action to take
-2024-07-25,14:35:53, my hand did not meet 5k strat or extra_hands strat pre_flop, so folding
-2024-07-25,14:35:57, #########end of hand detected, moving to new hand#############
-2024-07-25,14:36:37, my_position is: 6
-2024-07-25,14:36:37, num_list is: [13, 11, 11, 8, 7, 6]
-2024-07-25,14:36:37, suit_list is: ['D', 'H', 'D', 'C', 'S', 'H']
-2024-07-25,14:36:37, big_blind is: 0.6
-2024-07-25,14:36:39, Filling in my hand_rating strength on street pre_flop_play
-2024-07-25,14:36:39, 5k strat nor extra hand qualified will check fold this pre_flop hand
-2024-07-25,14:36:42, Running analysis pre_flop to see what action to take
-2024-07-25,14:36:43, my hand did not meet 5k strat or extra_hands strat pre_flop, so folding
-2024-07-25,14:36:47, #########end of hand detected, moving to new hand#############
-2024-07-25,14:36:51, my_position is: 6
-2024-07-25,14:36:51, num_list is: [13, 11, 11, 8, 7, 6]
-2024-07-25,14:36:51, suit_list is: ['D', 'H', 'D', 'C', 'S', 'H']
-2024-07-25,14:36:51, big_blind is: 0.6
-2024-07-25,14:36:53, Filling in my hand_rating strength on street pre_flop_play
-2024-07-25,14:36:53, 5k strat nor extra hand qualified will check fold this pre_flop hand
-2024-07-25,14:36:54, Running analysis pre_flop to see what action to take
-2024-07-25,14:36:55, my hand did not meet 5k strat or extra_hands strat pre_flop, so folding
-2024-07-25,14:37:00, #########end of hand detected, moving to new hand#############
-2024-07-25,14:37:04, my_position is: 6
-2024-07-25,14:37:04, num_list is: []
-2024-07-25,14:37:04, suit_list is: ['S', 'S', 'S', 'S', 'S', 'S']
-2024-07-25,14:37:04, big_blind is: 0.6
-2024-07-25,14:37:05, Filling in my hand_rating strength on street pre_flop_play
-2024-07-25,14:37:07, Hit an Exception in code, see test2.txt for more details
-Traceback (most recent call last):
-  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/app.py", line 494, in <module>
-    run_new_hand()  # ENTRY POINT!!!!
-  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/app.py", line 413, in run_new_hand
-    AMHOF, AMHOT, AMHOR = fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information, AMHOF, AMHOT, AMHOR)
-  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/app.py", line 236, in fill_my_hand_rating_on_flop_turn_river
-    SWPTPFH = ShouldWePlayThisPreFlopHand(my_position, num_list, suit_list)
-  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/analyse_my_hand_on_flop_turn_river/analyse_my_hand_pre_flop.py", line 735, in __init__
+  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/analyse_my_hand_on_flop_turn_river/analyse_my_hand_pre_flop.py", line 768, in __init__
     PreFlopHandCombinations.__init__(self, my_position, num_list, suit_list)
   File "/Users/patrickchong/Desktop/PLO6_printer_simpler/analyse_my_hand_on_flop_turn_river/analyse_my_hand_pre_flop.py", line 104, in __init__
     self.single_suited_ace_f = self.single_suited_ace()
-  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/analyse_my_hand_on_flop_turn_river/analyse_my_hand_pre_flop.py", line 177, in single_suited_ace
+  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/analyse_my_hand_on_flop_turn_river/analyse_my_hand_pre_flop.py", line 179, in single_suited_ace
     if self.num_list[0] == 14:
 IndexError: list index out of range
-2024-07-25,14:37:47, my_position is: 5
-2024-07-25,14:37:47, num_list is: [14, 11, 10, 9, 5, 2]
-2024-07-25,14:37:47, suit_list is: ['D', 'H', 'C', 'S', 'C', 'S']
-2024-07-25,14:37:47, big_blind is: 0.6
-2024-07-25,14:37:49, Filling in my hand_rating strength on street pre_flop_play
-2024-07-25,14:37:49, 5k strat nor extra hand qualified will check fold this pre_flop hand
-2024-07-25,14:37:52, Running analysis pre_flop to see what action to take
-2024-07-25,14:37:53, my hand did not meet 5k strat or extra_hands strat pre_flop, so folding
-2024-07-25,14:37:58, #########end of hand detected, moving to new hand#############
-2024-07-25,14:38:03, my_position is: 5
-2024-07-25,14:38:03, num_list is: []
-2024-07-25,14:38:03, suit_list is: ['S', 'S', 'S', 'S', 'S', 'S']
-2024-07-25,14:38:03, big_blind is: 0.6
-2024-07-25,14:38:05, Filling in my hand_rating strength on street pre_flop_play
-2024-07-25,14:38:07, Hit an Exception in code, see test2.txt for more details
+2024-08-18,10:11:21, my_position is: 5
+2024-08-18,10:11:21, num_list is: [14, 13, 10, 7, 6, 2]
+2024-08-18,10:11:21, suit_list is: ['H', 'D', 'S', 'D', 'C', 'C']
+2024-08-18,10:11:21, big_blind is: 0.4
+2024-08-18,10:11:23, Filling in my hand_rating strength on street pre_flop_play
+2024-08-18,10:11:23, 5k strat nor extra hand qualified will check fold this pre_flop hand
+2024-08-18,10:11:24, Running analysis pre_flop to see what action to take
+2024-08-18,10:11:24, my hand did not meet 5k strat or extra_hands strat pre_flop, so folding
+2024-08-18,10:11:34, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': True, 'on_flop': False, 'on_turn': False, 'on_river': False, 'first_run': True}
+2024-08-18,10:11:36, Filling in my hand_rating strength on street on_flop
+2024-08-18,10:11:38, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
+2024-08-18,10:11:38, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 0
+2024-08-18,10:11:38, flop1 looks like: [(8, 'H'), (8, 'D'), (5, 'C')] and flop2 looks like: [(12, 'D'), (7, 'C'), (5, 'H')]
+2024-08-18,10:11:44, Running analysis on_flop to see what action to take
+2024-08-18,10:11:48, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-18,10:11:48, everyone checked behind me, so I am checking
+2024-08-18,10:11:48, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,10:11:48, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,10:11:53, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': True, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2024-08-18,10:11:55, Filling in my hand_rating strength on street on_turn
+2024-08-18,10:11:58, I hit the following on the turn: turned_top_pair_with_another_pair_turn2
+2024-08-18,10:11:58, rating for hand_ratings_turn1_made is 0
+2024-08-18,10:11:58, rating for hand_ratings_turn2_made is 5
+2024-08-18,10:11:58, rating for hand_ratings_turn1_draw is 0
+2024-08-18,10:11:58, rating for hand_ratings_turn2_draw is 0
+2024-08-18,10:11:58, turn1 looks like: [[10, 'C'], (8, 'H'), (8, 'D'), (5, 'C')] and turn2 looks like: [[13, 'C'], (12, 'D'), (7, 'C'), (5, 'H')]
+2024-08-18,10:11:59, Running analysis on_turn to see what action to take
+2024-08-18,10:12:00, pot_size on_turn is: 1.6
+2024-08-18,10:12:00, guy_to_right_bet_size on_turn is: 0
+2024-08-18,10:12:03, My hand rating on turn1 is:0 and on turn2 is:5
+2024-08-18,10:12:08, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': True, 'on_flop': True, 'on_turn': True, 'on_river': False, 'first_run': True}
+2024-08-18,10:12:10, Filling in my hand_rating strength on street on_river
+2024-08-18,10:12:13, river1 looks like: [[10, 'C'], (8, 'H'), (8, 'D'), (5, 'C'), [2, 'D']] and river2 looks like: [[13, 'C'], (12, 'D'), [11, 'D'], (7, 'C'), (5, 'H')]
+2024-08-18,10:12:19, Running analysis on_river to see what action to take
+2024-08-18,10:12:20, pot_size on_river is: 1.6
+2024-08-18,10:12:20, guy_to_right_bet_size on_river is: 1.6
+2024-08-18,10:12:23, I hit the following on the river: did_i_river_straight_on_river2
+2024-08-18,10:12:23, CALLING, I hit nut straight on one board and it was not three bet before me
+2024-08-18,10:12:48, Running analysis pre_flop to see what action to take
+2024-08-18,10:12:49, my hand did not meet 5k strat or extra_hands strat pre_flop, so folding
+2024-08-18,10:12:49, we are in a previous street then the latest one, i.e. new hand so FOLD and move to next hand
+2024-08-18,10:12:50, we are in a previous street to the latest one, i.e. new hand, so FOLDING
+2024-08-18,10:12:50, #########end of hand detected, moving to new hand#############
+2024-08-18,10:12:54, my_position is: 2
+2024-08-18,10:12:54, num_list is: [13, 12, 12, 11, 7, 2]
+2024-08-18,10:12:54, suit_list is: ['D', 'S', 'C', 'C', 'D', 'H']
+2024-08-18,10:12:54, big_blind is: 0.4
+2024-08-18,10:12:56, Filling in my hand_rating strength on street on_flop
+2024-08-18,10:12:59, I hit the following on the flop: any_straight_or_wrap_draw_flop1
+2024-08-18,10:12:59, I hit the following on the flop: second_nut_flush_draw_with_two_pair_or_overpair_on_flop2
+2024-08-18,10:12:59, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
+2024-08-18,10:12:59, max_hand_ratings_flop1_draw is: 4 and max_hand_ratings_flop1_draw is: 5.5
+2024-08-18,10:12:59, flop1 looks like: [(14, 'D'), (13, 'S'), (7, 'S')] and flop2 looks like: [(10, 'D'), (6, 'D'), (2, 'S')]
+2024-08-18,10:12:59, Running analysis on_flop to see what action to take
+2024-08-18,10:13:04, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-18,10:13:04, everyone checked behind me, so I am checking
+2024-08-18,10:13:04, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,10:13:04, My DRAW hand rating on flop1 is:4 and on flop2 is:5.5
+2024-08-18,10:13:26, Running analysis on_flop to see what action to take
+2024-08-18,10:13:30, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-18,10:13:30, someone bet, my hand is not strong enough to continue
+2024-08-18,10:13:30, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,10:13:30, My DRAW hand rating on flop1 is:4 and on flop2 is:5.5
+2024-08-18,10:13:37, #########end of hand detected, moving to new hand#############
+2024-08-18,10:13:56, my_position is: 1
+2024-08-18,10:13:56, num_list is: [14, 13, 9, 5, 2, 2]
+2024-08-18,10:13:56, suit_list is: ['D', 'D', 'S', 'H', 'H', 'D']
+2024-08-18,10:13:56, big_blind is: 0.4
+2024-08-18,10:13:58, Filling in my hand_rating strength on street pre_flop_play
+2024-08-18,10:13:58, 5k strat nor extra hand qualified will check fold this pre_flop hand
+2024-08-18,10:13:59, Running analysis pre_flop to see what action to take
+2024-08-18,10:13:59, my hand did not meet 5k strat or extra_hands strat pre_flop, so folding
+2024-08-18,10:14:03, #########end of hand detected, moving to new hand#############
+2024-08-18,10:23:48, my_position is: 5
+2024-08-18,10:23:48, num_list is: [13, 9, 8, 8, 4, 3]
+2024-08-18,10:23:48, suit_list is: ['D', 'D', 'C', 'D', 'C', 'H']
+2024-08-18,10:23:48, big_blind is: 1
+2024-08-18,10:23:50, Filling in my hand_rating strength on street on_flop
+2024-08-18,10:23:53, I hit the following on the flop: flopped_any_set_nothing_completed_flop2
+2024-08-18,10:23:53, I hit the following on the flop: second_nut_flush_draw_with_two_pair_or_overpair_on_flop2
+2024-08-18,10:23:53, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 6
+2024-08-18,10:23:53, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 5.5
+2024-08-18,10:23:53, flop1 looks like: [(14, 'C'), (13, 'S'), (3, 'C')] and flop2 looks like: [(12, 'D'), (8, 'S'), (3, 'D')]
+2024-08-18,10:24:01, my_position is: 5
+2024-08-18,10:24:01, num_list is: [13, 9, 8, 8, 4, 3]
+2024-08-18,10:24:01, suit_list is: ['D', 'D', 'C', 'D', 'C', 'H']
+2024-08-18,10:24:01, big_blind is: 1
+2024-08-18,10:24:03, Filling in my hand_rating strength on street on_flop
+2024-08-18,10:24:05, I hit the following on the flop: flopped_any_set_nothing_completed_flop2
+2024-08-18,10:24:05, I hit the following on the flop: second_nut_flush_draw_with_two_pair_or_overpair_on_flop2
+2024-08-18,10:24:05, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 6
+2024-08-18,10:24:05, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 5.5
+2024-08-18,10:24:05, flop1 looks like: [(14, 'C'), (13, 'S'), (3, 'C')] and flop2 looks like: [(12, 'D'), (8, 'S'), (3, 'D')]
+2024-08-18,10:24:06, Running analysis on_flop to see what action to take
+2024-08-18,10:24:10, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-18,10:24:10, everyone checked behind me, so I am checking
+2024-08-18,10:24:10, My MADE hand rating on flop1 is:0 and on flop2 is:6
+2024-08-18,10:24:10, My DRAW hand rating on flop1 is:0 and on flop2 is:5.5
+2024-08-18,10:24:10, BETTING because first_bettor says so
+2024-08-18,10:24:53, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2024-08-18,10:24:55, Filling in my hand_rating strength on street on_turn
+2024-08-18,10:24:58, I hit the following on the turn: turned_some_set_no_made_straight_or_flush_turn2
+2024-08-18,10:24:58, rating for hand_ratings_turn1_made is 0
+2024-08-18,10:24:58, rating for hand_ratings_turn2_made is 6
+2024-08-18,10:24:58, rating for hand_ratings_turn1_draw is 0
+2024-08-18,10:24:58, rating for hand_ratings_turn2_draw is 0
+2024-08-18,10:24:58, turn1 looks like: [(14, 'C'), (13, 'S'), [7, 'C'], (3, 'C')] and turn2 looks like: [[14, 'H'], (12, 'D'), (8, 'S'), (3, 'D')]
+2024-08-18,10:24:59, Running analysis on_turn to see what action to take
+2024-08-18,10:26:23, my_position is: 4
+2024-08-18,10:26:23, num_list is: [11, 11, 9, 6, 5, 3]
+2024-08-18,10:26:23, suit_list is: ['H', 'D', 'D', 'C', 'D', 'C']
+2024-08-18,10:26:23, big_blind is: 1
+2024-08-18,10:26:25, Filling in my hand_rating strength on street on_flop
+2024-08-18,10:26:28, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
+2024-08-18,10:26:28, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 0
+2024-08-18,10:26:28, flop1 looks like: [(13, 'D'), (8, 'H'), (3, 'S')] and flop2 looks like: [(9, 'S'), (2, 'D'), (2, 'C')]
+2024-08-18,10:26:44, Running analysis on_flop to see what action to take
+2024-08-18,10:26:48, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-18,10:26:48, someone bet, my hand is not strong enough to continue
+2024-08-18,10:26:48, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,10:26:48, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,10:26:52, #########end of hand detected, moving to new hand#############
+2024-08-18,10:27:03, my_position is: 3
+2024-08-18,10:27:03, num_list is: [10, 9, 7, 5, 4, 4]
+2024-08-18,10:27:03, suit_list is: ['C', 'D', 'S', 'H', 'C', 'D']
+2024-08-18,10:27:03, big_blind is: 1
+2024-08-18,10:27:05, Filling in my hand_rating strength on street on_flop
+2024-08-18,10:27:07, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
+2024-08-18,10:27:07, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 0
+2024-08-18,10:27:07, flop1 looks like: [(12, 'C'), (9, 'S'), (3, 'H')] and flop2 looks like: [(9, 'C'), (8, 'S'), (8, 'H')]
+2024-08-18,10:27:13, Running analysis on_flop to see what action to take
+2024-08-18,10:27:18, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-18,10:27:18, everyone checked behind me, so I am checking
+2024-08-18,10:27:18, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,10:27:18, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,10:27:45, Running analysis on_flop to see what action to take
+2024-08-18,10:27:50, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-18,10:27:50, someone bet, my hand is not strong enough to continue
+2024-08-18,10:27:50, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,10:27:50, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,10:27:56, #########end of hand detected, moving to new hand#############
+2024-08-18,10:28:02, my_position is: 3
+2024-08-18,10:28:02, num_list is: []
+2024-08-18,10:28:02, suit_list is: ['S', 'S', 'S', 'S', 'S', 'S']
+2024-08-18,10:28:02, big_blind is: 1
+2024-08-18,10:28:04, Filling in my hand_rating strength on street on_flop
+2024-08-18,10:28:06, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
+2024-08-18,10:28:06, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 0
+2024-08-18,10:28:06, flop1 looks like: [(12, 'C'), (9, 'S'), (3, 'H')] and flop2 looks like: [(9, 'C'), (8, 'S'), (8, 'H')]
+2024-08-18,10:28:45, Running analysis on_flop to see what action to take
+2024-08-18,10:28:49, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-18,10:28:49, everyone checked behind me, so I am checking
+2024-08-18,10:28:49, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,10:28:49, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,10:28:57, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2024-08-18,10:28:58, Filling in my hand_rating strength on street on_turn
+2024-08-18,10:29:02, rating for hand_ratings_turn1_made is 0
+2024-08-18,10:29:02, rating for hand_ratings_turn2_made is 0
+2024-08-18,10:29:02, rating for hand_ratings_turn1_draw is 0
+2024-08-18,10:29:02, rating for hand_ratings_turn2_draw is 0
+2024-08-18,10:29:02, turn1 looks like: [(8, 'S'), (7, 'C'), [6, 'D'], (4, 'D')] and turn2 looks like: [(12, 'S'), (5, 'D'), [5, 'H'], (3, 'D')]
+2024-08-18,10:29:05, Running analysis on_turn to see what action to take
+2024-08-18,10:29:08, pot_size on_turn is: 3.6
+2024-08-18,10:29:08, guy_to_right_bet_size on_turn is: 0
+2024-08-18,10:29:11, My hand rating on turn1 is:0 and on turn2 is:0
+2024-08-18,10:29:27, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': True, 'on_river': False, 'first_run': True}
+2024-08-18,10:29:29, Filling in my hand_rating strength on street on_river
+2024-08-18,10:29:32, river1 looks like: [[9, 'S'], (8, 'S'), (7, 'C'), [6, 'D'], (4, 'D')] and river2 looks like: [(12, 'S'), [8, 'C'], (5, 'D'), [5, 'H'], (3, 'D')]
+2024-08-18,10:29:33, Running analysis on_river to see what action to take
+2024-08-18,10:29:35, pot_size on_river is: 3.6
+2024-08-18,10:29:35, guy_to_right_bet_size on_river is: 3.6
+2024-08-18,10:29:40, Hit an Exception in code, see test2.txt for more details
 Traceback (most recent call last):
-  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/app.py", line 494, in <module>
+  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/app.py", line 540, in <module>
     run_new_hand()  # ENTRY POINT!!!!
-  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/app.py", line 413, in run_new_hand
-    AMHOF, AMHOT, AMHOR = fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information, AMHOF, AMHOT, AMHOR)
-  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/app.py", line 236, in fill_my_hand_rating_on_flop_turn_river
-    SWPTPFH = ShouldWePlayThisPreFlopHand(my_position, num_list, suit_list)
-  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/analyse_my_hand_on_flop_turn_river/analyse_my_hand_pre_flop.py", line 735, in __init__
-    PreFlopHandCombinations.__init__(self, my_position, num_list, suit_list)
-  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/analyse_my_hand_on_flop_turn_river/analyse_my_hand_pre_flop.py", line 104, in __init__
-    self.single_suited_ace_f = self.single_suited_ace()
-  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/analyse_my_hand_on_flop_turn_river/analyse_my_hand_pre_flop.py", line 177, in single_suited_ace
+  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/app.py", line 478, in run_new_hand
+    action, extra_information = go_to_the_right_street(action, street_we_are_on, extra_information,
+  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/app.py", line 109, in go_to_the_right_street
+    action, extra_information = run_this_on_the_river_app_dot_py(extra_information, flop_turn_river_cards_board_1, flop_turn_river_cards_board_2,
+  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/app.py", line 237, in run_this_on_the_river_app_dot_py
+    ARD = AnalyseRiverDecision(guy_to_right_bet_size, pot_size, num_list, suit_list, river1, river2)
+  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/analyse_my_hand_on_flop_turn_river/analyse_my_hand_on_river.py", line 576, in __init__
+    self.did_i_river_straight_on_river1, self.did_i_river_straight_on_river2 = self.did_i_river_straight_on_river()
+  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/analyse_my_hand_on_flop_turn_river/analyse_my_hand_on_river.py", line 502, in did_i_river_straight_on_river
     if self.num_list[0] == 14:
 IndexError: list index out of range
-2024-08-03,13:39:00, my_position is: 6
-2024-08-03,13:39:00, num_list is: [14, 12, 9, 5, 3, 2]
-2024-08-03,13:39:00, suit_list is: ['D', 'D', 'S', 'C', 'H', 'H']
-2024-08-03,13:39:00, big_blind is: 0.6
-2024-08-03,13:39:02, Filling in my hand_rating strength on street pre_flop_play
-2024-08-03,13:39:02, 5k strat nor extra hand qualified will check fold this pre_flop hand
-2024-08-03,13:39:06, Running analysis pre_flop to see what action to take
-2024-08-03,13:39:06, my hand did not meet 5k strat or extra_hands strat pre_flop, so folding
-2024-08-03,13:39:08, Running analysis pre_flop to see what action to take
-2024-08-03,13:39:09, my hand did not meet 5k strat or extra_hands strat pre_flop, so folding
-2024-08-03,13:39:20, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': True, 'on_flop': False, 'on_turn': False, 'on_river': False, 'first_run': True}
-2024-08-03,13:39:22, Filling in my hand_rating strength on street on_flop
-2024-08-03,13:39:25, I hit the following on the flop: nut_flush_draw_flop1
-2024-08-03,13:39:25, I hit the following on the flop: any_straight_or_wrap_draw_flop1
-2024-08-03,13:39:25, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
-2024-08-03,13:39:25, max_hand_ratings_flop1_draw is: 6 and max_hand_ratings_flop1_draw is: 0
-2024-08-03,13:39:25, flop1 looks like: [(11, 'D'), (10, 'S'), (4, 'D')] and flop2 looks like: [(10, 'C'), (7, 'S'), (5, 'D')]
-2024-08-03,13:39:25, is flop exploitable: False, this print statement is in app.py line 230
-2024-08-03,13:39:28, Running analysis on_flop to see what action to take
-2024-08-03,13:39:32, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
-2024-08-03,13:39:32, everyone checked behind me, so I am checking
-2024-08-03,13:39:32, My MADE hand rating on flop1 is:0 and on flop2 is:0
-2024-08-03,13:39:32, My DRAW hand rating on flop1 is:6 and on flop2 is:0
-2024-08-03,13:39:32, BETTING because first_bettor says so
-2024-08-03,13:39:38, Running analysis on_flop to see what action to take
-2024-08-03,13:42:03, my_position is: 6
-2024-08-03,13:42:03, num_list is: []
-2024-08-03,13:42:03, suit_list is: ['S', 'S', 'S', 'S', 'S', 'S']
-2024-08-03,13:42:03, big_blind is: 0.6
-2024-08-03,13:42:05, Filling in my hand_rating strength on street on_flop
-2024-08-03,13:42:07, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
-2024-08-03,13:42:07, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 0
-2024-08-03,13:42:07, flop1 looks like: [(9, 'H'), (6, 'C'), (4, 'H')] and flop2 looks like: [(9, 'C'), (6, 'H'), (4, 'S')]
-2024-08-03,13:42:07, is flop exploitable: False, this print statement is in app.py line 230
-2024-08-03,13:42:53, my_position is: 2
-2024-08-03,13:42:53, num_list is: [12, 11, 8, 7, 5, 2]
-2024-08-03,13:42:53, suit_list is: ['S', 'H', 'C', 'H', 'C', 'S']
-2024-08-03,13:42:53, big_blind is: 0.6
-2024-08-05,22:04:26, my_position is: 1
-2024-08-05,22:04:26, num_list is: [14, 13, 8, 4, 3, 3]
-2024-08-05,22:04:26, suit_list is: ['C', 'D', 'S', 'D', 'H', 'C']
-2024-08-05,22:04:26, big_blind is: 0.6
-2024-08-05,22:04:28, Filling in my hand_rating strength on street on_flop
-2024-08-05,22:04:30, I hit the following on the flop: flopped_any_set_nothing_completed_flop1
-2024-08-05,22:04:30, I hit the following on the flop: nut_flush_draw_any_set_flop1
-2024-08-05,22:04:30, I hit the following on the flop: nut_flush_draw_flop1
-2024-08-05,22:04:30, max_hand_ratings_flop1_made is: 6.75 and max_hand_ratings_flop1_made is: 0
-2024-08-05,22:04:30, max_hand_ratings_flop1_draw is: 5.5 and max_hand_ratings_flop1_draw is: 0
-2024-08-05,22:04:30, flop1 looks like: [(12, 'C'), (5, 'C'), (3, 'S')] and flop2 looks like: [(10, 'S'), (8, 'C'), (6, 'S')]
-2024-08-05,22:04:30, is flop exploitable: False, this print statement is in app.py line 230
-2024-08-05,22:04:31, Running analysis on_flop to see what action to take
-2024-08-05,22:04:35, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
-2024-08-05,22:04:35, everyone checked behind me, so I am checking
-2024-08-05,22:04:35, My MADE hand rating on flop1 is:6.75 and on flop2 is:0
-2024-08-05,22:04:35, My DRAW hand rating on flop1 is:5.5 and on flop2 is:0
-2024-08-05,22:04:37, Running analysis on_flop to see what action to take
-2024-08-05,22:04:41, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
-2024-08-05,22:04:41, everyone checked behind me, so I am checking
-2024-08-05,22:04:41, My MADE hand rating on flop1 is:6.75 and on flop2 is:0
-2024-08-05,22:04:41, My DRAW hand rating on flop1 is:5.5 and on flop2 is:0
-2024-08-05,22:07:04, my_position is: 6
-2024-08-05,22:07:04, num_list is: [13, 9, 6, 6, 5, 3]
-2024-08-05,22:07:04, suit_list is: ['H', 'C', 'H', 'D', 'S', 'C']
-2024-08-05,22:07:04, big_blind is: 0.6
-2024-08-05,22:07:06, Filling in my hand_rating strength on street on_flop
-2024-08-05,22:07:08, I hit the following on the flop: flopped_any_wrap_on_rainbow_board_flop1
-2024-08-05,22:07:08, I hit the following on the flop: any_straight_or_wrap_draw_flop1
-2024-08-05,22:07:08, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
-2024-08-05,22:07:08, max_hand_ratings_flop1_draw is: 6 and max_hand_ratings_flop1_draw is: 0
-2024-08-05,22:07:08, flop1 looks like: [(14, 'H'), (7, 'C'), (4, 'H')] and flop2 looks like: [(10, 'C'), (8, 'D'), (2, 'D')]
-2024-08-05,22:07:08, is flop exploitable: False, this print statement is in app.py line 230
-2024-08-05,22:07:09, Running analysis on_flop to see what action to take
-2024-08-05,22:07:13, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
-2024-08-05,22:07:13, everyone checked behind me, so I am checking
-2024-08-05,22:07:13, My MADE hand rating on flop1 is:0 and on flop2 is:0
-2024-08-05,22:07:13, My DRAW hand rating on flop1 is:6 and on flop2 is:0
-2024-08-05,22:07:13, BETTING because first_bettor says so
-2024-08-05,22:07:18, Running analysis on_flop to see what action to take
-2024-08-05,22:07:23, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
-2024-08-05,22:07:23, everyone checked behind me, so I am checking
-2024-08-05,22:07:23, My MADE hand rating on flop1 is:0 and on flop2 is:0
-2024-08-05,22:07:23, My DRAW hand rating on flop1 is:6 and on flop2 is:0
-2024-08-05,22:07:23, BETTING because first_bettor says so
-2024-08-05,22:07:37, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
-2024-08-05,22:08:27, my_position is: 5
-2024-08-05,22:08:27, num_list is: [14, 13, 12, 6, 2, 2]
-2024-08-05,22:08:27, suit_list is: ['D', 'C', 'H', 'H', 'C', 'D']
-2024-08-05,22:08:27, big_blind is: 0.6
-2024-08-05,22:08:29, Filling in my hand_rating strength on street on_flop
-2024-08-05,22:08:32, I hit the following on the flop: nut_flush_draw_flop1
-2024-08-05,22:08:32, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
-2024-08-05,22:08:32, max_hand_ratings_flop1_draw is: 5.5 and max_hand_ratings_flop1_draw is: 0
-2024-08-05,22:08:32, flop1 looks like: [(13, 'H'), (8, 'D'), (6, 'D')] and flop2 looks like: [(11, 'D'), (7, 'H'), (5, 'C')]
-2024-08-05,22:08:32, is flop exploitable: False, this print statement is in app.py line 230
-2024-08-05,22:08:45, Running analysis on_flop to see what action to take
-2024-08-05,22:08:49, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
-2024-08-05,22:08:49, someone bet, my hand is not strong enough to continue
-2024-08-05,22:08:49, My MADE hand rating on flop1 is:0 and on flop2 is:0
-2024-08-05,22:08:49, My DRAW hand rating on flop1 is:5.5 and on flop2 is:0
-2024-08-05,22:08:50, #########end of hand detected, moving to new hand#############
-2024-08-05,22:08:54, my_position is: 5
-2024-08-05,22:08:54, num_list is: [14, 13, 12, 6, 2, 2]
-2024-08-05,22:08:54, suit_list is: ['D', 'C', 'H', 'H', 'C', 'D']
-2024-08-05,22:08:54, big_blind is: 0.6
-2024-08-05,22:08:55, Filling in my hand_rating strength on street on_flop
-2024-08-05,22:08:58, I hit the following on the flop: nut_flush_draw_flop1
-2024-08-05,22:08:58, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
-2024-08-05,22:08:58, max_hand_ratings_flop1_draw is: 5.5 and max_hand_ratings_flop1_draw is: 0
-2024-08-05,22:08:58, flop1 looks like: [(13, 'H'), (8, 'D'), (6, 'D')] and flop2 looks like: [(11, 'D'), (7, 'H'), (5, 'C')]
-2024-08-05,22:08:58, is flop exploitable: False, this print statement is in app.py line 230
-2024-08-05,22:08:58, Running analysis on_flop to see what action to take
-2024-08-05,22:09:03, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
-2024-08-05,22:09:03, someone bet, my hand is not strong enough to continue
-2024-08-05,22:09:03, My MADE hand rating on flop1 is:0 and on flop2 is:0
-2024-08-05,22:09:03, My DRAW hand rating on flop1 is:5.5 and on flop2 is:0
-2024-08-05,22:09:04, #########end of hand detected, moving to new hand#############
+2024-08-18,10:29:44, my_position is: 2
+2024-08-18,10:29:44, num_list is: [13, 13, 12, 9, 5, 3]
+2024-08-18,10:29:44, suit_list is: ['S', 'H', 'D', 'C', 'C', 'S']
+2024-08-18,10:29:44, big_blind is: 1
+2024-08-18,10:30:16, my_position is: 1
+2024-08-18,10:30:16, num_list is: [13, 12, 12, 11, 7, 6]
+2024-08-18,10:30:16, suit_list is: ['H', 'H', 'D', 'H', 'H', 'C']
+2024-08-18,10:30:16, big_blind is: 1
+2024-08-18,10:30:18, Filling in my hand_rating strength on street on_flop
+2024-08-18,10:30:21, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
+2024-08-18,10:30:21, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 0
+2024-08-18,10:30:21, flop1 looks like: [(5, 'S'), (3, 'C'), (2, 'H')] and flop2 looks like: [(14, 'H'), (7, 'S'), (2, 'S')]
+2024-08-18,10:30:22, Running analysis on_flop to see what action to take
+2024-08-18,10:30:26, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-18,10:30:26, everyone checked behind me, so I am checking
+2024-08-18,10:30:26, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,10:30:26, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,10:30:34, Running analysis on_flop to see what action to take
+2024-08-18,10:30:39, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-18,10:30:39, someone bet, my hand is not strong enough to continue
+2024-08-18,10:30:39, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,10:30:39, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,10:30:45, #########end of hand detected, moving to new hand#############
+2024-08-18,10:31:07, my_position is: 4
+2024-08-18,10:31:07, num_list is: [14, 13, 4, 3, 3, 2]
+2024-08-18,10:31:07, suit_list is: ['C', 'H', 'D', 'S', 'D', 'C']
+2024-08-18,10:31:07, big_blind is: 1
+2024-08-18,10:31:09, Filling in my hand_rating strength on street on_flop
+2024-08-18,10:31:12, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
+2024-08-18,10:31:12, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 0
+2024-08-18,10:31:12, flop1 looks like: [(11, 'D'), (9, 'D'), (2, 'S')] and flop2 looks like: [(12, 'C'), (12, 'H'), (2, 'H')]
+2024-08-18,10:31:23, Running analysis on_flop to see what action to take
+2024-08-18,10:31:27, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-18,10:31:27, everyone checked behind me, so I am checking
+2024-08-18,10:31:27, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,10:31:27, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,10:31:30, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2024-08-18,10:31:32, Filling in my hand_rating strength on street on_turn
+2024-08-18,10:31:36, rating for hand_ratings_turn1_made is 0
+2024-08-18,10:31:36, rating for hand_ratings_turn2_made is 0
+2024-08-18,10:31:36, rating for hand_ratings_turn1_draw is 0
+2024-08-18,10:31:36, rating for hand_ratings_turn2_draw is 0
+2024-08-18,10:31:36, turn1 looks like: [(11, 'D'), (9, 'D'), [6, 'C'], (2, 'S')] and turn2 looks like: [(12, 'C'), (12, 'H'), [6, 'H'], (2, 'H')]
+2024-08-18,10:31:54, Running analysis on_turn to see what action to take
+2024-08-18,10:31:55, pot_size on_turn is: 3.0
+2024-08-18,10:31:55, guy_to_right_bet_size on_turn is: 0
+2024-08-18,10:31:58, My hand rating on turn1 is:0 and on turn2 is:0
+2024-08-18,10:32:01, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': True, 'on_river': False, 'first_run': True}
+2024-08-18,10:32:03, Filling in my hand_rating strength on street on_river
+2024-08-18,10:32:06, river1 looks like: [(11, 'D'), (9, 'D'), [6, 'C'], (2, 'S'), [2, 'H']] and river2 looks like: [(12, 'C'), (12, 'H'), [9, 'C'], [6, 'H'], (2, 'H')]
+2024-08-18,10:32:37, Running analysis on_river to see what action to take
+2024-08-18,10:32:39, pot_size on_river is: 3.0
+2024-08-18,10:32:39, guy_to_right_bet_size on_river is: 0
+2024-08-18,10:32:41, I hit the following on the river: did_i_river_quads_or_house_on_river1
+2024-08-18,10:32:41, I hit the following on the river: did_i_river_quads_or_house_on_river2
+2024-08-18,10:32:52, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': True, 'on_river': True, 'first_run': True}
+2024-08-18,10:32:53, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': True, 'on_river': True, 'first_run': True}
+2024-08-18,10:32:53, we are in a previous street to the latest one, i.e. new hand, so FOLDING
+2024-08-18,10:32:53, #########end of hand detected, moving to new hand#############
+2024-08-18,10:33:00, my_position is: 4
+2024-08-18,10:33:00, num_list is: [14, 13, 8, 8, 4, 3]
+2024-08-18,10:33:00, suit_list is: ['D', 'C', 'H', 'C', 'H', 'D']
+2024-08-18,10:33:00, big_blind is: 1
+2024-08-18,10:33:01, Filling in my hand_rating strength on street on_flop
+2024-08-18,10:33:04, I hit the following on the flop: overhouse_on_flop1
+2024-08-18,10:33:04, I hit the following on the flop: flopped_top_set_no_made_flush_straight_flop1
+2024-08-18,10:33:04, max_hand_ratings_flop1_made is: 7 and max_hand_ratings_flop1_made is: 0
+2024-08-18,10:33:04, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 0
+2024-08-18,10:33:04, flop1 looks like: [(8, 'S'), (2, 'D'), (2, 'H')] and flop2 looks like: [(14, 'S'), (11, 'H'), (6, 'C')]
+2024-08-18,10:33:20, Running analysis on_flop to see what action to take
+2024-08-18,10:33:24, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-18,10:33:24, everyone checked behind me, so I am checking
+2024-08-18,10:33:24, My MADE hand rating on flop1 is:7 and on flop2 is:0
+2024-08-18,10:33:24, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,10:33:24, BETTING because first_bettor says so
+2024-08-18,10:33:49, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2024-08-18,10:33:51, Filling in my hand_rating strength on street on_turn
+2024-08-18,10:33:54, I hit the following on the turn: turned_overhouse_turn1
+2024-08-18,10:33:54, rating for hand_ratings_turn1_made is 7
+2024-08-18,10:33:54, rating for hand_ratings_turn2_made is 0
+2024-08-18,10:33:54, rating for hand_ratings_turn1_draw is 0
+2024-08-18,10:33:54, rating for hand_ratings_turn2_draw is 0
+2024-08-18,10:33:54, turn1 looks like: [(8, 'S'), [5, 'C'], (2, 'D'), (2, 'H')] and turn2 looks like: [(14, 'S'), (11, 'H'), [11, 'D'], (6, 'C')]
+2024-08-18,10:33:58, Running analysis on_turn to see what action to take
+2024-08-18,10:33:59, pot_size on_turn is: 9.0
+2024-08-18,10:33:59, guy_to_right_bet_size on_turn is: 0
+2024-08-18,10:34:06, My hand rating on turn1 is:7 and on turn2 is:0
+2024-08-18,10:34:33, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': True, 'on_river': False, 'first_run': True}
+2024-08-18,10:34:33, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': True, 'on_river': False, 'first_run': True}
+2024-08-18,10:34:35, #########end of hand detected, moving to new hand#############
+2024-08-18,10:34:39, my_position is: 3
+2024-08-18,10:34:39, num_list is: [14, 13, 12, 10, 9, 2]
+2024-08-18,10:34:39, suit_list is: ['D', 'S', 'D', 'D', 'S', 'S']
+2024-08-18,10:34:39, big_blind is: 1
+2024-08-18,10:34:41, Filling in my hand_rating strength on street on_flop
+2024-08-18,10:34:44, I hit the following on the flop: top_two_pair_ace_or_king_with_at_least_8_flop1
+2024-08-18,10:34:44, I hit the following on the flop: any_straight_or_wrap_draw_flop2
+2024-08-18,10:34:44, max_hand_ratings_flop1_made is: 5.5 and max_hand_ratings_flop1_made is: 0
+2024-08-18,10:34:44, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 4
+2024-08-18,10:34:44, flop1 looks like: [(14, 'C'), (13, 'C'), (4, 'D')] and flop2 looks like: [(8, 'S'), (7, 'H'), (3, 'D')]
+2024-08-18,10:34:45, Running analysis on_flop to see what action to take
+2024-08-18,10:34:49, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-18,10:34:49, everyone checked behind me, so I am checking
+2024-08-18,10:34:49, My MADE hand rating on flop1 is:5.5 and on flop2 is:0
+2024-08-18,10:34:49, My DRAW hand rating on flop1 is:0 and on flop2 is:4
+2024-08-18,10:35:19, Running analysis on_flop to see what action to take
+2024-08-18,10:35:23, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-18,10:35:23, someone bet, my hand is not strong enough to continue
+2024-08-18,10:35:23, My MADE hand rating on flop1 is:5.5 and on flop2 is:0
+2024-08-18,10:35:23, My DRAW hand rating on flop1 is:0 and on flop2 is:4
+2024-08-18,10:35:29, #########end of hand detected, moving to new hand#############
+2024-08-18,10:35:36, my_position is: 2
+2024-08-18,10:35:36, num_list is: [12, 7, 5, 5, 4, 3]
+2024-08-18,10:35:36, suit_list is: ['D', 'D', 'S', 'D', 'H', 'D']
+2024-08-18,10:35:36, big_blind is: 1
+2024-08-18,10:35:38, Filling in my hand_rating strength on street on_flop
+2024-08-18,10:35:40, I hit the following on the flop: any_set_on_made_flush_straight_board_flop2
+2024-08-18,10:35:40, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
+2024-08-18,10:35:40, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 5.5
+2024-08-18,10:35:40, flop1 looks like: [(8, 'H'), (4, 'C'), (2, 'C')] and flop2 looks like: [(11, 'H'), (5, 'H'), (2, 'H')]
+2024-08-18,10:35:41, Running analysis on_flop to see what action to take
+2024-08-18,10:35:45, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-18,10:35:45, everyone checked behind me, so I am checking
+2024-08-18,10:35:45, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,10:35:45, My DRAW hand rating on flop1 is:0 and on flop2 is:5.5
+2024-08-18,10:35:58, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2024-08-18,10:36:00, Filling in my hand_rating strength on street on_turn
+2024-08-18,10:36:03, I hit the following on the turn: turned_overhouse_turn2
+2024-08-18,10:36:03, rating for hand_ratings_turn1_made is 0
+2024-08-18,10:36:03, rating for hand_ratings_turn2_made is 7
+2024-08-18,10:36:03, rating for hand_ratings_turn1_draw is 0
+2024-08-18,10:36:03, rating for hand_ratings_turn2_draw is 0
+2024-08-18,10:36:03, turn1 looks like: [(8, 'H'), (4, 'C'), [3, 'H'], (2, 'C')] and turn2 looks like: [(11, 'H'), (5, 'H'), (2, 'H'), [2, 'S']]
+2024-08-18,10:36:04, Running analysis on_turn to see what action to take
+2024-08-18,10:36:06, pot_size on_turn is: 3.6
+2024-08-18,10:36:06, guy_to_right_bet_size on_turn is: 0
+2024-08-18,10:36:12, My hand rating on turn1 is:0 and on turn2 is:7
+2024-08-18,10:36:37, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': True, 'on_river': False, 'first_run': True}
+2024-08-18,10:36:39, Filling in my hand_rating strength on street on_river
+2024-08-18,10:36:42, river1 looks like: [[11, 'D'], (8, 'H'), (4, 'C'), [3, 'H'], (2, 'C')] and river2 looks like: [(11, 'H'), [10, 'C'], (5, 'H'), (2, 'H'), [2, 'S']]
+2024-08-18,10:36:43, Running analysis on_river to see what action to take
+2024-08-18,10:36:44, pot_size on_river is: 10.8
+2024-08-18,10:36:44, guy_to_right_bet_size on_river is: 0
+2024-08-18,10:36:47, I hit the following on the river: did_i_river_set_on_river2
+2024-08-18,10:39:01, my_position is: 6
+2024-08-18,10:39:01, num_list is: [14, 13, 10, 7, 4, 3]
+2024-08-18,10:39:01, suit_list is: ['D', 'C', 'D', 'S', 'S', 'S']
+2024-08-18,10:39:01, big_blind is: 1
+2024-08-18,10:39:02, Filling in my hand_rating strength on street on_flop
+2024-08-18,10:39:05, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
+2024-08-18,10:39:05, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 0
+2024-08-18,10:39:05, flop1 looks like: [(8, 'D'), (5, 'C'), (3, 'H')] and flop2 looks like: [(12, 'C'), (8, 'S'), (5, 'S')]
+2024-08-18,10:39:30, Running analysis on_flop to see what action to take
+2024-08-18,10:39:35, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-18,10:39:35, someone bet, my hand is not strong enough to continue
+2024-08-18,10:39:35, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,10:39:35, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,10:39:38, #########end of hand detected, moving to new hand#############
+2024-08-18,10:40:42, my_position is: 5
+2024-08-18,10:40:42, num_list is: [14, 12, 9, 5, 2, 2]
+2024-08-18,10:40:42, suit_list is: ['S', 'H', 'S', 'H', 'S', 'D']
+2024-08-18,10:40:42, big_blind is: 1
+2024-08-18,10:40:44, Filling in my hand_rating strength on street on_flop
+2024-08-18,10:40:46, I hit the following on the flop: flopped_top_two_pair_with_nut_flush_draw_flop2
+2024-08-18,10:40:46, I hit the following on the flop: top_two_pair_ace_or_king_with_at_least_8_flop2
+2024-08-18,10:40:46, I hit the following on the flop: nut_flush_draw_flop2
+2024-08-18,10:40:46, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 6
+2024-08-18,10:40:46, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 5.5
+2024-08-18,10:40:46, flop1 looks like: [(7, 'C'), (6, 'H'), (4, 'S')] and flop2 looks like: [(14, 'H'), (12, 'S'), (8, 'S')]
+2024-08-18,10:40:57, Running analysis on_flop to see what action to take
+2024-08-18,10:41:02, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-18,10:41:02, everyone checked behind me, so I am checking
+2024-08-18,10:41:02, My MADE hand rating on flop1 is:0 and on flop2 is:6
+2024-08-18,10:41:02, My DRAW hand rating on flop1 is:0 and on flop2 is:5.5
+2024-08-18,10:41:02, BETTING because first_bettor says so
+2024-08-18,10:41:42, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2024-08-18,10:41:44, Filling in my hand_rating strength on street on_turn
+2024-08-18,10:41:47, I hit the following on the turn: turned_top_pair_with_another_pair_turn2
+2024-08-18,10:41:47, I hit the following on the turn: turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_no_straight_compl_turn2
+2024-08-18,10:41:47, rating for hand_ratings_turn1_made is 0
+2024-08-18,10:41:47, rating for hand_ratings_turn2_made is 5
+2024-08-18,10:41:47, rating for hand_ratings_turn1_draw is 0
+2024-08-18,10:41:47, rating for hand_ratings_turn2_draw is 6.75
+2024-08-18,10:41:47, turn1 looks like: [[14, 'D'], (7, 'C'), (6, 'H'), (4, 'S')] and turn2 looks like: [(14, 'H'), (12, 'S'), (8, 'S'), [6, 'D']]
+2024-08-18,10:41:51, Running analysis on_turn to see what action to take
+2024-08-18,10:41:52, pot_size on_turn is: 14.4
+2024-08-18,10:41:52, guy_to_right_bet_size on_turn is: 0
+2024-08-18,10:41:55, My hand rating on turn1 is:0 and on turn2 is:5
+2024-08-18,10:42:00, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': True, 'on_river': False, 'first_run': True}
+2024-08-18,10:42:01, Filling in my hand_rating strength on street on_river
+2024-08-18,10:42:05, river1 looks like: [[14, 'D'], (7, 'C'), (6, 'H'), (4, 'S'), [4, 'D']] and river2 looks like: [(14, 'H'), [13, 'C'], (12, 'S'), (8, 'S'), [6, 'D']]
+2024-08-18,10:42:11, Running analysis on_river to see what action to take
+2024-08-18,10:42:12, pot_size on_river is: 14.4
+2024-08-18,10:42:12, guy_to_right_bet_size on_river is: 0
+2024-08-18,10:42:28, Running analysis on_river to see what action to take
+2024-08-18,10:42:29, pot_size on_river is: 14.4
+2024-08-18,10:42:29, guy_to_right_bet_size on_river is: 14.4
+2024-08-18,10:42:38, #########end of hand detected, moving to new hand#############
+2024-08-18,10:42:50, my_position is: 4
+2024-08-18,10:42:50, num_list is: [13, 11, 9, 5, 3, 2]
+2024-08-18,10:42:50, suit_list is: ['S', 'H', 'D', 'D', 'S', 'H']
+2024-08-18,10:42:50, big_blind is: 1
+2024-08-18,10:42:51, Filling in my hand_rating strength on street on_flop
+2024-08-18,10:42:54, I hit the following on the flop: second_nut_flush_draw_with_two_pair_or_overpair_on_flop1
+2024-08-18,10:42:54, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
+2024-08-18,10:42:54, max_hand_ratings_flop1_draw is: 5.5 and max_hand_ratings_flop1_draw is: 0
+2024-08-18,10:42:54, flop1 looks like: [(7, 'C'), (5, 'S'), (2, 'S')] and flop2 looks like: [(11, 'C'), (10, 'S'), (6, 'C')]
+2024-08-18,10:43:15, Running analysis on_flop to see what action to take
+2024-08-18,10:43:19, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-18,10:43:19, everyone checked behind me, so I am checking
+2024-08-18,10:43:19, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,10:43:19, My DRAW hand rating on flop1 is:5.5 and on flop2 is:0
+2024-08-18,10:43:43, Running analysis on_flop to see what action to take
+2024-08-18,10:43:47, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-18,10:43:47, someone bet, my hand is not strong enough to continue
+2024-08-18,10:43:47, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,10:43:47, My DRAW hand rating on flop1 is:5.5 and on flop2 is:0
+2024-08-18,10:43:53, #########end of hand detected, moving to new hand#############
+2024-08-18,10:44:37, my_position is: 3
+2024-08-18,10:44:37, num_list is: [14, 14, 13, 13, 5, 4]
+2024-08-18,10:44:37, suit_list is: ['H', 'C', 'S', 'H', 'C', 'H']
+2024-08-18,10:44:37, big_blind is: 1
+2024-08-18,10:44:39, Filling in my hand_rating strength on street on_flop
+2024-08-18,10:44:41, I hit the following on the flop: flopped_trips_flop2
+2024-08-18,10:44:41, I hit the following on the flop: flopped_trips_with_three_or_more_overcards_flop2
+2024-08-18,10:44:41, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 6
+2024-08-18,10:44:41, max_hand_ratings_flop1_draw is: 6 and max_hand_ratings_flop1_draw is: 6
+2024-08-18,10:44:41, flop1 looks like: [(11, 'D'), (10, 'S'), (7, 'D')] and flop2 looks like: [(4, 'S'), (4, 'D'), (3, 'S')]
+2024-08-18,10:44:42, Running analysis on_flop to see what action to take
+2024-08-18,10:44:46, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-18,10:44:46, My MADE hand rating on flop1 is:0 and on flop2 is:6
+2024-08-18,10:44:46, My DRAW hand rating on flop1 is:6 and on flop2 is:6
+2024-08-18,10:45:27, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2024-08-18,10:45:29, Filling in my hand_rating strength on street on_turn
+2024-08-18,10:45:33, I hit the following on the turn: turned_quads_turn2
+2024-08-18,10:45:33, rating for hand_ratings_turn1_made is 0
+2024-08-18,10:45:33, rating for hand_ratings_turn2_made is 7
+2024-08-18,10:45:33, rating for hand_ratings_turn1_draw is 0
+2024-08-18,10:45:33, rating for hand_ratings_turn2_draw is 0
+2024-08-18,10:45:33, turn1 looks like: [(11, 'D'), (10, 'S'), (7, 'D'), [5, 'H']] and turn2 looks like: [(4, 'S'), (4, 'D'), [4, 'C'], (3, 'S')]
+2024-08-18,10:45:33, Running analysis on_turn to see what action to take
+2024-08-18,10:45:35, pot_size on_turn is: 10.8
+2024-08-18,10:45:35, guy_to_right_bet_size on_turn is: 0
+2024-08-18,10:45:41, My hand rating on turn1 is:0 and on turn2 is:7
+2024-08-18,10:45:49, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': True, 'on_river': False, 'first_run': True}
+2024-08-18,10:45:50, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': True, 'on_river': False, 'first_run': True}
+2024-08-18,10:45:50, we are in a previous street to the latest one, i.e. new hand, so FOLDING
+2024-08-18,10:45:50, #########end of hand detected, moving to new hand#############
+2024-08-18,10:45:59, my_position is: 2
+2024-08-18,10:45:59, num_list is: [14, 13, 12, 9, 5, 4]
+2024-08-18,10:45:59, suit_list is: ['C', 'S', 'C', 'H', 'S', 'C']
+2024-08-18,10:45:59, big_blind is: 1
+2024-08-18,10:46:01, Filling in my hand_rating strength on street on_flop
+2024-08-18,10:46:03, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
+2024-08-18,10:46:03, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 0
+2024-08-18,10:46:03, flop1 looks like: [(10, 'D'), (7, 'H'), (6, 'C')] and flop2 looks like: [(14, 'S'), (7, 'S'), (6, 'S')]
+2024-08-18,10:46:04, Running analysis on_flop to see what action to take
+2024-08-18,10:46:08, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-18,10:46:08, everyone checked behind me, so I am checking
+2024-08-18,10:46:08, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,10:46:08, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,10:46:11, Running analysis on_flop to see what action to take
+2024-08-18,10:46:16, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-18,10:46:16, everyone checked behind me, so I am checking
+2024-08-18,10:46:16, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,10:46:16, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,10:46:18, Running analysis on_flop to see what action to take
+2024-08-18,10:46:23, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-18,10:46:23, someone bet, my hand is not strong enough to continue
+2024-08-18,10:46:23, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,10:46:23, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,10:46:29, #########end of hand detected, moving to new hand#############
+2024-08-18,10:47:45, my_position is: 1
+2024-08-18,10:47:45, num_list is: [12, 8, 5, 4, 3, 2]
+2024-08-18,10:47:45, suit_list is: ['C', 'C', 'H', 'H', 'S', 'C']
+2024-08-18,10:47:45, big_blind is: 1
+2024-08-18,10:47:47, Filling in my hand_rating strength on street on_flop
+2024-08-18,10:47:50, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
+2024-08-18,10:47:50, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 0
+2024-08-18,10:47:50, flop1 looks like: [(12, 'D'), (9, 'D'), (9, 'H')] and flop2 looks like: [(8, 'H'), (7, 'S'), (7, 'D')]
+2024-08-18,10:48:08, Running analysis on_turn to see what action to take
+2024-08-18,10:50:06, my_position is: 5
+2024-08-18,10:50:06, num_list is: [14, 8, 8, 8, 2, 2]
+2024-08-18,10:50:06, suit_list is: ['C', 'S', 'H', 'C', 'C', 'D']
+2024-08-18,10:50:06, big_blind is: 1
+2024-08-18,10:50:08, Filling in my hand_rating strength on street on_flop
+2024-08-18,10:50:10, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop1_made is: 0
+2024-08-18,10:50:10, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop1_draw is: 0
+2024-08-18,10:50:10, flop1 looks like: [(14, 'H'), (5, 'S'), (3, 'C')] and flop2 looks like: [(13, 'C'), (5, 'D'), (3, 'S')]
+2024-08-18,10:50:37, Running analysis on_flop to see what action to take
+2024-08-18,12:43:20, my_position is: 5
+2024-08-18,12:43:20, num_list is: [12, 11, 6, 5, 4, 3]
+2024-08-18,12:43:20, suit_list is: ['H', 'H', 'H', 'S', 'S', 'S']
+2024-08-18,12:43:20, big_blind is: 1
+2024-08-18,12:43:23, Filling in my hand_rating strength on street on_flop
+2024-08-18,12:43:25, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-18,12:43:25, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-18,12:43:25, flop1 looks like: [(10, 'D'), (8, 'D'), (2, 'D')] and flop2 looks like: [(13, 'S'), (7, 'C'), (2, 'S')]
+2024-08-18,12:43:41, Running analysis on_flop to see what action to take
+2024-08-18,12:43:46, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-18,12:43:46, someone bet, my hand is not strong enough to continue
+2024-08-18,12:43:46, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,12:43:46, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,12:43:49, #########end of hand detected, moving to new hand#############
+2024-08-18,12:43:53, my_position is: 5
+2024-08-18,12:43:53, num_list is: [12, 11, 6, 5, 4, 3]
+2024-08-18,12:43:53, suit_list is: ['H', 'H', 'H', 'S', 'S', 'S']
+2024-08-18,12:43:53, big_blind is: 1
+2024-08-18,12:43:56, Filling in my hand_rating strength on street on_flop
+2024-08-18,12:43:59, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-18,12:43:59, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-18,12:43:59, flop1 looks like: [(10, 'D'), (8, 'D'), (2, 'D')] and flop2 looks like: [(13, 'S'), (7, 'C'), (2, 'S')]
+2024-08-18,12:44:44, my_position is: 4
+2024-08-18,12:44:44, num_list is: [11, 10, 6, 5, 3, 2]
+2024-08-18,12:44:44, suit_list is: ['D', 'H', 'S', 'H', 'H', 'S']
+2024-08-18,12:44:44, big_blind is: 1
+2024-08-18,12:44:46, Filling in my hand_rating strength on street on_flop
+2024-08-18,12:44:49, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-18,12:44:49, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-18,12:44:49, flop1 looks like: [(12, 'D'), (11, 'H'), (6, 'D')] and flop2 looks like: [(12, 'S'), (9, 'C'), (4, 'D')]
+2024-08-18,12:44:49, Running analysis on_flop to see what action to take
+2024-08-18,12:44:54, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-18,12:44:54, everyone checked behind me, so I am checking
+2024-08-18,12:44:54, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,12:44:54, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,12:45:08, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2024-08-18,12:45:09, we are in a previous street to the latest one, i.e. new hand, so FOLDING
+2024-08-18,12:45:09, #########end of hand detected, moving to new hand#############
+2024-08-18,12:45:13, my_position is: 4
+2024-08-18,12:45:13, num_list is: [11, 10, 6, 5, 3, 2]
+2024-08-18,12:45:13, suit_list is: ['D', 'H', 'S', 'H', 'H', 'S']
+2024-08-18,12:45:13, big_blind is: 1
+2024-08-18,12:46:34, my_position is: 3
+2024-08-18,12:46:34, num_list is: [14, 13, 10, 9, 4, 3]
+2024-08-18,12:46:34, suit_list is: ['H', 'C', 'H', 'D', 'C', 'S']
+2024-08-18,12:46:34, big_blind is: 1
+2024-08-18,12:46:36, Filling in my hand_rating strength on street on_flop
+2024-08-18,12:46:38, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-18,12:46:38, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-18,12:46:38, flop1 looks like: [(7, 'H'), (7, 'C'), (4, 'H')] and flop2 looks like: [(12, 'D'), (7, 'S'), (2, 'D')]
+2024-08-18,12:46:54, Running analysis on_flop to see what action to take
+2024-08-18,12:46:59, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-18,12:46:59, everyone checked behind me, so I am checking
+2024-08-18,12:46:59, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,12:46:59, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,12:47:23, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2024-08-18,12:47:25, Filling in my hand_rating strength on street on_turn
+2024-08-18,12:47:28, rating for hand_ratings_turn1_made is 0
+2024-08-18,12:47:28, rating for hand_ratings_turn2_made is 0
+2024-08-18,12:47:28, rating for hand_ratings_turn1_draw is 0
+2024-08-18,12:47:28, rating for hand_ratings_turn2_draw is 0
+2024-08-18,12:47:28, turn1 looks like: [(7, 'H'), (7, 'C'), [6, 'C'], (4, 'H')] and turn2 looks like: [(12, 'D'), (7, 'S'), [3, 'H'], (2, 'D')]
+2024-08-18,12:47:39, Running analysis on_turn to see what action to take
+2024-08-18,12:47:41, pot_size on_turn is: 3.6
+2024-08-18,12:47:41, guy_to_right_bet_size on_turn is: 0
+2024-08-18,12:47:44, My hand rating on turn1 is:0 and on turn2 is:0
+2024-08-18,12:48:12, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': True, 'on_river': False, 'first_run': True}
+2024-08-18,12:48:14, Filling in my hand_rating strength on street on_river
+2024-08-18,12:48:18, river1 looks like: [(7, 'H'), (7, 'C'), [6, 'C'], [5, 'C'], (4, 'H')] and river2 looks like: [(12, 'D'), (7, 'S'), [4, 'D'], [3, 'H'], (2, 'D')]
+2024-08-18,12:48:29, Running analysis on_river to see what action to take
+2024-08-18,12:48:31, pot_size on_river is: 3.6
+2024-08-18,12:48:31, guy_to_right_bet_size on_river is: 3.6
+2024-08-18,12:48:34, I hit the following on the river: did_i_river_quads_or_house_on_river1 with value: some_house
+2024-08-18,12:48:37, #########end of hand detected, moving to new hand#############
+2024-08-18,12:49:22, my_position is: 2
+2024-08-18,12:49:22, num_list is: [14, 13, 12, 10, 8, 6]
+2024-08-18,12:49:22, suit_list is: ['H', 'C', 'D', 'D', 'D', 'H']
+2024-08-18,12:49:22, big_blind is: 1
+2024-08-18,12:49:24, Filling in my hand_rating strength on street on_flop
+2024-08-18,12:49:26, I hit the following on the flop: flopped_top_two_pair_with_nut_flush_draw_flop1
+2024-08-18,12:49:26, I hit the following on the flop: nut_flush_draw_flop1
+2024-08-18,12:49:26, max_hand_ratings_flop1_made is: 6 and max_hand_ratings_flop2_made is: 0
+2024-08-18,12:49:26, max_hand_ratings_flop1_draw is: 5.5 and max_hand_ratings_flop2_draw is: 0
+2024-08-18,12:49:26, flop1 looks like: [(13, 'H'), (12, 'H'), (9, 'S')] and flop2 looks like: [(5, 'H'), (4, 'D'), (2, 'S')]
+2024-08-18,12:49:27, Running analysis on_flop to see what action to take
+2024-08-18,12:49:31, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-18,12:49:31, everyone checked behind me, so I am checking
+2024-08-18,12:49:31, My MADE hand rating on flop1 is:6 and on flop2 is:0
+2024-08-18,12:49:31, My DRAW hand rating on flop1 is:5.5 and on flop2 is:0
+2024-08-18,12:49:46, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2024-08-18,12:49:47, Filling in my hand_rating strength on street on_turn
+2024-08-18,12:49:51, I hit the following on the turn: turned_top_two_pair_turn1
+2024-08-18,12:49:51, I hit the following on the turn: turned_top_two_pair_turn2
+2024-08-18,12:49:51, I hit the following on the turn: turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn1
+2024-08-18,12:49:51, rating for hand_ratings_turn1_made is 5
+2024-08-18,12:49:51, rating for hand_ratings_turn2_made is 5
+2024-08-18,12:49:51, rating for hand_ratings_turn1_draw is 6
+2024-08-18,12:49:51, rating for hand_ratings_turn2_draw is 0
+2024-08-18,12:49:51, turn1 looks like: [(13, 'H'), (12, 'H'), (9, 'S'), [8, 'S']] and turn2 looks like: [[6, 'S'], (5, 'H'), (4, 'D'), (2, 'S')]
+2024-08-18,12:50:07, Running analysis on_turn to see what action to take
+2024-08-18,12:50:08, pot_size on_turn is: 3.6
+2024-08-18,12:50:08, guy_to_right_bet_size on_turn is: 0
+2024-08-18,12:50:11, My hand rating on turn1 is:5 and on turn2 is:5
+2024-08-18,12:50:29, Running analysis on_turn to see what action to take
+2024-08-18,12:50:30, pot_size on_turn is: 3.6
+2024-08-18,12:50:30, guy_to_right_bet_size on_turn is: 3.6
+2024-08-18,12:50:35, My hand rating on turn1 is:5 and on turn2 is:5
+2024-08-18,12:50:39, #########end of hand detected, moving to new hand#############
+2024-08-18,12:51:06, my_position is: 1
+2024-08-18,12:51:06, num_list is: [11, 8, 7, 7, 3, 2]
+2024-08-18,12:51:06, suit_list is: ['C', 'S', 'S', 'H', 'H', 'C']
+2024-08-18,12:51:06, big_blind is: 1
+2024-08-18,12:51:08, Filling in my hand_rating strength on street on_flop
+2024-08-18,12:51:11, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-18,12:51:11, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-18,12:51:11, flop1 looks like: [(14, 'D'), (11, 'S'), (3, 'C')] and flop2 looks like: [(10, 'H'), (5, 'H'), (4, 'H')]
+2024-08-18,12:51:12, Running analysis on_flop to see what action to take
+2024-08-18,12:51:16, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-18,12:51:16, everyone checked behind me, so I am checking
+2024-08-18,12:51:16, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,12:51:16, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,12:51:27, Running analysis on_flop to see what action to take
+2024-08-18,12:51:31, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-18,12:51:31, someone bet, my hand is not strong enough to continue
+2024-08-18,12:51:31, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,12:51:31, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,12:51:38, #########end of hand detected, moving to new hand#############
+2024-08-18,12:51:57, my_position is: 6
+2024-08-18,12:51:57, num_list is: [12, 10, 9, 4, 4, 3]
+2024-08-18,12:51:57, suit_list is: ['D', 'H', 'H', 'S', 'C', 'H']
+2024-08-18,12:51:57, big_blind is: 1
+2024-08-18,12:51:59, Filling in my hand_rating strength on street on_flop
+2024-08-18,12:52:01, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-18,12:52:01, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-18,12:52:01, flop1 looks like: [(12, 'C'), (10, 'D'), (3, 'S')] and flop2 looks like: [(14, 'S'), (11, 'S'), (9, 'D')]
+2024-08-18,12:52:17, Running analysis on_flop to see what action to take
+2024-08-18,12:52:22, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-18,12:52:22, everyone checked behind me, so I am checking
+2024-08-18,12:52:22, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,12:52:22, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,12:52:25, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2024-08-18,12:52:27, Filling in my hand_rating strength on street on_turn
+2024-08-18,12:52:30, I hit the following on the turn: turned_top_two_pair_turn1
+2024-08-18,12:52:30, rating for hand_ratings_turn1_made is 5
+2024-08-18,12:52:30, rating for hand_ratings_turn2_made is 0
+2024-08-18,12:52:30, rating for hand_ratings_turn1_draw is 0
+2024-08-18,12:52:30, rating for hand_ratings_turn2_draw is 0
+2024-08-18,12:52:30, turn1 looks like: [(12, 'C'), (10, 'D'), [6, 'H'], (3, 'S')] and turn2 looks like: [(14, 'S'), (11, 'S'), (9, 'D'), [2, 'S']]
+2024-08-18,12:52:44, Running analysis on_turn to see what action to take
+2024-08-18,12:52:45, pot_size on_turn is: 3.6
+2024-08-18,12:52:45, guy_to_right_bet_size on_turn is: 0
+2024-08-18,12:52:48, My hand rating on turn1 is:5 and on turn2 is:0
+2024-08-18,12:52:51, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': True, 'on_river': False, 'first_run': True}
+2024-08-18,12:52:53, Filling in my hand_rating strength on street on_river
+2024-08-18,12:52:56, river1 looks like: [[13, 'S'], (12, 'C'), (10, 'D'), [6, 'H'], (3, 'S')] and river2 looks like: [(14, 'S'), (11, 'S'), [10, 'C'], (9, 'D'), [2, 'S']]
+2024-08-18,12:53:07, Running analysis on_river to see what action to take
+2024-08-18,12:53:08, pot_size on_river is: 3.6
+2024-08-18,12:53:08, guy_to_right_bet_size on_river is: 3.6
+2024-08-18,12:53:15, #########end of hand detected, moving to new hand#############
+2024-08-18,12:53:31, my_position is: 5
+2024-08-18,12:53:31, num_list is: [14, 9, 7, 6, 5, 2]
+2024-08-18,12:53:31, suit_list is: ['D', 'C', 'D', 'S', 'S', 'C']
+2024-08-18,12:53:31, big_blind is: 1
+2024-08-18,12:53:33, Filling in my hand_rating strength on street on_flop
+2024-08-18,12:53:36, I hit the following on the flop: nut_flush_draw_flop2
+2024-08-18,12:53:36, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-18,12:53:36, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 5.5
+2024-08-18,12:53:36, flop1 looks like: [(12, 'D'), (6, 'C'), (3, 'C')] and flop2 looks like: [(14, 'C'), (11, 'D'), (5, 'D')]
+2024-08-18,12:53:39, Running analysis on_flop to see what action to take
+2024-08-18,12:53:43, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-18,12:53:43, everyone checked behind me, so I am checking
+2024-08-18,12:53:43, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-18,12:53:43, My DRAW hand rating on flop1 is:0 and on flop2 is:5.5
+2024-08-18,12:53:47, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2024-08-18,12:53:49, Filling in my hand_rating strength on street on_turn
+2024-08-18,12:53:52, I hit the following on the turn: turned_top_two_pair_turn2
+2024-08-18,12:53:52, I hit the following on the turn: turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn2
+2024-08-18,12:53:52, rating for hand_ratings_turn1_made is 0
+2024-08-18,12:53:52, rating for hand_ratings_turn2_made is 5
+2024-08-18,12:53:52, rating for hand_ratings_turn1_draw is 0
+2024-08-18,12:53:52, rating for hand_ratings_turn2_draw is 6
+2024-08-18,12:53:52, turn1 looks like: [(12, 'D'), (6, 'C'), [5, 'C'], (3, 'C')] and turn2 looks like: [(14, 'C'), (11, 'D'), (5, 'D'), [3, 'S']]
+2024-08-18,12:54:03, Running analysis on_turn to see what action to take
+2024-08-18,12:54:05, pot_size on_turn is: 3.6
+2024-08-18,12:54:05, guy_to_right_bet_size on_turn is: 3.6
+2024-08-18,12:54:09, My hand rating on turn1 is:0 and on turn2 is:5
+2024-08-18,12:54:11, #########end of hand detected, moving to new hand#############
+2024-08-18,12:54:25, my_position is: 4
+2024-08-18,12:54:25, num_list is: [14, 12, 6, 6, 5, 3]
+2024-08-18,12:54:25, suit_list is: ['S', 'H', 'S', 'H', 'S', 'S']
+2024-08-18,12:54:25, big_blind is: 1
+2024-08-18,12:54:27, Filling in my hand_rating strength on street on_flop
+2024-08-18,12:54:30, I hit the following on the flop: nut_straight_on_any_board_flop1
+2024-08-18,12:54:30, max_hand_ratings_flop1_made is: 5.5 and max_hand_ratings_flop2_made is: 0
+2024-08-18,12:54:30, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-18,12:54:30, flop1 looks like: [(8, 'H'), (7, 'C'), (4, 'C')] and flop2 looks like: [(9, 'D'), (9, 'S'), (4, 'H')]
+2024-08-18,12:54:33, Running analysis on_flop to see what action to take
+2024-08-18,12:54:38, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-18,12:54:38, everyone checked behind me, so I am checking
+2024-08-18,12:54:38, My MADE hand rating on flop1 is:5.5 and on flop2 is:0
+2024-08-18,12:54:38, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-19,14:31:24, my_position is: 5
+2024-08-19,14:31:24, num_list is: [14, 12, 9, 8, 5, 4]
+2024-08-19,14:31:24, suit_list is: ['H', 'C', 'D', 'H', 'S', 'S']
+2024-08-19,14:31:24, big_blind is: 1
+2024-08-19,14:31:26, Filling in my hand_rating strength on street on_flop
+2024-08-19,14:31:28, I hit the following on the flop: flopped_top_two_pair_jacks_plus_on_rainbow_flop2
+2024-08-19,14:31:28, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-19,14:31:28, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-19,14:31:28, flop1 looks like: [(14, 'S'), (7, 'S'), (2, 'C')] and flop2 looks like: [(14, 'D'), (12, 'S'), (11, 'C')]
+2024-08-19,14:31:28, Running analysis on_flop to see what action to take
+2024-08-19,14:31:32, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-19,14:31:32, someone bet, my hand is not strong enough to continue
+2024-08-19,14:31:32, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-19,14:31:32, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-19,14:31:35, #########end of hand detected, moving to new hand#############
+2024-08-19,14:31:56, my_position is: 4
+2024-08-19,14:31:56, num_list is: [14, 12, 10, 9, 6, 3]
+2024-08-19,14:31:56, suit_list is: ['C', 'S', 'H', 'H', 'C', 'S']
+2024-08-19,14:31:56, big_blind is: 1
+2024-08-19,14:31:58, Filling in my hand_rating strength on street on_flop
+2024-08-19,14:32:00, I hit the following on the flop: flopped_nut_straight_with_house_or_flush_redraw_flop1
+2024-08-19,14:32:00, I hit the following on the flop: nut_straight_on_closed_non_rainbow_board_flop1
+2024-08-19,14:32:00, I hit the following on the flop: nut_straight_on_any_board_flop1
+2024-08-19,14:32:00, I hit the following on the flop: flopped_any_non_nut_straight_flop1
+2024-08-19,14:32:00, max_hand_ratings_flop1_made is: 6.75 and max_hand_ratings_flop2_made is: 0
+2024-08-19,14:32:00, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-19,14:32:00, flop1 looks like: [(8, 'D'), (7, 'H'), (5, 'H')] and flop2 looks like: [(9, 'D'), (5, 'S'), (2, 'D')]
+2024-08-19,14:32:00, Running analysis on_flop to see what action to take
+2024-08-19,14:32:04, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-19,14:32:04, someone bet, my hand is not strong enough to continue
+2024-08-19,14:32:04, My MADE hand rating on flop1 is:6.75 and on flop2 is:0
+2024-08-19,14:32:04, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-19,14:32:07, #########end of hand detected, moving to new hand#############
+2024-08-19,14:40:46, my_position is: 4
+2024-08-19,14:40:46, num_list is: [14, 10, 10, 8, 7, 5]
+2024-08-19,14:40:46, suit_list is: ['C', 'C', 'D', 'H', 'H', 'D']
+2024-08-19,14:40:46, big_blind is: 1
+2024-08-19,14:40:47, Filling in my hand_rating strength on street pre_flop_play
+2024-08-19,14:40:48, Running analysis pre_flop to see what action to take
+2024-08-19,14:40:48, my hand met the extra_hands to play pre_flop
+2024-08-19,14:41:13, Filling in my hand_rating strength on street on_flop
+2024-08-19,14:41:15, I hit the following on the flop: open_ended_straight_draw_with_overpair_on_rainbow_flop2
+2024-08-19,14:41:15, I hit the following on the flop: any_straight_or_wrap_draw_flop2
+2024-08-19,14:41:15, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-19,14:41:15, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 4
+2024-08-19,14:41:15, flop1 looks like: [(14, 'S'), (11, 'H'), (11, 'S')] and flop2 looks like: [(9, 'D'), (7, 'S'), (3, 'H')]
+2024-08-19,14:41:15, Running analysis on_flop to see what action to take
+2024-08-19,14:41:19, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-19,14:41:19, someone bet, my hand is not strong enough to continue
+2024-08-19,14:41:19, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-19,14:41:19, My DRAW hand rating on flop1 is:0 and on flop2 is:4
+2024-08-19,14:41:22, #########end of hand detected, moving to new hand#############
+2024-08-19,14:41:26, my_position is: 4
+2024-08-19,14:41:26, num_list is: [14, 10, 10, 8, 7, 5]
+2024-08-19,14:41:26, suit_list is: ['C', 'C', 'D', 'H', 'H', 'D']
+2024-08-19,14:41:26, big_blind is: 1
+2024-08-19,14:42:07, my_position is: 3
+2024-08-19,14:42:07, num_list is: [11, 10, 6, 5, 5, 3]
+2024-08-19,14:42:07, suit_list is: ['S', 'D', 'H', 'H', 'C', 'H']
+2024-08-19,14:42:07, big_blind is: 1
+2024-08-19,14:42:09, Filling in my hand_rating strength on street pre_flop_play
+2024-08-19,14:42:09, 5k strat nor extra hand qualified will check fold this pre_flop hand
+2024-08-19,14:42:09, Running analysis pre_flop to see what action to take
+2024-08-19,14:42:10, my hand did not meet 5k strat or extra_hands strat pre_flop, so folding
+2024-08-19,14:42:17, Filling in my hand_rating strength on street on_flop
+2024-08-19,14:42:19, I hit the following on the flop: any_straight_or_wrap_draw_flop2
+2024-08-19,14:42:19, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-19,14:42:19, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 4
+2024-08-19,14:42:19, flop1 looks like: [(14, 'D'), (13, 'C'), (9, 'S')] and flop2 looks like: [(12, 'H'), (9, 'D'), (7, 'C')]
+2024-08-19,15:32:06, my_position is: 5
+2024-08-19,15:32:06, num_list is: [13, 10, 8, 6, 5, 3]
+2024-08-19,15:32:06, suit_list is: ['H', 'D', 'D', 'C', 'S', 'C']
+2024-08-19,15:32:06, big_blind is: 1
+2024-08-19,15:32:08, Filling in my hand_rating strength on street on_flop
+2024-08-19,15:32:10, I hit the following on the flop: nut_straight_on_any_board_flop1
+2024-08-19,15:32:10, I hit the following on the flop: nut_wrap_flop2
+2024-08-19,15:32:10, I hit the following on the flop: any_straight_or_wrap_draw_flop2
+2024-08-19,15:32:10, max_hand_ratings_flop1_made is: 6 and max_hand_ratings_flop2_made is: 0
+2024-08-19,15:32:10, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 5.5
+2024-08-19,15:32:10, flop1 looks like: [(6, 'H'), (4, 'H'), (2, 'H')] and flop2 looks like: [(13, 'S'), (4, 'S'), (2, 'C')]
+2024-08-19,15:32:11, Running analysis on_flop to see what action to take
+2024-08-19,15:32:15, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-19,15:32:15, My MADE hand rating on flop1 is:6 and on flop2 is:0
+2024-08-19,15:32:15, My DRAW hand rating on flop1 is:0 and on flop2 is:5.5
+2024-08-19,15:32:20, Running analysis on_flop to see what action to take
+2024-08-19,15:32:25, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-19,15:32:25, My MADE hand rating on flop1 is:6 and on flop2 is:0
+2024-08-19,15:32:25, My DRAW hand rating on flop1 is:0 and on flop2 is:5.5
+2024-08-19,15:32:27, Running analysis on_flop to see what action to take
+2024-08-19,15:33:12, my_position is: 4
+2024-08-19,15:33:12, num_list is: [13, 11, 8, 6, 5, 2]
+2024-08-19,15:33:12, suit_list is: ['S', 'D', 'S', 'D', 'S', 'C']
+2024-08-19,15:33:12, big_blind is: 1
+2024-08-19,15:33:14, Filling in my hand_rating strength on street on_flop
+2024-08-19,15:33:17, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-19,15:33:17, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-19,15:33:17, flop1 looks like: [(8, 'D'), (3, 'H'), (2, 'D')] and flop2 looks like: [(13, 'C'), (9, 'D'), (5, 'H')]
+2024-08-19,15:33:17, Running analysis on_flop to see what action to take
+2024-08-19,15:33:22, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-19,15:33:22, someone bet, my hand is not strong enough to continue
+2024-08-19,15:33:22, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-19,15:33:22, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-19,15:33:25, #########end of hand detected, moving to new hand#############
+2024-08-19,15:33:29, my_position is: 4
+2024-08-19,15:33:29, num_list is: [13, 11, 8, 6, 5, 2]
+2024-08-19,15:33:29, suit_list is: ['S', 'D', 'S', 'D', 'S', 'C']
+2024-08-19,15:33:29, big_blind is: 1
+2024-08-19,15:33:31, Filling in my hand_rating strength on street on_flop
+2024-08-19,15:33:34, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-19,15:33:34, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-19,15:33:34, flop1 looks like: [(8, 'D'), (3, 'H'), (2, 'D')] and flop2 looks like: [(13, 'C'), (9, 'D'), (5, 'H')]
+2024-08-19,15:33:34, Running analysis on_flop to see what action to take
+2024-08-19,15:33:39, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-19,15:33:39, someone bet, my hand is not strong enough to continue
+2024-08-19,15:33:39, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-19,15:33:39, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-19,15:33:42, #########end of hand detected, moving to new hand#############
+2024-08-19,15:34:49, my_position is: 3
+2024-08-19,15:34:49, num_list is: [13, 12, 11, 10, 6, 5]
+2024-08-19,15:34:49, suit_list is: ['S', 'D', 'H', 'H', 'C', 'H']
+2024-08-19,15:34:49, big_blind is: 0.2
+2024-08-19,15:34:51, Filling in my hand_rating strength on street on_flop
+2024-08-19,15:34:54, I hit the following on the flop: flopped_trips_flop1
+2024-08-19,15:34:54, I hit the following on the flop: flopped_trips_with_less_than_three_overcards_flop1
+2024-08-19,15:34:54, max_hand_ratings_flop1_made is: 6 and max_hand_ratings_flop2_made is: 0
+2024-08-19,15:34:54, max_hand_ratings_flop1_draw is: 6 and max_hand_ratings_flop2_draw is: 0
+2024-08-19,15:34:54, flop1 looks like: [(13, 'C'), (13, 'D'), (4, 'S')] and flop2 looks like: [(7, 'D'), (7, 'S'), (5, 'C')]
+2024-08-19,15:34:54, Running analysis on_flop to see what action to take
+2024-08-19,15:34:59, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-19,15:34:59, everyone checked behind me, so I am checking
+2024-08-19,15:34:59, My MADE hand rating on flop1 is:6 and on flop2 is:0
+2024-08-19,15:34:59, My DRAW hand rating on flop1 is:6 and on flop2 is:0
+2024-08-19,15:35:07, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2024-08-19,15:35:09, Filling in my hand_rating strength on street on_turn
+2024-08-19,15:35:12, I hit the following on the turn: turned_trips_turn1
+2024-08-19,15:35:12, rating for hand_ratings_turn1_made is 6
+2024-08-19,15:35:12, rating for hand_ratings_turn2_made is 0
+2024-08-19,15:35:12, rating for hand_ratings_turn1_draw is 0
+2024-08-19,15:35:12, rating for hand_ratings_turn2_draw is 0
+2024-08-19,15:35:12, turn1 looks like: [(13, 'C'), (13, 'D'), (4, 'S'), [4, 'D']] and turn2 looks like: [[11, 'D'], (7, 'D'), (7, 'S'), (5, 'C')]
+2024-08-19,15:35:13, Running analysis on_turn to see what action to take
+2024-08-19,15:35:14, pot_size on_turn is: 1.5
+2024-08-19,15:35:14, guy_to_right_bet_size on_turn is: 1.5
+2024-08-19,15:35:19, My hand rating on turn1 is:6 and on turn2 is:0
+2024-08-19,15:35:21, #########end of hand detected, moving to new hand#############
+2024-08-19,15:36:20, my_position is: 2
+2024-08-19,15:36:20, num_list is: [14, 6, 6, 5, 3, 2]
+2024-08-19,15:36:20, suit_list is: ['H', 'S', 'H', 'S', 'D', 'D']
+2024-08-19,15:36:20, big_blind is: 0.2
+2024-08-19,15:36:22, Filling in my hand_rating strength on street on_flop
+2024-08-19,15:36:24, I hit the following on the flop: nut_flush_draw_flop1
+2024-08-19,15:36:24, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-19,15:36:24, max_hand_ratings_flop1_draw is: 5.5 and max_hand_ratings_flop2_draw is: 0
+2024-08-19,15:36:24, flop1 looks like: [(10, 'H'), (5, 'H'), (3, 'C')] and flop2 looks like: [(11, 'S'), (7, 'S'), (2, 'S')]
+2024-08-19,15:36:25, Running analysis on_flop to see what action to take
+2024-08-19,15:36:29, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-19,15:36:29, everyone checked behind me, so I am checking
+2024-08-19,15:36:29, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-19,15:36:29, My DRAW hand rating on flop1 is:5.5 and on flop2 is:0
+2024-08-19,15:36:57, Running analysis on_flop to see what action to take
+2024-08-19,15:37:02, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-19,15:37:02, someone bet, my hand is not strong enough to continue
+2024-08-19,15:37:02, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-19,15:37:02, My DRAW hand rating on flop1 is:5.5 and on flop2 is:0
+2024-08-19,15:37:08, #########end of hand detected, moving to new hand#############
+2024-08-19,15:37:42, my_position is: 1
+2024-08-19,15:37:42, num_list is: [14, 10, 10, 10, 8, 5]
+2024-08-19,15:37:42, suit_list is: ['C', 'S', 'C', 'D', 'H', 'D']
+2024-08-19,15:37:42, big_blind is: 0.2
+2024-08-19,15:37:44, Filling in my hand_rating strength on street on_flop
+2024-08-19,15:37:47, I hit the following on the flop: any_straight_or_wrap_draw_flop1
+2024-08-19,15:37:47, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-19,15:37:47, max_hand_ratings_flop1_draw is: 4 and max_hand_ratings_flop2_draw is: 0
+2024-08-19,15:37:47, flop1 looks like: [(12, 'C'), (7, 'D'), (6, 'D')] and flop2 looks like: [(12, 'H'), (6, 'H'), (4, 'S')]
+2024-08-19,15:37:47, Running analysis on_flop to see what action to take
+2024-08-19,15:37:51, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-19,15:37:51, everyone checked behind me, so I am checking
+2024-08-19,15:37:51, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-19,15:37:51, My DRAW hand rating on flop1 is:4 and on flop2 is:0
+2024-08-19,15:38:16, Running analysis on_flop to see what action to take
+2024-08-19,15:38:20, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-19,15:38:20, someone bet, my hand is not strong enough to continue
+2024-08-19,15:38:20, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-19,15:38:20, My DRAW hand rating on flop1 is:4 and on flop2 is:0
+2024-08-19,15:38:26, #########end of hand detected, moving to new hand#############
+2024-08-19,15:38:55, my_position is: 6
+2024-08-19,15:38:55, num_list is: [14, 12, 12, 10, 7, 2]
+2024-08-19,15:38:55, suit_list is: ['D', 'S', 'D', 'C', 'S', 'C']
+2024-08-19,15:38:55, big_blind is: 0.2
+2024-08-19,15:38:57, Filling in my hand_rating strength on street on_flop
+2024-08-19,15:39:00, I hit the following on the flop: top_two_pair_ace_or_king_with_at_least_8_flop1
+2024-08-19,15:39:00, max_hand_ratings_flop1_made is: 5.5 and max_hand_ratings_flop2_made is: 0
+2024-08-19,15:39:00, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-19,15:39:00, flop1 looks like: [(14, 'H'), (10, 'H'), (8, 'D')] and flop2 looks like: [(8, 'S'), (4, 'H'), (2, 'H')]
+2024-08-19,15:39:00, Running analysis on_flop to see what action to take
+2024-08-19,15:39:05, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-19,15:39:05, someone bet, my hand is not strong enough to continue
+2024-08-19,15:39:05, My MADE hand rating on flop1 is:5.5 and on flop2 is:0
+2024-08-19,15:39:05, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-19,15:39:08, #########end of hand detected, moving to new hand#############
+2024-08-19,15:39:12, my_position is: 6
+2024-08-19,15:39:12, num_list is: [14, 12, 12, 10, 7, 2]
+2024-08-19,15:39:12, suit_list is: ['D', 'S', 'D', 'C', 'S', 'C']
+2024-08-19,15:39:12, big_blind is: 0.2
+2024-08-19,15:39:14, Filling in my hand_rating strength on street on_flop
+2024-08-19,15:39:16, I hit the following on the flop: top_two_pair_ace_or_king_with_at_least_8_flop1
+2024-08-19,15:39:16, max_hand_ratings_flop1_made is: 5.5 and max_hand_ratings_flop2_made is: 0
+2024-08-19,15:39:16, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-19,15:39:16, flop1 looks like: [(14, 'H'), (10, 'H'), (8, 'D')] and flop2 looks like: [(8, 'S'), (4, 'H'), (2, 'H')]
+2024-08-19,15:39:17, Running analysis on_flop to see what action to take
+2024-08-19,15:39:21, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-19,15:39:21, someone bet, my hand is not strong enough to continue
+2024-08-19,15:39:21, My MADE hand rating on flop1 is:5.5 and on flop2 is:0
+2024-08-19,15:39:21, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-19,15:39:25, #########end of hand detected, moving to new hand#############
+2024-08-19,15:40:17, my_position is: 4
+2024-08-19,15:40:17, num_list is: [14, 13, 13, 6, 5, 2]
+2024-08-19,15:40:17, suit_list is: ['S', 'S', 'H', 'S', 'C', 'S']
+2024-08-19,15:40:17, big_blind is: 0.2
+2024-08-19,15:40:20, Filling in my hand_rating strength on street on_flop
+2024-08-19,15:40:23, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-19,15:40:23, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-19,15:40:23, flop1 looks like: [(10, 'H'), (9, 'H'), (3, 'D')] and flop2 looks like: [(11, 'S'), (7, 'C'), (4, 'H')]
+2024-08-19,15:40:23, Running analysis on_flop to see what action to take
+2024-08-19,15:40:28, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-19,15:40:28, someone bet, my hand is not strong enough to continue
+2024-08-19,15:40:28, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-19,15:40:28, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-19,15:40:31, #########end of hand detected, moving to new hand#############
+2024-08-19,15:40:35, my_position is: 4
+2024-08-19,15:40:35, num_list is: []
+2024-08-19,15:40:35, suit_list is: ['S', 'S', 'S', 'S', 'S', 'S']
+2024-08-19,15:40:35, big_blind is: 0.2
+2024-08-19,15:40:37, Filling in my hand_rating strength on street on_flop
+2024-08-19,15:40:40, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-19,15:40:40, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-19,15:40:40, flop1 looks like: [(10, 'H'), (9, 'H'), (3, 'D')] and flop2 looks like: [(11, 'S'), (7, 'C'), (4, 'H')]
+2024-08-19,15:40:40, Running analysis on_turn to see what action to take
+2024-08-19,15:42:35, pot_size on_turn is: 2.1
+2024-08-19,15:42:35, guy_to_right_bet_size on_turn is: 2.1
+2024-08-19,15:43:25, my_position is: 1
+2024-08-19,15:43:25, num_list is: [14, 6, 6, 4, 3, 2]
+2024-08-19,15:43:25, suit_list is: ['C', 'S', 'D', 'C', 'C', 'H']
+2024-08-19,15:43:25, big_blind is: 0.2
+2024-08-19,15:43:27, Filling in my hand_rating strength on street on_flop
+2024-08-19,15:43:31, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-19,15:43:31, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-19,15:43:31, flop1 looks like: [(12, 'D'), (7, 'H'), (2, 'C')] and flop2 looks like: [(14, 'S'), (12, 'S'), (7, 'S')]
+2024-08-19,15:43:31, Running analysis on_flop to see what action to take
+2024-08-19,15:43:36, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-19,15:43:36, someone bet, my hand is not strong enough to continue
+2024-08-19,15:43:36, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-19,15:43:36, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-19,15:43:39, #########end of hand detected, moving to new hand#############
+2024-08-19,15:43:43, my_position is: 1
+2024-08-19,15:43:43, num_list is: [14, 6, 6, 4, 3, 2]
+2024-08-19,15:43:43, suit_list is: ['C', 'S', 'D', 'C', 'C', 'H']
+2024-08-19,15:43:43, big_blind is: 0.2
+2024-08-19,15:43:45, Filling in my hand_rating strength on street on_flop
+2024-08-19,15:43:48, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-19,15:43:48, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-19,15:43:48, flop1 looks like: [(12, 'D'), (7, 'H'), (2, 'C')] and flop2 looks like: [(14, 'S'), (12, 'S'), (7, 'S')]
+2024-08-19,15:43:48, Running analysis on_flop to see what action to take
+2024-08-19,15:43:53, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-19,15:43:53, someone bet, my hand is not strong enough to continue
+2024-08-19,15:43:53, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-19,15:43:53, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-19,15:43:56, #########end of hand detected, moving to new hand#############
+2024-08-19,15:44:23, my_position is: 6
+2024-08-19,15:44:23, num_list is: [10, 8, 5, 4, 2, 2]
+2024-08-19,15:44:23, suit_list is: ['S', 'C', 'D', 'C', 'C', 'D']
+2024-08-19,15:44:23, big_blind is: 0.2
+2024-08-19,15:44:24, Filling in my hand_rating strength on street on_flop
+2024-08-19,15:44:27, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-19,15:44:27, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-19,15:44:27, flop1 looks like: [(9, 'D'), (9, 'C'), (6, 'C')] and flop2 looks like: [(14, 'S'), (11, 'D'), (8, 'H')]
+2024-08-19,15:44:27, Running analysis on_flop to see what action to take
+2024-08-19,15:44:32, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-19,15:44:32, someone bet, my hand is not strong enough to continue
+2024-08-19,15:44:32, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-19,15:44:32, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-19,15:44:35, #########end of hand detected, moving to new hand#############
+2024-08-19,15:44:39, my_position is: 6
+2024-08-19,15:44:39, num_list is: []
+2024-08-19,15:44:39, suit_list is: ['S', 'S', 'S', 'S', 'S', 'S']
+2024-08-19,15:44:39, big_blind is: 0.2
+2024-08-19,15:44:41, Filling in my hand_rating strength on street on_flop
+2024-08-19,15:44:46, #########end of hand detected, moving to new hand#############
+2024-08-19,15:44:53, my_position is: 5
+2024-08-19,15:44:53, num_list is: [14, 12, 8, 5, 5, 2]
+2024-08-19,15:44:53, suit_list is: ['D', 'S', 'S', 'H', 'C', 'S']
+2024-08-19,15:44:53, big_blind is: 0.2
+2024-08-19,15:44:55, Filling in my hand_rating strength on street on_flop
+2024-08-19,15:44:57, I hit the following on the flop: any_set_on_made_flush_straight_board_flop2
+2024-08-19,15:44:57, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-19,15:44:57, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 5.5
+2024-08-19,15:44:57, flop1 looks like: [(11, 'H'), (8, 'H'), (2, 'C')] and flop2 looks like: [(6, 'C'), (5, 'D'), (3, 'D')]
+2024-08-19,15:44:58, Running analysis on_flop to see what action to take
+2024-08-19,15:45:03, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-19,15:45:03, someone bet, my hand is not strong enough to continue
+2024-08-19,15:45:03, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-19,15:45:03, My DRAW hand rating on flop1 is:0 and on flop2 is:5.5
+2024-08-19,15:45:06, #########end of hand detected, moving to new hand#############
+2024-08-19,15:45:20, my_position is: 4
+2024-08-19,15:45:20, num_list is: [11, 10, 9, 9, 6, 2]
+2024-08-19,15:45:20, suit_list is: ['H', 'H', 'S', 'H', 'C', 'D']
+2024-08-19,15:45:20, big_blind is: 0.2
+2024-08-19,15:45:22, Filling in my hand_rating strength on street on_flop
+2024-08-19,15:45:25, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-19,15:45:25, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-19,15:45:25, flop1 looks like: [(12, 'C'), (12, 'H'), (7, 'H')] and flop2 looks like: [(11, 'D'), (10, 'C'), (2, 'H')]
+2024-08-19,15:45:25, Running analysis on_flop to see what action to take
+2024-08-19,15:45:29, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-19,15:45:29, someone bet, my hand is not strong enough to continue
+2024-08-19,15:45:29, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-19,15:45:29, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-19,15:45:33, #########end of hand detected, moving to new hand#############
+2024-08-19,15:45:37, my_position is: 1
+2024-08-19,15:45:37, num_list is: [11, 10, 9, 9, 6, 2]
+2024-08-19,15:45:37, suit_list is: ['H', 'H', 'S', 'H', 'C', 'D']
+2024-08-19,15:45:37, big_blind is: 0.2
+2024-08-19,15:45:39, Filling in my hand_rating strength on street on_flop
+2024-08-19,15:45:41, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-19,15:45:41, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-19,15:45:41, flop1 looks like: [(12, 'C'), (12, 'H'), (7, 'H')] and flop2 looks like: [(11, 'D'), (10, 'C'), (2, 'H')]
+2024-08-19,15:45:42, Running analysis on_flop to see what action to take
+2024-08-19,15:45:46, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-19,15:45:46, someone bet, my hand is not strong enough to continue
+2024-08-19,15:45:46, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-19,15:45:46, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-19,15:45:50, #########end of hand detected, moving to new hand#############
+2024-08-19,15:45:54, my_position is: 4
+2024-08-19,15:45:54, num_list is: [11, 10, 9, 9, 6, 2]
+2024-08-19,15:45:54, suit_list is: ['H', 'H', 'S', 'H', 'C', 'D']
+2024-08-19,15:45:54, big_blind is: 0.2
+2024-08-19,15:45:56, Filling in my hand_rating strength on street on_flop
+2024-08-20,13:40:27, my_position is: 5
+2024-08-20,13:40:27, num_list is: [14, 14, 8, 8, 8, 5]
+2024-08-20,13:40:27, suit_list is: ['S', 'H', 'S', 'H', 'D', 'D']
+2024-08-20,13:40:27, big_blind is: 0.2
+2024-08-20,13:40:29, Filling in my hand_rating strength on street on_flop
+2024-08-20,13:40:31, I hit the following on the flop: any_set_on_made_flush_straight_board_flop2
+2024-08-20,13:40:31, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-20,13:40:31, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 5.5
+2024-08-20,13:40:31, flop1 looks like: [(6, 'S'), (6, 'H'), (4, 'H')] and flop2 looks like: [(10, 'D'), (9, 'H'), (8, 'C')]
+2024-08-20,13:40:32, Running analysis on_flop to see what action to take
+2024-08-20,13:40:40, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-20,13:40:40, someone bet, my hand is not strong enough to continue
+2024-08-20,13:40:40, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,13:40:40, My DRAW hand rating on flop1 is:0 and on flop2 is:5.5
+2024-08-20,13:40:44, #########end of hand detected, moving to new hand#############
+2024-08-20,13:41:13, my_position is: 4
+2024-08-20,13:41:13, num_list is: [13, 12, 11, 10, 4, 2]
+2024-08-20,13:41:13, suit_list is: ['H', 'H', 'D', 'D', 'H', 'C']
+2024-08-20,13:41:13, big_blind is: 0.2
+2024-08-20,13:41:15, Filling in my hand_rating strength on street on_flop
+2024-08-20,13:41:17, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-20,13:41:17, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-20,13:41:17, flop1 looks like: [(11, 'H'), (9, 'S'), (7, 'D')] and flop2 looks like: [(11, 'S'), (7, 'C'), (6, 'C')]
+2024-08-20,13:41:18, Running analysis on_flop to see what action to take
+2024-08-20,13:41:26, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-20,13:41:26, someone bet, my hand is not strong enough to continue
+2024-08-20,13:41:26, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,13:41:26, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,13:41:29, #########end of hand detected, moving to new hand#############
+2024-08-20,13:41:34, my_position is: 4
+2024-08-20,13:41:34, num_list is: [13, 12, 11, 10, 4, 2]
+2024-08-20,13:41:34, suit_list is: ['H', 'H', 'D', 'D', 'H', 'C']
+2024-08-20,13:41:34, big_blind is: 0.2
+2024-08-20,13:41:36, Filling in my hand_rating strength on street on_flop
+2024-08-20,13:41:38, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-20,13:41:38, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-20,13:41:38, flop1 looks like: [(11, 'H'), (9, 'S'), (7, 'D')] and flop2 looks like: [(11, 'S'), (7, 'C'), (6, 'C')]
+2024-08-20,13:41:39, Running analysis on_flop to see what action to take
+2024-08-20,13:41:47, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-20,13:41:47, someone bet, my hand is not strong enough to continue
+2024-08-20,13:41:47, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,13:41:47, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,13:41:51, #########end of hand detected, moving to new hand#############
+2024-08-20,13:55:31, my_position is: 4
+2024-08-20,13:55:31, num_list is: [13, 12, 8, 6, 3, 2]
+2024-08-20,13:55:31, suit_list is: ['D', 'D', 'S', 'H', 'S', 'C']
+2024-08-20,13:55:31, big_blind is: 0.2
+2024-08-20,13:55:33, Filling in my hand_rating strength on street on_flop
+2024-08-20,13:55:36, I hit the following on the flop: flopped_nut_straight_with_house_or_flush_redraw_flop1
+2024-08-20,13:55:36, I hit the following on the flop: nut_straight_on_closed_non_rainbow_board_flop1
+2024-08-20,13:55:36, I hit the following on the flop: nut_straight_on_any_board_flop1
+2024-08-20,13:55:36, I hit the following on the flop: flopped_any_non_nut_straight_flop1
+2024-08-20,13:55:36, max_hand_ratings_flop1_made is: 6.75 and max_hand_ratings_flop2_made is: 0
+2024-08-20,13:55:36, max_hand_ratings_flop1_draw is: 5.5 and max_hand_ratings_flop2_draw is: 0
+2024-08-20,13:55:36, flop1 looks like: [(5, 'D'), (4, 'D'), (2, 'H')] and flop2 looks like: [(13, 'H'), (9, 'D'), (6, 'C')]
+2024-08-20,13:55:54, Running analysis on_flop to see what action to take
+2024-08-20,13:56:02, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-20,13:56:02, someone bet, my hand is not strong enough to continue
+2024-08-20,13:56:02, My MADE hand rating on flop1 is:6.75 and on flop2 is:0
+2024-08-20,13:56:02, My DRAW hand rating on flop1 is:5.5 and on flop2 is:0
+2024-08-20,13:56:08, #########end of hand detected, moving to new hand#############
+2024-08-20,13:56:12, my_position is: 4
+2024-08-20,13:56:12, num_list is: []
+2024-08-20,13:56:12, suit_list is: ['S', 'S', 'S', 'S', 'S', 'S']
+2024-08-20,13:56:12, big_blind is: 0.2
+2024-08-20,13:56:14, Filling in my hand_rating strength on street on_flop
+2024-08-20,13:56:17, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-20,13:56:17, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-20,13:56:17, flop1 looks like: [(5, 'D'), (4, 'D'), (2, 'H')] and flop2 looks like: [(13, 'H'), (9, 'D'), (6, 'C')]
+2024-08-20,13:56:37, Filling in my hand_rating strength on street on_turn
+2024-08-20,13:56:40, I hit nothing on turn from main equity hand rating
+2024-08-20,13:56:40, rating for hand_ratings_turn1_made is 0
+2024-08-20,13:56:40, rating for hand_ratings_turn2_made is 0
+2024-08-20,13:56:40, rating for hand_ratings_turn1_draw is 0
+2024-08-20,13:56:40, rating for hand_ratings_turn2_draw is 0
+2024-08-20,13:56:40, turn1 looks like: [[8, 'D'], (5, 'D'), (4, 'D'), (2, 'H')] and turn2 looks like: [(13, 'H'), (9, 'D'), (6, 'C'), [6, 'S']]
+2024-08-20,13:56:42, Filling in my hand_rating strength on street on_river
+2024-08-20,13:56:46, river1 looks like: [[10, 'H'], [8, 'D'], (5, 'D'), (4, 'D'), (2, 'H')] and river2 looks like: [(13, 'H'), (9, 'D'), [9, 'C'], (6, 'C'), [6, 'S']]
+2024-08-20,13:56:55, we are in previous stree than latest, i.e. new hand so FOLDING
+2024-08-20,13:56:55, we are in a previous street to the latest one, i.e. new hand, so FOLDING
+2024-08-20,13:56:55, #########end of hand detected, moving to new hand#############
+2024-08-20,13:57:02, my_position is: 3
+2024-08-20,13:57:02, num_list is: [13, 10, 9, 9, 9, 4]
+2024-08-20,13:57:02, suit_list is: ['D', 'D', 'S', 'H', 'D', 'C']
+2024-08-20,13:57:02, big_blind is: 0.2
+2024-08-20,13:57:04, Filling in my hand_rating strength on street on_flop
+2024-08-20,13:57:06, I hit the following on the flop: flopped_top_set_no_made_flush_straight_flop1
+2024-08-20,13:57:06, I hit the following on the flop: flopped_any_set_nothing_completed_flop1
+2024-08-20,13:57:06, I hit the following on the flop: nut_straight_on_closed_rainbow_board_flop2
+2024-08-20,13:57:06, I hit the following on the flop: nut_straight_on_any_board_flop2
+2024-08-20,13:57:06, I hit the following on the flop: flopped_any_non_nut_straight_flop2
+2024-08-20,13:57:06, max_hand_ratings_flop1_made is: 6.75 and max_hand_ratings_flop2_made is: 6
+2024-08-20,13:57:06, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-20,13:57:06, flop1 looks like: [(9, 'C'), (6, 'D'), (3, 'C')] and flop2 looks like: [(8, 'D'), (7, 'S'), (6, 'C')]
+2024-08-20,13:57:14, Running analysis on_flop to see what action to take
+2024-08-20,13:57:22, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-20,13:57:22, My MADE hand rating on flop1 is:6.75 and on flop2 is:6
+2024-08-20,13:57:22, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,13:57:57, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2024-08-20,13:57:58, Filling in my hand_rating strength on street on_river
+2024-08-20,13:58:04, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/app.py", line 531, in <module>
+    run_new_hand()  # ENTRY POINT!!!!
+  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/app.py", line 456, in run_new_hand
+    AMHOF, AMHOT, AMHOR = fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information, AMHOF, AMHOT, AMHOR)
+  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/app.py", line 311, in fill_my_hand_rating_on_flop_turn_river
+    river1, river2, misdetected_board = TR.organise_river()
+  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/flop_turn_river_cards.py", line 427, in organise_river
+    river1_card, river2_card, misdetected_river_num = self.detect_river_nums_and_suit()
+  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/flop_turn_river_cards.py", line 384, in detect_river_nums_and_suit
+    river2_num = river2_string[0]
+IndexError: string index out of range
+2024-08-20,13:58:20, my_position is: 2
+2024-08-20,13:58:20, num_list is: [12, 9, 9, 8, 5, 3]
+2024-08-20,13:58:20, suit_list is: ['C', 'S', 'C', 'D', 'C', 'D']
+2024-08-20,13:58:20, big_blind is: 0.2
+2024-08-20,13:58:22, Filling in my hand_rating strength on street on_flop
+2024-08-20,13:58:25, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-20,13:58:25, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-20,13:58:25, flop1 looks like: [(14, 'H'), (10, 'H'), (7, 'S')] and flop2 looks like: [(14, 'D'), (8, 'H'), (6, 'S')]
+2024-08-20,13:58:30, Running analysis on_flop to see what action to take
+2024-08-20,13:58:38, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-20,13:58:38, everyone checked behind me, so I am checking
+2024-08-20,13:58:38, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,13:58:38, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,13:58:40, Running analysis on_flop to see what action to take
+2024-08-20,13:58:48, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-20,13:58:48, someone bet, my hand is not strong enough to continue
+2024-08-20,13:58:48, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,13:58:48, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,13:58:55, #########end of hand detected, moving to new hand#############
+2024-08-20,13:58:59, my_position is: 2
+2024-08-20,13:58:59, num_list is: [12, 9, 9, 8, 5, 3]
+2024-08-20,13:58:59, suit_list is: ['C', 'S', 'C', 'D', 'C', 'D']
+2024-08-20,13:58:59, big_blind is: 0.2
+2024-08-20,13:59:01, Filling in my hand_rating strength on street on_flop
+2024-08-20,13:59:03, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-20,13:59:03, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-20,13:59:03, flop1 looks like: [(14, 'H'), (10, 'H'), (7, 'S')] and flop2 looks like: [(14, 'D'), (8, 'H'), (6, 'S')]
+2024-08-20,14:00:05, my_position is: 1
+2024-08-20,14:00:05, num_list is: [11, 8, 7, 5, 4, 3]
+2024-08-20,14:00:05, suit_list is: ['S', 'D', 'S', 'D', 'S', 'D']
+2024-08-20,14:00:05, big_blind is: 0.2
+2024-08-20,14:00:07, Filling in my hand_rating strength on street on_flop
+2024-08-20,14:00:09, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-20,14:00:09, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-20,14:00:09, flop1 looks like: [(10, 'S'), (8, 'H'), (7, 'D')] and flop2 looks like: [(11, 'H'), (10, 'H'), (7, 'H')]
+2024-08-20,14:00:13, Running analysis on_flop to see what action to take
+2024-08-20,14:00:21, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-20,14:00:21, everyone checked behind me, so I am checking
+2024-08-20,14:00:21, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,14:00:21, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,14:00:27, Running analysis on_flop to see what action to take
+2024-08-20,14:00:35, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-20,14:00:35, someone bet, my hand is not strong enough to continue
+2024-08-20,14:00:35, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,14:00:35, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,14:00:41, #########end of hand detected, moving to new hand#############
+2024-08-20,14:01:18, my_position is: 6
+2024-08-20,14:01:18, num_list is: [13, 12, 11, 9, 5, 5]
+2024-08-20,14:01:18, suit_list is: ['D', 'H', 'D', 'C', 'S', 'D']
+2024-08-20,14:01:18, big_blind is: 0.2
+2024-08-20,14:01:20, Filling in my hand_rating strength on street on_flop
+2024-08-20,14:01:22, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-20,14:01:22, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-20,14:01:22, flop1 looks like: [(9, 'D'), (6, 'C'), (6, 'S')] and flop2 looks like: [(11, 'C'), (7, 'D'), (2, 'H')]
+2024-08-20,14:01:39, Running analysis on_flop to see what action to take
+2024-08-20,14:01:47, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-20,14:01:47, everyone checked behind me, so I am checking
+2024-08-20,14:01:47, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,14:01:47, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,14:01:49, Running analysis on_flop to see what action to take
+2024-08-20,14:01:57, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-20,14:01:57, someone bet, my hand is not strong enough to continue
+2024-08-20,14:01:57, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,14:01:57, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,14:02:03, #########end of hand detected, moving to new hand#############
+2024-08-20,15:18:23, my_position is: 5
+2024-08-20,15:18:23, num_list is: [14, 13, 11, 9, 4, 3]
+2024-08-20,15:18:23, suit_list is: ['H', 'H', 'C', 'H', 'C', 'H']
+2024-08-20,15:18:23, big_blind is: 0.2
+2024-08-20,15:18:25, Filling in my hand_rating strength on street on_flop
+2024-08-20,15:18:27, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-20,15:18:27, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-20,15:18:27, flop1 looks like: [(12, 'H'), (12, 'C'), (4, 'H')] and flop2 looks like: [(10, 'C'), (9, 'S'), (8, 'S')]
+2024-08-20,15:18:29, Running analysis on_flop to see what action to take
+2024-08-20,15:18:35, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-20,15:18:35, everyone checked behind me, so I am checking
+2024-08-20,15:18:35, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,15:18:35, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,15:18:37, Running analysis on_flop to see what action to take
+2024-08-20,15:18:43, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-20,15:18:43, someone bet, my hand is not strong enough to continue
+2024-08-20,15:18:43, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,15:18:43, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,15:18:49, #########end of hand detected, moving to new hand#############
+2024-08-20,15:18:58, my_position is: 3
+2024-08-20,15:18:58, num_list is: [13, 11, 10, 6, 5, 2]
+2024-08-20,15:18:58, suit_list is: ['D', 'C', 'H', 'H', 'S', 'H']
+2024-08-20,15:18:58, big_blind is: 0.2
+2024-08-20,15:18:59, Filling in my hand_rating strength on street on_flop
+2024-08-20,15:19:05, #########end of hand detected, moving to new hand#############
+2024-08-20,15:24:21, my_position is: 3
+2024-08-20,15:24:21, num_list is: [14, 13, 11, 7, 5, 4]
+2024-08-20,15:24:21, suit_list is: ['C', 'S', 'C', 'D', 'S', 'S']
+2024-08-20,15:24:21, big_blind is: 0.2
+2024-08-20,15:24:22, Filling in my hand_rating strength on street on_flop
+2024-08-20,15:24:25, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-20,15:24:25, max_hand_ratings_flop1_draw is: 5.5 and max_hand_ratings_flop2_draw is: 0
+2024-08-20,15:24:25, flop1 looks like: [(12, 'S'), (8, 'S'), (7, 'H')] and flop2 looks like: [(10, 'H'), (3, 'C'), (3, 'D')]
+2024-08-20,15:24:27, Running analysis on_flop to see what action to take
+2024-08-20,15:24:33, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-20,15:24:33, someone bet, my hand is not strong enough to continue
+2024-08-20,15:24:33, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,15:24:33, My DRAW hand rating on flop1 is:5.5 and on flop2 is:0
+2024-08-20,15:24:41, #########end of hand detected, moving to new hand#############
+2024-08-20,15:25:09, my_position is: 2
+2024-08-20,15:25:09, num_list is: [14, 13, 10, 7, 5, 5]
+2024-08-20,15:25:09, suit_list is: ['H', 'H', 'S', 'H', 'S', 'D']
+2024-08-20,15:25:09, big_blind is: 0.2
+2024-08-20,15:25:10, Filling in my hand_rating strength on street on_flop
+2024-08-20,15:25:12, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-20,15:25:12, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-20,15:25:12, flop1 looks like: [(11, 'H'), (10, 'D'), (7, 'S')] and flop2 looks like: [(6, 'C'), (3, 'C'), (2, 'C')]
+2024-08-20,15:25:15, Running analysis on_flop to see what action to take
+2024-08-20,15:25:21, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-20,15:25:21, someone bet, my hand is not strong enough to continue
+2024-08-20,15:25:21, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,15:25:21, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,15:25:29, #########end of hand detected, moving to new hand#############
+2024-08-20,15:26:01, my_position is: 1
+2024-08-20,15:26:01, num_list is: [13, 11, 11, 6, 3, 3]
+2024-08-20,15:26:01, suit_list is: ['H', 'S', 'D', 'S', 'H', 'C']
+2024-08-20,15:26:01, big_blind is: 0.2
+2024-08-20,15:26:03, Filling in my hand_rating strength on street on_flop
+2024-08-20,15:26:05, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-20,15:26:05, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-20,15:26:05, flop1 looks like: [(12, 'C'), (7, 'C'), (6, 'C')] and flop2 looks like: [(12, 'D'), (4, 'C'), (2, 'D')]
+2024-08-20,15:26:08, Running analysis on_flop to see what action to take
+2024-08-20,15:26:14, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-20,15:26:14, everyone checked behind me, so I am checking
+2024-08-20,15:26:14, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,15:26:14, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,15:26:32, Running analysis on_flop to see what action to take
+2024-08-20,15:26:38, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-20,15:26:38, someone bet, my hand is not strong enough to continue
+2024-08-20,15:26:38, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,15:26:38, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,15:26:46, #########end of hand detected, moving to new hand#############
+2024-08-20,15:26:59, my_position is: 6
+2024-08-20,15:26:59, num_list is: [14, 11, 10, 7, 5, 2]
+2024-08-20,15:26:59, suit_list is: ['H', 'S', 'H', 'S', 'S', 'D']
+2024-08-20,15:26:59, big_blind is: 0.2
+2024-08-20,15:27:01, Filling in my hand_rating strength on street on_flop
+2024-08-20,15:27:04, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-20,15:27:04, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-20,15:27:04, flop1 looks like: [(12, 'C'), (6, 'D'), (3, 'D')] and flop2 looks like: [(5, 'C'), (4, 'D'), (3, 'S')]
+2024-08-20,15:27:23, Running analysis on_flop to see what action to take
+2024-08-20,15:27:29, someone bet, my hand is not strong enough to continue
+2024-08-20,15:27:29, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,15:27:29, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,15:27:37, #########end of hand detected, moving to new hand#############
+2024-08-20,15:27:55, my_position is: 5
+2024-08-20,15:27:55, num_list is: [14, 9, 5, 4, 2, 2]
+2024-08-20,15:27:55, suit_list is: ['S', 'D', 'S', 'S', 'H', 'C']
+2024-08-20,15:27:55, big_blind is: 0.2
+2024-08-20,15:27:56, Filling in my hand_rating strength on street on_flop
+2024-08-20,15:27:59, I hit the following on the flop: flopped_any_wrap_on_rainbow_board_flop2
+2024-08-20,15:27:59, I hit the following on the flop: any_wrap_on_rainbow_board_flop2
+2024-08-20,15:27:59, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-20,15:27:59, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 6
+2024-08-20,15:27:59, flop1 looks like: [(13, 'H'), (9, 'S'), (5, 'D')] and flop2 looks like: [(11, 'D'), (6, 'S'), (3, 'C')]
+2024-08-20,15:28:06, Running analysis on_flop to see what action to take
+2024-08-20,15:28:12, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-20,15:28:12, everyone checked behind me, so I am checking
+2024-08-20,15:28:12, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,15:28:12, My DRAW hand rating on flop1 is:0 and on flop2 is:6
+2024-08-20,15:28:12, BETTING because first_bettor says so
+2024-08-20,15:28:26, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2024-08-20,15:28:27, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2024-08-20,15:28:27, we are in a previous street to the latest one, i.e. new hand, so FOLDING
+2024-08-20,15:28:27, #########end of hand detected, moving to new hand#############
+2024-08-20,15:30:21, my_position is: 3
+2024-08-20,15:30:21, num_list is: [11, 11, 9, 9, 7, 7]
+2024-08-20,15:30:21, suit_list is: ['S', 'D', 'H', 'D', 'H', 'D']
+2024-08-20,15:30:21, big_blind is: 0.2
+2024-08-20,15:31:07, my_position is: 2
+2024-08-20,15:31:07, num_list is: [14, 9, 8, 8, 6, 4]
+2024-08-20,15:31:07, suit_list is: ['D', 'D', 'H', 'D', 'S', 'D']
+2024-08-20,15:31:07, big_blind is: 0.2
+2024-08-20,15:31:09, Filling in my hand_rating strength on street on_flop
+2024-08-20,15:31:11, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-20,15:31:11, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-20,15:31:11, flop1 looks like: [(14, 'H'), (7, 'D'), (7, 'C')] and flop2 looks like: [(6, 'H'), (5, 'D'), (3, 'H')]
+2024-08-20,15:31:14, Running analysis on_flop to see what action to take
+2024-08-20,15:31:21, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-20,15:31:21, someone bet, my hand is not strong enough to continue
+2024-08-20,15:31:21, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,15:31:21, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,15:31:29, #########end of hand detected, moving to new hand#############
+2024-08-20,15:32:01, my_position is: 1
+2024-08-20,15:32:01, num_list is: [12, 11, 10, 8, 5, 4]
+2024-08-20,15:32:01, suit_list is: ['H', 'S', 'C', 'C', 'H', 'C']
+2024-08-20,15:32:01, big_blind is: 0.2
+2024-08-20,15:32:03, Filling in my hand_rating strength on street on_flop
+2024-08-20,15:32:05, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-20,15:32:05, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-20,15:32:05, flop1 looks like: [(12, 'D'), (7, 'D'), (4, 'H')] and flop2 looks like: [(12, 'C'), (10, 'H'), (7, 'H')]
+2024-08-20,15:32:08, Running analysis on_flop to see what action to take
+2024-08-20,15:32:14, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-20,15:32:14, everyone checked behind me, so I am checking
+2024-08-20,15:32:14, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,15:32:14, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,15:32:21, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2024-08-20,15:32:21, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2024-08-20,15:32:22, we are in a previous street to the latest one, i.e. new hand, so FOLDING
+2024-08-20,15:32:22, #########end of hand detected, moving to new hand#############
+2024-08-20,15:32:25, my_position is: 1
+2024-08-20,15:32:25, num_list is: [12, 11, 10, 8, 5, 4]
+2024-08-20,15:32:25, suit_list is: ['H', 'S', 'C', 'C', 'H', 'C']
+2024-08-20,15:32:25, big_blind is: 0.2
+2024-08-20,15:32:26, Filling in my hand_rating strength on street on_flop
+2024-08-20,15:32:28, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-20,15:32:28, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-20,15:32:28, flop1 looks like: [(12, 'D'), (7, 'D'), (4, 'H')] and flop2 looks like: [(12, 'C'), (10, 'H'), (7, 'H')]
+2024-08-20,15:32:38, Filling in my hand_rating strength on street on_turn
+2024-08-20,15:32:40, I hit the following on the turn: turned_nut_straight_turn1
+2024-08-20,15:32:40, I hit the following on the turn: turned_top_pair_with_another_pair_turn1
+2024-08-20,15:32:40, I hit the following on the turn: turned_top_pair_with_another_pair_turn2
+2024-08-20,15:32:40, rating for hand_ratings_turn1_made is 6.75
+2024-08-20,15:32:40, rating for hand_ratings_turn2_made is 5
+2024-08-20,15:32:40, rating for hand_ratings_turn1_draw is 0
+2024-08-20,15:32:40, rating for hand_ratings_turn2_draw is 0
+2024-08-20,15:32:40, turn1 looks like: [(12, 'D'), (7, 'D'), [6, 'C'], (4, 'H')] and turn2 looks like: [(12, 'C'), (10, 'H'), (7, 'H'), [5, 'D']]
+2024-08-20,15:32:43, Running analysis on_turn to see what action to take
+2024-08-20,15:32:44, pot_size on_turn is: 8.4
+2024-08-20,15:32:44, guy_to_right_bet_size on_turn is: 0
+2024-08-20,15:32:51, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/app.py", line 527, in <module>
+    run_new_hand()  # ENTRY POINT!!!!
+  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/app.py", line 434, in run_new_hand
+    action, extra_information = need_to_act_in_the_same_street(streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
+  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/app.py", line 347, in need_to_act_in_the_same_street
+    action, extra_information = go_to_the_right_street(action, street_we_are_on, extra_information,
+  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/app.py", line 99, in go_to_the_right_street
+    action, extra_information = run_this_on_the_turn_app_dot_py(extra_information, my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
+  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/app.py", line 194, in run_this_on_the_turn_app_dot_py
+    exploit_on_turn = possible_exploit_on_turn(fold_tracker, my_position, guy_to_right_bet_size,
+  File "/Users/patrickchong/Desktop/PLO6_printer_simpler/exploit.py", line 297, in possible_exploit_on_turn
+    if extra_information['checked_on_flop'] and not AMHOF.is_flush_completed_on_flop1 and AMHOT.turned_second_nut_flush_turn1:
+KeyError: 'checked_on_flop'
+2024-08-20,15:32:55, my_position is: 1
+2024-08-20,15:32:55, num_list is: [12, 11, 10, 8, 5, 4]
+2024-08-20,15:32:55, suit_list is: ['H', 'S', 'C', 'C', 'H', 'C']
+2024-08-20,15:32:55, big_blind is: 0.2
+2024-08-20,15:34:48, my_position is: 4
+2024-08-20,15:34:48, num_list is: [8, 6, 4, 4, 3, 2]
+2024-08-20,15:34:48, suit_list is: ['C', 'C', 'S', 'H', 'D', 'S']
+2024-08-20,15:34:48, big_blind is: 0.2
+2024-08-20,15:34:50, Filling in my hand_rating strength on street on_flop
+2024-08-20,15:34:52, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-20,15:34:52, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-20,15:34:52, flop1 looks like: [(12, 'S'), (6, 'H'), (3, 'S')] and flop2 looks like: [(11, 'C'), (10, 'H'), (5, 'H')]
+2024-08-20,15:35:03, Running analysis on_flop to see what action to take
+2024-08-20,15:35:09, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-20,15:35:09, someone bet, my hand is not strong enough to continue
+2024-08-20,15:35:09, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,15:35:09, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,15:35:17, #########end of hand detected, moving to new hand#############
+2024-08-20,15:35:40, my_position is: 3
+2024-08-20,15:35:40, num_list is: [14, 7, 6, 5, 4, 2]
+2024-08-20,15:35:40, suit_list is: ['H', 'S', 'H', 'C', 'H', 'S']
+2024-08-20,15:35:40, big_blind is: 0.2
+2024-08-20,15:35:41, Filling in my hand_rating strength on street on_flop
+2024-08-20,15:35:43, I hit the following on the flop: flopped_any_non_nut_straight_flop2
+2024-08-20,15:35:43, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 5.5
+2024-08-20,15:35:43, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-20,15:35:43, flop1 looks like: [(11, 'H'), (10, 'D'), (8, 'S')] and flop2 looks like: [(8, 'C'), (6, 'C'), (5, 'D')]
+2024-08-20,15:35:51, Running analysis on_flop to see what action to take
+2024-08-20,15:35:57, someone bet, my hand is not strong enough to continue
+2024-08-20,15:35:57, My MADE hand rating on flop1 is:0 and on flop2 is:5.5
+2024-08-20,15:35:57, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,15:36:05, #########end of hand detected, moving to new hand#############
+2024-08-20,15:36:44, my_position is: 2
+2024-08-20,15:36:44, num_list is: [14, 11, 11, 11, 8, 2]
+2024-08-20,15:36:44, suit_list is: ['H', 'S', 'C', 'D', 'C', 'H']
+2024-08-20,15:36:44, big_blind is: 0.2
+2024-08-20,15:36:46, Filling in my hand_rating strength on street on_flop
+2024-08-20,15:36:48, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-20,15:36:48, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-20,15:36:48, flop1 looks like: [(12, 'C'), (4, 'C'), (3, 'D')] and flop2 looks like: [(5, 'C'), (4, 'D'), (2, 'S')]
+2024-08-20,15:36:50, Running analysis on_flop to see what action to take
+2024-08-20,15:36:56, everyone checked behind me, so I am checking
+2024-08-20,15:36:56, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,15:36:56, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,15:37:02, Running analysis on_flop to see what action to take
+2024-08-20,15:37:08, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-20,15:37:08, someone bet, my hand is not strong enough to continue
+2024-08-20,15:37:08, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,15:37:08, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,15:37:16, #########end of hand detected, moving to new hand#############
+2024-08-20,15:37:19, my_position is: 1
+2024-08-20,15:37:19, num_list is: [11, 10, 10, 8, 6, 5]
+2024-08-20,15:37:19, suit_list is: ['D', 'C', 'D', 'C', 'D', 'C']
+2024-08-20,15:37:19, big_blind is: 0.2
+2024-08-20,15:37:21, Filling in my hand_rating strength on street on_flop
+2024-08-20,15:37:23, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-20,15:37:23, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-20,15:37:23, flop1 looks like: [(14, 'D'), (5, 'S'), (3, 'H')] and flop2 looks like: [(9, 'C'), (2, 'H'), (2, 'D')]
+2024-08-20,15:37:25, Running analysis on_flop to see what action to take
+2024-08-20,15:37:31, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-20,15:37:31, everyone checked behind me, so I am checking
+2024-08-20,15:37:31, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,15:37:31, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,15:37:54, Running analysis on_flop to see what action to take
+2024-08-20,15:38:01, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-20,15:38:01, someone bet, my hand is not strong enough to continue
+2024-08-20,15:38:01, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,15:38:01, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,15:38:09, #########end of hand detected, moving to new hand#############
+2024-08-20,15:40:20, my_position is: 1
+2024-08-20,15:40:20, num_list is: [12, 12, 9, 6, 3, 3]
+2024-08-20,15:40:20, suit_list is: ['H', 'H', 'C', 'H', 'S', 'D']
+2024-08-20,15:40:20, big_blind is: 0.2
+2024-08-20,15:40:21, Filling in my hand_rating strength on street on_flop
+2024-08-20,15:40:23, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-20,15:40:23, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-20,15:40:23, flop1 looks like: [(13, 'H'), (7, 'C'), (6, 'S')] and flop2 looks like: [(11, 'S'), (9, 'S'), (8, 'C')]
+2024-08-20,15:40:26, Running analysis on_flop to see what action to take
+2024-08-20,15:40:31, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-20,15:40:31, everyone checked behind me, so I am checking
+2024-08-20,15:40:31, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,15:40:31, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,15:40:37, Running analysis on_flop to see what action to take
+2024-08-20,15:40:43, exploit condition of max 3 players in pot and I am in position is not met, so DO NOT exploit
+2024-08-20,15:40:43, someone bet, my hand is not strong enough to continue
+2024-08-20,15:40:43, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,15:40:43, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,15:40:51, #########end of hand detected, moving to new hand#############
+2024-08-20,15:40:56, my_position is: 6
+2024-08-20,15:40:56, num_list is: [13, 7, 6, 6, 4, 4]
+2024-08-20,15:40:56, suit_list is: ['D', 'D', 'C', 'D', 'S', 'H']
+2024-08-20,15:40:56, big_blind is: 0.2
+2024-08-20,15:40:58, Filling in my hand_rating strength on street on_flop
+2024-08-20,15:41:00, max_hand_ratings_flop1_made is: 0 and max_hand_ratings_flop2_made is: 0
+2024-08-20,15:41:00, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-20,15:41:00, flop1 looks like: [(13, 'S'), (7, 'C'), (3, 'S')] and flop2 looks like: [(12, 'H'), (9, 'S'), (8, 'D')]
+2024-08-20,15:41:07, Running analysis on_flop to see what action to take
+2024-08-20,15:41:13, someone bet, my hand is not strong enough to continue
+2024-08-20,15:41:13, My MADE hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,15:41:13, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,15:41:21, #########end of hand detected, moving to new hand#############
+2024-08-20,15:41:31, my_position is: 2
+2024-08-20,15:41:31, num_list is: [6, 4, 4, 3, 3, 2]
+2024-08-20,15:41:31, suit_list is: ['D', 'S', 'D', 'S', 'H', 'D']
+2024-08-20,15:41:31, big_blind is: 0.2
+2024-08-20,15:41:33, Filling in my hand_rating strength on street on_flop
+2024-08-20,15:41:35, I hit the following on the flop: flopped_any_set_nothing_completed_flop1
+2024-08-20,15:41:35, max_hand_ratings_flop1_made is: 6 and max_hand_ratings_flop2_made is: 0
+2024-08-20,15:41:35, max_hand_ratings_flop1_draw is: 0 and max_hand_ratings_flop2_draw is: 0
+2024-08-20,15:41:35, flop1 looks like: [(14, 'C'), (8, 'D'), (4, 'H')] and flop2 looks like: [(12, 'D'), (11, 'C'), (7, 'D')]
+2024-08-20,15:41:42, Running analysis on_flop to see what action to take
+2024-08-20,15:41:48, everyone checked behind me, so I am checking
+2024-08-20,15:41:48, My MADE hand rating on flop1 is:6 and on flop2 is:0
+2024-08-20,15:41:48, My DRAW hand rating on flop1 is:0 and on flop2 is:0
+2024-08-20,15:41:48, BETTING because first_bettor says so
+2024-08-20,15:41:58, new street detected, breaking out of current street, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2024-08-20,15:42:00, Filling in my hand_rating strength on street on_turn
+2024-08-20,15:42:02, I hit the following on the turn: turned_some_set_with_something_completed_turn1
+2024-08-20,15:42:02, rating for hand_ratings_turn1_made is 5
+2024-08-20,15:42:02, rating for hand_ratings_turn2_made is 0
+2024-08-20,15:42:02, rating for hand_ratings_turn1_draw is 0
+2024-08-20,15:42:02, rating for hand_ratings_turn2_draw is 0
+2024-08-20,15:42:02, turn1 looks like: [(14, 'C'), (8, 'D'), (4, 'H'), [3, 'D']] and turn2 looks like: [(12, 'D'), (11, 'C'), (7, 'D'), [7, 'H']]

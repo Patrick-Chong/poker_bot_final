@@ -33,6 +33,8 @@ class AnalyseTurnDecision:
         X2 - twice this scenario was hit.
 
         """
+        print(f'hand_rating_on_turn1_made inside first_bettor_on_turn function looks like: {hand_rating_on_turn1}')
+        print(f'hand_rating_on_turn2_made inside first_bettor_on_turn function looks like: {hand_rating_on_turn2}')
         return hand_rating_on_turn1 >= 6 or hand_rating_on_turn2 >= 6
 
     def both_turn_combination_rating_check(self, hand_rating_on_turn1, hand_rating_on_turn2, hand_rating_on_turn1_draw,
@@ -45,9 +47,17 @@ class AnalyseTurnDecision:
         #2. If I have top set with nothing completed on one board and nothing is completed on other board.
         OR I was aggressor on flop OR I have something weak on other baord that could turn into something on the river.
 
+        #2.5 TO DO BE added top set nothing completed one board, and anything weak on other board- like flush draw only.
+
         #3.
         If I have a set on one board with nothing completed and it is ONE-TONED straight or flush.
         And I also have a set on other board with straight completed.
+
+        #6. if I have trips on the turn and it was checked around on the flop (not so sure about this one - I think better if board was not paired on the flop but
+        on the turn it paired and I have trips. And other baord I have something decent/small or at least the board is not complete).
+        (HAVEN'T ADDED 6 YET)
+        # 6.5 or if I hit a house on the turn, and was checked on flop, and no house on flop
+
 
 
 
@@ -61,8 +71,6 @@ class AnalyseTurnDecision:
         #5. Straight completed on turn but not on flop? Here or exploit? - this is when I hit the flush but it is not the nut flush of course
         On exploit I should add it whether I have the flush or not!
         A bit of a painful one - I wanted to rate it here, but I can't really; well I could but I'd need to consider it with other things! Yepp I could actually.
-
-        #6. trips, looks at flop, and also if I hit trips on the turn
 
         #7. If I have double wrap draw on rainbow (and also non-rainbow?)
 
@@ -83,52 +91,53 @@ class AnalyseTurnDecision:
         if AMHOT.AKQJ10_nut_straight_in_my_hand_turn1:
             if nothing_completed_turn2:
                 if AMHOT.turned_top_two_pair_turn2 or (AMHOT.any_two_pair_in_my_hand_turn2 and AMHOT.any_two_pair_with_A_K_top_pair_turn2):
-                    return 6, 6.5, hand_ratings_turn1_draw, hand_ratings_turn2_draw
+                    return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw
         if AMHOT.AKQJ10_nut_straight_in_my_hand_turn2:
             if nothing_completed_turn1:
                 if AMHOT.turned_top_two_pair_turn1 or (AMHOT.any_two_pair_in_my_hand_turn1 and AMHOT.any_two_pair_with_A_K_top_pair_turn1):
-                    return True
+                    return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw
 
         # 2.
         if nothing_completed_turn1 and AMHOT.is_top_set_in_my_hand_turn1:
             if turn2_weak_made_stuff_or_draw:
-                return True
+                return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw
             if extra_information['i_bet_on_flop']:
-                return True
+                return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw
             if nothing_completed_turn2:
-                return True
+                return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw
         if nothing_completed_turn2 and AMHOT.is_top_set_in_my_hand_turn2:
             if turn1_weak_made_stuff_or_draw:
-                return True
+                return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw
             if extra_information['i_bet_on_flop']:
-                return True
+                return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw
             if nothing_completed_turn1:
-                return True
+                return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw
 
         # 3.
         if AMHOT.turned_some_set_no_made_straight_or_flush_turn1 and flop1_one_toned:
             if AMHOT.turned_some_set_with_something_completed_turn2:
-                print('exploit 3 met, heads up in position, three high cards on both turns and it was checked on flop')
-                logger.info('exploit 2 met, heads up in position, three high cards on both turns and it was checked on flop')
-                return True
+                return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw
         if AMHOT.turned_some_set_no_made_straight_or_flush_turn2 and flop2_one_toned:
             if AMHOT.turned_some_set_with_something_completed_turn1:
-                return True
+                return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw
 
-        return False
+        # 6.5
+        if not AMHOF.is_board_paired_on_flop1 and (AMHOT.turned_nut_house_with_overhouse_avail_turn1 or AMHOT.turned_second_nut_house_turn1) and extra_information['checked_on_flop']:
+            return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw
+        if not AMHOF.is_board_paired_on_flop2 and (AMHOT.turned_nut_house_with_overhouse_avail_turn2 or AMHOT.turned_second_nut_house_turn2) and extra_information['checked_on_flop']:
+            return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw
+
+        return 0, 0, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw
 
     def analyse_action_on_turn(self, hand_rating_on_turn1_made, hand_rating_on_turn2_made, hand_rating_on_turn1_draw,
                                hand_rating_on_turn2_draw, extra_information, AMHOF, AMHOT, turn1, turn2):
 
         first_bettor = self.first_bettor_on_turn(hand_rating_on_turn1_made, hand_rating_on_turn2_made)
-        both_turn_ratings = self.both_turn_combination_rating_check(hand_rating_on_turn1_made, hand_rating_on_turn2_made,
-                                                                    hand_rating_on_turn1_draw, hand_rating_on_turn2_draw,
-                                                                    AMHOF, AMHOT, turn1, turn2, extra_information)
-        # For now I'll ignore SPR for check raising. When I record my plays; much easier to identify where I can go for check raises;
-        # STRATEGY FOR MY PLAY:
 
-        # REMINDER: for the ratings here, it should ONLY be both hands having something solid, otherwise other things will
-        # be picked up in on both_hands_... or exploit functions.
+        # both_hands_turn...
+        hand_rating_on_turn1_made, hand_rating_on_turn2_made, hand_rating_on_turn1_draw, hand_rating_on_turn1_draw2 = self.both_turn_combination_rating_check(
+            hand_rating_on_turn1_made, hand_rating_on_turn2_made, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw, AMHOF, AMHOT, turn1, turn2, extra_information)
+
 
         # BET/get in RATINGS
         if hand_rating_on_turn1_made == 7 or hand_rating_on_turn2_made == 7:
@@ -177,11 +186,6 @@ class AnalyseMyHandOnTurn:
         self.did_board_pair_on_turn_generator = AnalyseMyHandOnTurn.did_board_pair_on_turn(self.turn2)
         self.did_board_pair_on_turn2 = self.did_board_pair_on_turn_generator[0]
         self.board_pair_top_card_turn2 = self.did_board_pair_on_turn_generator[1]
-        print('###########BELOW I AM PRINTING WHAT IS AVAILABLE ON THE FLOP:###############')
-        if self.did_board_pair_on_turn1:
-            print(f'turn1 is paired, is it top card paired: {self.board_pair_top_card_turn1}')
-        if self.did_board_pair_on_turn2:
-            print(f'turn2 is paired, is it top card paired: {self.board_pair_top_card_turn2}')
 
         # Did flush complete
         self.flush_complete_on_turn = self.flush_completed_on_turn()
@@ -193,10 +197,7 @@ class AnalyseMyHandOnTurn:
         self.nut_flush_suit_turn2 = self.flush_complete_on_turn[5]
         self.second_nut_flush_nums_turn1 = self.flush_complete_on_turn[6]
         self.second_nut_flush_nums_turn2 = self.flush_complete_on_turn[7]
-        if self.did_flush_completed_on_turn1:
-            print(f'turn1 flush completed, nut flush nums and suit is: {self.nut_flush_nums_turn1} {self.nut_flush_suit_turn1}')
-        if self.did_flush_completed_on_turn2:
-            print(f'turn2 flush completed, nut flush nums and suit is: {self.nut_flush_nums_turn2} {self.nut_flush_suit_turn2}')
+
         # Did straight complete
         self.any_straight_completed_on_turn_generator = AnalyseMyHandOnTurn.any_straight_completed_on_turn(self.turn1)
         self.did_straight_complete_on_turn1 = self.any_straight_completed_on_turn_generator[0]
@@ -207,10 +208,6 @@ class AnalyseMyHandOnTurn:
         self.two_cards_completing_AKQJ10_straight_turn_generator = self.two_cards_completing_AKQJ10_straight_turn()
         self.two_cards_completing_AKQJ10_straight_turn1 = self.two_cards_completing_AKQJ10_straight_turn_generator[0]
         self.two_cards_completing_AKQJ10_straight_turn2 = self.two_cards_completing_AKQJ10_straight_turn_generator[1]
-        if self.did_straight_complete_on_turn1:
-            print(f'turn1 straight completed, all two cards straight completing combis are: {self.two_card_combi_completing_straight_on_turn1}')
-        if self.did_straight_complete_on_turn2:
-            print(f'turn2 straight completed, all two cards straight completing combis are: {self.two_card_combi_completing_straight_on_turn2}')
 
         # Any flush draws on turn
         self.flush_draw_on_turn_generator = self.any_flush_draw_on_turn()
@@ -219,10 +216,7 @@ class AnalyseMyHandOnTurn:
         self.list_of_nut_flush_draw_num_suit_on_turn1 = self.flush_draw_on_turn_generator[1]
         self.is_flush_draw_on_turn2 = self.flush_draw_on_turn_generator[2]
         self.list_of_nut_flush_draw_num_suit_on_turn2 = self.flush_draw_on_turn_generator[3]
-        if self.is_flush_draw_on_turn1:
-            print(f'turn1 there is a flush draw, list of nut flush draw nums and suit are: {self.list_of_nut_flush_draw_num_suit_on_turn1}')
-        if self.is_flush_draw_on_turn2:
-            print(f'turn2 there is a flush draw, list of nut flush draw nums and suit are: {self.list_of_nut_flush_draw_num_suit_on_turn2}')
+
         # Any wrap draws on turn
         self.wrap_draw_on_turn_generator = self.any_wrap_draw_on_turn(self.turn1)
         self.is_wrap_draw_on_turn1 = self.wrap_draw_on_turn_generator[0]
@@ -230,11 +224,6 @@ class AnalyseMyHandOnTurn:
         self.wrap_draw_on_turn_generator = self.any_wrap_draw_on_turn(self.turn2)
         self.is_wrap_draw_on_turn2 = self.wrap_draw_on_turn_generator[0]
         self.list_of_all_three_card_wrap_combi_turn2 = self.wrap_draw_on_turn_generator[1]
-        if self.is_wrap_draw_on_turn1:
-            print(f'turn1 there is a wrap draw, list of three card wrap combi on turn1: {self.list_of_all_three_card_wrap_combi_turn1}')
-        if self.is_wrap_draw_on_turn2:
-            print(f'turn2 there is a wrap draw, list of three card wrap combi on turn1: {self.list_of_all_three_card_wrap_combi_turn2}')
-
         # Is straight flush possible on turn, or rather all two card straight flush combis
         # e.g. [[[8, 'C'], [7, 'C']], [[6, 'D'], [5, 'D']]]
         self.two_card_straight_flush_on_turn_combis = self.two_card_straight_flush_combis_on_turn_generator()
@@ -286,12 +275,10 @@ class AnalyseMyHandOnTurn:
         self.turned_nut_house_with_overhouse_avail_turn2 = self.board_paired_on_turn_gen[11]
         self.turned_underhouse_turn1 = self.board_paired_on_turn_gen[7]
         self.turned_underhouse_turn2 = self.board_paired_on_turn_gen[15]
-        # RATED 5
         self.turned_second_nut_house_turn1 = self.board_paired_on_turn_gen[4]
         self.turned_second_nut_house_turn2 =  self.board_paired_on_turn_gen[12]
         self.turned_weak_house_turn1 = self.board_paired_on_turn_gen[5]
         self.turned_weak_house_turn2 = self.board_paired_on_turn_gen[13]
-        # NOT RATED;
         self.turned_trips_turn1 = self.board_paired_on_turn_gen[6]
         self.turned_trips_turn2 = self.board_paired_on_turn_gen[14]
 
@@ -998,13 +985,26 @@ class AnalyseMyHandOnTurn:
                     turned_second_nut_house_turn1 = True
                 else:
                     turned_nut_house_turn1 = True  # nut house, 10 7 (board is 10 10 7 7 in this case)
-            # 7 7 4 4
+
+            # 7 7 4 3, and I have 7 7 in my hand
             if turn1_nums.count(turn1_nums[0]) == 2:  # Check if I have quads, i.e. 7 7 in this case
                 if self.num_list.count(turn1_nums[0]) == 2:
                     turned_quads_turn1 = True
-            if turn1_nums.count(turn1_nums[2]) == 2:  # Check if I have quads, i.e. 4 4 in this case
+            # 7 6 3 3 , and I have 3 3 in my hand
+            if turn1_nums.count(turn1_nums[2]) == 2:
                 if self.num_list.count(turn1_nums[2]) == 2:
                     turned_quads_turn1 = True
+            # 7 7 7 3, and I have a 7
+            if turn1_nums[0] == turn1_nums[1] == turn1_nums[2] and turn1_nums[0] in self.num_list:
+                turned_quads_turn1 = True
+            if turn1_nums[1] == turn1_nums[2] == turn1_nums[3] and turn1_nums[1] in self.num_list:
+                turned_quads_turn1 = True
+
+            # 7 7 4 4, and I have 7 4 in my hand
+            if turn1_nums.count(turn1_nums[0]) == 2 and turn1_nums.count(turn1_nums[2]) == 2 and turn1_nums[0] != turn1_nums[2]:
+                if self.num_list.count(turn1_nums[0]) >= 1 and self.num_list.count(turn1_nums[2]) >= 1:
+                    turned_nut_house_turn1 = True
+
             # trips
             if turn1_nums[1] in self.num_list:
                 turned_trips_turn1 = True
@@ -1013,7 +1013,7 @@ class AnalyseMyHandOnTurn:
                 turned_underhouse_turn1 = True
         else:
             # middle card paired  10 7 7 5
-            if turn1_nums[1] == turn1_nums[2]:
+            if turn1_nums[1] == turn1_nums[2] and turn1_nums[1] != turn1_nums[0]:
                 if self.num_list.count(turn1_nums[0]) >= 2:
                     turned_overhouse_turn1 = True  # overhouse, 10 10
                 elif self.num_list.count(turn1_nums[1]) == 2:
@@ -1026,6 +1026,10 @@ class AnalyseMyHandOnTurn:
                     turned_trips_turn1 = True
                 if self.num_list.count(turn1_nums[-1]) >= 2:
                     turned_underhouse_turn1 = True
+                # If I have 10 and 7, and there is a 10 on the other boards too
+                if self.num_list.count(turn1_nums[0]) >= 1 and self.num_list.count(turn1_nums[1]) >= 1:
+                    if turn2_nums.count(turn1_nums[0]) >= 1:
+                        turned_nut_house_turn1 = True
             # bottom card paired  10 7 5 5
             elif turn1_nums[2] == turn1_nums[3]:
                 if self.num_list.count(turn1_nums[2]) >= 2:
@@ -1050,13 +1054,25 @@ class AnalyseMyHandOnTurn:
                     turned_second_nut_house_turn2 = True
                 else:
                     turned_nut_house_turn2 = True  # nut house, 10 7 (board is 10 10 7 7 in this case)
-            # 7 7 4 4
-            if turn2_nums.count(turn2_nums[0]) == 2:  # Check if I have quads, i.e. 7 7 in this case
+
+            # 7 7 4 3, and I have 7 7 in my hand
+            if turn2_nums.count(turn2_nums[0]) == 2:
                 if self.num_list.count(turn2_nums[0]) == 2:
                     turned_quads_turn2 = True
-            if turn2_nums.count(turn2_nums[2]) == 2:  # Check if I have quads, i.e. 4 4 in this case
+            # 7 6 4 4, and I have 4 4 in my hand
+            if turn2_nums.count(turn2_nums[2]) == 2:
                 if self.num_list.count(turn2_nums[2]) == 2:
                     turned_quads_turn2 = True
+            # 7 7 7 3, and I have a 7
+            if turn2_nums[0] == turn2_nums[1] == turn2_nums[2] and turn2_nums[0] in self.num_list:
+                turned_quads_turn2 = True
+            if turn2_nums[1] == turn2_nums[2] == turn2_nums[3] and turn2_nums[1] in self.num_list:
+                turned_quads_turn2 = True
+            # 7 7 4 4, and I have 7 4 in my hand
+            if turn2_nums.count(turn2_nums[0]) == 2 and turn2_nums.count(turn2_nums[2]) == 2 and turn2_nums[0] != turn2_nums[2]:
+                if self.num_list.count(turn2_nums[0]) >= 1 and self.num_list.count(turn2_nums[2]) >= 1:
+                    turned_nut_house_turn2 = True
+
             # trips
             if turn2_nums[1] in self.num_list:
                 turned_trips_turn2 = True
@@ -1078,6 +1094,13 @@ class AnalyseMyHandOnTurn:
                     turned_trips_turn2 = True
                 if self.num_list.count(turn2_nums[-1]) >= 2:
                     turned_underhouse_turn2 = True
+                if self.num_list.count(turn1_nums[0]) >= 1 and self.num_list.count(turn1_nums[1]) >= 1:
+                    if turn2_nums.count(turn1_nums[0]) >= 1:
+                        turned_nut_house_turn1 = True
+                # If I have 10 and 7, and there is a 10 on the other boards too
+                if self.num_list.count(turn2_nums[0]) >= 1 and self.num_list.count(turn2_nums[1]) >= 1:
+                    if turn1_nums.count(turn2_nums[0]) >= 1:
+                        turned_nut_house_turn2 = True
             # bottom card paired  10 7 5 5
             elif turn2_nums[2] == turn2_nums[3]:
                 if self.num_list.count(turn2_nums[2]) >= 2:
@@ -1093,7 +1116,7 @@ class AnalyseMyHandOnTurn:
                 elif turn2_nums[2] in self.num_list:
                     turned_trips_turn2 = True  # trips
 
-        # kind of nullification, if I have something stronger, I null out the weaker equivalent
+        # Nullification if I have a stronger boat I null out the weaker one
         if turned_quads_turn1:
             turned_weak_house_turn1, turned_nut_house_with_overhouse_avail_turn1, turned_second_nut_house_turn1,\
             turned_overhouse_turn1, turned_underhouse_turn1, turned_nut_house_turn1, turned_trips_turn1 = False, False, False, False, False, False, False
@@ -1110,7 +1133,6 @@ class AnalyseMyHandOnTurn:
 
         turned_trips_turn2 = False if any([turned_weak_house_turn2, turned_nut_house_with_overhouse_avail_turn2,turned_second_nut_house_turn2,
                 turned_overhouse_turn2, turned_quads_turn2, turned_underhouse_turn2, turned_nut_house_turn2]) else turned_trips_turn2
-
 
         return turned_quads_turn1, turned_nut_house_turn1, turned_overhouse_turn1, turned_nut_house_with_overhouse_avail_turn1, \
                turned_second_nut_house_turn1, turned_weak_house_turn1, turned_trips_turn1, turned_underhouse_turn1, \
@@ -1170,15 +1192,7 @@ class AnalyseMyHandOnTurn:
 
     def is_straight_completed_on_turn(self):
         """
-        This function will:
-        1) see if either board has a completed straight, if so use the list of two card combis to;
-        2) see if I have any of it and add it to the rating.
-
-        1. Nut straight:
-        - On rainbow board: 6.5
-        - On flush board if I have flush redraw 6.5, if not then 6
-        - Nut straight with set on any board 6.5
-        - Lower straights hit on turn, i.e. not completed on flop 5 (I've left out the not completed on flop part)
+        This function will simply return if I have turned the nut straight or some straight on the turn.
 
         Food for thought:
         N.B. One thing to consider is that if there is a flush draw on board it is actually not bad, because others
@@ -1655,7 +1669,10 @@ class AnalyseMyHandOnTurn:
                                                      self.turned_nut_straight_turn1]) else False
         hand_ratings_turn1_made[6] = True if any([self.turned_nut_house_with_overhouse_avail_turn1,
                                                   self.turned_some_set_no_made_straight_or_flush_turn1,
-                                                  self.turned_underhouse_turn1]) else False
+                                                  self.turned_underhouse_turn1,
+                                                  self.turned_second_nut_house_turn1,
+                                                  self.turned_weak_house_turn1,
+                                                  self.turned_trips_turn1,]) else False
         hand_ratings_turn1_made[5] = True if any([self.turned_top_set_with_something_completed_turn1,
                                                   self.turned_some_set_with_something_completed_turn1,
                                                   self.turned_top_two_pair_turn1,
@@ -1670,7 +1687,11 @@ class AnalyseMyHandOnTurn:
                                                      self.turned_nut_straight_turn2]) else False
         hand_ratings_turn2_made[6] = True if any([self.turned_nut_house_with_overhouse_avail_turn2,
                                                   self.turned_some_set_no_made_straight_or_flush_turn2,
-                                                  self.turned_underhouse_turn2]) else False
+                                                  self.turned_underhouse_turn2,
+                                                  self.turned_second_nut_house_turn2,
+                                                  self.turned_weak_house_turn2,
+                                                  self.turned_trips_turn2,
+                                                  ]) else False
         hand_ratings_turn2_made[5] = True if any([self.turned_top_set_with_something_completed_turn2,
                                                   self.turned_some_set_with_something_completed_turn2,
                                                   self.turned_top_two_pair_turn2,
@@ -1687,7 +1708,8 @@ class AnalyseMyHandOnTurn:
         hand_ratings_turn1_draw[6] = True if any([self.turned_any_wrap_any_flush_turn1,
                                                   self.turned_nut_flush_draw_some_set_with_straight_compl_turn1,
                                                   self.turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn1,
-                                                  self.turned_nut_flush_draw_top_set_straight_completed_turn1]) else False
+                                                  self.turned_nut_flush_draw_top_set_straight_completed_turn1,
+                                                  ]) else False
         # turn 2 DRAW
         hand_ratings_turn2_draw[7] = True if any([self.turned_nut_flush_draw_any_wrap_turn2,
                                                   self.turned_nut_flush_draw_both_turns_different_suit_turn2]) else False
@@ -1716,8 +1738,10 @@ class AnalyseMyHandOnTurn:
             'turned_some_set_with_something_completed_turn1': True if self.turned_some_set_with_something_completed_turn1 else False,
             'turned_top_two_pair_turn1': True if self.turned_top_two_pair_turn1 else False,
             'turned_top_pair_with_another_pair_turn1': True if self.turned_top_pair_with_another_pair_turn1 else False,
+            'turned_second_nut_house_turn1': True if self.turned_second_nut_house_turn1 else False,
             'turned_weak_house_turn1': True if self.turned_weak_house_turn1 else False,
-            # MADE hands flop2
+            'turned_trips_turn1': True if self.turned_trips_turn1 else False,
+            # MADE hands turn2
             'turned_overhouse_turn2': True if self.turned_overhouse_turn2 else False,
             'turned_quads_turn2': True if self.turned_quads_turn2 else False,
             'turned_nut_flush_turn2': True if self.turned_nut_flush_turn2 else False,
@@ -1731,8 +1755,10 @@ class AnalyseMyHandOnTurn:
             'turned_some_set_with_something_completed_turn2': True if self.turned_some_set_with_something_completed_turn2 else False,
             'turned_top_two_pair_turn2': True if self.turned_top_two_pair_turn2 else False,
             'turned_top_pair_with_another_pair_turn2': True if self.turned_top_pair_with_another_pair_turn2 else False,
+            'turned_second_nut_house_turn2': True if self.turned_second_nut_house_turn2 else False,
             'turned_weak_house_turn2': True if self.turned_weak_house_turn2 else False,
-            # DRAW hands flop1
+            'turned_trips_turn2': True if self.turned_trips_turn2 else False,
+            # DRAW hands turn1
             'turned_nut_flush_draw_any_wrap_turn1': True if self.turned_nut_flush_draw_any_wrap_turn1 else False,
             'turned_nut_flush_draw_both_turns_different_suit_turn1': True if self.turned_nut_flush_draw_both_turns_different_suit_turn1 else False,
             'turned_nut_flush_draw_some_set_no_straight_compl_turn1': True if self.turned_nut_flush_draw_some_set_no_straight_compl_turn1 else False,
@@ -1756,7 +1782,7 @@ class AnalyseMyHandOnTurn:
             'turned_nut_flush_draw_top_set_straight_completed_turn2': True if self.turned_nut_flush_draw_top_set_straight_completed_turn2 else False
         }
 
-        if not any([hand for hand in what_I_hit_on_turn_for_logger_only]):
+        if not any([hand for hand in what_I_hit_on_turn_for_logger_only.values()]):
             print('I hit nothing on turn from main equity hand rating')
             logger.info('I hit nothing on turn from main equity hand rating')
         else:
@@ -1780,4 +1806,4 @@ class AnalyseMyHandOnTurn:
         print(f'rating for hand_ratings_turn2_draw is {max_hand_ratings_turn2_draw}')
         logger.info(f'rating for hand_ratings_turn2_draw is {max_hand_ratings_turn2_draw}')
 
-        return hand_ratings_turn1_made, hand_ratings_turn2_made, hand_ratings_turn1_draw, hand_ratings_turn2_draw
+        return max_hand_ratings_turn1_made, max_hand_ratings_turn2_made, max_hand_ratings_turn1_draw, max_hand_ratings_turn2_draw

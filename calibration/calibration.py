@@ -27,7 +27,7 @@ def generate_num_list_from_my_hand():
 	# Common cards used to fill num list
 	common_num_cards = {'A', 'K', 'Q', 'J', '10', '9', '8', '7', '6', '5', '4', '3', '2'}
 	num_list_detection = []
-	ss_of_my_hand = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/my_hand.png", region=(543, 123, 158, 39))
+	ss_of_my_hand = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/my_hand.png", region=(543,123, 158, 39))
 	ss_of_my_hand.show()
 
 	num_list_6_cards =  [(3, 0, 25, 80), (28, 0, 52, 80), (54, 0, 79, 80),
@@ -262,14 +262,97 @@ def detect_river_nums_and_suit():
 	print(f'river2_num looks like {river2_num}')
 
 
-# print(generate_num_list_from_my_hand())  # generated image of 6 cards in my hand and each individual card
+def read_white_text_on_image_my_button_bet_size(image_path, ss):
+	im = Image.open(image_path)
+
+	# verify it was Checked by scanning the button; if it is a blue background it means it is a check.
+	# crop the right side of the image so none of the white 'check' is in the picture, then detect blue colour
+	im = Image.open(image_path)
+	im.crop((120, 8, 200, 200))
+	ss = Image.open(image_path)
+	pixels = list(ss.getdata())
+	total_pixels = len(pixels)
+	num_of_blue_pixel = 0
+	for pixel in pixels:
+		R,G,B,C = pixel
+		if B > 110:
+			num_of_blue_pixel += 1
+	if num_of_blue_pixel >= 0.8*total_pixels:
+		# it was checked before me, so return 0 as bet size
+		return 0
+	else:
+		return 'green'
+
+
+def scan_call_button_to_see_bet_amount(pot_size):
+	"""
+	This function scans my 'call' button at the bottom of the screen, which shows the
+	largest bet amount that I need to call to continue the hand or it will show 'Check'.
+
+	(R)!!!
+	I had issues reading the number on my call button, so instead of reading I'll assume that opp bet the
+	pot if a 'Check' is not detected.
+	TO DO: if it was raised or three bet or more?
+	"""
+	# bet size or 'Check' on my button
+	ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/largest_bet_size_my_button.png", region=(897, 1607, 149, 41))
+	# ss.show()
+
+	image_path = f"{sys.path[0]}/photo_dump/largest_bet_size_my_button.png"
+	final_bet_amount = read_white_text_on_image_my_button_bet_size(image_path, ss)
+	if final_bet_amount == 'green':
+		return pot_size
+	else:
+		return final_bet_amount  # should be 0, as it is checked :)
+
+
+def detect_yellow_strip(image):
+	pixels = list(image.getdata())
+	yellow_count = 0
+	non_yellow_count = 0
+
+	for pixel in pixels:
+		r, g, b, c = pixel
+		if r >= (2*b) and g >= (2*b):  # this is a yellow strip!
+			yellow_count += 1
+		else:
+			non_yellow_count += 1
+	if yellow_count > non_yellow_count:
+		return True
+
+def is_it_my_turn_to_act():
+	"""
+	crop_rectangle tuple represents (LEFT, UPPER, RIGHT, LOWER).
+
+	Instead of scanning the bottom yellow bar, I scan the top yellow bar - there is one at the top where my hand is
+	that counts down exactly the same - it is easier to scan that.
+
+	You only want to scan the first part of the bar, because if you scan the whole thing there is an issue
+	since a big part of it will be black/grey as the timer runs down! And since we are using colour to
+	analyse it, it's best to scan the start of the bar which will stay yellow the longest.
+	"""
+	# Yellow strip just below my hand at top of screen
+	my_strip = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/my_top_yellow_strip.png", region=(535, 203, 10, 10))
+	my_strip.show()
+	my_strip = Image.open(f"{sys.path[0]}/photo_dump/my_top_yellow_strip.png", "r")
+	if detect_yellow_strip(my_strip):
+		return True
+	else:
+		return False
+
+
+
+
+print(generate_num_list_from_my_hand())  # generated image of 6 cards in my hand and each individual card
 #
 # print(get_stack_sizes())  # generates image of everyone's stack size
 #
 # print(detect_flop_nums_and_suit())  # generates image of the 3 cards on the flop
-
-# print(detect_turn_nums_and_suit())  # generates image of the turn card by itself
 #
+# print(detect_turn_nums_and_suit())  # generates image of the turn card by itself
+# #
 # print(detect_river_nums_and_suit())  # generates image of the river card by itself
 
+# print(is_it_my_turn_to_act())
 
+# print(scan_call_button_to_see_bet_amount(1.8))

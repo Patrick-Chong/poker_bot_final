@@ -113,19 +113,22 @@ class TestAnalyseMyHandOnRiver:
          Counter([12, 10, 6, 6, 3]), False, ('some_house', 'some_house')),  # some_house
         ([12, 12, 9, 9, 6, 3], ([[12, 'S'], [10, 'C'], [6, 'S'], [6, 'C'], [3, 'S']], [[12, 'S'], [10, 'C'], [6, 'S'], [6, 'C'], [3, 'S']]),
          Counter([12, 10, 6, 6, 3]), False, ('over_house', 'over_house')),  # over_house
+        ([12, 7, 5, 5, 4, 3], ([[11, 'C'], [10, 'S'], [5, 'C'], [2, 'S'], [2, 'C']], [[11, 'S'], [10, 'C'], [5, 'C'], [2, 'S'], [2, 'C']]),
+         Counter([11, 10, 5, 2, 2]), False, ('over_house', 'over_house')),  # over_house not detected while running bot
         ([11, 11, 9, 9, 6, 2], ([[12, 'S'], [10, 'C'], [6, 'S'], [6, 'C'], [3, 'S']], [[12, 'S'], [10, 'C'], [6, 'S'], [6, 'C'], [3, 'S']]),
          Counter([12, 10, 6, 6, 3]), False, ('trips', 'trips')),  # trips
+        # bot misdetected that I had some_house when I had nothing
+        ([14, 13, 10, 9, 4, 3], ([[7, 'S'], [7, 'C'], [6, 'S'], [5, 'C'], [4, 'S']], [[7, 'S'], [7, 'C'], [6, 'S'], [5, 'C'], [4, 'S']]),
+         Counter([7, 7, 6, 5, 4,]), True, (None, None)),  # some_house
     ])
     def test_did_i_river_quads_or_house_on_river(self, num_list, river, setting_count_of_each_nums_on_river, board_pair_top_card_river, expected):
-        river1 = [[12, 'S'], [12, 'C'], [6, 'S'], [6, 'C'], [3, 'S']]  # fillers - river1 and 2 don't matter for this test
-        river2 = [[12, 'S'], [12, 'C'], [6, 'S'], [6, 'C'], [3, 'S']]
+        river1 = river[0]
+        river2 = river[1]
         amhor = AnalyseMyHandOnRiver(num_list, suit_list, river1, river2)
         amhor.count_of_each_nums_on_river1 = setting_count_of_each_nums_on_river
         amhor.count_of_each_nums_on_river2 = setting_count_of_each_nums_on_river
         amhor.board_pair_top_card_river1 = board_pair_top_card_river
         amhor.board_pair_top_card_river2 = board_pair_top_card_river
-        amhor.river1 = river[0]
-        amhor.river2 = river[1]
         actual = amhor.did_i_river_quads_or_house_on_river()
         assert actual == expected
 

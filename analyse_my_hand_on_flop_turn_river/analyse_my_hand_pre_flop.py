@@ -110,6 +110,7 @@ class PreFlopHandCombinations:
         # my new pre_flop strategy
         self.four_high_cards_above_10_with_an_ace_f = self.four_high_cards_above_10_with_an_ace()
         self.double_suited_ace_or_king_with_one_ace_suited_f = self.double_suited_ace_or_king_with_one_ace_suited()
+        self.double_suited_kings_at_least_f = self.double_suited_kings_at_least()
         self.triple_suited_to_ace_jack_f = self.triple_suited_to_ace_jack()
         self.double_suited_both_J_high_at_least_f = self.double_suited_both_J_high_at_least()
         self.no_of_pair_above_10_f = self.no_of_pair_above_10()  # returns an integer
@@ -130,6 +131,7 @@ class PreFlopHandCombinations:
 
         # extra pre_flop hands helper functions
         self.four_running_cards_with_at_most_two_gaps_generator = self.four_running_cards_with_at_most_two_gaps()
+        self.three_running_cards_with_at_most_two_gaps_f = self.three_running_cards_with_at_most_two_gaps()
 
         # four card wrap with at most one gap
         self.four_card_wrap_with_at_most_one_gap_f = self.four_card_wrap_with_at_most_one_gap()
@@ -265,6 +267,25 @@ class PreFlopHandCombinations:
                 if self.suit_list.count(self.suit_list[0]) >= 2 and self.suit_list.count(self.suit_list[3]) >= 2:
                     return True
         return False
+
+    def double_suited_kings_at_least(self):
+        """Returns true if we have double suited kings at least, so if one suit is ace then of course that
+        qualifies"""
+        # covers case where we have double suited kings are least with potential ace suited
+        if self.double_suited_ace_or_king_with_one_ace_suited_f:
+            return True
+        # covers case where we have exactly double suited kings, which the above doesn't cover
+        if not self.num_list.count(13) >= 2:
+            return False
+        index_of_kings = [pos for pos,i in enumerate(self.num_list) if i == 13]
+        king_suits = [self.suit_list[pos] for pos in index_of_kings] if index_of_kings else []
+        king_suits_set = set(king_suits)
+        suited_kings_count = 0
+        for suit in king_suits_set:
+            if self.suit_list.count(suit) >= 2:
+                suited_kings_count += 1
+        return suited_kings_count >= 2
+
 
     def triple_suited_to_ace_jack(self):
         """
@@ -448,6 +469,18 @@ class PreFlopHandCombinations:
             if (num_list_dupes_removed[2] - num_list_dupes_removed[3]) + (num_list_dupes_removed[3] - num_list_dupes_removed[4]) + (num_list_dupes_removed[4] - num_list_dupes_removed[5]) <= 5:
                 if num_list_dupes_removed[5] >= 5:
                     return True
+        return False
+
+    def three_running_cards_with_at_most_two_gaps(self):
+        """SEE extra pre_flop_hands; double suited kings with lower running cards"""
+        set_num_list = set(self.num_list)
+        num_list_dupes_removed = sorted(set_num_list, reverse=True)
+
+        if len(num_list_dupes_removed) < 3:
+            return False
+        for i in range(len(num_list_dupes_removed)-2):
+            if (num_list_dupes_removed[i] - num_list_dupes_removed[i+1]) + (num_list_dupes_removed[i+1] - num_list_dupes_removed[i+2]) <= 2:
+                return True
         return False
 
     def running_cards_with_pairs(self):
@@ -869,6 +902,12 @@ class ShouldWePlayThisPreFlopHand(PreFlopHandCombinations):
         # eg AK 10 7 5 4 or AK 10 6 5 4
         if self.double_suited_ace_or_king_with_one_ace_suited_f and self.is_three_card_wrap_in_my_hand:
             print('extra_pre_flop_hand qualified: double suited AK + three card wrap in my hand')
+            extra_pre_flop_hand_to_play = True
+
+        # KK double suited with three lower running cards with a max gap of 2 between three cards.
+        if self.double_suited_kings_at_least_f and self.three_running_cards_with_at_most_two_gaps_f:
+            print('extra_pre_flop_hand qualified: double suited kings with lower running cards')
+            extra_pre_flop_hand_to_play = True
 
         return extra_pre_flop_hand_to_play
 

@@ -62,12 +62,13 @@ class PotSizeAndActionBehindMe:
 
 	def scan_call_button_to_see_bet_amount(self, pot_size):
 		"""
-		This function simply scans my 'call' button at the bottom of the screen, which shows the
+		This function scans my 'call' button at the bottom of the screen, which shows the
 		largest bet amount that I need to call to continue the hand or it will show 'Check'.
 
 		(R)!!!
 		I had issues reading the number on my call button, so instead of reading I'll assume that opp bet the
 		pot if a 'Check' is not detected.
+		TO DO: if it was raised or three bet or more?
 		"""
 		# bet size or 'Check' on my button
 		ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/largest_bet_size_my_button.png", region=(897, 1607, 149, 41))
@@ -97,26 +98,6 @@ class PotSizeAndActionBehindMe:
 			# I REMOVED LOGIC BELOW- COMPARE IT TO MY STACK, BECAUSE THAT'S THE ONLY STACK I WILL BE DETECTING!
 
 		return float(total_bet_amount_under_pot)
-
-	def how_much_can_i_raise_to(self, guy_to_right_bet_size, pot_size):
-		"""
-		This function scans the number below the pot amount - this number represents what the total pot is at
-		the moment - including all of the bets before me. Whereas the top number represents the pot before any
-		betting in the current round.
-
-		This function will scan this bottom number.
-		It then determines what amount I can raise to if I wanted to raise, by doing the following calculation:
-		1) amount_i_can_raise_to = Amount on my button x 3 + (the total pot amount including current bets - amount on my button button) ;
-		2) if Amount on my button = 'Check', then I can just bet the pot of course.
-
-		crop_rectangle tuple represents (LEFT, UPPER, RIGHT, LOWER).
-		"""
-		total_bet_amount = self.total_bet_amount_under_pot_f
-
-		if not guy_to_right_bet_size:
-			return pot_size
-		else:
-			return guy_to_right_bet_size*3 + (total_bet_amount - guy_to_right_bet_size)
 
 
 def read_white_text_on_image_my_button_bet_size(image_path, ss):
