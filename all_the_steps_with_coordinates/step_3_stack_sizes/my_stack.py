@@ -12,7 +12,7 @@ logging.basicConfig(filename='test2.txt',
 logger = logging.getLogger('something1')
 
 
-def get_stack_sizes(my_position, fold_tracker):
+def get_stack_sizes(my_position, fold_tracker, pot_size):
 	"""
 	crop_rectangle tuple represents (LEFT, UPPER, RIGHT, LOWER).
 	"""
@@ -88,7 +88,11 @@ def get_stack_sizes(my_position, fold_tracker):
 					temp_stack = stack_tracker[pos]
 					break
 			stack_tracker[key] = temp_stack
-	return stack_tracker
+
+	# Calculate my SPR
+	my_SPR = stack_tracker[my_position] / pot_size
+
+	return stack_tracker, my_SPR
 
 
 # Note that when running this script in isolation the below will set every stack that cannot be detected (i.e. an empty seat) it will set it to

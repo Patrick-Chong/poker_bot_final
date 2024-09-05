@@ -2,15 +2,19 @@ import pyautogui
 import time
 
 
-def click_fold_call_bet(action, check_raise_spr_conditions=False, check_raise_hand_condition=False,
-						fold_tracker=None, guy_to_right_bet_size=0):
+def click_fold_call_bet(action, check_raise_hand_condition=False, check_raise_spr_conditions=False, guy_to_right_bet_size=0):
     """
-	'action' argument will be one of three input strings: 'CALL', "FOLD", 'BET'.
-	Note that Call/check and bet/raise are the same button, so just use the same name.
-	This function will click on whatever 'action' tells us to click on.
+    'action' argument will be one of three input strings: 'CALL', "FOLD", 'BET'.
+    Note that Call/check and bet/raise are the same button, so just use the same name.
+    This function will click on whatever 'action' tells us to click on.
 
-	If check_raise flag is True.
-	"""
+    If check_raise flag is True.
+    """
+    if action == 'BET' and check_raise_hand_condition and check_raise_spr_conditions and not guy_to_right_bet_size:
+        action = 'CALL'
+    if action == 'BET' and guy_to_right_bet_size and check_raise_hand_condition and check_raise_spr_conditions:
+        # this is if I check and someone bets, then I raise, which is the check-raise plan!
+        action = 'BET'
 
     if action == 'FOLD':
         pyautogui.moveTo(320, 815)

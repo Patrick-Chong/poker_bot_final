@@ -110,7 +110,9 @@ class PreFlopHandCombinations:
         # my new pre_flop strategy
         self.four_high_cards_above_10_with_an_ace_f = self.four_high_cards_above_10_with_an_ace()
         self.double_suited_ace_or_king_with_one_ace_suited_f = self.double_suited_ace_or_king_with_one_ace_suited()
-        self.double_suited_kings_at_least_f = self.double_suited_kings_at_least()
+        self.pair_of_kings_suited_generator = self.pair_of_kings_suited()
+        self.single_suited_pair_of_kings = self.pair_of_kings_suited_generator[0]
+        self.double_suited_pair_of_kings = self.pair_of_kings_suited_generator[1]
         self.triple_suited_to_ace_jack_f = self.triple_suited_to_ace_jack()
         self.double_suited_both_J_high_at_least_f = self.double_suited_both_J_high_at_least()
         self.no_of_pair_above_10_f = self.no_of_pair_above_10()  # returns an integer
@@ -130,7 +132,7 @@ class PreFlopHandCombinations:
         self.five_running_cards_one_gap_one_pair = self.running_cards_with_pairs_generator[2]
 
         # extra pre_flop hands helper functions
-        self.four_running_cards_with_at_most_two_gaps_generator = self.four_running_cards_with_at_most_two_gaps()
+        self.four_running_cards_with_at_most_one_gap = self.four_running_cards_with_at_most_one_gap_generator()
         self.three_running_cards_with_at_most_two_gaps_f = self.three_running_cards_with_at_most_two_gaps()
 
         # four card wrap with at most one gap
@@ -138,7 +140,7 @@ class PreFlopHandCombinations:
         self.four_card_wrap_with_at_most_one_gap_with_pair_double_suited_f = self.four_card_wrap_with_at_most_one_gap_with_pair_double_suited()
 
         # 6 cards connected
-        self.six_cards_connected_generator = self.six_cards_connected()
+        self.six_cards_connected = self.six_cards_connected_generator()
 
         # three card wrap plus pair
         self.three_card_wrap_plus_pair_generator = self.three_card_wrap_and_three_card_wrap_plus_pair()
@@ -268,12 +270,9 @@ class PreFlopHandCombinations:
                     return True
         return False
 
-    def double_suited_kings_at_least(self):
+    def pair_of_kings_suited(self):
         """Returns true if we have double suited kings at least, so if one suit is ace then of course that
         qualifies"""
-        # covers case where we have double suited kings are least with potential ace suited
-        if self.double_suited_ace_or_king_with_one_ace_suited_f:
-            return True
         # covers case where we have exactly double suited kings, which the above doesn't cover
         if not self.num_list.count(13) >= 2:
             return False
@@ -284,7 +283,11 @@ class PreFlopHandCombinations:
         for suit in king_suits_set:
             if self.suit_list.count(suit) >= 2:
                 suited_kings_count += 1
-        return suited_kings_count >= 2
+
+        single_suited_pair_of_kings = True if suited_kings_count >= 1 else False
+        double_suited_pair_of_kings = True if suited_kings_count >= 2 else False
+
+        return single_suited_pair_of_kings, double_suited_pair_of_kings
 
 
     def triple_suited_to_ace_jack(self):
@@ -448,25 +451,25 @@ class PreFlopHandCombinations:
 
         return number_of_pairs_in_my_hand
 
-    def four_running_cards_with_at_most_two_gaps(self):
+    def four_running_cards_with_at_most_one_gap_generator(self):
         """
-        Will return True if we have 4 running cards in our hand with at most two gaps between them.
-        Two gaps between any four cards is the equivalent of saying the total difference between the 4 cards is no more than 5.
-        Only playing when the lowest card is at least  a 5.
+        Will return True if we have 4 running cards in our hand with at most one gap between them.
+
+        I'll also add the condition that lowest card is a 5.
         """
         set_num_list = set(self.num_list)
         num_list_dupes_removed = sorted(set_num_list, reverse=True)
 
         if len(num_list_dupes_removed) >= 4:
-            if (num_list_dupes_removed[0] - num_list_dupes_removed[1]) + (num_list_dupes_removed[1] - num_list_dupes_removed[2]) + (num_list_dupes_removed[2] - num_list_dupes_removed[3]) <= 5:
+            if (num_list_dupes_removed[0] - num_list_dupes_removed[1]) + (num_list_dupes_removed[1] - num_list_dupes_removed[2]) + (num_list_dupes_removed[2] - num_list_dupes_removed[3]) <= 4:
                 if num_list_dupes_removed[3] >= 5:
                     return True
         if len(num_list_dupes_removed) >= 5:
-            if (num_list_dupes_removed[1] - num_list_dupes_removed[2]) + (num_list_dupes_removed[2] - num_list_dupes_removed[3]) + (num_list_dupes_removed[3] - num_list_dupes_removed[4]) <= 5:
+            if (num_list_dupes_removed[1] - num_list_dupes_removed[2]) + (num_list_dupes_removed[2] - num_list_dupes_removed[3]) + (num_list_dupes_removed[3] - num_list_dupes_removed[4]) <= 4:
                 if num_list_dupes_removed[4] >= 5:
                     return True
         if len(num_list_dupes_removed) >= 6:
-            if (num_list_dupes_removed[2] - num_list_dupes_removed[3]) + (num_list_dupes_removed[3] - num_list_dupes_removed[4]) + (num_list_dupes_removed[4] - num_list_dupes_removed[5]) <= 5:
+            if (num_list_dupes_removed[2] - num_list_dupes_removed[3]) + (num_list_dupes_removed[3] - num_list_dupes_removed[4]) + (num_list_dupes_removed[4] - num_list_dupes_removed[5]) <= 4:
                 if num_list_dupes_removed[5] >= 5:
                     return True
         return False
@@ -553,7 +556,7 @@ class PreFlopHandCombinations:
 
         return three_running_cards_no_gap_two_pair, four_running_cards_no_gap_one_pair, five_running_cards_one_gap_one_pair
 
-    def six_cards_connected(self):
+    def six_cards_connected_generator(self):
         """
         Important to defined what we mean by 6 cards connected.
         Also, important to keep in mind that I wnt to be able to hit the nuts with these cards.
@@ -573,18 +576,20 @@ class PreFlopHandCombinations:
 
         Formalise: ONLY PLAY WHEN 6 CARDS are connected somehow
         With the emphasis put on running and paired, because lower cards flushes are NOT AS valuable.
-        The idea here of being nutted is that if both board are around these 6 cards, I can go ham...
+        THE MAIN IDEA: is that if both board are around these 6 cards, I can go ham...
         I remember at the casino once I played a hand like this 6 cards connected close to each other
         and the flop was all around my hand and I'm pretty sure my opp was dead on the flop.
 
-        1) Running 4 card running without gap + paired or 5 running card one gap + paired.
+        Running 4 card running without gap + paired or 5 running card one gap + paired.
            Running 3 cards without gap double paired. (see screenshot 74 strong hand)
+
         """
         if self.three_running_cards_no_gap_two_pair or self.four_running_cards_no_gap_one_pair or self.five_running_cards_one_gap_one_pair:
             return True
         if self.four_card_wrap_with_at_most_one_gap_with_pair_double_suited_f:
             # e.g. KKQJ93 double suited to K and Q
             return True
+
         return False
 
     def high_pair_at_least_Q(self):
@@ -856,57 +861,77 @@ class ShouldWePlayThisPreFlopHand(PreFlopHandCombinations):
 
     def extra_pre_flop_hands_to_play(self):
         """
+        1) Pair of kings, double suited with one suited to king + Four running cards to king with one gap
+
+        2) four running cards, triple suited lowest card is 8
+
+        3) Double suited AK with lower cards all running
+
+        4) KK double suited with three lower running cards with a max gap of 2 between three cards.
+
+        5) Suited ace with one high pair Q+
+
+        6) Suited ace with two pair above 10
+
+        8) Suited ace + pair + 3 card wrap that involves the pair (i.e. wrap plus pair!)
+
         These are hands I saw other pro's play like Vidi.
-        1) AK Double suited with 4 medium running cards like 6 7 8 9, I think I'll make 5 the smallest card I'll play,
+        x) AK Double suited with 4 medium running cards like 6 7 8 9, I think I'll make 5 the smallest card I'll play,
         ie 8 7 6 5 will be the smallest running 4 running combo I'll play.
         And I'll play it if it has at most 2 gaps between the running cards.
         (reference - see strong hands screenshots number 73)
 
-        N.B. Anything nutted you should play, some more passively than others before you see the flop.
+
         """
-        # Double suited AK with lower cards all running
+        # 1) Pair of kings, double suited with one suited to king + Four running cards to king with one gap
+        if self.single_suited_pair_of_kings and self.double_suited_f and self.four_running_cards_with_at_most_one_gap:
+            print('extra_pre_flop_hand qualified: Scenario 1 Pair of kings, double suited with one suited to king + Four running cards to king with one gap')
+            return True
+
+        # 2) four running cards, triple suited lowest card is 8
+        if self.four_running_cards_with_at_most_one_gap and self.triple_suited_f:
+            print('extra_pre_flop_hand qualified: Scenario 2 four running cards, triple suited lowest card is 8')
+            return True
+
+        # 3) Double suited AK with lower cards all running
         extra_pre_flop_hand_to_play = False
-        if self.double_suited_ace_or_king_with_one_ace_suited_f and self.four_running_cards_with_at_most_two_gaps_generator:
-            print('extra_pre_flop_hand qualified: double suitedAK + 4 running cards in my hand')
+        if self.double_suited_ace_or_king_with_one_ace_suited_f and self.four_running_cards_with_at_most_one_gap:
+            print('extra_pre_flop_hand qualified: Scenario 3) double suitedAK + 4 running cards in my hand')
             extra_pre_flop_hand_to_play = True
 
-        # All 6 cards connected
-        if self.six_cards_connected_generator:
-            print('extra_pre_flop_hand qualified: 6 running cards in my hand')
+        # 4) KK double suited with three lower running cards with a max gap of 2 between three cards.
+        if self.double_suited_pair_of_kings and self.three_running_cards_with_at_most_two_gaps_f:
+            print('extra_pre_flop_hand qualified: Scenario 4) double suited kings with lower running cards')
             extra_pre_flop_hand_to_play = True
 
-        # Suited ace with two pair above 10
-        if self.single_suited_ace_f and self.two_pair_at_least_10_f:
-            print('extra_pre_flop_hand qualified: suited ace + two pair at least 10 high in my hand')
-            extra_pre_flop_hand_to_play = True
-
-        # Suited ace with one high pair Q+
+        # 5) # Suited ace with one high pair Q+
         if self.single_suited_ace_f and self.high_pair_at_least_Q_f:
-            print('extra_pre_flop_hand qualified: suited ace + one high pair Q high at least in my hand')
+            print('extra_pre_flop_hand qualified: Scenario 5) suited ace + one high pair Q high at least in my hand')
             extra_pre_flop_hand_to_play = True
 
+        # 6) Suited ace with two pair above 10
+        if self.single_suited_ace_f and self.two_pair_at_least_10_f:
+            print('extra_pre_flop_hand qualified: Scenario 6) suited ace + two pair at least 10 high in my hand')
+            extra_pre_flop_hand_to_play = True
+
+        # 8) 
         # Suited ace + pair + 3 card wrap that involves the pair (i.e. wrap plus pair!)
         # e.g. A 10 10 9 7 2; flop 8 6 2 and 10 7 5
         # There is something stronger about having the pair in the wrap, than say having Q Q 10 9 7
         # Because more of the cards are taken! So the opp cannot have much of it, or if he does it's not as strong! at least on one of the boards
         if self.single_suited_ace_f and self.is_three_card_wrap_plus_pair_in_my_hand:
-            print('extra_pre_flop_hand qualified: suited ace + three card wrap plus pair in my hand')
+            print('extra_pre_flop_hand qualified: Scenario 8) suited ace + three card wrap plus pair in my hand')
             extra_pre_flop_hand_to_play = True
 
-        if self.single_suited_ace_f and self.four_card_wrap_with_at_most_one_gap_f:
-            # e.g A97654
-            print('extra_pre_flop_hand qualified: suited ace + four_card_wrap_with_at_most_one_gap')
+        # All 6 cards connected
+        if self.six_cards_connected:
+            print('extra_pre_flop_hand qualified: 6 running cards in my hand')
             extra_pre_flop_hand_to_play = True
 
         # AK suited with smaller cards that make a wrap with no more than one gap
         # eg AK 10 7 5 4 or AK 10 6 5 4
-        if self.double_suited_ace_or_king_with_one_ace_suited_f and self.is_three_card_wrap_in_my_hand:
+        if self.double_suited_ace_or_king_with_one_ace_suited_f and self.four_running_cards_with_at_most_one_gap:
             print('extra_pre_flop_hand qualified: double suited AK + three card wrap in my hand')
-            extra_pre_flop_hand_to_play = True
-
-        # KK double suited with three lower running cards with a max gap of 2 between three cards.
-        if self.double_suited_kings_at_least_f and self.three_running_cards_with_at_most_two_gaps_f:
-            print('extra_pre_flop_hand qualified: double suited kings with lower running cards')
             extra_pre_flop_hand_to_play = True
 
         return extra_pre_flop_hand_to_play
@@ -1070,15 +1095,18 @@ class RunPreFlop(PreFlopHandCombinations):
         pre_flop_action = self.action_pre_flop(limped_or_3_bet_to_me_pre_flop, does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play)
         extra_information = dict()
         extra_information['opp_bet_pre_flop'] = False
-        extra_information['opp_bet_pre_flop'] = False
+        extra_information['opp_three_bet_pre_flop'] = False
         extra_information['i_bet_pre_flop'] = False
 
         # Record the action pre_flop in extra_information
         if pre_flop_action == 'BET':
             extra_information['i_bet_pre_flop'] = True
+
         if pre_flop_action == 'CALL':
-            if limped_or_3_bet_to_me_pre_flop in ('bet', 'three_bet', 'four_bet'):
+            if limped_or_3_bet_to_me_pre_flop == 'bet':
                 extra_information['opp_bet_pre_flop'] = True
+            elif limped_or_3_bet_to_me_pre_flop in ('three_bet', 'four_bet'):
+                extra_information['opp_three_bet_pre_flop'] = True
             else:  # limped_or_3_bet_to_me_pre_flop == limped
                 extra_information['limped_pre_flop'] = True
 

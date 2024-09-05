@@ -21,7 +21,7 @@ class AnalyseTurnDecision:
         self.suit_list = suit_list
         self.big_blind = big_blind
 
-    def first_bettor_on_turn(self, hand_rating_on_turn1, hand_rating_on_turn2):
+    def first_bettor_on_turn(self, hand_rating_on_turn1_made, hand_rating_on_turn2_made):
         """
         This function will cover the case where it is ***checked on the flop*** and I have something decent on one
         board and not much/nothing on the other board.
@@ -33,12 +33,12 @@ class AnalyseTurnDecision:
         X2 - twice this scenario was hit.
 
         """
-        print(f'hand_rating_on_turn1_made inside first_bettor_on_turn function looks like: {hand_rating_on_turn1}')
-        print(f'hand_rating_on_turn2_made inside first_bettor_on_turn function looks like: {hand_rating_on_turn2}')
-        return hand_rating_on_turn1 >= 6 or hand_rating_on_turn2 >= 6
+        print(f'hand_rating_on_turn1_made inside first_bettor_on_turn function looks like: {hand_rating_on_turn1_made}')
+        print(f'hand_rating_on_turn2_made inside first_bettor_on_turn function looks like: {hand_rating_on_turn2_made}')
+        return hand_rating_on_turn1_made >= 6 or hand_rating_on_turn2_made >= 6
 
-    def both_turn_combination_rating_check(self, hand_rating_on_turn1, hand_rating_on_turn2, hand_rating_on_turn1_draw,
-                                           hand_rating_on_turn2_draw, AMHOF, AMHOT, turn1, turn2, extra_information):
+    def both_turn_combination_rating_check(self, hand_rating_on_turn1_made, hand_rating_on_turn2_made, hand_rating_on_turn1_draw,
+                                           hand_rating_on_turn2_draw, AMHOF, AMHOT, turn1, turn2, extra_information, my_SPR):
         """
         #1.
         If I have AKQJ10 straight on turn (no board pair or flush completed), and two pair on other board
@@ -58,7 +58,9 @@ class AnalyseTurnDecision:
         (HAVEN'T ADDED 6 YET)
         # 6.5 or if I hit a house on the turn, and was checked on flop, and no house on flop
 
+        #7. I have nut straight one board, and any set on other board (regardless if something is completed)
 
+        #8. if SPR is less than 4 and I hit nut house on turn, OR I have aggressor on flop and had nut house then and have nut house now, then BET
 
 
         TO BE ADDED - ALL OF THE BELOW 4 SCENARIOS
@@ -127,45 +129,53 @@ class AnalyseTurnDecision:
         if not AMHOF.is_board_paired_on_flop2 and (AMHOT.turned_nut_house_with_overhouse_avail_turn2 or AMHOT.turned_second_nut_house_turn2) and extra_information['checked_on_flop']:
             return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw
 
-        return 0, 0, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw
+        # 7.
+        if AMHOT.turned_nut_straight_turn1 and (AMHOT.turned_some_set_with_something_completed_turn2 or AMHOT.turned_some_set_with_something_completed_turn2):
+            return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw
+        if AMHOT.turned_nut_straight_turn2 and (AMHOT.turned_some_set_with_something_completed_turn1 or AMHOT.turned_some_set_with_something_completed_turn1):
+            return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw
+
+        # 8. if SPR is less than 4 and I hit nut house on turn, OR I have aggressor on flop and had nut house then and have nut house now, then BET
+        if my_SPR <= 4:
+            if AMHOT.turned_nut_house_turn1 and not AMHOF.nut_house_on_flop1:
+                return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw  # should we get it in?
+            if AMHOT.turned_nut_house_turn2 and not AMHOF.nut_house_on_flop2:
+                return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw  # should we get it in?
+            if AMHOT.turned_nut_house_turn1 and AMHOF.nut_house_on_flop1 and (extra_information['i_bet_on_flop'] or extra_information['checked_on_flop']):
+                return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw  # should we get it in?
+            if AMHOT.turned_nut_house_turn2 and AMHOF.nut_house_on_flop2 and (extra_information['i_bet_on_flop'] or extra_information['checked_on_flop']):
+                return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw  # should we get it in?
+
+        return hand_rating_on_turn1_made, hand_rating_on_turn2_made, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw
 
     def analyse_action_on_turn(self, hand_rating_on_turn1_made, hand_rating_on_turn2_made, hand_rating_on_turn1_draw,
-                               hand_rating_on_turn2_draw, extra_information, AMHOF, AMHOT, turn1, turn2):
+                               hand_rating_on_turn2_draw, extra_information, AMHOF, AMHOT, turn1, turn2, my_SPR):
 
         first_bettor = self.first_bettor_on_turn(hand_rating_on_turn1_made, hand_rating_on_turn2_made)
 
         # both_hands_turn...
         hand_rating_on_turn1_made, hand_rating_on_turn2_made, hand_rating_on_turn1_draw, hand_rating_on_turn1_draw2 = self.both_turn_combination_rating_check(
-            hand_rating_on_turn1_made, hand_rating_on_turn2_made, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw, AMHOF, AMHOT, turn1, turn2, extra_information)
-
+            hand_rating_on_turn1_made, hand_rating_on_turn2_made, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw, AMHOF, AMHOT, turn1, turn2, extra_information, my_SPR)
 
         # BET/get in RATINGS
         if hand_rating_on_turn1_made == 7 or hand_rating_on_turn2_made == 7:
-            return 'BET', first_bettor
+            return 'BET', first_bettor, False
         if (hand_rating_on_turn1_made == 6.75 and (hand_rating_on_turn2_made >= 6.75 or hand_rating_on_turn2_draw >= 6.75)) or \
                 (hand_rating_on_turn2_made == 6.75 and (hand_rating_on_turn1_made >= 6.75 or hand_rating_on_turn1_draw >= 6.75)):
-            return 'BET', first_bettor
+            return 'BET', first_bettor, False
 
         # BET if not BET or CALL a bet, (call a thee-bet?- only one card to come)
         if hand_rating_on_turn1_made >= 6:
             if hand_rating_on_turn2_made >= 6 or hand_rating_on_turn2_draw >= 6:
-                return 'BET', first_bettor
+                return 'BET', first_bettor, False
         if hand_rating_on_turn2_made >= 6:
             if hand_rating_on_turn1_made >= 6 or hand_rating_on_turn1_draw >= 6:
-                return 'BET', first_bettor
-
-        # # NEED TO ATT IF IT IS THREE-BET SOMEWHERE HERE.
-        # # ALSO NEED TO SEE HOW DEEP OR NOT DEEP WE ARE - I.E. SPR
-        # # TO DO: LOOK AT NEW RATINGS AND SEE IF THIS PLAY MAKES SENSE HERE.
-        # if hand_rating_on_turn1 == 6.75 or hand_rating_on_turn2 == 6.75:
-        #     # add here if three-bet and we are deep then potentially fold.
-        #     if self.guy_to_right_bet_size:
-        #         return 'CALL', first_bettor
+                return 'BET', first_bettor, False
 
         if not self.guy_to_right_bet_size:
-            return 'CALL', first_bettor
+            return 'CALL', first_bettor, False
         else:
-            return 'FOLD', first_bettor
+            return 'FOLD', first_bettor, False
 
 
 class AnalyseMyHandOnTurn:
@@ -1666,7 +1676,8 @@ class AnalyseMyHandOnTurn:
                                                   self.turned_nut_flush_turn1,
                                                   self.turned_straight_flush_on_turn1]) else False
         hand_ratings_turn1_made[6.75] = True if any([self.turned_top_set_no_made_straight_or_flush_turn1,
-                                                     self.turned_nut_straight_turn1]) else False
+                                                     self.turned_nut_straight_turn1,
+                                                     self.turned_nut_house_turn1]) else False
         hand_ratings_turn1_made[6] = True if any([self.turned_nut_house_with_overhouse_avail_turn1,
                                                   self.turned_some_set_no_made_straight_or_flush_turn1,
                                                   self.turned_underhouse_turn1,
@@ -1684,7 +1695,8 @@ class AnalyseMyHandOnTurn:
                                                   self.turned_nut_flush_turn2,
                                                   self.turned_straight_flush_on_turn2]) else False
         hand_ratings_turn2_made[6.75] = True if any([self.turned_top_set_no_made_straight_or_flush_turn2,
-                                                     self.turned_nut_straight_turn2]) else False
+                                                     self.turned_nut_straight_turn2,
+                                                     self.turned_nut_house_turn2]) else False
         hand_ratings_turn2_made[6] = True if any([self.turned_nut_house_with_overhouse_avail_turn2,
                                                   self.turned_some_set_no_made_straight_or_flush_turn2,
                                                   self.turned_underhouse_turn2,
@@ -1731,6 +1743,7 @@ class AnalyseMyHandOnTurn:
             'turned_straight_flush_on_turn1': True if self.turned_straight_flush_on_turn1 else False,
             'turned_top_set_no_made_straight_or_flush_turn1': True if self.turned_top_set_no_made_straight_or_flush_turn1 else False,
             'turned_nut_straight_turn1': True if self.turned_nut_straight_turn1 else False,
+            'turned_nut_house_turn1': True if self.turned_nut_house_turn1 else False,
             'turned_nut_house_with_overhouse_avail_turn1': True if self.turned_nut_house_with_overhouse_avail_turn1 else False,
             'turned_some_set_no_made_straight_or_flush_turn1': True if self.turned_some_set_no_made_straight_or_flush_turn1 else False,
             'turned_underhouse_turn1': True if self.turned_underhouse_turn1 else False,
@@ -1748,6 +1761,7 @@ class AnalyseMyHandOnTurn:
             'turned_straight_flush_on_turn2': True if self.turned_straight_flush_on_turn2 else False,
             'turned_top_set_no_made_straight_or_flush_turn2': True if self.turned_top_set_no_made_straight_or_flush_turn2 else False,
             'turned_nut_straight_turn2': True if self.turned_nut_straight_turn2 else False,
+            'turned_nut_house_turn2': True if self.turned_nut_house_turn2 else False,
             'turned_nut_house_with_overhouse_avail_turn2': True if self.turned_nut_house_with_overhouse_avail_turn2 else False,
             'turned_some_set_no_made_straight_or_flush_turn2': True if self.turned_some_set_no_made_straight_or_flush_turn2 else False,
             'turned_underhouse_turn2': True if self.turned_underhouse_turn2 else False,

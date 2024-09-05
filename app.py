@@ -44,15 +44,13 @@ def calculate_no_players_to_act(fold_tracker, my_position):
     return players_to_act_ahead_of_me
 
 
-def are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me):
+def are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me, pot_size, my_SPR, stack_tracker, guy_to_right_bet_size):
     """
-    Check raise conditions are met if the SPR of those ahead of my is >= 15.
-    And that there is at least one player ahead of me to act.
-
-    Later on consider changing if there are at least two players ahead of me.
-    It is a balance, because if you go for check raise you risk it checking through.
+    Check raise conditions are met if players ahead of me and my_SPR is between 4 and 40, look in my notes for calculation.
     """
     if not no_players_to_act_ahead_of_me:
+        return False
+    if guy_to_right_bet_size:
         return False
     pos_of_players_ahead_of_me = []
     pos_of_players_ahead_of_me_not_folded = []
@@ -62,11 +60,25 @@ def are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me):
         if not fold_tracker[pos]:
             pos_of_players_ahead_of_me_not_folded.append(pos)
 
-    # Need to check the SPR of those ahead of me to act.
-    # BUT ISSUE is that I stopped looking at stacks.
+    if 4 < my_SPR < 40:
+        return True
 
     return False
 
+
+def check_first_bettor_conditions(no_players_to_act_ahead_of_me, fold_tracker):
+    """Returns True if first_bettor conditions are met, they are:
+    - I am last or second last to act.
+    - There is a max of 4 players in the pot"""
+    if no_players_to_act_ahead_of_me > 1:
+        return False
+    no_players_in_pot = 0
+    for opp in fold_tracker:
+        if not fold_tracker[opp]:
+            no_players_in_pot += 1
+    if no_players_in_pot > 4:
+        return False
+    return True
 
 
 def go_to_the_right_street(action, street_we_are_on, extra_information, my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
@@ -128,16 +140,16 @@ def run_this_on_the_flop_app_dot_py(extra_information, my_hand_rating_made_on_bo
 
     PSABM = PotSizeAndActionBehindMe(my_position)
     pot_size = PSABM.pot_size()
+    total_pot_including_bets = PSABM.total_bet_amount_under_pot()
     guy_to_right_bet_size = PSABM.scan_call_button_to_see_bet_amount(pot_size)
     print(f'guy to right bet size ON THE FLOP is: {guy_to_right_bet_size}')
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
-    stack_sizes = get_stack_sizes(my_position, fold_tracker)
-    print(f'stack sizes looks like: {stack_sizes}')
+    stack_tracker, my_SPR = get_stack_sizes(my_position, fold_tracker, pot_size)
+    print(f'stack_tracker looks like: {stack_tracker}')
     no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position)
-    check_raise_spr_conditions = are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me)
     exploit_on_flop = possible_exploit_on_flop(fold_tracker, my_position, guy_to_right_bet_size, is_board_exploitable, AMHOF,
                                                flop1, flop2, num_list, suit_list, no_players_to_act_ahead_of_me, extra_information)
-
+    first_bettor_conditions_met = check_first_bettor_conditions(no_players_to_act_ahead_of_me, fold_tracker)
     AFD = AnalyseFlopDecision(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind)
 
     action_on_flop, first_bettor, check_raise_hand_condition = AFD.analyse_action_on_flop(my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
@@ -159,7 +171,7 @@ def run_this_on_the_flop_app_dot_py(extra_information, my_hand_rating_made_on_bo
             logger.info('Exploit says to BET but pot size too large so will not')
             action_on_flop = 'CALL'
     # FIRST BETTOR
-    if action_on_flop == 'CALL' and not guy_to_right_bet_size and first_bettor:
+    if action_on_flop == 'CALL' and not guy_to_right_bet_size and first_bettor and first_bettor_conditions_met:
         if guy_to_right_bet_size <= 7:
             print('BETTING because first_bettor says so')
             logger.info('BETTING because first_bettor says so')
@@ -169,7 +181,10 @@ def run_this_on_the_flop_app_dot_py(extra_information, my_hand_rating_made_on_bo
             logger.info('First_bettor says to bet but the pot size too large so will not')
             action_on_flop = 'CALL'
 
-    click_fold_call_bet(action_on_flop, check_raise_spr_conditions, check_raise_hand_condition, fold_tracker, guy_to_right_bet_size)
+    # Add check raise check here
+    check_raise_spr_conditions = are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me, pot_size, my_SPR, stack_tracker, guy_to_right_bet_size)
+
+    click_fold_call_bet(action_on_flop, check_raise_hand_condition, check_raise_spr_conditions)
     extra_information['my_on_flop_action'] = action_on_flop
 
     extra_information['i_bet_on_flop'] = True if action_on_flop == 'BET' else False
@@ -189,7 +204,8 @@ def run_this_on_the_turn_app_dot_py(extra_information, my_hand_rating_on_turn1, 
     logger.info(f'pot_size on_turn is: {pot_size}')
     logger.info(f'guy_to_right_bet_size on_turn is: {guy_to_right_bet_size}')
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
-    stack_tacker = get_stack_sizes(my_position, fold_tracker)
+    stack_tracker, my_SPR = get_stack_sizes(my_position, fold_tracker, pot_size)
+
     no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position)
     exploit_on_turn = possible_exploit_on_turn(fold_tracker, my_position, guy_to_right_bet_size,
                                                extra_information, AMHOF, AMHOT, turn1, turn2,
@@ -197,20 +213,24 @@ def run_this_on_the_turn_app_dot_py(extra_information, my_hand_rating_on_turn1, 
 
     ATD = AnalyseTurnDecision(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind)
 
-    action_on_turn, first_bettor = ATD.analyse_action_on_turn(my_hand_rating_on_turn1, my_hand_rating_on_turn2,
+    action_on_turn, first_bettor, check_raise_hand_condition = ATD.analyse_action_on_turn(my_hand_rating_on_turn1, my_hand_rating_on_turn2,
                                                               my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
-                                                              extra_information, AMHOF, AMHOT, turn1, turn2)
+                                                              extra_information, AMHOF, AMHOT, turn1, turn2, my_SPR)
     if action_on_turn == 'CALL' and not guy_to_right_bet_size:
         if exploit_on_turn:
             print('BETTING because exploit_on_turn says so')
             logger.info('BETTING because exploit_on_turn says so')
             action_on_turn = 'BET'
         elif first_bettor and (extra_information.get('checked_on_flop') or extra_information.get('i_bet_on_flop')):
-            print('BETTING because first_bettor on turn says so')
-            logger.info('BETTING because first_bettor on turn says so')
-            action_on_turn = 'BET'
+            if pot_size <= 8:
+                print('BETTING because first_bettor on turn says so')
+                logger.info('BETTING because first_bettor on turn says so')
+                action_on_turn = 'BET'
 
-    click_fold_call_bet(action_on_turn)
+    # Add check raise check here
+    check_raise_spr_conditions = are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me, pot_size, my_SPR, stack_tracker, guy_to_right_bet_size)
+
+    click_fold_call_bet(action_on_turn, check_raise_hand_condition, check_raise_spr_conditions, guy_to_right_bet_size)
     print(f'My hand rating on turn1 is:{my_hand_rating_on_turn1} and on turn2 is:{my_hand_rating_on_turn2}')
     logger.info(f'My hand rating on turn1 is:{my_hand_rating_on_turn1} and on turn2 is:{my_hand_rating_on_turn2}')
 
@@ -232,7 +252,7 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
     logger.info(f'guy_to_right_bet_size on_river is: {guy_to_right_bet_size}')
     # logger.info(f'how_much_can_i_bet_or_raise_to on_river is: {how_much_can_i_bet_or_raise_to}')
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
-    stack_tacker = get_stack_sizes(my_position, fold_tracker)
+    stack_tracker, my_SPR = get_stack_sizes(my_position, fold_tracker, pot_size)
     no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position)
 
     ARD = AnalyseRiverDecision(guy_to_right_bet_size, pot_size, num_list, suit_list, river1, river2)
@@ -252,7 +272,11 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
             logger.info('BETTING because first_bettor on river says so')
             action_on_river = 'BET'
 
-    click_fold_call_bet(action_on_river)
+    # Add check raise check here
+    check_raise_spr_conditions = are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me, pot_size, my_SPR, stack_tracker, guy_to_right_bet_size)
+
+    check_raise_hand_condition = False  # need to figure out what scenarios I want to check raise! For now set it to False.
+    click_fold_call_bet(action_on_river, check_raise_hand_condition, check_raise_spr_conditions, guy_to_right_bet_size)
     extra_information['my_on_river_action'] = action_on_river
     return action_on_river, extra_information
 
@@ -283,9 +307,9 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information,
         TF = TheFlop()
         flop1, flop2, misdetected_board = TF.organise_flop()
         if not misdetected_board:
-            AMHOF = AnalyseMyHandOnFlop(num_list, suit_list, flop1, flop2, my_position)
+            AMHOF = AnalyseMyHandOnFlop(num_list, suit_list, flop1, flop2, my_position, extra_information)
             my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, \
-            my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2 = AMHOF.my_hand_ratings_on_both_flops()
+            my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2 = AMHOF.my_hand_ratings_on_both_flops(extra_information)
             flop_turn_river_cards_board_1, flop_turn_river_cards_board_2 = flop1, flop2
             print(f'flop1 looks like: {flop_turn_river_cards_board_1} and flop2 looks like: {flop_turn_river_cards_board_2}')
             logger.info(f'flop1 looks like: {flop_turn_river_cards_board_1} and flop2 looks like: {flop_turn_river_cards_board_2}')
@@ -320,15 +344,11 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information,
            is_board_exploitable_on_flop, AMHOF, AMHOT, AMHOR
 
 
-def need_to_act_in_the_same_street(streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
-                                   my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
-                                   flop_turn_river_cards_board_1, flop_turn_river_cards_board_2,
-                                   street_to_num_mapper, is_board_exploitable_on_flop, AMHOF, AMHOT, AMHOR):
+def analyse_current_street(streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
+                           my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
+                           flop_turn_river_cards_board_1, flop_turn_river_cards_board_2,
+                           street_to_num_mapper, is_board_exploitable_on_flop, AMHOF, AMHOT, AMHOR):
     """
-    This function covers the case where we are in the same street twice or more, and only
-    moves on to the next street once the current one is complete.
-    This can happen if people behind me bet or raise, and it is my turn again to act on the same street
-    that I have already acted on before.
     """
     latest_street = max(street_to_num_mapper[street] for street in streets_completed if streets_completed[street])
     if street_to_num_mapper[street_we_are_on] < latest_street:
@@ -430,7 +450,7 @@ def run_new_hand():
             if is_it_my_turn_to_act.is_it_my_turn_to_act() and streets_completed[street_we_are_on] and street_we_are_on == ftr.determine_on_what_street():
                 if street_we_are_on == 'pre_flop' and check_pre_flop_edge_case():
                     break
-                action, extra_information = need_to_act_in_the_same_street(streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
+                action, extra_information = analyse_current_street(streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
                                                                            my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
                                                                            flop_turn_river_cards_board_1, flop_turn_river_cards_board_2, street_to_num_mapper,
                                                                            is_board_exploitable_on_flop,

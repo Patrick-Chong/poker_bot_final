@@ -374,14 +374,17 @@ class TheRiver(TheTurn):
 		river2_string = pytesseract.image_to_string(river2_image_path, config='--psm 6')
 
 		# here it looks like '6\n' or '10\n'
-		if river1_string[:2] == '10':
-			river1_num = '10'
-		else:
-			river1_num = river1_string[0]
-		if river2_string[:2] == '10':
-			river2_num = '10'
-		else:
-			river2_num = river2_string[0]
+		try:
+			if river1_string[:2] == '10':
+				river1_num = '10'
+			else:
+				river1_num = river1_string[0]
+			if river2_string[:2] == '10':
+				river2_num = '10'
+			else:
+				river2_num = river2_string[0]
+		except:
+			return 'misdetected_river_num', 'misdetected_river_num', True
 
 		# get suit of the card
 		river1_suit = TheFlop.determine_black_spades(river1_image_path)

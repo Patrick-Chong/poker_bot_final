@@ -60,7 +60,8 @@ class PotSizeAndActionBehindMe:
 				pot_size.show()
 				breakpoint()
 
-	def scan_call_button_to_see_bet_amount(self, pot_size):
+	@staticmethod
+	def scan_call_button_to_see_bet_amount(pot_size):
 		"""
 		This function scans my 'call' button at the bottom of the screen, which shows the
 		largest bet amount that I need to call to continue the hand or it will show 'Check'.
@@ -87,7 +88,7 @@ class PotSizeAndActionBehindMe:
 		"""
 
 		total_bet_amount_under_pot_ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pot_size.png", region=(934, 682, 70, 32))
-		# total_bet_amount_under_pot_ss.show()
+		total_bet_amount_under_pot_ss.show()
 		im = Image.open(f"{sys.path[0]}/photo_dump/pot_size.png")
 		new_im = im.resize((109, 45))
 		# new_im.show()
@@ -125,7 +126,7 @@ def read_white_text_on_image_my_button_bet_size(image_path, ss):
 
 
 
-# x = PotSizeAndActionBehindMe(1, fold_tracker, stack_tracker)
+# x = PotSizeAndActionBehindMe(1)
 # print(f'total bet amount under the pot is: {x.total_bet_amount_under_pot()}')
 
 # print(f'amount on my button is:{x.scan_call_button_to_see_bet_amount()}')
