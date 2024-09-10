@@ -5,7 +5,7 @@ Also, I will test how long it takes to run each of the classes- as timing is cru
 """
 import pytest
 import mock
-from analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop import FlopHelper, AnalyseMyHandOnFlop, AnalyseFlopDecision
+from analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop import FlopHelper, AnalyseMyHandOnFlop, AnalyseFlopDecision
 
 
 class TestFlopHelper:

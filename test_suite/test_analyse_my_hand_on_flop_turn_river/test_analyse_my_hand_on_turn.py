@@ -1,6 +1,6 @@
 import pytest
 import mock
-from analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_turn import AnalyseMyHandOnTurn, AnalyseTurnDecision
+from analyse_my_hand_on_flop_turn_river.fill_my_hand_on_turn import AnalyseMyHandOnTurn, AnalyseTurnDecision
 
 
 class TestAnalyseTurnDecision:
