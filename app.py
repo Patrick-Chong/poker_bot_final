@@ -140,7 +140,6 @@ def run_this_on_the_flop_app_dot_py(extra_information, my_hand_rating_made_on_bo
     action_on_flop, check_raise_hand_condition = AFD.analyse_action_on_flop(my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
                                                 my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
                                                 AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me)
-
     # Consider check-raise condition
     check_raise_spr_conditions = are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me, pot_size, my_SPR, stack_tracker, guy_to_right_bet_size)
     click_fold_call_bet(action_on_flop, check_raise_hand_condition, check_raise_spr_conditions)

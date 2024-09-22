@@ -38,16 +38,16 @@ class AnalyseFlopDecision:
     def analyse_action_on_flop(self, my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2, my_hand_rating_draw_on_flop1,
                                my_hand_rating_draw_on_flop2, AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me):
         """
-        For one-bet:
-        6.75 MADE;
-        MADE 6.75 + MADE 6.75 -> BET, get it in
-        MADE 6.75 + DRAW 6.75 -> BET, get it in
-        MADE 6.75 + any other MADE hand -> BET if no one bet else CALL / check if three bet (see below)
-        MADE 6.75 + DRAW 6 or DRAW 5.5 -> BET if no one bet else CALL / check if three bet (see below)
-        DRAW 6.75 + DRAW 6 -> BET if no one bet else CALL
-        For any 6 + x combo that I have BET if no one else bet else CALL / check if three bet (see below)
-        Looking at 5 it is a bit weak to bet, and not ideal to face a check raise, so CHECK, CALL. And fold to a three bet.
-
+        Options here:
+        - hand_ratings_flop1_made;
+            - 'made_hand_wont_change'
+            - 'made_hand_unlikely_to_change'
+            - 'made_hand_vulnerable'
+            - 'made_hand_but_pot_dominated'
+            - 'dead_on_flop'
+        - hand_ratings_flop1_draw;
+            - 'nutted_draw'
+            - 'monster_draw'
 
         N.B.!!!
         As a reminder, look at ''both_flop_combination_rating_check'' - this also rated my hands in special cases,
@@ -56,70 +56,103 @@ class AnalyseFlopDecision:
 
         # TO DO: If my SPR is <= 1.2 on the flop, then pot and go all in regardless, too shallow to do anything else
 
-        # If it has been three-bet I'll assume opp is willing to go all-in, so make sure that the strength of
-        # my hand is high enough to continue - in particular that I CANNOT be 'dead' on one board.
-        # If my rating on both boards is e.g. 6 or above, then I know I can't be dead on either.
-        if self.has_it_been_three_bet_or_more():
-            if not all([(my_hand_rating_made_on_flop1 >= 6 or my_hand_rating_made_on_flop2 >= 6) and (
-                    my_hand_rating_draw_on_flop1 >= 6 or my_hand_rating_draw_on_flop2 >= 6)]):
-                return 'FOLD', False
+        flop1_made = dict(made_hand_wont_change=False, made_hand_unlikely_to_change=False, made_hand_vulnerable=False,
+                          made_hand_but_pot_dominated=False, dead_on_flop=False)
+        flop1_draw = dict(nutted_draw=False, big_combo_draw=False, monster_draw=False)
+        flop2_made = dict(made_hand_wont_change=False, made_hand_unlikely_to_change=False,
+                          made_hand_vulnerable=False,
+                          made_hand_but_pot_dominated=False, dead_on_flop=False)
+        flop2_draw = dict(nutted_draw=False, big_combo_draw=False, monster_draw=False)
 
-        # BET and get it in
-        # both made > 6.75 and > 6
-        if my_hand_rating_made_on_flop1 == 6.75 and my_hand_rating_made_on_flop2 >= 6:
-            return 'BET', True
-        if my_hand_rating_made_on_flop2 == 6.75 and my_hand_rating_made_on_flop1 >= 6:
-            return 'BET', True
-        # both draw 6.75
-        if my_hand_rating_draw_on_flop1 == 6.75 and my_hand_rating_draw_on_flop2 == 6.75:
-            return 'BET', True
-        # made 6.75 + draw >= 6
-        if my_hand_rating_made_on_flop1 == 6.75 and my_hand_rating_draw_on_flop2 >= 6:
-            return 'BET', True
-        if my_hand_rating_made_on_flop2 == 6.75 and my_hand_rating_draw_on_flop1 >= 6:
-            return 'BET', True
+        # identify what I have in flop1_made
+        for made_hands in my_hand_rating_made_on_flop1:
+            for hand in my_hand_rating_made_on_flop1[made_hands]:
+                if my_hand_rating_made_on_flop1[made_hands][hand]:
+                    flop1_made[made_hands] = True
+                    break
+        for made_hands in my_hand_rating_draw_on_flop1:
+            for hand in my_hand_rating_draw_on_flop1[made_hands]:
+                if my_hand_rating_draw_on_flop1[made_hands][hand]:
+                    flop1_draw[made_hands] = True
+                    break
+        for made_hands in my_hand_rating_made_on_flop2:
+            for hand in my_hand_rating_made_on_flop2[made_hands]:
+                if my_hand_rating_made_on_flop2[made_hands][hand]:
+                    flop2_made[made_hands] = True
+                    break
+        for made_hands in my_hand_rating_draw_on_flop2:
+            for hand in my_hand_rating_draw_on_flop2[made_hands]:
+                if my_hand_rating_draw_on_flop2[made_hands][hand]:
+                    flop2_draw[made_hands] = True
+                    break
+        flop1_all_hands = flop1_made
+        flop1_all_hands.update(flop1_draw)
+        flop2_all_hands = flop2_made
+        flop2_all_hands.update(flop2_draw)
 
-        # bet if no one bet, else call
-        # made 6.75 + any made hand on other board
-        if (my_hand_rating_made_on_flop1 == 6.75 and my_hand_rating_made_on_flop2) or (my_hand_rating_made_on_flop2 == 6.75 and my_hand_rating_made_on_flop1):
+        action_to_take = 'FOLD'
+        check_call = False
+        bet_if_checked_to_me_otherwise_call = False
+
+        # 0.5
+        # N.B. Second argument returned is check-raise; default all to False for now
+        if flop1_made['made_hand_wont_change'] or flop2_made['made_hand_wont_change']:
+            action_to_take = 'BET'
+
+        # 1 + anything
+        if flop1_all_hands['made_hand_unlikely_to_change'] and any(flop2_all_hands.values()):
+            action_to_take = 'BET'
+        if flop2_all_hands['made_hand_unlikely_to_change'] and any(flop1_all_hands.values()):
+            action_to_take = 'BET'
+
+        # 2 + (2.5, 3, 4)
+        if flop1_all_hands['made_hand_vulnerable'] and any([flop2_all_hands.get('made_hand_but_pot_dominated'), flop2_all_hands.get('nutted_draw'),
+                                                       flop2_all_hands.get('monster_draw')]):
+            bet_if_checked_to_me_otherwise_call = True
+        if flop2_all_hands['made_hand_vulnerable'] and any([flop1_all_hands.get('made_hand_but_pot_dominated'), flop1_all_hands.get('nutted_draw'),
+                                                       flop1_all_hands.get('monster_draw')]):
+            bet_if_checked_to_me_otherwise_call = True
+
+        # 4 + 4
+        if flop1_all_hands['monster_draw'] and flop2_all_hands['monster_draw']:
+            bet_if_checked_to_me_otherwise_call = True
+        # 3 + 4
+        if flop1_all_hands['monster_draw'] and flop2_all_hands['nutted_draw']:
+            check_call = True
+        if flop2_all_hands['monster_draw'] and flop1_all_hands['nutted_draw']:
+            check_call = True
+
+        # 2.5 + anything
+        if flop1_all_hands['made_hand_but_pot_dominated'] and any(flop2_all_hands.values()):
+            bet_if_checked_to_me_otherwise_call = True
+        if flop2_all_hands['made_hand_but_pot_dominated'] and any(flop1_all_hands.values()):
+            bet_if_checked_to_me_otherwise_call = True
+
+        # FOR BOTH CASES BELOW, need to add consideration for if it has been three-bet before me
+        # they are not strong enough to continue, unless SPR is very low.
+        if bet_if_checked_to_me_otherwise_call:
             if not self.guy_to_right_bet_size:
-                return 'BET', True
+                action_to_take = 'BET'
             else:
-                # three-bet is handled above so if here I am facing a BET
-                return 'CALL', False
+                action_to_take = 'CALL'
 
-        # made 6.75 + draw 6 or 5.5
-        if (my_hand_rating_made_on_flop1 == 6.75 and my_hand_rating_draw_on_flop2 in (6, 5.5)) or (my_hand_rating_made_on_flop2 == 6.75 and my_hand_rating_draw_on_flop1 in (6, 5.5)):
+        if check_call:
             if not self.guy_to_right_bet_size:
-                return 'BET', True
+                action_to_take = 'CALL'
             else:
-                # three-bet is handled above so if here I am facing a BET
-                return 'CALL', False
+                action_to_take = 'CALL'
 
-        # any 6 + x combo
-        if (my_hand_rating_made_on_flop1 >= 6 or my_hand_rating_draw_on_flop1 >= 6) and any([my_hand_rating_made_on_flop2, my_hand_rating_draw_on_flop2]):
-            if not self.guy_to_right_bet_size:
-                return 'BET', False
-            else:
-                # three-bet is handled above so if here I am facing just a BET
-                return 'CALL', False
-
-        if (my_hand_rating_made_on_flop2 == 6 or my_hand_rating_draw_on_flop2 == 6) and any([my_hand_rating_made_on_flop1, my_hand_rating_draw_on_flop1]):
-            if not self.guy_to_right_bet_size:
-                return 'BET', False
-            else:
-                # three-bet is handled above so if here I am facing a BET
-                return 'CALL', False
-
-        # check fold, my hand not strong enough to continue
-        if not self.guy_to_right_bet_size:
+        # check folding, as my hand is not strong enough to continue
+        if not self.guy_to_right_bet_size and action_to_take == 'FOLD':
             print('everyone checked behind me, so I am checking')
             logger.info('everyone checked behind me, so I am checking')
             return 'CALL', False
-        else:
+        elif self.guy_to_right_bet_size and action_to_take == 'FOLD':
             print('someone bet, my hand is not strong enough to continue')
             logger.info('someone bet, my hand is not strong enough to continue')
             return 'FOLD', False
+
+        return action_to_take, False
 
     def check_bet_three_bet(self):
         """
