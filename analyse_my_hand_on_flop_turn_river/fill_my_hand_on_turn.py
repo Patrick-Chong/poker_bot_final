@@ -70,7 +70,13 @@ class FillMyHandOnTurn:
         self.two_card_straight_flush_on_turn_combis = self.two_card_straight_flush_combis_on_turn_generator()
 
 
-        # CHECK WHAT I HAVE IN MY HAND FROM THE ABOVE!:::: ------------------------------------
+        """ ##################    HELPER FUNCTIONS ONLY     ##############"""
+        # SET helper function
+        self.set_on_turn_gen = self.set_on_turn()
+        self.turned_top_set_turn1 = self.set_on_turn_gen[0]
+        self.turned_top_set_turn2 = self.set_on_turn_gen[1]
+        self.turned_some_set_turn1 = self.set_on_turn_gen[2]  # N.B. includes top set as well
+        self.turned_some_set_turn2 = self.set_on_turn_gen[3]
 
         # Check if any sets in my hand
         self.is_any_set_my_hand_turn_generator = self.is_any_set_my_hand_turn()
@@ -79,12 +85,17 @@ class FillMyHandOnTurn:
         self.is_any_set_in_my_hand_turn1 = self.is_any_set_my_hand_turn_generator[2]
         self.is_any_set_in_my_hand_turn2 = self.is_any_set_my_hand_turn_generator[3]
 
-        # Check if top two pair in my hand
-        self.top_two_pair_generator = self.top_two_pair_or_two_pair_with_top_pair()
-        self.turned_top_two_pair_turn1 = self.top_two_pair_generator[0]
-        self.turned_top_two_pair_turn2 = self.top_two_pair_generator[1]
-        self.turned_top_pair_with_another_pair_turn1 = self.top_two_pair_generator[2]
-        self.turned_top_pair_with_another_pair_turn2 = self.top_two_pair_generator[3]
+        # any flush;
+        self.is_flush_completed_on_turn_gen = self.is_flush_completed_on_turn()
+        self.turned_some_flush_turn1 = self.is_flush_completed_on_turn_gen[1]
+        self.turned_some_flush_turn2 = self.is_flush_completed_on_turn_gen[3]
+        self.turned_second_nut_flush_turn1 = self.is_flush_completed_on_turn_gen[4]
+        self.turned_second_nut_flush_turn2 = self.is_flush_completed_on_turn_gen[5]
+
+        # any made straight;
+        self.is_straight_completed_on_turn_gen = self.is_straight_completed_on_turn()
+        self.turned_some_straight_turn1 = self.is_straight_completed_on_turn_gen[1]
+        self.turned_some_straight_turn2 = self.is_straight_completed_on_turn_gen[3]
 
         # Check if I have two pair on the turn
         self.any_two_pair_on_turn_generator = self.any_two_pair_on_turn()
@@ -98,72 +109,7 @@ class FillMyHandOnTurn:
         self.AKQJ10_nut_straight_in_my_hand_turn1 = self.AKQJ10_nut_straight_in_my_hand_turn_generator[0]
         self.AKQJ10_nut_straight_in_my_hand_turn2 = self.AKQJ10_nut_straight_in_my_hand_turn_generator[1]
 
-
-        # ----------------------------------------------------
-        # Fill in what I hit on the turn;
-
-        # MADE
-        # BOARD PAIRED
-        # RATED 7
-        self.board_paired_on_turn_gen = self.is_board_paired_on_turn()
-        self.turned_quads_turn1, self.turned_overhouse_turn1 = self.board_paired_on_turn_gen[0], self.board_paired_on_turn_gen[2]
-        self.turned_quads_turn2, self.turned_overhouse_turn2 = self.board_paired_on_turn_gen[8], self.board_paired_on_turn_gen[10]
-        # RATED 6.75
-        self.turned_nut_house_turn1 = self.board_paired_on_turn_gen[1]
-        self.turned_nut_house_turn2 = self.board_paired_on_turn_gen[9]
-        # RATED 6
-        self.turned_nut_house_with_overhouse_avail_turn1 = self.board_paired_on_turn_gen[3]
-        self.turned_nut_house_with_overhouse_avail_turn2 = self.board_paired_on_turn_gen[11]
-        self.turned_underhouse_turn1 = self.board_paired_on_turn_gen[7]
-        self.turned_underhouse_turn2 = self.board_paired_on_turn_gen[15]
-        self.turned_second_nut_house_turn1 = self.board_paired_on_turn_gen[4]
-        self.turned_second_nut_house_turn2 =  self.board_paired_on_turn_gen[12]
-        self.turned_weak_house_turn1 = self.board_paired_on_turn_gen[5]
-        self.turned_weak_house_turn2 = self.board_paired_on_turn_gen[13]
-        self.turned_trips_turn1 = self.board_paired_on_turn_gen[6]
-        self.turned_trips_turn2 = self.board_paired_on_turn_gen[14]
-
-        # FLUSH COMPLETED
-        # RATED 7
-        self.is_flush_completed_on_turn_gen = self.is_flush_completed_on_turn()
-        self.turned_nut_flush_turn1 = self.is_flush_completed_on_turn_gen[0]
-        self.turned_nut_flush_turn2 = self.is_flush_completed_on_turn_gen[2]
-        # NOT RATED;
-        self.turned_some_flush_turn1 = self.is_flush_completed_on_turn_gen[1]
-        self.turned_some_flush_turn2 = self.is_flush_completed_on_turn_gen[3]
-        self.turned_second_nut_flush_turn1 = self.is_flush_completed_on_turn_gen[4]
-        self.turned_second_nut_flush_turn2 = self.is_flush_completed_on_turn_gen[5]
-
-        # STRAIGHT COMPLETED
-        # RATED 7
-        self.is_straight_completed_on_turn_gen = self.is_straight_completed_on_turn()
-        self.turned_nut_straight_turn1 = self.is_straight_completed_on_turn_gen[0]
-        self.turned_nut_straight_turn2 = self.is_straight_completed_on_turn_gen[2]
-        # NO RATED;
-        self.turned_some_straight_turn1 = self.is_straight_completed_on_turn_gen[1]
-        self.turned_some_straight_turn2 = self.is_straight_completed_on_turn_gen[3]
-
-        # SET helper function
-        self.set_on_turn_gen = self.set_on_turn()
-        self.turned_top_set_turn1 = self.set_on_turn_gen[0]
-        self.turned_top_set_turn2 = self.set_on_turn_gen[1]
-        self.turned_some_set_turn1 = self.set_on_turn_gen[2]
-        self.turned_some_set_turn2 = self.set_on_turn_gen[3]
-        # RATED 7 (MADE)
-        self.top_set_no_made_straight_or_flush_turn_gen = self.top_set_no_made_straight_or_flush_turn()
-        self.turned_top_set_no_made_straight_or_flush_turn1 = self.top_set_no_made_straight_or_flush_turn_gen[0]
-        self.turned_some_set_no_made_straight_or_flush_turn1 = self.top_set_no_made_straight_or_flush_turn_gen[1]
-        self.turned_top_set_no_made_straight_or_flush_turn2 = self.top_set_no_made_straight_or_flush_turn_gen[2]
-        self.turned_some_set_no_made_straight_or_flush_turn2 = self.top_set_no_made_straight_or_flush_turn_gen[3]
-
-
         # helpers for DRAWS
-        # wrap draw
-        self.nut_wrap_or_any_wrap_in_my_hand_turn_generator = self.nut_wrap_or_any_wrap_in_my_hand_turn()
-        self.turned_nut_wrap_draw_turn1 = self.nut_wrap_or_any_wrap_in_my_hand_turn_generator[0]
-        self.turned_nut_wrap_draw_turn2 = self.nut_wrap_or_any_wrap_in_my_hand_turn_generator[1]
-        self.turned_some_wrap_draw_turn1 = self.nut_wrap_or_any_wrap_in_my_hand_turn_generator[2]
-        self.turned_some_wrap_draw_turn2 = self.nut_wrap_or_any_wrap_in_my_hand_turn_generator[3]
         # flush draw
         self.is_flush_draw_on_turn_gen = self.is_flush_draw_on_turn()
         self.turned_nut_flush_draw_on_turn1 = self.is_flush_draw_on_turn_gen[0]
@@ -189,57 +135,295 @@ class FillMyHandOnTurn:
         self.turned_nut_flush_top_two_pair_turn2 = self.combo_draw_gen[14]
         self.turned_some_flush_top_two_pair_turn2 = self.combo_draw_gen[15]
 
-        # RATED 7 (MADE)
-        self.straight_flush_on_turn_gen = self.is_straight_flush_on_turn()
-        # creating these two for logging, otherwise dictionary cannot have two of same keys- bottom of this page!
-        self.turned_straight_flush_on_turn1 = self.straight_flush_on_turn_gen[0]
-        self.turned_straight_flush_on_turn2 = self.straight_flush_on_turn_gen[1]
+        # top set nothing completed
+        self.top_set_no_made_straight_or_flush_turn_gen = self.top_set_no_made_straight_or_flush_turn()
+        self.turned_top_set_nothing_completed_turn1 = self.top_set_no_made_straight_or_flush_turn_gen[0]
+        self.turned_top_set_nothing_completed_turn2 = self.top_set_no_made_straight_or_flush_turn_gen[2]
 
-        # RATED 5 (MADE)
-        # sets with something completed on the turn
-        self.turned_set_with_something_completed_gen = self.turned_set_with_something_completed()
-        self.turned_top_set_with_something_completed_turn1 = self.turned_set_with_something_completed_gen[0]
-        self.turned_some_set_with_something_completed_turn1 = self.turned_set_with_something_completed_gen[1]
-        self.turned_top_set_with_something_completed_turn2 = self.turned_set_with_something_completed_gen[2]
-        self.turned_some_set_with_something_completed_turn2 = self.turned_set_with_something_completed_gen[3]
+        # nothing completed on turn1 and/or turn2
+        self.nothing_completed_turn1 = True if (not self.did_board_pair_on_turn1 and not self.did_straight_complete_on_turn1 and not self.did_flush_completed_on_turn1) else False
+        self.nothing_completed_turn2 = True if (not self.did_board_pair_on_turn2 and not self.did_straight_complete_on_turn2 and not self.did_flush_completed_on_turn2) else False
 
-        # ----- DRAW RATINGS -------
-        # RATED 7
-        # nut flush draw any wrap
+        # ----------------------------------------------------------------------
+        # Fill in what I hit on the turn;
+
+        # STRONGER DRAW (flush & straight draw)
+        # 1) nut flush draw any set
+        # 2) nut flush draw top two pair
+        # 3) nut wrap any set
+        # 4) nut wrap top two pair
+        # 5) nut flush + any wrap
+        # 6) nut flush draw + any set
+        # 7) nut flush draw + top two pair
+        # 8) two nut flush draws on a single turn
+        # 9) nut flush draw top set, straight completed
+        # 9) any flush draw any wrap
+
+        # to be added:
+        # 10) any flush draw any open-ended straight draw
+        self.nut_flush_or_wrap_draw_with_set_or_two_pair_gen = self.nut_flush_or_wrap_draw_with_set_or_two_pair()
+        self.turned_nut_flush_draw_some_set_no_straight_compl_turn1 = self.nut_flush_or_wrap_draw_with_set_or_two_pair_gen[0]
+        self.turned_nut_flush_draw_some_set_no_straight_compl_turn2 = self.nut_flush_or_wrap_draw_with_set_or_two_pair_gen[4]
+
+        self.turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_no_straight_compl_turn1 = self.nut_flush_or_wrap_draw_with_set_or_two_pair_gen[1]
+        self.turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_no_straight_compl_turn2 = self.nut_flush_or_wrap_draw_with_set_or_two_pair_gen[5]
+
+        self.turned_nut_wrap_draw_some_set_turn1 = self.nut_flush_or_wrap_draw_with_set_or_two_pair_gen[2]
+        self.turned_nut_wrap_draw_some_set_turn2 = self.nut_flush_or_wrap_draw_with_set_or_two_pair_gen[6]
+
+        self.turned_nut_wrap_draw_top_two_pair_or_top_pair_with_any_turn1 = self.nut_flush_or_wrap_draw_with_set_or_two_pair_gen[3]
+        self.turned_nut_wrap_draw_top_two_pair_or_top_pair_with_any_turn2 = self.nut_flush_or_wrap_draw_with_set_or_two_pair_gen[7]
+
         self.nut_flush_draw_any_wrap_gen = self.turned_nut_flush_draw_any_wrap()
         self.turned_nut_flush_draw_any_wrap_turn1 = self.nut_flush_draw_any_wrap_gen[0]
         self.turned_nut_flush_draw_any_wrap_turn2 = self.nut_flush_draw_any_wrap_gen[1]
+
+        self.turned_nut_flush_draw_some_set_with_straight_compl_turn1 = self.nut_flush_or_wrap_draw_with_set_or_two_pair_gen[8]
+        self.turned_nut_flush_draw_some_set_with_straight_compl_turn2 = self.nut_flush_or_wrap_draw_with_set_or_two_pair_gen[10]
+
+        self.turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn1 = self.nut_flush_or_wrap_draw_with_set_or_two_pair_gen[9]
+        self.turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn2 = self.nut_flush_or_wrap_draw_with_set_or_two_pair_gen[11]
 
         # nut flush draw on both turns (different suits)
         self.nut_flush_draw_both_turns_different_suit_gen = self.nut_flush_draw_both_turns_different_suit()
         self.turned_nut_flush_draw_both_turns_different_suit_turn1 = self.nut_flush_draw_both_turns_different_suit_gen[0]
         self.turned_nut_flush_draw_both_turns_different_suit_turn2 = self.nut_flush_draw_both_turns_different_suit_gen[1]
 
-        # RATED 6.75
-        # nut flush draw or nut wrap draw with top two pair or any set
-        self.nut_flush_or_wrap_draw_with_set_or_two_pair_gen = self.nut_flush_or_wrap_draw_with_set_or_two_pair()
-        self.turned_nut_flush_draw_some_set_no_straight_compl_turn1 = self.nut_flush_or_wrap_draw_with_set_or_two_pair_gen[0]
-        self.turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_no_straight_compl_turn1 = self.nut_flush_or_wrap_draw_with_set_or_two_pair_gen[1]
-        self.turned_nut_wrap_draw_some_set_turn1 = self.nut_flush_or_wrap_draw_with_set_or_two_pair_gen[2]
-        self.turned_nut_wrap_draw_top_two_pair_or_top_pair_with_any_turn1 = self.nut_flush_or_wrap_draw_with_set_or_two_pair_gen[3]
-        self.turned_nut_flush_draw_some_set_no_straight_compl_turn2 = self.nut_flush_or_wrap_draw_with_set_or_two_pair_gen[4]
-        self.turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_no_straight_compl_turn2 = self.nut_flush_or_wrap_draw_with_set_or_two_pair_gen[5]
-        self.turned_nut_wrap_draw_some_set_turn2 = self.nut_flush_or_wrap_draw_with_set_or_two_pair_gen[6]
-        self.turned_nut_wrap_draw_top_two_pair_or_top_pair_with_any_turn2 = self.nut_flush_or_wrap_draw_with_set_or_two_pair_gen[7]
-
-        # RATED 6
-        self.turned_any_wrap_any_flush_gen = self.turned_any_wrap_any_flush()
-        self.turned_any_wrap_any_flush_turn1 = self.turned_any_wrap_any_flush_gen[0]
-        self.turned_any_wrap_any_flush_turn2 = self.turned_any_wrap_any_flush_gen[1]
-
-        self.turned_nut_flush_draw_some_set_with_straight_compl_turn1 = self.nut_flush_or_wrap_draw_with_set_or_two_pair_gen[8]
-        self.turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn1 = self.nut_flush_or_wrap_draw_with_set_or_two_pair_gen[9]
-        self.turned_nut_flush_draw_some_set_with_straight_compl_turn2 = self.nut_flush_or_wrap_draw_with_set_or_two_pair_gen[10]
-        self.turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn2 = self.nut_flush_or_wrap_draw_with_set_or_two_pair_gen[11]
         # nut flush draw with top set with straight completed
         self.nut_flush_draw_top_set_straight_completed_gen = self.nut_flush_draw_top_set_straight_completed()
         self.turned_nut_flush_draw_top_set_straight_completed_turn1 = self.nut_flush_draw_top_set_straight_completed_gen[0]
         self.turned_nut_flush_draw_top_set_straight_completed_turn2 = self.nut_flush_draw_top_set_straight_completed_gen[1]
+
+        # any wrap any flush draw
+        self.turned_any_wrap_any_flush_gen = self.turned_any_wrap_any_flush()
+        self.turned_any_wrap_any_flush_turn1 = self.turned_any_wrap_any_flush_gen[0]
+        self.turned_any_wrap_any_flush_turn2 = self.turned_any_wrap_any_flush_gen[1]
+
+        # WEAKER DRAW (flush OR straight draw)
+        # 1) any wrap
+        # 2) open-ended straight draw (TO BE ADDED)
+        # 3) set with something completed
+
+        self.nut_wrap_or_any_wrap_in_my_hand_turn_generator = self.nut_wrap_or_any_wrap_in_my_hand_turn()
+        # any wrap includes the nut wrap below
+        self.turned_nut_wrap_draw_turn1 = self.nut_wrap_or_any_wrap_in_my_hand_turn_generator[0]
+        self.turned_nut_wrap_draw_turn2 = self.nut_wrap_or_any_wrap_in_my_hand_turn_generator[1]
+        self.turned_some_wrap_draw_turn1 = self.nut_wrap_or_any_wrap_in_my_hand_turn_generator[2]
+        self.turned_some_wrap_draw_turn2 = self.nut_wrap_or_any_wrap_in_my_hand_turn_generator[3]
+
+        self.turned_set_with_something_completed_gen = self.turned_set_with_something_completed()
+        # some set includes top set below
+        self.turned_top_set_with_something_completed_turn1 = self.turned_set_with_something_completed_gen[0]
+        self.turned_some_set_with_something_completed_turn1 = self.turned_set_with_something_completed_gen[1]
+        self.turned_top_set_with_something_completed_turn2 = self.turned_set_with_something_completed_gen[2]
+        self.turned_some_set_with_something_completed_turn2 = self.turned_set_with_something_completed_gen[3]
+
+        # ABSOLUTE NUTS
+        # 1) quads   2) overhouse    3) nut house (removed it from absolute nuts rating- creating its own rating)
+        # 4) nut flush    5) straight flush
+        self.board_paired_on_turn_gen = self.is_board_paired_on_turn()
+        self.turned_quads_turn1 = self.board_paired_on_turn_gen[0]
+        self.turned_quads_turn2 = self.board_paired_on_turn_gen[8]
+
+        self.turned_overhouse_turn1 = self.board_paired_on_turn_gen[2]
+        self.turned_overhouse_turn2 = self.board_paired_on_turn_gen[10]
+
+        self.turned_nut_house_turn1 = self.board_paired_on_turn_gen[1]
+        self.turned_nut_house_turn2 = self.board_paired_on_turn_gen[9]
+
+        self.is_flush_completed_on_turn_gen = self.is_flush_completed_on_turn()
+        self.turned_nut_flush_turn1 = self.is_flush_completed_on_turn_gen[0]
+        self.turned_nut_flush_turn2 = self.is_flush_completed_on_turn_gen[2]
+
+        self.straight_flush_on_turn_gen = self.is_straight_flush_on_turn()
+        # creating these two for logging, otherwise dictionary cannot have two of same keys- bottom of this page!
+        self.turned_straight_flush_on_turn1 = self.straight_flush_on_turn_gen[0]
+        self.turned_straight_flush_on_turn2 = self.straight_flush_on_turn_gen[1]
+
+        # SHARED NUTS
+        # 1) nut straight
+        self.is_straight_completed_on_turn_gen = self.is_straight_completed_on_turn()
+        self.turned_nut_straight_turn1 = self.is_straight_completed_on_turn_gen[0]
+        self.turned_nut_straight_turn2 = self.is_straight_completed_on_turn_gen[2]
+
+        # STRONG BACKUP HAND
+        # 1) set nothing completed
+        # 2) two pair with top pair
+        # 3) trips
+        self.top_set_no_made_straight_or_flush_turn_gen = self.top_set_no_made_straight_or_flush_turn()
+        self.turned_some_set_nothing_completed_turn1 = self.top_set_no_made_straight_or_flush_turn_gen[1]
+        self.turned_some_set_nothing_completed_turn2 = self.top_set_no_made_straight_or_flush_turn_gen[3]
+
+        self.top_two_pair_generator = self.top_two_pair_or_two_pair_with_top_pair()
+        self.turned_top_two_pair_turn1 = self.top_two_pair_generator[0]
+        self.turned_top_two_pair_turn2 = self.top_two_pair_generator[1]
+        self.turned_top_pair_with_another_pair_turn1 = self.top_two_pair_generator[2]
+        self.turned_top_pair_with_another_pair_turn2 = self.top_two_pair_generator[3]
+
+        # TO DO: wonder if I should make a check if I turned it and it wasn't there on flop
+        # or if no one bet or I bet on flop; this would be much stronger.
+        self.turned_trips_turn1 = self.board_paired_on_turn_gen[6]
+        self.turned_trips_turn2 = self.board_paired_on_turn_gen[14]
+
+        # MADE HAND POTENTIALLY DOMINATED
+        # 1) house with overhouse avail
+        # 2) underhouse
+        # 3) second or third nut house
+        # 4) Made weird straight on turn (to be added- see physical notes)
+        self.turned_nut_house_with_overhouse_avail_turn1 = self.board_paired_on_turn_gen[3]
+        self.turned_nut_house_with_overhouse_avail_turn2 = self.board_paired_on_turn_gen[11]
+
+        self.turned_underhouse_turn1 = self.board_paired_on_turn_gen[7]
+        self.turned_underhouse_turn2 = self.board_paired_on_turn_gen[15]
+
+        self.turned_second_nut_house_turn1 = self.board_paired_on_turn_gen[4]
+        self.turned_second_nut_house_turn2 = self.board_paired_on_turn_gen[12]
+
+        self.turned_weak_house_turn1 = self.board_paired_on_turn_gen[5]
+        self.turned_weak_house_turn2 = self.board_paired_on_turn_gen[13]
+
+    def my_hand_ratings_on_both_turns(self):
+        hand_ratings_turn1_made = dict()
+        hand_ratings_turn2_made = dict()
+        hand_ratings_turn1_draw = dict()
+        hand_ratings_turn2_draw = dict()
+
+        hand_ratings_turn1_made['absolute_nuts'] = dict()
+        hand_ratings_turn1_made['shared_nuts'] = dict()
+        hand_ratings_turn1_made['strong_backup_hand'] = dict()
+        hand_ratings_turn1_made['made_hand_but_pot_dominated'] = dict()
+        hand_ratings_turn1_draw['stronger_draw'] = dict()
+        hand_ratings_turn1_draw['weaker_draw'] = dict()
+
+        hand_ratings_turn2_made['absolute_nuts'] = dict()
+        hand_ratings_turn2_made['shared_nuts'] = dict()
+        hand_ratings_turn2_made['strong_backup_hand'] = dict()
+        hand_ratings_turn2_made['made_hand_but_pot_dominated'] = dict()
+        hand_ratings_turn2_draw['stronger_draw'] = dict()
+        hand_ratings_turn2_draw['weaker_draw'] = dict()
+
+        # STRONGER DRAWS
+        # flop1
+        hand_ratings_turn1_draw['stronger_draw']['turned_nut_flush_draw_some_set_no_straight_compl_turn1'] = self.turned_nut_flush_draw_some_set_no_straight_compl_turn1
+        hand_ratings_turn1_draw['stronger_draw']['turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_no_straight_compl_turn1'] = self.turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_no_straight_compl_turn1
+        hand_ratings_turn1_draw['stronger_draw']['turned_nut_wrap_draw_some_set_turn1'] = self.turned_nut_wrap_draw_some_set_turn1
+        hand_ratings_turn1_draw['stronger_draw']['turned_nut_wrap_draw_top_two_pair_or_top_pair_with_any_turn1'] = self.turned_nut_wrap_draw_top_two_pair_or_top_pair_with_any_turn1
+        hand_ratings_turn1_draw['stronger_draw']['turned_nut_flush_draw_any_wrap_turn1'] = self.turned_nut_flush_draw_any_wrap_turn1
+        hand_ratings_turn1_draw['stronger_draw']['turned_nut_flush_draw_some_set_with_straight_compl_turn1'] = self.turned_nut_flush_draw_some_set_with_straight_compl_turn1
+        hand_ratings_turn1_draw['stronger_draw']['turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn1'] = self.turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn1
+        hand_ratings_turn1_draw['stronger_draw']['turned_nut_flush_draw_both_turns_different_suit_turn1'] = self.turned_nut_flush_draw_both_turns_different_suit_turn1
+        hand_ratings_turn1_draw['stronger_draw']['turned_nut_flush_draw_top_set_straight_completed_turn1'] = self.turned_nut_flush_draw_top_set_straight_completed_turn1
+        hand_ratings_turn1_draw['stronger_draw']['turned_any_wrap_any_flush_turn1'] = self.turned_any_wrap_any_flush_turn1
+        # flop2
+        hand_ratings_turn2_draw['stronger_draw']['turned_nut_flush_draw_some_set_no_straight_compl_turn2'] = self.turned_nut_flush_draw_some_set_no_straight_compl_turn2
+        hand_ratings_turn2_draw['stronger_draw']['turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_no_straight_compl_turn2'] = self.turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_no_straight_compl_turn2
+        hand_ratings_turn2_draw['stronger_draw']['turned_nut_wrap_draw_some_set_turn2'] = self.turned_nut_wrap_draw_some_set_turn2
+        hand_ratings_turn2_draw['stronger_draw']['turned_nut_wrap_draw_top_two_pair_or_top_pair_with_any_turn2'] = self.turned_nut_wrap_draw_top_two_pair_or_top_pair_with_any_turn2
+        hand_ratings_turn2_draw['stronger_draw']['turned_nut_flush_draw_any_wrap_turn2'] = self.turned_nut_flush_draw_any_wrap_turn2
+        hand_ratings_turn2_draw['stronger_draw']['turned_nut_flush_draw_some_set_with_straight_compl_turn2'] = self.turned_nut_flush_draw_some_set_with_straight_compl_turn2
+        hand_ratings_turn2_draw['stronger_draw']['turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn2'] = self.turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn2
+        hand_ratings_turn2_draw['stronger_draw']['turned_nut_flush_draw_both_turns_different_suit_turn2'] = self.turned_nut_flush_draw_both_turns_different_suit_turn2
+        hand_ratings_turn2_draw['stronger_draw']['turned_nut_flush_draw_top_set_straight_completed_turn2'] = self.turned_nut_flush_draw_top_set_straight_completed_turn2
+        hand_ratings_turn2_draw['stronger_draw']['turned_any_wrap_any_flush_turn2'] = self.turned_any_wrap_any_flush_turn2
+
+        # WEAKER DRAWS
+        # flop1
+        hand_ratings_turn1_draw['weaker_draw']['turned_nut_wrap_draw_turn1'] = self.turned_nut_wrap_draw_turn1
+        hand_ratings_turn1_draw['weaker_draw']['turned_some_wrap_draw_turn1'] = self.turned_some_wrap_draw_turn1
+        hand_ratings_turn1_draw['weaker_draw']['turned_top_set_with_something_completed_turn1'] = self.turned_top_set_with_something_completed_turn1
+        hand_ratings_turn1_draw['weaker_draw']['turned_some_set_with_something_completed_turn1'] = self.turned_some_set_with_something_completed_turn1
+        # flop2
+        hand_ratings_turn2_draw['weaker_draw']['turned_nut_wrap_draw_turn2'] = self.turned_nut_wrap_draw_turn2
+        hand_ratings_turn2_draw['weaker_draw']['turned_some_wrap_draw_turn2'] = self.turned_some_wrap_draw_turn2
+        hand_ratings_turn2_draw['weaker_draw']['turned_top_set_with_something_completed_turn2'] = self.turned_top_set_with_something_completed_turn2
+        hand_ratings_turn2_draw['weaker_draw']['turned_some_set_with_something_completed_turn2'] = self.turned_some_set_with_something_completed_turn2
+
+        # ABSOLUTE NUTS
+        # flop1
+        hand_ratings_turn1_made['absolute_nuts']['turned_quads_turn1'] = self.turned_quads_turn1
+        hand_ratings_turn1_made['absolute_nuts']['turned_overhouse_turn1'] = self.turned_overhouse_turn1
+        hand_ratings_turn1_made['absolute_nuts']['turned_nut_flush_turn1'] = self.turned_nut_flush_turn1
+        hand_ratings_turn1_made['absolute_nuts']['turned_straight_flush_on_turn1'] = self.turned_straight_flush_on_turn1
+        # flop2
+        hand_ratings_turn2_made['absolute_nuts']['turned_quads_turn2'] = self.turned_quads_turn2
+        hand_ratings_turn2_made['absolute_nuts']['turned_overhouse_turn2'] = self.turned_overhouse_turn2
+        hand_ratings_turn2_made['absolute_nuts']['turned_nut_flush_turn2'] = self.turned_nut_flush_turn2
+        hand_ratings_turn2_made['absolute_nuts']['turned_straight_flush_on_turn2'] = self.turned_straight_flush_on_turn2
+
+        # SHARED NUTS
+        # flop1
+        hand_ratings_turn1_made['shared_nuts']['turned_nut_straight_turn1'] = self.turned_nut_straight_turn1
+        # flop2
+        hand_ratings_turn2_made['shared_nuts']['turned_nut_straight_turn2'] = self.turned_nut_straight_turn2
+
+        # STRONG BACKUP HAND
+        # flop1
+        hand_ratings_turn1_made['strong_backup_hand']['turned_some_set_nothing_completed_turn1'] = self.turned_some_set_nothing_completed_turn1
+        hand_ratings_turn1_made['strong_backup_hand']['turned_top_two_pair_turn1'] = self.turned_top_two_pair_turn1
+        hand_ratings_turn1_made['strong_backup_hand']['turned_top_pair_with_another_pair_turn1'] = self.turned_top_pair_with_another_pair_turn1
+        hand_ratings_turn1_made['strong_backup_hand']['turned_trips_turn1'] = self.turned_trips_turn1
+        # flop2
+        hand_ratings_turn2_made['strong_backup_hand']['turned_some_set_nothing_completed_turn2'] = self.turned_some_set_nothing_completed_turn2
+        hand_ratings_turn2_made['strong_backup_hand']['turned_top_two_pair_turn2'] = self.turned_top_two_pair_turn2
+        hand_ratings_turn2_made['strong_backup_hand']['turned_top_pair_with_another_pair_turn2'] = self.turned_top_pair_with_another_pair_turn2
+        hand_ratings_turn2_made['strong_backup_hand']['turned_trips_turn2'] = self.turned_trips_turn2
+
+        # MADE HAND POTENTIALLY DOMINATED
+        # flop1
+        hand_ratings_turn1_made['made_hand_but_pot_dominated']['turned_nut_house_with_overhouse_avail_turn1'] = self.turned_nut_house_with_overhouse_avail_turn1
+        hand_ratings_turn1_made['made_hand_but_pot_dominated']['turned_underhouse_turn1'] = self.turned_underhouse_turn1
+        hand_ratings_turn1_made['made_hand_but_pot_dominated']['turned_second_nut_house_turn1'] = self.turned_second_nut_house_turn1
+        hand_ratings_turn1_made['made_hand_but_pot_dominated']['turned_weak_house_turn1'] = self.turned_weak_house_turn1
+        # flop2
+        hand_ratings_turn2_made['made_hand_but_pot_dominated']['turned_nut_house_with_overhouse_avail_turn2'] = self.turned_nut_house_with_overhouse_avail_turn2
+        hand_ratings_turn2_made['made_hand_but_pot_dominated']['turned_underhouse_turn2'] = self.turned_underhouse_turn2
+        hand_ratings_turn2_made['made_hand_but_pot_dominated']['turned_second_nut_house_turn2'] = self.turned_second_nut_house_turn2
+        hand_ratings_turn2_made['made_hand_but_pot_dominated']['turned_weak_house_turn2'] = self.turned_weak_house_turn2
+
+        did_I_hit_anything_on_turn = False
+        # print and log what I hit on flop
+        for made_hands in hand_ratings_turn1_made:
+            for hand in hand_ratings_turn1_made[made_hands]:
+                if hand_ratings_turn1_made[made_hands][hand]:
+                    print(f'I hit the following on the TURN: {hand}')
+                    logger.info(f' I hit the following on the TURN: {hand}')
+                    did_I_hit_anything_on_turn = True
+
+        for made_hands in hand_ratings_turn1_draw:
+            for hand in hand_ratings_turn1_draw[made_hands]:
+                if hand_ratings_turn1_draw[made_hands][hand]:
+                    print(f'I hit the following on the TURN: {hand}')
+                    logger.info(f'I hit the following on the TURN: {hand}')
+                    did_I_hit_anything_on_turn = True
+        # add if I hit nothing then print log I hit nothing on the flop
+        if not did_I_hit_anything_on_turn:
+            print('I did not hit anything on TURN')
+            logger.info('I did not hit anything on TURN')
+
+        # summary of what I hit on turn
+        hand_ratings_turn1_summary = dict()
+        hand_ratings_turn2_summary = dict()
+        # need to check if below loop is correct
+        hand_ratings_turn1_summary['absolute_nuts'] = True if any([card for card in hand_ratings_turn1_made['absolute_nuts']]) else False
+        hand_ratings_turn1_summary['shared_nuts'] = True if any([card for card in hand_ratings_turn1_made['shared_nuts']]) else False
+        hand_ratings_turn1_summary['strong_backup_hand'] = True if any([card for card in hand_ratings_turn1_made['strong_backup_hand']]) else False
+        hand_ratings_turn1_summary['made_hand_but_pot_dominated'] = True if any([card for card in hand_ratings_turn1_made['made_hand_but_pot_dominated']]) else False
+        hand_ratings_turn1_summary['stronger_draw'] = True if any([card for card in hand_ratings_turn1_draw['stronger_draw']]) else False
+        hand_ratings_turn1_summary['weaker_draw'] = True if any([card for card in hand_ratings_turn1_draw['weaker_draw']]) else False
+
+        hand_ratings_turn2_summary['absolute_nuts'] = True if any([card for card in hand_ratings_turn2_made['absolute_nuts']]) else False
+        hand_ratings_turn2_summary['shared_nuts'] = True if any([card for card in hand_ratings_turn2_made['shared_nuts']]) else False
+        hand_ratings_turn2_summary['strong_backup_hand'] = True if any([card for card in hand_ratings_turn2_made['strong_backup_hand']]) else False
+        hand_ratings_turn2_summary['made_hand_but_pot_dominated'] = True if any([card for card in hand_ratings_turn2_made['made_hand_but_pot_dominated']]) else False
+        hand_ratings_turn2_summary['stronger_draw'] = True if any([card for card in hand_ratings_turn2_draw['stronger_draw']]) else False
+        hand_ratings_turn2_summary['weaker_draw'] = True if any([card for card in hand_ratings_turn2_draw['weaker_draw']]) else False
+
+        print(f'hand_ratings_turn1_summary looks like: {hand_ratings_turn1_summary}')
+        logger.info(f'hand_ratings_turn1_summary looks like: {hand_ratings_turn1_summary}')
+        print(f'hand_ratings_turn2_summary looks like: {hand_ratings_turn2_summary}')
+        logger.info(f'hand_ratings_turn2_summary looks like: {hand_ratings_turn2_summary}')
+
+        return hand_ratings_turn1_made, hand_ratings_turn2_made, hand_ratings_turn1_draw, hand_ratings_turn2_draw, hand_ratings_turn1_summary, hand_ratings_turn2_summary
 
     @staticmethod
     def did_board_pair_on_turn(turn):
@@ -1191,8 +1375,8 @@ class FillMyHandOnTurn:
         nut_wrap_in_my_hand_turn2 = False if (self.did_board_pair_on_turn2 or self.did_flush_completed_on_turn2 or self.did_straight_complete_on_turn2) else nut_wrap_in_my_hand_turn2
         any_wrap_in_my_hand_turn2 = False if (self.did_board_pair_on_turn1 or self.did_flush_completed_on_turn1 or self.did_straight_complete_on_turn1) else any_wrap_in_my_hand_turn2
 
-        any_wrap_in_my_hand_turn1 = True if nut_wrap_in_my_hand_turn1 else any_wrap_in_my_hand_turn1
-        any_wrap_in_my_hand_turn2 = True if nut_wrap_in_my_hand_turn2 else any_wrap_in_my_hand_turn2
+        # any_wrap_in_my_hand_turn1 = True if nut_wrap_in_my_hand_turn1 else any_wrap_in_my_hand_turn1
+        # any_wrap_in_my_hand_turn2 = True if nut_wrap_in_my_hand_turn2 else any_wrap_in_my_hand_turn2
         return nut_wrap_in_my_hand_turn1, nut_wrap_in_my_hand_turn2, any_wrap_in_my_hand_turn1, any_wrap_in_my_hand_turn2
 
     def set_on_turn(self):
@@ -1493,162 +1677,3 @@ class FillMyHandOnTurn:
 
         # no need to Nullify, individual bits nullified in their functions already
         return turned_any_wrap_any_flush_turn1, turned_any_wrap_any_flush_turn2
-
-    def my_hand_ratings_on_both_turns(self):
-        hand_ratings_turn1_made = dict()
-        hand_ratings_turn2_made = dict()
-        hand_ratings_turn1_draw = dict()
-        hand_ratings_turn2_draw = dict()
-
-        # MADE HANDS TURN
-        # turn 1 MADE
-        hand_ratings_turn1_made[7] = True if any([self.turned_overhouse_turn1,
-                                                  self.turned_quads_turn1,
-                                                  self.turned_nut_flush_turn1,
-                                                  self.turned_straight_flush_on_turn1]) else False
-        hand_ratings_turn1_made[6.75] = True if any([self.turned_top_set_no_made_straight_or_flush_turn1,
-                                                     self.turned_nut_straight_turn1,
-                                                     self.turned_nut_house_turn1]) else False
-        hand_ratings_turn1_made[6] = True if any([self.turned_nut_house_with_overhouse_avail_turn1,
-                                                  self.turned_some_set_no_made_straight_or_flush_turn1,
-                                                  self.turned_underhouse_turn1,
-                                                  self.turned_second_nut_house_turn1,
-                                                  self.turned_weak_house_turn1,
-                                                  self.turned_trips_turn1,]) else False
-        hand_ratings_turn1_made[5] = True if any([self.turned_top_set_with_something_completed_turn1,
-                                                  self.turned_some_set_with_something_completed_turn1,
-                                                  self.turned_top_two_pair_turn1,
-                                                  self.turned_top_pair_with_another_pair_turn1,
-                                                  self.turned_weak_house_turn1]) else False
-        # turn2 MADE
-        hand_ratings_turn2_made[7] = True if any([self.turned_overhouse_turn2,
-                                                  self.turned_quads_turn2,
-                                                  self.turned_nut_flush_turn2,
-                                                  self.turned_straight_flush_on_turn2]) else False
-        hand_ratings_turn2_made[6.75] = True if any([self.turned_top_set_no_made_straight_or_flush_turn2,
-                                                     self.turned_nut_straight_turn2,
-                                                     self.turned_nut_house_turn2]) else False
-        hand_ratings_turn2_made[6] = True if any([self.turned_nut_house_with_overhouse_avail_turn2,
-                                                  self.turned_some_set_no_made_straight_or_flush_turn2,
-                                                  self.turned_underhouse_turn2,
-                                                  self.turned_second_nut_house_turn2,
-                                                  self.turned_weak_house_turn2,
-                                                  self.turned_trips_turn2,
-                                                  ]) else False
-        hand_ratings_turn2_made[5] = True if any([self.turned_top_set_with_something_completed_turn2,
-                                                  self.turned_some_set_with_something_completed_turn2,
-                                                  self.turned_top_two_pair_turn2,
-                                                  self.turned_top_pair_with_another_pair_turn2,
-                                                  self.turned_weak_house_turn2]) else False
-        # DRAW HANDS TURN
-        # turn 1 DRAW
-        hand_ratings_turn1_draw[7] = True if any([self.turned_nut_flush_draw_any_wrap_turn1,
-                                                  self.turned_nut_flush_draw_both_turns_different_suit_turn1]) else False
-        hand_ratings_turn1_draw[6.75] = True if any([self.turned_nut_flush_draw_some_set_no_straight_compl_turn1,
-                                                     self.turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_no_straight_compl_turn1,
-                                                     self.turned_nut_wrap_draw_some_set_turn1,
-                                                     self.turned_nut_wrap_draw_top_two_pair_or_top_pair_with_any_turn1]) else False
-        hand_ratings_turn1_draw[6] = True if any([self.turned_any_wrap_any_flush_turn1,
-                                                  self.turned_nut_flush_draw_some_set_with_straight_compl_turn1,
-                                                  self.turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn1,
-                                                  self.turned_nut_flush_draw_top_set_straight_completed_turn1,
-                                                  ]) else False
-        # turn 2 DRAW
-        hand_ratings_turn2_draw[7] = True if any([self.turned_nut_flush_draw_any_wrap_turn2,
-                                                  self.turned_nut_flush_draw_both_turns_different_suit_turn2]) else False
-        hand_ratings_turn2_draw[6.75] = True if any([self.turned_nut_flush_draw_some_set_no_straight_compl_turn2,
-                                                     self.turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_no_straight_compl_turn2,
-                                                     self.turned_nut_wrap_draw_some_set_turn2,
-                                                     self.turned_nut_wrap_draw_top_two_pair_or_top_pair_with_any_turn2]) else False
-        hand_ratings_turn2_draw[6] = True if any([self.turned_any_wrap_any_flush_turn2,
-                                                  self.turned_nut_flush_draw_some_set_with_straight_compl_turn2,
-                                                  self.turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn2,
-                                                  self.turned_nut_flush_draw_top_set_straight_completed_turn2]) else False
-
-        print('##################   Breakdown what I hit on turn   ########################:')
-        what_I_hit_on_turn_for_logger_only = {
-            # MADE hands turn1
-            'turned_overhouse_turn1': True if self.turned_overhouse_turn1 else False,
-            'turned_quads_turn1': True if self.turned_quads_turn1 else False,
-            'turned_nut_flush_turn1': True if self.turned_nut_flush_turn1 else False,
-            'turned_straight_flush_on_turn1': True if self.turned_straight_flush_on_turn1 else False,
-            'turned_top_set_no_made_straight_or_flush_turn1': True if self.turned_top_set_no_made_straight_or_flush_turn1 else False,
-            'turned_nut_straight_turn1': True if self.turned_nut_straight_turn1 else False,
-            'turned_nut_house_turn1': True if self.turned_nut_house_turn1 else False,
-            'turned_nut_house_with_overhouse_avail_turn1': True if self.turned_nut_house_with_overhouse_avail_turn1 else False,
-            'turned_some_set_no_made_straight_or_flush_turn1': True if self.turned_some_set_no_made_straight_or_flush_turn1 else False,
-            'turned_underhouse_turn1': True if self.turned_underhouse_turn1 else False,
-            'turned_top_set_with_something_completed_turn1': True if self.turned_top_set_with_something_completed_turn1 else False,
-            'turned_some_set_with_something_completed_turn1': True if self.turned_some_set_with_something_completed_turn1 else False,
-            'turned_top_two_pair_turn1': True if self.turned_top_two_pair_turn1 else False,
-            'turned_top_pair_with_another_pair_turn1': True if self.turned_top_pair_with_another_pair_turn1 else False,
-            'turned_second_nut_house_turn1': True if self.turned_second_nut_house_turn1 else False,
-            'turned_weak_house_turn1': True if self.turned_weak_house_turn1 else False,
-            'turned_trips_turn1': True if self.turned_trips_turn1 else False,
-            # MADE hands turn2
-            'turned_overhouse_turn2': True if self.turned_overhouse_turn2 else False,
-            'turned_quads_turn2': True if self.turned_quads_turn2 else False,
-            'turned_nut_flush_turn2': True if self.turned_nut_flush_turn2 else False,
-            'turned_straight_flush_on_turn2': True if self.turned_straight_flush_on_turn2 else False,
-            'turned_top_set_no_made_straight_or_flush_turn2': True if self.turned_top_set_no_made_straight_or_flush_turn2 else False,
-            'turned_nut_straight_turn2': True if self.turned_nut_straight_turn2 else False,
-            'turned_nut_house_turn2': True if self.turned_nut_house_turn2 else False,
-            'turned_nut_house_with_overhouse_avail_turn2': True if self.turned_nut_house_with_overhouse_avail_turn2 else False,
-            'turned_some_set_no_made_straight_or_flush_turn2': True if self.turned_some_set_no_made_straight_or_flush_turn2 else False,
-            'turned_underhouse_turn2': True if self.turned_underhouse_turn2 else False,
-            'turned_top_set_with_something_completed_turn2': True if self.turned_top_set_with_something_completed_turn2 else False,
-            'turned_some_set_with_something_completed_turn2': True if self.turned_some_set_with_something_completed_turn2 else False,
-            'turned_top_two_pair_turn2': True if self.turned_top_two_pair_turn2 else False,
-            'turned_top_pair_with_another_pair_turn2': True if self.turned_top_pair_with_another_pair_turn2 else False,
-            'turned_second_nut_house_turn2': True if self.turned_second_nut_house_turn2 else False,
-            'turned_weak_house_turn2': True if self.turned_weak_house_turn2 else False,
-            'turned_trips_turn2': True if self.turned_trips_turn2 else False,
-            # DRAW hands turn1
-            'turned_nut_flush_draw_any_wrap_turn1': True if self.turned_nut_flush_draw_any_wrap_turn1 else False,
-            'turned_nut_flush_draw_both_turns_different_suit_turn1': True if self.turned_nut_flush_draw_both_turns_different_suit_turn1 else False,
-            'turned_nut_flush_draw_some_set_no_straight_compl_turn1': True if self.turned_nut_flush_draw_some_set_no_straight_compl_turn1 else False,
-            'turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_no_straight_compl_turn1': True if self.turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_no_straight_compl_turn1 else False,
-            'turned_nut_wrap_draw_some_set_turn1': True if self.turned_nut_wrap_draw_some_set_turn1 else False,
-            'turned_nut_wrap_draw_top_two_pair_or_top_pair_with_any_turn1': True if self.turned_nut_wrap_draw_top_two_pair_or_top_pair_with_any_turn1 else False,
-            'turned_any_wrap_any_flush_turn1': True if self.turned_any_wrap_any_flush_turn1 else False,
-            'turned_nut_flush_draw_some_set_with_straight_compl_turn1': True if self.turned_nut_flush_draw_some_set_with_straight_compl_turn1 else False,
-            'turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn1': True if self.turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn1 else False,
-            'turned_nut_flush_draw_top_set_straight_completed_turn1': True if self.turned_nut_flush_draw_top_set_straight_completed_turn1 else False,
-            # DRAW hands turn2
-            'turned_nut_flush_draw_any_wrap_turn2': True if self.turned_nut_flush_draw_any_wrap_turn2 else False,
-            'turned_nut_flush_draw_both_turns_different_suit_turn2': True if self.turned_nut_flush_draw_both_turns_different_suit_turn2 else False,
-            'turned_nut_flush_draw_some_set_no_straight_compl_turn2': True if self.turned_nut_flush_draw_some_set_no_straight_compl_turn2 else False,
-            'turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_no_straight_compl_turn2': True if self.turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_no_straight_compl_turn2 else False,
-            'turned_nut_wrap_draw_some_set_turn2': True if self.turned_nut_wrap_draw_some_set_turn2 else False,
-            'turned_nut_wrap_draw_top_two_pair_or_top_pair_with_any_turn2': True if self.turned_nut_wrap_draw_top_two_pair_or_top_pair_with_any_turn2 else False,
-            'turned_any_wrap_any_flush_turn2': True if self.turned_any_wrap_any_flush_turn2 else False,
-            'turned_nut_flush_draw_some_set_with_straight_compl_turn2': True if self.turned_nut_flush_draw_some_set_with_straight_compl_turn2 else False,
-            'turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn2': True if self.turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn2 else False,
-            'turned_nut_flush_draw_top_set_straight_completed_turn2': True if self.turned_nut_flush_draw_top_set_straight_completed_turn2 else False
-        }
-
-        if not any([hand for hand in what_I_hit_on_turn_for_logger_only.values()]):
-            print('I hit nothing on turn from main equity hand rating')
-            logger.info('I hit nothing on turn from main equity hand rating')
-        else:
-            for hand in what_I_hit_on_turn_for_logger_only:
-                if what_I_hit_on_turn_for_logger_only[hand]:
-                    print(f'I hit the following on the turn: {hand}')
-                    logger.info(f'I hit the following on the turn: {hand}')
-
-        # N.B Above hand_ratings_turn1_made looks like {7: True, 6.75: False, 6: True, 5: True}
-        max_hand_ratings_turn1_made = max([hand_rating for hand_rating in hand_ratings_turn1_made if hand_ratings_turn1_made[hand_rating]] + [0])
-        max_hand_ratings_turn2_made = max([hand_rating for hand_rating in hand_ratings_turn2_made if hand_ratings_turn2_made[hand_rating]] + [0])
-        max_hand_ratings_turn1_draw = max([hand_rating for hand_rating in hand_ratings_turn1_draw if hand_ratings_turn1_draw[hand_rating]] + [0])
-        max_hand_ratings_turn2_draw = max([hand_rating for hand_rating in hand_ratings_turn2_draw if hand_ratings_turn2_draw[hand_rating]] + [0])
-
-        print(f'rating for hand_ratings_turn1_made is {max_hand_ratings_turn1_made}')
-        logger.info(f'rating for hand_ratings_turn1_made is {max_hand_ratings_turn1_made}')
-        print(f'rating for hand_ratings_turn2_made is {max_hand_ratings_turn2_made}')
-        logger.info(f'rating for hand_ratings_turn2_made is {max_hand_ratings_turn2_made}')
-        print(f'rating for hand_ratings_turn1_draw is {max_hand_ratings_turn1_draw}')
-        logger.info(f'rating for hand_ratings_turn1_draw is {max_hand_ratings_turn1_draw}')
-        print(f'rating for hand_ratings_turn2_draw is {max_hand_ratings_turn2_draw}')
-        logger.info(f'rating for hand_ratings_turn2_draw is {max_hand_ratings_turn2_draw}')
-
-        return max_hand_ratings_turn1_made, max_hand_ratings_turn2_made, max_hand_ratings_turn1_draw, max_hand_ratings_turn2_draw

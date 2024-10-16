@@ -34,6 +34,10 @@ class PotSizeAndActionBehindMe:
 		Pre_flop it will simply sum the action_so_far dictionary values.
 		I need to calculate it pre-flop because of the SPR tracker, which uses the pot size to calculate SPR.
 		crop_rectangle tuple represents (LEFT, UPPER, RIGHT, LOWER).
+
+		N.B. The pot size is the number that's higher up; it won't change as people bet on the current street.
+		Whereas the number that's just below it is the 'total current bet' and includes the bets/calls currently
+		out there.
 		"""
 		if pre_flop:  # not needed pre_flop, we compare amount on our button to blinds
 			return False

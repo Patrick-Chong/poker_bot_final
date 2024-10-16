@@ -19,9 +19,6 @@ class AnalyseFlopDecision:
         self.suit_list = suit_list
         self.big_blind = big_blind
 
-        # self.check_raise_f = self.helper_check_raise()  # UNUSED CURRENTLY, USE LATER
-        self.check_bet_three_bet_behind_me = self.check_bet_three_bet()
-
     def has_it_been_three_bet_or_more(self):
         """This won't be perfect because someone could bet small, and someone after that could raise pot.
         So it won't be exactly 3 or 4x pot for example.
@@ -29,145 +26,373 @@ class AnalyseFlopDecision:
         three bet.
 
         And I've checked that the pot size is how much is in the pot, and does NOT include what people
-        have bet in this round of betting."""
+        have bet in this round of betting.
+
+        OUTSTANDING ISSUE:  as mentioned above, that distinction is quite important, whether someone
+        has bet and others have called or soeone has raised a bet.
+        Does it make a difference?
+        Yes, the difference is that you are calling 1x the pot vs 3 or 4X the pot!!
+        If you can differentiate this then there is no difference beyond it."""
         if self.guy_to_right_bet_size >= 2.5*self.pot_size:
             return True
         return False
 
+    def flopped_top_set_no_made_straight_or_flush(self, my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
+                                                  my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
+                                                  hand_ratings_flop1_summary, hand_ratings_flop2_summary,
+                                                  AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
+                                                  my_SPR):
+        # I have top set nothing complete on both flops
+        if AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flopped_top_set_no_made_flush_straight_flop2:
+            return 'BET', True
 
-    def analyse_action_on_flop(self, my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2, my_hand_rating_draw_on_flop1,
-                               my_hand_rating_draw_on_flop2, AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me):
+        # top set + (1 / 1.5 / 2 / 3.5 / 4)
+        if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and any([my_hand_rating_made_on_flop2['made_hand_unlikely_to_change'],
+                                                                      my_hand_rating_made_on_flop2['made_nuts_but_vulnerable'],
+                                                                      my_hand_rating_made_on_flop2['made_hand_but_pot_dominated'],
+                                                                      my_hand_rating_draw_on_flop2['monster_draw'],
+                                                                      my_hand_rating_draw_on_flop2['strong_draw']])) or \
+            (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and any([my_hand_rating_made_on_flop1['made_hand_unlikely_to_change'],
+                                                                      my_hand_rating_made_on_flop1['made_nuts_but_vulnerable'],
+                                                                      my_hand_rating_made_on_flop1['made_hand_but_pot_dominated'],
+                                                                      my_hand_rating_draw_on_flop1['monster_draw'],
+                                                                      my_hand_rating_draw_on_flop1['strong_draw']])):
+                return 'BET', True
+
+        # top set + (3)
+        if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 + my_hand_rating_made_on_flop2['weak_draw']) or \
+                (AMHOF.flopped_top_set_no_made_flush_straight_flop2 + my_hand_rating_made_on_flop1['weak_draw']):
+            if not guy_to_right_bet_size:
+                return 'BET'
+            else:
+                return 'CALL'
+
+        # top set + nothing completed on other board
+        # I am in position
+        if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.nothing_completed_flop2) or \
+                (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.nothing_completed_flop1):
+            if no_players_to_act_ahead_of_me == 0:
+                if not self.guy_to_right_bet_size:
+                    return 'BET', False
+            if not self.guy_to_right_bet_size:
+                return 'BET', False
+            # After some thought, I am always at least calling in this spot no matter what.
+            return 'CALL', False
+
+    def board_paired_on_flop(self, my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
+                             my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
+                             hand_ratings_flop1_summary, hand_ratings_flop2_summary,
+                             AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
+                             my_SPR, extra_information, hit_anything_hand_ratings_flop1, hit_anything_hand_ratings_flop2):
+
+        # if SPR is <= 1, and I have any sort of trips or house (with the exception it wasn't three bet pre_flop and there is an ace on
+        # the flop that is paired ; then just get it in regardless.
+
+        # possible non-nutted houses on flop: 1) underhouse, 2) trips, 3) nut house with overhouse avail
+        # N.B. reminder: only 'one' house is possible on the flop, no such thing as second or third nut house.
+        if no_players_to_act_ahead_of_me == 0:
+            if not guy_to_right_bet_size:
+                if (AMHOF.flopped_underhouse_flop1 or AMHOF.flopped_trips_flop1 or AMHOF.flopped_house_with_overhouse_avail_flop1) and \
+                        (AMHOF.nothing_completed_flop2 or hit_anything_hand_ratings_flop2) or \
+                   (AMHOF.flopped_underhouse_flop2 or AMHOF.flopped_trips_flop2 or AMHOF.flopped_house_with_overhouse_avail_flop2) and \
+                        (AMHOF.nothing_completed_flop1 or hit_anything_hand_ratings_flop1):
+                    return 'BET', False  # fold to 3-bet here
+            else:
+                if my_SPR >= 4 or my_SPR <= 1:
+                    return 'CALL', False  # fold to 3-bet
+
+        else:
+            if my_SPR >= 4 or my_SPR <= 1:
+                if (AMHOF.flopped_underhouse_flop1 or AMHOF.flopped_trips_flop1 or AMHOF.flopped_house_with_overhouse_avail_flop1) and \
+                    any([hand_ratings_flop2_summary['made_hand_unlikely_to_change'],
+                         hand_ratings_flop2_summary['made_hand_but_pot_dominated'],
+                         hand_ratings_flop2_summary['strong_draw'],
+                         hand_ratings_flop2_summary['monster_draw']]) or \
+                    (AMHOF.flopped_underhouse_flop2 or AMHOF.flopped_trips_flop2 or AMHOF.flopped_house_with_overhouse_avail_flop2) and \
+                    any([hand_ratings_flop1_summary['made_hand_unlikely_to_change'],
+                         hand_ratings_flop1_summary['made_hand_but_pot_dominated'],
+                         hand_ratings_flop1_summary['strong_draw'],
+                         hand_ratings_flop1_summary['monster_draw']]):
+                    if guy_to_right_bet_size:
+                        return 'CALL', False  # TO DO: fold to 3-bet (e.g. if someone behind you raises or if it was 3-bet before you)
+
+                    else:
+                        return 'BET', False  # TO DO: fold to 3-bet or raise behind me or check raise
+
+        # exploit - TO DO: add condition;
+        # should exploit if flop is low card paired and cards are far from each other, e.g. 3 3 9
+        if no_players_to_act_ahead_of_me == 0:
+            if not guy_to_right_bet_size:
+                if my_SPR >= 4 or my_SPR <= 1:
+                    return 'BET', False  # FOLD to any resistance
+
+    def flush_completed_on_flop(self, my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
+                             my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
+                             hand_ratings_flop1_summary, hand_ratings_flop2_summary,
+                             AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
+                             my_SPR, extra_information, hit_anything_hand_ratings_flop1, hit_anything_hand_ratings_flop2):
+
+        # exploit
+        if AMHOF.is_flush_completed_on_flop1 and any([hand_ratings_flop2_summary['made_hand_unlikely_to_change'],
+                         hand_ratings_flop2_summary['made_hand_but_pot_dominated'],
+                         hand_ratings_flop2_summary['strong_draw'],
+                         hand_ratings_flop2_summary['monster_draw']]) or \
+            AMHOF.is_flush_completed_on_flop2 and any([hand_ratings_flop1_summary['made_hand_unlikely_to_change'],
+                         hand_ratings_flop1_summary['made_hand_but_pot_dominated'],
+                         hand_ratings_flop1_summary['strong_draw'],
+                         hand_ratings_flop1_summary['monster_draw']]):
+            if no_players_to_act_ahead_of_me <= 0:
+                if not guy_to_right_bet_size:
+                    if my_SPR >= 4:
+                        return 'BET', False  # fold to any resistance
+
+            else:
+                # TO DO: if last to act bets, and I have flush and something decent on other board, call to see what happens on turn
+                # typically if they don't have it, they will check the turn
+                # Need functionality to detect if last to act bets, so add this later
+                pass
+
+        # I have second nut flush and something decent on other board
+        if AMHOF.how_nutted_is_my_flush_flop1 == 'second' and any([
+                         hand_ratings_flop2_summary['made_hand_unlikely_to_change'],
+                         hand_ratings_flop2_summary['made_hand_but_pot_dominated'],
+                         hand_ratings_flop2_summary['strong_draw'],
+                         hand_ratings_flop2_summary['monster_draw']]) or \
+            AMHOF.how_nutted_is_my_flush_flop2 == 'second' and any([
+                         hand_ratings_flop1_summary['made_hand_unlikely_to_change'],
+                         hand_ratings_flop1_summary['made_hand_but_pot_dominated'],
+                         hand_ratings_flop1_summary['strong_draw'],
+                         hand_ratings_flop1_summary['monster_draw']]):
+            if no_players_to_act_ahead_of_me == 0:
+                if guy_to_right_bet_size:
+                    if my_SPR >= 4 or my_SPR <= 1:
+                        return 'CALL', False  # definitely fold to 3-bet
+                else:
+                    if my_SPR >= 4 or my_SPR <= 1:
+                        return 'BET', False  # fold to 3-bet
+            else:
+                # fold to any bet OOP, there are much better spots
+                # unless last to act is betting, then can bluff catch?
+                # but need to functionality to detect last to act betting.
+                pass
+
+    def flopped_nut_house(self, my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
+                             my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
+                             hand_ratings_flop1_summary, hand_ratings_flop2_summary,
+                             AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
+                             my_SPR, extra_information, hit_anything_hand_ratings_flop1, hit_anything_hand_ratings_flop2):
+
+        if AMHOF.nut_house_on_flop1 and AMHOF.nut_house_on_flop2:
+            return 'BET', True
+
+        if AMHOF.nut_house_on_flop1 and any([
+                         hand_ratings_flop2_summary['made_hand_unlikely_to_change'],
+                         hand_ratings_flop2_summary['made_hand_but_pot_dominated'],
+                         hand_ratings_flop2_summary['strong_draw'],
+                         hand_ratings_flop2_summary['monster_draw']]) or \
+            AMHOF.nut_house_on_flop2 and any([
+                         hand_ratings_flop1_summary['made_hand_unlikely_to_change'],
+                         hand_ratings_flop1_summary['made_hand_but_pot_dominated'],
+                         hand_ratings_flop1_summary['strong_draw'],
+                         hand_ratings_flop1_summary['monster_draw']]):
+            return 'BET', True  # bet get it in
+
+        if (AMHOF.nut_house_on_flop1 and hand_ratings_flop2_summary['weak_draw']) or \
+            (AMHOF.nut_house_on_flop2 and hand_ratings_flop1_summary['weak_draw']):
+            return 'CALL', False  # I think I would call a three-bet
+
+        # I have nothing rated on other board, and other board not completed
+        if AMHOF.nut_house_on_flop1 and not hit_anything_hand_ratings_flop2:
+            if AMHOF.nothing_completed_flop2:
+                if no_players_to_act_ahead_of_me == 0:
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+                    else:
+                        return 'CALL', False
+                else:
+                    return 'CALL', False  # I think I would call a 3-bet even but ideally not get it in yet
+            else:
+                if no_players_to_act_ahead_of_me == 0:
+                    if not guy_to_right_bet_size:
+                        return 'BET', False  # TO DO: ADD fold to three-bet as I have nothing on completed board
+                    else:
+                        return 'CALL', False  # sticky situation I have nuts on one board but other comlete and I have nothing, still call and see turn
+                else:
+                    return 'CALL', False
+
+        if AMHOF.nut_house_on_flop2 and hit_anything_hand_ratings_flop1:
+            if AMHOF.nothing_completed_flop1:
+                if no_players_to_act_ahead_of_me == 0:
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+                    else:
+                        return 'CALL', False
+                else:
+                    return 'CALL', False  # I think I would call a 3-bet even but ideally not get it in yet
+            else:
+                if no_players_to_act_ahead_of_me == 0:
+                    if not guy_to_right_bet_size:
+                        return 'BET', False  # TO DO: ADD fold to three-bet as I have nothing on completed board
+                    else:
+                        return 'CALL', False  # sticky situation I have nuts on one board but other comlete and I have nothing, still call and see turn
+                else:
+                    return 'CALL', False
+
+    def analyse_action_on_flop(self, my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
+                               my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
+                               hand_ratings_flop1_summary, hand_ratings_flop2_summary,
+                               AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
+                               my_SPR, extra_information):
         """
         Options here:
         - hand_ratings_flop1_made;
             - 'made_hand_wont_change'
             - 'made_hand_unlikely_to_change'
-            - 'made_hand_vulnerable'
+            - 'made_nuts_but_vulnerable'
             - 'made_hand_but_pot_dominated'
-            - 'dead_on_flop'
         - hand_ratings_flop1_draw;
-            - 'nutted_draw'
             - 'monster_draw'
+            - 'weak_draw'
+            - 'strong_draw'
+
+        
 
         N.B.!!!
         As a reminder, look at ''both_flop_combination_rating_check'' - this also rated my hands in special cases,
         where one hand is super strong and other is not as strong.
+
+        If the decision is to BET and get it all in if possible, you want to return True as second
+        argument - it represents 'check_raise_hand_condition' met.
         """
 
-        # TO DO: If my SPR is <= 1.2 on the flop, then pot and go all in regardless, too shallow to do anything else
-
-        flop1_made = dict(made_hand_wont_change=False, made_hand_unlikely_to_change=False, made_hand_vulnerable=False,
-                          made_hand_but_pot_dominated=False, dead_on_flop=False)
-        flop1_draw = dict(nutted_draw=False, big_combo_draw=False, monster_draw=False)
-        flop2_made = dict(made_hand_wont_change=False, made_hand_unlikely_to_change=False,
-                          made_hand_vulnerable=False,
-                          made_hand_but_pot_dominated=False, dead_on_flop=False)
-        flop2_draw = dict(nutted_draw=False, big_combo_draw=False, monster_draw=False)
-
-        # identify what I have in flop1_made
-        for made_hands in my_hand_rating_made_on_flop1:
-            for hand in my_hand_rating_made_on_flop1[made_hands]:
-                if my_hand_rating_made_on_flop1[made_hands][hand]:
-                    flop1_made[made_hands] = True
-                    break
-        for made_hands in my_hand_rating_draw_on_flop1:
-            for hand in my_hand_rating_draw_on_flop1[made_hands]:
-                if my_hand_rating_draw_on_flop1[made_hands][hand]:
-                    flop1_draw[made_hands] = True
-                    break
-        for made_hands in my_hand_rating_made_on_flop2:
-            for hand in my_hand_rating_made_on_flop2[made_hands]:
-                if my_hand_rating_made_on_flop2[made_hands][hand]:
-                    flop2_made[made_hands] = True
-                    break
-        for made_hands in my_hand_rating_draw_on_flop2:
-            for hand in my_hand_rating_draw_on_flop2[made_hands]:
-                if my_hand_rating_draw_on_flop2[made_hands][hand]:
-                    flop2_draw[made_hands] = True
-                    break
-        flop1_all_hands = flop1_made
-        flop1_all_hands.update(flop1_draw)
-        flop2_all_hands = flop2_made
-        flop2_all_hands.update(flop2_draw)
-
-        action_to_take = 'FOLD'
-        check_call = False
-        bet_if_checked_to_me_otherwise_call = False
+        # TO DO: If my SPR is <= 1 on the flop, then pot and go all in regardless, too shallow to do anything else
+        # need to be careful, if it is multiway the pot could be quite big relative to your stack, so maybe only
+        # if it is heads up go in regardless
 
         # 0.5
-        # N.B. Second argument returned is check-raise; default all to False for now
-        if flop1_made['made_hand_wont_change'] or flop2_made['made_hand_wont_change']:
-            action_to_take = 'BET'
+        # N.B. Second argument returned is whether to check-raise; default all to False for now
+        if my_hand_rating_made_on_flop1['made_hand_wont_change'] or my_hand_rating_made_on_flop2['made_hand_wont_change']:
+            return 'BET', True
 
-        # 1 + anything
-        if flop1_all_hands['made_hand_unlikely_to_change'] and any(flop2_all_hands.values()):
-            action_to_take = 'BET'
-        if flop2_all_hands['made_hand_unlikely_to_change'] and any(flop1_all_hands.values()):
-            action_to_take = 'BET'
+        # helper, if I hit anything in hand_ratings_board1 or hand_ratings_board2
+        hit_anything_hand_ratings_flop1 = True if any([hand.values() for hand in (hand_ratings_flop1_summary[level] for level in hand_ratings_flop1_summary)][0]) else False
+        hit_anything_hand_ratings_flop2 = True if any([hand.values() for hand in (hand_ratings_flop2_summary[level] for level in hand_ratings_flop2_summary)][0]) else False
 
-        # 2 + (2.5, 3, 4)
-        if flop1_all_hands['made_hand_vulnerable'] and any([flop2_all_hands.get('made_hand_but_pot_dominated'), flop2_all_hands.get('nutted_draw'),
-                                                       flop2_all_hands.get('monster_draw')]):
-            bet_if_checked_to_me_otherwise_call = True
-        if flop2_all_hands['made_hand_vulnerable'] and any([flop1_all_hands.get('made_hand_but_pot_dominated'), flop1_all_hands.get('nutted_draw'),
-                                                       flop1_all_hands.get('monster_draw')]):
-            bet_if_checked_to_me_otherwise_call = True
+        # Treat top set nothing completed separately
+        if AMHOF.flopped_top_set_no_made_flush_straight_flop1 or AMHOF.flopped_top_set_no_made_flush_straight_flop2:
+            return self.flopped_top_set_no_made_straight_or_flush(my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
+                                                           my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
+                                                           hand_ratings_flop1_summary, hand_ratings_flop2_summary,
+                                                           AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
+                                                           my_SPR)
+
+        # Treat board pairing separately
+        if AMHOF.is_board_paired_on_flop1 or AMHOF.is_board_paired_on_flop2:
+            return self.board_paired_on_flop(my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
+                             my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
+                             hand_ratings_flop1_summary, hand_ratings_flop2_summary,
+                             AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
+                             my_SPR, extra_information, hit_anything_hand_ratings_flop1, hit_anything_hand_ratings_flop2)
+
+        # Treat flush completing separately
+        if AMHOF.is_flush_completed_on_flop1 or AMHOF.is_flush_completed_on_flop2:
+            return self.flush_completed_on_flop(my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
+                             my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
+                             hand_ratings_flop1_summary, hand_ratings_flop2_summary,
+                             AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
+                             my_SPR, extra_information, hit_anything_hand_ratings_flop1, hit_anything_hand_ratings_flop2)
+
+        # Treat nut house separately
+        if AMHOF.nut_house_on_flop1 or AMHOF.nut_house_on_flop2:
+            return self.flopped_nut_house(my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
+                             my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
+                             hand_ratings_flop1_summary, hand_ratings_flop2_summary,
+                             AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
+                             my_SPR, extra_information, hit_anything_hand_ratings_flop1, hit_anything_hand_ratings_flop2)
+
+        # MAIN STRATEGY
+        # 1 + anything (except 3, then call a BET or BET if checked to me)
+        if my_hand_rating_made_on_flop1['made_hand_unlikely_to_change'] and any([my_hand_rating_made_on_flop2['made_nuts_but_vulnerable'],
+                                                                                 my_hand_rating_made_on_flop2['made_hand_but_pot_dominated'],
+                                                                                 my_hand_rating_made_on_flop2['monster_draw']]):
+            return 'BET', True
+        if my_hand_rating_made_on_flop2['made_hand_unlikely_to_change'] and any([my_hand_rating_made_on_flop1['made_nuts_but_vulnerable'],
+                                                                                 my_hand_rating_made_on_flop1['made_hand_but_pot_dominated'],
+                                                                                 my_hand_rating_made_on_flop1['monster_draw']]):
+            return 'BET', True
+        if (my_hand_rating_made_on_flop1['made_hand_unlikely_to_change'] and my_hand_rating_made_on_flop2['weak_draw']) or \
+                (my_hand_rating_made_on_flop2['made_hand_unlikely_to_change'] and my_hand_rating_made_on_flop1['weak_draw']):
+            if not guy_to_right_bet_size:
+                return 'BET', False
+            else:
+                return 'CALL', False
+
+        # 1.5 + 1.5
+        if my_hand_rating_made_on_flop1['made_nuts_but_vulnerable'] and my_hand_rating_made_on_flop2['made_nuts_but_vulnerable']:
+            return 'BET', True
+
+        # 2 + (2 / 3.5 / 4) or 1.5 + (2 / 3.5 / 4)
+        if (my_hand_rating_made_on_flop1['made_hand_but_pot_dominated'] or my_hand_rating_made_on_flop1['made_nuts_but_vulnerable']) and \
+                any([my_hand_rating_made_on_flop2['made_hand_but_pot_dominated'],
+                     my_hand_rating_made_on_flop2['strong_draw'],
+                     my_hand_rating_made_on_flop2['monster_draw']]):
+            if no_players_to_act_ahead_of_me == 0:
+                if not self.guy_to_right_bet_size:
+                    if my_SPR >= 4 or my_SPR <= 1:
+                        return 'BET'
+                else:  # TO DO: Add fold to 3-bet here
+                    if my_SPR >= 4 or my_SPR <= 1:
+                        return 'CALL'
+            else:
+                if not self.guy_to_right_bet_size:
+                    return 'CALL'  # checking, OOP you do not want to BET if you have unsure hand
+                else:
+                    if my_SPR >= 4 or my_SPR <= 1:
+                        return 'CALL'
+        if (my_hand_rating_made_on_flop2['made_hand_but_pot_dominated'] or my_hand_rating_made_on_flop2['made_nuts_but_vulnerable']) and \
+                any([my_hand_rating_made_on_flop1['made_hand_but_pot_dominated'],
+                     my_hand_rating_made_on_flop1['strong_draw'],
+                     my_hand_rating_made_on_flop1['monster_draw']]):
+            if no_players_to_act_ahead_of_me == 0:
+                if not self.guy_to_right_bet_size:
+                    if my_SPR >= 4 or my_SPR <= 1:
+                        return 'BET'
+                else:  # TO DO: Add fold to 3-bet here
+                    if my_SPR >= 4 or my_SPR <= 1:
+                        return 'CALL'
+            else:
+                if not self.guy_to_right_bet_size:
+                    return 'CALL'  # checking, OOP you do not want to BET if you have unsure hand
+                else:
+                    if my_SPR >= 4 or my_SPR <= 1:
+                        return 'CALL'
+
+        # 3.5 + 4
+        if (my_hand_rating_made_on_flop1['strong_draw'] and my_hand_rating_made_on_flop2['monster_draw'] or
+                my_hand_rating_made_on_flop2['strong_draw'] and my_hand_rating_made_on_flop1['monster_draw']):
+            # TO DO: add fold to three-bet
+            # I am calling a bet or checking if I am last to act
+            if my_SPR >= 4 or my_SPR <= 1:
+                return 'CALL'
 
         # 4 + 4
-        if flop1_all_hands['monster_draw'] and flop2_all_hands['monster_draw']:
-            bet_if_checked_to_me_otherwise_call = True
-        # 3 + 4
-        if flop1_all_hands['monster_draw'] and flop2_all_hands['nutted_draw']:
-            check_call = True
-        if flop2_all_hands['monster_draw'] and flop1_all_hands['nutted_draw']:
-            check_call = True
-
-        # 2.5 + anything
-        if flop1_all_hands['made_hand_but_pot_dominated'] and any(flop2_all_hands.values()):
-            bet_if_checked_to_me_otherwise_call = True
-        if flop2_all_hands['made_hand_but_pot_dominated'] and any(flop1_all_hands.values()):
-            bet_if_checked_to_me_otherwise_call = True
-
-        # FOR BOTH CASES BELOW, need to add consideration for if it has been three-bet before me
-        # they are not strong enough to continue, unless SPR is very low.
-        if bet_if_checked_to_me_otherwise_call:
-            if not self.guy_to_right_bet_size:
-                action_to_take = 'BET'
+        if my_hand_rating_made_on_flop1['monster_draw'] and my_hand_rating_made_on_flop2['monster_draw']:
+            if not guy_to_right_bet_size:
+                return 'BET'
             else:
-                action_to_take = 'CALL'
-
-        if check_call:
-            if not self.guy_to_right_bet_size:
-                action_to_take = 'CALL'
-            else:
-                action_to_take = 'CALL'
+                return 'CALL'  # even three bets I would call and go with, with two monster draws
 
         # check folding, as my hand is not strong enough to continue
-        if not self.guy_to_right_bet_size and action_to_take == 'FOLD':
+        if not self.guy_to_right_bet_size:
             print('everyone checked behind me, so I am checking')
             logger.info('everyone checked behind me, so I am checking')
             return 'CALL', False
-        elif self.guy_to_right_bet_size and action_to_take == 'FOLD':
+        else:
             print('someone bet, my hand is not strong enough to continue')
             logger.info('someone bet, my hand is not strong enough to continue')
             return 'FOLD', False
 
-        return action_to_take, False
-
-    def check_bet_three_bet(self):
-        """
-        This function simply returns if the action behind me is 'check', 'bet', 'three_bet'.
-        'three_bet' represents all in.
-        If someone has three_bet post flop, they are committed.
-        """
-        if self.guy_to_right_bet_size == 0:
-            return 'check'
-        if self.guy_to_right_bet_size <= self.pot_size:
-            return 'bet'
-        else:
-            return 'three_bet'
-
-    #     Reminder:
+    #     Reminder for CHECK-RAISING:
     #     SPR CONSIDERATIONS
     #     1. An SPR of 12x the pot on the flop means if you bet pot on each street all the money can go in by the river.
     #     2. An SPR of 27x the pot on the flop, if I go for a check raise on the flop, and bet the pot on every subsequent

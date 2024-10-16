@@ -33,7 +33,8 @@ class TheFlop:
 		if not misdetected_flop_num:
 			flop1 = sorted(flop1, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
 			flop2 = sorted(flop2, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
-
+		print(f'flop1 looks like: {flop1} and flop2 looks like: {flop2}')
+		logger.info(f'flop1 looks like: {flop1} and flop2 looks like: {flop2}')
 		return flop1, flop2, misdetected_flop_num
 
 	@staticmethod
@@ -348,6 +349,8 @@ class TheTurn(TheFlop):
 		# Sort the turn cards with flop so everything is in descending order
 		turn1 = sorted(turn1, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
 		turn2 = sorted(turn2, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
+		print(f'turn1 looks like: {turn1} and turn2 looks like: {turn2}')
+		logger.info(f'turn1 looks like: {turn1} and turn2 looks like: {turn2}')
 		return turn1, turn2, misdetected_turn
 
 
@@ -437,6 +440,8 @@ class TheRiver(TheTurn):
 		# Sort the turn cards with flop so everything is in descending order
 		river1 = sorted(river1, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
 		river2 = sorted(river2, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
+		print(f'river1 looks like: {river1} and river2 looks like: {river2}')
+		logger.info(f'river1 looks like: {river1} and river2 looks like: {river2}')
 		return river1, river2, misdetected_river_num
 
 
