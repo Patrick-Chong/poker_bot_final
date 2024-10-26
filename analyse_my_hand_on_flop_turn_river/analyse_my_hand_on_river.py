@@ -20,48 +20,45 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         self.pot_size = pot_size
         self.guy_to_right_bet_size = guy_to_right_bet_size
 
-        self.did_i_river_quads_or_house_on_river1, self.did_i_river_quads_or_house_on_river2 = self.did_i_river_quads_or_house_on_river()
-        self.did_i_river_flush_on_river1, self.did_i_river_flush_on_river2 = self.did_i_river_flush_on_river()
-        self.did_i_river_straight_on_river1, self.did_i_river_straight_on_river2 = self.did_i_river_straight_on_river()
-        self.did_i_river_set_on_river1, self.did_i_river_set_on_river2 = self.did_i_river_set_on_river()
-        # Nullify set if we hit any sort of house
-        self.did_i_river_set_on_river1 = None if self.did_i_river_quads_or_house_on_river1 else self.did_i_river_set_on_river1
-        self.did_i_river_set_on_river2 = None if self.did_i_river_quads_or_house_on_river2 else self.did_i_river_set_on_river2
 
-        self.did_i_river_straight_flush_river1, self.did_i_river_straight_flush_river2 = self.did_i_river_straight_flush_on_river()
 
     def analyse_my_hand_against_river(self, fold_tracker, my_position, guy_to_right_bet_size, extra_information,
-                                      AMHOF, AMHOT, AMHOR, no_players_to_act_ahead_of_me):
+                                      AMHOF, AMHOT, AMHOR, no_players_to_act_ahead_of_me,
+                                      my_hand_rating_made_on_board1, my_hand_rating_made_on_board2):
         """
         Absolute coconuts is like nut flush, NOT nut straight. Anything where pot cannot be split. (unless nut straight on both boards and nothing copleted on both)
         - did_i_river_flush_on_river: 'nut' / 'some'
         - did_i_river_quads_or_house_on_river : 'trips' / 'some_house' / 'over_house' / 'under_house' / 'nut_house' / 'quads'
         - did_i_river_straight_on_river : 'nut_straight' / 'some_straight'
         - did_i_river_set_on_river : 'top' / 'middle' / 'bottom'
-
-        When deciding what to do, an important consideration,e specially if I DO NOT have the coconuts, is whether
-        I am heads up or multiple people in the pot.
-        And if I am in position, this is crucial too.
-
-        I WILL BREAK IT DOWN INTO HANDS WHERE I WILL 'BET' AND HANDS WHERE I WILL 'CALL' A BET.
-        this will make things much clearer to read.
         """
         has_it_been_three_bet = True if self.guy_to_right_bet_size > self.pot_size else False
 
-        what_I_hit_on_river_for_logger_only = {
-            # river1
-            'did_i_river_quads_or_house_on_river1': self.did_i_river_quads_or_house_on_river1 if self.did_i_river_quads_or_house_on_river1 else False,
-            'did_i_river_flush_on_river1': self.did_i_river_flush_on_river1 if self.did_i_river_flush_on_river1 else False,
-            'did_i_river_straight_on_river1': self.did_i_river_straight_on_river1 if self.did_i_river_straight_on_river1 else False,
-            'did_i_river_set_on_river1': self.did_i_river_set_on_river1 if self.did_i_river_set_on_river1 else False,
-            'did_i_river_straight_flush_river1': self.did_i_river_straight_flush_river1 if self.did_i_river_straight_flush_river1 else False,
-            # river2
-            'did_i_river_quads_or_house_on_river2': self.did_i_river_quads_or_house_on_river2 if self.did_i_river_quads_or_house_on_river2 else False,
-            'did_i_river_flush_on_river2': self.did_i_river_flush_on_river2 if self.did_i_river_flush_on_river2 else False,
-            'did_i_river_straight_on_river2': self.did_i_river_straight_on_river2 if self.did_i_river_straight_on_river2 else False,
-            'did_i_river_set_on_river2': self.did_i_river_set_on_river2 if self.did_i_river_set_on_river2 else False,
-            'did_i_river_straight_flush_river2': self.did_i_river_straight_flush_river2 if self.did_i_river_straight_flush_river2 else False,
-        }
+        # First fill in flush_made_on_turn_second_or_third_nut_flush and non_nut_straight_made_on_turn_noth_changed_on_river
+        # I didn't have access to what i hit on the turn in fill_my_hands_on_river, but I have access to it here
+
+        hand_ratings_river1['non_shared_nuts']['nut_flush'] = True if self.did_i_river_flush_on_river1 == 'nut' else False
+        hand_ratings_river1['non_shared_nuts']['overhouse'] = True if self.did_i_river_quads_or_house_on_river1 == 'over_house' else False
+        hand_ratings_river1['non_shared_nuts']['quads'] = True if self.did_i_river_quads_or_house_on_river1 == 'quads' else False
+        hand_ratings_river1['non_shared_nuts']['nut_house'] = True if self.did_i_river_quads_or_house_on_river1 == 'nut_house' else False
+        hand_ratings_river1['non_shared_nuts']['straight_flush'] = True if self.did_i_river_straight_flush_river1 else False
+        hand_ratings_river1['non_shared_nuts']['non_shared_house'] = True if self.rivered_nut_house_non_shared_river1 else False
+
+        hand_ratings_river1['shared_nuts']['nut_straight'] = True if self.did_i_river_straight_on_river1 == 'nut_straight' else False
+
+        hand_ratings_river1['sth_strong_non_nuts']['any_set_nothing_complete'] = True if self.did_i_river_set_nothing_complete_river1 else False
+        hand_ratings_river1['sth_strong_non_nuts']['flush_made_on_turn_second_or_third_nut_flush'] = False  # add it in river analysis
+        hand_ratings_river1['sth_strong_non_nuts']['top_two_pair_nothing_complete'] = self.did_i_river_top_two_pair_nothing_complete_river1
+        hand_ratings_river1['sth_strong_non_nuts']['some_house'] = True if self.did_i_river_quads_or_house_on_river1 == 'some_house' else False
+        hand_ratings_river1['sth_strong_non_nuts']['trips'] = True if self.did_i_river_quads_or_house_on_river1 == 'trips' else False
+        hand_ratings_river1['sth_strong_non_nuts']['non_nut_straight_made_on_turn_noth_changed_on_river'] = False  # add it in river analysis
+        # opp bets on turn and I called
+        hand_ratings_river1['sth_strong_non_nuts']['some_flush_made_on_river'] = True if self.did_i_river_flush_on_river2 else False
+        hand_ratings_river1['sth_strong_non_nuts']['non_nut_straight_made_on_river_no_straights_avail_on_turn'] = True if self.did_i_river_straight_on_river1 == 'some_straight' else False
+        hand_ratings_river1['sth_strong_non_nuts']['any_house_made_on_river_flush_or_straight_made_on_turn'] = True if (self.did_i_river_quads_or_house_on_river1 and self.did_i_river_quads_or_house_on_river1 != 'trips') else False
+
+
+
 
         if not any([hand for hand in what_I_hit_on_river_for_logger_only]):
             print('I hit nothing on river')

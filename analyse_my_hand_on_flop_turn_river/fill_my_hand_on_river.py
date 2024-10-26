@@ -55,6 +55,109 @@ class FillMyHandOnRiver:
         # Did straight flush complete
         self.two_card_straight_flush_on_river_combis = self.two_card_straight_flush_combis_on_river_generator()
 
+        # nothing completed helper
+        self.nothing_completed_on_river_generator = self.nothing_completed_on_river()
+        self.nothing_completed_river1 = self.nothing_completed_on_river_generator[0]
+        self.nothing_completed_river2 = self.nothing_completed_on_river_generator[1]
+
+        # did I hit two pairs - I check in the function to make sure board is not paired
+        self.two_pair_on_river_generator = self.two_pair_on_river_generator()
+        self.top_two_pair_on_river1 = self.two_pair_on_river_generator[0]
+        self.top_two_pair_on_river2 = self.two_pair_on_river_generator[1]
+        self.two_pair_with_top_pair_river1 = self.two_pair_on_river_generator[2]
+        self.two_pair_with_top_pair_river2 = self.two_pair_on_river_generator[3]
+
+        # What did I hit
+        self.did_i_river_quads_or_house_on_river1, self.did_i_river_quads_or_house_on_river2 = self.did_i_river_quads_or_house_on_river()
+        self.did_i_river_flush_on_river1, self.did_i_river_flush_on_river2 = self.did_i_river_flush_on_river()
+        self.did_i_river_straight_on_river1, self.did_i_river_straight_on_river2 = self.did_i_river_straight_on_river()
+        self.did_i_river_set_on_river1, self.did_i_river_set_on_river2 = self.did_i_river_set_on_river()
+        # Nullify set if we hit any sort of house
+        self.did_i_river_set_on_river1 = False if self.did_i_river_quads_or_house_on_river1 else self.did_i_river_set_on_river1
+        self.did_i_river_set_on_river2 = False if self.did_i_river_quads_or_house_on_river2 else self.did_i_river_set_on_river2
+
+        self.did_i_river_straight_flush_river1, self.did_i_river_straight_flush_river2 = self.did_i_river_straight_flush_on_river()
+
+        # rivered set with nothing complete
+        self.river_set_nothing_complete_generator = self.set_nothing_complete_river1()
+        self.did_i_river_set_nothing_complete_river1 = self.river_set_nothing_complete_generator[0]
+        self.did_i_river_set_nothing_complete_river2 = self.river_set_nothing_complete_generator[1]
+
+        # rivered top two pair nothing complete
+        self.river_set_nothing_complete_generator = self.river_two_pair_nothing_complete()
+        self.did_i_river_top_two_pair_nothing_complete_river1 = self.river_set_nothing_complete_generator[0]
+        self.did_i_river_top_two_pair_nothing_complete_river2 =self.river_set_nothing_complete_generator[1]
+        self.did_i_river_two_pair_with_top_pair_nothing_complete_river1 = self.river_set_nothing_complete_generator[2]
+        self.did_i_river_two_pair_with_top_pair_nothing_complete_river2 = self.river_set_nothing_complete_generator[3]
+
+        # rivered nut house non-shared
+        self.rivered_nut_house_non_shared_generator = self.rivered_nut_house_non_shared()
+        self.rivered_nut_house_non_shared_river1 = self.rivered_nut_house_non_shared_generator[0]
+        self.rivered_nut_house_non_shared_river2 = self.rivered_nut_house_non_shared_generator[1]
+
+
+    def my_hand_ratings_on_both_rivers(self):
+        """
+        N.B. The way I structured it, I don't have access to the TURN stuff here, only in the river analysis.
+        So in here just mark what I have and in the analysis part I can factor that in.
+
+        For example non-nut straight hit on river, but no straight was available on turn.
+        I can do the former here, and in the river analysis I can check the latter.
+        """
+        hand_ratings_river1 = dict()
+        hand_ratings_river2 = dict()
+
+        hand_ratings_river1['non_shared_nuts'] = dict()
+        hand_ratings_river1['shared_nuts'] = dict()
+        hand_ratings_river1['sth_strong_non_nuts'] = dict()
+
+        hand_ratings_river2['non_shared_nuts'] = dict()
+        hand_ratings_river2['shared_nuts'] = dict()
+        hand_ratings_river2['sth_strong_non_nuts'] = dict()
+
+        hand_ratings_river1['non_shared_nuts']['nut_flush'] = True if self.did_i_river_flush_on_river1 == 'nut' else False
+        hand_ratings_river1['non_shared_nuts']['overhouse'] = True if self.did_i_river_quads_or_house_on_river1 == 'over_house' else False
+        hand_ratings_river1['non_shared_nuts']['quads'] = True if self.did_i_river_quads_or_house_on_river1 == 'quads' else False
+        hand_ratings_river1['non_shared_nuts']['nut_house'] = True if self.did_i_river_quads_or_house_on_river1 == 'nut_house' else False
+        hand_ratings_river1['non_shared_nuts']['straight_flush'] = True if self.did_i_river_straight_flush_river1 else False
+        hand_ratings_river1['non_shared_nuts']['non_shared_house'] = True if self.rivered_nut_house_non_shared_river1 else False
+
+        hand_ratings_river2['non_shared_nuts']['nut_flush'] = True if self.did_i_river_flush_on_river2 == 'nut' else False
+        hand_ratings_river2['non_shared_nuts']['overhouse'] = True if self.did_i_river_quads_or_house_on_river2 == 'over_house' else False
+        hand_ratings_river2['non_shared_nuts']['quads'] = True if self.did_i_river_quads_or_house_on_river2 == 'quads' else False
+        hand_ratings_river2['non_shared_nuts']['nut_house'] = True if self.did_i_river_quads_or_house_on_river2 == 'nut_house' else False
+        hand_ratings_river2['non_shared_nuts']['straight_flush'] = True if self.did_i_river_straight_flush_river2 else False
+        hand_ratings_river2['non_shared_nuts']['non_shared_house'] = True if self.rivered_nut_house_non_shared_river2 else False
+
+        hand_ratings_river1['shared_nuts']['nut_straight'] = True if self.did_i_river_straight_on_river1 == 'nut_straight' else False
+        hand_ratings_river2['shared_nuts']['nut_straight'] = True if self.did_i_river_straight_on_river2 == 'nut_straight' else False
+
+        # no bets or I bet on turn
+        hand_ratings_river1['sth_strong_non_nuts']['any_set_nothing_complete'] = True if self.did_i_river_set_nothing_complete_river1 else False
+        hand_ratings_river1['sth_strong_non_nuts']['flush_made_on_turn_second_or_third_nut_flush'] = False  # add it in river analysis
+        hand_ratings_river1['sth_strong_non_nuts']['top_two_pair_nothing_complete'] = self.did_i_river_top_two_pair_nothing_complete_river1
+        hand_ratings_river1['sth_strong_non_nuts']['some_house'] = True if self.did_i_river_quads_or_house_on_river1 == 'some_house' else False
+        hand_ratings_river1['sth_strong_non_nuts']['trips'] = True if self.did_i_river_quads_or_house_on_river1 == 'trips' else False
+        hand_ratings_river1['sth_strong_non_nuts']['non_nut_straight_made_on_turn_noth_changed_on_river'] = False  # add it in river analysis
+        # opp bets on turn and I called
+        hand_ratings_river1['sth_strong_non_nuts']['some_flush_made_on_river'] = True if self.did_i_river_flush_on_river2 else False
+        hand_ratings_river1['sth_strong_non_nuts']['non_nut_straight_made_on_river_no_straights_avail_on_turn'] = True if self.did_i_river_straight_on_river1 == 'some_straight' else False
+        hand_ratings_river1['sth_strong_non_nuts']['any_house_made_on_river_flush_or_straight_made_on_turn'] = True if (self.did_i_river_quads_or_house_on_river1 and self.did_i_river_quads_or_house_on_river1 != 'trips') else False
+
+        # no bets or I bet on turn
+        hand_ratings_river2['sth_strong_non_nuts']['any_set_nothing_complete'] = True if self.did_i_river_set_nothing_complete_river1 else False
+        hand_ratings_river2['sth_strong_non_nuts']['flush_made_on_turn_second_or_third_nut_flush'] = False  # add it in river analysis
+        hand_ratings_river2['sth_strong_non_nuts']['top_two_pair_nothing_complete'] = self.did_i_river_top_two_pair_nothing_complete_river2
+        hand_ratings_river2['sth_strong_non_nuts']['some_house'] = True if self.did_i_river_quads_or_house_on_river2 == 'some_house' else False
+        hand_ratings_river2['sth_strong_non_nuts']['trips'] = True if self.did_i_river_quads_or_house_on_river2 == 'trips' else False
+        hand_ratings_river2['sth_strong_non_nuts']['non_nut_straight_made_on_turn_noth_changed_on_river'] = False  # add it in river analysis
+        # opp bets on turn and I called
+        hand_ratings_river2['sth_strong_non_nuts']['some_flush_made_on_river'] = True if self.did_i_river_flush_on_river1 else False
+        hand_ratings_river2['sth_strong_non_nuts']['non_nut_straight_made_on_river_no_straights_avail_on_turn'] = True if self.did_i_river_straight_on_river2 == 'some_straight' else False
+        hand_ratings_river2['sth_strong_non_nuts']['any_house_made_on_river_flush_or_straight_made_on_turn'] = True if (self.did_i_river_quads_or_house_on_river1 and self.did_i_river_quads_or_house_on_river1 != 'trips') else False
+
+        return hand_ratings_river1, hand_ratings_river2
+
     def did_board_pair_on_river(self):
         """
         This function returns:
@@ -358,6 +461,29 @@ class FillMyHandOnRiver:
 
         return two_card_straight_flush_combis_on_river
 
+    def nothing_completed_on_river(self):
+        nothing_completed_on_river1 = True if (not self.did_flush_completed_on_river1 and not self.did_straight_complete_on_river1 and not self.did_board_pair_on_river1) else False
+        nothing_completed_on_river2 = True if (not self.did_flush_completed_on_river2 and not self.did_straight_complete_on_river2 and not self.did_board_pair_on_river2) else False
+        return nothing_completed_on_river1, nothing_completed_on_river2
+
+    def two_pair_on_river_generator(self):
+        top_two_pair_river1 = True if not self.did_board_pair_on_river1 and (self.river1_nums[0] in self.num_list and self.river1_nums[1] in self.num_list) else False
+        top_two_pair_river2 = True if not self.did_board_pair_on_river2 and (self.river1_nums[0] in self.num_list and self.river1_nums[1] in self.num_list) else False
+        two_pair_with_top_pair_river1 = False
+        two_pair_with_top_pair_river2 = False
+
+        # check if I have top pair with another pair
+        if not self.did_board_pair_on_river1:
+            if self.river1_nums[0] in self.num_list:
+                if any(card in self.num_list for card in self.river1_nums[1:]):
+                    two_pair_with_top_pair_river1 = True
+        if not self.did_board_pair_on_river2:
+            if self.river2_nums[0] in self.num_list:
+                if any(card in self.num_list for card in self.river2_nums[1:]):
+                    two_pair_with_top_pair_river2 = True
+
+        return top_two_pair_river1, top_two_pair_river2, two_pair_with_top_pair_river1, two_pair_with_top_pair_river2
+
     def did_i_river_quads_or_house_on_river(self):
         """
         Check to see if I have
@@ -571,3 +697,31 @@ class FillMyHandOnRiver:
                 return True, True
 
         return False, False
+
+    def set_nothing_complete_river1(self):
+        set_nothing_complete_river1 = True if self.did_i_river_set_on_river1 and self.nothing_completed_river1 else False
+        set_nothing_complete_river2 = True if self.did_i_river_set_on_river2 and self.nothing_completed_river2 else False
+        return set_nothing_complete_river1, set_nothing_complete_river2
+
+    def river_two_pair_nothing_complete(self):
+        rivered_top_two_pair_noth_complete_river1 = True if self.top_two_pair_on_river1 and self.nothing_completed_river1 else False
+        rivered_top_two_pair_noth_complete_river2 = True if self.top_two_pair_on_river2 and self.nothing_completed_river2 else False
+        rivered_two_pair_with_top_pair_noth_complete_river1 = True if self.two_pair_with_top_pair_river1 and self.nothing_completed_river1 else False
+        rivered_two_pair_with_top_pair_noth_complete_river2 = True if self.two_pair_with_top_pair_river2 and self.nothing_completed_river2 else False
+        return rivered_top_two_pair_noth_complete_river1, rivered_top_two_pair_noth_complete_river2, rivered_two_pair_with_top_pair_noth_complete_river1, rivered_two_pair_with_top_pair_noth_complete_river2
+
+    def rivered_nut_house_non_shared(self):
+        """Returns True if I top card is paired and I have a house with that top card.
+        So it is the nuts and not shared with anyone!"""
+        nut_house_non_shared_river1 = False
+        nut_house_non_shared_river2 = False
+        # check top card paired, one of those cards is on other river_nums and other is in my hand and that I have house
+        if self.did_board_pair_on_river1 and self.river1_nums[0] == self.river1_nums[1] and self.river1_nums[0] in self.river2_nums:
+            if self.river1_nums[0] in self.num_list:
+                if any(card in self.num_list for card in self.river1_nums[2:]):
+                    nut_house_non_shared_river1 = True
+        if self.did_board_pair_on_river2 and self.river2_nums[0] == self.river2_nums[1] and self.river2_nums[0] in self.river1_nums:
+            if self.river2_nums[0] in self.num_list:
+                if any(card in self.num_list for card in self.river2_nums[2:]):
+                    nut_house_non_shared_river2 = True
+        return nut_house_non_shared_river1, nut_house_non_shared_river2

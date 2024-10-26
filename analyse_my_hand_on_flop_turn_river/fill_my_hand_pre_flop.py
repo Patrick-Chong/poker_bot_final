@@ -130,10 +130,11 @@ class PreFlopHandCombinations:
         self.three_running_cards_no_gap_two_pair = self.running_cards_with_pairs_generator[0]
         self.four_running_cards_no_gap_one_pair = self.running_cards_with_pairs_generator[1]
         self.five_running_cards_one_gap_one_pair = self.running_cards_with_pairs_generator[2]
+        self.six_running_cards_at_most_two_gaps = self.running_cards_with_pairs_generator[3]
 
         # extra pre_flop hands helper functions
-        self.four_running_cards_with_at_most_one_gap = self.four_running_cards_with_at_most_one_gap_generator()
-        self.three_running_cards_with_at_most_two_gaps_f = self.three_running_cards_with_at_most_two_gaps()
+        self.four_running_cards_with_at_most_three_gap = self.four_running_cards_with_at_most_three_gap_generator()
+        self.three_running_cards_with_at_most_three_gaps_f = self.three_running_cards_with_at_most_three_gaps()
 
         # four card wrap with at most one gap
         self.four_card_wrap_with_at_most_one_gap_f = self.four_card_wrap_with_at_most_one_gap()
@@ -451,38 +452,60 @@ class PreFlopHandCombinations:
 
         return number_of_pairs_in_my_hand
 
-    def four_running_cards_with_at_most_one_gap_generator(self):
+    def four_running_cards_with_at_most_three_gap_generator(self):
         """
-        Will return True if we have 4 running cards in our hand with at most one gap between them.
+        Will return True if we have 4 running cards in our hand with at most three gap between them.
+        BUT the gaps cannot all 3 be together, at most 2 gaps together.
 
-        I'll also add the condition that lowest card is a 5.
+        I'll also add the condition that lowest card is a 4.
         """
         set_num_list = set(self.num_list)
-        num_list_dupes_removed = sorted(set_num_list, reverse=True)
+        num_list_dupes_removed = list(sorted(set_num_list, reverse=True))
 
         if len(num_list_dupes_removed) >= 4:
-            if (num_list_dupes_removed[0] - num_list_dupes_removed[1]) + (num_list_dupes_removed[1] - num_list_dupes_removed[2]) + (num_list_dupes_removed[2] - num_list_dupes_removed[3]) <= 4:
-                if num_list_dupes_removed[3] >= 5:
-                    return True
+            # total gap at most 3
+            if (num_list_dupes_removed[0] - num_list_dupes_removed[1]) + (num_list_dupes_removed[1] - num_list_dupes_removed[2]) + (num_list_dupes_removed[2] - num_list_dupes_removed[3]) <= 6:
+                # go gap of 3 btw any two cards
+                if num_list_dupes_removed[0] - num_list_dupes_removed[1] <= 2 and num_list_dupes_removed[1] - num_list_dupes_removed[2] <= 2 and num_list_dupes_removed[2] - num_list_dupes_removed[3] <= 2:
+                    if num_list_dupes_removed[3] >= 4:
+                        return True
         if len(num_list_dupes_removed) >= 5:
-            if (num_list_dupes_removed[1] - num_list_dupes_removed[2]) + (num_list_dupes_removed[2] - num_list_dupes_removed[3]) + (num_list_dupes_removed[3] - num_list_dupes_removed[4]) <= 4:
-                if num_list_dupes_removed[4] >= 5:
+            if ((num_list_dupes_removed[0] - num_list_dupes_removed[1]) + (num_list_dupes_removed[1] - num_list_dupes_removed[2]) + (num_list_dupes_removed[2] - num_list_dupes_removed[3]) <= 6) and \
+                    (num_list_dupes_removed[0] - num_list_dupes_removed[1] <= 2 and num_list_dupes_removed[1] - num_list_dupes_removed[2] <= 2 and num_list_dupes_removed[2] - num_list_dupes_removed[3]) <= 2:
+                if num_list_dupes_removed[3] >= 4:
                     return True
+            if (num_list_dupes_removed[1] - num_list_dupes_removed[2]) + (num_list_dupes_removed[2] - num_list_dupes_removed[3]) + (num_list_dupes_removed[3] - num_list_dupes_removed[4]) <= 6:
+                # go gap of 3 btw any two cards
+                if num_list_dupes_removed[1] - num_list_dupes_removed[2] <= 2 and num_list_dupes_removed[2] - num_list_dupes_removed[3] <= 2 and num_list_dupes_removed[3] - num_list_dupes_removed[4] <= 2:
+                    if num_list_dupes_removed[4] >= 4:
+                        return True
         if len(num_list_dupes_removed) >= 6:
-            if (num_list_dupes_removed[2] - num_list_dupes_removed[3]) + (num_list_dupes_removed[3] - num_list_dupes_removed[4]) + (num_list_dupes_removed[4] - num_list_dupes_removed[5]) <= 4:
-                if num_list_dupes_removed[5] >= 5:
+            if ((num_list_dupes_removed[0] - num_list_dupes_removed[1]) + (num_list_dupes_removed[1] - num_list_dupes_removed[2]) + (num_list_dupes_removed[2] - num_list_dupes_removed[3]) <= 6) and \
+                    (num_list_dupes_removed[0] - num_list_dupes_removed[1] <= 2 and num_list_dupes_removed[1] - num_list_dupes_removed[2] <= 2 and num_list_dupes_removed[2] - num_list_dupes_removed[3]) <= 2:
+                if num_list_dupes_removed[3] >= 4:
                     return True
+            if (num_list_dupes_removed[1] - num_list_dupes_removed[2]) + (num_list_dupes_removed[2] - num_list_dupes_removed[3]) + (num_list_dupes_removed[3] - num_list_dupes_removed[4]) <= 6:
+                # go gap of 3 btw any two cards
+                if num_list_dupes_removed[1] - num_list_dupes_removed[2] <= 2 and num_list_dupes_removed[2] - num_list_dupes_removed[3] <= 2 and num_list_dupes_removed[3] - num_list_dupes_removed[4] <= 2:
+                    if num_list_dupes_removed[4] >= 4:
+                        return True
+            if (num_list_dupes_removed[2] - num_list_dupes_removed[3]) + (num_list_dupes_removed[3] - num_list_dupes_removed[4]) + (num_list_dupes_removed[4] - num_list_dupes_removed[5]) <= 6:
+                # go gap of 3 btw any two cards
+                if num_list_dupes_removed[2] - num_list_dupes_removed[3] <= 2 and num_list_dupes_removed[3] - num_list_dupes_removed[4] <= 2 and num_list_dupes_removed[4] - num_list_dupes_removed[5] <= 2:
+                    if num_list_dupes_removed[5] >= 4:
+                        return True
         return False
 
-    def three_running_cards_with_at_most_two_gaps(self):
+    def three_running_cards_with_at_most_three_gaps(self):
         """SEE extra pre_flop_hands; double suited kings with lower running cards"""
         set_num_list = set(self.num_list)
-        num_list_dupes_removed = sorted(set_num_list, reverse=True)
+        num_list_dupes_removed = list(sorted(set_num_list, reverse=True))
 
         if len(num_list_dupes_removed) < 3:
             return False
         for i in range(len(num_list_dupes_removed)-2):
-            if (num_list_dupes_removed[i] - num_list_dupes_removed[i+1]) + (num_list_dupes_removed[i+1] - num_list_dupes_removed[i+2]) <= 2:
+            if (num_list_dupes_removed[i] - num_list_dupes_removed[i+1]) + \
+                    (num_list_dupes_removed[i+1] - num_list_dupes_removed[i+2]) <= 3:
                 return True
         return False
 
@@ -493,51 +516,58 @@ class PreFlopHandCombinations:
         1) Running 4 card running without gap + paired OR 5 running card one gap + paired OR
            Running 3 cards without gap double paired. (see screenshot 74 strong hand)
 
-        N.B. I will only consider running cards where the lowest card is 5!
+        N.B. I will only consider running cards where the lowest card is 4!
         """
         three_running_cards_no_gap_two_pair = False
         four_running_cards_no_gap_one_pair = False  # when I say one pair, I mean one pair at least
-        five_running_cards_one_gap_one_pair = False
+        five_running_cards_at_most_two_gaps_one_pair = False
+        six_running_cards_at_most_two_gaps = False
         set_num_list = set(self.num_list)
-        num_list_dupes_removed = sorted(set_num_list, reverse=True)
+        num_list_dupes_removed = sorted(set_num_list, reverse=True)  # N.B. sorted() spits out a list!
 
         # check if any three card running no gaps
-        if len(num_list_dupes_removed) >= 3:
-            if (num_list_dupes_removed[0] - num_list_dupes_removed[1]) + (num_list_dupes_removed[1] - num_list_dupes_removed[2]) == 2:
-                if num_list_dupes_removed[2] >= 5:  # only play if lowest card is at least 5
-                    three_running_cards_no_gap_two_pair = True
+        if len(num_list_dupes_removed) == 3:
+            if (num_list_dupes_removed[0] - num_list_dupes_removed[1]) + (num_list_dupes_removed[1] - num_list_dupes_removed[2]) == 2 and num_list_dupes_removed[2] >= 4:
+                three_running_cards_no_gap_two_pair = True
         if len(num_list_dupes_removed) >= 4:
-            if (num_list_dupes_removed[1] - num_list_dupes_removed[2]) + (num_list_dupes_removed[2] - num_list_dupes_removed[3]) == 2:
-                if num_list_dupes_removed[3] >= 5:
-                    three_running_cards_no_gap_two_pair = True
+            if ((num_list_dupes_removed[0] - num_list_dupes_removed[1]) + (num_list_dupes_removed[1] - num_list_dupes_removed[2]) == 2 and num_list_dupes_removed[2] >= 4) or \
+                    ((num_list_dupes_removed[1] - num_list_dupes_removed[2]) + (num_list_dupes_removed[2] - num_list_dupes_removed[3]) == 2 and num_list_dupes_removed[3] >= 4):
+                three_running_cards_no_gap_two_pair = True
         if len(num_list_dupes_removed) >= 5:
-            if (num_list_dupes_removed[2] - num_list_dupes_removed[3]) + (num_list_dupes_removed[3] - num_list_dupes_removed[4]) == 2:
-                if num_list_dupes_removed[4] >= 5:
+            if ((num_list_dupes_removed[0] - num_list_dupes_removed[1]) + (num_list_dupes_removed[1] - num_list_dupes_removed[2]) == 2 and num_list_dupes_removed[2] >= 4) or \
+                    ((num_list_dupes_removed[1] - num_list_dupes_removed[2]) + (num_list_dupes_removed[2] - num_list_dupes_removed[3]) == 2 and num_list_dupes_removed[3] >= 4) or \
+                        ((num_list_dupes_removed[2] - num_list_dupes_removed[3]) + (num_list_dupes_removed[3] - num_list_dupes_removed[4]) == 2 and num_list_dupes_removed[4] >= 4):
+                if num_list_dupes_removed[3] >= 4:
                     three_running_cards_no_gap_two_pair = True
         if len(num_list_dupes_removed) >= 6:
-            if (num_list_dupes_removed[3] - num_list_dupes_removed[4]) + (num_list_dupes_removed[4] - num_list_dupes_removed[5]) == 2:
-                if num_list_dupes_removed[5] >= 5:
-                    three_running_cards_no_gap_two_pair = True
+            if ((num_list_dupes_removed[0] - num_list_dupes_removed[1]) + (num_list_dupes_removed[1] - num_list_dupes_removed[2])) == 2 and num_list_dupes_removed[2] >= 4 or \
+                    ((num_list_dupes_removed[1] - num_list_dupes_removed[2]) + (num_list_dupes_removed[2] - num_list_dupes_removed[3])) == 2 and num_list_dupes_removed[3] >= 4 or \
+                        ((num_list_dupes_removed[2] - num_list_dupes_removed[3]) + (num_list_dupes_removed[3] - num_list_dupes_removed[4])) == 2 and num_list_dupes_removed[4] >= 4:
+                three_running_cards_no_gap_two_pair = True
 
         # check if any 4 card running no gap
-        if len(num_list_dupes_removed) >= 4:
+        # LFT OFF HERE, ADD CONDITION THAT SMALLEST RUNNING CARD IS AT LEAST 4.
+        # Then look if six cards connected is sensible now.
+        if len(num_list_dupes_removed) == 4:
             if (num_list_dupes_removed[0] - num_list_dupes_removed[1]) + (num_list_dupes_removed[1] - num_list_dupes_removed[2]) + (num_list_dupes_removed[2] - num_list_dupes_removed[3]) == 3:
-
                 four_running_cards_no_gap_one_pair = True
-        if len(num_list_dupes_removed) >= 5:
-            if (num_list_dupes_removed[1] - num_list_dupes_removed[2]) + (num_list_dupes_removed[2] - num_list_dupes_removed[3]) + (num_list_dupes_removed[3] - num_list_dupes_removed[4]) == 3:
+        if len(num_list_dupes_removed) == 5:
+            if ((num_list_dupes_removed[0] - num_list_dupes_removed[1]) + (num_list_dupes_removed[1] - num_list_dupes_removed[2]) + (num_list_dupes_removed[2] - num_list_dupes_removed[3])) == 3 or \
+                    ((num_list_dupes_removed[1] - num_list_dupes_removed[2]) + (num_list_dupes_removed[2] - num_list_dupes_removed[3]) + (num_list_dupes_removed[3] - num_list_dupes_removed[4])) == 3:
                 four_running_cards_no_gap_one_pair = True
-        if len(num_list_dupes_removed) >= 6:
-            if (num_list_dupes_removed[2] - num_list_dupes_removed[3]) + (num_list_dupes_removed[3] - num_list_dupes_removed[4]) + (num_list_dupes_removed[4] - num_list_dupes_removed[5]) == 3:
+        if len(num_list_dupes_removed) == 6:
+            if ((num_list_dupes_removed[0] - num_list_dupes_removed[1]) + (num_list_dupes_removed[1] - num_list_dupes_removed[2]) + (num_list_dupes_removed[2] - num_list_dupes_removed[3])) == 3 or \
+                    ((num_list_dupes_removed[1] - num_list_dupes_removed[2]) + (num_list_dupes_removed[2] - num_list_dupes_removed[3]) + (num_list_dupes_removed[3] - num_list_dupes_removed[4])) == 3 or \
+                        ((num_list_dupes_removed[2] - num_list_dupes_removed[3]) + (num_list_dupes_removed[3] - num_list_dupes_removed[4]) + (num_list_dupes_removed[4] - num_list_dupes_removed[5])) == 3:
                 four_running_cards_no_gap_one_pair = True
 
         # check if any 5 card running with one gap at most
-        if len(num_list_dupes_removed) >= 5:
-            if (num_list_dupes_removed[0] - num_list_dupes_removed[1]) + (num_list_dupes_removed[1] - num_list_dupes_removed[2]) + (num_list_dupes_removed[2] - num_list_dupes_removed[3]) + (num_list_dupes_removed[3] - num_list_dupes_removed[4]) <= 5:
-                five_running_cards_one_gap_one_pair = True
-        if len(num_list_dupes_removed) >= 6:
-            if (num_list_dupes_removed[1] - num_list_dupes_removed[2]) + (num_list_dupes_removed[2] - num_list_dupes_removed[3]) + (num_list_dupes_removed[3] - num_list_dupes_removed[4]) + (num_list_dupes_removed[4] - num_list_dupes_removed[5]) <= 5:
-                five_running_cards_one_gap_one_pair = True
+        if len(num_list_dupes_removed) == 5:
+            if (num_list_dupes_removed[0] - num_list_dupes_removed[1]) + (num_list_dupes_removed[1] - num_list_dupes_removed[2]) + (num_list_dupes_removed[2] - num_list_dupes_removed[3]) + (num_list_dupes_removed[3] - num_list_dupes_removed[4]) <= 6:
+                five_running_cards_at_most_two_gaps_one_pair = True
+        if len(num_list_dupes_removed) == 6:
+            if (num_list_dupes_removed[0] - num_list_dupes_removed[1]) + (num_list_dupes_removed[1] - num_list_dupes_removed[2]) + (num_list_dupes_removed[2] - num_list_dupes_removed[3]) + (num_list_dupes_removed[3] - num_list_dupes_removed[4]) + (num_list_dupes_removed[4] - num_list_dupes_removed[5]) <= 7:
+                six_running_cards_at_most_two_gaps = True
 
         if three_running_cards_no_gap_two_pair and self.no_of_pairs_in_my_hand_f >= 2:
             three_running_cards_no_gap_two_pair = True
@@ -549,42 +579,27 @@ class PreFlopHandCombinations:
         else:
             four_running_cards_no_gap_one_pair = False
 
-        if five_running_cards_one_gap_one_pair and self.no_of_pairs_in_my_hand_f >= 1:
-            five_running_cards_one_gap_one_pair = True
+        if five_running_cards_at_most_two_gaps_one_pair and self.no_of_pairs_in_my_hand_f >= 1:
+            five_running_cards_at_most_two_gaps_one_pair = True
         else:
-            five_running_cards_one_gap_one_pair = False
+            five_running_cards_at_most_two_gaps_one_pair = False
 
-        return three_running_cards_no_gap_two_pair, four_running_cards_no_gap_one_pair, five_running_cards_one_gap_one_pair
+        return three_running_cards_no_gap_two_pair, four_running_cards_no_gap_one_pair, five_running_cards_at_most_two_gaps_one_pair, six_running_cards_at_most_two_gaps
 
     def six_cards_connected_generator(self):
         """
-        Important to defined what we mean by 6 cards connected.
-        Also, important to keep in mind that I wnt to be able to hit the nuts with these cards.
-        Paired/running cards come to mind more than suited, because if they are high cards and connected
-        it would be picked up in other functions, so I am talking about lower/medium cards.
-        And the value here is hitting the straights or paired with straight, etc.
+        Main points about 6 cards connected:
+        - You want to see the flop with it as 'cheaply' as possible, or you don't want the
+        pot to be too too big, becuase you will miss a lot of flops. You are looking for a very
+        particular one or two.
+        - You need to have connected with BOTH flops, otherwise you are likely getting rolled.
+        - Suited is not as important, since cards will be 'lower'.
 
-        Should only be played in positions 5 or 6, because it is not 'nutted' and often can be dominated.
-
-        I think running like 9 8 7 6 5 4 is not very strong, because best you can hit is a
-        straight.
-        Better is something like 9 8 8 7 6 5, because you can hit the straight with re-draw.
-        Running 3-4 with paired like J J 10 9
-
-        Suited is preferable, remember the point about sometimes having suited even if it is low is valuable,
-        because although it can be dominated, it beats people without flushes.
-
-        Formalise: ONLY PLAY WHEN 6 CARDS are connected somehow
-        With the emphasis put on running and paired, because lower cards flushes are NOT AS valuable.
-        THE MAIN IDEA: is that if both board are around these 6 cards, I can go ham...
-        I remember at the casino once I played a hand like this 6 cards connected close to each other
-        and the flop was all around my hand and I'm pretty sure my opp was dead on the flop.
-
-        Running 4 card running without gap + paired or 5 running card one gap + paired.
-           Running 3 cards without gap double paired. (see screenshot 74 strong hand)
-
+        Condition to meet:
+        - All 6 cards running running with no more than two gaps.
+        - No more than one pair, because the value is in the running straight.
         """
-        if self.three_running_cards_no_gap_two_pair or self.four_running_cards_no_gap_one_pair or self.five_running_cards_one_gap_one_pair:
+        if self.five_running_cards_one_gap_one_pair or self.six_running_cards_at_most_two_gaps:
             return True
         if self.four_card_wrap_with_at_most_one_gap_with_pair_double_suited_f:
             # e.g. KKQJ93 double suited to K and Q
@@ -790,7 +805,6 @@ class ShouldWePlayThisPreFlopHand(PreFlopHandCombinations):
     i.e. drawing to nut flush draw, as you don't have benefit of position and don't know as well 
     where you are vs. your opponent.
     """
-
     def my_turn_to_act(self):
         is_it_my_turn_to_act = IsItMyTurnToAct()
         return is_it_my_turn_to_act.is_it_my_turn_to_act()
@@ -827,9 +841,6 @@ class ShouldWePlayThisPreFlopHand(PreFlopHandCombinations):
         """
         # Combos of AK double suited
         if self.double_suited_ace_or_king_with_one_ace_suited_f:
-            if self.four_high_cards_above_10_with_an_ace_f:
-                print('5k strat qualified: double suited AK + four cards above 10 with an ace')
-                return True
             if self.wrap_to_ace_f and self.number_of_wraps_to_at_least_9_f >= 2 and self.no_of_pair_above_10_f >= 1:
                 print('5k strat qualified: double suited AK + wrap to ace + no. of wrap to at least 9 high + one pair above 10')
                 return True
@@ -852,10 +863,14 @@ class ShouldWePlayThisPreFlopHand(PreFlopHandCombinations):
                 print('5k strat qualified: Double suited AJ + two pair above 10 + four high cards above 10')
                 return True
         # three pair
-        if self.no_of_pair_above_10_f >= 2 and self.no_of_pair_above_10_f + self.medium_pair_at_least_7_f >= 3:
+        if self.no_of_pair_above_10_f >= 2 and (self.no_of_pair_above_10_f + self.medium_pair_at_least_7_f) >= 3:
             if self.double_suited_both_J_high_at_least_f:
                 print('5k strat qualified: Two pair above 10 + one pair above 7 + double suited J high')
                 return True
+        # two pairs 10 or above double suited
+        if self.no_of_pair_above_10_f >= 2 and \
+                (self.double_suited_both_J_high_at_least_f or self.four_running_cards_with_at_most_three_gap or self.three_running_cards_with_at_most_three_gaps_f):
+            print('5k strat qualified: Two pair above 10 + double suited J high or four_running_cards_with_at_most_three_gap or three_running_cards_with_at_most_three_gaps_f')
 
         return False
 
@@ -880,27 +895,26 @@ class ShouldWePlayThisPreFlopHand(PreFlopHandCombinations):
         ie 8 7 6 5 will be the smallest running 4 running combo I'll play.
         And I'll play it if it has at most 2 gaps between the running cards.
         (reference - see strong hands screenshots number 73)
-
-
         """
         # 1) Pair of kings, double suited with one suited to king + Four running cards to king with one gap
-        if self.single_suited_pair_of_kings and self.double_suited_f and self.four_running_cards_with_at_most_one_gap:
+        if self.single_suited_pair_of_kings and self.four_running_cards_with_at_most_three_gap:
             print('extra_pre_flop_hand qualified: Scenario 1 Pair of kings, double suited with one suited to king + Four running cards to king with one gap')
             return True
 
+        # REMOVED BELOW, it's too weak, can add back later if I change my mind
         # 2) four running cards, triple suited lowest card is 8
-        if self.four_running_cards_with_at_most_one_gap and self.triple_suited_f:
-            print('extra_pre_flop_hand qualified: Scenario 2 four running cards, triple suited lowest card is 8')
-            return True
+        # if self.four_running_cards_with_at_most_three_gap and self.triple_suited_f:
+        #     print('extra_pre_flop_hand qualified: Scenario 2 four running cards, triple suited lowest card is 8')
+        #     return True
 
         # 3) Double suited AK with lower cards all running
         extra_pre_flop_hand_to_play = False
-        if self.double_suited_ace_or_king_with_one_ace_suited_f and self.four_running_cards_with_at_most_one_gap:
+        if self.single_suited_pair_of_kings and self.four_running_cards_with_at_most_three_gap:
             print('extra_pre_flop_hand qualified: Scenario 3) double suitedAK + 4 running cards in my hand')
             extra_pre_flop_hand_to_play = True
 
-        # 4) KK double suited with three lower running cards with a max gap of 2 between three cards.
-        if self.double_suited_pair_of_kings and self.three_running_cards_with_at_most_two_gaps_f:
+        # 4) KK double suited with three lower running cards with a max gap of 3 between three cards.
+        if self.single_suited_pair_of_kings and self.three_running_cards_with_at_most_three_gaps_f:
             print('extra_pre_flop_hand qualified: Scenario 4) double suited kings with lower running cards')
             extra_pre_flop_hand_to_play = True
 
@@ -925,12 +939,15 @@ class ShouldWePlayThisPreFlopHand(PreFlopHandCombinations):
 
         # All 6 cards connected
         if self.six_cards_connected:
+            # This condition is met if any of the three following are True:
+            # self.five_running_cards_one_gap_one_pair or self.six_running_cards_at_most_two_gaps or
+            # self.four_card_wrap_with_at_most_one_gap_with_pair_double_suited_
             print('extra_pre_flop_hand qualified: 6 running cards in my hand')
             extra_pre_flop_hand_to_play = True
 
         # AK suited with smaller cards that make a wrap with no more than one gap
         # eg AK 10 7 5 4 or AK 10 6 5 4
-        if self.double_suited_ace_or_king_with_one_ace_suited_f and self.four_running_cards_with_at_most_one_gap:
+        if self.double_suited_ace_or_king_with_one_ace_suited_f and self.four_running_cards_with_at_most_three_gap:
             print('extra_pre_flop_hand qualified: double suited AK + three card wrap in my hand')
             extra_pre_flop_hand_to_play = True
 
@@ -1056,33 +1073,43 @@ class RunPreFlop(PreFlopHandCombinations):
         elif self.aces_with_other_high_cards_double_suited_f:
             print('I have aces double suited with only one suit to ace but with three other high unpaired cards in my hand, BETTING')
             return 'BET'
-        elif self.aces_with_one_other_high_pair_double_suited_f:
-            print('I have aces double suited with only one suit to ace but with another high pair, BETTING')
-            return 'BET'
+        elif self.double_suited_ace_or_king_with_one_ace_suited_f:
+            if self.four_high_cards_above_10_with_an_ace_f:
+                print('5k strat qualified: double suited AK + four cards above 10 with an ace')
+                return True
 
         # 2) 5k strat hands
-        elif does_my_hand_meet_5k_strat:
+        elif does_my_hand_meet_5k_strat or self.aces_with_one_other_high_pair_double_suited_f:
             # I have thought about including my_position to this play, but I would act the same in position or OOP.
-            print('my hand met the pre_flop 5k strat')
-            logger.info('my hand met the pre_flop 5k strat')
+            print('my hand met one of the pre_flop 5k strat')
+            logger.info('my hand met one of the pre_flop 5k strat')
 
-            if limped_or_3_bet_to_me_pre_flop in ('limped', 'bet'):
-                return 'BET'  # I am betting or 3-betting
+            if limped_or_3_bet_to_me_pre_flop == 'limped':
+                return 'BET'  # I am betting
+            elif limped_or_3_bet_to_me_pre_flop == 'BET':
+                # TO DO: add here if I am in position to three-bettor call,
+                # or if there are other players who have called, then call,
+                # otherwise consider foldinig, being hu OOP is not ideal.
+                return 'CALL'
             elif limped_or_3_bet_to_me_pre_flop == 'three_bet':
                 return 'CALL'
             elif limped_or_3_bet_to_me_pre_flop == 'four_bet':
-                # FOLDING TO FOUR BET, BUT MAYBE I SHOULDN'T?
-                # FOR NOW MY STRAT IS MORE HEAVILY FOCUSED ON POST FLOP EQUITY PLAY
-                # PUTTING TOO MUCH MONEY IN PRE_FLOP IS JUST GAMBLING, AS IT'S 50/50
+                # TO DO: FOLD HERE, ADD SPR consideration, if I've put more than 40% of
+                # my stack in then just go with it.
                 return 'FOLD'
 
         elif extra_pre_flop_hands_to_play:
             print('my hand met the extra_hands to play pre_flop')
             logger.info('my hand met the extra_hands to play pre_flop')
-            if self.my_position not in premium_positions:
+            if self.my_position in premium_positions:
                 if limped_or_3_bet_to_me_pre_flop == 'limped':
                     return 'BET'
-                elif limped_or_3_bet_to_me_pre_flop == 'bet':
+                elif limped_or_3_bet_to_me_pre_flop == 'BET':
+                    # TO DO: FOLD HERE, ADD SPR consideration, if I've put more than 40% of
+                    # my stack in then just go with it.
+                    return 'CALL'
+            else:
+                if limped_or_3_bet_to_me_pre_flop == 'limped':
                     return 'CALL'
 
         print('my hand did not meet criteria for 5k strat or extra_hands strat pre_flop, so folding')
