@@ -19,118 +19,6 @@ class AnalyseTurnDecision:
         self.suit_list = suit_list
         self.big_blind = big_blind
 
-
-    def both_turn_combination_rating_check(self, hand_rating_on_turn1_made, hand_rating_on_turn2_made, hand_rating_on_turn1_draw,
-                                           hand_rating_on_turn2_draw, AMHOF, AMHOT, turn1, turn2, extra_information, my_SPR):
-        """
-        #1.
-        If I have AKQJ10 straight on turn (no board pair or flush completed), and two pair on other board
-        where one of the cards is A or K OR top two pair with nothing completed in both cases, then BET and get it in.
-
-        #2. If I have top set with nothing completed on one board and nothing is completed on other board.
-        OR I was aggressor on flop OR I have something weak on other baord that could turn into something on the river.
-
-        #2.5 TO DO BE added top set nothing completed one board, and anything weak on other board- like flush draw only.
-
-        #3.
-        If I have a set on one board with nothing completed and it is ONE-TONED straight or flush.
-        And I also have a set on other board with straight completed.
-
-        #6. if I have trips on the turn and it was checked around on the flop (not so sure about this one - I think better if board was not paired on the flop but
-        on the turn it paired and I have trips. And other baord I have something decent/small or at least the board is not complete).
-        (HAVEN'T ADDED 6 YET)
-        # 6.5 or if I hit a house on the turn, and was checked on flop, and no house on flop
-
-        #7. I have nut straight one board, and any set on other board (regardless if something is completed)
-
-        #8. if SPR is less than 4 and I hit nut house on turn, OR I have aggressor on flop and had nut house then and have nut house now, then BET
-
-
-        TO BE ADDED - ALL OF THE BELOW 4 SCENARIOS
-
-        #4.  If I have big draws on both boards - see SPR in this vid, I think it is perfect to set up for jam on the river.
-        Sometimes, if opp bet on turn, and nuts change on river and I missed, I still pot it, it is enough to get them to fold
-        if it is a full pot bet.
-        NEED TO SPLIT TURN INTO MADE AND DRAW!!! to code this
-
-        #5. Straight completed on turn but not on flop? Here or exploit? - this is when I hit the flush but it is not the nut flush of course
-        On exploit I should add it whether I have the flush or not!
-        A bit of a painful one - I wanted to rate it here, but I can't really; well I could but I'd need to consider it with other things! Yepp I could actually.
-
-        #7. If I have double wrap draw on rainbow (and also non-rainbow?)
-
-        """
-        nothing_completed_turn1 = True if (not AMHOT.did_board_pair_on_turn1 and not AMHOT.did_straight_complete_on_turn1 and not AMHOT.did_flush_completed_on_turn1) else False
-        nothing_completed_turn2 = True if (not AMHOT.did_board_pair_on_turn2 and not AMHOT.did_straight_complete_on_turn2 and not AMHOT.did_flush_completed_on_turn2) else False
-
-        turn1_weak_made_stuff_or_draw = True if any([AMHOT.turned_some_flush_turn1, AMHOT.turned_top_two_pair_turn1,
-                                                     AMHOT.any_two_pair_in_my_hand_turn1, AMHOT.turned_some_wrap_draw_turn1]) else False
-        turn2_weak_made_stuff_or_draw = True if any([AMHOT.turned_some_flush_turn1, AMHOT.turned_top_two_pair_turn2,
-                                                     AMHOT.any_two_pair_in_my_hand_turn2, AMHOT.turned_some_wrap_draw_turn2]) else False
-        flop1_one_toned = True if (AMHOT.is_flush_draw_on_turn1 and not AMHOT.two_card_combi_completing_straight_on_turn1) \
-        or (not AMHOT.is_flush_draw_on_turn1 and AMHOT.two_card_combi_completing_straight_on_turn1) else False
-        flop2_one_toned = True if (AMHOT.is_flush_draw_on_turn2 and not AMHOT.two_card_combi_completing_straight_on_turn2) \
-            or (not AMHOT.is_flush_draw_on_turn2 and AMHOT.two_card_combi_completing_straight_on_turn2) else False
-
-        # 1.
-        if AMHOT.AKQJ10_nut_straight_in_my_hand_turn1:
-            if nothing_completed_turn2:
-                if AMHOT.turned_top_two_pair_turn2 or (AMHOT.any_two_pair_in_my_hand_turn2 and AMHOT.any_two_pair_with_A_K_top_pair_turn2):
-                    return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw
-        if AMHOT.AKQJ10_nut_straight_in_my_hand_turn2:
-            if nothing_completed_turn1:
-                if AMHOT.turned_top_two_pair_turn1 or (AMHOT.any_two_pair_in_my_hand_turn1 and AMHOT.any_two_pair_with_A_K_top_pair_turn1):
-                    return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw
-
-        # 2.
-        if nothing_completed_turn1 and AMHOT.is_top_set_in_my_hand_turn1:
-            if turn2_weak_made_stuff_or_draw:
-                return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw
-            if extra_information['i_bet_on_flop']:
-                return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw
-            if nothing_completed_turn2:
-                return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw
-        if nothing_completed_turn2 and AMHOT.is_top_set_in_my_hand_turn2:
-            if turn1_weak_made_stuff_or_draw:
-                return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw
-            if extra_information['i_bet_on_flop']:
-                return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw
-            if nothing_completed_turn1:
-                return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw
-
-        # 3.
-        if AMHOT.turned_some_set_no_made_straight_or_flush_turn1 and flop1_one_toned:
-            if AMHOT.turned_some_set_with_something_completed_turn2:
-                return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw
-        if AMHOT.turned_some_set_no_made_straight_or_flush_turn2 and flop2_one_toned:
-            if AMHOT.turned_some_set_with_something_completed_turn1:
-                return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw
-
-        # 6.5
-        if not AMHOF.is_board_paired_on_flop1 and (AMHOT.turned_nut_house_with_overhouse_avail_turn1 or AMHOT.turned_second_nut_house_turn1) and extra_information['checked_on_flop']:
-            return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw
-        if not AMHOF.is_board_paired_on_flop2 and (AMHOT.turned_nut_house_with_overhouse_avail_turn2 or AMHOT.turned_second_nut_house_turn2) and extra_information['checked_on_flop']:
-            return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw
-
-        # 7.
-        if AMHOT.turned_nut_straight_turn1 and (AMHOT.turned_some_set_with_something_completed_turn2 or AMHOT.turned_some_set_with_something_completed_turn2):
-            return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw
-        if AMHOT.turned_nut_straight_turn2 and (AMHOT.turned_some_set_with_something_completed_turn1 or AMHOT.turned_some_set_with_something_completed_turn1):
-            return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw
-
-        # 8. if SPR is less than 4 and I hit nut house on turn, OR I have aggressor on flop and had nut house then and have nut house now, then BET
-        if my_SPR <= 4:
-            if AMHOT.turned_nut_house_turn1 and not AMHOF.nut_house_on_flop1:
-                return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw  # should we get it in?
-            if AMHOT.turned_nut_house_turn2 and not AMHOF.nut_house_on_flop2:
-                return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw  # should we get it in?
-            if AMHOT.turned_nut_house_turn1 and AMHOF.nut_house_on_flop1 and (extra_information['i_bet_on_flop'] or extra_information['checked_on_flop']):
-                return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw  # should we get it in?
-            if AMHOT.turned_nut_house_turn2 and AMHOF.nut_house_on_flop2 and (extra_information['i_bet_on_flop'] or extra_information['checked_on_flop']):
-                return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw  # should we get it in?
-
-        return hand_rating_on_turn1_made, hand_rating_on_turn2_made, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw
-
     def turned_top_set_nothing_completed_on_a_turn(self, no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, hand_rating_on_turn1_made, hand_rating_on_turn2_made,
                                 hand_rating_on_turn1_draw, hand_rating_on_turn2_draw, hand_ratings_board1_summary, hand_ratings_board2_summary,
                                 hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOT, my_SPR):
@@ -158,7 +46,7 @@ class AnalyseTurnDecision:
                     return 'BET'  # I think I would get it in- especially if I have overpair on non-completed board
             else:
                 if my_SPR >= 4 or my_SPR <= 1:
-                    return 'BET' # I think I would get it in- especially if I have overpair on non-completed board
+                    return 'BET'  # I think I would get it in- especially if I have overpair on non-completed board
 
         if (AMHOT.turned_top_set_nothing_completed_turn1 and AMHOT.did_straight_complete_on_turn2) or \
             (AMHOT.turned_top_set_nothing_completed_turn2 and AMHOT.did_straight_complete_on_turn1):
@@ -174,6 +62,17 @@ class AnalyseTurnDecision:
             return 'CALL'
         return 'FOLD'
 
+        # BELOW WAS FROM BOTH_HANDS_TURN... reminder to potentially add pure SPR consideration on turn
+        # 8. if SPR is less than 4 and I hit nut house on turn, OR I have aggressor on flop and had nut house then and have nut house now, then BET
+        # if my_SPR <= 4:
+        #     if AMHOT.turned_nut_house_turn1 and not AMHOF.nut_house_on_flop1:
+        #         return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw  # should we get it in?
+        #     if AMHOT.turned_nut_house_turn2 and not AMHOF.nut_house_on_flop2:
+        #         return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw  # should we get it in?
+        #     if AMHOT.turned_nut_house_turn1 and AMHOF.nut_house_on_flop1 and (extra_information['i_bet_on_flop'] or extra_information['checked_on_flop']):
+        #         return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw  # should we get it in?
+        #     if AMHOT.turned_nut_house_turn2 and AMHOF.nut_house_on_flop2 and (extra_information['i_bet_on_flop'] or extra_information['checked_on_flop']):
+        #         return 6, 6.5, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw  # should we get it in?
 
     def turned_nut_house_on_a_turn(self, no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, hand_rating_on_turn1_made, hand_rating_on_turn2_made,
                                 hand_rating_on_turn1_draw, hand_rating_on_turn2_draw, hand_ratings_board1_summary, hand_ratings_board2_summary,
@@ -337,15 +236,9 @@ class AnalyseTurnDecision:
             return 'CALL'
         return 'FOLD'
 
-
-
     def analyse_action_on_turn(self, hand_rating_on_turn1_made, hand_rating_on_turn2_made, hand_rating_on_turn1_draw,
                                hand_rating_on_turn2_draw, hand_ratings_turn1_summary, hand_ratings_turn2_summary, extra_information,
                                AMHOF, AMHOT, my_SPR, no_players_to_act_ahead_of_me, guy_to_right_bet_size):
-
-        # both_hands_turn... COME BACK LATER, MAY BE ABLE TO DELETE IF THEY ARE COVERED IN MY NEW RATING SYSTEM
-        # hand_rating_on_turn1_made, hand_rating_on_turn2_made, hand_rating_on_turn1_draw, hand_rating_on_turn1_draw2 = self.both_turn_combination_rating_check(
-        #     hand_rating_on_turn1_made, hand_rating_on_turn2_made, hand_rating_on_turn1_draw, hand_rating_on_turn2_draw, AMHOF, AMHOT, turn1, turn2, extra_information, my_SPR)
 
         if hand_ratings_turn1_summary['absolute_nuts'] or hand_ratings_turn2_summary['absolute_nuts']:
             return 'BET'
@@ -469,5 +362,15 @@ class AnalyseTurnDecision:
                     if hand_ratings_turn1_summary['stronger_draw'] and hand_ratings_turn2_summary['strong_backup_hand']:
                         return 'CALL'
 
+        # From both_hands_turn...
+        if not self.guy_to_right_bet_size:
+            if no_players_to_act_ahead_of_me == 0:
+                if AMHOT.AKQJ10_nut_straight_in_my_hand_turn1 or AMHOT.AKQJ10_nut_straight_in_my_hand_turn2:
+                    return 'BET'
+
+        # I hit nothing strong enough, check/fold
+        if not guy_to_right_bet_size:
+            return 'CALL'
         return 'FOLD'
+
 

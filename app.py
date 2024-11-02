@@ -139,7 +139,8 @@ def go_to_the_right_street(action, street_we_are_on, extra_information,
         logger.info('Running analysis on_river to see what action to take')
         # Note signature of run_this_on_the_river_app_dot_py is different to flop and turn, don't go change it.
         action, extra_information = run_this_on_the_river_app_dot_py(extra_information, flop_turn_river_cards_board_1, flop_turn_river_cards_board_2,
-                                                                     AMHOF, AMHOT, AMHOR, my_hand_rating_made_on_board1, my_hand_rating_made_on_board2)
+                                                                     AMHOF, AMHOT, AMHOR, my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
+                                                                     hand_ratings_board1_summary, hand_ratings_board2_summary)
     print(f'my action on {street_we_are_on} is {action}')
     return action, extra_information
 
@@ -229,7 +230,8 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
 
 
 def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, AMHOT, AMHOR,
-                                     my_hand_rating_made_on_board1, my_hand_rating_made_on_board2):
+                                     my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
+                                     hand_ratings_river1_summary, hand_ratings_river2_summary):
 
     PSABM = PotSizeAndActionBehindMe(my_position)
     pot_size = PSABM.pot_size()
@@ -251,7 +253,8 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
                                                         guy_to_right_bet_size, extra_information,
                                                         AMHOF, AMHOT, AMHOR,
                                                         no_players_to_act_ahead_of_me,
-                                                        my_hand_rating_made_on_board1, my_hand_rating_made_on_board2)
+                                                        my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
+                                                        hand_ratings_river1_summary, hand_ratings_river2_summary)
 
     # Add check raise check here
     check_raise_conditions = are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
@@ -316,9 +319,8 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information,
         if not misdetected_board:
             flop_turn_river_cards_board_1, flop_turn_river_cards_board_2 = river1, river2
             AMHOR = FillMyHandOnRiver(num_list, suit_list, river1, river2)
-            my_hand_rating_made_on_board1, my_hand_rating_made_on_board2 = AMHOR.my_hand_ratings_on_both_rivers()
-
-
+            my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, \
+            hand_ratings_board1_summary, hand_ratings_board2_summary = AMHOR.my_hand_ratings_on_both_rivers()
 
     return my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2, \
            hand_ratings_board1_summary, hand_ratings_board2_summary, \

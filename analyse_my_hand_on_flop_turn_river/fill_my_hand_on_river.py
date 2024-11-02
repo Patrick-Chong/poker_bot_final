@@ -103,6 +103,13 @@ class FillMyHandOnRiver:
 
         For example non-nut straight hit on river, but no straight was available on turn.
         I can do the former here, and in the river analysis I can check the latter.
+
+        EXTRA INFO:
+        Absolute coconuts is like nut flush, NOT nut straight. Anything where pot cannot be split. (unless nut straight on both boards and nothing copleted on both)
+        - did_i_river_flush_on_river: 'nut' / 'some'
+        - did_i_river_quads_or_house_on_river : 'trips' / 'some_house' / 'over_house' / 'under_house' / 'nut_house' / 'quads'
+        - did_i_river_straight_on_river : 'nut_straight' / 'some_straight'
+        - did_i_river_set_on_river : 'top' / 'middle' / 'bottom'
         """
         hand_ratings_river1 = dict()
         hand_ratings_river2 = dict()
@@ -156,7 +163,31 @@ class FillMyHandOnRiver:
         hand_ratings_river2['sth_strong_non_nuts']['non_nut_straight_made_on_river_no_straights_avail_on_turn'] = True if self.did_i_river_straight_on_river2 == 'some_straight' else False
         hand_ratings_river2['sth_strong_non_nuts']['any_house_made_on_river_flush_or_straight_made_on_turn'] = True if (self.did_i_river_quads_or_house_on_river1 and self.did_i_river_quads_or_house_on_river1 != 'trips') else False
 
-        return hand_ratings_river1, hand_ratings_river2
+        # summary of what I hit on turn
+        hand_ratings_river1_summary = dict()
+        hand_ratings_river2_summary = dict()
+
+        hand_ratings_river1_summary['non_shared_nuts'] = True if \
+            any([hand_ratings_river1[combi][combi2] for combi in hand_ratings_river1 for combi2 in hand_ratings_river1['non_shared_nuts']]) else False
+        hand_ratings_river1_summary['shared_nuts'] = True if \
+            any([hand_ratings_river1[combi][combi2] for combi in hand_ratings_river1 for combi2 in hand_ratings_river1['shared_nuts']]) else False
+        hand_ratings_river1_summary['sth_strong_non_nuts'] = True if \
+            any([hand_ratings_river1[combi][combi2] for combi in hand_ratings_river1 for combi2 in hand_ratings_river1['sth_strong_non_nuts']]) else False
+
+        hand_ratings_river2_summary['non_shared_nuts'] = True if \
+            any([hand_ratings_river2[combi][combi2] for combi in hand_ratings_river2 for combi2 in hand_ratings_river2['non_shared_nuts']]) else False
+        hand_ratings_river2_summary['shared_nuts'] = True if \
+            any([hand_ratings_river2[combi][combi2] for combi in hand_ratings_river2 for combi2 in hand_ratings_river2['shared_nuts']]) else False
+        hand_ratings_river2_summary['sth_strong_non_nuts'] = True if \
+            any([hand_ratings_river2[combi][combi2] for combi in hand_ratings_river2 for combi2 in hand_ratings_river2['sth_strong_non_nuts']]) else False
+
+        # print and log what both my hand ratings look like
+        print(f'hand_ratings_river1 looks like: {hand_ratings_river1}')
+        logging.error(f'hand_ratings_river1 looks like: {hand_ratings_river1}')
+        print(f'hand_ratings_river2 looks like: {hand_ratings_river2}')
+        logging.error(f'hand_ratings_river2 looks like: {hand_ratings_river2}')
+
+        return hand_ratings_river1, hand_ratings_river2, hand_ratings_river1_summary, hand_ratings_river2_summary
 
     def did_board_pair_on_river(self):
         """
