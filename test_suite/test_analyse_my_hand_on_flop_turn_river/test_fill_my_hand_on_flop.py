@@ -1146,3 +1146,99 @@ class TestFillHandOnFlop:
         amhof = FillHandOnFlop(num_list, suit_list, flop1, flop2, 6, {})
         actual_res = amhof.AKQJ10_wrap_nut_flush_draw()
         assert actual_res == expected_res
+
+    def test_flow_of_class_FlopHelper(self):
+        amhof = FlopHelper(num_list, suit_list, [[14, 'S'], [13, 'S'], [2, 'C']], [[14, 'S'], [13, 'S'], [2, 'C']])
+        amhof.is_any_board_paired_on_flop()
+        amhof.made_flush_on_flop()
+        amhof.made_straight_on_flop()
+        amhof.flush_draw_on_flop()
+        amhof.second_and_third_nut_flush_draw()
+        amhof.wrap_draw_on_flop([[14, 'S'], [13, 'S'], [2, 'C']])
+        amhof.straight_draw_on_flop()
+        amhof.is_flop_rainbow()
+        amhof.two_card_straight_flush_combis_on_flop_generator()
+        amhof.dry_flop()
+        amhof.one_toned_flop()
+        amhof.wrap_condition_for_very_connected_board_gen()
+
+    def test_flow_of_class_FillHandOnFlop(self):
+        amhof = FillHandOnFlop(num_list, suit_list, [[14, 'S'], [13, 'S'], [2, 'C']], [[14, 'S'], [13, 'S'], [2, 'C']], 6, {})
+        amhof.nothing_completed_flop1
+        amhof.one_toned_check()
+        amhof.two_toned_check()
+        amhof.any_straight_or_wrap_draw()
+        amhof.paired_nums_in_my_hand()
+        amhof.overpair_on_flop()
+        amhof.over_pair_non_completed_flop()
+        amhof.helper_flopped_nut_flush_draw()
+        amhof.helper_set_checker()
+        amhof.any_flush_draw()
+        amhof.flopped_any_flush_draw_flop1
+        amhof.any_two_pair()
+        amhof.top_two_pair()
+        amhof.flopped_two_pair_with_top_pair()
+        amhof.how_nutted_is_my_flush()
+        amhof.flopped_nut_straight()
+        amhof.nut_flush_draw_both_flops()
+        amhof.AKQJ10_wrap()
+        amhof.trips_checker()
+        amhof.flopped_trips_flop1
+        amhof.flopped_nut_wrap_on_rainbow_board()
+        amhof.flopped_nut_wrap_on_any_flop1
+        amhof.flopped_nut_wrap_on_any_flop2
+        amhof.nut_flush_draw()
+        amhof.top_set_no_made_flush_straight_checker()
+        amhof.flopped_top_set_dry_flop1
+        amhof.flopped_top_set_dry_flop2
+        amhof.flopped_top_set_one_toned_flop1
+        amhof.flopped_top_set_one_toned_flop2
+        amhof.top_set_two_toned_flop1
+        amhof.top_set_two_toned_flop2
+        amhof.flopped_under_house()
+        amhof.check_nut_house_on_flop()
+        amhof.flopped_house_with_overhouse_avail()
+        amhof.flopped_nut_wrap_on_non_rainbow_board_flop1
+        amhof.flopped_nut_wrap_on_non_rainbow_board_flop2
+        amhof.open_ended_straight_flop1_non_rainbow
+        amhof.open_ended_straight_flop2_non_rainbow
+        amhof.nut_flush_draw_flop1
+        amhof.nut_flush_draw_flop2
+        amhof.any_wrap_flopped_any_flush_draw_flop1
+        amhof.any_wrap_flopped_any_flush_draw_flop2
+        amhof.flopped_any_wrap_on_rainbow_board_flop1
+        amhof.flopped_any_wrap_on_rainbow_board_flop2
+        amhof.AKQJ10_wrap_flop1
+        amhof.AKQJ10_wrap_flop2
+        amhof.nut_flush_draw_two_pair_with_top_pair_flop1
+        amhof.nut_flush_draw_two_pair_with_top_pair_flop2
+        amhof.over_house_check()
+        amhof.nut_flush_check()
+        amhof.quads_checker()
+        amhof.straight_flush()
+        amhof.nut_house_not_shared()
+        amhof.flopped_nut_straight_with_house_or_flush_redraw()
+        amhof.flopped_nut_straight_with_nut_wrap_redraw_rainbow_flop()
+        amhof.nut_straight_with_AKQJ10()
+        amhof.nut_flush_draw_any_set()
+        amhof.nut_straight_with_AKQJ10_non_rainbow_house_redraw()
+        amhof.nut_straight_on_closed_rainbow_board()
+        amhof.flopped_top_set_nut_wrap_flop1
+        amhof.flopped_top_set_nut_wrap_flop2
+        amhof.flopped_any_set_nut_wrap_rainbow_flop1
+        amhof.flopped_any_set_nut_wrap_rainbow_flop2
+        amhof.nut_straight_closed_non_rainbow_flop_no_flush_redraw()
+        amhof.nut_AKQJ10_straight_non_rainbow_flop_no_flush_redraw()
+        amhof.flopped_non_top_set_nut_wrap_non_rainbow_board_flop1
+        amhof.flopped_non_top_set_nut_wrap_non_rainbow_board_flop2
+        amhof.flopped_nut_straight_on_open_or_non_rainbow_flop()
+        amhof.nut_flush_draw_any_set_flop1
+        amhof.nut_flush_draw_any_set_flop2
+        amhof.flopped_any_set_nothing_completed_flop()
+        amhof.flopped_top_two_pair_with_nut_flush_draw()
+        amhof.two_pair_ace_king_no_three_bet_pre_flop({})
+        amhof.wrap_top_two_pair_or_two_pair_with_top_pair()
+        amhof.nut_flush_draw_any_wrap_or_straight()
+        amhof.nut_flush_nut_wrap_draw()
+        amhof.nut_flush_draw_and_open_ended_straight()
+        amhof.AKQJ10_wrap_nut_flush_draw()

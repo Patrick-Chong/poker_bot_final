@@ -642,7 +642,7 @@ class FlopHelper:
         if self.is_flush_completed_on_flop1 or self.is_board_paired_on_flop1 or self.is_straight_completed_on_flop1 or \
                 self.is_flush_completed_on_flop2 or self.is_board_paired_on_flop2 or self.is_straight_completed_on_flop2:
             return False
-        # breakpoint()
+
         if self.three_card_wrap_combis_on_flop1:
             if all(card in self.num_list for card in self.three_card_wrap_combis_on_flop1[0]):
                 nut_wrap_nums_flop1 = self.three_card_wrap_combis_on_flop1[0]
