@@ -997,8 +997,8 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop2_made['made_nuts_but_vulnerable'] = dict()
         hand_ratings_flop2_made['made_hand_but_pot_dominated'] = dict()
         hand_ratings_flop2_draw['monster_draw'] = dict()
-        hand_ratings_flop2_made['weak_draw'] = dict()
-        hand_ratings_flop2_made['strong_draw'] = dict()
+        hand_ratings_flop2_draw['weak_draw'] = dict()
+        hand_ratings_flop2_draw['strong_draw'] = dict()
 
         # WEAK DRAW
         # flop1
@@ -1098,41 +1098,33 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop2_draw['monster_draw']['nut_flush_draw_and_open_ended_straight_flop2'] = self.nut_flush_draw_and_open_ended_straight_flop2
         hand_ratings_flop2_draw['monster_draw']['AKQJ10_wrap_nut_flush_draw_flop2'] = self.AKQJ10_wrap_nut_flush_draw_flop2
 
-        # Summary of what I hit
-        hand_ratings_flop1_made['made_hand_wont_change'] = dict()
-        hand_ratings_flop1_made['made_hand_unlikely_to_change'] = dict()
-        hand_ratings_flop1_made['made_nuts_but_vulnerable'] = dict()
-        hand_ratings_flop1_made['made_hand_but_pot_dominated'] = dict()
-        hand_ratings_flop1_draw['monster_draw'] = dict()
-        hand_ratings_flop1_draw['weak_draw'] = dict()
-        hand_ratings_flop1_draw['strong_draw'] = dict()
-
         # summary of what I hit on turn
         hand_ratings_flop1_summary = dict()
         hand_ratings_flop2_summary = dict()
         # need to check if below loop is correct
-        hand_ratings_flop1_summary['made_hand_wont_change'] = True if any([card for card in hand_ratings_flop1_made['made_hand_wont_change']]) else False
-        hand_ratings_flop1_summary['made_hand_unlikely_to_change'] = True if any([card for card in hand_ratings_flop1_made['made_hand_unlikely_to_change']]) else False
-        hand_ratings_flop1_summary['made_nuts_but_vulnerable'] = True if any([card for card in hand_ratings_flop1_made['made_nuts_but_vulnerable']]) else False
-        hand_ratings_flop1_summary['made_hand_but_pot_dominated'] = True if any([card for card in hand_ratings_flop1_made['made_hand_but_pot_dominated']]) else False
-        hand_ratings_flop1_summary['monster_draw'] = True if any([card for card in hand_ratings_flop1_draw['monster_draw']]) else False
-        hand_ratings_flop1_summary['weak_draw'] = True if any([card for card in hand_ratings_flop1_draw['weak_draw']]) else False
-        hand_ratings_flop1_summary['strong_draw'] = True if any([card for card in hand_ratings_flop1_draw['strong_draw']]) else False
+        hand_ratings_flop1_summary['made_hand_wont_change'] = True if any([card for card in hand_ratings_flop1_made['made_hand_wont_change'].values()]) else False
+        hand_ratings_flop1_summary['made_hand_unlikely_to_change'] = True if any([card for card in hand_ratings_flop1_made['made_hand_unlikely_to_change'].values()]) else False
+        hand_ratings_flop1_summary['made_nuts_but_vulnerable'] = True if any([card for card in hand_ratings_flop1_made['made_nuts_but_vulnerable'].values()]) else False
+        hand_ratings_flop1_summary['made_hand_but_pot_dominated'] = True if any([card for card in hand_ratings_flop1_made['made_hand_but_pot_dominated'].values()]) else False
+        hand_ratings_flop1_summary['monster_draw'] = True if any([card for card in hand_ratings_flop1_draw['monster_draw'].values()]) else False
+        hand_ratings_flop1_summary['weak_draw'] = True if any([card for card in hand_ratings_flop1_draw['weak_draw'].values()]) else False
+        hand_ratings_flop1_summary['strong_draw'] = True if any([card for card in hand_ratings_flop1_draw['strong_draw'].values()]) else False
 
-        hand_ratings_flop2_summary['made_hand_wont_change'] = True if any([card for card in hand_ratings_flop2_made['made_hand_wont_change']]) else False
-        hand_ratings_flop2_summary['made_hand_unlikely_to_change'] = True if any([card for card in hand_ratings_flop2_made['made_hand_unlikely_to_change']]) else False
-        hand_ratings_flop2_summary['made_nuts_but_vulnerable'] = True if any([card for card in hand_ratings_flop2_made['made_nuts_but_vulnerable']]) else False
-        hand_ratings_flop2_summary['made_hand_but_pot_dominated'] = True if any([card for card in hand_ratings_flop2_made['made_hand_but_pot_dominated']]) else False
-        hand_ratings_flop2_summary['monster_draw'] = True if any([card for card in hand_ratings_flop2_draw['monster_draw']]) else False
-        hand_ratings_flop2_summary['weak_draw'] = True if any([card for card in hand_ratings_flop2_draw['weak_draw']]) else False
-        hand_ratings_flop2_summary['strong_draw'] = True if any([card for card in hand_ratings_flop2_draw['strong_draw']]) else False
+        hand_ratings_flop2_summary['made_hand_wont_change'] = True if any([card for card in hand_ratings_flop2_made['made_hand_wont_change'].values()]) else False
+        hand_ratings_flop2_summary['made_hand_unlikely_to_change'] = True if any([card for card in hand_ratings_flop2_made['made_hand_unlikely_to_change'].values()]) else False
+        hand_ratings_flop2_summary['made_nuts_but_vulnerable'] = True if any([card for card in hand_ratings_flop2_made['made_nuts_but_vulnerable'].values()]) else False
+        hand_ratings_flop2_summary['made_hand_but_pot_dominated'] = True if any([card for card in hand_ratings_flop2_made['made_hand_but_pot_dominated'].values()]) else False
+        hand_ratings_flop2_summary['monster_draw'] = True if any([card for card in hand_ratings_flop2_draw['monster_draw'].values()]) else False
+        hand_ratings_flop2_summary['weak_draw'] = True if any([card for card in hand_ratings_flop2_draw['weak_draw'].values()]) else False
+        hand_ratings_flop2_summary['strong_draw'] = True if any([card for card in hand_ratings_flop2_draw['strong_draw'].values()]) else False
 
         print(f'hand_ratings_flop1_summary looks like: {hand_ratings_flop1_summary}')
         logger.info(f'hand_ratings_flop1_summary looks like: {hand_ratings_flop1_summary}')
         print(f'hand_ratings_flop2_summary looks like: {hand_ratings_flop2_summary}')
         logger.info(f'hand_ratings_flop2_summary looks like: {hand_ratings_flop2_summary}')
 
-        return hand_ratings_flop1_made, hand_ratings_flop1_draw, hand_ratings_flop2_made, hand_ratings_flop2_draw, hand_ratings_flop1_summary, hand_ratings_flop2_summary
+        return (hand_ratings_flop1_made, hand_ratings_flop1_draw, hand_ratings_flop2_made,
+                hand_ratings_flop2_draw, hand_ratings_flop1_summary, hand_ratings_flop2_summary)
 
     def one_toned_check(self):
         """Returns True if flop has either flush or straight draw but not both

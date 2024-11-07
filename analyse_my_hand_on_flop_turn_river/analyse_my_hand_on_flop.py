@@ -255,11 +255,6 @@ class AnalyseFlopDecision:
             - 'weak_draw'
             - 'strong_draw'
 
-        
-
-        N.B.!!!
-        As a reminder, look at ''both_flop_combination_rating_check'' - this also rated my hands in special cases,
-        where one hand is super strong and other is not as strong.
 
         If the decision is to BET and get it all in if possible, you want to return True as second
         argument - it represents 'check_raise_hand_condition' met.

@@ -283,9 +283,6 @@ class TestFlopHelper:
 
 
 
-
-
-
 stack_tracker = {1:356, 2:356, 3:377.10, 4:100, 5:331.40, 6:0}
 SPR_tracker = {1:20, 2:25, 3:25, 4:0, 5:23, 6:0}
 guy_to_right_bet_size = 0
@@ -300,7 +297,6 @@ flop1, flop2 = [[12, 'S'], [5, 'S'], [5, 'C']], [[12, 'S'], [5, 'S'], [5, 'C']]
 
 
 class TestFillHandOnFlop:
-
 
     @pytest.mark.parametrize('nut_flush_draw_nums_on_flop1,two_card_straight_draw_combi_flop1,'
                              'nut_flush_draw_nums_on_flop2,two_card_straight_draw_combi_flop2,expected_res',
@@ -1146,6 +1142,295 @@ class TestFillHandOnFlop:
         amhof = FillHandOnFlop(num_list, suit_list, flop1, flop2, 6, {})
         actual_res = amhof.AKQJ10_wrap_nut_flush_draw()
         assert actual_res == expected_res
+
+    @pytest.mark.parametrize('flopped_nut_wrap_on_non_rainbow_board_flop1,flopped_any_wrap_on_rainbow_board_flop1,'
+                             'overhouse_on_flop1,flopped_top_set_dry_flop1,top_set_two_toned_flop1,'
+                             'flopped_any_set_nothing_completed_flop1,flopped_nut_flush_draw_any_wrap_flop1,'
+                             'expected_res', [
+                                 (True, True, True, True, True, True, True, (True, True, True, True, True, True, True)),  # setting one from each group to True
+                                 (False, True, True, True, True, True, True, (False, True, True, True, True, True, True)),  # setting made_hand_wont_change in weak_draw to False
+                                 (False, False, False, False, False, False, False, (False, False, False, False, False, False, False)), # setting all to False
+                             ])
+    def test_my_hand_ratings_on_both_flops_summary(self, flopped_nut_wrap_on_non_rainbow_board_flop1,flopped_any_wrap_on_rainbow_board_flop1,
+                                                   overhouse_on_flop1,flopped_top_set_dry_flop1,top_set_two_toned_flop1,
+                                                   flopped_any_set_nothing_completed_flop1,flopped_nut_flush_draw_any_wrap_flop1,
+                                                   expected_res):
+        with mock.patch('poker_bot_final.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
+                        return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
+            amhof = FillHandOnFlop(num_list, suit_list, [[10, 'H'], [8, 'C'], [14, 'D']],
+                                   [[10, 'H'], [8, 'C'], [12, 'D']], 6, {})
+            amhof.flopped_nut_wrap_on_non_rainbow_board_flop1 = flopped_nut_wrap_on_non_rainbow_board_flop1
+            amhof.flopped_any_wrap_on_rainbow_board_flop1 = flopped_any_wrap_on_rainbow_board_flop1
+            amhof.overhouse_on_flop1 = overhouse_on_flop1
+            amhof.flopped_top_set_dry_flop1 = flopped_top_set_dry_flop1
+            amhof.top_set_two_toned_flop1 = top_set_two_toned_flop1
+            amhof.flopped_any_set_nothing_completed_flop1 = flopped_any_set_nothing_completed_flop1
+            amhof.flopped_nut_flush_draw_any_wrap_flop1 = flopped_nut_flush_draw_any_wrap_flop1
+            actual_res = amhof.my_hand_ratings_on_both_flops({})
+            hand_ratings_flop1_summary = actual_res[4]
+            # N.B. don't change order of the below it matters.
+            assert hand_ratings_flop1_summary.get('weak_draw') == expected_res[0]
+            assert hand_ratings_flop1_summary.get('strong_draw') == expected_res[1]
+            assert hand_ratings_flop1_summary.get('made_hand_wont_change') == expected_res[2]
+            assert hand_ratings_flop1_summary.get('made_hand_unlikely_to_change') == expected_res[3]
+            assert hand_ratings_flop1_summary.get('made_nuts_but_vulnerable') == expected_res[4]
+            assert hand_ratings_flop1_summary.get('made_hand_but_pot_dominated') == expected_res[5]
+            assert hand_ratings_flop1_summary.get('monster_draw') == expected_res[6]
+
+    @pytest.mark.parametrize('overhouse_on_flop1,flopped_nut_flush_on_flop1,flopped_quads_flop1,'
+                             'flopped_straight_flush_on_either_flops,nut_house_not_shared_flop1,flopped_top_set_dry_flop1,'
+                             'flopped_top_set_one_toned_flop1,flopped_nut_straight_with_house_or_flush_redraw_flop1,'
+                             'flopped_nut_straight_with_nut_wrap_redraw_rainbow_flop1,nut_house_on_flop1,'
+                             'nut_straight_with_AKQJ10_rainbow_flop1,nut_flush_draw_top_set_flop1,'
+                             'nut_straight_with_AKQJ10_non_rainbow_house_redraw_flop1,nut_straight_on_closed_rainbow_board_flop1,'
+                             'flopped_top_set_nut_wrap_flop1,flopped_any_set_nut_wrap_rainbow_flop1,'
+                             'top_set_two_toned_flop1,nut_straight_closed_non_rainbow_flop1_no_flush_redraw,'
+                             'nut_AKQJ10_straight_non_rainbow_flop1_no_flush_redraw,flopped_house_with_overhouse_avail_flop1,'
+                             'flopped_non_top_set_nut_wrap_non_rainbow_board_flop1,flopped_nut_straight_on_open_or_non_rainbow_flop1,'
+                             'nut_flush_draw_any_set_flop1,flopped_any_set_nothing_completed_flop1,'
+                             'flopped_top_two_pair_with_nut_flush_draw_flop1,two_pair_ace_king_no_three_bet_pre_flop1,'
+                             'AKQJ10_wrap_top_two_pair_or_two_pair_with_top_pair_flop1,expected_res', [
+                                 (True, True, True, True, True, True, True, True,
+                                  True, True, True, True, True, True, True, True,
+                                  True, True, True, True, True, True, True, True,
+                                  True, True, True,
+                                  True), # setting everything to True
+                                (False, False, False, False, False, False, False, False,
+                                 False, False, False, False, False, False, False, False,
+                                 False, False, False, False, False, False, False, False,
+                                 False, False, False,
+                                 False),  # setting everything to False
+                             ])
+    def test_hand_ratings_flop1_made(self, overhouse_on_flop1,flopped_nut_flush_on_flop1,flopped_quads_flop1,
+                                     flopped_straight_flush_on_either_flops, nut_house_not_shared_flop1, flopped_top_set_dry_flop1,
+                                     flopped_top_set_one_toned_flop1, flopped_nut_straight_with_house_or_flush_redraw_flop1,
+                                     flopped_nut_straight_with_nut_wrap_redraw_rainbow_flop1, nut_house_on_flop1,
+                                     nut_straight_with_AKQJ10_rainbow_flop1, nut_flush_draw_top_set_flop1,
+                                     nut_straight_with_AKQJ10_non_rainbow_house_redraw_flop1, nut_straight_on_closed_rainbow_board_flop1,
+                                     flopped_top_set_nut_wrap_flop1, flopped_any_set_nut_wrap_rainbow_flop1,
+                                     top_set_two_toned_flop1, nut_straight_closed_non_rainbow_flop1_no_flush_redraw,
+                                     nut_AKQJ10_straight_non_rainbow_flop1_no_flush_redraw, flopped_house_with_overhouse_avail_flop1,
+                                     flopped_non_top_set_nut_wrap_non_rainbow_board_flop1, flopped_nut_straight_on_open_or_non_rainbow_flop1,
+                                     nut_flush_draw_any_set_flop1, flopped_any_set_nothing_completed_flop1,
+                                     flopped_top_two_pair_with_nut_flush_draw_flop1, two_pair_ace_king_no_three_bet_pre_flop1,
+                                     AKQJ10_wrap_top_two_pair_or_two_pair_with_top_pair_flop1, expected_res
+                                     ):
+        with mock.patch('poker_bot_final.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
+                        return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
+            amhof = FillHandOnFlop(num_list, suit_list, [[10, 'H'], [8, 'C'], [14, 'D']],
+                                   [[10, 'H'], [8, 'C'], [12, 'D']], 6, {})
+            amhof.overhouse_on_flop1 = overhouse_on_flop1
+            amhof.flopped_nut_flush_on_flop1 = flopped_nut_flush_on_flop1
+            amhof.flopped_quads_flop1 = flopped_quads_flop1
+            amhof.flopped_straight_flush_on_either_flops = flopped_straight_flush_on_either_flops
+            amhof.nut_house_not_shared_flop1 = nut_house_not_shared_flop1
+            amhof.flopped_top_set_dry_flop1 = flopped_top_set_dry_flop1
+            amhof.flopped_top_set_one_toned_flop1 = flopped_top_set_one_toned_flop1
+            amhof.flopped_nut_straight_with_house_or_flush_redraw_flop1 = flopped_nut_straight_with_house_or_flush_redraw_flop1
+            amhof.flopped_nut_straight_with_nut_wrap_redraw_rainbow_flop1 = flopped_nut_straight_with_nut_wrap_redraw_rainbow_flop1
+            amhof.nut_house_on_flop1 = nut_house_on_flop1
+            amhof.nut_straight_with_AKQJ10_rainbow_flop1 = nut_straight_with_AKQJ10_rainbow_flop1
+            amhof.nut_flush_draw_top_set_flop1 = nut_flush_draw_top_set_flop1
+            amhof.nut_straight_with_AKQJ10_non_rainbow_house_redraw_flop1 = nut_straight_with_AKQJ10_non_rainbow_house_redraw_flop1
+            amhof.nut_straight_on_closed_rainbow_board_flop1 = nut_straight_on_closed_rainbow_board_flop1
+            amhof.flopped_top_set_nut_wrap_flop1 = flopped_top_set_nut_wrap_flop1
+            amhof.flopped_any_set_nut_wrap_rainbow_flop1 = flopped_any_set_nut_wrap_rainbow_flop1
+            amhof.top_set_two_toned_flop1 = top_set_two_toned_flop1
+            amhof.nut_straight_closed_non_rainbow_flop1_no_flush_redraw = nut_straight_closed_non_rainbow_flop1_no_flush_redraw
+            amhof.nut_AKQJ10_straight_non_rainbow_flop1_no_flush_redraw = nut_AKQJ10_straight_non_rainbow_flop1_no_flush_redraw
+            amhof.flopped_house_with_overhouse_avail_flop1 = flopped_house_with_overhouse_avail_flop1
+            amhof.flopped_non_top_set_nut_wrap_non_rainbow_board_flop1 = flopped_non_top_set_nut_wrap_non_rainbow_board_flop1
+            amhof.flopped_nut_straight_on_open_or_non_rainbow_flop1 = flopped_nut_straight_on_open_or_non_rainbow_flop1
+            amhof.nut_flush_draw_any_set_flop1 = nut_flush_draw_any_set_flop1
+            amhof.flopped_any_set_nothing_completed_flop1 = flopped_any_set_nothing_completed_flop1
+            amhof.flopped_top_two_pair_with_nut_flush_draw_flop1 = flopped_top_two_pair_with_nut_flush_draw_flop1
+            amhof.two_pair_ace_king_no_three_bet_pre_flop1 = two_pair_ace_king_no_three_bet_pre_flop1
+            amhof.AKQJ10_wrap_top_two_pair_or_two_pair_with_top_pair_flop1 = AKQJ10_wrap_top_two_pair_or_two_pair_with_top_pair_flop1
+
+            actual_res = amhof.my_hand_ratings_on_both_flops({})
+            hand_ratings_flop1_made = actual_res[0]
+            all_made_hand_ratings = ['made_hand_wont_change', 'made_hand_unlikely_to_change', 'made_nuts_but_vulnerable',
+                                     'made_hand_but_pot_dominated']
+            for made_rating in all_made_hand_ratings:
+                for hand_type in hand_ratings_flop1_made[made_rating]:
+                    assert hand_ratings_flop1_made[made_rating][hand_type] == expected_res
+
+    @pytest.mark.parametrize('flopped_nut_wrap_on_non_rainbow_board_flop1,'
+                             'open_ended_straight_flop1_non_rainbow,nut_flush_draw_flop1,'
+                             'any_wrap_flopped_any_flush_draw_flop1,flopped_any_wrap_on_rainbow_board_flop1,'
+                             'AKQJ10_wrap_flop1,nut_flush_draw_two_pair_with_top_pair_flop1,'
+                             'flopped_nut_flush_draw_any_wrap_flop1,nut_flush_nut_wrap_flop1,'
+                             'nut_flush_draw_and_open_ended_straight_flop1,AKQJ10_wrap_nut_flush_draw_flop1,'
+                             'expected_res', [
+                                 (True, True, True, True, True, True, True, True,
+                                  True, True, True,
+                                  True),  # setting everything to True
+                                 (False, False, False, False, False, False, False, False,
+                                  False, False, False,
+                                  False),  # setting everything to False
+                             ])
+    def test_hand_ratings_flop1_draw(self, flopped_nut_wrap_on_non_rainbow_board_flop1,
+                                     open_ended_straight_flop1_non_rainbow,nut_flush_draw_flop1,
+                                     any_wrap_flopped_any_flush_draw_flop1,flopped_any_wrap_on_rainbow_board_flop1,
+                                     AKQJ10_wrap_flop1,nut_flush_draw_two_pair_with_top_pair_flop1,
+                                     flopped_nut_flush_draw_any_wrap_flop1,nut_flush_nut_wrap_flop1,
+                                     nut_flush_draw_and_open_ended_straight_flop1,AKQJ10_wrap_nut_flush_draw_flop1,
+                                     expected_res
+                                     ):
+        with mock.patch('poker_bot_final.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
+                        return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
+            amhof = FillHandOnFlop(num_list, suit_list, [[10, 'H'], [8, 'C'], [14, 'D']],
+                                   [[10, 'H'], [8, 'C'], [12, 'D']], 6, {})
+            amhof.flopped_nut_wrap_on_non_rainbow_board_flop1 = flopped_nut_wrap_on_non_rainbow_board_flop1
+            amhof.open_ended_straight_flop1_non_rainbow = open_ended_straight_flop1_non_rainbow
+            amhof.nut_flush_draw_flop1 = nut_flush_draw_flop1
+            amhof.any_wrap_flopped_any_flush_draw_flop1 = any_wrap_flopped_any_flush_draw_flop1
+            amhof.flopped_any_wrap_on_rainbow_board_flop1 = flopped_any_wrap_on_rainbow_board_flop1
+            amhof.AKQJ10_wrap_flop1 = AKQJ10_wrap_flop1
+            amhof.nut_flush_draw_two_pair_with_top_pair_flop1 = nut_flush_draw_two_pair_with_top_pair_flop1
+            amhof.flopped_nut_flush_draw_any_wrap_flop1 = flopped_nut_flush_draw_any_wrap_flop1
+            amhof.nut_flush_nut_wrap_flop1 = nut_flush_nut_wrap_flop1
+            amhof.nut_flush_draw_and_open_ended_straight_flop1 = nut_flush_draw_and_open_ended_straight_flop1
+            amhof.AKQJ10_wrap_nut_flush_draw_flop1 = AKQJ10_wrap_nut_flush_draw_flop1
+
+            actual_res = amhof.my_hand_ratings_on_both_flops({})
+            hand_ratings_flop1_draw = actual_res[1]
+            all_draw_hand_ratings = ['weak_draw', 'strong_draw', 'monster_draw']
+
+            for draw_rating in all_draw_hand_ratings:
+                for hand_type in hand_ratings_flop1_draw[draw_rating]:
+                    assert hand_ratings_flop1_draw[draw_rating][hand_type] == expected_res
+
+    @pytest.mark.parametrize('overhouse_on_flop2,flopped_nut_flush_on_flop2,flopped_quads_flop2,'
+                             'flopped_straight_flush_on_either_flops,nut_house_not_shared_flop2,flopped_top_set_dry_flop2,'
+                             'flopped_top_set_one_toned_flop2,flopped_nut_straight_with_house_or_flush_redraw_flop2,'
+                             'flopped_nut_straight_with_nut_wrap_redraw_rainbow_flop2,nut_house_on_flop2,'
+                             'nut_straight_with_AKQJ10_rainbow_flop2,nut_flush_draw_top_set_flop2,'
+                             'nut_straight_with_AKQJ10_non_rainbow_house_redraw_flop2,nut_straight_on_closed_rainbow_board_flop2,'
+                             'flopped_top_set_nut_wrap_flop2,flopped_any_set_nut_wrap_rainbow_flop2,'
+                             'top_set_two_toned_flop2,nut_straight_closed_non_rainbow_flop2_no_flush_redraw,'
+                             'nut_AKQJ10_straight_non_rainbow_flop2_no_flush_redraw,flopped_house_with_overhouse_avail_flop2,'
+                             'flopped_non_top_set_nut_wrap_non_rainbow_board_flop2,flopped_nut_straight_on_open_or_non_rainbow_flop2,'
+                             'nut_flush_draw_any_set_flop2,flopped_any_set_nothing_completed_flop2,'
+                             'flopped_top_two_pair_with_nut_flush_draw_flop2,two_pair_ace_king_no_three_bet_pre_flop2,'
+                             'AKQJ10_wrap_top_two_pair_or_two_pair_with_top_pair_flop2,expected_res', [
+                                 (True, True, True, True, True, True, True, True,
+                                  True, True, True, True, True, True, True, True,
+                                  True, True, True, True, True, True, True, True,
+                                  True, True, True,
+                                  True),  # setting everything to True
+                                 (False, False, False, False, False, False, False, False,
+                                  False, False, False, False, False, False, False, False,
+                                  False, False, False, False, False, False, False, False,
+                                  False, False, False,
+                                  False),  # setting everything to False
+                             ])
+    def test_hand_ratings_flop2_made(self, overhouse_on_flop2, flopped_nut_flush_on_flop2, flopped_quads_flop2,
+                                     flopped_straight_flush_on_either_flops, nut_house_not_shared_flop2,
+                                     flopped_top_set_dry_flop2,
+                                     flopped_top_set_one_toned_flop2,
+                                     flopped_nut_straight_with_house_or_flush_redraw_flop2,
+                                     flopped_nut_straight_with_nut_wrap_redraw_rainbow_flop2, nut_house_on_flop2,
+                                     nut_straight_with_AKQJ10_rainbow_flop2, nut_flush_draw_top_set_flop2,
+                                     nut_straight_with_AKQJ10_non_rainbow_house_redraw_flop2,
+                                     nut_straight_on_closed_rainbow_board_flop2,
+                                     flopped_top_set_nut_wrap_flop2, flopped_any_set_nut_wrap_rainbow_flop2,
+                                     top_set_two_toned_flop2, nut_straight_closed_non_rainbow_flop2_no_flush_redraw,
+                                     nut_AKQJ10_straight_non_rainbow_flop2_no_flush_redraw,
+                                     flopped_house_with_overhouse_avail_flop2,
+                                     flopped_non_top_set_nut_wrap_non_rainbow_board_flop2,
+                                     flopped_nut_straight_on_open_or_non_rainbow_flop2,
+                                     nut_flush_draw_any_set_flop2, flopped_any_set_nothing_completed_flop2,
+                                     flopped_top_two_pair_with_nut_flush_draw_flop2,
+                                     two_pair_ace_king_no_three_bet_pre_flop2,
+                                     AKQJ10_wrap_top_two_pair_or_two_pair_with_top_pair_flop2, expected_res
+                                     ):
+        with mock.patch('poker_bot_final.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
+                        return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
+            amhof = FillHandOnFlop(num_list, suit_list, [[10, 'H'], [8, 'C'], [14, 'D']],
+                                   [[10, 'H'], [8, 'C'], [12, 'D']], 6, {})
+            amhof.overhouse_on_flop2 = overhouse_on_flop2
+            amhof.flopped_nut_flush_on_flop2 = flopped_nut_flush_on_flop2
+            amhof.flopped_quads_flop2 = flopped_quads_flop2
+            amhof.flopped_straight_flush_on_either_flops = flopped_straight_flush_on_either_flops
+            amhof.nut_house_not_shared_flop2 = nut_house_not_shared_flop2
+            amhof.flopped_top_set_dry_flop2 = flopped_top_set_dry_flop2
+            amhof.flopped_top_set_one_toned_flop2 = flopped_top_set_one_toned_flop2
+            amhof.flopped_nut_straight_with_house_or_flush_redraw_flop2 = flopped_nut_straight_with_house_or_flush_redraw_flop2
+            amhof.flopped_nut_straight_with_nut_wrap_redraw_rainbow_flop2 = flopped_nut_straight_with_nut_wrap_redraw_rainbow_flop2
+            amhof.nut_house_on_flop2 = nut_house_on_flop2
+            amhof.nut_straight_with_AKQJ10_rainbow_flop2 = nut_straight_with_AKQJ10_rainbow_flop2
+            amhof.nut_flush_draw_top_set_flop2 = nut_flush_draw_top_set_flop2
+            amhof.nut_straight_with_AKQJ10_non_rainbow_house_redraw_flop2 = nut_straight_with_AKQJ10_non_rainbow_house_redraw_flop2
+            amhof.nut_straight_on_closed_rainbow_board_flop2 = nut_straight_on_closed_rainbow_board_flop2
+            amhof.flopped_top_set_nut_wrap_flop2 = flopped_top_set_nut_wrap_flop2
+            amhof.flopped_any_set_nut_wrap_rainbow_flop2 = flopped_any_set_nut_wrap_rainbow_flop2
+            amhof.top_set_two_toned_flop2 = top_set_two_toned_flop2
+            amhof.nut_straight_closed_non_rainbow_flop2_no_flush_redraw = nut_straight_closed_non_rainbow_flop2_no_flush_redraw
+            amhof.nut_AKQJ10_straight_non_rainbow_flop2_no_flush_redraw = nut_AKQJ10_straight_non_rainbow_flop2_no_flush_redraw
+            amhof.flopped_house_with_overhouse_avail_flop2 = flopped_house_with_overhouse_avail_flop2
+            amhof.flopped_non_top_set_nut_wrap_non_rainbow_board_flop2 = flopped_non_top_set_nut_wrap_non_rainbow_board_flop2
+            amhof.flopped_nut_straight_on_open_or_non_rainbow_flop2 = flopped_nut_straight_on_open_or_non_rainbow_flop2
+            amhof.nut_flush_draw_any_set_flop2 = nut_flush_draw_any_set_flop2
+            amhof.flopped_any_set_nothing_completed_flop2 = flopped_any_set_nothing_completed_flop2
+            amhof.flopped_top_two_pair_with_nut_flush_draw_flop2 = flopped_top_two_pair_with_nut_flush_draw_flop2
+            amhof.two_pair_ace_king_no_three_bet_pre_flop2 = two_pair_ace_king_no_three_bet_pre_flop2
+            amhof.AKQJ10_wrap_top_two_pair_or_two_pair_with_top_pair_flop2 = AKQJ10_wrap_top_two_pair_or_two_pair_with_top_pair_flop2
+
+            actual_res = amhof.my_hand_ratings_on_both_flops({})
+            hand_ratings_flop2_made = actual_res[2]
+            all_made_hand_ratings = ['made_hand_wont_change', 'made_hand_unlikely_to_change',
+                                     'made_nuts_but_vulnerable',
+                                     'made_hand_but_pot_dominated']
+            for made_rating in all_made_hand_ratings:
+                for hand_type in hand_ratings_flop2_made[made_rating]:
+                    assert hand_ratings_flop2_made[made_rating][hand_type] == expected_res
+
+    @pytest.mark.parametrize('flopped_nut_wrap_on_non_rainbow_board_flop2,'
+                             'open_ended_straight_flop2_non_rainbow,nut_flush_draw_flop2,'
+                             'any_wrap_flopped_any_flush_draw_flop2,flopped_any_wrap_on_rainbow_board_flop2,'
+                             'AKQJ10_wrap_flop2,nut_flush_draw_two_pair_with_top_pair_flop2,'
+                             'flopped_nut_flush_draw_any_wrap_flop2,nut_flush_nut_wrap_flop2,'
+                             'nut_flush_draw_and_open_ended_straight_flop2,AKQJ10_wrap_nut_flush_draw_flop2,'
+                             'expected_res', [
+                                 (True, True, True, True, True, True, True, True,
+                                  True, True, True,
+                                  True),  # setting everything to True
+                                 (False, False, False, False, False, False, False, False,
+                                  False, False, False,
+                                  False),  # setting everything to False
+                             ])
+    def test_hand_ratings_flop2_draw(self, flopped_nut_wrap_on_non_rainbow_board_flop2,
+                                     open_ended_straight_flop2_non_rainbow,nut_flush_draw_flop2,
+                                     any_wrap_flopped_any_flush_draw_flop2,flopped_any_wrap_on_rainbow_board_flop2,
+                                     AKQJ10_wrap_flop2,nut_flush_draw_two_pair_with_top_pair_flop2,
+                                     flopped_nut_flush_draw_any_wrap_flop2,nut_flush_nut_wrap_flop2,
+                                     nut_flush_draw_and_open_ended_straight_flop2,AKQJ10_wrap_nut_flush_draw_flop2,
+                                     expected_res
+                                     ):
+        with mock.patch('poker_bot_final.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
+                        return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
+            amhof = FillHandOnFlop(num_list, suit_list, [[10, 'H'], [8, 'C'], [14, 'D']],
+                                   [[10, 'H'], [8, 'C'], [12, 'D']], 6, {})
+            amhof.flopped_nut_wrap_on_non_rainbow_board_flop2 = flopped_nut_wrap_on_non_rainbow_board_flop2
+            amhof.open_ended_straight_flop2_non_rainbow = open_ended_straight_flop2_non_rainbow
+            amhof.nut_flush_draw_flop2 = nut_flush_draw_flop2
+            amhof.any_wrap_flopped_any_flush_draw_flop2 = any_wrap_flopped_any_flush_draw_flop2
+            amhof.flopped_any_wrap_on_rainbow_board_flop2 = flopped_any_wrap_on_rainbow_board_flop2
+            amhof.AKQJ10_wrap_flop2 = AKQJ10_wrap_flop2
+            amhof.nut_flush_draw_two_pair_with_top_pair_flop2 = nut_flush_draw_two_pair_with_top_pair_flop2
+            amhof.flopped_nut_flush_draw_any_wrap_flop2 = flopped_nut_flush_draw_any_wrap_flop2
+            amhof.nut_flush_nut_wrap_flop2 = nut_flush_nut_wrap_flop2
+            amhof.nut_flush_draw_and_open_ended_straight_flop2 = nut_flush_draw_and_open_ended_straight_flop2
+            amhof.AKQJ10_wrap_nut_flush_draw_flop2 = AKQJ10_wrap_nut_flush_draw_flop2
+
+            actual_res = amhof.my_hand_ratings_on_both_flops({})
+            hand_ratings_flop2_draw = actual_res[3]
+            all_draw_hand_ratings = ['weak_draw', 'strong_draw', 'monster_draw']
+
+            for draw_rating in all_draw_hand_ratings:
+                for hand_type in hand_ratings_flop2_draw[draw_rating]:
+                    assert hand_ratings_flop2_draw[draw_rating][hand_type] == expected_res
 
     def test_flow_of_class_FlopHelper(self):
         amhof = FlopHelper(num_list, suit_list, [[14, 'S'], [13, 'S'], [2, 'C']], [[14, 'S'], [13, 'S'], [2, 'C']])
