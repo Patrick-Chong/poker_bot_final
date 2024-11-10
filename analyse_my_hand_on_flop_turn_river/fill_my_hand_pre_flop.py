@@ -143,7 +143,7 @@ class PreFlopHandCombinations:
         # 6 cards connected
         self.six_cards_connected = self.six_cards_connected_generator()
 
-        # three card wrap plus pair
+        # three card wrap plus pair (smallest card is >= 7)
         self.three_card_wrap_plus_pair_generator = self.three_card_wrap_and_three_card_wrap_plus_pair()
         self.is_three_card_wrap_in_my_hand = self.three_card_wrap_plus_pair_generator[0]
         self.is_three_card_wrap_plus_pair_in_my_hand = self.three_card_wrap_plus_pair_generator[1]
@@ -646,6 +646,8 @@ class PreFlopHandCombinations:
         This function returns if I have a 3 card wrap and if I have a 3 card wrap plus pair.
         N.B. For three_card_wrap_plus_pair the pair needs to be one of the three card wraps!
         This is more powerful than say if the pair was completely random.
+
+        N.B. Only considering three card wraps higher than 7.
         """
         # remove all paired cards from num_list before checking for wraps
         filtered_num_list_take_out_pairs = [self.num_list[0]]
@@ -676,6 +678,9 @@ class PreFlopHandCombinations:
             is_three_card_wrap_in_my_hand = False
             difference_first_two_cards = combo[0] - combo[1]
             difference_second_two_cards = combo[1] - combo[2]
+            # if the lowest card is lower than 7, then don't play it, could be dominated
+            if combo[2] < 7:
+                continue
             # 9 8 7 - no gap wrap
             if difference_first_two_cards == 1 and difference_second_two_cards == 1:
                 is_three_card_wrap_in_my_hand = True
@@ -878,10 +883,6 @@ class ShouldWePlayThisPreFlopHand(PreFlopHandCombinations):
         """
         1) Pair of kings, double suited with one suited to king + Four running cards to king with one gap
 
-        2) four running cards, triple suited lowest card is 8
-
-        3) Double suited AK with lower cards all running
-
         4) KK double suited with three lower running cards with a max gap of 2 between three cards.
 
         5) Suited ace with one high pair Q+
@@ -901,32 +902,20 @@ class ShouldWePlayThisPreFlopHand(PreFlopHandCombinations):
             print('extra_pre_flop_hand qualified: Scenario 1 Pair of kings, double suited with one suited to king + Four running cards to king with one gap')
             return True
 
-        # REMOVED BELOW, it's too weak, can add back later if I change my mind
-        # 2) four running cards, triple suited lowest card is 8
-        # if self.four_running_cards_with_at_most_three_gap and self.triple_suited_f:
-        #     print('extra_pre_flop_hand qualified: Scenario 2 four running cards, triple suited lowest card is 8')
-        #     return True
-
-        # 3) Double suited AK with lower cards all running
-        extra_pre_flop_hand_to_play = False
-        if self.single_suited_pair_of_kings and self.four_running_cards_with_at_most_three_gap:
-            print('extra_pre_flop_hand qualified: Scenario 3) double suitedAK + 4 running cards in my hand')
-            extra_pre_flop_hand_to_play = True
-
         # 4) KK double suited with three lower running cards with a max gap of 3 between three cards.
         if self.single_suited_pair_of_kings and self.three_running_cards_with_at_most_three_gaps_f:
             print('extra_pre_flop_hand qualified: Scenario 4) double suited kings with lower running cards')
-            extra_pre_flop_hand_to_play = True
+            return True
 
         # 5) # Suited ace with one high pair Q+
         if self.single_suited_ace_f and self.high_pair_at_least_Q_f:
             print('extra_pre_flop_hand qualified: Scenario 5) suited ace + one high pair Q high at least in my hand')
-            extra_pre_flop_hand_to_play = True
+            return True
 
         # 6) Suited ace with two pair above 10
         if self.single_suited_ace_f and self.two_pair_at_least_10_f:
             print('extra_pre_flop_hand qualified: Scenario 6) suited ace + two pair at least 10 high in my hand')
-            extra_pre_flop_hand_to_play = True
+            return True
 
         # 8) 
         # Suited ace + pair + 3 card wrap that involves the pair (i.e. wrap plus pair!)
@@ -935,7 +924,7 @@ class ShouldWePlayThisPreFlopHand(PreFlopHandCombinations):
         # Because more of the cards are taken! So the opp cannot have much of it, or if he does it's not as strong! at least on one of the boards
         if self.single_suited_ace_f and self.is_three_card_wrap_plus_pair_in_my_hand:
             print('extra_pre_flop_hand qualified: Scenario 8) suited ace + three card wrap plus pair in my hand')
-            extra_pre_flop_hand_to_play = True
+            return True
 
         # All 6 cards connected
         if self.six_cards_connected:
@@ -943,15 +932,15 @@ class ShouldWePlayThisPreFlopHand(PreFlopHandCombinations):
             # self.five_running_cards_one_gap_one_pair or self.six_running_cards_at_most_two_gaps or
             # self.four_card_wrap_with_at_most_one_gap_with_pair_double_suited_
             print('extra_pre_flop_hand qualified: 6 running cards in my hand')
-            extra_pre_flop_hand_to_play = True
+            return True
 
         # AK suited with smaller cards that make a wrap with no more than one gap
         # eg AK 10 7 5 4 or AK 10 6 5 4
         if self.double_suited_ace_or_king_with_one_ace_suited_f and self.four_running_cards_with_at_most_three_gap:
             print('extra_pre_flop_hand qualified: double suited AK + three card wrap in my hand')
-            extra_pre_flop_hand_to_play = True
+            return True
 
-        return extra_pre_flop_hand_to_play
+        return False
 
 
 def read_white_text_on_image(image_path, ss):
@@ -1080,7 +1069,8 @@ class RunPreFlop(PreFlopHandCombinations):
 
         # 2) 5k strat hands
         elif does_my_hand_meet_5k_strat or self.aces_with_one_other_high_pair_double_suited_f:
-            # I have thought about including my_position to this play, but I would act the same in position or OOP.
+            # I have thought about including my_position to this play, but I would act
+            # the same in position or OOP.
             print('my hand met one of the pre_flop 5k strat')
             logger.info('my hand met one of the pre_flop 5k strat')
 
