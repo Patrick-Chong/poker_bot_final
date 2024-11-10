@@ -293,7 +293,7 @@ class PreFlopHandCombinations:
 
     def triple_suited_to_ace_jack(self):
         """
-        This function will return True if we are triple suited and at least one suit is to ace and another
+        This function will retur True if we are triple suited and at least one suit is to ace and another
         is to jack.
         """
         # double suited aces
