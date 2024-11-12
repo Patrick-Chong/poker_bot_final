@@ -275,6 +275,21 @@ class TestFillMyHandOnTurn:
         assert actual == expected
 
     @pytest.mark.parametrize('num_list,turn1,turn2,expected', [
+        ([14, 13, 12, 12, 8, 6], [[14, 'S'], [8, 'C'], [6, 'S'], [5, 'C']], [[14, 'S'], [8, 'S'], [6, 'C'], [5, 'H']],
+         (True, True, False, False)),  # I have top two pair
+        ([14, 13, 12, 12, 7, 6], [[14, 'S'], [8, 'C'], [6, 'S'], [5, 'C']], [[14, 'S'], [8, 'S'], [6, 'C'], [5, 'H']],
+         (False, False, True, True)),  # I have two pair with another pair
+        ([13, 13, 12, 12, 7, 6], [[14, 'S'], [8, 'C'], [6, 'S'], [5, 'C']], [[14, 'S'], [8, 'S'], [6, 'C'], [5, 'H']],
+         (False, False, False, False)),  # I have no pair
+        ([14, 13, 12, 12, 8, 6], [[14, 'S'], [8, 'C'], [6, 'S'], [6, 'C']], [[14, 'S'], [8, 'S'], [6, 'C'], [6, 'H']],
+         (False, False, False, False)),  # I have top two pair but board paired
+    ])
+    def test_top_two_pair_or_two_pair_with_top_pair(self, num_list, turn1, turn2, expected):
+        amhot = FillMyHandOnTurn(num_list, suit_list, turn1, turn2)
+        actual = amhot.top_two_pair_or_two_pair_with_top_pair()
+        assert actual == expected
+
+    @pytest.mark.parametrize('num_list,turn1,turn2,expected', [
         ([14, 13, 11, 10, 8, 6], [[14, 'S'], [13, 'C'], [12, 'S'], [5, 'C']],
          [[14, 'S'], [13, 'C'], [12, 'S'], [5, 'C']], (True, True)),  # I have AKQJ10 straight in my hand
         ([14, 14, 14, 10, 8, 6], [[14, 'S'], [13, 'C'], [12, 'S'], [11, 'C']],
@@ -306,24 +321,6 @@ class TestFillMyHandOnTurn:
         amhot = FillMyHandOnTurn(num_list, suit_list, turn1, turn2)
         actual = amhot.is_flush_draw_on_turn()
         assert actual == expected
-
-    # I DON'T SEE USING COMBO DRAW OR ITS ATTRIBUTES ANYWHERE IN MY CODE, LEAVE IT HERE FOR NOW IN
-    # CASE THAT i DO IN LIKE AMHOT OT AMHOR, BUT I CAN'T SEE IT FOR NOW
-    # @pytest.mark.parametrize(
-    #     'is_wrap_draw_on_turn_res,is_flush_draw_on_turn_res,is_top_set_in_my_hand_turn,is_any_set_in_my_hand_turn,did_board_pair_on_turn,hand_rating',
-    #     [
-    #         (['nut', 'nut'], ['nut', 'nut'], False, False, False, 6.5),  # nut wrap nut flush
-    #         (['some', 'some'], ['some', 'some'], False, False, False, 5),  # some wrap some flush
-    #         ([None, None], ['nut', 'nut'], True, True, False, 6.5),  # top set nut flush
-    #         ([None, None], ['some', 'some'], True, True, False, 6.5),  # top set some flush
-    #         ([None, None], ['some', 'some'], False, True, False, 5),  # some set some flush
-    #         (['nut', 'nut'], ['nut', 'nut'], False, True, False, 6.5),  # nut wrap nut flush some set
-    #         ([None, None], ['some', 'some'], False, True, False, 5),  # some set some flush
-    #     ])
-    # def test_combo_draw(self, is_wrap_draw_on_turn_res, is_flush_draw_on_turn_res, did_board_pair_on_turn,
-    #                     is_top_set_in_my_hand_turn, is_any_set_in_my_hand_turn, hand_rating):
-    #     # to be added maybe
-    #     return
 
     @pytest.mark.parametrize('turned_top_set_turn,turned_some_set_turn,did_flush_completed_on_turn,'
                              'did_straight_complete_on_turn,did_board_pair_on_turn1,expected_res', [
@@ -437,18 +434,18 @@ class TestFillMyHandOnTurn:
         actual = amhot.nut_flush_or_wrap_draw_with_set_or_two_pair()
         assert actual == expected_res
 
-    @pytest.mark.parametrize('num_list,suit_list,turn1,turn2,expected', [
-        ([12, 11, 10, 9, 8, 6], ['S', 'S', 'C', 'C', 'C', 'C'], [[14, 'S'], [13, 'S'], [6, 'D'], [5, 'C']],
-         [[14, 'S'], [13, 'S'], [6, 'D'], [5, 'C']], (True, True)),  # I have nut flush draw nut wrap
-        ([12, 11, 7, 7, 4, 3], ['S', 'S', 'C', 'C', 'C', 'C'], [[14, 'S'], [13, 'S'], [6, 'D'], [5, 'C']],
-         [[14, 'S'], [13, 'S'], [6, 'D'], [5, 'C']], (True, True)),  # I have nut flush draw some wrap
-        ([11, 10, 7, 7, 4, 3], ['S', 'S', 'C', 'C', 'C', 'C'], [[14, 'S'], [13, 'S'], [6, 'D'], [5, 'C']],
-         [[14, 'S'], [13, 'S'], [6, 'D'], [5, 'C']], (False, False)),  # I have some flush draw nut wrap
-        ([12, 11, 2, 2, 2, 2], ['S', 'S', 'C', 'C', 'C', 'C'], [[14, 'S'], [13, 'S'], [6, 'D'], [5, 'C']],
-         [[14, 'S'], [13, 'S'], [6, 'D'], [5, 'C']], (False, False)),  # I have nut flush draw no wrap
+    @pytest.mark.parametrize('turned_nut_flush_draw_on_turn,turned_some_wrap_draw_turn,expected', [
+        (True, True, (True, True)),  # I have nut flush draw nut wrap
+        (False, True, (False, False)),  # I have one but not the other
+        (True, False, (False, False)),
+        (False, False, (False, False)),  # I have neither
     ])
-    def test_turned_nut_flush_draw_any_wrap(self, num_list, suit_list, turn1, turn2, expected):
+    def test_turned_nut_flush_draw_any_wrap(self, turned_nut_flush_draw_on_turn,turned_some_wrap_draw_turn,expected):
         amhot = FillMyHandOnTurn(num_list, suit_list, turn1, turn2)
+        amhot.turned_nut_flush_draw_on_turn1 = turned_nut_flush_draw_on_turn
+        amhot.turned_nut_flush_draw_on_turn2 = turned_nut_flush_draw_on_turn
+        amhot.turned_some_wrap_draw_turn1 = turned_some_wrap_draw_turn
+        amhot.turned_some_wrap_draw_turn2 = turned_some_wrap_draw_turn
         actual = amhot.turned_nut_flush_draw_any_wrap()
         assert actual == expected
 
@@ -484,26 +481,22 @@ class TestFillMyHandOnTurn:
         actual = amhot.nut_flush_draw_top_set_straight_completed()
         assert actual == expected
 
-    @pytest.mark.parametrize('num_list,suit_list,turn1,turn2,expected', [
-        ([13, 12, 11, 3, 3], ['H', 'D', 'H', 'H', 'D', 'H'], [[10, 'D'], [9, 'D'], [3, 'H'], [2, 'C']],
-         [[10, 'D'], [9, 'D'], [3, 'H'], [2, 'C']], (True, True)),  # I have nut wrap and some flush draw
-        ([14, 11, 10, 3, 3], ['D', 'D', 'H', 'H', 'H', 'H'], [[13, 'D'], [12, 'D'], [3, 'H'], [2, 'C']],
-         [[13, 'D'], [12, 'D'], [3, 'H'], [2, 'C']], (True, True)),  # I have some wrap nut flush draw
-        ([14, 12, 11, 8, 3], ['H', 'D', 'H', 'H', 'D', 'H'], [[10, 'D'], [9, 'D'], [3, 'H'], [2, 'C']],
-         [[10, 'D'], [9, 'D'], [3, 'H'], [2, 'C']], (True, True)),  # I have some wrap some flush draw
-        ([13, 12, 11, 3, 3], ['H', 'H', 'H', 'H', 'D', 'H'], [[10, 'D'], [9, 'D'], [3, 'H'], [2, 'C']],
-         [[10, 'D'], [9, 'D'], [3, 'H'], [2, 'C']], (False, False)),  # I have nut wrap but no flush draw
-        ([13, 13, 13, 12, 12], ['H', 'D', 'H', 'H', 'D', 'H'], [[10, 'D'], [9, 'D'], [3, 'H'], [2, 'C']],
-         [[10, 'D'], [9, 'D'], [3, 'H'], [2, 'C']], (False, False)),  # I do not have wrap but have flush draw
-        ([13, 12, 11, 3, 3], ['H', 'D', 'H', 'H', 'D', 'H'], [[10, 'D'], [9, 'D'], [3, 'H'], [3, 'C']],
-         [[10, 'D'], [9, 'D'], [3, 'H'], [3, 'C']], (False, False)),  # I have nut wrap but board paired
+    @pytest.mark.parametrize('turned_some_wrap_draw_turn,turned_some_flush_draw_on_turn,expected', [
+        (True, True, (True, True)),  # I have nut wrap and some flush draw
+        (False, True, (False, False)),  # I have one but not the other
+        (True, False, (False, False)),  # I have one but not the other
+        (False, False, (False, False)),  # I have neither
     ])
-    def test_turned_any_wrap_any_flush(self, num_list, suit_list, turn1, turn2, expected):
+    def test_turned_any_wrap_any_flush(self, turned_some_wrap_draw_turn,turned_some_flush_draw_on_turn,expected):
         amhot = FillMyHandOnTurn(num_list, suit_list, turn1, turn2)
+        amhot.turned_some_wrap_draw_turn1 = turned_some_wrap_draw_turn
+        amhot.turned_some_wrap_draw_turn2 = turned_some_wrap_draw_turn
+        amhot.turned_some_flush_draw_on_turn1 = turned_some_flush_draw_on_turn
+        amhot.turned_some_flush_draw_on_turn2 = turned_some_flush_draw_on_turn
         actual = amhot.turned_any_wrap_any_flush()
         assert actual == expected
 
-    @pytest.mark.parametrize('turns,num_list,expected', [
+    @pytest.mark.parametrize('board_pair_top_card_turn,turns,num_list,expected', [
 
         # expected
         # turned_quads_turn1, turned_nut_house_turn1, turned_overhouse_turn1, turned_nut_house_with_overhouse_avail_turn1, \
@@ -513,111 +506,113 @@ class TestFillMyHandOnTurn:
 
         # TOP CARD PAIRED 10 10 7 2
         # quads
-        (([[10, 'S'], [10, 'C'], [7, 'C'], [2, 'S']], [[10, 'S'], [10, 'C'], [7, 'C'], [2, 'S']]), [10, 10, 3, 3, 3, 3],
+        (True, ([[10, 'S'], [10, 'C'], [7, 'C'], [2, 'S']], [[10, 'S'], [10, 'C'], [7, 'C'], [2, 'S']]), [10, 10, 3, 3, 3, 3],
          (
                  True, False, False, False, False, False, False, False, True, False, False, False, False, False, False,
                  False)),
         # nut house
-        (([[10, 'S'], [10, 'C'], [7, 'C'], [2, 'S']], [[10, 'S'], [10, 'C'], [7, 'C'], [2, 'S']]), [10, 7, 3, 3, 3, 3],
+        (True, ([[10, 'S'], [10, 'C'], [7, 'C'], [2, 'S']], [[10, 'S'], [10, 'C'], [7, 'C'], [2, 'S']]), [10, 7, 3, 3, 3, 3],
          (
                  False, True, False, False, False, False, False, False, False, True, False, False, False, False, False,
                  False)),
         # turned_second_nut_house_turn1
-        (([[10, 'S'], [10, 'C'], [7, 'C'], [2, 'S']], [[10, 'S'], [10, 'C'], [7, 'C'], [2, 'S']]), [10, 9, 3, 3, 3, 2],
+        (True, ([[10, 'S'], [10, 'C'], [7, 'C'], [2, 'S']], [[10, 'S'], [10, 'C'], [7, 'C'], [2, 'S']]), [10, 9, 3, 3, 3, 2],
          (
                  False, False, False, False, True, False, False, False, False, False, False, False, True, False, False,
                  False)),
         # both cards paired 10 10 7 7
         # nut house
-        (([[10, 'S'], [10, 'C'], [7, 'C'], [7, 'S']], [[10, 'S'], [10, 'C'], [7, 'C'], [7, 'S']]), [10, 7, 3, 3, 3, 2],
+        (True, ([[10, 'S'], [10, 'C'], [7, 'C'], [7, 'S']], [[10, 'S'], [10, 'C'], [7, 'C'], [7, 'S']]), [10, 7, 3, 3, 3, 2],
          (
                  False, True, False, False, False, False, False, False, False, True, False, False, False, False, False,
                  False)),
         # quads
-        (([[10, 'S'], [10, 'C'], [7, 'C'], [7, 'S']], [[10, 'S'], [10, 'C'], [7, 'C'], [7, 'S']]), [10, 10, 3, 3, 3, 2],
+        (True, ([[10, 'S'], [10, 'C'], [7, 'C'], [7, 'S']], [[10, 'S'], [10, 'C'], [7, 'C'], [7, 'S']]), [10, 10, 3, 3, 3, 2],
          (
                  True, False, False, False, False, False, False, False, True, False, False, False, False, False, False,
                  False)),
-        (([[10, 'S'], [10, 'C'], [7, 'C'], [7, 'S']], [[10, 'S'], [10, 'C'], [7, 'C'], [7, 'S']]), [7, 7, 3, 3, 3, 2],
+        (True, ([[10, 'S'], [10, 'C'], [7, 'C'], [7, 'S']], [[10, 'S'], [10, 'C'], [7, 'C'], [7, 'S']]), [7, 7, 3, 3, 3, 2],
          (
                  True, False, False, False, False, False, False, False, True, False, False, False, False, False, False,
                  False)),
         # trips
-        (([[10, 'S'], [10, 'C'], [7, 'C'], [7, 'S']], [[10, 'S'], [10, 'C'], [7, 'C'], [7, 'S']]), [10, 5, 3, 3, 3, 2],
+        (True, ([[10, 'S'], [10, 'C'], [7, 'C'], [7, 'S']], [[10, 'S'], [10, 'C'], [7, 'C'], [7, 'S']]), [10, 5, 3, 3, 3, 2],
          (
                  False, False, False, False, False, False, True, False, False, False, False, False, False, False, True,
                  False)),
         # underhouse
-        (([[10, 'S'], [10, 'C'], [7, 'C'], [2, 'S']], [[10, 'S'], [10, 'C'], [7, 'C'], [2, 'S']]), [7, 7, 3, 3, 3, 3],
+        (True, ([[10, 'S'], [10, 'C'], [7, 'C'], [2, 'S']], [[10, 'S'], [10, 'C'], [7, 'C'], [2, 'S']]), [7, 7, 3, 3, 3, 3],
          (
                  False, False, False, False, False, False, False, True, False, False, False, False, False, False, False,
                  True)),
         # MIDDLE CARD PAIRED  10 7 7 2
         # overhouse
-        (([[10, 'S'], [7, 'C'], [7, 'C'], [2, 'S']], [[10, 'S'], [7, 'C'], [7, 'C'], [2, 'S']]), [10, 10, 3, 3, 3, 3],
+        (False, ([[10, 'S'], [7, 'C'], [7, 'C'], [2, 'S']], [[10, 'S'], [7, 'C'], [7, 'C'], [2, 'S']]), [10, 10, 3, 3, 3, 3],
          (
                  False, False, True, False, False, False, False, False, False, False, True, False, False, False, False,
                  False)),
         # quads
-        (([[10, 'S'], [7, 'C'], [7, 'C'], [2, 'S']], [[10, 'S'], [7, 'C'], [7, 'C'], [2, 'S']]), [7, 7, 3, 3, 3, 3],
+        (False, ([[10, 'S'], [7, 'C'], [7, 'C'], [2, 'S']], [[10, 'S'], [7, 'C'], [7, 'C'], [2, 'S']]), [7, 7, 3, 3, 3, 3],
          (
                  True, False, False, False, False, False, False, False, True, False, False, False, False, False, False,
                  False)),
         # nut house with overhouse avail
-        (([[10, 'S'], [7, 'C'], [7, 'C'], [2, 'S']], [[10, 'S'], [7, 'C'], [7, 'C'], [2, 'S']]), [10, 7, 3, 3, 3, 3],
+        (False, ([[10, 'S'], [7, 'C'], [7, 'C'], [2, 'S']], [[10, 'S'], [7, 'C'], [7, 'C'], [2, 'S']]), [10, 7, 3, 3, 3, 2],
          (
-                 False, False, False, True, False, False, False, False, False, False, False, True, False, False, False,
+                 False, True, False, True, False, False, False, False, False, True, False, True, False, False, False,
                  False)),
         # lower house 7 2 in my hand
-        (([[10, 'S'], [7, 'C'], [7, 'C'], [2, 'S']], [[10, 'S'], [7, 'C'], [7, 'C'], [2, 'S']]), [11, 7, 3, 3, 3, 2],
+        (False, ([[10, 'S'], [7, 'C'], [7, 'C'], [2, 'S']], [[9, 'S'], [7, 'C'], [7, 'C'], [2, 'S']]), [11, 7, 3, 3, 3, 2],
          (
                  False, False, False, False, False, True, False, False, False, False, False, False, False, True, False,
                  False)),
         # trips
-        (([[10, 'S'], [7, 'C'], [7, 'C'], [2, 'S']], [[10, 'S'], [7, 'C'], [7, 'C'], [2, 'S']]), [11, 7, 3, 3, 3, 3],
+        (False, ([[10, 'S'], [7, 'C'], [7, 'C'], [2, 'S']], [[10, 'S'], [7, 'C'], [7, 'C'], [2, 'S']]), [11, 7, 3, 3, 3, 3],
          (
                  False, False, False, False, False, False, True, False, False, False, False, False, False, False, True,
                  False)),
         # underhouse
-        (([[10, 'S'], [7, 'C'], [7, 'C'], [2, 'S']], [[10, 'S'], [7, 'C'], [7, 'C'], [2, 'S']]), [2, 2, 2, 2, 2, 2],
+        (False, ([[10, 'S'], [7, 'C'], [7, 'C'], [2, 'S']], [[10, 'S'], [7, 'C'], [7, 'C'], [2, 'S']]), [2, 2, 2, 2, 2, 2],
          (
                  False, False, False, False, False, False, False, True, False, False, False, False, False, False, False,
                  True)),
         # BOTTOM CARD PAIRED  10 7 2 2
         # quads
-        (([[10, 'S'], [7, 'C'], [2, 'C'], [2, 'S']], [[10, 'S'], [7, 'C'], [2, 'C'], [2, 'S']]), [2, 2, 2, 2, 2, 2],
+        (False, ([[10, 'S'], [7, 'C'], [2, 'C'], [2, 'S']], [[10, 'S'], [7, 'C'], [2, 'C'], [2, 'S']]), [2, 2, 2, 2, 2, 2],
          (
                  True, False, False, False, False, False, False, False, True, False, False, False, False, False, False,
                  False)),
         # overhouse with 7's
-        (([[10, 'S'], [7, 'C'], [2, 'C'], [2, 'S']], [[10, 'S'], [7, 'C'], [2, 'C'], [2, 'S']]), [7, 7, 3, 3, 3, 3],
+        (False, ([[10, 'S'], [7, 'C'], [2, 'C'], [2, 'S']], [[10, 'S'], [7, 'C'], [2, 'C'], [2, 'S']]), [7, 7, 3, 3, 3, 3],
          (
                  False, False, True, False, False, False, False, False, False, False, True, False, False, False, False,
                  False)),
         # overhouse with 10's
-        (([[10, 'S'], [7, 'C'], [2, 'C'], [2, 'S']], [[10, 'S'], [7, 'C'], [2, 'C'], [2, 'S']]), [10, 10, 3, 3, 3, 3],
+        (False, ([[10, 'S'], [7, 'C'], [2, 'C'], [2, 'S']], [[10, 'S'], [7, 'C'], [2, 'C'], [2, 'S']]), [10, 10, 3, 3, 3, 3],
          (
                  False, False, True, False, False, False, False, False, False, False, True, False, False, False, False,
                  False)),
         # nut house with overhouse avail
-        (([[10, 'S'], [7, 'C'], [2, 'C'], [2, 'S']], [[10, 'S'], [7, 'C'], [2, 'C'], [2, 'S']]), [10, 7, 3, 3, 3, 2],
+        (False, ([[10, 'S'], [7, 'C'], [2, 'C'], [2, 'S']], [[10, 'S'], [7, 'C'], [2, 'C'], [2, 'S']]), [10, 7, 3, 3, 3, 2],
          (
                  False, False, False, True, False, False, False, False, False, False, False, True, False, False, False,
                  False)),
         # lower house
-        (([[10, 'S'], [7, 'C'], [2, 'C'], [2, 'S']], [[10, 'S'], [7, 'C'], [2, 'C'], [2, 'S']]), [14, 7, 3, 3, 3, 2],
+        (False, ([[10, 'S'], [7, 'C'], [2, 'C'], [2, 'S']], [[10, 'S'], [7, 'C'], [2, 'C'], [2, 'S']]), [14, 7, 3, 3, 3, 2],
          (
                  False, False, False, False, False, True, False, False, False, False, False, False, False, True, False,
                  False)),
         # trips
-        (([[10, 'S'], [7, 'C'], [2, 'C'], [2, 'S']], [[10, 'S'], [7, 'C'], [2, 'C'], [2, 'S']]), [14, 8, 3, 3, 3, 2],
+        (False, ([[10, 'S'], [7, 'C'], [2, 'C'], [2, 'S']], [[10, 'S'], [7, 'C'], [2, 'C'], [2, 'S']]), [14, 8, 3, 3, 3, 2],
          (
                  False, False, False, False, False, False, True, False, False, False, False, False, False, False, True,
                  False)),
     ])
-    def test_turned_any_houses(self, turns, num_list, expected):
+    def test_turned_any_houses(self, board_pair_top_card_turn,turns,num_list,expected):
         amhot = FillMyHandOnTurn(num_list, suit_list, turns[0], turns[1])
         amhot.num_list = num_list
+        amhot.board_pair_top_card_turn1 = board_pair_top_card_turn
+        amhot.board_pair_top_card_turn2 = board_pair_top_card_turn
         actual = amhot.turned_any_houses()
         assert actual == expected
 
@@ -638,20 +633,287 @@ class TestFillMyHandOnTurn:
         actual = amhot.is_straight_flush_on_turn()
         assert actual == expected
 
-    @pytest.mark.parametrize('num_list,turn1,turn2,expected', [
-        ([14, 13, 12, 12, 8, 6], [[14, 'S'], [8, 'C'], [6, 'S'], [5, 'C']], [[14, 'S'], [8, 'S'], [6, 'C'], [5, 'H']],
-         (True, True, False, False)),  # I have top two pair
-        ([14, 13, 12, 12, 7, 6], [[14, 'S'], [8, 'C'], [6, 'S'], [5, 'C']], [[14, 'S'], [8, 'S'], [6, 'C'], [5, 'H']],
-         (False, False, True, True)),  # I have two pair with another pair
-        ([13, 13, 12, 12, 7, 6], [[14, 'S'], [8, 'C'], [6, 'S'], [5, 'C']], [[14, 'S'], [8, 'S'], [6, 'C'], [5, 'H']],
-         (False, False, False, False)),  # I have no pair
-        ([14, 13, 12, 12, 8, 6], [[14, 'S'], [8, 'C'], [6, 'S'], [6, 'C']], [[14, 'S'], [8, 'S'], [6, 'C'], [6, 'H']],
-         (False, False, False, False)),  # I have top two pair but board paired
-    ])
-    def test_top_two_pair_or_two_pair_with_top_pair(self, num_list, turn1, turn2, expected):
+    @pytest.mark.parametrize('turned_nut_flush_draw_some_set_no_straight_compl_turn1,turned_nut_wrap_draw_turn1,'
+                             'turned_quads_turn1,turned_nut_straight_turn1,turned_some_set_nothing_completed_turn1,'
+                             'turned_underhouse_turn1,'
+                             'expected_res', [
+                                 (True, True, True, True, True, True, (True, True, True, True, True, True)), # setting one from each group to True
+
+                                 (False, True, True, True, True, True,
+                                  (False, True, True, True, True, True)),  # setting made_hand_wont_change in weak_draw to False
+                                 
+                                 (False, False, False, False, False, False,
+                                  (False, False, False, False, False, False)),  # setting all to False
+                             ])
+    def test_my_hand_ratings_on_both_turns_summary(self, turned_nut_flush_draw_some_set_no_straight_compl_turn1,turned_nut_wrap_draw_turn1,
+                                                   turned_quads_turn1,turned_nut_straight_turn1,turned_some_set_nothing_completed_turn1,
+                                                   turned_underhouse_turn1, expected_res):
         amhot = FillMyHandOnTurn(num_list, suit_list, turn1, turn2)
-        actual = amhot.top_two_pair_or_two_pair_with_top_pair()
-        assert actual == expected
+        amhot.turned_nut_flush_draw_some_set_no_straight_compl_turn1 = turned_nut_flush_draw_some_set_no_straight_compl_turn1
+        amhot.turned_nut_wrap_draw_turn1 = turned_nut_wrap_draw_turn1
+        amhot.turned_quads_turn1 = turned_quads_turn1
+        amhot.turned_nut_straight_turn1 = turned_nut_straight_turn1
+        amhot.turned_some_set_nothing_completed_turn1 = turned_some_set_nothing_completed_turn1
+        amhot.turned_underhouse_turn1 = turned_underhouse_turn1
+        
+        actual_res = amhot.my_hand_ratings_on_both_turns()
+        hand_ratings_turn1_summary = actual_res[4]
+
+        # N.B. don't change order of the below it matters.
+        assert hand_ratings_turn1_summary.get('stronger_draw') == expected_res[0]
+        assert hand_ratings_turn1_summary.get('weaker_draw') == expected_res[1]
+        assert hand_ratings_turn1_summary.get('absolute_nuts') == expected_res[2]
+        assert hand_ratings_turn1_summary.get('shared_nuts') == expected_res[3]
+        assert hand_ratings_turn1_summary.get('strong_backup_hand') == expected_res[4]
+        assert hand_ratings_turn1_summary.get('made_hand_but_pot_dominated') == expected_res[5]
+
+    @pytest.mark.parametrize('turned_quads_turn1, turned_overhouse_turn1, turned_nut_flush_turn1,'
+                             'turned_straight_flush_on_turn1, turned_nut_straight_turn1,'
+                             'turned_some_set_nothing_completed_turn1,'
+                             'turned_top_two_pair_turn1,'
+                             'turned_top_pair_with_another_pair_turn1,'
+                             'turned_trips_turn1, turned_nut_house_with_overhouse_avail_turn1,'
+                             'turned_underhouse_turn1, turned_second_nut_house_turn1,'
+                             'turned_weak_house_turn1, expected_res', [
+                                 (True, True, True, True, True, True, True, True,
+                                  True, True, True, True, True, True),  # setting everything to True
+                                 (False, False, False, False, False, False, False, False,
+                                  False, False, False, False, False, False),  # setting everything to False
+                             ])
+    def test_hand_ratings_turn1_made(self, turned_quads_turn1, turned_overhouse_turn1, turned_nut_flush_turn1,
+                                     turned_straight_flush_on_turn1, turned_nut_straight_turn1,
+                                     turned_some_set_nothing_completed_turn1,
+                                     turned_top_two_pair_turn1,
+                                     turned_top_pair_with_another_pair_turn1,
+                                     turned_trips_turn1, turned_nut_house_with_overhouse_avail_turn1,
+                                     turned_underhouse_turn1, turned_second_nut_house_turn1,
+                                     turned_weak_house_turn1, expected_res
+                                     ):
+            amhot = FillMyHandOnTurn(num_list, suit_list, turn1, turn2)
+            amhot.turned_quads_turn1 = turned_quads_turn1
+            amhot.turned_overhouse_turn1 = turned_overhouse_turn1
+            amhot.turned_nut_flush_turn1 = turned_nut_flush_turn1
+            amhot.turned_straight_flush_on_turn1 = turned_straight_flush_on_turn1
+            amhot.turned_nut_straight_turn1 = turned_nut_straight_turn1
+            amhot.turned_some_set_nothing_completed_turn1 = turned_some_set_nothing_completed_turn1
+            amhot.turned_top_two_pair_turn1 = turned_top_two_pair_turn1
+            amhot.turned_top_pair_with_another_pair_turn1 = turned_top_pair_with_another_pair_turn1
+            amhot.turned_trips_turn1 = turned_trips_turn1
+            amhot.turned_nut_house_with_overhouse_avail_turn1 = turned_nut_house_with_overhouse_avail_turn1
+            amhot.turned_underhouse_turn1 = turned_underhouse_turn1
+            amhot.turned_second_nut_house_turn1 = turned_second_nut_house_turn1
+            amhot.turned_weak_house_turn1 = turned_weak_house_turn1
+
+            actual_res = amhot.my_hand_ratings_on_both_turns()
+            hand_ratings_turn1_made = actual_res[0]
+            all_made_hand_ratings = ['absolute_nuts', 'shared_nuts',
+                                     'strong_backup_hand',
+                                     'made_hand_but_pot_dominated']
+            for made_rating in all_made_hand_ratings:
+                for hand_type in hand_ratings_turn1_made[made_rating]:
+                    assert hand_ratings_turn1_made[made_rating][hand_type] == expected_res
+
+    @pytest.mark.parametrize('turned_quads_turn2, turned_overhouse_turn2, turned_nut_flush_turn2,'
+                             'turned_straight_flush_on_turn2, turned_nut_straight_turn2,'
+                             'turned_some_set_nothing_completed_turn2,'
+                             'turned_top_two_pair_turn2,'
+                             'turned_top_pair_with_another_pair_turn2,'
+                             'turned_trips_turn2, turned_nut_house_with_overhouse_avail_turn2,'
+                             'turned_underhouse_turn2, turned_second_nut_house_turn2,'
+                             'turned_weak_house_turn2, expected_res', [
+                                 (True, True, True, True, True, True, True, True,
+                                  True, True, True, True, True, True),  # setting everything to True
+                                 (False, False, False, False, False, False, False, False,
+                                  False, False, False, False, False, False),  # setting everything to False
+                             ])
+    def test_hand_ratings_turn2_made(self, turned_quads_turn2, turned_overhouse_turn2, turned_nut_flush_turn2,
+                                     turned_straight_flush_on_turn2, turned_nut_straight_turn2,
+                                     turned_some_set_nothing_completed_turn2,
+                                     turned_top_two_pair_turn2,
+                                     turned_top_pair_with_another_pair_turn2,
+                                     turned_trips_turn2, turned_nut_house_with_overhouse_avail_turn2,
+                                     turned_underhouse_turn2, turned_second_nut_house_turn2,
+                                     turned_weak_house_turn2, expected_res
+                                     ):
+        amhot = FillMyHandOnTurn(num_list, suit_list, turn1, turn2)
+        amhot.turned_quads_turn2 = turned_quads_turn2
+        amhot.turned_overhouse_turn2 = turned_overhouse_turn2
+        amhot.turned_nut_flush_turn2 = turned_nut_flush_turn2
+        amhot.turned_straight_flush_on_turn2 = turned_straight_flush_on_turn2
+        amhot.turned_nut_straight_turn2 = turned_nut_straight_turn2
+        amhot.turned_some_set_nothing_completed_turn2 = turned_some_set_nothing_completed_turn2
+        amhot.turned_top_two_pair_turn2 = turned_top_two_pair_turn2
+        amhot.turned_top_pair_with_another_pair_turn2 = turned_top_pair_with_another_pair_turn2
+        amhot.turned_trips_turn2 = turned_trips_turn2
+        amhot.turned_nut_house_with_overhouse_avail_turn2 = turned_nut_house_with_overhouse_avail_turn2
+        amhot.turned_underhouse_turn2 = turned_underhouse_turn2
+        amhot.turned_second_nut_house_turn2 = turned_second_nut_house_turn2
+        amhot.turned_weak_house_turn2 = turned_weak_house_turn2
+
+        actual_res = amhot.my_hand_ratings_on_both_turns()
+        hand_ratings_turn2_made = actual_res[1]
+        all_made_hand_ratings = ['absolute_nuts', 'shared_nuts',
+                                 'strong_backup_hand',
+                                 'made_hand_but_pot_dominated']
+        for made_rating in all_made_hand_ratings:
+            for hand_type in hand_ratings_turn2_made[made_rating]:
+                assert hand_ratings_turn2_made[made_rating][hand_type] == expected_res
+
+    @pytest.mark.parametrize('turned_nut_flush_draw_some_set_no_straight_compl_turn1,'
+                             'turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_no_straight_compl_turn1,'
+                             'turned_nut_wrap_draw_some_set_turn1,'
+                             'turned_nut_wrap_draw_top_two_pair_or_top_pair_with_any_turn1,'
+                             'turned_nut_flush_draw_any_wrap_turn1,'
+                             'turned_nut_flush_draw_some_set_with_straight_compl_turn1,'
+                             'turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn1,'
+                             'turned_nut_flush_draw_both_turns_different_suit_turn1,'
+                             'turned_nut_flush_draw_top_set_straight_completed_turn1,'
+                             'turned_any_wrap_any_flush_turn1,'
+                             'turned_nut_wrap_draw_turn1, turned_some_wrap_draw_turn1,'
+                             'turned_top_set_with_something_completed_turn1,'
+                             'turned_some_set_with_something_completed_turn1,'
+                             'expected_res', [
+                                 (True, True, True, True, True, True, True, True,
+                                  True, True, True, True, True, True,
+                                  True),  # setting everything to True
+                                 (False, False, False, False, False, False, False, False,
+                                  False, False, False, False, False, False,
+                                  False),  # setting everything to False
+                             ])
+    def test_hand_ratings_turn1_draw(self, turned_nut_flush_draw_some_set_no_straight_compl_turn1,
+                                     turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_no_straight_compl_turn1,
+                                     turned_nut_wrap_draw_some_set_turn1,
+                                     turned_nut_wrap_draw_top_two_pair_or_top_pair_with_any_turn1,
+                                     turned_nut_flush_draw_any_wrap_turn1,
+                                     turned_nut_flush_draw_some_set_with_straight_compl_turn1,
+                                     turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn1,
+                                     turned_nut_flush_draw_both_turns_different_suit_turn1,
+                                     turned_nut_flush_draw_top_set_straight_completed_turn1,
+                                     turned_any_wrap_any_flush_turn1,
+                                     turned_nut_wrap_draw_turn1,turned_some_wrap_draw_turn1,
+                                     turned_top_set_with_something_completed_turn1,
+                                     turned_some_set_with_something_completed_turn1,
+                                     expected_res):
+        amhot = FillMyHandOnTurn(num_list, suit_list, turn1, turn2)
+        amhot.turned_nut_flush_draw_some_set_no_straight_compl_turn1 = turned_nut_flush_draw_some_set_no_straight_compl_turn1
+        amhot.turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_no_straight_compl_turn1 = turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_no_straight_compl_turn1
+        amhot.turned_nut_wrap_draw_some_set_turn1 = turned_nut_wrap_draw_some_set_turn1
+        amhot.turned_nut_wrap_draw_top_two_pair_or_top_pair_with_any_turn1 = turned_nut_wrap_draw_top_two_pair_or_top_pair_with_any_turn1
+        amhot.turned_nut_flush_draw_any_wrap_turn1 = turned_nut_flush_draw_any_wrap_turn1
+        amhot.turned_nut_flush_draw_some_set_with_straight_compl_turn1 = turned_nut_flush_draw_some_set_with_straight_compl_turn1
+        amhot.turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn1 = turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn1
+        amhot.turned_nut_flush_draw_both_turns_different_suit_turn1 = turned_nut_flush_draw_both_turns_different_suit_turn1
+        amhot.turned_nut_flush_draw_top_set_straight_completed_turn1 = turned_nut_flush_draw_top_set_straight_completed_turn1
+        amhot.turned_any_wrap_any_flush_turn1 = turned_any_wrap_any_flush_turn1
+
+        amhot.turned_nut_wrap_draw_turn1 = turned_nut_wrap_draw_turn1
+        amhot.turned_some_wrap_draw_turn1 = turned_some_wrap_draw_turn1
+        amhot.turned_top_set_with_something_completed_turn1 = turned_top_set_with_something_completed_turn1
+        amhot.turned_some_set_with_something_completed_turn1 = turned_some_set_with_something_completed_turn1
+
+        actual_res = amhot.my_hand_ratings_on_both_turns()
+        hand_ratings_turn1_draw = actual_res[2]
+        all_draw_hand_ratings = ['weaker_draw', 'stronger_draw']
+
+        for draw_rating in all_draw_hand_ratings:
+            for hand_type in hand_ratings_turn1_draw[draw_rating]:
+                assert hand_ratings_turn1_draw[draw_rating][hand_type] == expected_res
+
+    @pytest.mark.parametrize('turned_nut_flush_draw_some_set_no_straight_compl_turn2,'
+                             'turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_no_straight_compl_turn2,'
+                             'turned_nut_wrap_draw_some_set_turn2,'
+                             'turned_nut_wrap_draw_top_two_pair_or_top_pair_with_any_turn2,'
+                             'turned_nut_flush_draw_any_wrap_turn2,'
+                             'turned_nut_flush_draw_some_set_with_straight_compl_turn2,'
+                             'turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn2,'
+                             'turned_nut_flush_draw_both_turns_different_suit_turn2,'
+                             'turned_nut_flush_draw_top_set_straight_completed_turn2,'
+                             'turned_any_wrap_any_flush_turn2,'
+                             'turned_nut_wrap_draw_turn2, turned_some_wrap_draw_turn2,'
+                             'turned_top_set_with_something_completed_turn2,'
+                             'turned_some_set_with_something_completed_turn2,'
+                             'expected_res', [
+                                 (True, True, True, True, True, True, True, True,
+                                  True, True, True, True, True, True,
+                                  True),  # setting everything to True
+                                 (False, False, False, False, False, False, False, False,
+                                  False, False, False, False, False, False,
+                                  False),  # setting everything to False
+                             ])
+    def test_hand_ratings_turn2_draw(self, turned_nut_flush_draw_some_set_no_straight_compl_turn2,
+                                     turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_no_straight_compl_turn2,
+                                     turned_nut_wrap_draw_some_set_turn2,
+                                     turned_nut_wrap_draw_top_two_pair_or_top_pair_with_any_turn2,
+                                     turned_nut_flush_draw_any_wrap_turn2,
+                                     turned_nut_flush_draw_some_set_with_straight_compl_turn2,
+                                     turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn2,
+                                     turned_nut_flush_draw_both_turns_different_suit_turn2,
+                                     turned_nut_flush_draw_top_set_straight_completed_turn2,
+                                     turned_any_wrap_any_flush_turn2,
+                                     turned_nut_wrap_draw_turn2,turned_some_wrap_draw_turn2,
+                                     turned_top_set_with_something_completed_turn2,
+                                     turned_some_set_with_something_completed_turn2,
+                                     expected_res):
+        amhot = FillMyHandOnTurn(num_list, suit_list, turn1, turn2)
+        amhot.turned_nut_flush_draw_some_set_no_straight_compl_turn2 = turned_nut_flush_draw_some_set_no_straight_compl_turn2
+        amhot.turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_no_straight_compl_turn2 = turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_no_straight_compl_turn2
+        amhot.turned_nut_wrap_draw_some_set_turn2 = turned_nut_wrap_draw_some_set_turn2
+        amhot.turned_nut_wrap_draw_top_two_pair_or_top_pair_with_any_turn2 = turned_nut_wrap_draw_top_two_pair_or_top_pair_with_any_turn2
+        amhot.turned_nut_flush_draw_any_wrap_turn2 = turned_nut_flush_draw_any_wrap_turn2
+        amhot.turned_nut_flush_draw_some_set_with_straight_compl_turn2 = turned_nut_flush_draw_some_set_with_straight_compl_turn2
+        amhot.turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn2 = turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn2
+        amhot.turned_nut_flush_draw_both_turns_different_suit_turn2 = turned_nut_flush_draw_both_turns_different_suit_turn2
+        amhot.turned_nut_flush_draw_top_set_straight_completed_turn2 = turned_nut_flush_draw_top_set_straight_completed_turn2
+        amhot.turned_any_wrap_any_flush_turn2 = turned_any_wrap_any_flush_turn2
+
+        amhot.turned_nut_wrap_draw_turn2= turned_nut_wrap_draw_turn2
+        amhot.turned_some_wrap_draw_turn2 = turned_some_wrap_draw_turn2
+        amhot.turned_top_set_with_something_completed_turn2 = turned_top_set_with_something_completed_turn2
+        amhot.turned_some_set_with_something_completed_turn2 = turned_some_set_with_something_completed_turn2
+
+        actual_res = amhot.my_hand_ratings_on_both_turns()
+        hand_ratings_turn2_draw = actual_res[3]
+        all_draw_hand_ratings = ['weaker_draw', 'stronger_draw']
+
+        for draw_rating in all_draw_hand_ratings:
+            for hand_type in hand_ratings_turn2_draw[draw_rating]:
+                assert hand_ratings_turn2_draw[draw_rating][hand_type] == expected_res
+
+    def test_flow_of_class_FillMyHandOnTurn(self):
+        amhot = FillMyHandOnTurn(num_list, suit_list, turn1, turn2)
+        amhot.did_board_pair_on_turn()
+        amhot.flush_completed_on_turn()
+        
+        amhot.any_straight_completed_on_turn(turn1)
+        amhot.any_straight_completed_on_turn(turn2)
+        amhot.two_cards_completing_AKQJ10_straight_turn()
+        amhot.any_flush_draw_on_turn()
+        amhot.any_wrap_draw_on_turn(turn1)
+        amhot.any_wrap_draw_on_turn(turn2)
+        amhot.two_card_straight_flush_combis_on_turn_generator()
+        amhot.set_on_turn()
+        amhot.is_any_set_my_hand_turn()
+        amhot.did_i_turn_any_flush()
+        amhot.did_i_turn_any_straight()
+        amhot.any_two_pair_on_turn()
+        amhot.top_two_pair_or_two_pair_with_top_pair()
+        amhot.AKQJ10_nut_straight_in_my_hand_turn()
+        amhot.is_flush_draw_on_turn()
+        amhot.top_set_no_made_straight_or_flush_turn()
+        amhot.nothing_completed_turn1
+        amhot.nothing_completed_turn2
+        amhot.nut_wrap_or_any_wrap_in_my_hand_turn()
+        amhot.turned_set_with_something_completed()
+
+        amhot.nut_flush_or_wrap_draw_with_set_or_two_pair()
+        amhot.turned_nut_flush_draw_any_wrap()
+        amhot.nut_flush_draw_both_turns_different_suit()
+        amhot.nut_flush_draw_top_set_straight_completed()
+        amhot.turned_any_wrap_any_flush()
+        amhot.turned_any_houses()
+        amhot.is_straight_flush_on_turn()
+        amhot.nut_wrap_or_any_wrap_in_my_hand_turn()
+        amhot.turned_set_with_something_completed()
 
 
 
@@ -659,30 +921,37 @@ class TestFillMyHandOnTurn:
 
 
 
-    @pytest.mark.parametrize('hand_rating_for_one,hand_rating_for_rest,expected', [
-        (7, 5, 7),
-        (5, 5, 5),
-        (5, None, 5),
-        (None, None, 0),
-    ])
-    @mock.patch(
-        'analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_turn.FillMyHandOnTurn.turned_any_houses')
-    @mock.patch('analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_turn.FillMyHandOnTurn.top_two_pair')
-    @mock.patch(
-        'analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_turn.FillMyHandOnTurn.is_flush_completed_on_turn')
-    @mock.patch(
-        'analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_turn.FillMyHandOnTurn.is_straight_completed_on_turn')
-    @mock.patch('analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_turn.FillMyHandOnTurn.combo_draw')
-    def test_my_hand_ratings_on_both_turns(self, mock_turned_any_houses, mock_top_two_pair,
-                                           mock_is_flush_completed_on_turn,
-                                           mock_is_straight_completed_on_turn, mock_combo_draw, hand_rating_for_one,
-                                           hand_rating_for_rest, expected):
-        """This test is just to test that the function returns the max value of a hand rating from the hand rating dictionary."""
-        amhot = FillMyHandOnTurn(num_list, suit_list, [[14, 'S'], [8, 'C'], [6, 'S'], [6, 'C']],
-                                    [[14, 'S'], [6, 'S'], [6, 'C'], [2, 'C']])
-        amhot.hand_ratings_turn1 = {'made_flush': hand_rating_for_one, 'made_straight': hand_rating_for_rest,
-                                    'combo_draw': hand_rating_for_rest}
-        amhot.hand_ratings_turn2 = {'made_flush': hand_rating_for_one, 'made_straight': hand_rating_for_rest,
-                                    'combo_draw': hand_rating_for_rest}
-        actual = amhot.my_hand_ratings_on_both_turns()[0]
-        assert actual == expected
+
+
+
+
+
+
+
+
+    # I DON'T SEE USING COMBO DRAW OR ITS ATTRIBUTES ANYWHERE IN MY CODE, LEAVE IT HERE FOR NOW IN
+    # CASE THAT i DO IN LIKE AMHOT OT AMHOR, BUT I CAN'T SEE IT FOR NOW
+    # @pytest.mark.parametrize(
+    #     'is_wrap_draw_on_turn_res,is_flush_draw_on_turn_res,is_top_set_in_my_hand_turn,is_any_set_in_my_hand_turn,did_board_pair_on_turn,hand_rating',
+    #     [
+    #         (['nut', 'nut'], ['nut', 'nut'], False, False, False, 6.5),  # nut wrap nut flush
+    #         (['some', 'some'], ['some', 'some'], False, False, False, 5),  # some wrap some flush
+    #         ([None, None], ['nut', 'nut'], True, True, False, 6.5),  # top set nut flush
+    #         ([None, None], ['some', 'some'], True, True, False, 6.5),  # top set some flush
+    #         ([None, None], ['some', 'some'], False, True, False, 5),  # some set some flush
+    #         (['nut', 'nut'], ['nut', 'nut'], False, True, False, 6.5),  # nut wrap nut flush some set
+    #         ([None, None], ['some', 'some'], False, True, False, 5),  # some set some flush
+    #     ])
+    # def test_combo_draw(self, is_wrap_draw_on_turn_res, is_flush_draw_on_turn_res, did_board_pair_on_turn,
+    #                     is_top_set_in_my_hand_turn, is_any_set_in_my_hand_turn, hand_rating):
+    #     # to be added maybe
+    #     return
+
+
+
+
+
+
+
+
+

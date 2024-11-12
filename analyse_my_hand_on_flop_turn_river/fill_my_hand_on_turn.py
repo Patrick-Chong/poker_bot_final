@@ -428,38 +428,27 @@ class FillMyHandOnTurn:
         hand_ratings_turn2_summary = dict()
 
         # for the 'any()' below see the comments of this function
-        hand_ratings_turn1_summary['absolute_nuts'] = True if \
-            any([hand_ratings_turn1_made[combi][combi2] for combi in hand_ratings_turn1_made for combi2 in hand_ratings_turn1_made['absolute_nuts']]) else False
-        hand_ratings_turn1_summary['shared_nuts'] = True if \
-            any([hand_ratings_turn1_made[combi][combi2] for combi in hand_ratings_turn1_made for combi2 in hand_ratings_turn1_made['shared_nuts']]) else False
-        hand_ratings_turn1_summary['strong_backup_hand'] = True if \
-            any([hand_ratings_turn1_made[combi][combi2] for combi in hand_ratings_turn1_made for combi2 in hand_ratings_turn1_made['strong_backup_hand']]) else False
-        hand_ratings_turn1_summary['made_hand_but_pot_dominated'] = True if \
-            any([hand_ratings_turn1_made[combi][combi2] for combi in hand_ratings_turn1_made for combi2 in hand_ratings_turn1_made['made_hand_but_pot_dominated']]) else False
-        hand_ratings_turn1_summary['stronger_draw'] = True if \
-            any([hand_ratings_turn1_draw[combi][combi2] for combi in hand_ratings_turn1_draw for combi2 in hand_ratings_turn1_draw['stronger_draw']]) else False
-        hand_ratings_turn1_summary['weaker_draw'] = True if \
-            any([hand_ratings_turn1_draw[combi][combi2] for combi in hand_ratings_turn1_draw for combi2 in hand_ratings_turn1_draw['weaker_draw']]) else False
+        hand_ratings_turn1_summary['absolute_nuts'] = True if any([card for card in hand_ratings_turn1_made['absolute_nuts'].values()]) else False
+        hand_ratings_turn1_summary['shared_nuts'] = True if any([card for card in hand_ratings_turn1_made['shared_nuts'].values()]) else False
+        hand_ratings_turn1_summary['strong_backup_hand'] = True if any([card for card in hand_ratings_turn1_made['strong_backup_hand'].values()]) else False
+        hand_ratings_turn1_summary['made_hand_but_pot_dominated'] = True if any([card for card in hand_ratings_turn1_made['made_hand_but_pot_dominated'].values()]) else False
+        hand_ratings_turn1_summary['stronger_draw'] = True if any([card for card in hand_ratings_turn1_draw['stronger_draw'].values()]) else False
+        hand_ratings_turn1_summary['weaker_draw'] = True if any([card for card in hand_ratings_turn1_draw['weaker_draw'].values()]) else False
 
-        hand_ratings_turn2_summary['absolute_nuts'] = True if \
-            any([hand_ratings_turn2_made[combi][combi2] for combi in hand_ratings_turn2_made for combi2 in hand_ratings_turn2_made['absolute_nuts']]) else False
-        hand_ratings_turn2_summary['shared_nuts'] = True if \
-            any([hand_ratings_turn2_made[combi][combi2] for combi in hand_ratings_turn2_made for combi2 in hand_ratings_turn2_made['shared_nuts']]) else False
-        hand_ratings_turn2_summary['strong_backup_hand'] = True if \
-            any([hand_ratings_turn2_made[combi][combi2] for combi in hand_ratings_turn2_made for combi2 in hand_ratings_turn2_made['strong_backup_hand']]) else False
-        hand_ratings_turn2_summary['made_hand_but_pot_dominated'] = True if \
-            any([hand_ratings_turn2_made[combi][combi2] for combi in hand_ratings_turn2_made for combi2 in hand_ratings_turn2_made['made_hand_but_pot_dominated']]) else False
-        hand_ratings_turn2_summary['stronger_draw'] = True if \
-            any([hand_ratings_turn2_draw[combi][combi2] for combi in hand_ratings_turn2_draw for combi2 in hand_ratings_turn2_draw['stronger_draw']]) else False
-        hand_ratings_turn2_summary['weaker_draw'] = True if \
-            any([hand_ratings_turn2_draw[combi][combi2] for combi in hand_ratings_turn2_draw for combi2 in hand_ratings_turn2_draw['weaker_draw']]) else False
+        hand_ratings_turn2_summary['absolute_nuts'] = True if any([card for card in hand_ratings_turn2_made['absolute_nuts'].values()]) else False
+        hand_ratings_turn2_summary['shared_nuts'] = True if any([card for card in hand_ratings_turn2_made['shared_nuts'].values()]) else False
+        hand_ratings_turn2_summary['strong_backup_hand'] = True if any([card for card in hand_ratings_turn2_made['strong_backup_hand'].values()]) else False
+        hand_ratings_turn2_summary['made_hand_but_pot_dominated'] = True if any([card for card in hand_ratings_turn2_made['made_hand_but_pot_dominated'].values()]) else False
+        hand_ratings_turn2_summary['stronger_draw'] = True if any([card for card in hand_ratings_turn2_draw['stronger_draw'].values()]) else False
+        hand_ratings_turn2_summary['weaker_draw'] = True if any([card for card in hand_ratings_turn2_draw['weaker_draw'].values()]) else False
 
         print(f'hand_ratings_turn1_summary looks like: {hand_ratings_turn1_summary}')
         logger.info(f'hand_ratings_turn1_summary looks like: {hand_ratings_turn1_summary}')
         print(f'hand_ratings_turn2_summary looks like: {hand_ratings_turn2_summary}')
         logger.info(f'hand_ratings_turn2_summary looks like: {hand_ratings_turn2_summary}')
 
-        return hand_ratings_turn1_made, hand_ratings_turn2_made, hand_ratings_turn1_draw, hand_ratings_turn2_draw, hand_ratings_turn1_summary, hand_ratings_turn2_summary
+        return (hand_ratings_turn1_made, hand_ratings_turn2_made, hand_ratings_turn1_draw,
+                hand_ratings_turn2_draw, hand_ratings_turn1_summary, hand_ratings_turn2_summary)
 
     def did_board_pair_on_turn(self):
         is_turn1_paired, is_turn2_paired = False, False
