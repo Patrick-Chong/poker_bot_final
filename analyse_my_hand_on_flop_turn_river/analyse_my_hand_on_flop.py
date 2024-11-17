@@ -265,7 +265,7 @@ class AnalyseFlopDecision:
         # if it is heads up go in regardless
 
         # 0.5
-        # N.B. Second argument returned is whether to check-raise; default all to False for now
+        # N.B. Second argument returned is whether to check-raise
         if my_hand_rating_made_on_flop1['made_hand_wont_change'] or my_hand_rating_made_on_flop2['made_hand_wont_change']:
             return 'BET', True
 
@@ -280,7 +280,6 @@ class AnalyseFlopDecision:
                                                            hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                                            AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                                            my_SPR)
-
         # Treat board pairing separately
         if AMHOF.is_board_paired_on_flop1 or AMHOF.is_board_paired_on_flop2:
             return self.board_paired_on_flop(my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
@@ -288,7 +287,6 @@ class AnalyseFlopDecision:
                              hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                              AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                              my_SPR, extra_information, hit_anything_hand_ratings_flop1, hit_anything_hand_ratings_flop2)
-
         # Treat flush completing separately
         if AMHOF.is_flush_completed_on_flop1 or AMHOF.is_flush_completed_on_flop2:
             return self.flush_completed_on_flop(my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
@@ -296,7 +294,6 @@ class AnalyseFlopDecision:
                              hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                              AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                              my_SPR, extra_information, hit_anything_hand_ratings_flop1, hit_anything_hand_ratings_flop2)
-
         # Treat nut house separately
         if AMHOF.nut_house_on_flop1 or AMHOF.nut_house_on_flop2:
             return self.flopped_nut_house(my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,

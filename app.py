@@ -1,5 +1,5 @@
 from all_the_steps_with_coordinates.step_2_my_hand.is_my_hand_folded import check_if_my_cards_are_live
-from all_the_steps_with_coordinates.step_4_flop_turn_river.flop_turn_river import FlopTurnRiver
+from all_steps_with_coordinates_laptop_only.step_4_flop_turn_river.flop_turn_river import FlopTurnRiver
 from all_the_steps_with_coordinates.step_3_stack_sizes.my_stack import get_stack_sizes
 from all_the_steps_with_coordinates.step_5_how_muchbet_and_in_pot.pot_size_and_action_behind import PotSizeAndActionBehindMe
 from all_the_steps_with_coordinates.step_6_number_of_players_in_pot.num_of_players_in_pot import PlayersLeftInPot
@@ -166,7 +166,7 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
     PSABM = PotSizeAndActionBehindMe(my_position)
     pot_size = PSABM.pot_size()
     total_pot_including_bets = PSABM.total_bet_amount_under_pot()
-    guy_to_right_bet_size = PSABM.scan_call_button_to_see_bet_amount(pot_size)
+    guy_to_right_bet_size = PSABM.scan_call_button_to_determine_guy_to_right_bet_size(pot_size)
     print(f'guy to right bet size ON THE FLOP is: {guy_to_right_bet_size}')
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
     # TO DO: need to adjust my_SPR to divide the bet amount by my stack, if it is BET
@@ -203,7 +203,7 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
 
     PSABM = PotSizeAndActionBehindMe(my_position)
     pot_size = PSABM.pot_size()
-    guy_to_right_bet_size = PSABM.scan_call_button_to_see_bet_amount(pot_size)
+    guy_to_right_bet_size = PSABM.scan_call_button_to_determine_guy_to_right_bet_size(pot_size)
     total_pot_including_bets = PSABM.total_bet_amount_under_pot()
     # has_it_been_three_bet = True if total_pot_including_bets >= pot_size * 2 else False
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
@@ -235,7 +235,7 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
 
     PSABM = PotSizeAndActionBehindMe(my_position)
     pot_size = PSABM.pot_size()
-    guy_to_right_bet_size = PSABM.scan_call_button_to_see_bet_amount(pot_size)
+    guy_to_right_bet_size = PSABM.scan_call_button_to_determine_guy_to_right_bet_size(pot_size)
     print(f'pot_size on_river is: {pot_size}')
     print(f'guy_to_right_bet_size on_river is: {guy_to_right_bet_size}')
     # print(f'how_much_can_i_bet_or_raise_to on_river is: {how_much_can_i_bet_or_raise_to}')
@@ -492,7 +492,7 @@ def generate_print_and_log_static_info():
     # generate static information
     try:
         my_position = rfot.take_ss_and_determine_position()
-        num_suit_list_generator = rfot.run_num_list_suit_list(1)  # insert table number - can be 1 to 4
+        num_suit_list_generator = rfot.run_num_list_suit_list(1)
         num_list = num_suit_list_generator[0]
         suit_list = num_suit_list_generator[1]
         big_blind = 0.2
