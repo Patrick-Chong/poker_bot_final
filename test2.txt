@@ -2065,3 +2065,82 @@ KeyError: 'checked_on_flop'
 2024-08-20,15:42:02, rating for hand_ratings_turn1_draw is 0
 2024-08-20,15:42:02, rating for hand_ratings_turn2_draw is 0
 2024-08-20,15:42:02, turn1 looks like: [(14, 'C'), (8, 'D'), (4, 'H'), [3, 'D']] and turn2 looks like: [(12, 'D'), (11, 'C'), (7, 'D'), [7, 'H']]
+2024-11-18,09:06:12, flop1 looks like: flop1_num_misdetected and flop2 looks like: flop1_num_misdetected
+2024-11-18,09:06:35, flop1 looks like: flop1_num_misdetected and flop2 looks like: flop1_num_misdetected
+2024-11-18,09:06:50, flop1 looks like: flop1_num_misdetected and flop2 looks like: flop1_num_misdetected
+2024-11-18,09:07:05, flop1 looks like: flop1_num_misdetected and flop2 looks like: flop1_num_misdetected
+2024-11-18,09:07:10, flop1 looks like: flop1_num_misdetected and flop2 looks like: flop1_num_misdetected
+2024-11-18,09:07:16, flop1 looks like: flop1_num_misdetected and flop2 looks like: flop1_num_misdetected
+2024-11-18,09:07:20, flop1 looks like: flop1_num_misdetected and flop2 looks like: flop1_num_misdetected
+2024-11-18,09:07:27, flop1 looks like: flop2_num_misdetected and flop2 looks like: flop2_num_misdetected
+2024-11-18,09:07:32, flop1 looks like: flop2_num_misdetected and flop2 looks like: flop2_num_misdetected
+2024-11-18,09:07:38, flop1 looks like: flop1_num_misdetected and flop2 looks like: flop1_num_misdetected
+2024-11-18,09:07:43, flop1 looks like: flop1_num_misdetected and flop2 looks like: flop1_num_misdetected
+2024-11-18,09:07:49, flop1 looks like: flop1_num_misdetected and flop2 looks like: flop1_num_misdetected
+2024-11-18,09:13:08, flop1 looks like: flop1_num_misdetected and flop2 looks like: flop1_num_misdetected
+2024-11-18,09:13:42, flop1 looks like: flop1_num_misdetected and flop2 looks like: flop1_num_misdetected
+2024-11-18,09:14:11, flop1 looks like: flop1_num_misdetected and flop2 looks like: flop1_num_misdetected
+2024-11-18,09:14:30, flop1 looks like: flop1_num_misdetected and flop2 looks like: flop1_num_misdetected
+2024-11-18,09:15:02, flop1 looks like: flop1_num_misdetected and flop2 looks like: flop1_num_misdetected
+2024-11-18,09:15:54, flop1 looks like: flop1_num_misdetected and flop2 looks like: flop1_num_misdetected
+2024-11-18,09:16:05, flop1 looks like: flop1_num_misdetected and flop2 looks like: flop1_num_misdetected
+2024-11-18,09:16:27, flop1 looks like: flop1_num_misdetected and flop2 looks like: flop1_num_misdetected
+2024-11-18,09:16:48, flop1 looks like: flop2_num_misdetected and flop2 looks like: flop2_num_misdetected
+2024-11-18,09:17:11, flop1 looks like: flop2_num_misdetected and flop2 looks like: flop2_num_misdetected
+2024-11-18,09:18:30, flop1 looks like: flop2_num_misdetected and flop2 looks like: flop2_num_misdetected
+2024-11-18,09:19:05, flop1 looks like: flop2_num_misdetected and flop2 looks like: flop2_num_misdetected
+2024-11-18,09:19:51, flop1 looks like: flop2_num_misdetected and flop2 looks like: flop2_num_misdetected
+2024-11-18,09:20:16, flop1 looks like: flop2_num_misdetected and flop2 looks like: flop2_num_misdetected
+2024-11-18,09:20:45, flop1 looks like: flop2_num_misdetected and flop2 looks like: flop2_num_misdetected
+2024-11-18,09:21:14, flop1 looks like: flop2_num_misdetected and flop2 looks like: flop2_num_misdetected
+2024-11-18,09:21:37, flop1 looks like: flop1_num_misdetected and flop2 looks like: flop1_num_misdetected
+2024-11-18,09:22:07, flop1 looks like: flop1_num_misdetected and flop2 looks like: flop1_num_misdetected
+2024-11-18,09:22:33, flop1 looks like: flop2_num_misdetected and flop2 looks like: flop2_num_misdetected
+2024-11-18,09:23:12, flop1 looks like: flop2_num_misdetected and flop2 looks like: flop2_num_misdetected
+2024-11-18,09:23:52, flop1 looks like: flop2_num_misdetected and flop2 looks like: flop2_num_misdetected
+2024-11-18,09:26:17, flop1 looks like: flop2_num_misdetected and flop2 looks like: flop2_num_misdetected
+2024-11-18,09:26:35, flop1 looks like: flop2_num_misdetected and flop2 looks like: flop2_num_misdetected
+2024-11-18,09:26:51, flop1 looks like: flop2_num_misdetected and flop2 looks like: flop2_num_misdetected
+2024-11-18,09:27:22, flop1 looks like: flop2_num_misdetected and flop2 looks like: flop2_num_misdetected
+2024-11-18,09:27:44, flop1 looks like: flop2_num_misdetected and flop2 looks like: flop2_num_misdetected
+2024-11-18,09:28:23, flop1 looks like: flop2_num_misdetected and flop2 looks like: flop2_num_misdetected
+2024-11-18,09:28:53, flop1 looks like: flop2_num_misdetected and flop2 looks like: flop2_num_misdetected
+2024-11-18,09:29:16, flop1 looks like: [(14, 'S'), (13, 'S'), (2, 'C')] and flop2 looks like: [(11, 'H'), (6, 'C'), (6, 'S')]
+2024-11-18,09:32:01, flop1 looks like: [(7, 'C'), (3, 'C'), (2, 'S')] and flop2 looks like: [(10, 'D'), (9, 'H'), (6, 'C')]
+2024-11-18,09:32:30, flop1 looks like: [(7, 'C'), (3, 'C'), (2, 'S')] and flop2 looks like: [(10, 'D'), (9, 'H'), (6, 'C')]
+2024-11-18,10:08:02, flop1 looks like: [(8, 'D'), (5, 'H'), (2, 'H')] and flop2 looks like: [(10, 'H'), (9, 'C'), (3, 'S')]
+2024-11-18,10:09:04, flop1 looks like: [(7, 'S'), (5, 'C'), (3, 'D')] and flop2 looks like: [(11, 'D'), (8, 'C'), (7, 'C')]
+2024-11-18,10:09:31, flop1 looks like: [(10, 'C'), (7, 'C'), (2, 'S')] and flop2 looks like: [(14, 'S'), (11, 'C'), (2, 'D')]
+2024-11-18,10:09:53, flop1 looks like: [(10, 'C'), (7, 'C'), (2, 'S')] and flop2 looks like: [(14, 'S'), (11, 'C'), (2, 'D')]
+2024-11-18,10:10:36, flop1 looks like: [(10, 'C'), (7, 'C'), (2, 'S')] and flop2 looks like: [(14, 'S'), (11, 'C'), (2, 'D')]
+2024-11-18,11:23:24, flop1 looks like: flop2_num_misdetected and flop2 looks like: flop2_num_misdetected
+2024-11-18,11:23:57, flop1 looks like: flop2_num_misdetected and flop2 looks like: flop2_num_misdetected
+2024-11-18,11:25:59, flop1 looks like: [(13, 'D'), (7, 'D'), (3, 'S')] and flop2 looks like: [(6, 'D'), (4, 'H'), (3, 'H')]
+2024-11-18,11:26:27, flop1 looks like: flop1_num_misdetected and flop2 looks like: flop1_num_misdetected
+2024-11-18,11:26:41, flop1 looks like: [(13, 'S'), (13, 'D'), (4, 'S')] and flop2 looks like: [(12, 'D'), (10, 'C'), (9, 'H')]
+2024-11-18,11:27:17, flop1 looks like: [(11, 'C'), (7, 'D'), (3, 'S')] and flop2 looks like: [(12, 'S'), (10, 'S'), (6, 'H')]
+2024-11-18,11:29:05, flop1 looks like: flop1_num_misdetected and flop2 looks like: flop1_num_misdetected
+2024-11-18,11:29:20, flop1 looks like: flop1_num_misdetected and flop2 looks like: flop1_num_misdetected
+2024-11-18,15:51:10, flop1 looks like: [(14, 'D'), (9, 'S'), (7, 'D')] and flop2 looks like: [(13, 'H'), (10, 'C'), (4, 'H')]
+2024-11-18,15:51:32, flop1 looks like: [(14, 'D'), (9, 'S'), (7, 'D')] and flop2 looks like: [(13, 'H'), (10, 'C'), (4, 'H')]
+2024-11-18,15:52:42, flop1 looks like: [(7, 'C'), (6, 'S'), (5, 'H')] and flop2 looks like: [(14, 'D'), (11, 'C'), (3, 'H')]
+2024-11-18,15:52:43, turn1 looks like: [(7, 'C'), [7, 'C'], (6, 'S'), (5, 'H')] and turn2 looks like: [(14, 'D'), (11, 'C'), [7, 'S'], (3, 'H')]
+2024-11-18,15:53:45, flop1 looks like: [(13, 'D'), (9, 'C'), (2, 'H')] and flop2 looks like: [(12, 'D'), (5, 'S'), (5, 'C')]
+2024-11-18,15:55:00, flop1 looks like: [(5, 'D'), (4, 'H'), (3, 'D')] and flop2 looks like: [(13, 'H'), (12, 'H'), (11, 'S')]
+2024-11-18,15:55:26, flop1 looks like: [(11, 'C'), (8, 'S'), (2, 'H')] and flop2 looks like: [(13, 'D'), (8, 'C'), (6, 'S')]
+2024-11-18,15:56:10, flop1 looks like: [(11, 'C'), (8, 'S'), (2, 'H')] and flop2 looks like: [(13, 'D'), (8, 'C'), (6, 'S')]
+2024-11-18,15:56:12, turn1 looks like: [(11, 'C'), (8, 'S'), [6, 'D'], (2, 'H')] and turn2 looks like: [(13, 'D'), [10, 'H'], (8, 'C'), (6, 'S')]
+2024-11-18,15:56:45, flop1 looks like: [(11, 'C'), (8, 'S'), (2, 'H')] and flop2 looks like: [(13, 'D'), (8, 'C'), (6, 'S')]
+2024-11-18,15:57:34, flop1 looks like: [(11, 'C'), (7, 'H'), (3, 'D')] and flop2 looks like: [(7, 'S'), (4, 'H'), (4, 'C')]
+2024-11-18,15:57:35, turn1 looks like: [[12, 'D'], (11, 'C'), (7, 'H'), (3, 'D')] and turn2 looks like: [[10, 'H'], (7, 'S'), (4, 'H'), (4, 'C')]
+2024-11-18,16:01:17, turn1 looks like: [(11, 'S'), [6, 'C'], (5, 'C'), (4, 'H')] and turn2 looks like: [(11, 'C'), [10, 'H'], (9, 'S'), (3, 'S')]
+2024-11-18,16:15:05, turn1 looks like: [[14, 'D'], (13, 'C'), (4, 'D'), (2, 'D')] and turn2 looks like: [(8, 'D'), (6, 'C'), [3, 'C'], (2, 'S')]
+2024-11-18,16:16:37, turn1 looks like: [(7, 'C'), (4, 'H'), [4, 'S'], (3, 'H')] and turn2 looks like: [(9, 'H'), [6, 'D'], (2, 'D'), (2, 'H')]
+2024-11-18,16:17:07, turn1 looks like: [(12, 'C'), (11, 'H'), (9, 'H'), [5, 'S']] and turn2 looks like: [[14, 'S'], (12, 'H'), (9, 'C'), (7, 'H')]
+2024-11-18,16:27:55, turn1 looks like: [(11, 'C'), [10, 'C'], (5, 'S'), (5, 'H')] and turn2 looks like: [(8, 'C'), (6, 'S'), (4, 'H'), [2, 'C']]
+2024-11-18,16:28:52, turn1 looks like: [(14, 'H'), [12, 'C'], (11, 'D'), (8, 'S')] and turn2 looks like: [[9, 'C'], (7, 'D'), (5, 'C'), (4, 'S')]
+2024-11-18,16:30:00, turn1 looks like: [(13, 'S'), [12, 'C'], (9, 'D'), (4, 'H')] and turn2 looks like: [(13, 'D'), [8, 'H'], (7, 'C'), (5, 'S')]
+2024-11-18,16:32:16, turn1 looks like: [(14, 'H'), (13, 'D'), (11, 'S'), [10, 'H']] and turn2 looks like: [[13, 'H'], (6, 'H'), (2, 'S'), (2, 'H')]
+2024-11-18,16:34:16, turn1 looks like: [(14, 'S'), [13, 'C'], (7, 'S'), (4, 'D')] and turn2 looks like: [(13, 'S'), [7, 'H'], (5, 'D'), (3, 'D')]
+2024-11-18,16:40:33, turn1 looks like: [(9, 'H'), [7, 'D'], (2, 'D'), (2, 'C')] and turn2 looks like: [[14, 'D'], (10, 'S'), (9, 'S'), (5, 'C')]
+2024-11-18,16:44:14, turn1 looks like: [(13, 'S'), [8, 'C'], (6, 'D'), (5, 'C')] and turn2 looks like: [[10, 'D'], (8, 'D'), (6, 'C'), (5, 'D')]

@@ -7,7 +7,7 @@ import pyautogui
 import time
 import os
 from pytesseract import pytesseract
-logging.basicConfig(filename='test2.txt',
+logging.basicConfig(filename='../../test2.txt',
                     filemode='a',
                     format='%(asctime)s, %(message)s',
                     datefmt='%Y-%m-%d,%H:%M:%S',
@@ -33,8 +33,8 @@ class TheFlop:
 		if not misdetected_flop_num:
 			flop1 = sorted(flop1, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
 			flop2 = sorted(flop2, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
-		print(f'flop1 looks like: {flop1} and flop2 looks like: {flop2}')
-		logger.info(f'flop1 looks like: {flop1} and flop2 looks like: {flop2}')
+		# print(f'flop1 looks like: {flop1} and flop2 looks like: {flop2}')
+		# logger.info(f'flop1 looks like: {flop1} and flop2 looks like: {flop2}')
 		return flop1, flop2, misdetected_flop_num
 
 	@staticmethod
@@ -164,16 +164,18 @@ class TheFlop:
 		flop2_suit = []
 
 		# REAL APP COORDINATES
-		pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_flop1.png", region=(732, 780, 233, 30))
-		pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_flop2.png", region=(735, 900, 233, 31))
+		pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_flop1.png", region=(
+			686, 740, 233, 33))
+		pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_flop2.png", region=(
+			692, 858, 233, 27))
 		image_of_flop1_cards = Image.open(f"{sys.path[0]}/photo_dump/ss_of_flop1.png")
 		image_of_flop2_cards = Image.open(f"{sys.path[0]}/photo_dump/ss_of_flop2.png")
 		# image_of_flop1_cards.show()
 		# image_of_flop2_cards.show()
 
 		# Get the three individual nums and suits from the TWO separate flop cards
-		crop_coordinates_of_flop1_cards = [(2, 0, 30, 47), (98, 0, 129, 45), (199, 1, 226, 54)]
-		crop_coordinates_of_flop2_cards = [(1, 1, 33, 44), (98, 0, 129, 44), (196, 1, 223, 51)]
+		crop_coordinates_of_flop1_cards = [(0, 0, 28, 70), (94, 3, 120, 67), (187, 3, 216, 65)]
+		crop_coordinates_of_flop2_cards = [(0, 1, 29, 44), (92, 0, 120, 44), (183, 1, 210, 54)]
 		two_flop_coordinates = [crop_coordinates_of_flop1_cards, crop_coordinates_of_flop2_cards]
 		for pos, curr_flop in enumerate(two_flop_coordinates):
 			for flop_coord in curr_flop:
@@ -271,8 +273,10 @@ class TheTurn(TheFlop):
 
 		(LEFT, UPPER, RIGHT, LOWER)
 		"""
-		turn1_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_turn1.png", region=(1029, 781, 29, 31))
-		turn2_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_turn2.png", region=(1029, 901, 26, 31))
+		turn1_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_turn1.png", region=(
+			967, 742, 27, 32))
+		turn2_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_turn2.png", region=(
+			967, 858, 26, 30))
 		turn1_image_path = f"{sys.path[0]}/photo_dump/ss_of_turn1.png"
 		turn2_image_path = f"{sys.path[0]}/photo_dump/ss_of_turn2.png"
 		# turn1_image.show()
@@ -349,8 +353,8 @@ class TheTurn(TheFlop):
 		# Sort the turn cards with flop so everything is in descending order
 		turn1 = sorted(turn1, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
 		turn2 = sorted(turn2, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
-		print(f'turn1 looks like: {turn1} and turn2 looks like: {turn2}')
-		logger.info(f'turn1 looks like: {turn1} and turn2 looks like: {turn2}')
+		# print(f'turn1 looks like: {turn1} and turn2 looks like: {turn2}')
+		# logger.info(f'turn1 looks like: {turn1} and turn2 looks like: {turn2}')
 		return turn1, turn2, misdetected_turn
 
 
@@ -365,12 +369,15 @@ class TheRiver(TheTurn):
 
 		(LEFT, UPPER, RIGHT, LOWER)
 		"""
-		river1_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_river1.png", region=(1130, 780, 26, 31))
-		river2_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_river2.png", region=(1125, 901, 26, 31))
+		river1_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_river1.png", region=(
+			1060, 744, 27, 32))
+		river2_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_river2.png", region=(
+			1056, 857, 26, 32))
 		river1_image_path = f"{sys.path[0]}/photo_dump/ss_of_river1.png"
 		river2_image_path = f"{sys.path[0]}/photo_dump/ss_of_river2.png"
-		# river1_image.show()
-		# river2_image.show()
+		river1_image.show()
+		river2_image.show()
+		# breakpoint()
 
 		# river card num and suit detection
 		river1_string = pytesseract.image_to_string(river1_image_path, config='--psm 6')
@@ -446,12 +453,12 @@ class TheRiver(TheTurn):
 
 
 # x = TheFlop()
-# y, z = x.detect_flop_nums_and_suit()
+# y, z, misdetect_flop = x.detect_flop_nums_and_suit()
 # print(f'flop1 looks like: {[card for card in y]}')
 # print(f'flop2 looks like: {[card for card in z]}')
 
 # y = TheTurn()
 # print(y.detect_turn_nums_and_suit())
 
-# z = TheRiver()
-# print(z.detect_river_nums_and_suit())
+z = TheRiver()
+print(z.detect_river_nums_and_suit())
