@@ -95,10 +95,7 @@ def get_stack_sizes(my_position, fold_tracker, pot_size):
 					break
 			stack_tracker[key] = temp_stack
 
-	# Calculate my SPR
-	my_SPR = stack_tracker[my_position] / pot_size
-
-	return stack_tracker, my_SPR
+	return stack_tracker
 
 
 # Note that when running this script in isolation the below will set every stack that cannot be detected (i.e. an empty seat) it will set it to
