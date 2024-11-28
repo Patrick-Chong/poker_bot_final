@@ -38,7 +38,7 @@ class PotSizeAndActionBehindMe:
 		else:
 			pot_size = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pot_size.png", region=(
 				882, 602, 60, 23))
-			pot_size.show()
+			# pot_size.show()
 
 			im = Image.open(f"{sys.path[0]}/photo_dump/pot_size.png")
 			# The number in screenshot is small so we enlarge it for better detection
@@ -67,7 +67,7 @@ class PotSizeAndActionBehindMe:
 
 		total_bet_amount_under_pot_ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pot_size.png", region=(
 			880, 653, 64, 24))
-		total_bet_amount_under_pot_ss.show()
+		# total_bet_amount_under_pot_ss.show()
 		im = Image.open(f"{sys.path[0]}/photo_dump/pot_size.png")
 		new_im = im.resize((109, 45))
 		# im.show()

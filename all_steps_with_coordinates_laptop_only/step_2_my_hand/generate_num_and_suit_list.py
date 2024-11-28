@@ -161,35 +161,23 @@ def generate_num_list_from_my_hand(table_number):
 		ss_of_my_hand = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/"
 											 f"my_hand.png", region=(
 			509, 124, 148, 34))
-		ss_of_my_hand.show()
-	# # table 2
-	# elif table_number == 2:
-	# 	ss_of_my_hand = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/my_hand_table_2.png", region=(765, 123, 158, 39))
-	# 	# ss_of_my_hand.show()
-	# # table 3
-	# elif table_number == 3:
-	# 	ss_of_my_hand = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/my_hand_table_3_.png", region=(988, 123, 158, 39))
-	# 	# ss_of_my_hand.show()
-	# # table 4
-	# elif table_number == 4:
-	# 	ss_of_my_hand = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/my_hand_table_4.png", region=(1210, 123, 158, 39))
-	# 	# ss_of_my_hand.show()
+		# ss_of_my_hand.show()
 
 	#  (LEFT, UPPER, RIGHT, LOWER).
 	num_list_6_cards = [(0, 0, 24, 47), (24, 0, 48, 45), (47, 1, 73, 54),
 						(74, 0, 98, 47), (97, 0, 123, 45), (123, 1, 152, 54)]
 	num_list_image_open = Image.open(f"{sys.path[0]}/photo_dump/my_hand.png")
-	count = 1
+	# count = 1
 	for pos,coordinate_split in enumerate(num_list_6_cards):
 		cropped_im = num_list_image_open.crop(coordinate_split)
 		# commented out is to test individual cards - what they look like
-		cropped_im.save(f"{sys.path[0]}/hand_split/individual_card_{count}.png")
-		cropped_im_path = f"{sys.path[0]}/hand_split/individual_card_{count}.png"
-		new_im = Image.open(cropped_im_path)
+		# cropped_im.save(f"{sys.path[0]}/hand_split/individual_card_{count}.png")
+		# cropped_im_path = f"{sys.path[0]}/hand_split/individual_card_{count}.png"
+		# new_im = Image.open(cropped_im_path)
 		# new_im.show()
 		# breakpoint()
 		current_num = pytesseract.image_to_string(cropped_im, config='--psm 6')
-		print(f'card in position {pos} looks like {current_num}')
+		# print(f'card in position {pos} looks like {current_num}')
 		num_list_detection.append(current_num)
 
 	# Here num_list looks like: ['A\n', 'K\n', '10\n', '10\n', '8\n', '7\n']

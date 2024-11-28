@@ -7,7 +7,8 @@ print(get_stack_sizes(4, {1: False, 2: False, 3: False, 4: False, 5: False, 6: F
 
 from all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river import FlopTurnRiver
 x = FlopTurnRiver()
-print(x.determine_on_what_street())
+what_street_we_on = x.determine_on_what_street()
+print(what_street_we_on)
 
 from all_steps_with_coordinates_laptop_only.step_5_how_muchbet_and_in_pot.pot_size_and_action_behind import PotSizeAndActionBehindMe
 x = PotSizeAndActionBehindMe(1)
@@ -23,20 +24,37 @@ mtta = IsItMyTurnToAct()
 print(mtta.is_it_my_turn_to_act())
 
 from all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards import TheFlop, TheTurn, TheRiver
-x = TheFlop()
-flop1,flop2, misdetect_flop = x.detect_flop_nums_and_suit()
-print(f'flop1 looks like: {[card for card in flop1]}')
-print(f'flop2 looks like: {[card for card in flop2]}')
+if what_street_we_on == 'on_flop':
+    x = TheFlop()
+    flop1,flop2, misdetect_flop = x.detect_flop_nums_and_suit()
+    print(f'flop1 looks like: {[card for card in flop1]}')
+    print(f'flop2 looks like: {[card for card in flop2]}')
+elif what_street_we_on == 'on_turn':
+    x = TheFlop()
+    flop1,flop2, misdetect_flop = x.detect_flop_nums_and_suit()
+    print(f'flop1 looks like: {[card for card in flop1]}')
+    print(f'flop2 looks like: {[card for card in flop2]}')
 
-y = TheTurn()
-turn1,turn2, misdetect_flop = y.detect_turn_nums_and_suit()
-print(f'turn1 looks like: {turn1}')
-print(f'turn1 looks like: {turn2}')
+    y = TheTurn()
+    turn1,turn2, misdetect_flop = y.detect_turn_nums_and_suit()
+    print(f'turn1 looks like: {turn1}')
+    print(f'turn1 looks like: {turn2}')
 
-z = TheRiver()
-river1,river2, misdetect_flop = z.detect_river_nums_and_suit()
-print(f'river1 looks like: {river1}')
-print(f'river2 looks like: {river2}')
+elif what_street_we_on == 'on_river':
+    x = TheFlop()
+    flop1,flop2, misdetect_flop = x.detect_flop_nums_and_suit()
+    print(f'flop1 looks like: {[card for card in flop1]}')
+    print(f'flop2 looks like: {[card for card in flop2]}')
+
+    y = TheTurn()
+    turn1,turn2, misdetect_flop = y.detect_turn_nums_and_suit()
+    print(f'turn1 looks like: {turn1}')
+    print(f'turn1 looks like: {turn2}')
+
+    z = TheRiver()
+    river1,river2, misdetect_flop = z.detect_river_nums_and_suit()
+    print(f'river1 looks like: {river1}')
+    print(f'river2 looks like: {river2}')
 
 from all_steps_with_coordinates_laptop_only.step_9_plaque_detection.plaque_detection import get_plaques, detect_colour_of_my_button
 player_plaques = get_plaques(6)
