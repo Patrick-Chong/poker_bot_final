@@ -1,9 +1,11 @@
-from all_the_steps_with_coordinates.step_2_my_hand.is_my_hand_folded import check_if_my_cards_are_live
-from all_the_steps_with_coordinates.step_4_flop_turn_river.flop_turn_river import FlopTurnRiver
-from all_the_steps_with_coordinates.step_3_stack_sizes.my_stack import get_stack_sizes
-from all_the_steps_with_coordinates.step_5_how_muchbet_and_in_pot.pot_size_and_action_behind import PotSizeAndActionBehindMe
-from all_the_steps_with_coordinates.step_6_number_of_players_in_pot.num_of_players_in_pot import PlayersLeftInPot
-from all_the_steps_with_coordinates.step_7_detect_whos_turn_to_act.whos_turn_to_act import IsItMyTurnToAct
+from all_steps_with_coordinates_laptop_only.step_2_my_hand.is_my_hand_folded import check_if_my_cards_are_live
+from all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river import FlopTurnRiver
+from all_steps_with_coordinates_laptop_only.step_3_stack_sizes.my_stack import get_stack_sizes
+from all_steps_with_coordinates_laptop_only.step_5_how_muchbet_and_in_pot.pot_size_and_action_behind import PotSizeAndActionBehindMe
+from all_steps_with_coordinates_laptop_only.step_6_number_of_players_in_pot.num_of_players_in_pot import PlayersLeftInPot
+from all_steps_with_coordinates_laptop_only.step_7_detect_whos_turn_to_act.whos_turn_to_act import IsItMyTurnToAct
+from all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards import TheFlop, TheTurn, TheRiver
+from all_steps_with_coordinates_laptop_only.step_9_plaque_detection.plaque_detection import get_plaques
 from analyse_my_hand_on_flop_turn_river.fill_my_hand_pre_flop import RunPreFlop, ShouldWePlayThisPreFlopHand
 from analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop import FillHandOnFlop
 from analyse_my_hand_on_flop_turn_river.fill_my_hand_on_turn import FillMyHandOnTurn
@@ -14,7 +16,6 @@ from analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_river import AnalyseR
 
 from CLICKING import click_fold_call_bet
 from get_static_info_pre_flop import RunFirstOneTime
-from flop_turn_river_cards import TheFlop, TheTurn, TheRiver
 import os
 
 
@@ -44,6 +45,30 @@ def calculate_no_players_to_act(fold_tracker, my_position):
         if not fold_tracker[position]:
             players_to_act_ahead_of_me += 1
     return players_to_act_ahead_of_me
+
+
+def am_i_in_position_to_bettor_calculator(player_plaques):
+    """
+    To calculate this, I need to check between me and the button, going backwards
+    if there is an orange, if there is then I am IP to the person betting
+    otherwise I am OOP.
+    """
+    if my_position == 6:
+        return True  # I am in position to everyone
+    players_between_the_button_to_me = [pos for pos in range(1, my_position)]
+    for player in players_between_the_button_to_me:
+        if player_plaques[player] == 'orange':
+            return True
+    return False
+
+
+def my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size):
+    """If it has NOT been three bet, then calculate my_SPR as my_stack divided by pot.
+    If it has been three-bet then calculate it as my_stack divided by pot * 4."""
+    if has_it_been_three_bet:
+        return stack_tracker[my_position] / pot_size * 4
+    else:
+        return stack_tracker[my_position] / pot_size
 
 
 def are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
@@ -147,7 +172,11 @@ def go_to_the_right_street(action, street_we_are_on, extra_information,
 
 def run_this_on_pre_flop_app_dot_py(does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play):
     RPF = RunPreFlop(my_position, num_list, suit_list, big_blind)
-    action_pre_flop, extra_information = RPF.pre_flop_action(does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play)
+    player_plaques = get_plaques(my_position)  # dictionary of player position to their color of plaque
+    has_it_been_three_bet = True if sum(colour=='orange' for colour in player_plaques.values()) >= 2 else False
+    am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques)
+    action_pre_flop, extra_information = RPF.pre_flop_action(does_my_hand_meet_5k_strat,
+                                                             extra_pre_flop_hands_to_play, has_it_been_three_bet)
     click_fold_call_bet(action_pre_flop)
 
     # Available for me to use on future streets:
@@ -164,15 +193,15 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
                                     hand_ratings_board1_summary, hand_ratings_board2_summary):
 
     PSABM = PotSizeAndActionBehindMe(my_position)
-    pot_size = PSABM.pot_size()
+    pot_size = PSABM.pot_size(big_blind)
     total_pot_including_bets = PSABM.total_bet_amount_under_pot()
-    guy_to_right_bet_size = PSABM.scan_call_button_to_see_bet_amount(pot_size)
-    print(f'guy to right bet size ON THE FLOP is: {guy_to_right_bet_size}')
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
-    # TO DO: need to adjust my_SPR to divide the bet amount by my stack, if it is BET
-    # because if it is 3-bet or raised the amount will be larger than the pot.
-    # At the moment I am dividing my stack by the pot.
-    stack_tracker, my_SPR = get_stack_sizes(my_position, fold_tracker, pot_size)
+    player_plaques = get_plaques(my_position)  # dictionary of player position to their color of plaque
+    guy_to_right_bet_size = pot_size if sum(colour == 'orange' for colour in player_plaques.values()) == 2 else 0
+    has_it_been_three_bet = True if sum(colour == 'orange' for colour in player_plaques.values()) >= 2 else False
+    am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques)
+    stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
+    my_SPR = my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size)
     print(f'stack_tracker looks like: {stack_tracker}')
     no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position)
 
@@ -202,8 +231,11 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
                                     hand_ratings_turn1_summary, hand_ratings_turn2_summary):
 
     PSABM = PotSizeAndActionBehindMe(my_position)
-    pot_size = PSABM.pot_size()
-    guy_to_right_bet_size = PSABM.scan_call_button_to_see_bet_amount(pot_size)
+    pot_size = PSABM.pot_size(big_blind)
+    player_plaques = get_plaques(my_position)  # dictionary of player position to their color of plaque
+    guy_to_right_bet_size = pot_size if sum(colour == 'orange' for colour in player_plaques.values()) == 2 else 0
+    has_it_been_three_bet = True if sum(colour == 'orange' for colour in player_plaques.values()) >= 2 else False
+    am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques)
     total_pot_including_bets = PSABM.total_bet_amount_under_pot()
     # has_it_been_three_bet = True if total_pot_including_bets >= pot_size * 2 else False
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
@@ -234,8 +266,11 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
                                      hand_ratings_river1_summary, hand_ratings_river2_summary):
 
     PSABM = PotSizeAndActionBehindMe(my_position)
-    pot_size = PSABM.pot_size()
-    guy_to_right_bet_size = PSABM.scan_call_button_to_see_bet_amount(pot_size)
+    pot_size = PSABM.pot_size(big_blind)
+    player_plaques = get_plaques(my_position)  # dictionary of player position to their color of plaque
+    guy_to_right_bet_size = pot_size if sum(colour == 'orange' for colour in player_plaques.values()) == 2 else 0
+    has_it_been_three_bet = True if sum(colour == 'orange' for colour in player_plaques.values()) >= 2 else False
+    am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques)
     print(f'pot_size on_river is: {pot_size}')
     print(f'guy_to_right_bet_size on_river is: {guy_to_right_bet_size}')
     # print(f'how_much_can_i_bet_or_raise_to on_river is: {how_much_can_i_bet_or_raise_to}')
@@ -333,8 +368,7 @@ def analyse_current_street(streets_completed, street_we_are_on, action, extra_in
                            hand_ratings_board1_summary, hand_ratings_board2_summary,
                            flop_turn_river_cards_board_1, flop_turn_river_cards_board_2,
                            street_to_num_mapper, AMHOF, AMHOT, AMHOR):
-    """
-    """
+
     latest_street = max(street_to_num_mapper[street] for street in streets_completed if streets_completed[street])
     if street_to_num_mapper[street_we_are_on] < latest_street:
         print('we are in a previous street to latest street, i.e a new hand so FOLD and move to new hand')
@@ -492,7 +526,7 @@ def generate_print_and_log_static_info():
     # generate static information
     try:
         my_position = rfot.take_ss_and_determine_position()
-        num_suit_list_generator = rfot.run_num_list_suit_list(1)  # insert table number - can be 1 to 4
+        num_suit_list_generator = rfot.run_num_list_suit_list(1)
         num_list = num_suit_list_generator[0]
         suit_list = num_suit_list_generator[1]
         big_blind = 0.2

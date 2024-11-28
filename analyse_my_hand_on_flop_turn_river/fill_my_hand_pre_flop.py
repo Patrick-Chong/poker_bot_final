@@ -1031,7 +1031,7 @@ class RunPreFlop(PreFlopHandCombinations):
         self.big_blind = big_blind
         self.pre_flop_bet_amount = scan_call_button_to_see_bet_amount()
 
-    def limped_or_3_bet_to_me_pre_flop(self):
+    def limped_or_3_bet_to_me_pre_flop(self, has_it_been_three_bet):
         """
         This function tells us whether it has been limped to us or has been three_bet behind or more.
 
@@ -1045,10 +1045,12 @@ class RunPreFlop(PreFlopHandCombinations):
             return 'limped'
         elif self.big_blind < self.pre_flop_bet_amount <= 5 * self.big_blind:
             return 'bet'
-        elif 5 * self.big_blind < self.pre_flop_bet_amount <= 10 * self.big_blind:
+        elif has_it_been_three_bet:
             return 'three_bet'
         else:
-            return 'four_bet'
+            # This is case where there is a guy who bet early and bunch of callers behind
+            # before it reaches me!
+            return 'bet'
 
     def action_pre_flop(self, limped_or_3_bet_to_me_pre_flop, does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play):
         """
@@ -1106,8 +1108,8 @@ class RunPreFlop(PreFlopHandCombinations):
         logger.info('my hand did not meet 5k strat or extra_hands strat pre_flop, so folding')
         return 'FOLD'
 
-    def pre_flop_action(self, does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play):
-        limped_or_3_bet_to_me_pre_flop = self.limped_or_3_bet_to_me_pre_flop()
+    def pre_flop_action(self, does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play, has_it_been_three_bet):
+        limped_or_3_bet_to_me_pre_flop = self.limped_or_3_bet_to_me_pre_flop(has_it_been_three_bet)
 
         pre_flop_action = self.action_pre_flop(limped_or_3_bet_to_me_pre_flop, does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play)
         extra_information = dict()
