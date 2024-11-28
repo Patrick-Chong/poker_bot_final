@@ -36,30 +36,31 @@ class AnalyseTurnDecision:
                 if not guy_to_right_bet_size:
                     if my_SPR >= 4 or my_SPR <= 1:
                         return 'BET', False  # FOLD TO A RAISE
-            else:
-                # add logic here that if last to act bets, SPR >= 4 and I have a flush, trips or underhouse or overpair
-                # call, and fold to another bet on the river if I don't improve or hold the nuts on one board.
-                # this is a BLUFF CATCHER FOR SURE
-                pass
+            # Add later, play nutted stuff to begin with
+            # else:
+            #     # add logic here that if last to act bets, SPR >= 4 and I have a flush, trips or underhouse or overpair
+            #     # call, and fold to another bet on the river if I don't improve or hold the nuts on one board.
+            #     # this is a BLUFF CATCHER FOR SURE
+            #     pass
         # top set one turn and nothing completed on other turn
         if (AMHOT.turned_top_set_nothing_completed_turn1 and AMHOT.nothing_completed_turn2) or \
             (AMHOT.turned_top_set_nothing_completed_turn2 and AMHOT.nothing_completed_turn1):
-            if self.my_position == 6:
-                if self.guy_to_right_bet_size:
+            if no_players_to_act_ahead_of_me == 0:
+                if not self.guy_to_right_bet_size:
                     return 'BET', False  # I think I would get it in- especially if I have overpair on non-completed board
-            else:
-                if my_SPR >= 4 or my_SPR <= 1:
-                    return 'BET', False  # I think I would get it in- especially if I have overpair on non-completed board
+            # else:
+                # if I am not last to act then just check, since i have nothing on other board.
+                # lets stick with playing tight to begin.
 
         if (AMHOT.turned_top_set_nothing_completed_turn1 and AMHOT.did_straight_complete_on_turn2) or \
             (AMHOT.turned_top_set_nothing_completed_turn2 and AMHOT.did_straight_complete_on_turn1):
-            if self.my_position == 6:
-                if self.guy_to_right_bet_size:
+            if no_players_to_act_ahead_of_me == 0:
+                if not self.guy_to_right_bet_size:
                    if my_SPR >= 4 or my_SPR <= 1:
                         return 'BET', False  # I think fold to a raise because I am getting rolled if I don't have the straight
-            else:
-                # I think fold if I am OOP, I have better spots
-                pass
+            # else:
+            #     # I think fold if I am OOP, I have better spots
+            #     pass
 
         if not guy_to_right_bet_size:
             return 'CALL', False
@@ -85,17 +86,19 @@ class AnalyseTurnDecision:
                 (AMHOT.turned_nut_house_turn2 and hand_ratings_board2_summary['weaker_draw']):
             if guy_to_right_bet_size:
                 return 'CALL', False
-            if self.my_position == 6 and not guy_to_right_bet_size:
+            if no_players_to_act_ahead_of_me == 0 and not guy_to_right_bet_size:
+                # I am last to act and checked to me
                 return 'BET', False
-            return 'CALL', False  # checking if I am OOP with nut house and weaker draw
 
         # I have nut house one board and other board is completed (but I don't have anything, or would be rated above)
         if (AMHOT.turned_nut_house_turn1 and AMHOT.nothing_completed_turn2) or \
                 (AMHOT.turned_nut_house_turn2 and AMHOT.nothing_completed_turn1):
-            if self.my_position == 6:
+            if no_players_to_act_ahead_of_me == 0:
                 if not guy_to_right_bet_size:
+                    # semi-bluff
                     return 'BET', False
                 else:
+                    # still call, perhaps fold to 3-bet but leave as call for now.
                     return 'CALL', False
             else:
                 return 'CALL', False  # call a bet OOP, not sure if I should just get it in here
@@ -103,11 +106,11 @@ class AnalyseTurnDecision:
         #I have nut house one turn and other turn board is paired or flush completed
         if (AMHOT.turned_nut_house_turn1 and (AMHOT.did_flush_completed_on_turn2 or AMHOT.did_board_pair_on_turn2)) or \
                 (AMHOT.turned_nut_house_turn2 and (AMHOT.did_flush_completed_on_turn1 or AMHOT.did_board_pair_on_turn1)):
-            if self.my_position == 6:
+            if no_players_to_act_ahead_of_me == 0:
                 if not guy_to_right_bet_size:
                     return 'BET', False  # semi-bluff
                 else:
-                    return 'CALL', False
+                    return 'CALL', False  # call and see if I still have nuts on river
 
         if not guy_to_right_bet_size:
             return 'CALL', False
@@ -205,6 +208,7 @@ class AnalyseTurnDecision:
         # TO DO:
         # need to add some code here as 'bluff' catcher, if last to act bets, and i have flush + 2/3 rating on other board
         # ATM no way to tell who bets, will add later, so add this code then
+        # leave this for now, just play nutted hands.
 
         # I have second nut flush & something decent on other board
         # I am in position
@@ -214,8 +218,11 @@ class AnalyseTurnDecision:
                                                             hand_ratings_board2_summary['stronger_draw'],
                                                             hand_ratings_board2_summary['shared_nuts']]):
                 if self.guy_to_right_bet_size:  # FOLD TO A RAISE - need to add if it's a bet or three-bet
-                    if my_SPR >= 4:
-                        return 'CALL', False
+                    if has_it_been_three_bet:
+                        return 'FOLD', False
+                    else:
+                        if my_SPR >= 4:
+                            return 'CALL', False
                 else:
                     return 'BET', False
             if AMHOT.turned_second_nut_flush_turn2 and any([hand_ratings_board1_summary['strong_backup_hand'],
@@ -224,16 +231,13 @@ class AnalyseTurnDecision:
                                                             hand_ratings_board1_summary['shared_nuts']]):
 
                 if self.guy_to_right_bet_size:  # FOLD TO A RAISE - need to add if it's a bet or three-bet
-                    if my_SPR >= 4:
-                        return 'CALL', False
+                    if has_it_been_three_bet:
+                        return 'FOLD', False
+                    else:
+                        if my_SPR >= 4:
+                            return 'CALL', False
                 else:
                     return 'BET', False
-
-        # I am out of position
-        else:
-            if self.guy_to_right_bet_size:  # FOLD TO A RAISE/ three-bet
-                if my_SPR >= 4:
-                    return 'CALL', False
 
         if not guy_to_right_bet_size:
             return 'CALL', False
@@ -241,7 +245,7 @@ class AnalyseTurnDecision:
 
     def analyse_action_on_turn(self, hand_rating_on_turn1_made, hand_rating_on_turn2_made, hand_rating_on_turn1_draw,
                                hand_rating_on_turn2_draw, hand_ratings_turn1_summary, hand_ratings_turn2_summary, extra_information,
-                               AMHOF, AMHOT, my_SPR, no_players_to_act_ahead_of_me, guy_to_right_bet_size):
+                               AMHOF, AMHOT, my_SPR, no_players_to_act_ahead_of_me, guy_to_right_bet_size, has_it_been_three_bet):
 
         if hand_ratings_turn1_summary['absolute_nuts'] or hand_ratings_turn2_summary['absolute_nuts']:
             return 'BET', True
@@ -278,19 +282,16 @@ class AnalyseTurnDecision:
             # TO DO: need to change this to check if I am OOP or IP to bettor!!
             # for now just check if I have absolute position or not
             # I am OOP
-            if self.my_position != 6:
+            if no_players_to_act_ahead_of_me == 0:
                 if not self.guy_to_right_bet_size:
-                    # In here if I checked and someone ahead of me bet, or if someone behind me bet
-                    # TO DO: add CHECK RAISE HERE; almost always going for the check raise, rather than BET
-                    # 100% only check raising here unless SPR is <= 1
                     if hand_ratings_turn1_summary['shared_nuts'] and any([hand_ratings_turn2_summary['strong_backup_hand'],
                                                                           hand_ratings_turn2_summary['made_hand_but_pot_dominated'],
                                                                           hand_ratings_turn2_summary['stronger_draw']]):
-                        return 'BET'
+                        return 'BET', True
                     if hand_ratings_turn2_summary['shared_nuts'] and any([hand_ratings_turn1_summary['strong_backup_hand'],
                                                                           hand_ratings_turn1_summary['made_hand_but_pot_dominated'],
                                                                           hand_ratings_turn1_summary['stronger_draw']]):
-                        return 'BET'
+                        return 'BET', True
 
                 else:
                     # N.B.!!!!
@@ -298,7 +299,7 @@ class AnalyseTurnDecision:
                     # and you hand doesn't qualify to check raise.
                     # ONLY SCENAIRO I CAN THINK OF TO CONTINUE IS IF I HAVE MASSIVE DRAWS ON BOTH BOARDS.
                     # because anything made is covered in check raising.
-                    return 'FOLD'
+                    return 'FOLD', False
             # I am IP
             # as per OOP above need to check if I am IP to the bettor on flop
             else:
@@ -367,13 +368,13 @@ class AnalyseTurnDecision:
 
         # From both_hands_turn...
         if not self.guy_to_right_bet_size:
-            if no_players_to_act_ahead_of_me == 0:
+            if no_players_to_act_ahead_of_me <= 1:
                 if AMHOT.AKQJ10_nut_straight_in_my_hand_turn1 or AMHOT.AKQJ10_nut_straight_in_my_hand_turn2:
-                    return 'BET'
+                    # If I had something on other hand, it would be picked up somewhere else, here
+                    # is a semi bluff.
+                    return 'BET', False
 
         # I hit nothing strong enough, check/fold
         if not guy_to_right_bet_size:
             return 'CALL', False
         return 'FOLD', False
-
-

@@ -2,7 +2,8 @@ import pyautogui
 import time
 
 
-def click_fold_call_bet(action, check_raise_conditions_met=False, guy_to_right_bet_size=0):
+def click_fold_call_bet(action, my_SPR_before_any_betting,
+                        check_raise_conditions_met=False, guy_to_right_bet_size=0):
     """
     'action' argument will be one of three input strings: 'CALL', "FOLD", 'BET'.
     Note that Call/check and bet/raise are the same button, so just use the same name.
@@ -16,7 +17,10 @@ def click_fold_call_bet(action, check_raise_conditions_met=False, guy_to_right_b
     And whether someone bets behind me or in front of me, the computer treats it the same.
     """
     if action == 'BET' and check_raise_conditions_met:
-        action = 'CALL'  # this is a CHECK
+        if my_SPR_before_any_betting <= 1.99:  # my_SPR is too low to CR, just bet, it is most likely going to go in
+            action = 'BET'
+        else:
+            action = 'CALL'  # this is a CHECK
 
     if action == 'FOLD':
         pyautogui.moveTo(320, 815)

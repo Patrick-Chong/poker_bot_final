@@ -25,8 +25,6 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                                       hand_ratings_river1, hand_ratings_river2,
                                       hand_ratings_river1_summary, hand_ratings_river2_summary):
 
-        has_it_been_three_bet = True if self.guy_to_right_bet_size > self.pot_size else False
-
         # N.B. at the end of fill_my_hand_on_river I print what the summaries ratings of both rivers are
         # so no need to do it here, it should be clear what I hit, if anything.
 
@@ -45,32 +43,32 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
 
         # 1 + 1
         if hand_ratings_river1_summary['non_shared_nuts'] or hand_ratings_river2_summary['non_shared_nuts']:
-            return 'BET'
+            return 'BET', True
         # 2 + 2
         if hand_ratings_river1_summary['shared_nuts'] and hand_ratings_river2_summary['shared_nuts']:
-            return 'BET'
+            return 'BET', True
         # 2 + 3
         if (hand_ratings_river1_summary['shared_nuts'] and hand_ratings_river2_summary['sth_strong_non_nuts']) or \
                 (hand_ratings_river2_summary['shared_nuts'] and hand_ratings_river1_summary['sth_strong_non_nuts']):
             if not self.guy_to_right_bet_size:
-                return 'BET'
+                return 'BET', False
             else:
-                # CONSIDER folding to 3-bet?
-                return 'CALL'
+                # CONSIDER folding to 3-bet? - leave it for now, but can add later fold to three bet
+                return 'CALL', False
 
         # 3 + 3
         if hand_ratings_river1_summary['sth_strong_non_nuts'] and hand_ratings_river2_summary['sth_strong_non_nuts']:
             if no_players_to_act_ahead_of_me == 0:
                 if not self.guy_to_right_bet_size:
-                    return 'BET'
+                    return 'BET', False
                 else:
                     # CAN ADD CALL HERE ONCE YOU HAVE ADDED 3-BET DETECTION,
                     # HERE DEFINITELY WANT TO FOLD TO ANY 3-BETS.
-                    return 'FOLD'
+                    return 'FOLD', False
 
         # check/fold - I don't have a strong enough hand
         if not self.guy_to_right_bet_size:
-            return 'CALL'
+            return 'CALL', False
         else:
-            return 'FOLD'
+            return 'FOLD', False
 
