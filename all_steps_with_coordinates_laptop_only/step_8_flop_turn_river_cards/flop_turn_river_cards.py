@@ -460,5 +460,5 @@ class TheRiver(TheTurn):
 # y = TheTurn()
 # print(y.detect_turn_nums_and_suit())
 
-z = TheRiver()
-print(z.detect_river_nums_and_suit())
+# z = TheRiver()
+# print(z.detect_river_nums_and_suit())

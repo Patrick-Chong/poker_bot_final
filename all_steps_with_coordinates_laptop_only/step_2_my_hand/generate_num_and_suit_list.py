@@ -229,13 +229,12 @@ def generate_num_list_from_my_hand(table_number):
 	return num_list, suit_list
 
 
-num_list, suit_list = generate_num_list_from_my_hand(1)
-print(num_list, suit_list)
+# num_list, suit_list = generate_num_list_from_my_hand(1)
+# print(num_list, suit_list)
 
 
 # MISDETECTS
-
-# N.B. WAY TO FIX IT IS TO GIVE MORE SPACE AROUND THE NUMBER!!
+# N.B. FIXED - WAY TO IT IS TO GIVE MORE SPACE AROUND THE NUMBER!!
 
 # - 5 of clubs in 5th position misdetected as )
 # - 5 of clubs in 3rd position

@@ -50,7 +50,7 @@ def detect_colour_of_my_button(all_plaque_paths):
         return colour_of_plaques
 
 
-def get_plaques():
+def get_plaques(my_position):
     """
     crop_rectangle tuple represents
     (LEFT, UPPER, RIGHT, LOWER).
@@ -113,6 +113,5 @@ def get_plaques():
 
 # Note that when running this script in isolation the below will set every stack that cannot be detected (i.e. an empty seat) it will set it to
 # the value of an existing stack that is in the hand.
-# print(get_plaques(4, {1: False, 2: False, 3: False, 4: False, 5: False, 6: False}, 6))
-
-# print(detect_colour_of_my_button())
+# player_plaques = get_plaques(6)
+# print(detect_colour_of_my_button(player_plaques))

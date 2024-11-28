@@ -109,5 +109,5 @@ class PlayersLeftInPot:
 		return fold_tracker
 
 
-x = PlayersLeftInPot()
-print(f"fold_tracker is {x.detect_if_cards_in_hand(2)}")
+# x = PlayersLeftInPot()
+# print(f"fold_tracker is {x.detect_if_cards_in_hand(2)}")

@@ -67,5 +67,5 @@ class IsItMyTurnToAct:
 
 
 
-# mtta = IsItMyTurnToAct()
-# print(mtta.is_it_my_turn_to_act())
+mtta = IsItMyTurnToAct()
+print(mtta.is_it_my_turn_to_act())

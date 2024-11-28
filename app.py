@@ -172,7 +172,7 @@ def go_to_the_right_street(action, street_we_are_on, extra_information,
 
 def run_this_on_pre_flop_app_dot_py(does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play):
     RPF = RunPreFlop(my_position, num_list, suit_list, big_blind)
-    player_plaques = get_plaques()  # dictionary of player position to their color of plaque
+    player_plaques = get_plaques(my_position)  # dictionary of player position to their color of plaque
     has_it_been_three_bet = True if sum(colour=='orange' for colour in player_plaques.values()) >= 2 else False
     am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques)
     action_pre_flop, extra_information = RPF.pre_flop_action(does_my_hand_meet_5k_strat,
@@ -193,10 +193,10 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
                                     hand_ratings_board1_summary, hand_ratings_board2_summary):
 
     PSABM = PotSizeAndActionBehindMe(my_position)
-    pot_size = PSABM.pot_size()
+    pot_size = PSABM.pot_size(big_blind)
     total_pot_including_bets = PSABM.total_bet_amount_under_pot()
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
-    player_plaques = get_plaques()  # dictionary of player position to their color of plaque
+    player_plaques = get_plaques(my_position)  # dictionary of player position to their color of plaque
     guy_to_right_bet_size = pot_size if sum(colour == 'orange' for colour in player_plaques.values()) == 2 else 0
     has_it_been_three_bet = True if sum(colour == 'orange' for colour in player_plaques.values()) >= 2 else False
     am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques)
@@ -231,8 +231,8 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
                                     hand_ratings_turn1_summary, hand_ratings_turn2_summary):
 
     PSABM = PotSizeAndActionBehindMe(my_position)
-    pot_size = PSABM.pot_size()
-    player_plaques = get_plaques()  # dictionary of player position to their color of plaque
+    pot_size = PSABM.pot_size(big_blind)
+    player_plaques = get_plaques(my_position)  # dictionary of player position to their color of plaque
     guy_to_right_bet_size = pot_size if sum(colour == 'orange' for colour in player_plaques.values()) == 2 else 0
     has_it_been_three_bet = True if sum(colour == 'orange' for colour in player_plaques.values()) >= 2 else False
     am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques)
@@ -266,8 +266,8 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
                                      hand_ratings_river1_summary, hand_ratings_river2_summary):
 
     PSABM = PotSizeAndActionBehindMe(my_position)
-    pot_size = PSABM.pot_size()
-    player_plaques = get_plaques()  # dictionary of player position to their color of plaque
+    pot_size = PSABM.pot_size(big_blind)
+    player_plaques = get_plaques(my_position)  # dictionary of player position to their color of plaque
     guy_to_right_bet_size = pot_size if sum(colour == 'orange' for colour in player_plaques.values()) == 2 else 0
     has_it_been_three_bet = True if sum(colour == 'orange' for colour in player_plaques.values()) >= 2 else False
     am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques)

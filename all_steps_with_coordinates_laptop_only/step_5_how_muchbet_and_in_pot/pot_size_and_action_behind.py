@@ -22,7 +22,7 @@ class PotSizeAndActionBehindMe:
 		# self.total_bet_amount_under_pot_f = self.total_bet_amount_under_pot()
 
 	@staticmethod
-	def pot_size(pre_flop=False):
+	def pot_size(big_blind, pre_flop=False):
 		"""
 		This function simply returns the size of the pot; post flop it takes a ss of the pot.
 		Pre_flop it will simply sum the action_so_far dictionary values.
@@ -51,7 +51,7 @@ class PotSizeAndActionBehindMe:
 					final_pot_size += char
 			try:
 				final_pot_size = float(final_pot_size)
-				if final_pot_size >= 10:
+				if final_pot_size >= big_blind * 18:
 					print('###############BIG POT ALERT!!###################')
 				return final_pot_size
 			except:
@@ -82,6 +82,4 @@ class PotSizeAndActionBehindMe:
 
 # x = PotSizeAndActionBehindMe(1)
 # print(f'total bet amount under the pot is: {x.total_bet_amount_under_pot()}')
-
-# print(f'amount on my button is:{x.scan_call_button_to_determine_guy_to_right_bet_size(6)}')
-# print(f'the pot size is: {x.pot_size()}')
+# print(f'the pot size is: {x.pot_size(0.6)}')
