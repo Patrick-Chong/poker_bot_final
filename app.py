@@ -203,6 +203,7 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
     pot_size = PSABM.pot_size(big_blind)
     total_pot_including_bets = PSABM.total_bet_amount_under_pot()
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
+    no_players_in_pot = sum(not val for val in fold_tracker.values())
     player_plaques = get_plaques(my_position)  # dictionary of player position to their color of plaque
     guy_to_right_bet_size = pot_size if sum(colour == 'orange' for colour in player_plaques.values()) == 2 else 0
     has_it_been_three_bet = True if sum(colour == 'orange' for colour in player_plaques.values()) >= 2 else False
@@ -245,6 +246,7 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
     am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques)
     total_pot_including_bets = PSABM.total_bet_amount_under_pot()
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
+    no_players_in_pot = sum(not val for val in fold_tracker.values())
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
     my_SPR, my_SPR_before_any_betting = my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size)
     no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position)
@@ -252,9 +254,9 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
     action_on_turn, check_raise_hand_condition = ATD.analyse_action_on_turn(my_hand_rating_made_on_turn1, my_hand_rating_made_on_turn2,
                                                               my_hand_rating_draw_on_turn1, my_hand_rating_draw_on_turn2,
                                                               hand_ratings_turn1_summary, hand_ratings_turn2_summary,
-                                                              extra_information, AMHOF, AMHOT, my_SPR,
+                                                              extra_information, AMHOF, AMHOT, my_SPR, my_SPR_before_any_betting,
                                                               no_players_to_act_ahead_of_me, guy_to_right_bet_size,
-                                                              has_it_been_three_bet)
+                                                              has_it_been_three_bet, no_players_in_pot)
 
     # Add check raise check here
     check_raise_conditions = are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,

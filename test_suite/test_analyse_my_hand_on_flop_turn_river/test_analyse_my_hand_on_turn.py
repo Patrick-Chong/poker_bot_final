@@ -1,28 +1,287 @@
 import pytest
 import mock
-from analyse_my_hand_on_flop_turn_river.fill_my_hand_on_turn import FillMyHandOnTurn, AnalyseTurnDecision
+from poker_bot_final.analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_turn import AnalyseTurnDecision
+
+stack_tracker = {1:500, 2:600, 3:100, 4:100, 5:300, 6:200}
+SPR_tracker = {1:5, 2:6, 3:1, 4:1, 5:3, 6:2}
+guy_to_right_bet_size = 100
+has_it_been_three_bet = False
+positions_of_players_to_act_ahead_of_me = []
+pot_size = 100
+my_position = 5
+num_list = [10, 7, 3, 3, 2, 2]
+suit_list = ['S', 'S', 'S', 'S', 'S', 'S']
+big_blind = 0.4
+turn1 = [[10, 'S'], [10, 'C'], [7, 'S'], [2, 'C']]
+turn2 = [[10, 'S'], [10, 'C'], [7, 'S'], [2, 'C']]
+AMHOF = mock.Mock()
+my_SPR = 3
+my_SPR_before_any_betting = 10
+no_players_to_act_ahead_of_me = 3
+AMHOT = mock.Mock()
+no_players_in_pot = 5
 
 
 class TestAnalyseTurnDecision:
-    @pytest.mark.parametrize('hand_rating_turn1,hand_rating_turn2,guy_to_right_bet_size,pos_players_ahead_of_me,expected_action', [
-        (7, 0, 0, [], 'BET'),  # 7 7 rating
-        (6.75, 6.75, 0, [], 'BET'),  # 6.75 5.5 rating
-        (6.5, 6, 0, [], 'BET'),  # 6.5 6 rating
-        (6.5, 5.5, 0, [], 'BET'),  # 6.5 >6 rating, no one has bet
-        (6.5, 5.5, 10, [], 'CALL'),  # 6.5 >6 rating, someone has bet
-        (5.5, 5.5, 0, [], 'CALL'),  # hand not strong enough, no one bet
-        (5.5, 5.5, 10, [], 'FOLD'),  # hand not strong enough, someone bet
+
+    @pytest.mark.parametrize('turned_top_set_nothing_completed_turn1,'
+                             'turned_top_set_nothing_completed_turn2,'
+                             'turned_nut_house_turn1,turned_nut_house_turn2,'
+                             'did_board_pair_on_turn1,did_board_pair_on_turn2,'
+                             'did_flush_completed_on_turn1,did_flush_completed_on_turn2,', [
+        # I have top set nothing complete on flop1 and flop2
+        (True, False, False, False, False, False, False, False),])
+    def test_analyse_action_on_turn(self, turned_top_set_nothing_completed_turn1, turned_top_set_nothing_completed_turn2,
+                                    turned_nut_house_turn1,turned_nut_house_turn2, did_board_pair_on_turn1,
+                                    did_board_pair_on_turn2, did_flush_completed_on_turn1,did_flush_completed_on_turn2):
+        """Test that
+        - turned_top_set_nothing_completed_on_a_turn,
+        - turned_nut_house_on_a_turn
+        - board_paired_on_turn
+        - flush_completed_on_turn_play
+        are called in the analyse_action_on_turn function."""
+        atd = AnalyseTurnDecision(guy_to_right_bet_size,pot_size,
+                                  my_position, num_list, suit_list, big_blind)
+        AMHOT.turned_top_set_nothing_completed_turn1 = turned_top_set_nothing_completed_turn1
+        AMHOT.turned_top_set_nothing_completed_turn2 = turned_top_set_nothing_completed_turn2
+        AMHOT.turned_nut_house_turn1 = turned_nut_house_turn1
+        AMHOT.turned_nut_house_turn2 = turned_nut_house_turn2
+        AMHOT.did_board_pair_on_turn1 = did_board_pair_on_turn1
+        AMHOT.did_board_pair_on_turn2 = did_board_pair_on_turn2
+        AMHOT.did_flush_completed_on_turn1 = did_flush_completed_on_turn1
+        AMHOT.did_flush_completed_on_turn2 = did_flush_completed_on_turn2
+
+        actual = atd.analyse_action_on_turn({}, {}, {}, {}, {}, {}, {},
+                                            AMHOF, AMHOT, my_SPR, my_SPR_before_any_betting, no_players_to_act_ahead_of_me,
+                                            guy_to_right_bet_size, has_it_been_three_bet, no_players_in_pot)
+        # NOT SURE HOW TO DO IT, come back; it's to do with mock
+        # if I figure this out do it for the flop as well because I skipped it.
+
+    @pytest.mark.parametrize('turned_top_set_nothing_completed_turn1,'
+                             'turned_top_set_nothing_completed_turn2,'
+                             'hit_anything_hand_ratings_turn1,hit_anything_hand_ratings_turn2,'
+                             'did_flush_completed_on_turn1,did_flush_completed_on_turn2,'
+                             'did_board_pair_on_turn1,did_board_pair_on_turn2,'
+                             'nothing_completed_turn1,nothing_completed_turn2,'
+                             'did_straight_complete_on_turn1,did_straight_complete_on_turn2,'
+                             'no_players_to_act_ahead_of_me,guy_to_right_bet_size,'
+                             'my_SPR,my_SPR_before_any_betting,no_players_in_pot,'
+                             'extra_information,expected', [
+        # I have top set nothing complete on flop1 and something rated on flop2
+        (True, False, False, True, False, False, False,False, False, False, False, False,
+         0, 4, 4, 10, 3, {}, ('BET', True)),
+        # I have top set nothing complete on flop2 and something rated on flop1
+        (False, True, True, False, False, False, False,False, False, False, False, False,
+         0, 4, 4, 10, 3, {}, ('BET', True)),
+
+        # SEMI- BLUFFING; top set turn1, turn2 flush or board pair
+        # I am last to act, no one bet, SPR > 10
+        (True, False, False, False, False, True, False,False, False, False, False, False,
+         0, 0, 4, 10, 3, {}, ('BET', False)),
+        # less than 3 players in pot, was checked on flop, no one before me bet, I am last or second last to act, SPR > 4
+        (True, False, False, False, False, True, False,False, False, False, False, False,
+         1, 0, 4, 10, 3, {'checked_on_flop': True}, ('BET', False)),
+        # For the above I didn't flip the flops and test other way, but no need I think in this case
+
+        # top set turn1 and nothing completed on turn2
+        # I am last to act and no one bet before me
+        (True, False, False, False, False, False, False,False, False, True, False, False,
+         0, 0, 4, 10, 3, {}, ('BET', False)),
+        # less than 3 players in pot, was checked on flop, no one before me bet, I am last or second last to act, SPR > 4
+        (True, False, False, False, False, False, False,False, False, True, False, False,
+         1, 0, 4, 10, 3, {'checked_on_flop': True}, ('BET', False)),
+
+        # top set one turn, straight completed on other
+        # I am last to act and no one bet
+        (True, False, False, False, False, False, False,False, False, False, False, True,
+         0, 0, 4, 10, 3, {}, ('BET', False)),
+        # less than 3 players in pot, was checked on flop, no one before me bet, I am last or second last to act, SPR > 4
+        (True, False, False, False, False, False, False,False, False, False, False, True,
+         1, 0, 4, 10, 3, {'checked_on_flop': True}, ('BET', False)),
     ])
-    @mock.patch('analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_turn.AnalyseMyHandOnTurn.combo_draw')
-    @mock.patch('analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_turn.AnalyseMyHandOnTurn.is_straight_completed_on_turn')
-    @mock.patch('analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_turn.AnalyseMyHandOnTurn.is_flush_completed_on_turn')
-    @mock.patch('analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_turn.AnalyseMyHandOnTurn.top_two_pair')
-    @mock.patch('analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_turn.AnalyseMyHandOnTurn.is_board_paired_on_turn')
-    def test_analyse_action_on_turn(self, mock_board_paired_on_turn, mock_top_two_pair,
-                                          mock_is_flush_completed_on_turn, mock_is_straight_completed_on_turn, mock_combo_draw, hand_rating_turn1,
-                                          hand_rating_turn2, guy_to_right_bet_size, pos_players_ahead_of_me, expected_action):
-        atd = AnalyseTurnDecision(stack_tracker, SPR_tracker, guy_to_right_bet_size,
-                                 positions_of_players_to_act_ahead_of_me, pot_size,
-                                 my_position, num_list, suit_list, big_blind)
-        actual = atd.analyse_action_on_turn(hand_rating_turn1, hand_rating_turn2, {}, AMHOT)
-        assert actual == expected_action
+    def test_turned_top_set_nothing_completed_on_a_turn(self, turned_top_set_nothing_completed_turn1, turned_top_set_nothing_completed_turn2,
+                                                        hit_anything_hand_ratings_turn1,hit_anything_hand_ratings_turn2,
+                                                        did_flush_completed_on_turn1,did_flush_completed_on_turn2,
+                                                        did_board_pair_on_turn1,did_board_pair_on_turn2,
+                                                        nothing_completed_turn1,nothing_completed_turn2,
+                                                        did_straight_complete_on_turn1,did_straight_complete_on_turn2,
+                                                        no_players_to_act_ahead_of_me,guy_to_right_bet_size,
+                                                        my_SPR,my_SPR_before_any_betting,no_players_in_pot, extra_information,
+                                                        expected):
+        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
+            atd = AnalyseTurnDecision(guy_to_right_bet_size,pot_size,
+                                      my_position, num_list, suit_list, big_blind)
+            AMHOT.turned_top_set_nothing_completed_turn1 = turned_top_set_nothing_completed_turn1
+            AMHOT.turned_top_set_nothing_completed_turn2 = turned_top_set_nothing_completed_turn2
+            AMHOT.did_flush_completed_on_turn1 = did_flush_completed_on_turn1
+            AMHOT.did_flush_completed_on_turn2 = did_flush_completed_on_turn2
+            AMHOT.did_board_pair_on_turn1 = did_board_pair_on_turn1
+            AMHOT.did_board_pair_on_turn2 = did_board_pair_on_turn2
+            AMHOT.nothing_completed_turn1 = nothing_completed_turn1
+            AMHOT.nothing_completed_turn2 = nothing_completed_turn2
+            AMHOT.did_straight_complete_on_turn1 = did_straight_complete_on_turn1
+            AMHOT.did_straight_complete_on_turn2 = did_straight_complete_on_turn2
+            AMHOT.no_players_to_act_ahead_of_me = no_players_to_act_ahead_of_me
+            AMHOT.guy_to_right_bet_size = guy_to_right_bet_size
+            AMHOT.my_SPR = my_SPR
+            AMHOT.my_SPR_before_any_betting = my_SPR_before_any_betting
+            AMHOT.no_players_in_pot = no_players_in_pot
+            actual = atd.turned_top_set_nothing_completed_on_a_turn(no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, {}, {},
+                                                                    {}, {}, {}, {}, hit_anything_hand_ratings_turn1,hit_anything_hand_ratings_turn2, AMHOT, my_SPR, my_SPR_before_any_betting, no_players_in_pot)
+            assert actual == expected
+
+    @pytest.mark.parametrize('turned_nut_house_turn1,turned_nut_house_turn2,'
+                             'hand_ratings_board1_summary,hand_ratings_board2_summary,'
+                             'did_flush_completed_on_turn1,did_flush_completed_on_turn2,'
+                             'did_board_pair_on_turn1,did_board_pair_on_turn2,'
+                             'did_straight_complete_on_turn1,did_straight_complete_on_turn2,'
+                             'nothing_completed_turn1,nothing_completed_turn2,'
+                             'no_players_to_act_ahead_of_me,'
+                             'guy_to_right_bet_size,'
+                             'my_SPR,my_SPR_before_any_betting,'
+                             'no_players_in_pot,'
+                             'extra_information,has_it_been_three_bet,'
+                             'expected', [
+        # top set turn1 and something strong rated turn2
+        (True, False, {}, {'strong_backup_hand':True}, False, False, False, False, False, False, False, False,
+         0, 4, 4, 10, 3, {}, False, ('BET', True)),
+        # top set turn1 and weak draw turn2, no one bet
+        (True, False, {}, {'weaker_draw':True}, False, False, False, False, False, False, False, False,
+         0, 0, 4, 10, 3, {}, False, ('BET', False)),
+        # top set turn1 and weak draw turn2, someone bet
+        (True, False, {}, {'weaker_draw':True}, False, False, False, False, False, False, False, False,
+         0, 4, 4, 10, 3, {}, False, ('CALL', False)),
+
+         # I have nut house turn1 and turn2 is completed (but I don't have anything, or would be rated above)
+         # no one bet before me
+        (True, False, {}, {}, False, False, False, False, False, False, False, True,
+         0, 0, 4, 10, 3, {}, False, ('BET', False)),
+        # Same as above, but has been bet
+        (True, False, {}, {}, False, False, False, False, False, False, False, True,
+         0, 3, 4, 10, 3, {}, False, ('CALL', False)),
+        # Same as above, but has been 3-bet
+        (True, False, {}, {}, False, False, False, False, False, False, False, True,
+         0, 0, 11, 10, 3, {}, True, ('FOLD', False)),
+
+        # I have nut house turn1 and turn2 board is paired or flush completed or straight completed
+        # I'm last to act, no one bet,
+        (True, False, {}, {}, True, False, False, False, False, False, False, True,
+         0, 0, 4, 10, 3, {}, False, ('BET', False)),
+        # Same as above, but someone bet
+        (True, False, {}, {}, True, False, False, False, False, False, False, True,
+         0, 4, 4, 10, 3, {}, False, ('CALL', False)),
+        # Same as above, was checked on flop
+        (True, False, {}, {}, True, False, False, False, False, False, False, True,
+         0, 0, 4, 10, 3, {'checked_on_flop':True}, False, ('BET', False)),
+        # Same as above, was I bet on flop
+        (True, False, {}, {}, True, False, False, False, False, False, False, True,
+         0, 0, 4, 10, 3, {'i_bet_on_flop':True}, False, ('BET', False)),
+        # Same as above, but it was 3-bet
+        (True, False, {}, {}, True, False, False, False, False, False, False, True,
+         0, 11, 4, 10, 3, {'i_bet_on_flop':True}, True, ('FOLD', False)),
+    ])
+    def test_turned_nut_house_on_a_turn(self, turned_nut_house_turn1, turned_nut_house_turn2,
+                                        hand_ratings_board1_summary,hand_ratings_board2_summary, did_flush_completed_on_turn1,did_flush_completed_on_turn2,
+                                        did_board_pair_on_turn1,did_board_pair_on_turn2, did_straight_complete_on_turn1,
+                                        did_straight_complete_on_turn2, nothing_completed_turn1, nothing_completed_turn2,
+                                        no_players_to_act_ahead_of_me, guy_to_right_bet_size, my_SPR, my_SPR_before_any_betting,
+                                        no_players_in_pot, extra_information, has_it_been_three_bet, expected):
+        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
+            atd = AnalyseTurnDecision(guy_to_right_bet_size,pot_size,
+                                      my_position, num_list, suit_list, big_blind)
+
+            AMHOT.turned_nut_house_turn1 = turned_nut_house_turn1
+            AMHOT.turned_nut_house_turn2 = turned_nut_house_turn2
+            AMHOT.did_flush_completed_on_turn1 = did_flush_completed_on_turn1
+            AMHOT.did_flush_completed_on_turn2 = did_flush_completed_on_turn2
+            AMHOT.did_board_pair_on_turn1 = did_board_pair_on_turn1
+            AMHOT.did_board_pair_on_turn2 = did_board_pair_on_turn2
+            AMHOT.nothing_completed_turn1 = nothing_completed_turn1
+            AMHOT.nothing_completed_turn2 = nothing_completed_turn2
+            AMHOT.did_straight_complete_on_turn1 = did_straight_complete_on_turn1
+            AMHOT.did_straight_complete_on_turn2 = did_straight_complete_on_turn2
+            AMHOT.no_players_to_act_ahead_of_me = no_players_to_act_ahead_of_me
+            AMHOT.guy_to_right_bet_size = guy_to_right_bet_size
+            AMHOT.my_SPR = my_SPR
+            AMHOT.my_SPR_before_any_betting = my_SPR_before_any_betting
+            AMHOT.no_players_in_pot = no_players_in_pot
+            actual = atd.turned_nut_house_on_a_turn(no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, {}, {},
+                                                    {}, {}, hand_ratings_board1_summary, hand_ratings_board2_summary,
+                                                    False,False, AMHOT, my_SPR, my_SPR_before_any_betting, no_players_in_pot,
+                                                    has_it_been_three_bet)
+            assert actual == expected
+
+    @pytest.mark.parametrize('turned_trips_turn1,turned_trips_turn2,'
+                             'turned_underhouse_turn1,turned_underhouse_turn2,'
+                             'turned_weak_house_turn1,turned_weak_house_turn2,'
+                             'hit_anything_hand_ratings_turn1,hit_anything_hand_ratings_turn2,'
+                             'nothing_completed_turn1,nothing_completed_turn2,'
+                             'hand_ratings_board1_summary,hand_ratings_board2_summary,'
+                             'no_players_to_act_ahead_of_me,'
+                             'guy_to_right_bet_size,'
+                             'my_SPR,my_SPR_before_any_betting,'
+                             'no_players_in_pot,'
+                             'extra_information,has_it_been_three_bet,'
+                             'expected', [
+        # I am last to act
+
+        # Was checked on flop or I bet on flop and others called, no one bet ahead of me on turn
+        # I turned trips turn1 and nothing completed turn2
+        (True, False, False, False, False, False, False, False, False, True, {}, {},
+         0, 0, 4, 10, 3, {'checked_on_flop':True}, False, ('BET', False)),
+        # Exact same as above but different combi
+        (False, False, False, False, False, True, False, False, True, False, {}, {},
+         0, 0, 4, 10, 3, {'checked_on_flop':True}, False, ('BET', False)),
+        # Same as above but someone bet - note my BIG comment in the code, this is weakest spot I can be in
+        # in paired baords, I either want to be the aggressor or I want to actually have the nuts/dominating hand
+        # which is NOT what I have in this function.
+        # my_SPR_before_any_betting <= 1
+        (True, False, False, False, False, False, False, False, False, True, {}, {'strong_backup_hand': True},
+         0, 3, 4, 0.5, 3, {'checked_on_flop':True}, False, ('CALL', False)),
+        # Same as above, has_it_been_three_bet = True
+        (True, False, False, False, False, False, False, False, False, True, {}, {'strong_backup_hand': True},
+         0, 3, 4, 2, 3, {'checked_on_flop':True}, True, ('FOLD', False)),
+        # Same as above, but it has just been bet
+        (True, False, False, False, False, False, False, False, False, True, {}, {'strong_backup_hand': True},
+         0, 3, 4, 2, 3, {'checked_on_flop':True}, False, ('CALL', False)),
+
+        # I am not last to act
+
+    ])
+    def test_board_paired_on_turn(self, turned_trips_turn1,turned_trips_turn2,
+                             turned_underhouse_turn1,turned_underhouse_turn2,
+                             turned_weak_house_turn1,turned_weak_house_turn2,
+                             hit_anything_hand_ratings_turn1,hit_anything_hand_ratings_turn2,
+                             nothing_completed_turn1,nothing_completed_turn2,
+                             no_players_to_act_ahead_of_me,
+                             guy_to_right_bet_size,
+                             my_SPR,my_SPR_before_any_betting,
+                             hand_ratings_board1_summary,hand_ratings_board2_summary,
+                             no_players_in_pot,
+                             extra_information,has_it_been_three_bet,
+                             expected):
+        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
+            atd = AnalyseTurnDecision(guy_to_right_bet_size,pot_size,
+                                      my_position, num_list, suit_list, big_blind)
+
+            AMHOT.turned_trips_turn1 = turned_trips_turn1
+            AMHOT.turned_trips_turn2 = turned_trips_turn2
+            AMHOT.turned_underhouse_turn1 = turned_underhouse_turn1
+            AMHOT.turned_underhouse_turn2 = turned_underhouse_turn2
+            AMHOT.turned_weak_house_turn1 = turned_weak_house_turn1
+            AMHOT.turned_weak_house_turn2 = turned_weak_house_turn2
+            AMHOT.hit_anything_hand_ratings_turn1 = hit_anything_hand_ratings_turn1
+            AMHOT.hit_anything_hand_ratings_turn2 = hit_anything_hand_ratings_turn2
+            AMHOT.nothing_completed_turn1 = nothing_completed_turn1
+            AMHOT.nothing_completed_turn2 = nothing_completed_turn2
+            AMHOT.no_players_to_act_ahead_of_me = no_players_to_act_ahead_of_me
+            AMHOT.guy_to_right_bet_size = guy_to_right_bet_size
+            AMHOT.my_SPR = my_SPR
+            AMHOT.my_SPR_before_any_betting = my_SPR_before_any_betting
+            AMHOT.no_players_in_pot = no_players_in_pot
+            actual = atd.board_paired_on_turn(no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size,
+                                              {}, {}, {}, {}, hand_ratings_board1_summary,hand_ratings_board2_summary,
+                                              hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOT, my_SPR,
+                                              my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet)
+            assert actual == expected
+

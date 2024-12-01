@@ -354,8 +354,6 @@ class TestAnalyseFlopDecision:
                                            has_it_been_three_bet)
             assert actual == expected
 
-
-
     @pytest.mark.parametrize(
         'my_hand_rating_made_on_flop1,my_hand_rating_made_on_flop2,'
         'guy_to_right_bet_size,expected_res', [
