@@ -256,7 +256,7 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
                                                               hand_ratings_turn1_summary, hand_ratings_turn2_summary,
                                                               extra_information, AMHOF, AMHOT, my_SPR, my_SPR_before_any_betting,
                                                               no_players_to_act_ahead_of_me, guy_to_right_bet_size,
-                                                              has_it_been_three_bet, no_players_in_pot)
+                                                              has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor)
 
     # Add check raise check here
     check_raise_conditions = are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
@@ -282,6 +282,7 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
     has_it_been_three_bet = True if sum(colour == 'orange' for colour in player_plaques.values()) >= 2 else False
     am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques)
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
+    no_players_in_pot = sum(not val for val in fold_tracker.values())
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
     my_SPR, my_SPR_before_any_betting = my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size)
     no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position)
@@ -294,7 +295,8 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
                                                         AMHOF, AMHOT, AMHOR,
                                                         no_players_to_act_ahead_of_me,
                                                         my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
-                                                        hand_ratings_river1_summary, hand_ratings_river2_summary)
+                                                        hand_ratings_river1_summary, hand_ratings_river2_summary,
+                                                        has_it_been_three_bet, no_players_in_pot)
 
     # Add check raise check here
     check_raise_conditions = are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,

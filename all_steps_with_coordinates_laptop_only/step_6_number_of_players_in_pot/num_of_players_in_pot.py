@@ -16,20 +16,6 @@ logger = logging.getLogger('something1')
 
 class PlayersLeftInPot:
 
-	def have_I_folded(self, image_path):
-		im = Image.open(image_path)
-		new_im = im.resize((60, 60))
-		current_str = pytesseract.image_to_string(new_im, config='--psm 6')
-		current_str = current_str[:4]
-		
-		fold_letters = ('F', 'o', 'l', 'd')
-		fold_count = 0 
-		for char in current_str: 
-			if char in fold_letters: 
-				fold_count += 1
-
-		return fold_count >= 2
-
 	def calcdiff(self, im1_path, im2_path):
 		"""
 		Difference in image of cards vs. no cards.
@@ -81,7 +67,7 @@ class PlayersLeftInPot:
 		# image6.show()
 
 		# Add my position
-		fold_tracker[my_position] = self.have_I_folded(image1_path)
+		fold_tracker[my_position] = True
 		images = [image2_path, image3_path, image4_path, image5_path, image6_path]
 		pointer = my_position + 1
 		pointer %= 7

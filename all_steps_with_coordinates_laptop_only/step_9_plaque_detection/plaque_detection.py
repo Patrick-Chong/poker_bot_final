@@ -77,6 +77,7 @@ def get_plaques(my_position):
     # top of screen + 2
     pyautogui.screenshot(f"{sys.path[0]}/photo_dump/plaque6.png", region=(1125, 910, 76, 21))
     plaque6_path = f"{sys.path[0]}/photo_dump/plaque6.png"
+    return
 
     # plaque1.show() my plaque
     # plaque2.show()  # done
@@ -113,5 +114,5 @@ def get_plaques(my_position):
 
 # Note that when running this script in isolation the below will set every stack that cannot be detected (i.e. an empty seat) it will set it to
 # the value of an existing stack that is in the hand.
-# player_plaques = get_plaques(6)
+player_plaques = get_plaques(6)
 # print(detect_colour_of_my_button(player_plaques))

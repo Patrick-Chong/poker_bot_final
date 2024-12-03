@@ -64,7 +64,6 @@ class PotSizeAndActionBehindMe:
 		This function will scan the number below the pot number, and return it.
 		(LEFT, UPPER, RIGHT, LOWER)
 		"""
-
 		total_bet_amount_under_pot_ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pot_size.png", region=(
 			880, 653, 64, 24))
 		# total_bet_amount_under_pot_ss.show()
