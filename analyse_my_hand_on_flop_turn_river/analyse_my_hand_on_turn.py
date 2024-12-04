@@ -352,11 +352,10 @@ class AnalyseTurnDecision:
         """
         if hand_ratings_turn1_summary.get('absolute_nuts') or hand_ratings_turn2_summary.get('absolute_nuts'):
             return 'BET', True
-
+        # breakpoint()
         # helper, if I hit anything in hand_ratings_board1 or hand_ratings_board2
         hit_anything_hand_ratings_turn1 = True if any([hand for hand in (hand_ratings_turn1_summary[level] for level in hand_ratings_turn1_summary)]) else False
         hit_anything_hand_ratings_turn2 = True if any([hand for hand in (hand_ratings_turn2_summary[level] for level in hand_ratings_turn2_summary)]) else False
-
         # Treat top set nothing complete separately
         if AMHOT.turned_top_set_nothing_completed_turn1 or AMHOT.turned_top_set_nothing_completed_turn2:
             return self.turned_top_set_nothing_completed_on_a_turn(no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, hand_rating_on_turn1_made, hand_rating_on_turn2_made,
@@ -391,18 +390,20 @@ class AnalyseTurnDecision:
         straight_completed_on_flop1 = True if AMHOF.is_straight_completed_on_flop1 else False
         straight_completed_on_flop2 = True if AMHOF.is_straight_completed_on_flop2 else False
 
+
         # OPPONENT WAS AGGRESSOR ON FLOP
         if extra_information.get('opp_bet_on_flop'):
             # SPLIT OUT INTO <= 3 players vs. the rest (full-ring)
 
-            # I am OOP
-            if (hand_ratings_turn1_summary.get('shared_nuts') and any([hand_ratings_turn2_summary.get('strong_backup_hand'),
-                                                                       hand_ratings_turn2_summary.get('made_hand_but_pot_dominated'),
-                                                                       hand_ratings_turn2_summary.get('stronger_draw')])) or \
-                (hand_ratings_turn2_summary.get('shared_nuts') and any([hand_ratings_turn1_summary.get('strong_backup_hand'),
-                                                                        hand_ratings_turn1_summary.get('made_hand_but_pot_dominated'),
-                                                                        hand_ratings_turn1_summary.get('stronger_draw')])):
-
+            # shared nuts (nut straight) MADE ON TURN, and not made on flop
+            if ((hand_ratings_turn1_summary.get('shared_nuts') and not straight_completed_on_flop1) and
+                any([hand_ratings_turn2_summary.get('strong_backup_hand'),
+                     hand_ratings_turn2_summary.get('made_hand_but_pot_dominated'),
+                     hand_ratings_turn2_summary.get('stronger_draw')])) or \
+                ((hand_ratings_turn2_summary.get('shared_nuts') and not straight_completed_on_flop2) and
+                any([hand_ratings_turn1_summary.get('strong_backup_hand'),
+                     hand_ratings_turn1_summary.get('made_hand_but_pot_dominated'),
+                     hand_ratings_turn1_summary.get('stronger_draw')])):
                 # <= 3 players
                 if no_players_in_pot <= 3:
                     # I am in position to aggressor
@@ -421,6 +422,10 @@ class AnalyseTurnDecision:
                                 return 'BET', True
                             if not straight_completed_on_flop2 and hand_ratings_turn2_summary.get('shared_nuts'):
                                 return 'BET', True
+                        else:
+                            # Check raising, or will check-raise in the call/raise/bet function in app.py handle it?
+                            if not straight_completed_on_flop1 and hand_ratings_turn1_summary.get('shared_nuts'):
+                                return 'BET', True
                 # full ring play - be tighter
                 else:
                     if am_i_in_position_to_bettor:
@@ -435,155 +440,301 @@ class AnalyseTurnDecision:
                             # I still think get in, as my hand is strong
                             return 'BET', False
 
-            # I am IP
-            # <= 3 players
-            if no_players_in_pot <= 3:
-                if guy_to_right_bet_size:
-                    # Scenario here is someone bet on flop, and someone bet on turn, could be same guy or someone else,
-                    # need to collect this info someone because it definitely makes a difference.
-                    if hand_ratings_turn1_summary.get('shared_nuts') and hand_ratings_turn2_summary.get('weaker_draw'):
-                        if has_it_been_three_bet:
-                            return 'FOLD', False
-                        else:
-                            return 'CALL', False
-                    if (hand_ratings_turn1_summary.get('strong_backup_hand') and hand_ratings_turn2_summary.get('stronger_draw')) or \
-                        (hand_ratings_turn2_summary.get('strong_backup_hand') and hand_ratings_turn1_summary.get('stronger_draw')) or \
-                        (hand_ratings_turn1_summary.get('stronger_draw') and hand_ratings_turn2_summary.get('stronger_draw')):
-                        if has_it_been_three_bet:
-                            return 'FOLD', False
-                        if my_SPR_before_any_betting >= 3:
-                            # FOLD DRAWS?
-                            return 'CALL', False
-                # If checked to me on turn, after opp was aggressor on flop
-                else:
-                    if hand_ratings_turn1_summary.get('shared_nuts') and any([hand_ratings_turn2_summary.get('stronger_draw'),
-                                                                              hand_ratings_turn2_summary.get('made_hand_but_pot_dominated')]):
-                        return 'BET', False
-                    if (hand_ratings_turn1_summary.get('shared_nuts') and hand_ratings_turn2_summary.get('weaker_draw')) or \
-                        (hand_ratings_turn1_summary.get('strong_backup_hand') and hand_ratings_turn2_summary.get('stronger_draw')) or \
-                        (hand_ratings_turn1_summary.get('stronger_draw') and hand_ratings_turn2_summary.get('stronger_draw')):
-                        if has_it_been_three_bet:
-                            return 'FOLD', False
-                        if my_SPR_before_any_betting >= 3:
-                            if no_players_to_act_ahead_of_me == 0:
-                                return 'BET', False
+            # similar nut straight MADE ON TURN with weaker draw, I write it out separately to the above
+            # since it's not as strong and I would play it differently.
+            if (hand_ratings_turn1_summary.get('shared_nuts') and not straight_completed_on_flop1 and hand_ratings_turn2_summary.get('weaker_draw')) or \
+                    (hand_ratings_turn2_summary.get('shared_nuts') and not straight_completed_on_flop2 and hand_ratings_turn1_summary.get('weaker_draw')):
 
-            # for FULL RING, keep it simple
-            # If straight completed on turn and I have nut straight;
-            # if I have something strong made on other hand, then check raise / bet and get it in
-            # if something weaker on other hand, check/call a bet and fold to three-bet
-            else:
-                if hand_ratings_turn1_summary.get('shared_nuts') and not straight_completed_on_flop1:
-                    if hand_ratings_turn2_summary.get('made_hand_but_pot_dominated') or hand_ratings_turn2_summary.get('strong_backup_hand'):
-                        return 'BET', True
-                    if hand_ratings_turn2_summary.get('stronger_draw'):
-                        if guy_to_right_bet_size:
-                            return 'CALL', False
-                        else:
+                # below I would play it the same for full-ring vs 3 players except for the spot where I differentiate
+                if am_i_in_position_to_bettor:
+                    if not guy_to_right_bet_size:
+                        if no_players_in_pot <= 3:
                             return 'BET', False
-                    if hand_ratings_turn2_summary.get('weaker_draw'):
-                        if has_it_been_three_bet:
-                            if my_SPR_before_any_betting > 3:
-                                return 'FOLD', False
-                        if guy_to_right_bet_size:
-                            return 'CALL', False
                         else:
                             if no_players_to_act_ahead_of_me == 0:
                                 return 'BET', False
-                # Same as above but switch turns around
-                if hand_ratings_turn2_summary.get('shared_nuts') and not straight_completed_on_flop2:
-                    if hand_ratings_turn1_summary.get('made_hand_but_pot_dominated') or hand_ratings_turn1_summary.get('strong_backup_hand'):
-                        return 'BET', True
-                    if hand_ratings_turn1_summary.get('stronger_draw'):
-                        if guy_to_right_bet_size:
-                            return 'CALL', False
-                        else:
-                            return 'BET', False
-                    if hand_ratings_turn1_summary.get('weaker_draw'):
-                        if has_it_been_three_bet:
-                            if my_SPR_before_any_betting > 3:
-                                return 'FOLD', False
-                        if guy_to_right_bet_size:
-                            return 'CALL', False
-                        else:
-                            if no_players_to_act_ahead_of_me == 0:
-                                return 'BET', False
-
-                # If nut straight was made on the flop and I have nut straight on turn still, then only
-                # continue and get it in with something strong, if something weak on other hand fold it, unless I am in position
-                # and it has not been 3-bet
-                if no_players_to_act_ahead_of_me == 0:
-                    if hand_ratings_turn1_summary.get('shared_nuts') and straight_completed_on_flop1:
-                        if hand_ratings_turn2_summary.get('made_hand_but_pot_dominated') or hand_ratings_turn2_summary.get('strong_backup_hand'):
-                            if guy_to_right_bet_size:
+                            else:
+                                return 'CALL', False
+                    else:
+                        # straight made and opp bet on flop and turn, see what happens on river
+                        if not has_it_been_three_bet:
+                            if no_players_in_pot <= 3:
+                                # likely I am beat, but since in position call and see what happens, and since 3-handed play
                                 return 'CALL', False
                             else:
-                                return 'BET', False
+                                return 'FOLD', False
+                        else:
+                            # not sure yet, but I think fold if it's been 3-bet at leat one of them will have nut straight
+                            return 'FOLD', False
                 else:
-                    # OOP never bet into opp only every check raise in all cases.
-                    if hand_ratings_turn1_summary.get('shared_nuts') and straight_completed_on_flop1:
-                        if hand_ratings_turn2_summary.get('made_hand_but_pot_dominated') or hand_ratings_turn2_summary.get('strong_backup_hand'):
+                    if no_players_in_pot <= 3:
+                        return 'BET', True
+                    else:
+                        if no_players_to_act_ahead_of_me == 0:
+                            if not guy_to_right_bet_size:
+                                return 'BET', False
+                        return 'CALL', False
+
+            # shared nuts (nut straight) MADE ON FLOP, and still have nut straight on the turn
+            # I have considered 3 players vs. full-ring I would play mostly the same except where I've specified.
+            if hand_ratings_turn1_summary.get('shared_nuts') and straight_completed_on_flop1:
+                if (hand_ratings_turn2_summary.get('made_hand_but_pot_dominated') or
+                        hand_ratings_turn2_summary.get('strong_backup_hand')):
+                    if am_i_in_position_to_bettor:
+                        if not guy_to_right_bet_size:  # means opp bet on flop but checked on turn when straight go there
+                            return 'BET', True
+                        else:
                             if has_it_been_three_bet:
-                                if my_SPR_before_any_betting <= 3:
-                                    return 'CALL', False
-                                else:
-                                    return 'FOLD'
-                            if guy_to_right_bet_size:
+                                # come back, not sure what to do, 3-bet/get it in? both hands are quite strong
                                 return 'CALL', False
+                            else:
+                                return 'BET', False  # raising here my hand is strong, nut straight with something strong made
+                    else:
+                        # Plan to check raise
+                        return 'BET', True
+                if hand_ratings_turn2_summary.get('stronger_draw'):
+                    if no_players_to_act_ahead_of_me == 0:
+                        if not guy_to_right_bet_size:
+                            return 'BET', False
+                        if has_it_been_three_bet:  # could get it in but since one hand is still draw see what river brings
+                            return 'CALL', False
+                    else:
+                        if not guy_to_right_bet_size:
+                            if am_i_in_position_to_bettor:
+                                return 'BET', False  # charge opp if he is drawing to house
+                            else:
+                                return 'CALL', False  # take a free card, since I am OOP and one hand is still draw and to disguise my nut straight
+                        else:
+                            # I would call with 3 players or full-ring, even if 3-bet
+                            return 'CALL', False
+
+                if hand_ratings_turn2_summary.get('weaker_draw'):
+                    if has_it_been_three_bet:
+                        if my_SPR_before_any_betting > 1.5:
+                            return 'FOLD', False
+                    if guy_to_right_bet_size:
+                        return 'CALL', False
+                    else:
+                        if no_players_to_act_ahead_of_me == 0:  # take free card? instead of betting?
+                            if (hand_ratings_turn1_summary.get('shared_nuts') and hand_ratings_turn2_summary.get('weaker_draw')) or \
+                                    (hand_ratings_turn2_summary.get('shared_nuts') and hand_ratings_turn1_summary.get('weaker_draw')):
+                                if am_i_in_position_to_bettor:
+                                    return 'BET', False
+                                else:
+                                    return 'CALL', True  # check raise, likely opp doesn't have the nut straight as he bet on flop
+                                    # but my backup hand is weak, I think check for deception, then can get more value
+                                    # on flop as opp doesn't expect us to have nuts if it remains nuts on river           return 'BET', False
+            # Same as above but switch turns around
+            if hand_ratings_turn2_summary.get('shared_nuts') and straight_completed_on_flop2:
+                if (hand_ratings_turn1_summary.get('made_hand_but_pot_dominated') or
+                        hand_ratings_turn1_summary.get('strong_backup_hand')):
+                    if am_i_in_position_to_bettor:
+                        if not guy_to_right_bet_size:
+                            return 'BET', True
+                        else:
+                            if has_it_been_three_bet:
+                                # come back, not sure what to do, get it in?
+                                return 'CALL', False
+                            else:
+                                return 'CALL', False
+                    else:
+                        # Plan to check raise
+                        return 'BET', True
+                if hand_ratings_turn1_summary.get('stronger_draw'):
+                    if guy_to_right_bet_size:
+                        return 'CALL', False
+                    else:
+                        if no_players_to_act_ahead_of_me == 0:
+                            return 'BET', False
+                        else:
+                            # I think better take a free card then bet
+                            return 'CALL', False
+
+                if hand_ratings_turn1_summary.get('weaker_draw'):
+                    if has_it_been_three_bet:
+                        if my_SPR_before_any_betting > 1.5:
+                            return 'FOLD', False
+                    if guy_to_right_bet_size:
+                        return 'CALL', False
+                    else:
+                        if no_players_to_act_ahead_of_me == 0:
+                            return 'BET', False
+
+            # strong but not nutted made hand + strong draw
+            # TO DO: Again, I need to see if I am in position of person betting, if not I may strongly consider folding, but
+            # just call for now as long as it has not been 3-bet.
+            if (hand_ratings_turn1_summary.get('strong_backup_hand') and hand_ratings_turn2_summary.get('stronger_draw')) or \
+                    (hand_ratings_turn2_summary.get('strong_backup_hand') and hand_ratings_turn1_summary.get('stronger_draw')) or \
+                    (hand_ratings_turn1_summary.get('stronger_draw') and hand_ratings_turn2_summary.get('stronger_draw')):
+
+                # I am IP, <= 3 players
+                if no_players_in_pot <= 3:
+                    if guy_to_right_bet_size:
+                        if has_it_been_three_bet:
+                            return 'FOLD', False
+                        if my_SPR_before_any_betting >= 4:
+                            # FOLD DRAWS? IF SO FOLD THIS, or split out the double draw and treat it separately, as one hand is made
+                            return 'CALL', False
+                    # If checked to me on turn, after opp was aggressor on flop, be careful
+                    # nothing completed so opp may be trapping with a monster
+                    else:
+                        # play it passively, my hands aren't made and could be dominated, opp could be trapping,
+                        # better to take a free card. And get to showdown.
+                        if am_i_in_position_to_bettor:
+                            return 'CALL', False
+                        else:
+                            return 'CALL', False
+
+                # FULL RING PLAY for the above
+                # Definitely want to play passively, since someone bet on flop, and nothing really completed
+                # hope is I get to showdown with what I have or hit the nuts with my stronger draw on the river
+                else:
+                    if guy_to_right_bet_size:
+                        if has_it_been_three_bet:
+                            # there are better spots
+                            return 'FOLD', False
+                        if my_SPR_before_any_betting >= 3:
+                            return 'CALL', False
+                    else:
+                        return 'CALL', False  # as per note above don't want to get loads in with this hand, play passively and see river card.
+
+
+            # SEMI-bluff where I have nut straight on one board that was made on the turn, but nothing on other;
+            # if 3-handed in any position I would call a bet fold to three bet. And bet if last to act in position.
+            # in full ring play if last to act and checked to me I would bet and fold to three-bet.
+            if hand_ratings_turn1_summary.get('shared_nuts') and not straight_completed_on_flop1:
+                if no_players_in_pot <= 3:
+                    if no_players_to_act_ahead_of_me <= 1:
+                        if not guy_to_right_bet_size:
+                            return 'BET', False
+                    if guy_to_right_bet_size:  # bluff catcher
+                        return 'CALL', False
+                # FULL RING PLAY
+                else:
+                    if no_players_to_act_ahead_of_me == 0:
+                        if not guy_to_right_bet_size:
+                            return 'BET', False
+
 
         # I WAS AGGRESSOR ON FLOP OR NO AGGRESSOR
         if extra_information.get('i_bet_on_flop') or extra_information.get('checked_on_flop'):
-            # I am IP
-            if no_players_to_act_ahead_of_me == 0:
-                if not self.guy_to_right_bet_size:
-                    if (hand_ratings_turn1_summary.get('shared_nuts') and hit_anything_hand_ratings_turn2) or \
-                            (hand_ratings_turn2_summary.get('shared_nuts') and hit_anything_hand_ratings_turn1):
-                        return 'BET', False
-                    if (hand_ratings_turn1_summary.get('strong_backup_hand') and hit_anything_hand_ratings_turn2) or \
-                            (hand_ratings_turn2_summary.get('strong_backup_hand') and hit_anything_hand_ratings_turn1):
-                        return 'BET', False
-                    if (hand_ratings_turn1_summary.get('made_hand_but_pot_dominated') and hit_anything_hand_ratings_turn2) or \
-                            (hand_ratings_turn2_summary.get('made_hand_but_pot_dominated') and hit_anything_hand_ratings_turn1):
-                        return 'BET', False
-                # if I'm facing a bet in position
-                else:
-                    if hand_ratings_turn1_summary.get('shared_nuts') and any([hand_ratings_turn2_summary.get('strong_backup_hand'),
-                                                                              hand_ratings_turn2_summary.get('made_hand_but_pot_dominated')]):
-                        return 'BET', False
-                    if has_it_been_three_bet:
-                        if my_SPR_before_any_betting >= 4:
-                            return 'FOLD', False
-                    if hand_ratings_turn1_summary.get('shared_nuts') and hand_ratings_turn2_summary.get('weaker_draw'):
-                        return 'CALL', False
-                    if hand_ratings_turn1_summary.get('stronger_draw') and hand_ratings_turn2_summary.get('stronger_draw'):
-                        return 'CALL', False
-                    if hand_ratings_turn1_summary.get('stronger_draw') and hand_ratings_turn2_summary.get('strong_backup_hand'):
-                        return 'CALL', False
 
-            # I am OOP
-            else:
-                if self.guy_to_right_bet_size:
-                    # this is the 'worst' spot; I am OOP and facing a bet and my hand is not strong enough to CR
-                    if hand_ratings_turn1_summary.get('stronger_draw') and hand_ratings_turn2_summary.get('stronger_draw'):
-                        if my_SPR_before_any_betting >= 4 and not has_it_been_three_bet:
-                            return 'CALL', False
-                        else:
-                            return 'FOLD', False
+            # shared nuts (nut straight) MADE ON TURN + strong made hand or strong draw
+            if ((hand_ratings_turn1_summary.get('shared_nuts') and not straight_completed_on_flop1) and
+                any([hand_ratings_turn2_summary.get('strong_backup_hand'),
+                     hand_ratings_turn2_summary.get('made_hand_but_pot_dominated'),
+                     hand_ratings_turn2_summary.get('stronger_draw')])) or \
+                    ((hand_ratings_turn2_summary.get('shared_nuts') and not straight_completed_on_flop2) and
+                     any([hand_ratings_turn1_summary.get('strong_backup_hand'),
+                          hand_ratings_turn1_summary.get('made_hand_but_pot_dominated'),
+                          hand_ratings_turn1_summary.get('stronger_draw')])):
+
+                if no_players_in_pot <= 3:
+                    return 'BET', True  # I think I would get it in whether someone bets or checks to me, my hand is strong enough.
+                                        # especially given the passiveness of opp on flop
+                # FULL ring play
                 else:
-                    if hand_ratings_turn1_summary.get('shared_nuts') and hit_anything_hand_ratings_turn2:
+                    # I have considered 3-bet below and I would play it the same a someone betting, since my hand is very strong.
+                    # or rather since my hand beats a lot of other hands.
+                    if no_players_to_act_ahead_of_me == 0:
+                        if not guy_to_right_bet_size:
+                            return 'BET', False
+                        else:
+                            return 'CALL', False  # hand too strong to fold I think
+                    else:
+                        if not guy_to_right_bet_size:
+                            return 'BET', False
+                        else:
+                            return 'CALL', False
+
+            # shared nuts (nut straight) MADE ON TURN + weak draw
+            if ((hand_ratings_turn1_summary.get('shared_nuts') and not straight_completed_on_flop1) and
+                hand_ratings_turn2_summary.get('weaker_draw')) or \
+                ((hand_ratings_turn2_summary.get('shared_nuts') and not straight_completed_on_flop2) and
+                 hand_ratings_turn1_summary.get('weaker_draw')):
+                if no_players_in_pot <= 3:
+                    if no_players_to_act_ahead_of_me <= 1:
                         return 'BET', False
-                    # APESTYLE: below I believe are '2' hands, remember only bet 1 and 3.
-                    # TO DO: LATER: if last person to act bets, worth a call with below hands, given the pasitivity
-                    # OR maybe add them - remember here I was aggressor on flop. HOWEVER keep in mind I am oop.
-                    # if hand_ratings_turn1_summary.get('strong_backup_hand') and hit_anything_hand_ratings_turn2:
-                    #     return 'BET', True
-                    # if hand_ratings_turn1_summary.get('stronger_draw') and hit_anything_hand_ratings_turn2:
-                    #     return 'BET', True
-                    # if hand_ratings_turn1_summary.get('made_hand_but_pot_dominated') and hit_anything_hand_ratings_turn2:
-                    #     return 'BET', True
+                    else:
+                        return 'CALL', False  # check for disguise given I am OOP
+
+                # FULL ring play
+                else:
+                    if no_players_to_act_ahead_of_me == 0:
+                        if not guy_to_right_bet_size:
+                            return 'BET', False
+                        else:
+                            if has_it_been_three_bet:
+                                return 'fold', False
+                            else:
+                                return 'CALL', False
+                    else:
+                        if not guy_to_right_bet_size:
+                            return 'CALL', False  # I am OOP, best to play passively given my other hand is weaker
+                        else:
+                            return 'CALL', False
+
+            # strong but not nutted made hand + strong draw
+            # TO DO: Again, I need to see if I am in position of person betting, if not I may strongly consider folding, but
+            # just call for now as long as it has not been 3-bet.
+            if (hand_ratings_turn1_summary.get('strong_backup_hand') and hand_ratings_turn2_summary.get('stronger_draw')) or \
+                (hand_ratings_turn2_summary.get('strong_backup_hand') and hand_ratings_turn1_summary.get('stronger_draw')):
+                if no_players_in_pot <= 3:
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+                    else:
+                        # FOLD to 3-bet? I'm not sure given the passiveness on the flop by opp
+                        return 'CALL', False
+                # full-ring play
+                else:
+                    if no_players_to_act_ahead_of_me == 0:
+                        if not guy_to_right_bet_size:
+                            return 'BET', False
+                        else:
+                            if has_it_been_three_bet:
+                                return 'FOLD', False  # likely someone has nuts
+                            else:
+                                return 'CALL', False
+                    else:
+                        # since my hand is not nutted but strong, play passively OOP
+                        if guy_to_right_bet_size:
+                            if not has_it_been_three_bet:
+                                return 'CALL', False
+                            else:
+                                return 'FOLD', False
+                        else:
+                            return 'CALL', False
+
+            if hand_ratings_turn1_summary.get('stronger_draw') and hand_ratings_turn2_summary.get('stronger_draw'):
+                if guy_to_right_bet_size:
+                    if has_it_been_three_bet:
+                        return 'FOLD', False
+                    else:
+                        return 'CALL', False
+                else:
+                    return 'CALL', False
+
+
+            # SEMI-bluff where I have nut straight on one board that was made on the turn, but nothing on other;
+            # if 3-handed in any position I would call a bet fold to three bet. And bet if last to act in position.
+            # in full ring play if last to act and checked to me I would bet and fold to three-bet.
+            if hand_ratings_turn1_summary.get('shared_nuts') and not straight_completed_on_flop1:
+                if no_players_in_pot <= 3:
+                    if no_players_to_act_ahead_of_me <= 1:
+                        if not guy_to_right_bet_size:
+                            return 'BET', False
+                    if guy_to_right_bet_size:  # bluff catcher
+                        return 'CALL', False
+                # FULL RING PLAY
+                else:
+                    if no_players_to_act_ahead_of_me == 0:
+                        if not guy_to_right_bet_size:
+                            return 'BET', False
+
+
 
         # From both_hands_turn...
-        if not self.guy_to_right_bet_size:
+        if not guy_to_right_bet_size:
             if no_players_to_act_ahead_of_me == 0 or (no_players_in_pot <= 3 and not guy_to_right_bet_size):
                 if AMHOT.AKQJ10_nut_straight_in_my_hand_turn1 or AMHOT.AKQJ10_nut_straight_in_my_hand_turn2:
                     # If I had something on other hand, it would be picked up somewhere else, here

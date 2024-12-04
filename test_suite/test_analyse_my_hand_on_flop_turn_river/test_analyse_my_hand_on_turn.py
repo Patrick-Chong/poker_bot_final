@@ -23,7 +23,7 @@ AMHOT = mock.Mock()
 no_players_in_pot = 5
 hit_anything_hand_ratings_turn1 = False
 hit_anything_hand_ratings_turn2 = False
-
+am_i_in_position_to_bettor = False
 
 class TestAnalyseTurnDecision:
 
@@ -378,36 +378,109 @@ class TestAnalyseTurnDecision:
             assert actual == expected
 
 
-    @pytest.mark.parametrize('did_flush_completed_on_turn1,did_flush_completed_on_turn2,'
+    @pytest.mark.parametrize('is_straight_completed_on_flop1,is_straight_completed_on_flop2,'
+                             'did_flush_completed_on_turn1,did_flush_completed_on_turn2,'
                              'hand_ratings_turn1_summary,hand_ratings_turn2_summary,'
                              'AKQJ10_nut_straight_in_my_hand_turn1,AKQJ10_nut_straight_in_my_hand_turn2,'
                              'no_players_to_act_ahead_of_me,'
                              'guy_to_right_bet_size,'
                              'my_SPR,my_SPR_before_any_betting,'
-                             'no_players_in_pot,'
+                             'no_players_in_pot,am_i_in_position_to_bettor,'
                              'extra_information,has_it_been_three_bet,'
                              'expected', [
         # I have absolute nuts on turn1
-        (False, False, {}, {'strong_backup_hand':True}, False, False, {'checked_on_flop':True},
-         0, 0, 4, 10, 3, False, ('BET', False)),
+        (False, False, False, False, {}, {'absolute_nuts':True}, False, False,
+         0, 0, 4, 10, 3, False, {}, False, ('BET', True)),
+        # # I have shared nuts on both turns
+        (False, False, False, False, {'shared_nuts': True}, {'shared_nuts': True}, False, False,
+         0, 0, 4, 10, 3, False, {}, False, ('BET', True)),
+        #
+        # # OPPONENT WAS AGGRESSOR ON FLOP, i.e. extra_information.get('opp_bet_on_flop')
+        # # <= 3 playrs in pot, I am in position to bettor, no one bet
+        (False, False, False, False, {'shared_nuts': True}, {'strong_backup_hand': True}, False, False,
+         0, 0, 4, 2, 3, True, {'opp_bet_on_flop': True}, False, ('BET', True)),
+        # Same as above but someone bet
+        (False, False, False, False, {'shared_nuts': True}, {'strong_backup_hand': True}, False, False,
+         0, 4, 4, 2, 3, True, {'opp_bet_on_flop': True}, False, ('CALL', False)),
 
-         # OPPONENT WAS AGGRESSOR ON FLOP
+        # kind of continuation from above, but I am not in position to bettor and I made
+        # nut straight on turn (no straight on flop) with something strong other turn, so check raising
+        # opponent is betting
+        (False, False, False, False, {'shared_nuts': True}, {'strong_backup_hand': True}, False, False,
+         0, 4, 4, 2, 3, False, {'opp_bet_on_flop': True}, False, ('BET', True)),
+
+        # full ring play
+        # I am in position to the person who bet on flop,
+        # Was checked to me on turn and I have nut straight(shared_nuts) with something decent
+        (False, False, False, False, {'shared_nuts': True}, {'strong_backup_hand': True}, False, False,
+         0, 0, 4, 2, 6, True, {'opp_bet_on_flop': True}, False, ('BET', False)),
+        # Exact same as above but someone bet, could be guy who bet on the flop or someone else
+        (False, False, False, False, {'shared_nuts': True}, {'strong_backup_hand': True}, False, False,
+         0, 4, 4, 2, 6, True, {'opp_bet_on_flop': True}, False, ('CALL', False)),
+        # Exact same as above but I am not in position to player who bet on flop
+        # opponent bet, raising as my hand is too strong to do anything else
+        (False, False, False, False, {'shared_nuts': True}, {'strong_backup_hand': True}, False, False,
+         0, 4, 4, 2, 6, False, {'opp_bet_on_flop': True}, False, ('BET', False)),
+
+        # <= 3 players
+        # I have shared nuts and weaker draw, and draws with made hands.
+        # someone has bet, but not 3-bet
+        (False, False, False, False, {'shared_nuts': True}, {'weaker_draw': True}, False, False,
+         0, 3, 4, 2, 3, True, {'opp_bet_on_flop': True}, False, ('CALL', False)),
+        # same as above but someone 3-bet
+        (False, False, False, False, {'shared_nuts': True}, {'weaker_draw': True}, False, False,
+         0, 3, 4, 2, 3, True, {'opp_bet_on_flop': True}, True, ('FOLD', False)),
+        # strong backup hand and stronger_draw, it has been 3-bet
+        (False, False, False, False, {'strong_backup_hand': True}, {'stronger_draw': True}, False, False,
+         0, 3, 4, 2, 3, True, {'opp_bet_on_flop': True}, True, ('FOLD', False)),
+        # Same as above but it has not been 3-bet and my_SPR_before_any_betting >= 4
+        (False, False, False, False, {'strong_backup_hand': True}, {'stronger_draw': True}, False, False,
+         0, 3, 6, 6, 3, True, {'opp_bet_on_flop': True}, False, ('CALL', False)),
+        # Exactly the same above but both hands stronger draw
+        (False, False, False, False, {'stronger_draw': True}, {'stronger_draw': True}, False, False,
+         0, 3, 6, 6, 3, True, {'opp_bet_on_flop': True}, False, ('CALL', False)),
+
+        # If checked to me on turn, after opp was aggressor on flop
+        # I am in position of bettor who bet on flop
+        (False, False, False, False, {'shared_nuts': True}, {'weaker_draw': True}, False, False,
+         0, 0, 6, 6, 3, True, {'opp_bet_on_flop': True}, False, ('BET', False)),
+        # Exact same as above but I am not in position
+        (False, False, False, False, {'shared_nuts': True}, {'weaker_draw': True}, False, False,
+         0, 0, 6, 6, 3, False, {'opp_bet_on_flop': True}, False, ('CALL', False)),
+        # Same position as above but different types of hands, in particular I don't
+        # have the nuts in one hand anymore
+        (False, False, False, False, {'strong_backup_hand': True}, {'stronger_draw': True}, False, False,
+         0, 0, 6, 6, 3, False, {'opp_bet_on_flop': True}, False, ('CALL', False)),
+
+
+
+
     ])
-    def test_analyse_action_on_turn(self, did_flush_completed_on_turn1,did_flush_completed_on_turn2,
-                                    hand_ratings_turn1_summary,hand_ratings_turn2_summary,
-                                    AKQJ10_nut_straight_in_my_hand_turn1,AKQJ10_nut_straight_in_my_hand_turn2,
-                                    no_players_to_act_ahead_of_me,
-                                    guy_to_right_bet_size,
-                                    my_SPR,my_SPR_before_any_betting,
-                                    no_players_in_pot,
-                                    extra_information,has_it_been_three_bet,
-                                    expected):
+    def test_analyse_action_on_turn_first_half(self, is_straight_completed_on_flop1,is_straight_completed_on_flop2,
+                                               did_flush_completed_on_turn1,did_flush_completed_on_turn2,
+                                               hand_ratings_turn1_summary,hand_ratings_turn2_summary,
+                                               AKQJ10_nut_straight_in_my_hand_turn1,AKQJ10_nut_straight_in_my_hand_turn2,
+                                               no_players_to_act_ahead_of_me,
+                                               guy_to_right_bet_size,
+                                               my_SPR,my_SPR_before_any_betting,
+                                               no_players_in_pot, am_i_in_position_to_bettor,
+                                               extra_information,has_it_been_three_bet,
+                                               expected):
         with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
             atd = AnalyseTurnDecision(guy_to_right_bet_size,pot_size,
                                       my_position, num_list, suit_list, big_blind)
 
-            AMHOT.did_flush_completed_on_turn1 = did_flush_completed_on_turn1
-            AMHOT.did_flush_completed_on_turn2 = did_flush_completed_on_turn2
+            AMHOT.turned_top_set_nothing_completed_turn1 = False
+            AMHOT.turned_top_set_nothing_completed_turn2 = False
+            AMHOT.turned_nut_house_turn1 = False
+            AMHOT.turned_nut_house_turn2 = False
+            AMHOT.did_board_pair_on_turn1 = False
+            AMHOT.did_board_pair_on_turn2 = False
+            AMHOT.did_flush_completed_on_turn1 = False
+            AMHOT.did_flush_completed_on_turn2 = False
+            AMHOF.is_straight_completed_on_flop1 = is_straight_completed_on_flop1
+            AMHOF.is_straight_completed_on_flop2 = is_straight_completed_on_flop2
+
             AMHOT.no_players_to_act_ahead_of_me = no_players_to_act_ahead_of_me
             AMHOT.guy_to_right_bet_size = guy_to_right_bet_size
             AMHOT.my_SPR = my_SPR
@@ -416,5 +489,58 @@ class TestAnalyseTurnDecision:
             actual = atd.analyse_action_on_turn({},{}, {},
                                                 {}, hand_ratings_turn1_summary, hand_ratings_turn2_summary, extra_information,
                                                 AMHOF, AMHOT, my_SPR, my_SPR_before_any_betting, no_players_to_act_ahead_of_me,
-                                                guy_to_right_bet_size, has_it_been_three_bet, no_players_in_pot)
+                                                guy_to_right_bet_size, has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor)
+            assert actual == expected
+
+    @pytest.mark.parametrize('is_straight_completed_on_flop1,is_straight_completed_on_flop2,'
+                             'did_flush_completed_on_turn1,did_flush_completed_on_turn2,'
+                             'hand_ratings_turn1_summary,hand_ratings_turn2_summary,'
+                             'AKQJ10_nut_straight_in_my_hand_turn1,AKQJ10_nut_straight_in_my_hand_turn2,'
+                             'no_players_to_act_ahead_of_me,'
+                             'guy_to_right_bet_size,'
+                             'my_SPR,my_SPR_before_any_betting,'
+                             'no_players_in_pot,am_i_in_position_to_bettor,'
+                             'extra_information,has_it_been_three_bet,'
+                             'expected', [
+         # still inside 'opp_bet_on_flop': True
+         # full ring play
+         # I have nut straight that was completed on flop + made hand pot dominated, I am in pos to bettor, and no one bet
+         (False, False, False, False, {'made_hand_but_pot_dominated': True}, {'shared_nuts': True}, False, False,
+          0, 0, 4, 10, 6, True, {'opp_bet_on_flop': True}, False, ('BET', True)),
+
+    ])
+    def test_analyse_action_on_turn_second_half_from_full_ring_play(self, is_straight_completed_on_flop1,is_straight_completed_on_flop2,
+                                                                   did_flush_completed_on_turn1,did_flush_completed_on_turn2,
+                                                                   hand_ratings_turn1_summary,hand_ratings_turn2_summary,
+                                                                   AKQJ10_nut_straight_in_my_hand_turn1,AKQJ10_nut_straight_in_my_hand_turn2,
+                                                                   no_players_to_act_ahead_of_me,
+                                                                   guy_to_right_bet_size,
+                                                                   my_SPR,my_SPR_before_any_betting,
+                                                                   no_players_in_pot, am_i_in_position_to_bettor,
+                                                                   extra_information,has_it_been_three_bet,
+                                                                   expected):
+        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
+            atd = AnalyseTurnDecision(guy_to_right_bet_size,pot_size,
+                                      my_position, num_list, suit_list, big_blind)
+
+            AMHOT.turned_top_set_nothing_completed_turn1 = False
+            AMHOT.turned_top_set_nothing_completed_turn2 = False
+            AMHOT.turned_nut_house_turn1 = False
+            AMHOT.turned_nut_house_turn2 = False
+            AMHOT.did_board_pair_on_turn1 = False
+            AMHOT.did_board_pair_on_turn2 = False
+            AMHOT.did_flush_completed_on_turn1 = False
+            AMHOT.did_flush_completed_on_turn2 = False
+            AMHOF.is_straight_completed_on_flop1 = is_straight_completed_on_flop1
+            AMHOF.is_straight_completed_on_flop2 = is_straight_completed_on_flop2
+
+            AMHOT.no_players_to_act_ahead_of_me = no_players_to_act_ahead_of_me
+            AMHOT.guy_to_right_bet_size = guy_to_right_bet_size
+            AMHOT.my_SPR = my_SPR
+            AMHOT.my_SPR_before_any_betting = my_SPR_before_any_betting
+            AMHOT.no_players_in_pot = no_players_in_pot
+            actual = atd.analyse_action_on_turn({},{}, {},
+                                                {}, hand_ratings_turn1_summary, hand_ratings_turn2_summary, extra_information,
+                                                AMHOF, AMHOT, my_SPR, my_SPR_before_any_betting, no_players_to_act_ahead_of_me,
+                                                guy_to_right_bet_size, has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor)
             assert actual == expected
