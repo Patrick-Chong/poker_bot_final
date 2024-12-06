@@ -394,20 +394,22 @@ class TestAnalyseTurnDecision:
         # # I have shared nuts on both turns
         (False, False, False, False, {'shared_nuts': True}, {'shared_nuts': True}, False, False,
          0, 0, 4, 10, 3, False, {}, False, ('BET', True)),
-        #
+
         # # OPPONENT WAS AGGRESSOR ON FLOP, i.e. extra_information.get('opp_bet_on_flop')
-        # # <= 3 playrs in pot, I am in position to bettor, no one bet
+        # shared nuts (nut straight) COMPLETED ON TURN with something strong to go with it
+        # # <= 3 players in pot, I am in position to bettor, no one bet
         (False, False, False, False, {'shared_nuts': True}, {'strong_backup_hand': True}, False, False,
          0, 0, 4, 2, 3, True, {'opp_bet_on_flop': True}, False, ('BET', True)),
         # Same as above but someone bet
         (False, False, False, False, {'shared_nuts': True}, {'strong_backup_hand': True}, False, False,
          0, 4, 4, 2, 3, True, {'opp_bet_on_flop': True}, False, ('CALL', False)),
 
-        # kind of continuation from above, but I am not in position to bettor and I made
-        # nut straight on turn (no straight on flop) with something strong other turn, so check raising
-        # opponent is betting
+        # kind of same as above, but I am not in position to bettor, someone bet
         (False, False, False, False, {'shared_nuts': True}, {'strong_backup_hand': True}, False, False,
          0, 4, 4, 2, 3, False, {'opp_bet_on_flop': True}, False, ('BET', True)),
+        # Same as above but no one bet
+        (False, False, False, False, {'shared_nuts': True}, {'strong_backup_hand': True}, False, False,
+         0, 0, 4, 2, 3, False, {'opp_bet_on_flop': True}, False, ('BET', True)),
 
         # full ring play
         # I am in position to the person who bet on flop,
@@ -422,50 +424,49 @@ class TestAnalyseTurnDecision:
         (False, False, False, False, {'shared_nuts': True}, {'strong_backup_hand': True}, False, False,
          0, 4, 4, 2, 6, False, {'opp_bet_on_flop': True}, False, ('BET', False)),
 
-        # <= 3 players
-        # I have shared nuts and weaker draw, and draws with made hands.
-        # someone has bet, but not 3-bet
+        # I have shared nuts (nut straight) MADE ON TURN with weaker draw
+        # I am in position to bettor, no one bet, <=3 players in pot
+        (False, False, False, False, {'shared_nuts': True}, {'weaker_draw': True}, False, False,
+         0, 0, 4, 2, 3, True, {'opp_bet_on_flop': True}, False, ('BET', False)),
+        # same as above but full ring, and I am last to act
+        (False, False, False, False, {'shared_nuts': True}, {'weaker_draw': True}, False, False,
+         0, 0, 4, 2, 6, True, {'opp_bet_on_flop': True}, False, ('BET', False)),
+        # Exact same as above but I am not last to act
+        (False, False, False, False, {'shared_nuts': True}, {'weaker_draw': True}, False, False,
+         2, 0, 4, 2, 6, True, {'opp_bet_on_flop': True}, False, ('BET', False)),
+        # Same as above but someone bet, but not 3-bet, <=3 players in pot
         (False, False, False, False, {'shared_nuts': True}, {'weaker_draw': True}, False, False,
          0, 3, 4, 2, 3, True, {'opp_bet_on_flop': True}, False, ('CALL', False)),
-        # same as above but someone 3-bet
+        # Same as above but full ring
+        (False, False, False, False, {'shared_nuts': True}, {'weaker_draw': True}, False, False,
+         0, 3, 4, 2, 5, True, {'opp_bet_on_flop': True}, False, ('FOLD', False)),
+        # Same as above but it was 3-bet
         (False, False, False, False, {'shared_nuts': True}, {'weaker_draw': True}, False, False,
          0, 3, 4, 2, 3, True, {'opp_bet_on_flop': True}, True, ('FOLD', False)),
-        # strong backup hand and stronger_draw, it has been 3-bet
-        (False, False, False, False, {'strong_backup_hand': True}, {'stronger_draw': True}, False, False,
-         0, 3, 4, 2, 3, True, {'opp_bet_on_flop': True}, True, ('FOLD', False)),
-        # Same as above but it has not been 3-bet and my_SPR_before_any_betting >= 4
-        (False, False, False, False, {'strong_backup_hand': True}, {'stronger_draw': True}, False, False,
-         0, 3, 6, 6, 3, True, {'opp_bet_on_flop': True}, False, ('CALL', False)),
-        # Exactly the same above but both hands stronger draw
-        (False, False, False, False, {'stronger_draw': True}, {'stronger_draw': True}, False, False,
-         0, 3, 6, 6, 3, True, {'opp_bet_on_flop': True}, False, ('CALL', False)),
 
-        # If checked to me on turn, after opp was aggressor on flop
-        # I am in position of bettor who bet on flop
+        # Same as above but I am NOT in position to bettor, no one bet, <=3 players in pot
         (False, False, False, False, {'shared_nuts': True}, {'weaker_draw': True}, False, False,
-         0, 0, 6, 6, 3, True, {'opp_bet_on_flop': True}, False, ('BET', False)),
-        # Exact same as above but I am not in position
+         0, 0, 4, 2, 3, False, {'opp_bet_on_flop': True}, False, ('CALL', False)),
+        # Same as above but someone bet
         (False, False, False, False, {'shared_nuts': True}, {'weaker_draw': True}, False, False,
-         0, 0, 6, 6, 3, False, {'opp_bet_on_flop': True}, False, ('CALL', False)),
-        # Same position as above but different types of hands, in particular I don't
-        # have the nuts in one hand anymore
-        (False, False, False, False, {'strong_backup_hand': True}, {'stronger_draw': True}, False, False,
-         0, 0, 6, 6, 3, False, {'opp_bet_on_flop': True}, False, ('CALL', False)),
-
-
-
-
+         0, 3, 4, 2, 3, False, {'opp_bet_on_flop': True}, False, ('CALL', False)),
+        # Same as above but full-ring, I am last to act and checked to me
+        (False, False, False, False, {'shared_nuts': True}, {'weaker_draw': True}, False, False,
+         0, 0, 4, 2, 3, False, {'opp_bet_on_flop': True}, False, ('BET', False)),
+        # Same as above but I am not last to act
+        (False, False, False, False, {'shared_nuts': True}, {'weaker_draw': True}, False, False,
+         3, 0, 4, 2, 3, False, {'opp_bet_on_flop': True}, False, ('CALL', False)),
     ])
-    def test_analyse_action_on_turn_first_half(self, is_straight_completed_on_flop1,is_straight_completed_on_flop2,
-                                               did_flush_completed_on_turn1,did_flush_completed_on_turn2,
-                                               hand_ratings_turn1_summary,hand_ratings_turn2_summary,
-                                               AKQJ10_nut_straight_in_my_hand_turn1,AKQJ10_nut_straight_in_my_hand_turn2,
-                                               no_players_to_act_ahead_of_me,
-                                               guy_to_right_bet_size,
-                                               my_SPR,my_SPR_before_any_betting,
-                                               no_players_in_pot, am_i_in_position_to_bettor,
-                                               extra_information,has_it_been_three_bet,
-                                               expected):
+    def test_analyse_action_on_turn_nut_straight_made_on_turn(self, is_straight_completed_on_flop1,is_straight_completed_on_flop2,
+                                                           did_flush_completed_on_turn1,did_flush_completed_on_turn2,
+                                                           hand_ratings_turn1_summary,hand_ratings_turn2_summary,
+                                                           AKQJ10_nut_straight_in_my_hand_turn1,AKQJ10_nut_straight_in_my_hand_turn2,
+                                                           no_players_to_act_ahead_of_me,
+                                                           guy_to_right_bet_size,
+                                                           my_SPR,my_SPR_before_any_betting,
+                                                           no_players_in_pot, am_i_in_position_to_bettor,
+                                                           extra_information,has_it_been_three_bet,
+                                                           expected):
         with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
             atd = AnalyseTurnDecision(guy_to_right_bet_size,pot_size,
                                       my_position, num_list, suit_list, big_blind)
@@ -502,23 +503,284 @@ class TestAnalyseTurnDecision:
                              'no_players_in_pot,am_i_in_position_to_bettor,'
                              'extra_information,has_it_been_three_bet,'
                              'expected', [
-         # still inside 'opp_bet_on_flop': True
-         # full ring play
-         # I have nut straight that was completed on flop + made hand pot dominated, I am in pos to bettor, and no one bet
-         (False, False, False, False, {'made_hand_but_pot_dominated': True}, {'shared_nuts': True}, False, False,
-          0, 0, 4, 10, 6, True, {'opp_bet_on_flop': True}, False, ('BET', True)),
+        # shared nuts (nut straight) MADE ON FLOP, and still have nut straight on the turn
+        # I have nut straight with something strong made
+        # I am in position to bettor, and no one bet
+        (True, False, False, False, {'shared_nuts': True}, {'strong_backup_hand': True}, False, False,
+         0, 0, 4, 2, 3, True, {'opp_bet_on_flop': True}, False, ('BET', True)),
+        # Same as above but someone bet, but not 3-bet
+        (True, False, False, False, {'shared_nuts': True}, {'strong_backup_hand': True}, False, False,
+         0, 4, 4, 2, 3, True, {'opp_bet_on_flop': True}, False, ('BET', False)),
+        # Same as above but someone bet, but it has been 3-bet
+        (True, False, False, False, {'shared_nuts': True}, {'strong_backup_hand': True}, False, False,
+         0, 4, 4, 2, 3, True, {'opp_bet_on_flop': True}, True, ('CALL', False)),
+        # Same as above but I am not in position to bettor
+        (True, False, False, False, {'shared_nuts': True}, {'strong_backup_hand': True}, False, False,
+         0, 4, 4, 2, 3, False, {'opp_bet_on_flop': True}, True, ('BET', True)),
+
+        # Same as above but I have stronger draw on other turn
+        # I am last to act and checked to me
+        (True, False, False, False, {'shared_nuts': True}, {'stronger_draw': True}, False, False,
+         0, 0, 4, 2, 3, True, {'opp_bet_on_flop': True}, False, ('BET', False)),
+        # I am last to act and 3-bet before me
+        (True, False, False, False, {'shared_nuts': True}, {'stronger_draw': True}, False, False,
+         0, 4, 4, 2, 3, True, {'opp_bet_on_flop': True}, True, ('CALL', False)),
+        # Same as above but I am not last to act
+        # no one bet, I am in position of bettor
+        (True, False, False, False, {'shared_nuts': True}, {'stronger_draw': True}, False, False,
+         3, 0, 4, 2, 3, True, {'opp_bet_on_flop': True}, False, ('BET', False)),
+        # same as above but I am not in position to bettor
+        (True, False, False, False, {'shared_nuts': True}, {'stronger_draw': True}, False, False,
+         3, 0, 4, 2, 3, False, {'opp_bet_on_flop': True}, False, ('CALL', False)),
+        # same as above but someone bet
+        (True, False, False, False, {'shared_nuts': True}, {'stronger_draw': True}, False, False,
+         3, 6, 4, 2, 3, False, {'opp_bet_on_flop': True}, False, ('CALL', False)),
+
+        # Same as above but I have weaker draw on other turn
+        # it has been 3-bet, and my_SPR_before_any_betting > 1.5
+        (True, False, False, False, {'shared_nuts': True}, {'weaker_draw': True}, False, False,
+         0, 11, 4, 10, 3, True, {'opp_bet_on_flop': True}, True, ('FOLD', False)),
+        # Same as above but my_SPR_before_any_betting < 1.5
+        (True, False, False, False, {'shared_nuts': True}, {'weaker_draw': True}, False, False,
+         0, 11, 4, 1, 3, True, {'opp_bet_on_flop': True}, True, ('CALL', False)),
+        # Same as above but it was bet rather than 3-bet
+        (True, False, False, False, {'shared_nuts': True}, {'weaker_draw': True}, False, False,
+         0, 3, 4, 1, 3, True, {'opp_bet_on_flop': True}, False, ('CALL', False)),
+        # Same as above but no one bet and I am last to act
+        (True, False, False, False, {'shared_nuts': True}, {'weaker_draw': True}, False, False,
+         0, 0, 4, 1, 3, True, {'opp_bet_on_flop': True}, False, ('BET', False)),
+
+        # strong but not nutted made hand + strong draw
+        # <= 3 players in pot, someone 3-bet
+        (True, False, False, False, {'strong_backup_hand': True}, {'stronger_draw': True}, False, False,
+         0, 12, 4, 1, 3, True, {'opp_bet_on_flop': True}, True, ('FOLD', False)),
+        # <= 3 players in pot, someone just bet and not 3-bet, and my_SPR_before_any_betting >= 4
+        (True, False, False, False, {'strong_backup_hand': True}, {'stronger_draw': True}, False, False,
+         0, 4, 4, 10, 3, True, {'opp_bet_on_flop': True}, False, ('CALL', False)),
+        # Same as above but no one bet
+        # I am in position to bettor
+        (True, False, False, False, {'strong_backup_hand': True}, {'stronger_draw': True}, False, False,
+         0, 0, 4, 10, 3, True, {'opp_bet_on_flop': True}, False, ('CALL', False)),
+        # Same as above but I am NOT in position to bettor
+        (True, False, False, False, {'strong_backup_hand': True}, {'stronger_draw': True}, False, False,
+         0, 0, 4, 10, 3, False, {'opp_bet_on_flop': True}, False, ('CALL', False)),
+
+        # Same as above but full-ring play
+        # it has been 3-bet
+        (True, False, False, False, {'strong_backup_hand': True}, {'stronger_draw': True}, False, False,
+         0, 12, 4, 10, 6, False, {'opp_bet_on_flop': True}, True, ('FOLD', False)),
+        # someone bet but not 3-bet and my_SPR_before_any_betting >= 3
+        (True, False, False, False, {'strong_backup_hand': True}, {'stronger_draw': True}, False, False,
+         0, 4, 4, 10, 6, False, {'opp_bet_on_flop': True}, False, ('CALL', False)),
+        # Same as above but no one bet
+        (True, False, False, False, {'strong_backup_hand': True}, {'stronger_draw': True}, False, False,
+         0, 4, 4, 10, 6, False, {'opp_bet_on_flop': True}, False, ('CALL', False)),
+
+        # SEMI-bluff where I have nut straight on one board that was made on the turn, but nothing on the other turn;
+        # <= 3 players in pot, at most one guy ahead of me to act, no one bet
+        (False, False, False, False, {'shared_nuts': True}, {}, False, False,
+         1, 0, 4, 10, 3, False, {'opp_bet_on_flop': True}, False, ('BET', False)),
+        # Same as above but someone bet, but not 3-bet
+        (False, False, False, False, {'shared_nuts': True}, {}, False, False,
+         1, 4, 4, 10, 3, False, {'opp_bet_on_flop': True}, False, ('CALL', False)),
+        # Same as above but full ring play, I am last to act and it is checked to me
+        (False, False, False, False, {'shared_nuts': True}, {}, False, False,
+         0, 0, 4, 10, 3, False, {'opp_bet_on_flop': True}, False, ('BET', False)),
+
 
     ])
-    def test_analyse_action_on_turn_second_half_from_full_ring_play(self, is_straight_completed_on_flop1,is_straight_completed_on_flop2,
-                                                                   did_flush_completed_on_turn1,did_flush_completed_on_turn2,
-                                                                   hand_ratings_turn1_summary,hand_ratings_turn2_summary,
-                                                                   AKQJ10_nut_straight_in_my_hand_turn1,AKQJ10_nut_straight_in_my_hand_turn2,
-                                                                   no_players_to_act_ahead_of_me,
-                                                                   guy_to_right_bet_size,
-                                                                   my_SPR,my_SPR_before_any_betting,
-                                                                   no_players_in_pot, am_i_in_position_to_bettor,
-                                                                   extra_information,has_it_been_three_bet,
-                                                                   expected):
+    def test_analyse_action_on_turn_nut_straight_made_on_flop(self, is_straight_completed_on_flop1,is_straight_completed_on_flop2,
+                                                           did_flush_completed_on_turn1,did_flush_completed_on_turn2,
+                                                           hand_ratings_turn1_summary,hand_ratings_turn2_summary,
+                                                           AKQJ10_nut_straight_in_my_hand_turn1,AKQJ10_nut_straight_in_my_hand_turn2,
+                                                           no_players_to_act_ahead_of_me,
+                                                           guy_to_right_bet_size,
+                                                           my_SPR,my_SPR_before_any_betting,
+                                                           no_players_in_pot, am_i_in_position_to_bettor,
+                                                           extra_information,has_it_been_three_bet,
+                                                           expected):
+        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
+            atd = AnalyseTurnDecision(guy_to_right_bet_size,pot_size,
+                                      my_position, num_list, suit_list, big_blind)
+
+            AMHOT.turned_top_set_nothing_completed_turn1 = False
+            AMHOT.turned_top_set_nothing_completed_turn2 = False
+            AMHOT.turned_nut_house_turn1 = False
+            AMHOT.turned_nut_house_turn2 = False
+            AMHOT.did_board_pair_on_turn1 = False
+            AMHOT.did_board_pair_on_turn2 = False
+            AMHOT.did_flush_completed_on_turn1 = False
+            AMHOT.did_flush_completed_on_turn2 = False
+            AMHOF.is_straight_completed_on_flop1 = is_straight_completed_on_flop1
+            AMHOF.is_straight_completed_on_flop2 = is_straight_completed_on_flop2
+
+            AMHOT.no_players_to_act_ahead_of_me = no_players_to_act_ahead_of_me
+            AMHOT.guy_to_right_bet_size = guy_to_right_bet_size
+            AMHOT.my_SPR = my_SPR
+            AMHOT.my_SPR_before_any_betting = my_SPR_before_any_betting
+            AMHOT.no_players_in_pot = no_players_in_pot
+            actual = atd.analyse_action_on_turn({},{}, {},
+                                                {}, hand_ratings_turn1_summary, hand_ratings_turn2_summary, extra_information,
+                                                AMHOF, AMHOT, my_SPR, my_SPR_before_any_betting, no_players_to_act_ahead_of_me,
+                                                guy_to_right_bet_size, has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor)
+            assert actual == expected
+
+    @pytest.mark.parametrize('is_straight_completed_on_flop1,is_straight_completed_on_flop2,'
+                             'did_flush_completed_on_turn1,did_flush_completed_on_turn2,'
+                             'hand_ratings_turn1_summary,hand_ratings_turn2_summary,'
+                             'AKQJ10_nut_straight_in_my_hand_turn1,AKQJ10_nut_straight_in_my_hand_turn2,'
+                             'no_players_to_act_ahead_of_me,'
+                             'guy_to_right_bet_size,'
+                             'my_SPR,my_SPR_before_any_betting,'
+                             'no_players_in_pot,am_i_in_position_to_bettor,'
+                             'extra_information,has_it_been_three_bet,'
+                             'expected', [
+             # I WAS AGGRESSOR ON FLOP OR NO AGGRESSOR, i.e. extra_information.get('i_bet_on_flop') or extra_information.get('checked_on_flop')
+             # shared nuts with strong made hand or stronger draw
+             # <= 3 players in pot
+             (False, False, False, False, {'shared_nuts': True}, {'strong_backup_hand': True}, False,
+              False, 0, 0, 4, 2, 3, True, {'i_bet_on_flop': True}, False, ('BET', True)),
+            # it has been 3-bet
+            (False, False, False, False, {'shared_nuts': True}, {'strong_backup_hand': True}, False,
+             False, 0, 0, 4, 2, 3, True, {'i_bet_on_flop': True}, True, ('CALL', False)),
+             # same as above but full-ring play
+             # no one ahead of me and no one bet
+            (False, False, False, False, {'shared_nuts': True}, {'strong_backup_hand': True}, False,
+             False, 0, 0, 4, 2, 6, True, {'i_bet_on_flop': True}, False, ('BET', False)),
+            # Same as above but someone bet
+            (False, False, False, False, {'shared_nuts': True}, {'strong_backup_hand': True}, False,
+             False, 0, 3, 4, 2, 6, True, {'i_bet_on_flop': True}, False, ('CALL', False)),
+            # Same as above but I am not last to act, and no one bet
+            (False, False, False, False, {'shared_nuts': True}, {'strong_backup_hand': True}, False,
+             False, 2, 0, 4, 2, 6, True, {'i_bet_on_flop': True}, False, ('BET', False)),
+            # Same as above but someone bet
+            (False, False, False, False, {'shared_nuts': True}, {'strong_backup_hand': True}, False,
+             False, 2, 3, 4, 2, 6, True, {'i_bet_on_flop': True}, False, ('CALL', False)),
+
+            # Nut striaght with weaker draw
+            # <= 3 players in pot, no more than 1 person to act ahead of me, no one bet
+            (False, False, False, False, {'shared_nuts': True}, {'weaker_draw': True}, False,
+             False, 0, 0, 4, 2, 3, True, {'i_bet_on_flop': True}, False, ('BET', False)),
+            # Same as above, but someone bet
+            (False, False, False, False, {'shared_nuts': True}, {'weaker_draw': True}, False,
+             False, 0, 3, 4, 2, 3, True, {'i_bet_on_flop': True}, False, ('CALL', False)),
+            # Same as above, but three ways and I am first to act
+            # it has been three-bet
+            (False, False, False, False, {'shared_nuts': True}, {'weaker_draw': True}, False,
+             False, 2, 3, 4, 2, 3, True, {'i_bet_on_flop': True}, True, ('FOLD', False)),
+            # Same as above but it was only bet
+            (False, False, False, False, {'shared_nuts': True}, {'weaker_draw': True}, False,
+             False, 2, 3, 4, 2, 3, True, {'i_bet_on_flop': True}, False, ('CALL', False)),
+
+            # Same as above but full-ring play
+            (False, False, False, False, {'shared_nuts': True}, {'weaker_draw': True}, False,
+             False, 0, 0, 4, 2, 5, True, {'i_bet_on_flop': True}, False, ('BET', False)),
+            # Same as above but it has been 3-bet, my_SPR_before_any_betting < 1
+            (False, False, False, False, {'shared_nuts': True}, {'weaker_draw': True}, False,
+             False, 0, 12, 0.5, 0.5, 5, True, {'i_bet_on_flop': True}, True, ('CALL', False)),
+            # Same as above it has been 3-bet, but my_SPR_before_any_betting > 1
+            (False, False, False, False, {'shared_nuts': True}, {'weaker_draw': True}, False,
+             False, 0, 12, 2, 2, 5, True, {'i_bet_on_flop': True}, True, ('FOLD', False)),
+            # Same as above but it has just been bet
+            (False, False, False, False, {'shared_nuts': True}, {'weaker_draw': True}, False,
+             False, 0, 3, 2, 2, 5, True, {'i_bet_on_flop': True}, False, ('CALL', False)),
+            # Same as above but I am not last to act, and no one bet
+            (False, False, False, False, {'shared_nuts': True}, {'weaker_draw': True}, False,
+             False, 2, 0, 4, 2, 5, True, {'i_bet_on_flop': True}, False, ('CALL', False)),
+            # Same as above I am not last to act, but someone bet
+            (False, False, False, False, {'shared_nuts': True}, {'weaker_draw': True}, False,
+             False, 2, 3, 4, 2, 5, True, {'i_bet_on_flop': True}, False, ('CALL', False)),
+
+            # strong but not nutted made hand + strong draw
+            # <= 3 players in pot, no one bet
+            (False, False, False, False, {'strong_backup_hand': True}, {'stronger_draw': True}, False,
+             False, 0, 0, 4, 2, 3, True, {'i_bet_on_flop': True}, False, ('BET', False)),
+            # Same as above but someone 3-bet, and my_SPR_before_any_betting <= 1
+            (False, False, False, False, {'strong_backup_hand': True}, {'stronger_draw': True}, False,
+             False, 0, 12, 1, 1, 3, True, {'i_bet_on_flop': True}, True, ('CALL', False)),
+            # Same as above someone 3-bet, but my_SPR_before_any_betting > 1
+            (False, False, False, False, {'strong_backup_hand': True}, {'stronger_draw': True}, False,
+             False, 0, 12, 2, 2, 3, True, {'i_bet_on_flop': True}, True, ('FOLD', False)),
+            # Same as above but someone just bet
+            (False, False, False, False, {'strong_backup_hand': True}, {'stronger_draw': True}, False,
+             False, 0, 3, 2, 2, 3, True, {'i_bet_on_flop': True}, False, ('CALL', False)),
+
+            # Same as above but full-ring play
+            # I am last to act and no one bet
+            (False, False, False, False, {'strong_backup_hand': True}, {'stronger_draw': True}, False,
+             False, 0, 0, 2, 2, 6, True, {'i_bet_on_flop': True}, False, ('BET', False)),
+            # I am last to act and no one bet
+            (False, False, False, False, {'strong_backup_hand': True}, {'stronger_draw': True}, False,
+             False, 0, 0, 2, 2, 6, True, {'i_bet_on_flop': True}, False, ('BET', False)),
+            # Same as above but there are players to act ahead of me
+            # someone bet but not 3-bet
+            (False, False, False, False, {'strong_backup_hand': True}, {'stronger_draw': True}, False,
+             False, 2, 3, 2, 2, 6, True, {'i_bet_on_flop': True}, False, ('CALL', False)),
+            # someone 3-bet and my_SPR_before_any_betting <= 1
+            (False, False, False, False, {'strong_backup_hand': True}, {'stronger_draw': True}, False,
+             False, 2, 3, 1, 1, 6, True, {'i_bet_on_flop': True}, True, ('CALL', False)),
+            # someone 3-bet and my_SPR_before_any_betting > 1
+            (False, False, False, False, {'strong_backup_hand': True}, {'stronger_draw': True}, False,
+             False, 2, 3, 2, 2, 6, True, {'i_bet_on_flop': True}, True, ('FOLD', False)),
+            # no one bet
+            (False, False, False, False, {'strong_backup_hand': True}, {'stronger_draw': True}, False,
+             False, 2, 0, 2, 2, 6, True, {'i_bet_on_flop': True}, False, ('CALL', False)),
+
+            # stronger draw both hands
+            # someone 3-bet and my_SPR_before_any_betting <= 1
+            (False, False, False, False, {'stronger_draw': True}, {'stronger_draw': True}, False,
+             False, 0, 12, 1, 1, 6, True, {'i_bet_on_flop': True}, True, ('CALL', False)),
+            # someone 3-bet and my_SPR_before_any_betting > 1
+            (False, False, False, False, {'stronger_draw': True}, {'stronger_draw': True}, False,
+             False, 0, 12, 2, 2, 6, True, {'i_bet_on_flop': True}, True, ('FOLD', False)),
+            # someone bet but not 3-bet, and my_SPR_before_any_betting < 2
+            (False, False, False, False, {'stronger_draw': True}, {'stronger_draw': True}, False,
+             False, 0, 4, 1, 1, 6, True, {'i_bet_on_flop': True}, False, ('FOLD', False)),
+            # someone bet but not 3-bet, and my_SPR_before_any_betting >= 2
+            (False, False, False, False, {'stronger_draw': True}, {'stronger_draw': True}, False,
+             False, 0, 4, 2, 2, 6, True, {'i_bet_on_flop': True}, False, ('CALL', False)),
+            # no one bet
+            (False, False, False, False, {'stronger_draw': True}, {'stronger_draw': True}, False,
+             False, 0, 0, 2, 2, 6, True, {'i_bet_on_flop': True}, False, ('CALL', False)),
+
+            # SEMI-bluff where I have nut straight on one board that was made on the turn, but nothing on other;
+            # <= 3 players in pot, I am last or second last to act, and no one bet
+            (False, False, False, False, {'shared_nuts': True}, {}, False,
+             False, 0, 0, 1, 1, 3, True, {'i_bet_on_flop': True}, True, ('BET', False)),
+            # Same as above but its been 3-bet and my_SPR_before_any_betting <= 1
+            (False, False, False, False, {'shared_nuts': True}, {}, False,
+             False, 0, 12, 1, 1, 3, True, {'i_bet_on_flop': True}, True, ('CALL', False)),
+            # Same as above but its been 3-bet and my_SPR_before_any_betting > 1
+            (False, False, False, False, {'shared_nuts': True}, {}, False,
+             False, 0, 12, 3, 3, 3, True, {'i_bet_on_flop': True}, True, ('FOLD', False)),
+            # Same as above but it's just been bet - bluff catcher
+            (False, False, False, False, {'shared_nuts': True}, {}, False,
+             False, 0, 3, 3, 3, 3, True, {'i_bet_on_flop': True}, False, ('CALL', False)),
+
+            # Same as above but full-ring play and I am last to act and no one bet
+            (False, False, False, False, {'shared_nuts': True}, {}, False,
+             False, 0, 0, 3, 3, 3, True, {'i_bet_on_flop': True}, False, ('BET', False)),
+
+            # From both_hands_turn...
+            # I have AKQJ10_nut_straight_in_my_hand_turn1 or AKQJ10_nut_straight_in_my_hand_turn2 on one hand
+            # and nothing rated on the other
+            # if not one bet and I am last to act
+            (False, False, False, False, {}, {}, True,
+             False, 0, 0, 3, 3, 6, True, {'i_bet_on_flop': True}, False, ('BET', False)),
+            # if not one bet and it is 3-handed (regardless if there are others to act ahead of me)
+            (False, False, False, False, {}, {}, True,
+             False, 1, 0, 3, 3, 3, True, {'i_bet_on_flop': True}, False, ('BET', False)),
+    ])
+    def test_analyse_action_on_turn_I_was_aggressor_or_no_aggreor_on_flop(self, is_straight_completed_on_flop1,is_straight_completed_on_flop2,
+                                                                           did_flush_completed_on_turn1,did_flush_completed_on_turn2,
+                                                                           hand_ratings_turn1_summary,hand_ratings_turn2_summary,
+                                                                           AKQJ10_nut_straight_in_my_hand_turn1,AKQJ10_nut_straight_in_my_hand_turn2,
+                                                                           no_players_to_act_ahead_of_me,
+                                                                           guy_to_right_bet_size,
+                                                                           my_SPR,my_SPR_before_any_betting,
+                                                                           no_players_in_pot, am_i_in_position_to_bettor,
+                                                                           extra_information,has_it_been_three_bet,
+                                                                           expected):
         with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
             atd = AnalyseTurnDecision(guy_to_right_bet_size,pot_size,
                                       my_position, num_list, suit_list, big_blind)
