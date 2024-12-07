@@ -5,8 +5,7 @@ Because this information doesn't change while we are in the same hand.
 """
 import logging
 logging.getLogger('PIL').setLevel(logging.ERROR)
-from all_the_steps_with_coordinates.step_9_blinds_of_the_table.blinds_of_table import table_blinds
-from all_the_steps_with_coordinates.step_2_my_hand.generate_num_and_suit_list import generate_num_list_from_my_hand
+from poker_bot_final.all_steps_with_coordinates_laptop_only.step_2_my_hand.generate_num_and_suit_list import generate_num_list_from_my_hand
 import sys
 from PIL import Image, ImageChops
 import pyautogui
@@ -97,18 +96,18 @@ class MyPositionClass:
 
 class RunFirstOneTime(MyPositionClass):
 
-    @staticmethod
-    def determine_table_blinds():
-        # FOR MVP, I'll just assume we are on 0.3/0.6 table
-        return 0.6
-        blinds_of_table = table_blinds()
-        possible_table_blinds = ['0.4', '0.6', '1', '2', '4']
-        for tb in possible_table_blinds:
-            if tb in blinds_of_table:
-                return float(tb)
-        else:
-            print('HITTING A BREAKPOINT!! Could not determine table blinds')
-            breakpoint()
+    # @staticmethod
+    # def determine_table_blinds():
+    #     # FOR MVP, I'll just assume we are on 0.3/0.6 table
+    #     return 0.6
+    #     blinds_of_table = table_blinds()
+    #     possible_table_blinds = ['0.4', '0.6', '1', '2', '4']
+    #     for tb in possible_table_blinds:
+    #         if tb in blinds_of_table:
+    #             return float(tb)
+    #     else:
+    #         print('HITTING A BREAKPOINT!! Could not determine table blinds')
+    #         breakpoint()
 
     @staticmethod
     def run_num_list_suit_list(table_number):

@@ -1,7 +1,6 @@
 import pytest
 import mock
 from poker_bot_final.analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop import AnalyseFlopDecision
-from unittest.mock import Mock
 
 
 my_position = 6

@@ -81,42 +81,42 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         if hand_ratings_river1_summary.get('shared_nuts') and hand_ratings_river2_summary.get('shared_nuts'):
             return 'BET', True
 
-        # sth_strong_non_nuts, this is dependent on turn play too
-        if extra_information.get('i_bet_on_turn') or extra_information.get('checked_on_turn'):
+        # # sth_strong_non_nuts, this is dependent on turn play too
+        # if extra_information.get('i_bet_on_turn') or extra_information.get('checked_on_turn'):
 
 
-        if (hand_ratings_river1_summary.get('shared_nuts') and hand_ratings_river2_summary.get('sth_strong_non_nuts')) or \
-                (hand_ratings_river2_summary.get('shared_nuts') and hand_ratings_river1_summary.get('sth_strong_non_nuts')):
-            if not self.guy_to_right_bet_size:
-                return 'BET', False
-            else:
-                # CONSIDER folding to 3-bet? - DONE
-                if has_it_been_three_bet:
-                    return 'FOLD', False
-                else:
-                    return 'CALL', False
-
-        # sth_strong_non_nuts on both rivers
-        if hand_ratings_river1_summary.get('sth_strong_non_nuts') and hand_ratings_river2_summary.get('sth_strong_non_nuts'):
-            # I am last to act and checked to me
-            if no_players_to_act_ahead_of_me == 0:
-                if not self.guy_to_right_bet_size:
-                    return 'BET', False
-                else:
-                    # FOLD TO THREE BET - DONE
-                    if has_it_been_three_bet:
-                        return 'FOLD', False
-                    else:
-                        return 'CALL', False
-
-            if no_players_in_pot <= 3:
-                if extra_information['i_bet_on_turn'] or extra_information['checked_on_turn']:
-                    if not guy_to_right_bet_size:
-                        return 'BET', False
-
-        # check/fold - I don't have a strong enough hand
-        if not self.guy_to_right_bet_size:
-            return 'CALL', False
-        else:
-            return 'FOLD', False
+        # if (hand_ratings_river1_summary.get('shared_nuts') and hand_ratings_river2_summary.get('sth_strong_non_nuts')) or \
+        #         (hand_ratings_river2_summary.get('shared_nuts') and hand_ratings_river1_summary.get('sth_strong_non_nuts')):
+        #     if not self.guy_to_right_bet_size:
+        #         return 'BET', False
+        #     else:
+        #         # CONSIDER folding to 3-bet? - DONE
+        #         if has_it_been_three_bet:
+        #             return 'FOLD', False
+        #         else:
+        #             return 'CALL', False
+        #
+        # # sth_strong_non_nuts on both rivers
+        # if hand_ratings_river1_summary.get('sth_strong_non_nuts') and hand_ratings_river2_summary.get('sth_strong_non_nuts'):
+        #     # I am last to act and checked to me
+        #     if no_players_to_act_ahead_of_me == 0:
+        #         if not self.guy_to_right_bet_size:
+        #             return 'BET', False
+        #         else:
+        #             # FOLD TO THREE BET - DONE
+        #             if has_it_been_three_bet:
+        #                 return 'FOLD', False
+        #             else:
+        #                 return 'CALL', False
+        #
+        #     if no_players_in_pot <= 3:
+        #         if extra_information['i_bet_on_turn'] or extra_information['checked_on_turn']:
+        #             if not guy_to_right_bet_size:
+        #                 return 'BET', False
+        #
+        # # check/fold - I don't have a strong enough hand
+        # if not self.guy_to_right_bet_size:
+        #     return 'CALL', False
+        # else:
+        #     return 'FOLD', False
 
