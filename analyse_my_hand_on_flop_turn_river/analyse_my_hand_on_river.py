@@ -2,6 +2,10 @@ from poker_bot_final.analyse_my_hand_on_flop_turn_river.fill_my_hand_on_river im
 
 from collections import Counter
 import logging
+
+from poker_bot_final.test_suite.test_analyse_my_hand_on_flop_turn_river.test_analyse_my_hand_on_river import \
+    my_SPR_before_any_betting
+
 logging.basicConfig(filename='test2.txt',
                     filemode='a',
                     format='%(asctime)s, %(message)s',
@@ -32,87 +36,124 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
             - quads
             - straight flush
             - non-shared house (other paired card is on other board) - and it is top card paired
+            - top set nothing completed
         2) Shared nuts:
             - nut straight
             - nut house
 
-        Splitting out sth_strong_non_nuts into sth_strong_non_nuts_nothing_completed and sth_strong_non_nuts
-        because then I can pair the latter with shared_nuts for example. Otherwise if things have completed
-        like a flush, then I don't know what happens if someone raises it.
 
-        3) sth_strong_non_nuts_no_turn_aggro (depends on whether I was aggressor on turn or someone else):
-            # no bet on turn or I bet:
-                - any set nothing complete
-                - flush made on turn and I have second or third nut flush
-                - top two pair with nothing completed
-                - two pair with top pair nothing completed
-                - any house, or trips (made on turn on river)
-                - straight completed on turn and I have any straight
+        4) sth_strong_nothing_completed_on_river
+            - any set nothing complete
+            - top two pair with nothing completed
+            - two pair with top pair nothing completed
 
-        3.5) sth_strong_non_nuts_aggro_on_turn
-            # someone bet on turn and I called
-                - flush made on river, and I have some flush
-                - non-nut straight made on river, no straight available on turn
-                - any house made on river (with flush or straight completed on turn)
+        5) sth_strong_completed_on_river
+            - flush made on river, and I have some flush
+            - non-nut straight made on river, no straight available on turn
+            - any house made on river (with flush or straight completed on turn)
+
+        6) ratings_based_on_made_turn
+        Although not rated I have some scenarios where I hit something on the turn, where the turn completed
+        like a straight completed or flush completed and I don't have the nut straight or nut flush but have
+        some flush or straight and it was e.g. checked around on turn, then I know chances are my made hand is good.
         """
         # N.B. at the end of fill_my_hand_on_river I print what the summaries ratings of both rivers are
         # so no need to do it here, it should be clear when logging what I hit, if anything.
 
-        # First fill in flush_made_on_turn_second_or_third_nut_flush and non_nut_straight_made_on_turn_noth_changed_on_river
-        # I didn't have access to what I hit on the turn in fill_my_hands_on_river, but I have access to it here
-        hand_ratings_river1['sth_strong_non_nuts'] = dict()
-        hand_ratings_river2['sth_strong_non_nuts'] = dict()
-        hand_ratings_river1['sth_strong_non_nuts_no_turn_aggro']['flush_made_on_turn_second_or_third_nut_flush'] = True if AMHOT.turned_second_nut_flush_turn1 else False
-        hand_ratings_river2['sth_strong_non_nuts_no_turn_aggro']['flush_made_on_turn_second_or_third_nut_flush'] = True if AMHOT.turned_second_nut_flush_turn2 else False
-        hand_ratings_river1['sth_strong_non_nuts_no_turn_aggro']['non_nut_straight_made_on_turn_noth_changed_on_river'] = True if AMHOT.turned_some_straight_turn1 else False
-        hand_ratings_river2['sth_strong_non_nuts_no_turn_aggro']['non_nut_straight_made_on_turn_noth_changed_on_river'] = True if AMHOT.turned_some_straight_turn2 else False
-
-        # Update the hand_ratings_river_summary with the above 4 items
-        # (the above 4 couldn't be filled in fill_my_hand_on_river because we don't
-        # have access to AMHOT there)
-        hand_ratings_river1_summary['sth_strong_non_nuts'] = True if any([card for card in hand_ratings_river1['sth_strong_non_nuts'].values()]) else False
-        hand_ratings_river2_summary['sth_strong_non_nuts'] = True if any([card for card in hand_ratings_river2['sth_strong_non_nuts'].values()]) else False
-
         # non-shared nuts on one river
         if hand_ratings_river1_summary.get('non_shared_nuts') or hand_ratings_river2_summary.get('non_shared_nuts'):
             # want to consider if I have overhouse and opp has quads?
+            # TODO: maybe: later need to change this, maybe or is it just a cooler?
             return 'BET', True
         # shared nuts on both rivers
         if hand_ratings_river1_summary.get('shared_nuts') and hand_ratings_river2_summary.get('shared_nuts'):
             return 'BET', True
 
-        # sth_strong_non_nuts, this is dependent on turn play too
-        if extra_information.get('i_bet_on_turn') or extra_information.get('checked_on_turn'):
 
+        # I have shared nuts on one river and something decent on the other
+        if hand_ratings_river1_summary.get('shared_nuts') and (
+                hand_ratings_river2_summary.get('sth_strong_nothing_completed_on_river') or
+                hand_ratings_river2_summary.get('sth_strong_completed_on_river')):
 
-        if (hand_ratings_river1_summary.get('shared_nuts') and hand_ratings_river2_summary.get('sth_strong_non_nuts')) or \
-                (hand_ratings_river2_summary.get('shared_nuts') and hand_ratings_river1_summary.get('sth_strong_non_nuts')):
-            if not self.guy_to_right_bet_size:
-                return 'BET', False
-            else:
-                # CONSIDER folding to 3-bet? - DONE
-                if has_it_been_three_bet:
-                    return 'FOLD', False
+                if no_players_to_act_ahead_of_me == 0:
+                    if not guy_to_right_bet_size:
+                            return 'BET', False
+                    else:
+                        if not has_it_been_three_bet:
+                            return 'CALL', False
+                        else:
+                            if hand_ratings_river2_summary.get('sth_strong_nothing_completed_on_river'):
+                                return 'CALL', False  # there's a good chance I am getting 3/4
+                            return 'FOLD', False
                 else:
-                    return 'CALL', False
+                    if not guy_to_right_bet_size:
+                        if extra_information.get('checked_on_turn') or no_players_in_pot <= 3:
+                            return 'BET', False
+                    else:
+                        if not has_it_been_three_bet:
+                            return 'CALL', False
+                        else:
+                            if hand_ratings_river2_summary.get('sth_strong_nothing_completed_on_river'):
+                                return 'CALL', False  # there's a good chance I am getting 3/4
+                            else:
+                                return 'FOLD', False
+        # Exactly the same as above but with rivers swapped around
+        if hand_ratings_river2_summary.get('shared_nuts') and (
+                hand_ratings_river1_summary.get('sth_strong_nothing_completed_on_river') or
+                hand_ratings_river1_summary.get('sth_strong_completed_on_river')):
 
-        # sth_strong_non_nuts on both rivers
-        if hand_ratings_river1_summary.get('sth_strong_non_nuts') and hand_ratings_river2_summary.get('sth_strong_non_nuts'):
-            # I am last to act and checked to me
             if no_players_to_act_ahead_of_me == 0:
-                if not self.guy_to_right_bet_size:
+                if not guy_to_right_bet_size:
                     return 'BET', False
                 else:
-                    # FOLD TO THREE BET - DONE
-                    if has_it_been_three_bet:
-                        return 'FOLD', False
+                    if not has_it_been_three_bet:
+                        return 'CALL', False
                     else:
+                        if hand_ratings_river1_summary.get('sth_strong_nothing_completed_on_river'):
+                            return 'CALL', False  # there's a good chance I am getting 3/4
+                        return 'FOLD', False
+            else:
+                if not guy_to_right_bet_size:
+                    if extra_information.get('checked_on_turn') or no_players_in_pot <= 3:
+                        return 'BET', False
+                else:
+                    if not has_it_been_three_bet:
+                        return 'CALL', False
+                    else:
+                        if hand_ratings_river1_summary.get('sth_strong_nothing_completed_on_river'):
+                            return 'CALL', False  # there's a good chance I am getting 3/4
+                        else:
+                            return 'FOLD', False
+
+        # Below are considerations where I hit something decent made on the turn and it was checked around
+        turned_something_made_turn1 = True if any([AMHOT.turned_second_nut_flush_turn1, (
+            AMHOT.turned_second_nut_house_turn1, AMHOT.turned_weak_house_turn1, AMHOT.turned_underhouse_turn1,
+            AMHOT.turned_trips_turn1), AMHOT.turned_some_straight_turn1]) else False
+        turned_something_made_turn2 = True if any([AMHOT.turned_second_nut_flush_turn2, (
+        AMHOT.turned_second_nut_house_turn2, AMHOT.turned_weak_house_turn2, AMHOT.turned_underhouse_turn2,
+        AMHOT.turned_trips_turn2), AMHOT.turned_some_straight_turn2]) else False
+
+        if ((hand_ratings_river1_summary.get('shared_nuts') and turned_something_made_turn2) or
+                (hand_ratings_river2_summary.get('shared_nuts') and turned_something_made_turn1)):
+            if no_players_to_act_ahead_of_me == 0:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+
+            if extra_information.get('checked_on_turn'):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    if not has_it_been_three_bet:  # consider a call.
                         return 'CALL', False
 
-            if no_players_in_pot <= 3:
-                if extra_information['i_bet_on_turn'] or extra_information['checked_on_turn']:
+            if extra_information.get('opp_bet_on_turn'):
+                if no_players_to_act_ahead_of_me == 0:
                     if not guy_to_right_bet_size:
-                        return 'BET', False
+                        return 'BET', False  # opp bet on turn but checked on river?
+
+            if guy_to_right_bet_size and not has_it_been_three_bet:
+                return 'CALL', False
+
 
         # check/fold - I don't have a strong enough hand
         if not self.guy_to_right_bet_size:
