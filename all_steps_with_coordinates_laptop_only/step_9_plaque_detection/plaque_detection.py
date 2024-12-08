@@ -26,6 +26,7 @@ def detect_colour_of_my_button(all_plaque_paths):
         pixels_second_always_twice_as_large_as_firs_and_third = 0  # call (green)
         pixels_second_and_third_twice_as_big_as_first = 0  # check (blue)
         pixels_first_is_twice_as_big_as_second_and_third = 0  # bet/raise (orange)
+        pixels_all_three_numbers_are_close_to_each_other = 0
 
         for pixel in pixels:
             R,G,B,C = pixel
@@ -37,6 +38,8 @@ def detect_colour_of_my_button(all_plaque_paths):
                 pixels_second_and_third_twice_as_big_as_first += 1
             if R > G and R > B:
                 pixels_first_is_twice_as_big_as_second_and_third += 1
+            if abs(R-G) <= 20 and abs(G-B) <= 20:
+                pixels_all_three_numbers_are_close_to_each_other += 1
 
         allin_call_check_bet = [pixels_first_and_third_twice_as_big_as_middle,
                                 pixels_second_always_twice_as_large_as_firs_and_third,
@@ -44,10 +47,19 @@ def detect_colour_of_my_button(all_plaque_paths):
                                 pixels_first_is_twice_as_big_as_second_and_third]
 
         max_pixel_count = max(allin_call_check_bet)
-        index_of_max_pixel = allin_call_check_bet.index(max_pixel_count)
-        index_to_colour = {0: 'pink', 1: 'green', 2: 'blue', 3: 'orange'}
-        colour_of_plaques.append(index_to_colour[index_of_max_pixel])
-        return colour_of_plaques
+        if max_pixel_count <= 70:  # grey
+            colour_of_plaques.append('grey')
+        else:
+            index_of_max_pixel = allin_call_check_bet.index(max_pixel_count)
+            # do we even need to map no plaque? Let's do it just in case
+            # TO DO: the issue is that no plaque gets detected as orange sometimes.
+            index_to_colour = {0: 'pink', 1: 'green', 2: 'blue', 3: 'orange'}
+            if pixels_all_three_numbers_are_close_to_each_other >= 500:
+                colour_of_plaques.append('no_plaque')
+            else:
+                colour_of_plaques.append(index_to_colour[index_of_max_pixel])
+    breakpoint()
+    return colour_of_plaques
 
 
 def get_plaques(my_position):
@@ -77,19 +89,25 @@ def get_plaques(my_position):
     # top of screen + 2
     pyautogui.screenshot(f"{sys.path[0]}/photo_dump/plaque6.png", region=(1125, 910, 76, 21))
     plaque6_path = f"{sys.path[0]}/photo_dump/plaque6.png"
-    return
 
-    # plaque1.show() my plaque
-    # plaque2.show()  # done
-    # plaque3.show()  # done
+    # plaque1.show()
+    # plaque2.show()
+    # plaque3.show()
     # plaque4.show()
-    # plaque5.show()  # done
-    # plaque6.show()  # done
+    # plaque5.show()
+    # plaque6.show()
 
+    # plaque1_path = f"{sys.path[0]}/photo_dump/check.png"
+    # plaque2_path = f"{sys.path[0]}/photo_dump/fold.png"
+    # plaque3_path = f"{sys.path[0]}/photo_dump/all_in.png"
+    # plaque4_path = f"{sys.path[0]}/photo_dump/call.png"
+    # plaque5_path = f"{sys.path[0]}/photo_dump/bet.png"
+    # plaque6_path = f"{sys.path[0]}/photo_dump/fold.png"
     all_plaque_paths = [plaque1_path, plaque2_path, plaque3_path, plaque4_path, plaque5_path, plaque6_path]
 
     # this function will return the colour, e.g. orange, green, blue, grey, etc.
     # of each plaque, in the same order that it is passed in
+    # e.g. ['blue', 'grey', 'pink', 'green', 'orange', 'grey']
     colour_of_plaques = detect_colour_of_my_button(all_plaque_paths)
     player_plaques = dict()
 
@@ -114,5 +132,5 @@ def get_plaques(my_position):
 
 # Note that when running this script in isolation the below will set every stack that cannot be detected (i.e. an empty seat) it will set it to
 # the value of an existing stack that is in the hand.
-player_plaques = get_plaques(6)
+# player_plaques = get_plaques(6)
 # print(detect_colour_of_my_button(player_plaques))

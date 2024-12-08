@@ -160,4 +160,3 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
             return 'CALL', False
         else:
             return 'FOLD', False
-

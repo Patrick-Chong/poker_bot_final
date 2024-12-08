@@ -1,21 +1,21 @@
-from all_steps_with_coordinates_laptop_only.step_2_my_hand.is_my_hand_folded import check_if_my_cards_are_live
-from all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river import FlopTurnRiver
-from all_steps_with_coordinates_laptop_only.step_3_stack_sizes.my_stack import get_stack_sizes
-from all_steps_with_coordinates_laptop_only.step_5_how_muchbet_and_in_pot.pot_size_and_action_behind import PotSizeAndActionBehindMe
-from all_steps_with_coordinates_laptop_only.step_6_number_of_players_in_pot.num_of_players_in_pot import PlayersLeftInPot
-from all_steps_with_coordinates_laptop_only.step_7_detect_whos_turn_to_act.whos_turn_to_act import IsItMyTurnToAct
-from all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards import TheFlop, TheTurn, TheRiver
-from all_steps_with_coordinates_laptop_only.step_9_plaque_detection.plaque_detection import get_plaques
-from analyse_my_hand_on_flop_turn_river.fill_my_hand_pre_flop import RunPreFlop, ShouldWePlayThisPreFlopHand
-from analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop import FillHandOnFlop
-from analyse_my_hand_on_flop_turn_river.fill_my_hand_on_turn import FillMyHandOnTurn
-from analyse_my_hand_on_flop_turn_river.fill_my_hand_on_river import FillMyHandOnRiver
-from analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop import AnalyseFlopDecision
-from analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_turn import AnalyseTurnDecision
-from analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_river import AnalyseRiverDecision
+from poker_bot_final.all_steps_with_coordinates_laptop_only.step_2_my_hand.is_my_hand_folded import check_if_my_cards_are_live
+from poker_bot_final.all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river import FlopTurnRiver
+from poker_bot_final.all_steps_with_coordinates_laptop_only.step_3_stack_sizes.my_stack import get_stack_sizes
+from poker_bot_final.all_steps_with_coordinates_laptop_only.step_5_how_muchbet_and_in_pot.pot_size_and_action_behind import PotSizeAndActionBehindMe
+from poker_bot_final.all_steps_with_coordinates_laptop_only.step_6_number_of_players_in_pot.num_of_players_in_pot import PlayersLeftInPot
+from poker_bot_final.all_steps_with_coordinates_laptop_only.step_7_detect_whos_turn_to_act.whos_turn_to_act import IsItMyTurnToAct
+from poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards import TheFlop, TheTurn, TheRiver
+from poker_bot_final.all_steps_with_coordinates_laptop_only.step_9_plaque_detection.plaque_detection import get_plaques
+from poker_bot_final.analyse_my_hand_on_flop_turn_river.fill_my_hand_pre_flop import RunPreFlop, ShouldWePlayThisPreFlopHand
+from poker_bot_final.analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop import FillHandOnFlop
+from poker_bot_final.analyse_my_hand_on_flop_turn_river.fill_my_hand_on_turn import FillMyHandOnTurn
+from poker_bot_final.analyse_my_hand_on_flop_turn_river.fill_my_hand_on_river import FillMyHandOnRiver
+from poker_bot_final.analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop import AnalyseFlopDecision
+from poker_bot_final.analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_turn import AnalyseTurnDecision
+from poker_bot_final.analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_river import AnalyseRiverDecision
 
-from CLICKING import click_fold_call_bet
-from get_static_info_pre_flop import RunFirstOneTime
+from poker_bot_final.CLICKING import click_fold_call_bet
+from poker_bot_final.get_static_info_pre_flop import RunFirstOneTime
 import os
 
 
@@ -206,7 +206,7 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     player_plaques = get_plaques(my_position)  # dictionary of player position to their color of plaque
     guy_to_right_bet_size = pot_size if sum(colour == 'orange' for colour in player_plaques.values()) == 2 else 0
-    has_it_been_three_bet = True if sum(colour == 'orange' for colour in player_plaques.values()) >= 2 else False
+    has_it_been_three_bet = True if sum(colour in ('orange', 'pink') for colour in player_plaques.values()) >= 2 else False
     am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques)
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
     my_SPR, my_SPR_before_any_betting = my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size)
@@ -242,7 +242,7 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
     pot_size = PSABM.pot_size(big_blind)
     player_plaques = get_plaques(my_position)  # dictionary of player position to their color of plaque
     guy_to_right_bet_size = pot_size if sum(colour == 'orange' for colour in player_plaques.values()) == 2 else 0
-    has_it_been_three_bet = True if sum(colour == 'orange' for colour in player_plaques.values()) >= 2 else False
+    has_it_been_three_bet = True if sum(colour in ('orange', 'pink') for colour in player_plaques.values()) >= 2 else False
     am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques)
     total_pot_including_bets = PSABM.total_bet_amount_under_pot()
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
@@ -279,7 +279,7 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
     pot_size = PSABM.pot_size(big_blind)
     player_plaques = get_plaques(my_position)  # dictionary of player position to their color of plaque
     guy_to_right_bet_size = pot_size if sum(colour == 'orange' for colour in player_plaques.values()) == 2 else 0
-    has_it_been_three_bet = True if sum(colour == 'orange' for colour in player_plaques.values()) >= 2 else False
+    has_it_been_three_bet = True if sum(colour in ('orange', 'pink') for colour in player_plaques.values()) >= 2 else False
     am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques)
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
@@ -398,7 +398,7 @@ def analyse_current_street(streets_completed, street_we_are_on, action, extra_in
             # DO NOT remove sleep, otherwise it detects my turn twice when it's supposed to do it once because of speed of while loop
             time.sleep(2)
             if action == 'FOLD':
-                click_fold_call_bet('FOLD')
+                click_fold_call_bet('FOLD', False)
                 break
             street_we_are_on = ftr.determine_on_what_street()
             latest_street = max(street_to_num_mapper[street] for street in streets_completed if streets_completed[street])
@@ -491,7 +491,7 @@ def run_new_hand():
             logger.info('we are in a previous street to the latest one, i.e. new hand, so FOLDING')
             break
         if action == 'FOLD':
-            click_fold_call_bet('FOLD')
+            click_fold_call_bet('FOLD', False)
             break
 
         # Fill in strength of my hand on each street
@@ -506,7 +506,7 @@ def run_new_hand():
             if misdetected_board:
                 print('####################  BOARD WAS MISDETECTED, FOLDING CURRENT HAND  ###########################')
                 print(f'We are on street {ftr.determine_on_what_street()}')
-                click_fold_call_bet('FOLD')
+                click_fold_call_bet('FOLD', False)
                 break
 
         street_we_are_on = ftr.determine_on_what_street()
@@ -515,7 +515,7 @@ def run_new_hand():
             break
 
         if action == 'FOLD':
-            click_fold_call_bet('FOLD')
+            click_fold_call_bet('FOLD', False)
             break
 
     print('############end of hand detected, moving to new hand##############')
@@ -564,7 +564,8 @@ while True:
         if static_info_detection_failed:
             print('##############ALERT##############')
             print('static info generation MISDETECTED, folding current hand')
-            click_fold_call_bet('FOLD')  # Folding current hand to move to next hand
+            breakpoint()
+            click_fold_call_bet('FOLD', False)  # Folding current hand to move to next hand
         else:
             if ftr.determine_on_what_street() in ('pre_flop_play', 'on_flop'):  # on_flop in case it is bomb pot
                 # Below will keep the bot running even if an Exception is hit
@@ -581,7 +582,7 @@ while True:
                 while ftr.determine_on_what_street() not in ('pre_flop_play', 'on_flop'):
                     time.sleep(2)
                     if is_it_my_turn_to_act.is_it_my_turn_to_act():
-                        click_fold_call_bet('FOLD')  # Folding current hand to move to next hand
+                        click_fold_call_bet('FOLD', False)  # Folding current hand to move to next hand
     else:
         time.sleep(2)
 
