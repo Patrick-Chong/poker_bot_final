@@ -47,7 +47,7 @@ def calculate_no_players_to_act(fold_tracker, my_position):
     return players_to_act_ahead_of_me
 
 
-def am_i_in_position_to_bettor_calculator(player_plaques):
+def am_i_in_position_to_bettor_calculator(player_plaques, my_position=None):
     """
     To calculate this, I need to check between me and the button, going backwards
     if there is an orange, if there is then I am IP to the person betting
@@ -556,36 +556,36 @@ def generate_print_and_log_static_info():
     return my_position, num_list, suit_list, big_blind, my_pos_in_current_hand, static_info_detection_failed
 
 
-while True:
-    if check_if_my_cards_are_live():
-        print('#################### NOW STARTING A NEW HAND ###############')
-        my_position, num_list, suit_list, big_blind, my_pos_in_current_hand, static_info_detection_failed = generate_print_and_log_static_info()
-
-        # if any of static info misdetected, we move to next hand automatically
-        if static_info_detection_failed:
-            print('##############ALERT##############')
-            print('static info generation MISDETECTED, folding current hand')
-            breakpoint()
-            click_fold_call_bet('FOLD', False)  # Folding current hand to move to next hand
-        else:
-            if ftr.determine_on_what_street() in ('pre_flop_play', 'on_flop'):  # on_flop in case it is bomb pot
-                # Below will keep the bot running even if an Exception is hit
-                try:
-                    run_new_hand()  # ENTRY POINT!!!!
-                except Exception as e:
-                    os.system("echo 'BEER TIME!'")
-                    os.system("say 'BEER TIME!'")
-                    logging.exception('Hit an Exception in code, see test2.txt for more details')
-                    print(f'Exception in code hit, it looks like: {e}')
-
-            else:
-                print('Looks like we started running bot on turn or river, folding and moving to next hand')
-                while ftr.determine_on_what_street() not in ('pre_flop_play', 'on_flop'):
-                    time.sleep(2)
-                    if is_it_my_turn_to_act.is_it_my_turn_to_act():
-                        click_fold_call_bet('FOLD', False)  # Folding current hand to move to next hand
-    else:
-        time.sleep(2)
+# while True:
+#     if check_if_my_cards_are_live():
+#         print('#################### NOW STARTING A NEW HAND ###############')
+#         my_position, num_list, suit_list, big_blind, my_pos_in_current_hand, static_info_detection_failed = generate_print_and_log_static_info()
+#
+#         # if any of static info misdetected, we move to next hand automatically
+#         if static_info_detection_failed:
+#             print('##############ALERT##############')
+#             print('static info generation MISDETECTED, folding current hand')
+#             breakpoint()
+#             click_fold_call_bet('FOLD', False)  # Folding current hand to move to next hand
+#         else:
+#             if ftr.determine_on_what_street() in ('pre_flop_play', 'on_flop'):  # on_flop in case it is bomb pot
+#                 # Below will keep the bot running even if an Exception is hit
+#                 try:
+#                     run_new_hand()  # ENTRY POINT!!!!
+#                 except Exception as e:
+#                     os.system("echo 'BEER TIME!'")
+#                     os.system("say 'BEER TIME!'")
+#                     logging.exception('Hit an Exception in code, see test2.txt for more details')
+#                     print(f'Exception in code hit, it looks like: {e}')
+#
+#             else:
+#                 print('Looks like we started running bot on turn or river, folding and moving to next hand')
+#                 while ftr.determine_on_what_street() not in ('pre_flop_play', 'on_flop'):
+#                     time.sleep(2)
+#                     if is_it_my_turn_to_act.is_it_my_turn_to_act():
+#                         click_fold_call_bet('FOLD', False)  # Folding current hand to move to next hand
+#     else:
+#         time.sleep(2)
 
 
 # BELOW IS TO HELP TRACK TIMING OF FUNCTIONS
