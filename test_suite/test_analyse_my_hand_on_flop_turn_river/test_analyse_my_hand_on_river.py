@@ -38,27 +38,45 @@ class TestAnalyseTurnDecision:
                              'extra_information,has_it_been_three_bet,'
                              'expected', [
             # # I have non-shared nuts river1
-            # (False, False, False, False, {}, {}, {'non_shared_nuts': True}, {},
-            #  0, 0, 4, 10, 3, {}, False, ('BET', True)),
-            # # I have non-shared nuts river2
-            # (False, False, False, False, {}, {}, {}, {'non_shared_nuts': True},
-            #  0, 0, 4, 10, 3, {}, False, ('BET', True)),
-            # # I have shared nuts on both rivers
-            # (False, False, False, False, {}, {}, {'shared_nuts': True}, {'shared_nuts': True},
-            #  0, 0, 4, 10, 3, {}, False, ('BET', True)),
+            (False, False, False, False, {}, {}, {'non_shared_nuts': True}, {},
+             0, 0, 4, 10, 3, {}, False, ('BET', True)),
+            # I have non-shared nuts river2
+            (False, False, False, False, {}, {}, {}, {'non_shared_nuts': True},
+             0, 0, 4, 10, 3, {}, False, ('BET', True)),
+            # I have shared nuts on both rivers
+            (False, False, False, False, {}, {}, {'shared_nuts': True}, {'shared_nuts': True},
+             0, 0, 4, 10, 3, {}, False, ('BET', True)),
 
-            # shared nuts on one river and something strong that is not the nuts on other river
-            # N.B. ''sth_strong_non_nuts'' is set by AMHOT.turned_second_nut_flush_turn in the function
-            (False, True, False, False, {}, {}, {'shared_nuts': True}, {},
+            # I have shared nuts on one river and something decent on the other
+            # I am last to act and no one bet
+            (False, False, False, False, {}, {}, {'shared_nuts': True}, {'sth_strong_nothing_completed_on_river': True},
              0, 0, 4, 10, 3, {}, False, ('BET', False)),
-            # Same as above but it was three-bet
-            (False, True, False, False, {}, {}, {'shared_nuts': True}, {},
-             0, 11, 4, 10, 3, {}, True, ('FOLD', False)),
-            # Same as above but it was just bet
-            (False, True, False, False, {}, {}, {'shared_nuts': True}, {},
-             0, 3, 4, 10, 3, {}, False, ('CALL', False)),
+            # Same as above but someone bet, but not 3-bet
+            (False, False, False, False, {}, {}, {'shared_nuts': True}, {'sth_strong_nothing_completed_on_river': True},
+             0, 4, 4, 10, 3, {}, False, ('CALL', False)),
+            # Same as above but someone 3-bet, and I have sth_strong_nothing_completed_on_river
+            (False, False, False, False, {}, {}, {'shared_nuts': True}, {'sth_strong_nothing_completed_on_river': True},
+             0, 12, 4, 10, 3, {}, True, ('CALL', False)),
+            # Same as above but someone 3-bet, but I don't have sth_strong_nothing_completed_on_river on other river, but my_SPR_before_any_betting<=1.5
+            (False, False, False, False, {}, {}, {'shared_nuts': True}, {'sth_strong_completed_on_river': True},
+             0, 12, 1, 1, 5, {}, True, ('CALL', False)),
+            # Same as above but my_SPR_before_any_betting > 1.5
+            (False, False, False, False, {}, {}, {'shared_nuts': True}, {'sth_strong_completed_on_river': True},
+             0, 12, 3, 3, 5, {}, True, ('FOLD', False)),
 
-            # sth_strong_non_nuts on both rivers
+            # Same as above but I am not last to act
+            # no one bet, it was checked on turn, and <= 3 players in pot
+            (False, False, False, False, {}, {}, {'shared_nuts': True}, {'sth_strong_completed_on_river': True},
+             2, 0, 3, 3, 3, {'checked_on_turn': True}, False, ('BET', False)),
+            # Same as above, but someone bet not 3-bet though
+            (False, False, False, False, {}, {}, {'shared_nuts': True}, {'sth_strong_completed_on_river': True},
+             2, 4, 3, 3, 3, {'checked_on_turn': True}, False, ('CALL', False)),
+            # Same as above, but someone 3-bet though, and I have sth_strong_nothing_completed_on_river
+            (False, False, False, False, {}, {}, {'shared_nuts': True}, {'sth_strong_nothing_completed_on_river': True},
+             2, 12, 3, 3, 3, {'checked_on_turn': True}, True, ('CALL', False)),
+            # Same as above, but I do not have sth_strong_nothing_completed_on_river
+            (False, False, False, False, {}, {}, {'shared_nuts': True}, {'sth_strong_completed_on_river': True},
+             2, 12, 3, 3, 3, {'checked_on_turn': True}, True, ('FOLD', False)),
 
             ])
     def test_analyse_my_hand_against_river(self, turned_second_nut_flush_turn1,turned_second_nut_flush_turn2,
@@ -78,14 +96,79 @@ class TestAnalyseTurnDecision:
                 AMHOT.turned_second_nut_flush_turn2 = turned_second_nut_flush_turn2
                 AMHOT.turned_some_straight_turn1 = turned_some_straight_turn1
                 AMHOT.turned_some_straight_turn2 = turned_some_straight_turn2
-                AMHOT.no_players_to_act_ahead_of_me = no_players_to_act_ahead_of_me
-                AMHOT.guy_to_right_bet_size = guy_to_right_bet_size
-                AMHOT.my_SPR = my_SPR
-                AMHOT.my_SPR_before_any_betting = my_SPR_before_any_betting
-                AMHOT.no_players_in_pot = no_players_in_pot
                 actual = ard.analyse_my_hand_against_river(fold_tracker, my_position, guy_to_right_bet_size, extra_information,
                                                           AMHOF, AMHOT, AMHOR, no_players_to_act_ahead_of_me,
                                                           hand_ratings_river1, hand_ratings_river2,
                                                           hand_ratings_river1_summary, hand_ratings_river2_summary,
-                                                          has_it_been_three_bet, no_players_in_pot)
+                                                          has_it_been_three_bet, no_players_in_pot, my_SPR, my_SPR_before_any_betting)
+                assert actual == expected
+
+    @pytest.mark.parametrize('turned_second_nut_flush_turn1,turned_second_nut_flush_turn2,'
+                             'turned_second_nut_house_turn1,turned_second_nut_house_turn2,'
+                             'turned_weak_house_turn1,turned_weak_house_turn2,'
+                             'turned_underhouse_turn1,turned_underhouse_turn2,'
+                             'turned_trips_turn1,turned_trips_turn2,'
+                             'turned_some_straight_turn1,turned_some_straight_turn2,'
+                             'hand_ratings_river1,hand_ratings_river2,'
+                             'hand_ratings_river1_summary,hand_ratings_river2_summary,'
+                             'no_players_to_act_ahead_of_me,'
+                             'guy_to_right_bet_size,'
+                             'my_SPR,my_SPR_before_any_betting,'
+                             'no_players_in_pot,'
+                             'extra_information,has_it_been_three_bet,'
+                             'expected', [
+
+    # Below are considerations where I hit something decent made on the turn
+    # I am last to act and no one bet
+     (False, True, False, False, False, False, False, False, False, False, False, False,
+      {}, {}, {'shared_nuts': True}, {},
+      0, 0, 4, 10, 3, {}, False, ('BET', False)),
+    # It was checked on turn and checked to me on the river (can be full ring, anything really)
+    (False, True, False, False, False, False, False, False, False, False, False, False,
+     {}, {}, {'shared_nuts': True}, {},
+     0, 0, 4, 10, 3, {'checked_on_turn': True}, False, ('BET', False)),
+    # Same as above but someone bet but not 3-bet
+    (False, True, False, False, False, False, False, False, False, False, False, False,
+     {}, {}, {'shared_nuts': True}, {},
+     0, 3, 4, 10, 3, {'checked_on_turn': True}, False, ('CALL', False)),
+    # Someone bet but not 3-bet, calling it my hand is strong enough
+    (False, True, False, False, False, False, False, False, False, False, False, False,
+     {}, {}, {'shared_nuts': True}, {},
+     0, 3, 4, 10, 3, {'checked_on_turn': True}, False, ('CALL', False)),
+
+    ])
+    def test_analyse_my_hand_against_river_turn_stuff(self, turned_second_nut_flush_turn1,turned_second_nut_flush_turn2,
+                                                     turned_second_nut_house_turn1,turned_second_nut_house_turn2,
+                                                     turned_weak_house_turn1,turned_weak_house_turn2,
+                                                     turned_underhouse_turn1,turned_underhouse_turn2,
+                                                     turned_trips_turn1,turned_trips_turn2,
+                                                     turned_some_straight_turn1,turned_some_straight_turn2,
+                                                     hand_ratings_river1,hand_ratings_river2,
+                                                     hand_ratings_river1_summary,hand_ratings_river2_summary,
+                                                     no_players_to_act_ahead_of_me,
+                                                     guy_to_right_bet_size,
+                                                     my_SPR,my_SPR_before_any_betting,
+                                                     no_players_in_pot,
+                                                     extra_information,has_it_been_three_bet,
+                                                     expected):
+            with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
+                ard = AnalyseRiverDecision(guy_to_right_bet_size, pot_size, num_list, suit_list, river1, river2)
+
+                AMHOT.turned_second_nut_flush_turn1 = turned_second_nut_flush_turn1
+                AMHOT.turned_second_nut_flush_turn2 = turned_second_nut_flush_turn2
+                AMHOT.turned_second_nut_house_turn1 = turned_second_nut_house_turn1
+                AMHOT.turned_second_nut_house_turn2 = turned_second_nut_house_turn2
+                AMHOT.turned_weak_house_turn1 = turned_weak_house_turn1
+                AMHOT.turned_weak_house_turn2 = turned_weak_house_turn2
+                AMHOT.turned_underhouse_turn1 = turned_underhouse_turn1
+                AMHOT.turned_underhouse_turn2 = turned_underhouse_turn2
+                AMHOT.turned_trips_turn1 = turned_trips_turn1
+                AMHOT.turned_trips_turn2 = turned_trips_turn2
+                AMHOT.turned_some_straight_turn1 = turned_some_straight_turn1
+                AMHOT.turned_some_straight_turn2 = turned_some_straight_turn2
+                actual = ard.analyse_my_hand_against_river(fold_tracker, my_position, guy_to_right_bet_size, extra_information,
+                                                          AMHOF, AMHOT, AMHOR, no_players_to_act_ahead_of_me,
+                                                          hand_ratings_river1, hand_ratings_river2,
+                                                          hand_ratings_river1_summary, hand_ratings_river2_summary,
+                                                          has_it_been_three_bet, no_players_in_pot, my_SPR, my_SPR_before_any_betting)
                 assert actual == expected

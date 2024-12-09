@@ -296,7 +296,8 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
                                                         no_players_to_act_ahead_of_me,
                                                         my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
                                                         hand_ratings_river1_summary, hand_ratings_river2_summary,
-                                                        has_it_been_three_bet, no_players_in_pot)
+                                                        has_it_been_three_bet, no_players_in_pot,
+                                                        my_SPR, my_SPR_before_any_betting)
 
     # Add check raise check here
     check_raise_conditions = are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,

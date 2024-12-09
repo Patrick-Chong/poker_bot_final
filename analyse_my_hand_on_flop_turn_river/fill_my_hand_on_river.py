@@ -80,8 +80,10 @@ class FillMyHandOnRiver:
 
         # rivered set with nothing complete
         self.river_set_nothing_complete_generator = self.set_nothing_complete_river1()
-        self.did_i_river_set_nothing_complete_river1 = self.river_set_nothing_complete_generator[0]
-        self.did_i_river_set_nothing_complete_river2 = self.river_set_nothing_complete_generator[1]
+        self.did_i_river_top_set_nothing_complete_river1 = self.river_set_nothing_complete_generator[0]
+        self.did_i_river_top_set_nothing_complete_river2 = self.river_set_nothing_complete_generator[1]
+        self.did_i_river_set_nothing_complete_river1 = self.river_set_nothing_complete_generator[2]
+        self.did_i_river_set_nothing_complete_river2 = self.river_set_nothing_complete_generator[3]
 
         # rivered top two pair nothing complete
         self.river_set_nothing_complete_generator = self.river_two_pair_nothing_complete()
@@ -128,14 +130,14 @@ class FillMyHandOnRiver:
         hand_ratings_river1['non_shared_nuts']['quads'] = True if self.did_i_river_quads_or_house_on_river1 == 'quads' else False
         hand_ratings_river1['non_shared_nuts']['straight_flush'] = True if self.did_i_river_straight_flush_river1 else False
         hand_ratings_river1['non_shared_nuts']['non_shared_house'] = True if self.rivered_nut_house_non_shared_river1 else False
-        hand_ratings_river1['non_shared_nuts']['top_set_nothing_completed'] = True if self.did_i_river_set_on_river1 == 'top' else False
+        hand_ratings_river1['non_shared_nuts']['top_set_nothing_completed'] = True if self.did_i_river_top_set_nothing_complete_river1 else False
 
         hand_ratings_river2['non_shared_nuts']['nut_flush'] = True if self.did_i_river_flush_on_river2 == 'nut' else False
         hand_ratings_river2['non_shared_nuts']['overhouse'] = True if self.did_i_river_quads_or_house_on_river2 == 'over_house' else False
         hand_ratings_river2['non_shared_nuts']['quads'] = True if self.did_i_river_quads_or_house_on_river2 == 'quads' else False
         hand_ratings_river2['non_shared_nuts']['straight_flush'] = True if self.did_i_river_straight_flush_river2 else False
         hand_ratings_river2['non_shared_nuts']['non_shared_house'] = True if self.rivered_nut_house_non_shared_river2 else False
-        hand_ratings_river2['non_shared_nuts']['top_set_nothing_completed'] = True if self.did_i_river_set_on_river2 == 'top' else False
+        hand_ratings_river2['non_shared_nuts']['top_set_nothing_completed'] = True if self.did_i_river_top_set_nothing_complete_river2 else False
 
         hand_ratings_river1['shared_nuts']['nut_straight'] = True if self.did_i_river_straight_on_river1 == 'nut_straight' else False
         hand_ratings_river1['shared_nuts']['nut_house'] = True if self.did_i_river_quads_or_house_on_river1 == 'nut_house' else False
@@ -717,11 +719,13 @@ class FillMyHandOnRiver:
         return False, False
 
     def set_nothing_complete_river1(self):
-        top_set_nothing_complete_river1 = True if
+        top_set_nothing_complete_river1 = True if self.did_i_river_set_on_river1 == 'top' else False
+        top_set_nothing_complete_river2 = True if self.did_i_river_set_on_river2 == 'top' else False
         some_set_nothing_complete_river1 = True if self.did_i_river_set_on_river1 and self.nothing_completed_river1 else False
         some_set_nothing_complete_river2 = True if self.did_i_river_set_on_river2 and self.nothing_completed_river2 else False
 
-        return soome_set_nothing_complete_river1, some_set_nothing_complete_river2
+        return (top_set_nothing_complete_river1, top_set_nothing_complete_river2,
+                some_set_nothing_complete_river1, some_set_nothing_complete_river2)
 
     def river_two_pair_nothing_complete(self):
         rivered_top_two_pair_noth_complete_river1 = True if self.top_two_pair_on_river1 and self.nothing_completed_river1 else False
