@@ -55,15 +55,17 @@ def am_i_in_position_to_bettor_calculator(player_plaques, my_position=None):
     """
     if my_position == 6:
         return True  # I am in position to everyone
-    players_between_the_button_to_me = [pos for pos in range(1, my_position)]
+    players_between_the_button_to_me = [pos for pos in range(my_position+1, 7)]
     for player in players_between_the_button_to_me:
         if player_plaques[player] == 'orange':
-            return True
-    return False
+            return False
+    return True
 
 
-def my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size):
-    """If it has NOT been three bet, then calculate my_SPR as my_stack divided by pot.
+def my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size, my_position=None):
+    """
+    V IMPORTANT TO NOTE:
+    If it has NOT been three bet, then calculate my_SPR as my_stack divided by pot.
     If it has been three-bet then calculate it as my_stack divided by pot * 4.
 
     I make a distinction between my_SPR and my_SPR_before_betting.
@@ -73,14 +75,14 @@ def my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size):
     The former is used more for pot odds calculation.
     """
     if has_it_been_three_bet:
-        return (stack_tracker[my_position] / pot_size * 4), (stack_tracker[my_position] / pot_size)
+        return (stack_tracker[my_position] / (pot_size * 4)), (stack_tracker[my_position] / pot_size)
     else:
         return (stack_tracker[my_position] / pot_size), (stack_tracker[my_position] / pot_size)
 
 
 def are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
                                    pot_size, my_SPR, stack_tracker, guy_to_right_bet_size,
-                                   street_we_are_on, check_raise_hand_condition):
+                                   street_we_are_on, check_raise_hand_condition, my_position=False):
     """
     Calculations below on when to check-raise
     (To guide this calculation, I want to check-raise in any scenario, where after I've check raised,
@@ -117,6 +119,7 @@ def are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
         # BUT THAT'S OKAY BECAUSE IN click_fold_call_bet I WILL BET/RAISE IF THIS FUNCTION HERE RETURNS FALSE
         # AND THE ACTION ON ME IS TO BET.
         return False
+
     pos_of_players_ahead_of_me = []
     pos_of_players_ahead_of_me_not_folded = []
     if my_position != 6:
@@ -129,8 +132,8 @@ def are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
 
     if street_we_are_on == 'turn' and 2.5 < my_SPR < 13.5:
         return True
-    if street_we_are_on == 'flop' and my_SPR <= 40.5:
-        return True
+    if street_we_are_on == 'flop':  # if SPR is high I would still check raise? Yes I believe so.
+        return True                 # idea of check raising on flop is to get as much in the pot as possible.
 
     return False
 
@@ -160,7 +163,6 @@ def go_to_the_right_street(action, street_we_are_on, extra_information,
         logger.info('Running analysis on_turn to see what action to take')
         if not AMHOT:
             print('broke in app.py like 100 running turn analysis without filling in my turn hand ratings??? ')
-            breakpoint()
         action, extra_information = run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
                                                                     my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
                                                                     my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
@@ -169,7 +171,7 @@ def go_to_the_right_street(action, street_we_are_on, extra_information,
     elif street_we_are_on == 'on_river':
         print('Running analysis on_river to see what action to take')
         logger.info('Running analysis on_river to see what action to take')
-        # Note signature of run_this_on_the_river_app_dot_py is different to flop and turn, don't go change it.
+        # Note signature of run_this_on_the_river_app_dot_py is different from flop and turn, don't go change it.
         action, extra_information = run_this_on_the_river_app_dot_py(extra_information, flop_turn_river_cards_board_1, flop_turn_river_cards_board_2,
                                                                      AMHOF, AMHOT, AMHOR, my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
                                                                      hand_ratings_board1_summary, hand_ratings_board2_summary)
@@ -184,7 +186,7 @@ def run_this_on_pre_flop_app_dot_py(does_my_hand_meet_5k_strat, extra_pre_flop_h
     am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques)
     action_pre_flop, extra_information = RPF.pre_flop_action(does_my_hand_meet_5k_strat,
                                                              extra_pre_flop_hands_to_play, has_it_been_three_bet)
-    click_fold_call_bet(action_pre_flop, 100)
+    click_fold_call_bet(action_pre_flop, 100)  # we don't use second argument in pre_flop (my_SPR_before_any_betting)
 
     # Available for me to use on future streets:
     # extra_information['i_bet_pre_flop']
@@ -205,7 +207,7 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     player_plaques = get_plaques(my_position)  # dictionary of player position to their color of plaque
-    guy_to_right_bet_size = pot_size if sum(colour == 'orange' for colour in player_plaques.values()) == 2 else 0
+    guy_to_right_bet_size = pot_size if any(colour == 'orange' for colour in player_plaques.values()) else 0
     has_it_been_three_bet = True if sum(colour in ('orange', 'pink') for colour in player_plaques.values()) >= 2 else False
     am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques)
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
@@ -241,7 +243,7 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
     PSABM = PotSizeAndActionBehindMe(my_position)
     pot_size = PSABM.pot_size(big_blind)
     player_plaques = get_plaques(my_position)  # dictionary of player position to their color of plaque
-    guy_to_right_bet_size = pot_size if sum(colour == 'orange' for colour in player_plaques.values()) == 2 else 0
+    guy_to_right_bet_size = pot_size if any(colour == 'orange' for colour in player_plaques.values()) else 0
     has_it_been_three_bet = True if sum(colour in ('orange', 'pink') for colour in player_plaques.values()) >= 2 else False
     am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques)
     total_pot_including_bets = PSABM.total_bet_amount_under_pot()
@@ -278,7 +280,7 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
     PSABM = PotSizeAndActionBehindMe(my_position)
     pot_size = PSABM.pot_size(big_blind)
     player_plaques = get_plaques(my_position)  # dictionary of player position to their color of plaque
-    guy_to_right_bet_size = pot_size if sum(colour == 'orange' for colour in player_plaques.values()) == 2 else 0
+    guy_to_right_bet_size = pot_size if any(colour == 'orange' for colour in player_plaques.values()) else 0
     has_it_been_three_bet = True if sum(colour in ('orange', 'pink') for colour in player_plaques.values()) >= 2 else False
     am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques)
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
