@@ -5,8 +5,15 @@ from unittest.mock import Mock
 from mock import patch
 
 from poker_bot_final.app import (calculate_no_players_to_act, am_i_in_position_to_bettor_calculator, my_SPR_calculator,
+<<<<<<< HEAD
                                  are_check_raise_conditions_met, go_to_the_right_street, run_this_on_pre_flop_app_dot_py,
                                  fill_my_hand_rating_on_flop_turn_river, run_new_hand)
+||||||| 8606f78
+                                 are_check_raise_conditions_met, go_to_the_right_street, run_this_on_pre_flop_app_dot_py)
+=======
+                                 are_check_raise_conditions_met, go_to_the_right_street, run_this_on_pre_flop_app_dot_py,
+                                 fill_my_hand_rating_on_flop_turn_river)
+>>>>>>> 209466468fbdfc25399b97cd6685178ff1a16e07
 
 ###############################
 """
@@ -155,6 +162,7 @@ class GoToRightStreetTest(unittest.TestCase):
             mocked_function.assert_called_once()
 
 
+<<<<<<< HEAD
 # NOTE I have skipped out testing the functions:
 # run_this_on_pre_flop_app_dot_py
 # run_this_on_the_turn_app_dot_py
@@ -267,3 +275,32 @@ def test_run_new_hand_previous_street_detected(mock_determine_on_what_street, mo
 
     assert actual == expected
 
+||||||| 8606f78
+=======
+
+@pytest.mark.parametrize('street_we_are_on,expected', [
+        # I am on the button, so I am in position to bettor
+        ('pre_flop_play', [True, True, {}, {}, {}, {},
+                           None, None, 'pre_flop_play',
+                           {'pre_flop_play': True, 'on_flop': False, 'on_turn': False, 'on_river': False, 'first_run': True},
+                           False, None, None, None]),
+        # ('on_flop'),
+        # ('on_turn'),
+        # ('on_river')
+])
+@mock.patch('poker_bot_final.app.ShouldWePlayThisPreFlopHand')
+@mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river.FlopTurnRiver.determine_on_what_street')
+def test_fill_my_hand_rating_on_flop_turn_river(mock_determine_on_what_street, mock_ShouldWePlayThisPreFlopHand,
+                                                street_we_are_on, expected):
+    mock_determine_on_what_street.return_value = street_we_are_on
+    mock_ShouldWePlayThisPreFlopHand.does_my_hand_meet_5k_strat.return_value = True
+    mock_ShouldWePlayThisPreFlopHand.does_my_hand_meet_5k_strat.return_value = True
+    fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information, AMHOF, AMHOT, AMHOR,
+                                           my_hand_rating_made_on_board1={}, my_hand_rating_made_on_board2={},
+                                           my_hand_rating_draw_on_board1={}, my_hand_rating_draw_on_board2={},
+                                           hand_ratings_board1_summary={}, hand_ratings_board2_summary={},
+                                           response_to_three_bet=None, flop_turn_river_cards_board_1=None, flop_turn_river_cards_board_2=None,
+                                           misdetected_board=False,
+                                           my_position=None, num_list=[], suit_list=[])
+
+>>>>>>> 209466468fbdfc25399b97cd6685178ff1a16e07

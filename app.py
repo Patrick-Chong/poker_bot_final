@@ -311,22 +311,25 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
     return action_on_river, extra_information
 
 
-def fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information, AMHOF, AMHOT, AMHOR):
+def fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information, AMHOF, AMHOT, AMHOR,
+                                           my_hand_rating_made_on_board1={}, my_hand_rating_made_on_board2={},
+                                           my_hand_rating_draw_on_board1={}, my_hand_rating_draw_on_board2={},
+                                           hand_ratings_board1_summary={}, hand_ratings_board2_summary={},
+                                           response_to_three_bet=None, flop_turn_river_cards_board_1=None,
+                                           flop_turn_river_cards_board_2=None,
+                                           misdetected_board=False,
+                                           my_position=None, num_list=[], suit_list=[]):
     """
     Fill my hand rating before it is my turn to act - I only need to know what is on the flop, turn or river
     to fill this in.
     """
-    my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2 = dict(), dict(), dict(), dict()
-    hand_ratings_board1_summary, hand_ratings_board2_summary = dict(), dict()
-    response_to_three_bet, flop_turn_river_cards_board_1, flop_turn_river_cards_board_2 = None, None, None
-    misdetected_board = False
+
     street_we_are_on = ftr.determine_on_what_street()
     streets_completed[street_we_are_on] = True
     print(f'Filling in my hand_rating strength on street {street_we_are_on}')
     logger.info(f'Filling in my hand_rating strength on street {street_we_are_on}')
 
     if street_we_are_on == 'pre_flop_play':
-        breakpoint()
         SWPTPFH = ShouldWePlayThisPreFlopHand(my_position, num_list, suit_list)
         my_hand_rating_made_on_board1 = SWPTPFH.does_my_hand_meet_5k_strat()
         my_hand_rating_made_on_board2 = SWPTPFH.extra_pre_flop_hands_to_play()
