@@ -3,7 +3,8 @@ import time
 
 
 def click_fold_call_bet(action, my_SPR_before_any_betting,
-                        check_raise_conditions_met=False, guy_to_right_bet_size=0):
+                        check_raise_conditions_met=False, guy_to_right_bet_size=0,
+                        expected_street=None):
     """
     'action' argument will be one of three input strings: 'CALL', "FOLD", 'BET'.
     Note that Call/check and bet/raise are the same button, so just use the same name.
@@ -16,6 +17,17 @@ def click_fold_call_bet(action, my_SPR_before_any_betting,
     to False, because it means I will be raising their bet anyway.
     And whether someone bets behind me or in front of me, the computer treats it the same.
     """
+    # final check to see we are on expected street before taking action
+    if expected_street != ftr.determine_on_what_street():
+        # FOLDING
+        pyautogui.moveTo(320, 815)
+        pyautogui.write('9')
+        time.sleep(1.3)
+        # Sometimes, we need to click an additional 'yes'/'confirm'
+        pyautogui.moveTo(578, 588)  # coordinates are not right change it here
+        pyautogui.write('9')
+        raise Exception("We were about to click FOLD/CALL/BET but street_we_are_on != ftr.determine_on_what_street()")
+
     if action == 'BET' and check_raise_conditions_met:
         if my_SPR_before_any_betting <= 1.99:  # my_SPR is too low to CR, just bet, it is most likely going to go in
             action = 'BET'
