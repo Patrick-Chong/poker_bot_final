@@ -21,7 +21,7 @@ import os
 
 ftr = FlopTurnRiver()
 rfot = RunFirstOneTime()
-is_it_my_turn_to_act = IsItMyTurnToAct()
+check_my_turn_to_act = IsItMyTurnToAct()
 plip = PlayersLeftInPot()
 import time
 import logging
@@ -319,14 +319,14 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information,
     my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2 = dict(), dict(), dict(), dict()
     hand_ratings_board1_summary, hand_ratings_board2_summary = dict(), dict()
     response_to_three_bet, flop_turn_river_cards_board_1, flop_turn_river_cards_board_2 = None, None, None
-    misdetected_board, is_board_exploitable_on_flop = False, False
-
+    misdetected_board = False
     street_we_are_on = ftr.determine_on_what_street()
     streets_completed[street_we_are_on] = True
     print(f'Filling in my hand_rating strength on street {street_we_are_on}')
     logger.info(f'Filling in my hand_rating strength on street {street_we_are_on}')
 
     if street_we_are_on == 'pre_flop_play':
+        breakpoint()
         SWPTPFH = ShouldWePlayThisPreFlopHand(my_position, num_list, suit_list)
         my_hand_rating_made_on_board1 = SWPTPFH.does_my_hand_meet_5k_strat()
         my_hand_rating_made_on_board2 = SWPTPFH.extra_pre_flop_hands_to_play()
@@ -342,7 +342,6 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information,
             my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, \
             my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,\
             hand_ratings_board1_summary, hand_ratings_board2_summary = AMHOF.my_hand_ratings_on_both_flops(extra_information)
-
             flop_turn_river_cards_board_1, flop_turn_river_cards_board_2 = flop1, flop2
 
     elif street_we_are_on == 'on_turn':
@@ -352,7 +351,6 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information,
             AMHOT = FillMyHandOnTurn(num_list, suit_list, turn1, turn2)
             my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2, \
             hand_ratings_board1_summary, hand_ratings_board2_summary = AMHOT.my_hand_ratings_on_both_turns()
-
             flop_turn_river_cards_board_1, flop_turn_river_cards_board_2 = turn1, turn2
 
     elif street_we_are_on == 'on_river':
@@ -370,7 +368,7 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information,
     return my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2, \
            hand_ratings_board1_summary, hand_ratings_board2_summary, \
            flop_turn_river_cards_board_1, flop_turn_river_cards_board_2, street_we_are_on, streets_completed, misdetected_board, \
-           is_board_exploitable_on_flop, AMHOF, AMHOT, AMHOR
+           AMHOF, AMHOT, AMHOR
 
 
 def analyse_current_street(streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
@@ -378,19 +376,23 @@ def analyse_current_street(streets_completed, street_we_are_on, action, extra_in
                            hand_ratings_board1_summary, hand_ratings_board2_summary,
                            flop_turn_river_cards_board_1, flop_turn_river_cards_board_2,
                            street_to_num_mapper, AMHOF, AMHOT, AMHOR):
+    """
+    N.B. if previous_street is detected or pre_flop_edge_case has been hit, you don't wan to
+    fold your current hand, instead you want to just return and run your bot from the start again!
+    """
 
     latest_street = max(street_to_num_mapper[street] for street in streets_completed if streets_completed[street])
     if street_to_num_mapper[street_we_are_on] < latest_street:
-        print('we are in a previous street to latest street, i.e a new hand so FOLD and move to new hand')
-        logger.info('we are in a previous street to latest street, i.e a new hand so FOLD and move to new hand')
-        return 'FOLD', extra_information
+        print('previous_street_detected')
+        logger.info('previous_street_detected')
+        return None, {}, 'previous_street_detected'
     while streets_completed[street_we_are_on]:
-        if is_it_my_turn_to_act.is_it_my_turn_to_act():
+        if check_my_turn_to_act.is_it_my_turn_to_act():
             street_we_are_on = ftr.determine_on_what_street()
-            if street_we_are_on == 'pre_flop' and check_pre_flop_edge_case():
-                print(f'new street detected, breaking out of current street, streets_completed looks like: {streets_completed}')
-                logger.info(f'new street detected, breaking out of current street, streets_completed looks like: {streets_completed}')
-                break
+            if street_we_are_on == 'pre_flop_play' and check_pre_flop_edge_case():
+                print(f'pre_flop_edge_case hit, moving to new hand')
+                logger.info(f'pre_flop_edge_case hit, moving to new hand')
+                return None, {}, 'pre_flop_edge_case_hit'
             # if it is my turn to act, it means I acted and someone bet or raised ahead of me, so it is my turn again.
             action, extra_information = go_to_the_right_street(action, street_we_are_on, extra_information,
                                                                my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
@@ -398,29 +400,30 @@ def analyse_current_street(streets_completed, street_we_are_on, action, extra_in
                                                                hand_ratings_board1_summary, hand_ratings_board2_summary,
                                                                flop_turn_river_cards_board_1, flop_turn_river_cards_board_2,
                                                                AMHOF, AMHOT, AMHOR)
-            # DO NOT remove sleep, otherwise it detects my turn twice when it's supposed to do it once because of speed of while loop
+            # DO NOT remove sleep, otherwise it detects my turn twice when it's supposed to do it
+            # once because of speed of while loop
             time.sleep(2)
             if action == 'FOLD':
                 click_fold_call_bet('FOLD', False)
-                break
+                return 'FOLD', extra_information, False
             street_we_are_on = ftr.determine_on_what_street()
             latest_street = max(street_to_num_mapper[street] for street in streets_completed if streets_completed[street])
             if street_to_num_mapper[street_we_are_on] < latest_street:
-                print('we are in a previous street then the latest one, i.e. new hand so FOLD and move to next hand')
-                logger.info('we are in a previous street then the latest one, i.e. new hand so FOLD and move to next hand')
-                return 'FOLD', extra_information
+                print('previous_street_detected')
+                logger.info('previous_street_detected')
+                return None, {}, 'previous_street_detected'
         street_we_are_on = ftr.determine_on_what_street()
         if not streets_completed[street_we_are_on]:
-            print(f'new street detected, breaking out of current street, streets_completed looks like: {streets_completed}')
-            logger.info(f'new street detected, breaking out of current street, streets_completed looks like: {streets_completed}')
-            break
+            print(f'new street detected, streets_completed looks like: {streets_completed}')
+            logger.info(f'new street detected, streets_completed looks like: {streets_completed}')
+            return action, extra_information, False
     street_we_are_on = ftr.determine_on_what_street()
     if street_to_num_mapper[street_we_are_on] < latest_street:
-        print('we are in a previous street then the latest one, i.e. new hand so FOLD and move to next hand')
-        logger.info(f'new street detected, breaking out of current street, streets_completed looks like: {streets_completed}')
-        return 'FOLD', extra_information
+        print('previous_street_detected')
+        logger.info('previous_street_detected')
+        return None, {}, 'previous_street_detected'
 
-    return action, extra_information
+    return action, extra_information, False
 
 
 def check_pre_flop_edge_case():
@@ -444,26 +447,27 @@ def check_pre_flop_edge_case():
     return False
 
 
-def run_new_hand():
-    # Our hand should be live here
-    extra_information = dict()
-    streets_completed = {'pre_flop_play': False, 'on_flop': False, 'on_turn': False, 'on_river': False, 'first_run': True}
-    my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2 = 0, 0, 0, 0
-    is_board_exploitable_on_flop = False
-    flop_turn_river_cards_board_1, flop_turn_river_cards_board_2 = None, None
-    AMHOF, AMHOT, AMHOR = None, None, None
-    street_to_num_mapper = {'first_run': -1, 'pre_flop_play': 0, 'on_flop': 1, 'on_turn': 2, 'on_river': 3}
+# I am passing in the below arguments just for unit testing
+def run_new_hand(extra_information={},
+                 streets_completed = {'pre_flop_play': False, 'on_flop': False, 'on_turn': False, 'on_river': False, 'first_run': True},
+                 my_hand_rating_made_on_board1=0, my_hand_rating_made_on_board2=0, my_hand_rating_draw_on_board1=0, my_hand_rating_draw_on_board2=0,
+                 hand_ratings_board1_summary={}, hand_ratings_board2_summary={},
+                 flop_turn_river_cards_board_1=None, flop_turn_river_cards_board_2=None,
+                 AMHOF=None, AMHOT=None, AMHOR=None,
+                 street_to_num_mapper = {'first_run': -1, 'pre_flop_play': 0, 'on_flop': 1, 'on_turn': 2, 'on_river': 3}):
 
+    # Our hand should be live here
     while True:
         # For each hand, we are inside this while loop
         action = None
         street_we_are_on = ftr.determine_on_what_street()
         latest_street = max(street_to_num_mapper[street] for street in streets_completed if streets_completed[street])
 
-        # one issue of detection is to know if we go into the below while statement and it is again our turn to act,
-        # OR if it is people behind us yet to act and we are on the same street- need to make this distinction
-        while streets_completed[street_we_are_on]:  # remain in this loop as long as we are on current street,
-                                                    # but break if new street or previous street or we are on the next street.
+        # We jump into this while statement once we have filled in out current hand (in fill_my_hand... it marks the current street as True),
+        # and we stay in this while statement until we are in a different street.
+        # We do this because if it is our turn to act twice but in the same street, then we don't need to run fill_my_hand... again,
+        # only need to run analyse_my_hand...
+        while streets_completed[street_we_are_on]:
             # We are on the next street
             street_we_are_on = ftr.determine_on_what_street()
             if street_to_num_mapper[street_we_are_on] > latest_street:
@@ -471,38 +475,45 @@ def run_new_hand():
                 break
             # We are in a previous street than the latest one, so must be next hand -> FOLD
             if street_to_num_mapper[street_we_are_on] < latest_street:
-                print('we are in previous stree than latest, i.e. new hand so FOLDING')
-                logger.info('we are in previous stree than latest, i.e. new hand so FOLDING')
-                break
+                print('previous_street_detected moving on to next hand')
+                logger.info('previous_street_detected moving on to next hand')
+                return 'end_of_current_hand_previous_street_detected_so_new_hand'
 
             # We are on same street, and it is my turn to act again
-            if is_it_my_turn_to_act.is_it_my_turn_to_act() and streets_completed[street_we_are_on] and street_we_are_on == ftr.determine_on_what_street():
-                if street_we_are_on == 'pre_flop' and check_pre_flop_edge_case():
-                    break
-                action, extra_information = analyse_current_street(streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
-                                                                           my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
-                                                                           hand_ratings_board1_summary, hand_ratings_board2_summary,
-                                                                           flop_turn_river_cards_board_1, flop_turn_river_cards_board_2, street_to_num_mapper,
-                                                                           AMHOF, AMHOT, AMHOR)
+            if check_my_turn_to_act.is_it_my_turn_to_act() and streets_completed[street_we_are_on] and street_we_are_on == ftr.determine_on_what_street():
+                if street_we_are_on == 'pre_flop_play' and check_pre_flop_edge_case():
+                    return 'end_of_current_hand_due_to_pre_flop_edge_case' # return and end the hand
+                action, extra_information, end_hand_reason = analyse_current_street(streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
+                                                                   my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
+                                                                   hand_ratings_board1_summary, hand_ratings_board2_summary,
+                                                                   flop_turn_river_cards_board_1, flop_turn_river_cards_board_2, street_to_num_mapper,
+                                                                   AMHOF, AMHOT, AMHOR)
+                if end_hand_reason:
+                    # If previous street detected, you don't want to fold ur current hand,
+                    # you just want to re-run bot from start
+                    # click_fold_call_bet('FOLD', 10, )
+                    print(f'ending current hand because: {end_hand_reason}')
+                    logger.info(f'ending current hand because: {end_hand_reason}')
+                    return end_hand_reason
+
                 if action == 'FOLD':
-                    break
+                    click_fold_call_bet('FOLD', 10, )
+                    return 'end_of_current_hand_we_folded_after_analyse_current_street'
 
         # Check if we are in a previous street to the latest one seen.
-        street_we_are_on = ftr.determine_on_what_street()
-        if street_to_num_mapper[street_we_are_on] < latest_street:
-            print('we are in a previous street to the latest one, i.e. new hand, so FOLDING')
-            logger.info('we are in a previous street to the latest one, i.e. new hand, so FOLDING')
-            break
-        if action == 'FOLD':
-            click_fold_call_bet('FOLD', False)
-            break
+        # Leaving this here for now but I don't think this is scenario is ever possible
+        # street_we_are_on = ftr.determine_on_what_street()
+        # if street_to_num_mapper[street_we_are_on] < latest_street:
+        #     print('we are in a previous street to the latest one, i.e. new hand, so FOLDING')
+        #     logger.info('we are in a previous street to the latest one, i.e. new hand, so FOLDING')
+        #     return 'end_of_current_hand_previous_street_detected_so_new_hand'
 
         # Fill in strength of my hand on each street
         if not streets_completed[street_we_are_on]:
             my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2, \
             hand_ratings_board1_summary, hand_ratings_board2_summary, \
             flop_turn_river_cards_board_1, flop_turn_river_cards_board_2, street_we_are_on, \
-            streets_completed, misdetected_board, is_board_exploitable_on_flop, \
+            streets_completed, misdetected_board, \
             AMHOF, AMHOT, AMHOR = fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information, AMHOF, AMHOT, AMHOR)
 
             print(f'finished filling in my hand rating on street: {street_we_are_on}, waiting for my turn to act.')
@@ -510,86 +521,64 @@ def run_new_hand():
                 print('####################  BOARD WAS MISDETECTED, FOLDING CURRENT HAND  ###########################')
                 print(f'We are on street {ftr.determine_on_what_street()}')
                 click_fold_call_bet('FOLD', False)
-                break
-
-        street_we_are_on = ftr.determine_on_what_street()
-        if street_we_are_on == 'pre_flop' and check_pre_flop_edge_case():
-            print('pre_flop edge case has been hit, so breaking out of hand ###############')
-            break
-
-        if action == 'FOLD':
-            click_fold_call_bet('FOLD', False)
-            break
+                return 'misdetected_hand_folding_and_moving_to_next_hand'
 
     print('############end of hand detected, moving to new hand##############')
     logger.info('#########end of hand detected, moving to new hand#############')
-    return
+    return 'end_of_current_hand'  # returning something just for unit testing purposes
 
 
 def generate_print_and_log_static_info():
-    my_position = None
-    num_list = None
-    suit_list = None
-    big_blind = None
-    my_pos_in_current_hand = None
-    static_info_detection_failed = False
+
     # generate static information
-    try:
-        my_position = rfot.take_ss_and_determine_position()
-        num_suit_list_generator = rfot.run_num_list_suit_list(1)
-        num_list = num_suit_list_generator[0]
-        suit_list = num_suit_list_generator[1]
-        big_blind = 0.2
-        print(f'my_position:{my_position}')
-        print(f'num_list:{num_list}')
-        print(f'suit_list:{suit_list}')
-        print(f'big_blind:{big_blind}')
-        logger.info(f"my_position is: {my_position}")
-        logger.info(f"num_list is: {num_list}")
-        logger.info(f"suit_list is: {suit_list}")
-        logger.info(f"big_blind is: {big_blind}")
-        my_pos_in_current_hand = my_position
-    except:
-        print('##############ALERT##############')
-        print('SOMETHING BROKE IN generate_print_log_static_info function while generating static info')
-        print('FOLDING current hand and moving onto next one')
-        static_info_detection_failed = True
+    my_position = rfot.take_ss_and_determine_position()
+    num_suit_list_generator = rfot.run_num_list_suit_list(1)
+    num_list = num_suit_list_generator[0]
+    suit_list = num_suit_list_generator[1]
+    big_blind = 0.2
+    print(f'my_position:{my_position}')
+    print(f'num_list:{num_list}')
+    print(f'suit_list:{suit_list}')
+    print(f'big_blind:{big_blind}')
+    logger.info(f"my_position is: {my_position}")
+    logger.info(f"num_list is: {num_list}")
+    logger.info(f"suit_list is: {suit_list}")
+    logger.info(f"big_blind is: {big_blind}")
+    my_pos_in_current_hand = my_position
 
-    return my_position, num_list, suit_list, big_blind, my_pos_in_current_hand, static_info_detection_failed
+    return my_position, num_list, suit_list, big_blind, my_pos_in_current_hand
 
 
-# while True:
-#     if check_if_my_cards_are_live():
-#         print('#################### NOW STARTING A NEW HAND ###############')
-#         my_position, num_list, suit_list, big_blind, my_pos_in_current_hand, static_info_detection_failed = generate_print_and_log_static_info()
+while True:
+    if check_if_my_cards_are_live():
+        print('#################### NOW STARTING A NEW HAND ###############')
+        # Start by generating the static information; run all the coordinates scripts
+        try:
+            my_position, num_list, suit_list, big_blind, my_pos_in_current_hand = generate_print_and_log_static_info()
+        except error as err:
+            print(f'station info generation raised an exception here is the error: {err}')
+            logging.error(f'station info generation raised an exception here is the error: {err}')
+            click_fold_call_bet('FOLD', False)  # Folding current hand to move to next hand
+            breakpoint()  # Break here because if static generation failed likely it will fail on all runs, so stop bot from running**
+
+
+        if ftr.determine_on_what_street() in ('pre_flop_play', 'on_flop'):  # on_flop in case it is bomb pot
+            # Below will keep the bot running even if an Exception is hit
+            try:
+                return_sth_to_help_unit_testing = run_new_hand()  # ENTRY POINT!!!!
+            except error as err:
+                os.system("echo 'BEER TIME!'")
+                os.system("say 'BEER TIME!'")
+                logging.exception('Hit an Exception in code, see test2.txt for more details')
+                print(f'Exception in code hit, it looks like: {err}')
+        else:
+            # we started running the bot when it is the turn or river, so we missed any flop or turn detection,
+            # FOLD and move to next hand.
+            click_fold_call_bet('FOLD', False)  # Folding current hand to move to next hand
+    else:
+        time.sleep(2)
 #
-#         # if any of static info misdetected, we move to next hand automatically
-#         if static_info_detection_failed:
-#             print('##############ALERT##############')
-#             print('static info generation MISDETECTED, folding current hand')
-#             breakpoint()
-#             click_fold_call_bet('FOLD', False)  # Folding current hand to move to next hand
-#         else:
-#             if ftr.determine_on_what_street() in ('pre_flop_play', 'on_flop'):  # on_flop in case it is bomb pot
-#                 # Below will keep the bot running even if an Exception is hit
-#                 try:
-#                     run_new_hand()  # ENTRY POINT!!!!
-#                 except Exception as e:
-#                     os.system("echo 'BEER TIME!'")
-#                     os.system("say 'BEER TIME!'")
-#                     logging.exception('Hit an Exception in code, see test2.txt for more details')
-#                     print(f'Exception in code hit, it looks like: {e}')
 #
-#             else:
-#                 print('Looks like we started running bot on turn or river, folding and moving to next hand')
-#                 while ftr.determine_on_what_street() not in ('pre_flop_play', 'on_flop'):
-#                     time.sleep(2)
-#                     if is_it_my_turn_to_act.is_it_my_turn_to_act():
-#                         click_fold_call_bet('FOLD', False)  # Folding current hand to move to next hand
-#     else:
-#         time.sleep(2)
-
-
 # BELOW IS TO HELP TRACK TIMING OF FUNCTIONS
 # start_time = time.time()
 # end_time = time.time()
