@@ -311,15 +311,18 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
     return action_on_river, extra_information
 
 
-def fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information, AMHOF, AMHOT, AMHOR):
+def fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information, AMHOF, AMHOT, AMHOR,
+                                           my_hand_rating_made_on_board1={}, my_hand_rating_made_on_board2={},
+                                           my_hand_rating_draw_on_board1={}, my_hand_rating_draw_on_board2={},
+                                           hand_ratings_board1_summary={}, hand_ratings_board2_summary={},
+                                           response_to_three_bet=None, flop_turn_river_cards_board_1=None,
+                                           flop_turn_river_cards_board_2=None,
+                                           misdetected_board=False,
+                                           my_position=None, num_list=[], suit_list=[]):
     """
     Fill my hand rating before it is my turn to act - I only need to know what is on the flop, turn or river
     to fill this in.
     """
-    my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2 = dict(), dict(), dict(), dict()
-    hand_ratings_board1_summary, hand_ratings_board2_summary = dict(), dict()
-    response_to_three_bet, flop_turn_river_cards_board_1, flop_turn_river_cards_board_2 = None, None, None
-    misdetected_board, is_board_exploitable_on_flop = False, False
 
     street_we_are_on = ftr.determine_on_what_street()
     streets_completed[street_we_are_on] = True
@@ -327,6 +330,7 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information,
     logger.info(f'Filling in my hand_rating strength on street {street_we_are_on}')
 
     if street_we_are_on == 'pre_flop_play':
+        breakpoint()
         SWPTPFH = ShouldWePlayThisPreFlopHand(my_position, num_list, suit_list)
         my_hand_rating_made_on_board1 = SWPTPFH.does_my_hand_meet_5k_strat()
         my_hand_rating_made_on_board2 = SWPTPFH.extra_pre_flop_hands_to_play()
@@ -370,7 +374,7 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information,
     return my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2, \
            hand_ratings_board1_summary, hand_ratings_board2_summary, \
            flop_turn_river_cards_board_1, flop_turn_river_cards_board_2, street_we_are_on, streets_completed, misdetected_board, \
-           is_board_exploitable_on_flop, AMHOF, AMHOT, AMHOR
+           AMHOF, AMHOT, AMHOR
 
 
 def analyse_current_street(streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
@@ -449,7 +453,6 @@ def run_new_hand():
     extra_information = dict()
     streets_completed = {'pre_flop_play': False, 'on_flop': False, 'on_turn': False, 'on_river': False, 'first_run': True}
     my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2 = 0, 0, 0, 0
-    is_board_exploitable_on_flop = False
     flop_turn_river_cards_board_1, flop_turn_river_cards_board_2 = None, None
     AMHOF, AMHOT, AMHOR = None, None, None
     street_to_num_mapper = {'first_run': -1, 'pre_flop_play': 0, 'on_flop': 1, 'on_turn': 2, 'on_river': 3}
@@ -502,7 +505,7 @@ def run_new_hand():
             my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2, \
             hand_ratings_board1_summary, hand_ratings_board2_summary, \
             flop_turn_river_cards_board_1, flop_turn_river_cards_board_2, street_we_are_on, \
-            streets_completed, misdetected_board, is_board_exploitable_on_flop, \
+            streets_completed, misdetected_board, \
             AMHOF, AMHOT, AMHOR = fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information, AMHOF, AMHOT, AMHOR)
 
             print(f'finished filling in my hand rating on street: {street_we_are_on}, waiting for my turn to act.')
