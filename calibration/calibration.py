@@ -1,3 +1,9 @@
+# from poker_bot_final.get_static_info_pre_flop import MyPositionClass
+# MPC = MyPositionClass()
+# print(MPC.take_ss_and_determine_position())
+
+
+
 from poker_bot_final.all_steps_with_coordinates_laptop_only.step_2_my_hand.generate_num_and_suit_list import generate_num_list_from_my_hand
 num_list, suit_list = generate_num_list_from_my_hand(1)
 print(num_list, suit_list)
@@ -23,12 +29,15 @@ from poker_bot_final.all_steps_with_coordinates_laptop_only.step_7_detect_whos_t
 mtta = IsItMyTurnToAct()
 print(mtta.is_it_my_turn_to_act())
 
+# what_street_we_on = 'on_flop'
+
 from poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards import TheFlop, TheTurn, TheRiver
 if what_street_we_on == 'on_flop':
     x = TheFlop()
     flop1,flop2, misdetect_flop = x.detect_flop_nums_and_suit()
     print(f'flop1 looks like: {[card for card in flop1]}')
     print(f'flop2 looks like: {[card for card in flop2]}')
+    breakpoint()
 elif what_street_we_on == 'on_turn':
     x = TheFlop()
     flop1,flop2, misdetect_flop = x.detect_flop_nums_and_suit()
@@ -56,6 +65,6 @@ elif what_street_we_on == 'on_river':
     print(f'river1 looks like: {river1}')
     print(f'river2 looks like: {river2}')
 
-from poker_bot_final.all_steps_with_coordinates_laptop_only.step_9_plaque_detection.plaque_detection import get_plaques, detect_colour_of_my_button
-player_plaques = get_plaques(6)
-print(detect_colour_of_my_button(player_plaques))
+from poker_bot_final.all_steps_with_coordinates_laptop_only.step_9_plaque_detection.plaque_detection import get_plaques
+player_plaques = get_plaques(1)
+print(f'player_plaques looks like {player_plaques}')

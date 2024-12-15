@@ -58,7 +58,7 @@ def detect_colour_of_my_button(all_plaque_paths):
                 colour_of_plaques.append('no_plaque')
             else:
                 colour_of_plaques.append(index_to_colour[index_of_max_pixel])
-    breakpoint()
+
     return colour_of_plaques
 
 

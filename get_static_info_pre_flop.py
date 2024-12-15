@@ -48,22 +48,22 @@ class MyPositionClass:
         and determines what position we are in, relative to the button
         """
         # my position
-        pos1 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos1.png", region=(844, 1336, 37, 37))
+        pos1 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos1.png", region=(798, 1251, 32, 32))
         pos1_path = f"{sys.path[0]}/photo_dump/pos1.png"
         # guy one to my left
-        pos2 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos2.png", region=(722, 1165, 37, 37))
+        pos2 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos2.png", region=(681, 1109, 32, 32))
         pos2_path = f"{sys.path[0]}/photo_dump/pos2.png"
         # guy two to my left
-        pos3 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos3.png", region=(765, 745, 37, 37))
+        pos3 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos3.png", region=(723, 710, 32, 32))
         pos3_path = f"{sys.path[0]}/photo_dump/pos3.png"
         # guy top of screen
-        pos4 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos4.png", region=(878, 499, 37, 37))
+        pos4 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos4.png", region=(830, 478, 32, 32))
         pos4_path = f"{sys.path[0]}/photo_dump/pos4.png"
         # guy top of screen + 1
-        pos5 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos5.png", region=(1129, 745, 37, 37))
+        pos5 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos5.png", region=(1068, 711, 32, 32))
         pos5_path = f"{sys.path[0]}/photo_dump/pos5.png"
         # guy top of screen + 2
-        pos6 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos6.png", region=(1175, 1167, 37, 37))
+        pos6 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos6.png", region=(1109, 1109, 32, 32))
         pos6_path = f"{sys.path[0]}/photo_dump/pos6.png"
         pos_path = [pos1_path, pos2_path, pos3_path, pos4_path, pos5_path, pos6_path]
 
@@ -94,28 +94,5 @@ class MyPositionClass:
             return 1
 
 
-class RunFirstOneTime(MyPositionClass):
-
-    # @staticmethod
-    # def determine_table_blinds():
-    #     # FOR MVP, I'll just assume we are on 0.3/0.6 table
-    #     return 0.6
-    #     blinds_of_table = table_blinds()
-    #     possible_table_blinds = ['0.4', '0.6', '1', '2', '4']
-    #     for tb in possible_table_blinds:
-    #         if tb in blinds_of_table:
-    #             return float(tb)
-    #     else:
-    #         print('HITTING A BREAKPOINT!! Could not determine table blinds')
-    #         breakpoint()
-
-    @staticmethod
-    def run_num_list_suit_list(table_number):
-        num_list, suit_list = generate_num_list_from_my_hand(table_number)
-
-        # num list are all integers, and suit list are all strings
-        return num_list, suit_list
-
-
 # MPC = MyPositionClass()
-# print(MPC.take_SS_and_determine_position())
+# print(MPC.take_ss_and_determine_position())

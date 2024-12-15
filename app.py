@@ -552,34 +552,34 @@ def generate_print_and_log_static_info():
     return my_position, num_list, suit_list, big_blind, my_pos_in_current_hand
 
 
-# while True:
-#     if check_if_my_cards_are_live():
-#         print('#################### NOW STARTING A NEW HAND ###############')
-#         # Start by generating the static information; run all the coordinates scripts
-#         try:
-#             my_position, num_list, suit_list, big_blind, my_pos_in_current_hand = generate_print_and_log_static_info()
-#         except Exception as err:
-#             print(f'station info generation raised an exception here is the error: {err}')
-#             logging.error(f'station info generation raised an exception here is the error: {err}')
-#             click_fold_call_bet('FOLD', 10)  # Folding current hand to move to next hand
-#             breakpoint()  # Break here because if static generation failed likely it will fail on all runs, so stop bot from running**
-#
-#
-#         if ftr.determine_on_what_street() in ('pre_flop_play', 'on_flop'):  # on_flop in case it is bomb pot
-#             # Below will keep the bot running even if an Exception is hit
-#             try:
-#                 return_sth_to_help_unit_testing = run_new_hand()  # ENTRY POINT!!!!
-#             except Exception as err:
-#                 os.system("echo 'BEER TIME!'")
-#                 os.system("say 'BEER TIME!'")
-#                 logging.exception('Hit an Exception in code, see test2.txt for more details')
-#                 print(f'Exception in code hit, it looks like: {err}')
-#         else:
-#             # we started running the bot when it is the turn or river, so we missed any flop or turn detection,
-#             # FOLD and move to next hand.
-#             click_fold_call_bet('FOLD', 10)  # Folding current hand to move to next hand
-#     else:
-#         time.sleep(2)
+while True:
+    if check_if_my_cards_are_live():
+        print('#################### NOW STARTING A NEW HAND ###############')
+        # Start by generating the static information; run all the coordinates scripts
+        try:
+            my_position, num_list, suit_list, big_blind, my_pos_in_current_hand = generate_print_and_log_static_info()
+        except Exception as err:
+            print(f'station info generation raised an exception here is the error: {err}')
+            logging.error(f'station info generation raised an exception here is the error: {err}')
+            click_fold_call_bet('FOLD', 10)  # Folding current hand to move to next hand
+            breakpoint()  # Break here because if static generation failed likely it will fail on all runs, so stop bot from running**
+
+
+        if ftr.determine_on_what_street() in ('pre_flop_play', 'on_flop'):  # on_flop in case it is bomb pot
+            # Below will keep the bot running even if an Exception is hit
+            try:
+                return_sth_to_help_unit_testing = run_new_hand()  # ENTRY POINT!!!!
+            except Exception as err:
+                os.system("echo 'BEER TIME!'")
+                os.system("say 'BEER TIME!'")
+                logging.exception('Hit an Exception in code, see test2.txt for more details')
+                print(f'Exception in code hit, it looks like: {err}')
+        else:
+            # we started running the bot when it is the turn or river, so we missed any flop or turn detection,
+            # FOLD and move to next hand.
+            click_fold_call_bet('FOLD', 10)  # Folding current hand to move to next hand
+    else:
+        time.sleep(2)
 #
 #
 # BELOW IS TO HELP TRACK TIMING OF FUNCTIONS

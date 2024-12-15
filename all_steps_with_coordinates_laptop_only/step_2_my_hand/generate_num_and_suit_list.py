@@ -157,10 +157,9 @@ def generate_num_list_from_my_hand(table_number):
 	num_list_detection = []
 	ss_of_my_hand = None
 	# table 1
-	if table_number == 1:
-		ss_of_my_hand = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/"
-											 f"my_hand.png", region=(
-			509, 124, 148, 34))
+	# if table_number == 1:
+	# 	ss_of_my_hand = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/"
+	# 										 f"my_hand.png", region=(509, 124, 148, 34))
 		# ss_of_my_hand.show()
 
 	#  (LEFT, UPPER, RIGHT, LOWER).
