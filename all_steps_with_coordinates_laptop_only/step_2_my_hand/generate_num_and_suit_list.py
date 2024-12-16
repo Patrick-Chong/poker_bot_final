@@ -143,7 +143,7 @@ def generate_suit_list_from_my_hand():
 	return collect_card_suit()
 
 
-def generate_num_list_from_my_hand(table_number):
+def generate_num_list_from_my_hand():
 	"""
 	crop_rectangle tuple represents
 	(LEFT, UPPER, RIGHT, LOWER).
@@ -155,12 +155,10 @@ def generate_num_list_from_my_hand(table_number):
 	# Common cards used to fill num list
 	common_num_cards = {'A', 'K', 'Q', 'J', '10', '9', '8', '7', '6', '5', '4', '3', '2'}
 	num_list_detection = []
-	ss_of_my_hand = None
-	# table 1
-	# if table_number == 1:
-	# 	ss_of_my_hand = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/"
-	# 										 f"my_hand.png", region=(509, 124, 148, 34))
-		# ss_of_my_hand.show()
+
+	ss_of_my_hand = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/my_hand.png",
+										 region=(509, 124, 148, 34))
+	# ss_of_my_hand.show()
 
 	#  (LEFT, UPPER, RIGHT, LOWER).
 	num_list_6_cards = [(0, 0, 24, 47), (24, 0, 48, 45), (47, 1, 73, 54),

@@ -2146,3 +2146,244 @@ KeyError: 'checked_on_flop'
 2024-11-18,16:44:14, turn1 looks like: [(13, 'S'), [8, 'C'], (6, 'D'), (5, 'C')] and turn2 looks like: [[10, 'D'], (8, 'D'), (6, 'C'), (5, 'D')]
 2024-12-16,18:16:01, station info generation raised an exception here is the error: 'MyPositionClass' object has no attribute 'run_num_list_suit_list'
 2024-12-16,18:19:03, station info generation raised an exception here is the error: 'MyPositionClass' object has no attribute 'run_num_list_suit_list'
+2024-12-16,21:48:54, station info generation raised an exception here is the error: 'MyPositionClass' object has no attribute 'run_num_list_suit_list'
+2024-12-16,21:50:21, station info generation raised an exception here is the error: 'MyPositionClass' object has no attribute 'run_num_list_suit_list'
+2024-12-16,21:56:22, ######## Misdetected a card pre_flop, folding hand #########
+2024-12-16,21:56:22, station info generation raised an exception here is the error: invalid literal for int() with base 10: '}'
+2024-12-16,21:57:17, ######## Misdetected a card pre_flop, folding hand #########
+2024-12-16,21:57:17, station info generation raised an exception here is the error: invalid literal for int() with base 10: '}'
+2024-12-16,22:00:09, my_position is: 3
+2024-12-16,22:00:09, num_list is: [14, 11, 11, 7, 7, 6]
+2024-12-16,22:00:09, suit_list is: ['S', 'S', 'C', 'S', 'D', 'S']
+2024-12-16,22:00:09, big_blind is: 0.2
+2024-12-16,22:00:10, Filling hand_rating on street pre_flop_play
+2024-12-16,22:00:12, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 572, in <module>
+    return_sth_to_help_unit_testing = run_new_hand()  # ENTRY POINT!!!!
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 521, in run_new_hand
+    AMHOF, AMHOT, AMHOR) = fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information, AMHOF, AMHOT, AMHOR)
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 338, in fill_my_hand_rating_on_flop_turn_river
+    SWPTPFH = ShouldWePlayThisPreFlopHand(my_position, num_list, suit_list)
+  File "/Users/patrickchong/Desktop/poker_bot_final/analyse_my_hand_on_flop_turn_river/fill_my_hand_pre_flop.py", line 793, in __init__
+    PreFlopHandCombinations.__init__(self, my_position, num_list, suit_list)
+  File "/Users/patrickchong/Desktop/poker_bot_final/analyse_my_hand_on_flop_turn_river/fill_my_hand_pre_flop.py", line 104, in __init__
+    self.single_suited_ace_f = self.single_suited_ace()
+  File "/Users/patrickchong/Desktop/poker_bot_final/analyse_my_hand_on_flop_turn_river/fill_my_hand_pre_flop.py", line 182, in single_suited_ace
+    if self.num_list[0] == 14:
+IndexError: list index out of range
+2024-12-16,22:00:15, ######## Misdetected a card pre_flop, folding hand #########
+2024-12-16,22:00:15, my_position is: 3
+2024-12-16,22:00:15, num_list is: [6]
+2024-12-16,22:00:15, suit_list is: ['S', 'S', 'S', 'S', 'S', 'S']
+2024-12-16,22:00:15, big_blind is: 0.2
+2024-12-16,22:02:42, my_position is: 2
+2024-12-16,22:02:42, num_list is: [14, 13, 9, 7, 7, 5]
+2024-12-16,22:02:42, suit_list is: ['H', 'D', 'C', 'S', 'D', 'S']
+2024-12-16,22:02:42, big_blind is: 0.2
+2024-12-16,22:02:43, Filling hand_rating on street pre_flop_play
+2024-12-16,22:02:45, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 572, in <module>
+    return_sth_to_help_unit_testing = run_new_hand()  # ENTRY POINT!!!!
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 521, in run_new_hand
+    AMHOF, AMHOT, AMHOR) = fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information, AMHOF, AMHOT, AMHOR)
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 338, in fill_my_hand_rating_on_flop_turn_river
+    SWPTPFH = ShouldWePlayThisPreFlopHand(my_position, num_list, suit_list)
+  File "/Users/patrickchong/Desktop/poker_bot_final/analyse_my_hand_on_flop_turn_river/fill_my_hand_pre_flop.py", line 793, in __init__
+    PreFlopHandCombinations.__init__(self, my_position, num_list, suit_list)
+  File "/Users/patrickchong/Desktop/poker_bot_final/analyse_my_hand_on_flop_turn_river/fill_my_hand_pre_flop.py", line 104, in __init__
+    self.single_suited_ace_f = self.single_suited_ace()
+  File "/Users/patrickchong/Desktop/poker_bot_final/analyse_my_hand_on_flop_turn_river/fill_my_hand_pre_flop.py", line 182, in single_suited_ace
+    if self.num_list[0] == 14:
+IndexError: list index out of range
+2024-12-16,22:02:48, my_position is: 2
+2024-12-16,22:02:48, num_list is: [14, 13, 9, 7, 7, 5]
+2024-12-16,22:02:48, suit_list is: ['H', 'D', 'C', 'S', 'D', 'S']
+2024-12-16,22:02:48, big_blind is: 0.2
+2024-12-16,22:04:42, my_position is: 1
+2024-12-16,22:04:42, num_list is: [10, 9, 6, 5, 5, 5]
+2024-12-16,22:04:42, suit_list is: ['C', 'C', 'H', 'S', 'C', 'D']
+2024-12-16,22:04:42, big_blind is: 0.2
+2024-12-16,22:04:43, Filling hand_rating on street pre_flop_play
+2024-12-16,22:06:07, my_position is: 6
+2024-12-16,22:06:07, num_list is: [14, 11, 7, 7, 5, 4]
+2024-12-16,22:06:07, suit_list is: ['C', 'D', 'S', 'D', 'S', 'C']
+2024-12-16,22:06:07, big_blind is: 0.2
+2024-12-16,22:06:08, Filling hand_rating on street pre_flop_play
+2024-12-16,22:07:32, my_position is: 5
+2024-12-16,22:07:32, num_list is: [13, 12, 10, 8, 6, 2]
+2024-12-16,22:07:32, suit_list is: ['C', 'S', 'H', 'S', 'C', 'D']
+2024-12-16,22:07:32, big_blind is: 0.2
+2024-12-16,22:07:33, Filling hand_rating on street pre_flop_play
+2024-12-16,22:09:35, my_position is: 3
+2024-12-16,22:09:35, num_list is: [13, 10, 10, 4, 4, 2]
+2024-12-16,22:09:35, suit_list is: ['D', 'H', 'C', 'S', 'C', 'D']
+2024-12-16,22:09:35, big_blind is: 0.2
+2024-12-16,22:11:48, my_position is: 6
+2024-12-16,22:11:48, num_list is: [13, 10, 7, 3, 3, 2]
+2024-12-16,22:11:48, suit_list is: ['S', 'H', 'S', 'S', 'H', 'C']
+2024-12-16,22:11:48, big_blind is: 0.2
+2024-12-16,22:11:49, Filling hand_rating on street pre_flop_play
+2024-12-16,22:13:25, my_position is: 5
+2024-12-16,22:13:25, num_list is: [12, 11, 7, 4, 3, 3]
+2024-12-16,22:13:25, suit_list is: ['C', 'D', 'D', 'H', 'H', 'C']
+2024-12-16,22:13:25, big_blind is: 0.2
+2024-12-16,22:13:26, Filling hand_rating on street pre_flop_play
+2024-12-16,22:13:57, my_position is: 5
+2024-12-16,22:13:57, num_list is: [12, 11, 7, 4, 3, 3]
+2024-12-16,22:13:57, suit_list is: ['C', 'D', 'D', 'H', 'H', 'C']
+2024-12-16,22:13:57, big_blind is: 0.2
+2024-12-16,22:13:58, Filling hand_rating on street pre_flop_play
+2024-12-16,22:14:00, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 573, in <module>
+    return_sth_to_help_unit_testing = run_new_hand()  # ENTRY POINT!!!!
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 521, in run_new_hand
+    AMHOF, AMHOT, AMHOR) = fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information, AMHOF, AMHOT, AMHOR,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 338, in fill_my_hand_rating_on_flop_turn_river
+    SWPTPFH = ShouldWePlayThisPreFlopHand(my_position, num_list, suit_list)
+  File "/Users/patrickchong/Desktop/poker_bot_final/analyse_my_hand_on_flop_turn_river/fill_my_hand_pre_flop.py", line 793, in __init__
+    PreFlopHandCombinations.__init__(self, my_position, num_list, suit_list)
+  File "/Users/patrickchong/Desktop/poker_bot_final/analyse_my_hand_on_flop_turn_river/fill_my_hand_pre_flop.py", line 114, in __init__
+    self.single_suited_pair_of_kings = self.pair_of_kings_suited_generator[0]
+TypeError: 'bool' object is not subscriptable
+2024-12-16,22:14:03, my_position is: 5
+2024-12-16,22:14:03, num_list is: [12, 11, 7, 4, 3, 3]
+2024-12-16,22:14:03, suit_list is: ['C', 'D', 'D', 'H', 'H', 'C']
+2024-12-16,22:14:03, big_blind is: 0.2
+2024-12-16,22:15:51, my_position is: 4
+2024-12-16,22:15:51, num_list is: [11, 10, 8, 6, 3, 2]
+2024-12-16,22:15:51, suit_list is: ['D', 'H', 'D', 'C', 'H', 'S']
+2024-12-16,22:15:51, big_blind is: 0.2
+2024-12-16,22:15:52, Filling hand_rating on street pre_flop_play
+2024-12-16,22:15:52, 5k strat nor extra hand qualified will check fold this pre_flop hand
+2024-12-16,22:15:55, pre_flop edge case checked and it is NOT an edge case
+2024-12-16,22:15:57, pre_flop edge case checked and it is NOT an edge case
+2024-12-16,22:15:57, Running analysis pre_flop to see what action to take
+2024-12-16,22:16:02, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 573, in <module>
+    return_sth_to_help_unit_testing = run_new_hand()  # ENTRY POINT!!!!
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 490, in run_new_hand
+    action, extra_information, end_hand_reason = analyse_current_street(streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 430, in analyse_current_street
+    action, extra_information = go_to_the_right_street(action, street_we_are_on, extra_information,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 152, in go_to_the_right_street
+    action, extra_information = run_this_on_pre_flop_app_dot_py(my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, street_we_are_on)
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 187, in run_this_on_pre_flop_app_dot_py
+    am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques)
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 59, in am_i_in_position_to_bettor_calculator
+    players_between_the_button_to_me = [pos for pos in range(my_position+1, 7)]
+TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'
+2024-12-16,22:17:33, ######## Misdetected a card pre_flop, folding hand #########
+2024-12-16,22:17:33, my_position is: 3
+2024-12-16,22:17:33, num_list is: [2]
+2024-12-16,22:17:33, suit_list is: ['S', 'S', 'S', 'S', 'S', 'S']
+2024-12-16,22:17:33, big_blind is: 0.2
+2024-12-16,22:18:40, my_position is: 2
+2024-12-16,22:18:40, num_list is: [12, 11, 8, 6, 5, 5]
+2024-12-16,22:18:40, suit_list is: ['C', 'S', 'S', 'D', 'H', 'D']
+2024-12-16,22:18:40, big_blind is: 0.2
+2024-12-16,22:18:41, Filling hand_rating on street pre_flop_play
+2024-12-16,22:18:41, 5k strat nor extra hand qualified will check fold this pre_flop hand
+2024-12-16,22:18:51, pre_flop edge case checked and it is NOT an edge case
+2024-12-16,22:18:53, pre_flop edge case checked and it is NOT an edge case
+2024-12-16,22:18:53, Running analysis pre_flop to see what action to take
+2024-12-16,22:18:56, my hand did not meet 5k strat or extra_hands strat pre_flop, so folding
+2024-12-16,22:19:02, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 573, in <module>
+    return_sth_to_help_unit_testing = run_new_hand()  # ENTRY POINT!!!!
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 490, in run_new_hand
+    action, extra_information, end_hand_reason = analyse_current_street(streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 437, in analyse_current_street
+    click_fold_call_bet('FOLD', 10)
+  File "/Users/patrickchong/Desktop/poker_bot_final/CLICKING.py", line 35, in click_fold_call_bet
+    raise Exception("We were about to click FOLD/CALL/BET but street_we_are_on != ftr.determine_on_what_street()")
+Exception: We were about to click FOLD/CALL/BET but street_we_are_on != ftr.determine_on_what_street()
+2024-12-16,22:19:05, my_position is: 2
+2024-12-16,22:19:05, num_list is: [12, 11, 8, 6, 5, 5]
+2024-12-16,22:19:05, suit_list is: ['C', 'S', 'S', 'D', 'H', 'D']
+2024-12-16,22:19:05, big_blind is: 0.2
+2024-12-16,22:19:11, Filling hand_rating on street on_river
+2024-12-16,22:19:18, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 573, in <module>
+    return_sth_to_help_unit_testing = run_new_hand()  # ENTRY POINT!!!!
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 528, in run_new_hand
+    click_fold_call_bet('FOLD', 10)
+  File "/Users/patrickchong/Desktop/poker_bot_final/CLICKING.py", line 35, in click_fold_call_bet
+    raise Exception("We were about to click FOLD/CALL/BET but street_we_are_on != ftr.determine_on_what_street()")
+Exception: We were about to click FOLD/CALL/BET but street_we_are_on != ftr.determine_on_what_street()
+2024-12-16,22:22:10, my_position is: 5
+2024-12-16,22:22:10, num_list is: [14, 7, 5, 4, 3, 2]
+2024-12-16,22:22:10, suit_list is: ['S', 'C', 'S', 'S', 'H', 'S']
+2024-12-16,22:22:10, big_blind is: 0.2
+2024-12-16,22:22:11, Filling hand_rating on street pre_flop_play
+2024-12-16,22:22:11, 5k strat nor extra hand qualified will check fold this pre_flop hand
+2024-12-16,22:22:14, pre_flop edge case checked and it is NOT an edge case
+2024-12-16,22:22:16, pre_flop edge case checked and it is NOT an edge case
+2024-12-16,22:22:16, Running analysis pre_flop to see what action to take
+2024-12-16,22:22:19, my hand did not meet 5k strat or extra_hands strat pre_flop, so folding
+2024-12-16,22:42:39, my_position is: 4
+2024-12-16,22:42:39, num_list is: [14, 14, 10, 9, 5, 2]
+2024-12-16,22:42:39, suit_list is: ['H', 'D', 'S', 'S', 'S', 'H']
+2024-12-16,22:42:39, big_blind is: 0.2
+2024-12-16,22:42:40, Filling hand_rating on street pre_flop_play
+2024-12-16,22:42:43, pre_flop edge case checked and it is NOT an edge case
+2024-12-16,22:42:46, pre_flop edge case checked and it is NOT an edge case
+2024-12-16,22:42:46, Running analysis pre_flop to see what action to take
+2024-12-16,22:42:48, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 577, in <module>
+    return_sth_to_help_unit_testing = run_new_hand()  # ENTRY POINT!!!!
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 494, in run_new_hand
+    action, extra_information, end_hand_reason = analyse_current_street(streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 434, in analyse_current_street
+    action, extra_information = go_to_the_right_street(action, street_we_are_on, extra_information,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 152, in go_to_the_right_street
+    action, extra_information = run_this_on_pre_flop_app_dot_py(my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, street_we_are_on)
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 186, in run_this_on_pre_flop_app_dot_py
+    pot_size = PSABM.total_bet_amount_under_pot()
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_laptop_only/step_5_how_muchbet_and_in_pot/pot_size_and_action_behind.py", line 79, in total_bet_amount_under_pot
+    return float(total_bet_amount_under_pot)
+ValueError: could not convert string to float: 'i}\n'
+2024-12-16,22:42:51, my_position is: 4
+2024-12-16,22:42:51, num_list is: [14, 14, 10, 9, 5, 2]
+2024-12-16,22:42:51, suit_list is: ['H', 'D', 'S', 'S', 'S', 'H']
+2024-12-16,22:42:51, big_blind is: 0.2
+2024-12-16,22:46:17, my_position is: 2
+2024-12-16,22:46:17, num_list is: [14, 12, 12, 11, 6, 6]
+2024-12-16,22:46:17, suit_list is: ['D', 'H', 'C', 'S', 'C', 'D']
+2024-12-16,22:46:17, big_blind is: 0.2
+2024-12-16,22:46:18, Filling hand_rating on street pre_flop_play
+2024-12-16,22:46:25, pre_flop edge case checked and it is NOT an edge case
+2024-12-16,22:46:27, pre_flop edge case checked and it is NOT an edge case
+2024-12-16,22:46:27, Running analysis pre_flop to see what action to take
+2024-12-16,22:46:30, my hand met the extra_hands to play pre_flop
+2024-12-16,22:46:30, my hand did not meet 5k strat or extra_hands strat pre_flop, so folding
+2024-12-16,22:46:37, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 577, in <module>
+    return_sth_to_help_unit_testing = run_new_hand()  # ENTRY POINT!!!!
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 494, in run_new_hand
+    action, extra_information, end_hand_reason = analyse_current_street(streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 441, in analyse_current_street
+    click_fold_call_bet('FOLD', 10)
+  File "/Users/patrickchong/Desktop/poker_bot_final/CLICKING.py", line 35, in click_fold_call_bet
+    raise Exception("We were about to click FOLD/CALL/BET but street_we_are_on != ftr.determine_on_what_street()")
+Exception: We were about to click FOLD/CALL/BET but street_we_are_on != ftr.determine_on_what_street()
+2024-12-16,22:48:10, my_position is: 1
+2024-12-16,22:48:10, num_list is: [14, 10, 9, 8, 5, 3]
+2024-12-16,22:48:10, suit_list is: ['C', 'C', 'C', 'C', 'S', 'H']
+2024-12-16,22:48:10, big_blind is: 0.2
+2024-12-16,22:48:11, Filling hand_rating on street pre_flop_play
+2024-12-16,22:48:11, 5k strat nor extra hand qualified will check fold this pre_flop hand
+2024-12-16,22:48:14, pre_flop edge case checked and it is NOT an edge case
+2024-12-16,22:48:17, pre_flop edge case checked and it is NOT an edge case
+2024-12-16,22:48:17, Running analysis pre_flop to see what action to take
+2024-12-16,22:48:19, my hand did not meet 5k strat or extra_hands strat pre_flop, so folding
+2024-12-16,22:48:24, pre_flop edge case checked and it is NOT an edge case
+2024-12-16,22:48:24, Running analysis pre_flop to see what action to take
+2024-12-16,22:48:26, my hand did not meet 5k strat or extra_hands strat pre_flop, so folding

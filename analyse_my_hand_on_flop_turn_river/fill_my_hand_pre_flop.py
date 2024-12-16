@@ -23,70 +23,6 @@ logger = logging.getLogger('something1')
 
 
 
-def read_white_text_on_image_my_button_bet_size(image_path, ss):
-    # Grayscale, Gaussian blur, Otsu's threshold
-    image = cv2.imread(image_path)
-    gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
-    blur = cv2.GaussianBlur(gray, (3,3), 0)
-    thresh = cv2.threshold(blur, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)[1]
-
-    # Morph open to remove noise and invert image
-    kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (3, 3))
-    opening = cv2.morphologyEx(thresh, cv2.MORPH_OPEN, kernel, iterations=1)
-    invert = 255 - opening
-
-    # Perform text extraction
-    image_string_detected = pytesseract.image_to_string(invert, lang='eng', config='--psm 6')
-
-    if not image_string_detected:
-        # verify it was Checked by scanning the button; if it is a blue background it means it is a check.
-
-        # crop the right side of the image so none of the white 'check' is in the picture, then detect blue colour
-        im = Image.open(image_path)
-        im.crop((120, 8, 200, 200))
-        pixels = list(ss.getdata())
-        total_pixels = len(pixels)
-        num_of_blue_pixel = 0
-        for pixel in pixels:
-            R,G,B,C = pixel
-            if B > 110:
-                num_of_blue_pixel += 1
-        if num_of_blue_pixel >= 0.8*total_pixels:
-            # it was checked before me, so return 0 as bet size
-            # This detection will never failed or hasn't in the past at least
-            return 0
-        else:
-            print('ALERT!!!!!! Issue detecting amount on my button. Did not detect a Check nor a number'
-                  'So I am returning 9, because this is the only number so far I have come across that could not be detected')
-            ss.show()
-            return 9
-    else:
-        # number_on_button looks something like Call 1:64 or Call 0.40 or Call'2:24 or Call'13.44
-        # gather all the numbers into a string, then place decimal point
-        bet_amount = ''
-        for num in image_string_detected:
-            try:
-                curr_num = int(num)
-                bet_amount = bet_amount + f'{curr_num}'
-            except:
-                pass
-
-        # Determine if we need to add a decimal point; easy, if more than 3 numbers you need a decimal point
-        # this will be true 99.9% of the time when playing 0.3/0.6 tables
-        if len(bet_amount) >= 3:
-            # Adding decimal point to third position from the right
-            bet_amount = bet_amount[:len(bet_amount)-2] + '.' + bet_amount[len(bet_amount)-2:]
-            try:
-                final_bet_amount = float(bet_amount)
-                return final_bet_amount
-            except:
-                print('ALERT!!!!!! Could not detect my call button amount pre_flop, so setting it to 9 because it is the only number I have come '
-                      'across where it could not be detected')
-                ss.show()
-                return 9
-        if not bet_amount:  # for testing, bet_amount will = ''
-            return 0
-        return float(bet_amount)
 
 
 class PreFlopHandCombinations:
@@ -276,7 +212,7 @@ class PreFlopHandCombinations:
         qualifies"""
         # covers case where we have exactly double suited kings, which the above doesn't cover
         if not self.num_list.count(13) >= 2:
-            return False
+            return False, False
         index_of_kings = [pos for pos,i in enumerate(self.num_list) if i == 13]
         king_suits = [self.suit_list[pos] for pos in index_of_kings] if index_of_kings else []
         king_suits_set = set(king_suits)
@@ -1002,36 +938,18 @@ def read_white_text_on_image(image_path, ss):
             ss.show()
             breakpoint()
 
-def scan_call_button_to_see_bet_amount():
-    """
-    This function simply scans my 'call' button at the bottom of the screen, which shows the
-    largest bet amount that I need to call to continue the hand.
-
-    (R)!!! Two things to note:
-    1) The detector cannot detect 'checks', because of the blur background of the button.
-    so when it is my turn and I want to see if it has been 'checked' - do two things 1) the detector is ''
-    and 2) scan a bit of the background of the button and check that it is blue.
-
-    2) Otherwise if there is an amount to call the background of the button is green and it detects fine.
-    """
-    # Take ss of the amount on my button
-    ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/largest_bet_size_my_button.png", region=(892, 1607, 149, 41))
-    # ss.show()
-
-    image_path = f"{sys.path[0]}/photo_dump/largest_bet_size_my_button.png"
-    final_bet_amount = read_white_text_on_image_my_button_bet_size(image_path, ss)
-
-    return final_bet_amount
-
 
 class RunPreFlop(PreFlopHandCombinations):
 
-    def __init__(self, my_position, num_list, suit_list, big_blind):
+    def __init__(self, my_position, num_list, suit_list, big_blind, pot_size, guy_to_right_bet_size,
+                 has_it_been_three_bet):
         PreFlopHandCombinations.__init__(self, my_position, num_list, suit_list)
         self.big_blind = big_blind
-        self.pre_flop_bet_amount = scan_call_button_to_see_bet_amount()
+        self.pot_size = pot_size
+        self.guy_to_right_bet_size = guy_to_right_bet_size
+        self.has_it_been_three_bet = has_it_been_three_bet
 
-    def limped_or_3_bet_to_me_pre_flop(self, has_it_been_three_bet):
+    def limped_or_3_bet_to_me_pre_flop(self):
         """
         This function tells us whether it has been limped to us or has been three_bet behind or more.
 
@@ -1041,16 +959,12 @@ class RunPreFlop(PreFlopHandCombinations):
         So if you subtract the amount I need to call from the running bet, you get a good idea of whether it's been
         bet, 3-bet or more.
         """
-        if self.pre_flop_bet_amount <= self.big_blind:
+        if not self.guy_to_right_bet_size and not self.has_it_been_three_bet:
             return 'limped'
-        elif self.big_blind < self.pre_flop_bet_amount <= 5 * self.big_blind:
+        elif self.guy_to_right_bet_size and not self.has_it_been_three_bet:
             return 'bet'
-        elif has_it_been_three_bet:
+        elif self.has_it_been_three_bet:
             return 'three_bet'
-        else:
-            # This is case where there is a guy who bet early and bunch of callers behind
-            # before it reaches me!
-            return 'bet'
 
     def action_pre_flop(self, limped_or_3_bet_to_me_pre_flop, does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play):
         """
@@ -1108,8 +1022,8 @@ class RunPreFlop(PreFlopHandCombinations):
         logger.info('my hand did not meet 5k strat or extra_hands strat pre_flop, so folding')
         return 'FOLD'
 
-    def pre_flop_action(self, does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play, has_it_been_three_bet):
-        limped_or_3_bet_to_me_pre_flop = self.limped_or_3_bet_to_me_pre_flop(has_it_been_three_bet)
+    def pre_flop_action(self, does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play):
+        limped_or_3_bet_to_me_pre_flop = self.limped_or_3_bet_to_me_pre_flop()
 
         pre_flop_action = self.action_pre_flop(limped_or_3_bet_to_me_pre_flop, does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play)
         extra_information = dict()
@@ -1129,11 +1043,11 @@ class RunPreFlop(PreFlopHandCombinations):
             else:  # limped_or_3_bet_to_me_pre_flop == limped
                 extra_information['limped_pre_flop'] = True
 
-        if self.pre_flop_bet_amount == 0 and pre_flop_action == 'FOLD':
+        if not self.guy_to_right_bet_size and pre_flop_action == 'FOLD':
             # EDGE CASE: everyone checked to me, and I am big blind
             pre_flop_action = 'CALL'
         return pre_flop_action, extra_information
 
-# x = RunPreFlop()
-# print(scan_call_button_to_see_bet_amount())
+
+# x = RunPreFlop(6, [], [], 0.6)
 # print(x.pre_flop_action())

@@ -23,6 +23,8 @@ def click_fold_call_bet(action, my_SPR_before_any_betting,
     """
     # final check to see we are on expected street before taking action
     if expected_street != ftr.determine_on_what_street():
+        print(f'expected_street looks liek: {expected_street}')
+        print(f'ftr.determine_on_what_street() looks liek: {ftr.determine_on_what_street()}')
         # FOLDING
         pyautogui.moveTo(320, 815)
         pyautogui.write('9')

@@ -1,4 +1,5 @@
 from poker_bot_final.all_steps_with_coordinates_laptop_only.step_2_my_hand.is_my_hand_folded import check_if_my_cards_are_live
+from poker_bot_final.all_steps_with_coordinates_laptop_only.step_2_my_hand.generate_num_and_suit_list import generate_num_list_from_my_hand
 from poker_bot_final.all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river import FlopTurnRiver
 from poker_bot_final.all_steps_with_coordinates_laptop_only.step_3_stack_sizes.my_stack import get_stack_sizes
 from poker_bot_final.all_steps_with_coordinates_laptop_only.step_5_how_muchbet_and_in_pot.pot_size_and_action_behind import PotSizeAndActionBehindMe
@@ -180,13 +181,17 @@ def go_to_the_right_street(action, street_we_are_on, extra_information,
 
 
 def run_this_on_pre_flop_app_dot_py(does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play, street_we_are_on):
-    RPF = RunPreFlop(my_position, num_list, suit_list, big_blind)
+    PSABM = PotSizeAndActionBehindMe(my_position)
+    # N.B. pre_flop there is no pot size, only the total pot amount including bets, just take it as pot size
+    pot_size = PSABM.total_bet_99amount_under_pot()
+
     player_plaques = get_plaques(my_position)  # dictionary of player position to their color of plaque
-    has_it_been_three_bet = True if sum(colour=='orange' for colour in player_plaques.values()) >= 2 else False
-    am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques)
-    action_pre_flop, extra_information = RPF.pre_flop_action(does_my_hand_meet_5k_strat,
-                                                             extra_pre_flop_hands_to_play, has_it_been_three_bet)
-    click_fold_call_bet(action_pre_flop, 100, expected_street=street_we_are_on)  # we don't use second argument in pre_flop (my_SPR_before_any_betting)
+    guy_to_right_bet_size = pot_size if any(colour == 'orange' for colour in player_plaques.values()) else 0
+    has_it_been_three_bet = True if sum(colour in ('orange', 'pink') for colour in player_plaques.values()) >= 2 else False
+
+    RPF = RunPreFlop(my_position, num_list, suit_list, big_blind, pot_size, guy_to_right_bet_size, has_it_been_three_bet)
+    action_pre_flop, extra_information = RPF.pre_flop_action(does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play)
+    click_fold_call_bet(action_pre_flop, 100, expected_street='pre_flop_play')  # we don't use second argument in pre_flop (my_SPR_before_any_betting)
 
     # Available for me to use on future streets:
     # extra_information['i_bet_pre_flop']
@@ -210,7 +215,7 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
     player_plaques = get_plaques(my_position)  # dictionary of player position to their color of plaque
     guy_to_right_bet_size = pot_size if any(colour == 'orange' for colour in player_plaques.values()) else 0
     has_it_been_three_bet = True if sum(colour in ('orange', 'pink') for colour in player_plaques.values()) >= 2 else False
-    am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques)
+    am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques, my_position=my_position)
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
     my_SPR, my_SPR_before_any_betting = my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size)
     print(f'stack_tracker looks like: {stack_tracker}')
@@ -248,7 +253,7 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
     player_plaques = get_plaques(my_position)  # dictionary of player position to their color of plaque
     guy_to_right_bet_size = pot_size if any(colour == 'orange' for colour in player_plaques.values()) else 0
     has_it_been_three_bet = True if sum(colour in ('orange', 'pink') for colour in player_plaques.values()) >= 2 else False
-    am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques)
+    am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques, my_position=my_position)
     total_pot_including_bets = PSABM.total_bet_amount_under_pot()
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
@@ -287,7 +292,7 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
     player_plaques = get_plaques(my_position)  # dictionary of player position to their color of plaque
     guy_to_right_bet_size = pot_size if any(colour == 'orange' for colour in player_plaques.values()) else 0
     has_it_been_three_bet = True if sum(colour in ('orange', 'pink') for colour in player_plaques.values()) >= 2 else False
-    am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques)
+    am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques, my_position=my_position)
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
@@ -517,7 +522,8 @@ def run_new_hand(extra_information={},
             hand_ratings_board1_summary, hand_ratings_board2_summary,
             flop_turn_river_cards_board_1, flop_turn_river_cards_board_2, street_we_are_on,
             streets_completed, misdetected_board,
-            AMHOF, AMHOT, AMHOR) = fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information, AMHOF, AMHOT, AMHOR)
+            AMHOF, AMHOT, AMHOR) = fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information, AMHOF, AMHOT, AMHOR,
+                                                                          num_list=num_list, suit_list=suit_list, my_position=my_position)
 
             print(f'finished filling in my hand rating on street: {street_we_are_on}, waiting for my turn to act.')
             if misdetected_board:
@@ -535,14 +541,14 @@ def generate_print_and_log_static_info():
 
     # generate static information
     my_position = rfot.take_ss_and_determine_position()
-    num_suit_list_generator = rfot.run_num_list_suit_list(1)
+    print(f'my_position:{my_position}')
+    num_suit_list_generator = generate_num_list_from_my_hand()
     num_list = num_suit_list_generator[0]
     suit_list = num_suit_list_generator[1]
-    big_blind = 0.2
-    print(f'my_position:{my_position}')
     print(f'num_list:{num_list}')
     print(f'suit_list:{suit_list}')
-    print(f'big_blind:{big_blind}')
+    big_blind = 0.2
+
     logger.info(f"my_position is: {my_position}")
     logger.info(f"num_list is: {num_list}")
     logger.info(f"suit_list is: {suit_list}")
