@@ -2144,3 +2144,5 @@ KeyError: 'checked_on_flop'
 2024-11-18,16:34:16, turn1 looks like: [(14, 'S'), [13, 'C'], (7, 'S'), (4, 'D')] and turn2 looks like: [(13, 'S'), [7, 'H'], (5, 'D'), (3, 'D')]
 2024-11-18,16:40:33, turn1 looks like: [(9, 'H'), [7, 'D'], (2, 'D'), (2, 'C')] and turn2 looks like: [[14, 'D'], (10, 'S'), (9, 'S'), (5, 'C')]
 2024-11-18,16:44:14, turn1 looks like: [(13, 'S'), [8, 'C'], (6, 'D'), (5, 'C')] and turn2 looks like: [[10, 'D'], (8, 'D'), (6, 'C'), (5, 'D')]
+2024-12-16,18:16:01, station info generation raised an exception here is the error: 'MyPositionClass' object has no attribute 'run_num_list_suit_list'
+2024-12-16,18:19:03, station info generation raised an exception here is the error: 'MyPositionClass' object has no attribute 'run_num_list_suit_list'

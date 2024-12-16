@@ -29,7 +29,6 @@ from poker_bot_final.all_steps_with_coordinates_laptop_only.step_7_detect_whos_t
 mtta = IsItMyTurnToAct()
 print(mtta.is_it_my_turn_to_act())
 
-# what_street_we_on = 'on_flop'
 
 from poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards import TheFlop, TheTurn, TheRiver
 if what_street_we_on == 'on_flop':
@@ -68,3 +67,10 @@ elif what_street_we_on == 'on_river':
 from poker_bot_final.all_steps_with_coordinates_laptop_only.step_9_plaque_detection.plaque_detection import get_plaques
 player_plaques = get_plaques(1)
 print(f'player_plaques looks like {player_plaques}')
+
+
+
+# Test my_position detection
+from poker_bot_final.get_static_info_pre_flop import MyPositionClass
+MPC = MyPositionClass()
+print(MPC.take_ss_and_determine_position())

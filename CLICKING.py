@@ -1,6 +1,10 @@
 import pyautogui
 import time
 
+from poker_bot_final.all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river import FlopTurnRiver
+
+ftr = FlopTurnRiver()
+
 
 def click_fold_call_bet(action, my_SPR_before_any_betting,
                         check_raise_conditions_met=False, guy_to_right_bet_size=0,

@@ -15,12 +15,12 @@ from poker_bot_final.analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_turn 
 from poker_bot_final.analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_river import AnalyseRiverDecision
 
 from poker_bot_final.CLICKING import click_fold_call_bet
-from poker_bot_final.get_static_info_pre_flop import RunFirstOneTime
+from poker_bot_final.get_static_info_pre_flop import MyPositionClass
 import os
 
 
 ftr = FlopTurnRiver()
-rfot = RunFirstOneTime()
+rfot = MyPositionClass()
 check_my_turn_to_act = IsItMyTurnToAct()
 plip = PlayersLeftInPot()
 import time
