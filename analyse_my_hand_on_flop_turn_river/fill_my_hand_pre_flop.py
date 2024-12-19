@@ -504,6 +504,7 @@ class PreFlopHandCombinations:
 
         # check if any 5 card running with one gap at most
         if len(num_list_dupes_removed) == 5:
+            # 10 9 8 7 6
             if (num_list_dupes_removed[0] - num_list_dupes_removed[1]) + (num_list_dupes_removed[1] - num_list_dupes_removed[2]) + (num_list_dupes_removed[2] - num_list_dupes_removed[3]) + (num_list_dupes_removed[3] - num_list_dupes_removed[4]) <= 6:
                 five_running_cards_at_most_two_gaps_one_pair = True
         if len(num_list_dupes_removed) == 6:

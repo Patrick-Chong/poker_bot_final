@@ -334,26 +334,30 @@ class TestPreFlopHandCombinations:
         actual_res = pfhc.six_cards_connected_generator()
         assert actual_res == expected_res
 
-    @pytest.mark.parametrize('num_list,expected_res', [
-        ([14, 14, 13, 12, 12, 2], (True, False, False)),  # three_running_cards_no_gap_two_pair
-        ([14, 13, 12, 11, 10, 2], (False, False, False)),  # three_running_cards_no_gap no _pair
-        ([14, 14, 12, 11, 11, 2], (False, False, False)),  # three_running_cards one _gap_two_pair
-        ([11, 10, 9, 8, 8, 2], (False, True, False)),  # four_running_cards_no_gap_one_pair
-        ([11, 10, 7, 6, 6, 2], (False, False, False)),  # four_running_cards one _gap_one_pair
-        ([11, 10, 8, 7, 6, 6], (False, False, True)),  # five_running_cards_one_gap_one_pair
-        ([11, 10, 8, 6, 5, 5], (False, False, False)),  # five_running_cards two _gap_one_pair
-        ([12, 12, 11, 10, 10, 2], (True, False, False)),  # three_running_cards no _gap_ two pair
+    @pytest.mark.parametrize('num_list,no_of_pairs_in_my_hand_f,expected_res', [
+        ([14, 14, 13, 12, 12, 2], 5, (True, False, False, False)),  # three_running_cards_no_gap_two_pair
+        ([14, 13, 12, 11, 10, 2], 0, (False, False, False, False)),  # three_running_cards_no_gap no pair
+        ([14, 14, 12, 11, 11, 2], 1, (False, False, False, False)),  # three_running_cards one _gap_two_pair
+        ([11, 10, 9, 8, 8, 2], 1, (False, True, False, False)),  # four_running_cards_no_gap_one_pair
+        ([11, 10, 7, 6, 6, 2], 1, (False, False, False, False)),  # four_running_cards one _gap_one_pair
+        ([11, 10, 8, 7, 6, 6], 1, (False, False, True, False)),  # five_running_cards_one_gap_one_pair
+        ([11, 10, 8, 6, 5, 5], 1, (False, False, True, False)),  # five_running_cards two _gap_one_pair
+        ([12, 12, 11, 10, 10, 2], 2, (True, False, False, False)),  # three_running_cards no _gap_ two pair
+        ([12, 11, 10, 9, 8, 7], 0, (False, False, False, True)),  # six_running_cards no gaps
+        ([12, 11, 10, 9, 8, 5], 0, (False, False, False, True)),  # six_running_cards two gaps
+        ([12, 11, 10, 9, 8, 4], 0, (False, False, False, False)),  # six_running_cards three gaps
     ])
-    def test_running_cards_with_pairs(self, num_list, expected_res):
+    def test_running_cards_with_pairs(self, num_list, no_of_pairs_in_my_hand_f, expected_res):
         pfhc = PreFlopHandCombinations(my_position, num_list, suit_list)
         pfhc.num_list = num_list
+        pfhc.no_of_pairs_in_my_hand_f = no_of_pairs_in_my_hand_f
         actual_res = pfhc.running_cards_with_pairs()
         assert actual_res == expected_res
 
     @pytest.mark.parametrize('num_list,expected_res', [
         ([10, 10, 9, 8, 3, 2], (True, True)),  # 3 card wrap plus pair in my hand
-        ([14, 9, 8, 5, 3, 2], (True, False)),  # 3 card wrap only in my hand
-
+        ([11, 10, 7, 3, 2, 2], (True, False)),  # 3 card wrap only in my hand (reminder: smallest wrap card has to be larger than 7)
+        #
         ([13, 11, 11, 10, 9, 9], (True, True)),  # example of hand in bot
         ([10, 9, 8, 3, 3, 2], (True, False)),  # 3 card wrap with pair but pair is not one of the wrap making cards
     ])
