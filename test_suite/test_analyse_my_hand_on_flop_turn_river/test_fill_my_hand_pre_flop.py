@@ -1,4 +1,4 @@
-from analyse_my_hand_on_flop_turn_river.fill_my_hand_pre_flop import PreFlopHandCombinations, ShouldWePlayThisPreFlopHand
+from poker_bot_final.analyse_my_hand_on_flop_turn_river.fill_my_hand_pre_flop import PreFlopHandCombinations, ShouldWePlayThisPreFlopHand
 
 import pytest
 import mock
@@ -93,6 +93,24 @@ class TestPreFlopHandCombinations:
         pfhc.num_list = num_list
         pfhc.suit_list = suit_list
         actual_res = pfhc.double_suited_ace_or_king_with_one_ace_suited()
+        assert actual_res == expected_res
+
+    @pytest.mark.parametrize('num_list,suit_list,expected_res', [
+        ([13, 13, 9, 8, 4, 2], ['S', 'C', 'H', 'C', 'S', 'C'], (True, True)),  # Double suited Kings
+        ([14, 13, 13, 8, 4, 2], ['S', 'C', 'H', 'C', 'S', 'C'], (True, True)),  # Suited ace and suited king
+        ([14, 14, 12, 8, 4, 2], ['S', 'C', 'H', 'C', 'S', 'C'], (True, True)),  # Suited aces
+
+        ([13, 13, 9, 8, 4, 2], ['S', 'D', 'H', 'C', 'S', 'C'], (True, False)),  # Single suited Kings
+        ([14, 13, 9, 8, 4, 2], ['S', 'D', 'H', 'C', 'S', 'C'], (True, False)),  # Single suited Ace
+
+        ([12, 12, 9, 8, 4, 2], ['S', 'D', 'H', 'C', 'S', 'C'], (False, False)),  # No aces or kings
+        ([14, 14, 13, 12, 4, 2], ['S', 'D', 'H', 'C', 'C', 'C'], (False, False)),  # Aces and Kings but nothing suited
+    ])
+    def test_pair_of_kings_suited(self, num_list,suit_list,expected_res):
+        pfhc = PreFlopHandCombinations(my_position, num_list, suit_list)
+        pfhc.num_list = num_list
+        pfhc.suit_list = suit_list
+        actual_res = pfhc.pair_of_kings_suited()
         assert actual_res == expected_res
 
     @pytest.mark.parametrize('num_list,suit_list,triple_suited_f,expected_res', [
@@ -212,6 +230,28 @@ class TestPreFlopHandCombinations:
         assert actual_res == expected_res
 
     @pytest.mark.parametrize('num_list,expected_res', [
+        ([14, 14, 13, 9, 8, 4], True),  # two aces in my hand
+        ([14, 13, 13, 9, 8, 4], False),  # single aces in my hand
+        ([13, 13, 13, 9, 8, 4], False),  # No ace in my hand
+    ])
+    def test_aces_in_my_hand(self, num_list,expected_res):
+        pfhc = PreFlopHandCombinations(my_position, num_list, suit_list)
+        pfhc.num_list = num_list
+        actual_res = pfhc.aces_in_my_hand()
+        assert actual_res == expected_res
+
+    @pytest.mark.parametrize('num_list,expected_res', [
+        ([14, 13, 12, 9, 8, 4], 3),  # three unique nums above 10
+        ([14, 13, 13, 9, 8, 4], 2),  # two unique nums above 10
+        ([9, 8, 8, 8, 7, 4], 0),  # no unique nums above 10
+    ])
+    def test_number_of_cards_above_10_in_my_hand(self, num_list,expected_res):
+        pfhc = PreFlopHandCombinations(my_position, num_list, suit_list)
+        pfhc.num_list = num_list
+        actual_res = pfhc.number_of_cards_above_10_in_my_hand()
+        assert actual_res == expected_res
+
+    @pytest.mark.parametrize('num_list,expected_res', [
         ([14, 14, 13, 9, 8, 4], 1),
         ([14, 14, 10, 10, 8, 4], 2),
         ([14, 12, 10, 9, 8, 4], 0),
@@ -224,17 +264,74 @@ class TestPreFlopHandCombinations:
         assert actual_res == expected_res
 
     @pytest.mark.parametrize('num_list,expected_res', [
-        ([14, 13, 12, 9, 3, 2], True),  # four running cards with exactly 2 gaps between
-        ([14, 13, 11, 8, 3, 2], False),  # four running cards with 3 gaps
-        ([14, 13, 12, 11, 10, 9], True),  # four running cards with no
-        ([14, 13, 8, 7, 6, 5], True),  # four running cards with exactly 2 gaps between
-        ([14, 13, 7, 6, 5, 4], False),  # four running cards with exactly 2 gaps between but lowest card is lowe than 5
-        ([14, 7, 7, 6, 5, 4], False),  # four running cards with exactly 2 gaps between by lowest card is lower than 5
+        ([14, 13, 12, 11, 2, 2], True),  # no gap
+        ([14, 13, 11, 10, 2, 2], True),  # one gapper
+        ([14, 13, 10, 9, 2, 2], True),  # two gapper
+        ([14, 13, 9, 8, 8, 8], False),  # three gapper together (should fail)
+        ([14, 13, 10, 9, 8, 8], True),  # three gapper not together (should pass)
+        ([5, 4, 3, 2, 2, 2], False),  # no gap but smallest card is smaller than 4
+        ([6, 5, 4, 3, 2, 2], False),  # one gap but smallest card is smaller than 4
     ])
-    def test_four_running_cards_with_at_most_two_gaps(self, num_list, expected_res):
+    def test_four_running_cards_with_at_most_three_gap_generator(self, num_list,expected_res):
         pfhc = PreFlopHandCombinations(my_position, num_list, suit_list)
         pfhc.num_list = num_list
-        actual_res = pfhc.four_running_cards_with_at_most_two_gaps()
+        actual_res = pfhc.four_running_cards_with_at_most_three_gap_generator()
+        assert actual_res == expected_res
+
+    @pytest.mark.parametrize('num_list,expected_res', [
+        ([14, 13, 12, 2, 2, 2], True),  # no gap
+        ([14, 12, 11, 2, 2, 2], True),  # one gap
+        ([14, 11, 9, 2, 2, 2], True),  # three gap, but three gaps not between two numbers
+        ([14, 10, 9, 2, 2, 2], False),  # three gap, but they are between two numbers
+        ([14, 11, 3, 2, 2, 2], False),  # no three running cards
+    ])
+    def test_three_running_cards_with_at_most_three_gaps(self, num_list,expected_res):
+        pfhc = PreFlopHandCombinations(my_position, num_list, suit_list)
+        pfhc.num_list = num_list
+        actual_res = pfhc.three_running_cards_with_at_most_three_gaps()
+        assert actual_res == expected_res
+
+    @pytest.mark.parametrize('num_list,expected_res', [
+        ([14, 13, 12, 2, 2, 2], False),  # no 4 cards running
+        ([14, 13, 12, 11, 2, 2], True),  # 4 cards running no gap
+        ([14, 13, 12, 10, 2, 2], True),  # 4 cards running one gap
+        ([14, 13, 12, 9, 2, 2], False),  # 4 cards running two gap
+        ([14, 14, 13, 13, 12, 11], True),  # 4 cards running with dupes
+    ])
+    def test_four_card_wrap_with_at_most_one_gap(self, num_list,expected_res):
+        pfhc = PreFlopHandCombinations(my_position, num_list, suit_list)
+        pfhc.num_list = num_list
+        actual_res = pfhc.four_card_wrap_with_at_most_one_gap()
+        assert actual_res == expected_res
+
+    @pytest.mark.parametrize('num_list,double_suited_f,four_card_wrap_with_at_most_one_gap_f,expected_res', [
+        ([10, 9, 8, 7, 6, 6], True, True, True),  # all requirements met
+        ([10, 9, 8, 7, 6, 5], True, True, False),  # no pair
+        ([10, 9, 8, 7, 6, 6], False, True, False),  # not double suited
+        ([10, 9, 8, 7, 6, 6], True, False, False),  # no four card wrap
+    ])
+    def test_four_card_wrap_with_at_most_one_gap_with_pair_double_suited(self, num_list, double_suited_f,
+                                                                         four_card_wrap_with_at_most_one_gap_f, expected_res):
+        pfhc = PreFlopHandCombinations(my_position, num_list, suit_list)
+        pfhc.num_list = num_list
+        pfhc.double_suited_f = double_suited_f
+        pfhc.four_card_wrap_with_at_most_one_gap_f = four_card_wrap_with_at_most_one_gap_f
+        actual_res = pfhc.four_card_wrap_with_at_most_one_gap_with_pair_double_suited()
+        assert actual_res == expected_res
+
+    @pytest.mark.parametrize('five_running_cards_one_gap_one_pair,six_running_cards_at_most_two_gaps,'
+                             'four_card_wrap_with_at_most_one_gap_with_pair_double_suited_f,expected_res', [
+        (True, True, True, True),  # all requirements met
+        (False, False, True, True),  # at least one combo is met
+        (False, False, False, False),  # none of the combos are met
+    ])
+    def test_six_cards_connected_generator(self, five_running_cards_one_gap_one_pair,six_running_cards_at_most_two_gaps,
+                                           four_card_wrap_with_at_most_one_gap_with_pair_double_suited_f,expected_res):
+        pfhc = PreFlopHandCombinations(my_position, num_list, suit_list)
+        pfhc.five_running_cards_one_gap_one_pair = five_running_cards_one_gap_one_pair
+        pfhc.six_running_cards_at_most_two_gaps = six_running_cards_at_most_two_gaps
+        pfhc.four_card_wrap_with_at_most_one_gap_with_pair_double_suited_f = four_card_wrap_with_at_most_one_gap_with_pair_double_suited_f
+        actual_res = pfhc.six_cards_connected_generator()
         assert actual_res == expected_res
 
     @pytest.mark.parametrize('num_list,expected_res', [
@@ -268,6 +365,60 @@ class TestPreFlopHandCombinations:
         pfhc = PreFlopHandCombinations(my_position, num_list, suit_list)
         pfhc.num_list = num_list
         actual_res = pfhc.three_card_wrap_and_three_card_wrap_plus_pair()
+        assert actual_res == expected_res
+
+    @pytest.mark.parametrize('num_list,double_suited_f,expected_res', [
+        ([14, 14, 13, 12, 11, 10], True, True),  # all 6 cards 10 or above and double suited
+        ([14, 14, 13, 12, 11, 9], True, False),  # not all 6 cards above 10 and double suited
+        ([14, 14, 13, 12, 11, 10], False, False),  # all 6 cards above 10  but not double suited
+    ])
+    def test_all_six_cards_above_10_ds(self, num_list,double_suited_f,expected_res):
+        pfhc = PreFlopHandCombinations(my_position, num_list, suit_list)
+        pfhc.num_list = num_list
+        pfhc.double_suited_f = double_suited_f
+        actual_res = pfhc.all_six_cards_above_10_ds()
+        assert actual_res == expected_res
+
+    @pytest.mark.parametrize('num_list,expected_res', [
+        ([14, 14, 13, 12, 11, 10], True),  # all 6 cards 10 or above
+        ([14, 14, 13, 12, 11, 9], False),  # not all 6 cards 10 or above
+    ])
+    def test_all_six_cards_above_10_only(self, num_list, expected_res):
+        pfhc = PreFlopHandCombinations(my_position, num_list, suit_list)
+        pfhc.num_list = num_list
+        actual_res = pfhc.all_six_cards_above_10_only()
+        assert actual_res == expected_res
+
+    @pytest.mark.parametrize('aces_in_my_hand_f,single_suited_ace_f,double_suited_f,'
+                             'number_of_unique_nums_above_10_in_my_hand_f,expected_res', [
+        (True, True, True, 4, True),  # all conditions met
+        (True, True, True, 3, False),  # all conditions met except number of unique nums in hand is < 4
+        (True, True, False, 4, False),  # all conditions met except not double suited
+    ])
+    def test_aces_with_other_high_cards_double_suited(self, aces_in_my_hand_f,single_suited_ace_f,double_suited_f,
+                                                      number_of_unique_nums_above_10_in_my_hand_f,expected_res):
+        pfhc = PreFlopHandCombinations(my_position, num_list, suit_list)
+        pfhc.aces_in_my_hand_f = aces_in_my_hand_f
+        pfhc.single_suited_ace_f = single_suited_ace_f
+        pfhc.double_suited_f = double_suited_f
+        pfhc.number_of_unique_nums_above_10_in_my_hand_f = number_of_unique_nums_above_10_in_my_hand_f
+        actual_res = pfhc.aces_with_other_high_cards_double_suited()
+        assert actual_res == expected_res
+
+    @pytest.mark.parametrize('aces_in_my_hand_f,single_suited_ace_f,double_suited_f,'
+                             'no_of_pair_above_10_f,expected_res', [
+                                 (True, True, True, 2, True),  # all conditions met
+                                 (True, True, True, 1, False),  # all conditions met except no_of_pair_above_10_f < 2
+                                 (True, True, False, 2, False),  # all conditions met except not double suited
+                             ])
+    def test_aces_with_one_other_high_pair_double_suited(self, aces_in_my_hand_f, single_suited_ace_f, double_suited_f,
+                                                      no_of_pair_above_10_f, expected_res):
+        pfhc = PreFlopHandCombinations(my_position, num_list, suit_list)
+        pfhc.aces_in_my_hand_f = aces_in_my_hand_f
+        pfhc.single_suited_ace_f = single_suited_ace_f
+        pfhc.double_suited_f = double_suited_f
+        pfhc.no_of_pair_above_10_f = no_of_pair_above_10_f
+        actual_res = pfhc.aces_with_one_other_high_pair_double_suited()
         assert actual_res == expected_res
 
 

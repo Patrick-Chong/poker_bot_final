@@ -208,14 +208,15 @@ class PreFlopHandCombinations:
         return False
 
     def pair_of_kings_suited(self):
-        """Returns true if we have double suited kings at least, so if one suit is ace then of course that
-        qualifies"""
+        """Returns True if we have double suited kings at least, so if one suit is ace then that
+        qualifies too of course"""
         # covers case where we have exactly double suited kings, which the above doesn't cover
-        if not self.num_list.count(13) >= 2:
+        if not (self.num_list.count(13) +  self.num_list.count(14))>= 2:
             return False, False
-        index_of_kings = [pos for pos,i in enumerate(self.num_list) if i == 13]
+        index_of_kings = [pos for pos,i in enumerate(self.num_list) if i in(13, 14)]
         king_suits = [self.suit_list[pos] for pos in index_of_kings] if index_of_kings else []
         king_suits_set = set(king_suits)
+
         suited_kings_count = 0
         for suit in king_suits_set:
             if self.suit_list.count(suit) >= 2:
@@ -397,43 +398,45 @@ class PreFlopHandCombinations:
         """
         set_num_list = set(self.num_list)
         num_list_dupes_removed = list(sorted(set_num_list, reverse=True))
-
-        if len(num_list_dupes_removed) >= 4:
+        if len(num_list_dupes_removed) == 4:
             # total gap at most 3
             if (num_list_dupes_removed[0] - num_list_dupes_removed[1]) + (num_list_dupes_removed[1] - num_list_dupes_removed[2]) + (num_list_dupes_removed[2] - num_list_dupes_removed[3]) <= 6:
-                # go gap of 3 btw any two cards
-                if num_list_dupes_removed[0] - num_list_dupes_removed[1] <= 2 and num_list_dupes_removed[1] - num_list_dupes_removed[2] <= 2 and num_list_dupes_removed[2] - num_list_dupes_removed[3] <= 2:
+                # no gap of 3 btw any two cards
+                if num_list_dupes_removed[0] - num_list_dupes_removed[1] <= 3 and num_list_dupes_removed[1] - num_list_dupes_removed[2] <= 3 and num_list_dupes_removed[2] - num_list_dupes_removed[3] <= 3:
                     if num_list_dupes_removed[3] >= 4:
                         return True
-        if len(num_list_dupes_removed) >= 5:
+        if len(num_list_dupes_removed) == 5:
+            # check first four card combi
             if ((num_list_dupes_removed[0] - num_list_dupes_removed[1]) + (num_list_dupes_removed[1] - num_list_dupes_removed[2]) + (num_list_dupes_removed[2] - num_list_dupes_removed[3]) <= 6) and \
-                    (num_list_dupes_removed[0] - num_list_dupes_removed[1] <= 2 and num_list_dupes_removed[1] - num_list_dupes_removed[2] <= 2 and num_list_dupes_removed[2] - num_list_dupes_removed[3]) <= 2:
+                    (num_list_dupes_removed[0] - num_list_dupes_removed[1] <= 3 and num_list_dupes_removed[1] - num_list_dupes_removed[2] <= 3 and num_list_dupes_removed[2] - num_list_dupes_removed[3]) <= 3:
                 if num_list_dupes_removed[3] >= 4:
                     return True
+            # check second four card combi
             if (num_list_dupes_removed[1] - num_list_dupes_removed[2]) + (num_list_dupes_removed[2] - num_list_dupes_removed[3]) + (num_list_dupes_removed[3] - num_list_dupes_removed[4]) <= 6:
                 # go gap of 3 btw any two cards
-                if num_list_dupes_removed[1] - num_list_dupes_removed[2] <= 2 and num_list_dupes_removed[2] - num_list_dupes_removed[3] <= 2 and num_list_dupes_removed[3] - num_list_dupes_removed[4] <= 2:
+                if num_list_dupes_removed[1] - num_list_dupes_removed[2] <= 3 and num_list_dupes_removed[2] - num_list_dupes_removed[3] <= 3 and num_list_dupes_removed[3] - num_list_dupes_removed[4] <= 3:
                     if num_list_dupes_removed[4] >= 4:
                         return True
-        if len(num_list_dupes_removed) >= 6:
+        if len(num_list_dupes_removed) == 6:
             if ((num_list_dupes_removed[0] - num_list_dupes_removed[1]) + (num_list_dupes_removed[1] - num_list_dupes_removed[2]) + (num_list_dupes_removed[2] - num_list_dupes_removed[3]) <= 6) and \
-                    (num_list_dupes_removed[0] - num_list_dupes_removed[1] <= 2 and num_list_dupes_removed[1] - num_list_dupes_removed[2] <= 2 and num_list_dupes_removed[2] - num_list_dupes_removed[3]) <= 2:
+                    (num_list_dupes_removed[0] - num_list_dupes_removed[1] <= 3 and num_list_dupes_removed[1] - num_list_dupes_removed[2] <= 3 and num_list_dupes_removed[2] - num_list_dupes_removed[3]) <= 3:
                 if num_list_dupes_removed[3] >= 4:
                     return True
             if (num_list_dupes_removed[1] - num_list_dupes_removed[2]) + (num_list_dupes_removed[2] - num_list_dupes_removed[3]) + (num_list_dupes_removed[3] - num_list_dupes_removed[4]) <= 6:
                 # go gap of 3 btw any two cards
-                if num_list_dupes_removed[1] - num_list_dupes_removed[2] <= 2 and num_list_dupes_removed[2] - num_list_dupes_removed[3] <= 2 and num_list_dupes_removed[3] - num_list_dupes_removed[4] <= 2:
+                if num_list_dupes_removed[1] - num_list_dupes_removed[2] <= 3 and num_list_dupes_removed[2] - num_list_dupes_removed[3] <= 3 and num_list_dupes_removed[3] - num_list_dupes_removed[4] <= 3:
                     if num_list_dupes_removed[4] >= 4:
                         return True
             if (num_list_dupes_removed[2] - num_list_dupes_removed[3]) + (num_list_dupes_removed[3] - num_list_dupes_removed[4]) + (num_list_dupes_removed[4] - num_list_dupes_removed[5]) <= 6:
                 # go gap of 3 btw any two cards
-                if num_list_dupes_removed[2] - num_list_dupes_removed[3] <= 2 and num_list_dupes_removed[3] - num_list_dupes_removed[4] <= 2 and num_list_dupes_removed[4] - num_list_dupes_removed[5] <= 2:
+                if num_list_dupes_removed[2] - num_list_dupes_removed[3] <= 3 and num_list_dupes_removed[3] - num_list_dupes_removed[4] <= 3 and num_list_dupes_removed[4] - num_list_dupes_removed[5] <= 3:
                     if num_list_dupes_removed[5] >= 4:
                         return True
         return False
 
     def three_running_cards_with_at_most_three_gaps(self):
-        """SEE extra pre_flop_hands; double suited kings with lower running cards"""
+        """SEE extra pre_flop_hands; double suited kings with lower running cards.
+        Three gaps, but the three gaps cannot be between two of the cards!"""
         set_num_list = set(self.num_list)
         num_list_dupes_removed = list(sorted(set_num_list, reverse=True))
 
@@ -441,8 +444,10 @@ class PreFlopHandCombinations:
             return False
         for i in range(len(num_list_dupes_removed)-2):
             if (num_list_dupes_removed[i] - num_list_dupes_removed[i+1]) + \
-                    (num_list_dupes_removed[i+1] - num_list_dupes_removed[i+2]) <= 3:
-                return True
+                    (num_list_dupes_removed[i+1] - num_list_dupes_removed[i+2]) <= 5:  # 10 8 5 for example
+                # check no three gaps between any two of the nums
+                if num_list_dupes_removed[i] - num_list_dupes_removed[i+1] <= 3 and num_list_dupes_removed[i+1] - num_list_dupes_removed[i+2] <= 3:
+                    return True
         return False
 
     def running_cards_with_pairs(self):
@@ -520,7 +525,8 @@ class PreFlopHandCombinations:
         else:
             five_running_cards_at_most_two_gaps_one_pair = False
 
-        return three_running_cards_no_gap_two_pair, four_running_cards_no_gap_one_pair, five_running_cards_at_most_two_gaps_one_pair, six_running_cards_at_most_two_gaps
+        return (three_running_cards_no_gap_two_pair, four_running_cards_no_gap_one_pair,
+                five_running_cards_at_most_two_gaps_one_pair, six_running_cards_at_most_two_gaps)
 
     def six_cards_connected_generator(self):
         """
@@ -647,43 +653,32 @@ class PreFlopHandCombinations:
             return False
         for i in range(len(num_list_unique_nums)):
             total_gap = 0
-            if i + 4 > len(num_list_unique_nums)-1:
+            if i + 3 > len(num_list_unique_nums)-1:
+                # there is no more 4 card combis from index 'i'
                 break
-            if num_list_unique_nums[i+4] < 4:
+            if num_list_unique_nums[i+3] < 4:
                 # Limit it to 4-card wraps where lowest card is 4 at least
                 break
-            for j in range(i, i+4):
+            for j in range(i, i+3):
                 total_gap += num_list_unique_nums[j] - num_list_unique_nums[j+1]
-            if total_gap <= 5:
+            if total_gap <= 4:  # at most 1 gap between the 4 running cards
                 return True
         return False
 
     def four_card_wrap_with_at_most_one_gap_with_pair_double_suited(self):
-        num_list_unique_nums = sorted(list(set(self.num_list)), reverse=True)
-        four_card_wraps = []
-        if len(num_list_unique_nums) < 4:
+        """
+        N.B. Initially I thought that the pair should be among the 4 card wrap, but when I think about
+        it, I don't think it makes a difference, so just check that there is a pair.
+        """
+        # four card wrap with at most one gap
+        if not self.four_card_wrap_with_at_most_one_gap_f:
             return False
-        for i in range(len(num_list_unique_nums)):
-            total_gap = 0
-            if i + 4 > len(num_list_unique_nums)-1:
-                break
-            if num_list_unique_nums[i+4] < 4:
-                # Limit it to 4-card wraps where lowest card is 4 at least
-                break
-            for j in range(i, i+4):
-                total_gap += num_list_unique_nums[j] - num_list_unique_nums[j+1]
-            if total_gap <= 5:
-                four_card_wraps.append(num_list_unique_nums[i:i+4])
-
-        # check if any of the four_card_wraps are paired
-        if not four_card_wraps:
+        # check that we have at least a pair - so len of num_list should be less than 6.
+        if len(set(self.num_list)) == 6:
             return False
         if not self.double_suited_f:
             return False
-        for four_cards in four_card_wraps:
-            if self.num_list.count(four_cards) >= 2:
-                return True
-        return False
+        return True
 
     def all_six_cards_above_10_ds(self):
         """
