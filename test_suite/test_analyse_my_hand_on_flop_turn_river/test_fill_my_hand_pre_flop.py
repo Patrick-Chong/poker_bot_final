@@ -1,5 +1,5 @@
-from poker_bot_final.analyse_my_hand_on_flop_turn_river.fill_my_hand_pre_flop import PreFlopHandCombinations, ShouldWePlayThisPreFlopHand
-
+from poker_bot_final.analyse_my_hand_on_flop_turn_river.analyse_my_hand_pre_flop import ShouldWePlayThisPreFlopHand
+from poker_bot_final.analyse_my_hand_on_flop_turn_river.fill_my_hand_pre_flop import PreFlopHandCombinations
 import pytest
 import mock
 
@@ -423,37 +423,4 @@ class TestPreFlopHandCombinations:
         pfhc.double_suited_f = double_suited_f
         pfhc.no_of_pair_above_10_f = no_of_pair_above_10_f
         actual_res = pfhc.aces_with_one_other_high_pair_double_suited()
-        assert actual_res == expected_res
-
-
-class TestShouldWePlayThisPreFlopHand:
-
-    @pytest.mark.parametrize('double_suited_ace_or_king_with_one_ace_suited_f,four_high_cards_above_10_with_an_ace_f,wrap_to_ace_f,'
-                             'number_of_wraps_to_at_least_9_f,high_pair_at_least_Q_f,'
-                             'triple_suited_to_ace_jack_f,single_suited_ace_f,double_suited_f,'
-                             'medium_pair_at_least_7_f,single_suited_king_f,double_suited_both_J_high_at_least_f,'
-                             'no_of_pair_above_10_f,expected_res', [
-        (True, True, True, True, True, True, True, True, True, True, True, 1, True),  # all pillars marked as True
-    ])
-    def test_does_my_hand_meet_5k_strat(self, double_suited_ace_or_king_with_one_ace_suited_f,four_high_cards_above_10_with_an_ace_f,wrap_to_ace_f,
-                                        number_of_wraps_to_at_least_9_f,high_pair_at_least_Q_f, triple_suited_to_ace_jack_f,
-                                        single_suited_ace_f,double_suited_f, medium_pair_at_least_7_f,single_suited_king_f,
-                                        double_suited_both_J_high_at_least_f, no_of_pair_above_10_f,expected_res):
-
-        # TO DO - ADD OTHER CASES. Only doing the one at the moment where everything passes!
-        swptpfh = ShouldWePlayThisPreFlopHand(5, [1, 1, 1, 1, 1, 1], ['S', 'S', 'S', 'S', 'S', 'S'])
-        swptpfh.double_suited_ace_or_king_with_one_ace_suited_f = double_suited_ace_or_king_with_one_ace_suited_f
-        swptpfh.four_high_cards_above_10_with_an_ace_f = four_high_cards_above_10_with_an_ace_f
-        swptpfh.wrap_to_ace_f = wrap_to_ace_f
-        swptpfh.number_of_wraps_to_at_least_9_f = number_of_wraps_to_at_least_9_f
-        swptpfh.high_pair_at_least_Q_f = high_pair_at_least_Q_f
-        swptpfh.triple_suited_to_ace_jack_f = triple_suited_to_ace_jack_f
-        swptpfh.single_suited_ace_f = single_suited_ace_f
-        swptpfh.double_suited_f = double_suited_f
-        swptpfh.medium_pair_at_least_7_f = medium_pair_at_least_7_f
-        swptpfh.single_suited_king_f = single_suited_king_f
-        swptpfh.double_suited_both_J_high_at_least_f = double_suited_both_J_high_at_least_f
-        swptpfh.no_of_pair_above_10_f = no_of_pair_above_10_f
-
-        actual_res = swptpfh.does_my_hand_meet_5k_strat()
         assert actual_res == expected_res
