@@ -47,21 +47,21 @@ class AnalyseFlopDecision:
             return 'BET', True
 
         # top set + (1 / 1.5 / 2 / 3.5 / 4)
-        if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and any([my_hand_rating_made_on_flop2['made_hand_unlikely_to_change'],
-                                                                      my_hand_rating_made_on_flop2['made_nuts_but_vulnerable'],
-                                                                      my_hand_rating_made_on_flop2['made_hand_but_pot_dominated'],
-                                                                      my_hand_rating_draw_on_flop2['monster_draw'],
-                                                                      my_hand_rating_draw_on_flop2['strong_draw']])) or \
-            (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and any([my_hand_rating_made_on_flop1['made_hand_unlikely_to_change'],
-                                                                      my_hand_rating_made_on_flop1['made_nuts_but_vulnerable'],
-                                                                      my_hand_rating_made_on_flop1['made_hand_but_pot_dominated'],
-                                                                      my_hand_rating_draw_on_flop1['monster_draw'],
-                                                                      my_hand_rating_draw_on_flop1['strong_draw']])):
+        if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and any([hand_ratings_flop2_summary.get('made_hand_unlikely_to_change'),
+                                                                      hand_ratings_flop2_summary.get('made_nuts_but_vulnerable'),
+                                                                      hand_ratings_flop2_summary.get('made_hand_but_pot_dominated'),
+                                                                      hand_ratings_flop2_summary.get('monster_draw'),
+                                                                      hand_ratings_flop2_summary.get('strong_draw')])) or \
+            (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and any([hand_ratings_flop1_summary.get('made_hand_unlikely_to_change'),
+                                                                      hand_ratings_flop1_summary.get('made_nuts_but_vulnerable'),
+                                                                      hand_ratings_flop1_summary.get('made_hand_but_pot_dominated'),
+                                                                      hand_ratings_flop1_summary.get('monster_draw'),
+                                                                      hand_ratings_flop1_summary.get('strong_draw')])):
                 return 'BET', True
 
         # top set + (3)
-        if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 + my_hand_rating_made_on_flop2['weak_draw']) or \
-                (AMHOF.flopped_top_set_no_made_flush_straight_flop2 + my_hand_rating_made_on_flop1['weak_draw']):
+        if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and hand_ratings_flop2_summary.get('weak_draw')) or \
+                (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and hand_ratings_flop1_summary.get('weak_draw')):
             if not guy_to_right_bet_size:
                 return 'BET', False
             else:
@@ -83,7 +83,7 @@ class AnalyseFlopDecision:
                              my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
                              hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                              AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                             my_SPR, extra_information, hit_anything_hand_ratings_flop1, hit_anything_hand_ratings_flop2,
+                             my_SPR, my_SPR_before_any_betting, extra_information, hit_anything_hand_ratings_flop1, hit_anything_hand_ratings_flop2,
                              has_it_been_three_bet):
 
         # if SPR is <= 1.99, and I have any sort of trips or house
@@ -91,7 +91,6 @@ class AnalyseFlopDecision:
         # the flop that is paired) ; then just get it in regardless. TO DO: NEED TO ADD THE LATTER OF THIS into code.
         if my_SPR_before_any_betting <= 1.99:
             return 'BET', True
-
 
         # possible non-nutted houses on flop: 1) underhouse, 2) trips, 3) nut house with overhouse avail
         # N.B. reminder: only 'one' house is possible on the flop, no such thing as second or third nut house.
@@ -112,15 +111,15 @@ class AnalyseFlopDecision:
         else:
             if my_SPR >= 4 or my_SPR <= 1:
                 if (AMHOF.flopped_underhouse_flop1 or AMHOF.flopped_trips_flop1 or AMHOF.flopped_house_with_overhouse_avail_flop1) and \
-                    any([hand_ratings_flop2_summary['made_hand_unlikely_to_change'],
-                         hand_ratings_flop2_summary['made_hand_but_pot_dominated'],
-                         hand_ratings_flop2_summary['strong_draw'],
-                         hand_ratings_flop2_summary['monster_draw']]) or \
+                    any([hand_ratings_flop2_summary.get('made_hand_unlikely_to_change'),
+                         hand_ratings_flop2_summary.get('made_hand_but_pot_dominated'),
+                         hand_ratings_flop2_summary.get('strong_draw'),
+                         hand_ratings_flop2_summary.get('monster_draw')]) or \
                     (AMHOF.flopped_underhouse_flop2 or AMHOF.flopped_trips_flop2 or AMHOF.flopped_house_with_overhouse_avail_flop2) and \
-                    any([hand_ratings_flop1_summary['made_hand_unlikely_to_change'],
-                         hand_ratings_flop1_summary['made_hand_but_pot_dominated'],
-                         hand_ratings_flop1_summary['strong_draw'],
-                         hand_ratings_flop1_summary['monster_draw']]):
+                    any([hand_ratings_flop1_summary.get('made_hand_unlikely_to_change'),
+                         hand_ratings_flop1_summary.get('made_hand_but_pot_dominated'),
+                         hand_ratings_flop1_summary.get('strong_draw'),
+                         hand_ratings_flop1_summary.get('monster_draw')]):
                     if guy_to_right_bet_size:
                         if has_it_been_three_bet:
                             return 'FOLD', False
@@ -140,6 +139,12 @@ class AnalyseFlopDecision:
         #
         #             return 'BET', False  # FOLD to any resistance
 
+        # Check/Folding
+        if guy_to_right_bet_size:
+            return 'FOLD', False
+        else:
+            return 'CALL', False
+
     def flush_completed_on_flop(self, my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
                              my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
                              hand_ratings_flop1_summary, hand_ratings_flop2_summary,
@@ -148,14 +153,14 @@ class AnalyseFlopDecision:
                              has_it_been_three_bet):
 
         # exploit
-        if AMHOF.is_flush_completed_on_flop1 and any([hand_ratings_flop2_summary['made_hand_unlikely_to_change'],
-                         hand_ratings_flop2_summary['made_hand_but_pot_dominated'],
-                         hand_ratings_flop2_summary['strong_draw'],
-                         hand_ratings_flop2_summary['monster_draw']]) or \
-            AMHOF.is_flush_completed_on_flop2 and any([hand_ratings_flop1_summary['made_hand_unlikely_to_change'],
-                         hand_ratings_flop1_summary['made_hand_but_pot_dominated'],
-                         hand_ratings_flop1_summary['strong_draw'],
-                         hand_ratings_flop1_summary['monster_draw']]):
+        if AMHOF.is_flush_completed_on_flop1 and any([hand_ratings_flop2_summary.get('made_hand_unlikely_to_change'),
+                         hand_ratings_flop2_summary.get('made_hand_but_pot_dominated'),
+                         hand_ratings_flop2_summary.get('strong_draw'),
+                         hand_ratings_flop2_summary.get('monster_draw')]) or \
+            AMHOF.is_flush_completed_on_flop2 and any([hand_ratings_flop1_summary.get('made_hand_unlikely_to_change'),
+                         hand_ratings_flop1_summary.get('made_hand_but_pot_dominated'),
+                         hand_ratings_flop1_summary.get('strong_draw'),
+                         hand_ratings_flop1_summary.get('monster_draw')]):
             if no_players_to_act_ahead_of_me <= 0:
                 if not guy_to_right_bet_size:
                     if my_SPR >= 4:
@@ -170,15 +175,15 @@ class AnalyseFlopDecision:
 
         # I have second nut flush and something decent on other board
         if AMHOF.how_nutted_is_my_flush_flop1 == 'second' and any([
-                         hand_ratings_flop2_summary['made_hand_unlikely_to_change'],
-                         hand_ratings_flop2_summary['made_hand_but_pot_dominated'],
-                         hand_ratings_flop2_summary['strong_draw'],
-                         hand_ratings_flop2_summary['monster_draw']]) or \
+                         hand_ratings_flop2_summary.get('made_hand_unlikely_to_change'),
+                         hand_ratings_flop2_summary.get('made_hand_but_pot_dominated'),
+                         hand_ratings_flop2_summary.get('strong_draw'),
+                         hand_ratings_flop2_summary.get('monster_draw')]) or \
             AMHOF.how_nutted_is_my_flush_flop2 == 'second' and any([
-                         hand_ratings_flop1_summary['made_hand_unlikely_to_change'],
-                         hand_ratings_flop1_summary['made_hand_but_pot_dominated'],
-                         hand_ratings_flop1_summary['strong_draw'],
-                         hand_ratings_flop1_summary['monster_draw']]):
+                         hand_ratings_flop1_summary.get('made_hand_unlikely_to_change'),
+                         hand_ratings_flop1_summary.get('made_hand_but_pot_dominated'),
+                         hand_ratings_flop1_summary.get('strong_draw'),
+                         hand_ratings_flop1_summary.get('monster_draw')]):
             if no_players_to_act_ahead_of_me == 0:
                 if guy_to_right_bet_size:
                     if has_it_been_three_bet:
@@ -196,6 +201,12 @@ class AnalyseFlopDecision:
             #     # unless last to act is betting, then can bluff catch?
             #     # but need to functionality to detect last to act betting.
             #     pass
+
+        # Check/Folding
+        if guy_to_right_bet_size:
+            return 'FOLD', False
+        else:
+            return 'CALL', False
 
     def flopped_nut_house(self, my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
                              my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
@@ -317,7 +328,7 @@ class AnalyseFlopDecision:
                              my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
                              hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                              AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                             my_SPR, extra_information, hit_anything_hand_ratings_flop1, hit_anything_hand_ratings_flop2,
+                             my_SPR, my_SPR_before_any_betting, extra_information, hit_anything_hand_ratings_flop1, hit_anything_hand_ratings_flop2,
                              has_it_been_three_bet)
         # Treat flush completing separately
         if AMHOF.is_flush_completed_on_flop1 or AMHOF.is_flush_completed_on_flop2:

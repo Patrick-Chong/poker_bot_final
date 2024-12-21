@@ -368,8 +368,8 @@ class TestFillMyHandOnRiver:
 
     @pytest.mark.parametrize('did_i_river_flush_on_river1,did_i_river_straight_on_river1,'
                              'did_i_river_set_nothing_complete_river1, expected_res', [
-                                 ('nut', 'nut_straight', True, (True, True, True)),  # setting one from each group to True
-                                 (False, False, False, (False, False, False)),  # setting all to False
+                                 ('nut', 'nut_straight', True, (True, True, True, True)),  # setting one from each group to True
+                                 (False, False, False, (False, False, False, False)),  # setting all to False
                              ])
 
     def test_hand_ratings_river1_summary(self, did_i_river_flush_on_river1,did_i_river_straight_on_river1,
@@ -385,13 +385,14 @@ class TestFillMyHandOnRiver:
         # N.B. don't change order of the below it matters.
         assert hand_ratings_river1_summary.get('non_shared_nuts') == expected_res[0]
         assert hand_ratings_river1_summary.get('shared_nuts') == expected_res[1]
-        assert hand_ratings_river1_summary.get('sth_strong_non_nuts') == expected_res[2]
+        assert hand_ratings_river1_summary.get('sth_strong_nothing_completed_on_river') == expected_res[2]
+        assert hand_ratings_river1_summary.get('sth_strong_completed_on_river') == expected_res[3]
 
     @pytest.mark.parametrize('did_i_river_flush_on_river2,did_i_river_straight_on_river2,'
                              'did_i_river_set_nothing_complete_river2, expected_res', [
-                                 ('nut', 'nut_straight', True, (True, True, True)),
+                                 ('nut', 'nut_straight', True, (True, True, True, True)),
                                  # setting one from each group to True
-                                 (False, False, False, (False, False, False)),  # setting all to False
+                                 (False, False, False, (False, False, False, False)),  # setting all to False
                              ])
     def test_hand_ratings_river2_summary(self, did_i_river_flush_on_river2, did_i_river_straight_on_river2,
                                          did_i_river_set_nothing_complete_river2, expected_res):
@@ -406,15 +407,15 @@ class TestFillMyHandOnRiver:
         # N.B. don't change order of the below it matters.
         assert hand_ratings_river2_summary.get('non_shared_nuts') == expected_res[0]
         assert hand_ratings_river2_summary.get('shared_nuts') == expected_res[1]
-        assert hand_ratings_river2_summary.get('sth_strong_non_nuts') == expected_res[2]
+        assert hand_ratings_river2_summary.get('sth_strong_nothing_completed_on_river') == expected_res[2]
+        assert hand_ratings_river2_summary.get('sth_strong_completed_on_river') == expected_res[3]
 
     @pytest.mark.parametrize('did_i_river_flush_on_river, did_i_river_quads_or_house_on_river,'
                              'did_i_river_straight_flush_river,rivered_nut_house_non_shared_river,'
                              'expected_res', [
-                                 ('nut', 'over_house', True, True, (True, True, False, False, True, True)),
-                                 ('nut', 'quads', True, True, (True, False, True, False, True, True)),
-                                 ('nut', 'nut_house', True, True, (True, False, False, True, True, True)),
-
+                                 ('nut', 'over_house', True, True, (True, True, False, True, True)),
+                                 ('nut', 'quads', True, True, (True, False, True, True, True)),
+                                 ('nut', 'nut_house', True, True, (True, False, False, True, True)),
                              ])
     def test_hand_ratings_river_non_shared_nuts(self, did_i_river_flush_on_river, did_i_river_quads_or_house_on_river,
                                                  did_i_river_straight_flush_river,rivered_nut_house_non_shared_river,
@@ -434,9 +435,9 @@ class TestFillMyHandOnRiver:
         expected_results['nut_flush'] = expected_res[0]
         expected_results['overhouse'] = expected_res[1]
         expected_results['quads'] = expected_res[2]
-        expected_results['nut_house'] = expected_res[3]
-        expected_results['straight_flush'] = expected_res[4]
-        expected_results['non_shared_house'] = expected_res[5]
+        expected_results['straight_flush'] = expected_res[3]
+        expected_results['non_shared_house'] = expected_res[4]
+
 
         actual_res = amhor.my_hand_ratings_on_both_rivers()
         hand_ratings_river1 = actual_res[0]

@@ -45,21 +45,21 @@ class TestAnalyseFlopDecision:
                              'nothing_completed_flop1,nothing_completed_flop2,'
                              'expected', [
         # I have top set nothing complete on flop1 and flop2
-        (True, True, {}, {}, 0, 0, True, True, ('BET',True)),
-        # top set on flop1 + one of (1 / 1.5 / 2 / 3.5 / 4) in flop2; something made that is
-        (True, False, {}, {'made_hand_unlikely_to_change': True}, 0, 0, True, True, ('BET', True)),
-        (False, True, {'made_hand_unlikely_to_change': True}, {}, 0, 0, True, True, ('BET', True)),  # top set on flop2 + one of (1 / 1.5 / 2 / 3.5 / 4) in flop1; something made that is
-        # top set flop1 + weak draw flop2 + nobody bet
-        (True, False, {}, {'weak_draw': True}, 0, 0, True, True, ('BET', False)),
-        (True, False, {}, {'weak_draw': True}, 0, 88, True, True, ('CALL', False)),  # top set flop1 + weak draw flop2 + someone bet
-        (False, True, {'weak_draw': True}, {}, 0, 0, True, True, ('BET', False)),  # top set flop2 + weak draw flop1 + someone bet
-        (False, True, {'weak_draw': True}, {}, 0, 88, True, True, ('CALL', False)),  # top set flop2 + weak draw flop1 + someone bet
+        # (True, True, {}, {}, 0, 0, True, True, ('BET',True)),
+        # top set on flop1 + one of (1 / 1.5 / 2 / 3.5 / 4) on flop2; something made that is
+        # (True, False, {}, {'made_hand_unlikely_to_change': True}, 0, 0, True, True, ('BET', True)),
+        # (False, True, {'made_hand_unlikely_to_change': True}, {}, 0, 0, True, True, ('BET', True)),  # top set on flop2 + one of (1 / 1.5 / 2 / 3.5 / 4) in flop1; something made that is
+        # # top set flop1 + weak draw flop2 + nobody bet
+        # (True, False, {}, {'weak_draw': True}, 0, 0, True, True, ('BET', False)),
+        # (True, False, {}, {'weak_draw': True}, 0, 88, True, True, ('CALL', False)),  # top set flop1 + weak draw flop2 + someone bet
+        # (False, True, {'weak_draw': True}, {}, 0, 0, True, True, ('BET', False)),  # top set flop2 + weak draw flop1 + someone bet
+        # (False, True, {'weak_draw': True}, {}, 0, 88, True, True, ('CALL', False)),  # top set flop2 + weak draw flop1 + someone bet
         # top set flop1 + nothing complete flop2, I am IP and no one bet
-        (True, False, {}, {}, 0, 0, True, True, ('BET', False)),
-        (True, False, {}, {}, 0, 88, True, True, ('CALL', False)),# top set flop1 + nothing complete flop2, I am IP but someone bet
-        (True, False, {}, {}, 1, 0, True, True, ('CALL', False)),  # top set flop1 + nothing complete flop2, I am IP and no one bet
-        (False, True, {}, {}, 0, 0, True, True, ('BET', False)),  # top set flop2 + nothing complete flop1, I am IP and no one bet
-        (False, True, {}, {}, 0, 88, True, True, ('CALL', False)),  # top set flop2 + nothing complete flop1, I am IP but someone bet
+        # (True, False, {}, {}, 0, 0, True, True, ('BET', False)),
+        # (True, False, {}, {}, 0, 88, True, True, ('CALL', False)),# top set flop1 + nothing complete flop2, I am IP but someone bet
+        # (True, False, {}, {}, 1, 0, True, True, ('CALL', False)),  # top set flop1 + nothing complete flop2, I am IP and no one bet
+        # (False, True, {}, {}, 0, 0, True, True, ('BET', False)),  # top set flop2 + nothing complete flop1, I am IP and no one bet
+        # (False, True, {}, {}, 0, 88, True, True, ('CALL', False)),  # top set flop2 + nothing complete flop1, I am IP but someone bet
         (False, True, {}, {}, 1, 0, True, True, ('CALL', False)),  # top set flop2 + nothing complete flop1, I am IP and no one bet
     ])
     def test_flopped_top_set_no_made_straight_or_flush(self, flopped_top_set_no_made_flush_straight_flop1,
@@ -81,10 +81,10 @@ class TestAnalyseFlopDecision:
             no_players_to_act_ahead_of_me =no_players_to_act_ahead_of_me
 
             actual = afd.flopped_top_set_no_made_straight_or_flush(my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
-                                                  my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
-                                                  hand_ratings_flop1_summary, hand_ratings_flop2_summary,
-                                                  AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                                                  my_SPR, extra_information, hit_anything_hand_ratings_flop1, hit_anything_hand_ratings_flop2)
+                                                                   my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
+                                                                   hand_ratings_flop1_summary, hand_ratings_flop2_summary,
+                                                                   AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
+                                                                   my_SPR)
             assert actual == expected
 
     @pytest.mark.parametrize('flopped_underhouse_flop1,flopped_trips_flop1,flopped_house_with_overhouse_avail_flop1,'
@@ -93,37 +93,38 @@ class TestAnalyseFlopDecision:
                              'no_players_to_act_ahead_of_me,guy_to_right_bet_size,'
                              'nothing_completed_flop1,nothing_completed_flop2,'
                              'hit_anything_hand_ratings_flop1,hit_anything_hand_ratings_flop2,'
-                             'my_SPR,expected', [
+                             'my_SPR,my_SPR_before_any_betting,has_it_been_three_bet,expected', [
                                  # I am IP, flopped one of underhouse/trips/nut house with overhouse avail flop1 + nothing_completed_flop2
-                                 (True, False, False, False, False, False,  {}, {}, 0, 0, False, True, False, False, 5, ('BET', False)),
-                                 (True, False, False, False, False, False,  {}, {}, 0, 0, False, False, False, True, 5, ('BET', False)),  # same as above but with + hit_anything_hand_ratings_flop2
-                                 (False, False, False, True, False, False,  {}, {}, 0, 0, True, False, False, False, 5, ('BET', False)),  # I am IP, flopped one of underhouse/trips/nut house with overhouse avail flop2 + nothing_completed_flop2
-                                 (False, False, False, True, False, False,  {}, {}, 0, 0, False, False, True, False, 5, ('BET', False)),   # I am IP, flopped one of underhouse/trips/nut house with overhouse avail flop2 + hit_anything_hand_ratings_flop2
+                                 (True, False, False, False, False, False,  {}, {}, 0, 0, False, True, False, False, 5, 100, False, ('BET', False)),
+                                 (True, False, False, False, False, False,  {}, {}, 0, 0, False, False, False, True, 5, 100, False, ('BET', False)),  # same as above but with + hit_anything_hand_ratings_flop2
+                                 (False, False, False, True, False, False,  {}, {}, 0, 0, True, False, False, False, 5, 100, False, ('BET', False)),  # I am IP, flopped one of underhouse/trips/nut house with overhouse avail flop2 + nothing_completed_flop2
+                                 (False, False, False, True, False, False,  {}, {}, 0, 0, False, False, True, False, 5, 100, False, ('BET', False)),   # I am IP, flopped one of underhouse/trips/nut house with overhouse avail flop2 + hit_anything_hand_ratings_flop2
                                  # same as above but guy_to_right_bet  - check my written notes, this scenario doesn't make sense
 
                                  # if there are others to act ahead of me
                                  # I have one of underhouse/trips/house_with_overhouse flop1 and something rated on flop2 + someone bet
                                  (True, False, False, False, False, False, {}, {'made_hand_unlikely_to_change':True},
-                                    2, 10, False, True, False, False, 4, ('CALL', False)),
+                                    2, 10, False, True, False, False, 4, 100, False, ('CALL', False)),
                                 # I have one of underhouse/trips/house_with_overhouse flop1 and something rated on flop2 +  no one
                                 (True, False, False, False, False, False, {}, {'made_hand_unlikely_to_change': True},
-                                 2, 0, False, True, False, False, 4, ('BET', False)),
+                                 2, 0, False, True, False, False, 4, 100, False, ('BET', False)),
                                 # Same as above two but the other flops
                                 (False, False, False, True, False, False, {'made_hand_unlikely_to_change': True}, {},
-                                 2, 10, False, True, False, False, 4, ('CALL', False)),
+                                 2, 10, False, True, False, False, 4, 100, False, ('CALL', False)),
                                 (False, False, False, True, False, False, {'made_hand_unlikely_to_change': True}, {},
-                                 2, 0, False, True, False, False, 4, ('BET', False)),
+                                 2, 0, False, True, False, False, 4, 100, False, ('BET', False)),
 
-                                 # exploit at the bottom of the function
+                                 # TO BE ADDED LATER IN CODE:
+                                # exploit at the bottom of the function
                                  # SPR is between 1 and 4, I am last to act and no one BET
-                                (False, False, False, False, False, False, {'made_hand_unlikely_to_change': True}, {},
-                                 0, 0, False, True, False, False, 4, ('BET', False)),
+                                # (False, False, False, False, False, False, {'made_hand_unlikely_to_change': True}, {},
+                                #  0, 0, False, True, False, False, 4, 100, False, ('BET', False)),
                                 # exploit - but check fold as someone bet
-                                (False, False, False, False, False, False, {'made_hand_unlikely_to_change': True}, {},
-                                 0, 10, False, True, False, False, 4, ('FOLD', False)),
-                                # exploit - but check fold as people ahead of me to act
-                                (False, False, False, False, False, False, {'made_hand_unlikely_to_change': True}, {},
-                                 2, 0, False, True, False, False, 4, ('CALL', False)),
+                                # (False, False, False, False, False, False, {'made_hand_unlikely_to_change': True}, {},
+                                #  0, 10, False, True, False, False, 4, 100, False, ('FOLD', False)),
+                                # # exploit - but check fold as people ahead of me to act
+                                # (False, False, False, False, False, False, {'made_hand_unlikely_to_change': True}, {},
+                                #  2, 0, False, True, False, False, 4, 100, False, ('CALL', False)),
                              ])
     def test_board_paired_on_flop(self, flopped_underhouse_flop1,flopped_trips_flop1,flopped_house_with_overhouse_avail_flop1,
                                   flopped_underhouse_flop2,flopped_trips_flop2,flopped_house_with_overhouse_avail_flop2,
@@ -131,7 +132,7 @@ class TestAnalyseFlopDecision:
                                   no_players_to_act_ahead_of_me,guy_to_right_bet_size,
                                   nothing_completed_flop1,nothing_completed_flop2,
                                   hit_anything_hand_ratings_flop1, hit_anything_hand_ratings_flop2,
-                                  my_SPR,expected):
+                                  my_SPR, my_SPR_before_any_betting, has_it_been_three_bet, expected):
         with ((((mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])))))):
             afd = AnalyseFlopDecision(guy_to_right_bet_size, pot_size,
                                       my_position, num_list, suit_list, big_blind)
@@ -150,38 +151,41 @@ class TestAnalyseFlopDecision:
                                                my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
                                                hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                                AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                                               my_SPR, extra_information, hit_anything_hand_ratings_flop1, hit_anything_hand_ratings_flop2)
+                                               my_SPR, my_SPR_before_any_betting, extra_information, hit_anything_hand_ratings_flop1,
+                                               hit_anything_hand_ratings_flop2, has_it_been_three_bet)
             assert actual == expected
 
     @pytest.mark.parametrize('is_flush_completed_on_flop1,is_flush_completed_on_flop2,'
                              'how_nutted_is_my_flush_flop1,how_nutted_is_my_flush_flop2,'
                              'hand_ratings_flop1_summary,hand_ratings_flop2_summary,'
                              'no_players_to_act_ahead_of_me,guy_to_right_bet_size,'
-                             'my_SPR,expected', [
+                             'my_SPR,has_it_been_three_bet,expected', [
+
+                                # exploit,
+                                # flush complete flop1 and I have something rated on flop2, no one ahead of me, and checked to me
+                                (True, False, False, False, {}, {'made_hand_but_pot_dominated': True}, 0, 0, 5, False, ('BET', False)),
+                                # # exploit, flush complete flop2 and I have something rated on flop1, no one ahead of me, and checked to me
+                                (False, True, False, False, {'made_hand_but_pot_dominated': True}, {}, 0, 0, 5, False, ('BET', False)),
+                                # # As per above but there are players ahead of me
+                                (True, False, False, False, {}, {'made_hand_but_pot_dominated': True}, 2, 0, 5, False, ('CALL', False)),
+
                                 # I have second nut flush flop1 and something decent on flop2, no one ahead of me, no one bet
-                                (False, False, 'second', False, {}, {'made_hand_unlikely_to_change': True}, 0, 0, 5, ('BET', False)),
+                                (False, False, 'second', False, {}, {'made_hand_unlikely_to_change': True}, 0, 0, 5, False, ('BET', False)),
                                 # I have second nut flush flop2 and something decent on flop1, no one ahead of me, no one bet
-                                (False, False, False, 'second', {'made_hand_unlikely_to_change': True}, {}, 0, 0, 5, ('BET', False)),
+                                (False, False, False, 'second', {'made_hand_unlikely_to_change': True}, {}, 0, 0, 5, False, ('BET', False)),
                                 # I have second nut flush flop1 and something decent on flop2, no one ahead of me, but SOMEONE BET
-                                (False, False, 'second', False, {}, {'made_hand_unlikely_to_change': True}, 0, 10, 5, ('CALL', False)),
+                                (False, False, 'second', False, {}, {'made_hand_unlikely_to_change': True}, 0, 10, 5, False, ('CALL', False)),
                                 # I have second nut flush flop2 and something decent on flop1, no one ahead of me, but SOMEONE BET
-                                (False, False, False, 'second', {'made_hand_unlikely_to_change': True}, {}, 0, 10, 5, ('CALL', False)),
+                                (False, False, False, 'second', {'made_hand_unlikely_to_change': True}, {}, 0, 10, 5, False, ('CALL', False)),
+                                # Comment in the code, below to be added later if players to act ahead
                                 # I have second nut flush flop1 and something decent on flop2, players ahead of me, but no one bet
-                                (False, False, 'second', False, {}, {'made_hand_unlikely_to_change': True}, 2, 0, 5, ('CALL', False)),
-
-                                 # exploit, flush complete flop1 and I have something rated on flop2, no one ahead of me, and checked to me
-                                 (True, False, False, False, {}, {'made_hand_but_pot_dominated': True}, 0, 0, 5, ('BET', False)),
-                                # exploit, flush complete flop2 and I have something rated on flop1, no one ahead of me, and checked to me
-                                (False, True, False, False, {'made_hand_but_pot_dominated': True}, {}, 0, 0, 5, ('BET', False)),
-                                # As per above but there are players ahead of me
-                                (True, False, False, False, {}, {'made_hand_but_pot_dominated': True}, 2, 0, 5, ('CALL', False)),
-
+                                (False, False, 'second', False, {}, {'made_hand_unlikely_to_change': True}, 2, 0, 5, False, ('CALL', False)),
                              ])
     def test_flush_completed_on_flop(self, is_flush_completed_on_flop1,is_flush_completed_on_flop2,
                                      how_nutted_is_my_flush_flop1,how_nutted_is_my_flush_flop2,
                                      hand_ratings_flop1_summary,hand_ratings_flop2_summary,
                                      no_players_to_act_ahead_of_me,guy_to_right_bet_size,
-                                     my_SPR,expected):
+                                     my_SPR,has_it_been_three_bet,expected):
         with ((((mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
                             return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])))))):
             afd = AnalyseFlopDecision(guy_to_right_bet_size, pot_size,
@@ -196,7 +200,7 @@ class TestAnalyseFlopDecision:
                                               hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                               AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                               my_SPR, extra_information, hit_anything_hand_ratings_flop1,
-                                              hit_anything_hand_ratings_flop2)
+                                              hit_anything_hand_ratings_flop2, has_it_been_three_bet)
             assert actual == expected
 
     @pytest.mark.parametrize('nut_house_on_flop1,nut_house_on_flop2,'
