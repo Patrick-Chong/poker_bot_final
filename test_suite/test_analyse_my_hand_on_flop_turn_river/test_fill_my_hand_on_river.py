@@ -303,9 +303,10 @@ class TestFillMyHandOnRiver:
     @pytest.mark.parametrize('did_i_river_set_on_river1,nothing_completed_river1,'
                              'did_i_river_set_on_river2,nothing_completed_river2,'
                              'expected_res', [
-        ((True, True, True, True, (True, True))),  # I have a set with nothing completed
-        ((False, True, False, True, (False, False))),  # I do not have a set with nothing completed
-        ((True, False, True, False, (False, False))),  # I have a set but something is completed
+        (('top', True, 'top', True, (True, True, True, True))),  # I have top set with nothing completed
+        (('middle', True, 'middle', True, (False, False, True, True))),  # I have some set with nothing completed
+        ((False, True, False, True, (False, False, False, False))),  # I do not have a set
+        ((True, False, True, False, (False, False, False, False))),  # I have a set but something is completed
     ])
     def test_set_nothing_complete_river1(self, did_i_river_set_on_river1,nothing_completed_river1,
                                          did_i_river_set_on_river2,nothing_completed_river2, expected_res):
@@ -466,48 +467,68 @@ class TestFillMyHandOnRiver:
 
     @pytest.mark.parametrize('did_i_river_set_nothing_complete_river,'
                              'did_i_river_top_two_pair_nothing_complete_river,'
-                             'did_i_river_quads_or_house_on_river,'
-                             'did_i_river_flush_on_river,'
-                             'did_i_river_straight_on_river,'
                              'expected_res', [
-        (True, True, 'some_house', True, 'some_straight',(True, True, True, False, True, True, True)),
-        (True, True, 'trips', True, 'some_straight', (True, True, False, True, True, True, False)),
-
+        (True, True,(True, True)),
+        (False, True, (False, True)),
+        (True, False, (True, False)),
     ])
-    def test_hand_ratings_river_sth_strong_non_nuts(self, did_i_river_set_nothing_complete_river,
-                                                    did_i_river_top_two_pair_nothing_complete_river,
-                                                    did_i_river_quads_or_house_on_river,
-                                                    did_i_river_flush_on_river,
-                                                    did_i_river_straight_on_river,
-                                                    expected_res):
+    def test_hand_ratings_river_sth_strong_nothing_completed_on_river(self, did_i_river_set_nothing_complete_river,
+                                                                      did_i_river_top_two_pair_nothing_complete_river,
+                                                                      expected_res):
         amhor = FillMyHandOnRiver(num_list, suit_list, river1, river2)
         amhor.did_i_river_set_nothing_complete_river1 = did_i_river_set_nothing_complete_river
         amhor.did_i_river_top_two_pair_nothing_complete_river1 = did_i_river_top_two_pair_nothing_complete_river
-        amhor.did_i_river_quads_or_house_on_river1 = did_i_river_quads_or_house_on_river
-        amhor.did_i_river_flush_on_river1 = did_i_river_flush_on_river
-        amhor.did_i_river_straight_on_river1 = did_i_river_straight_on_river
 
         amhor.did_i_river_set_nothing_complete_river2 = did_i_river_set_nothing_complete_river
         amhor.did_i_river_top_two_pair_nothing_complete_river2 = did_i_river_top_two_pair_nothing_complete_river
-        amhor.did_i_river_quads_or_house_on_river2 = did_i_river_quads_or_house_on_river
-        amhor.did_i_river_flush_on_river2 = did_i_river_flush_on_river
-        amhor.did_i_river_straight_on_river2 = did_i_river_straight_on_river
 
         expected_results = defaultdict(str)
         expected_results['any_set_nothing_complete'] = expected_res[0]
         expected_results['top_two_pair_nothing_complete'] = expected_res[1]
-        expected_results['some_house'] = expected_res[2]
-        expected_results['trips'] = expected_res[3]
-        expected_results['some_flush_made_on_river'] = expected_res[4]
-        expected_results['non_nut_straight_made_on_river_no_straights_avail_on_turn'] = expected_res[5]
-        expected_results['any_house_made_on_river_flush_or_straight_made_on_turn'] = expected_res[6]
 
         actual_res = amhor.my_hand_ratings_on_both_rivers()
         hand_ratings_river1 = actual_res[0]
         hand_ratings_river2 = actual_res[1]
         for hand in expected_results:
-            assert hand_ratings_river1['sth_strong_non_nuts'][hand] == expected_results[hand]
-            assert hand_ratings_river2['sth_strong_non_nuts'][hand] == expected_results[hand]
+            assert hand_ratings_river1['sth_strong_nothing_completed_on_river'][hand] == expected_results[hand]
+            assert hand_ratings_river2['sth_strong_nothing_completed_on_river'][hand] == expected_results[hand]
+
+
+    @pytest.mark.parametrize('did_i_river_quads_or_house_on_river,'
+                             'did_i_river_flush_on_river,'
+                             'did_i_river_straight_on_river,'
+                             'expected_res', [
+                                # I'll just test lots of different combis
+                                # rivered trips and some straight
+                                ('trips', True, 'some_straight', (True, False, True, True)),
+                                ('some_house', False, False, (False, True, False, False)),
+                                (False, False, False, (False, False, False, False)),
+                             ])
+    def test_hand_ratings_river_sth_strong_completed_on_river(self, did_i_river_quads_or_house_on_river,
+                                                              did_i_river_flush_on_river,
+                                                              did_i_river_straight_on_river,
+                                                              expected_res):
+        amhor = FillMyHandOnRiver(num_list, suit_list, river1, river2)
+        amhor.did_i_river_quads_or_house_on_river1 = did_i_river_quads_or_house_on_river
+        amhor.did_i_river_flush_on_river1 = did_i_river_flush_on_river
+        amhor.did_i_river_straight_on_river1 = did_i_river_straight_on_river
+
+        amhor.did_i_river_quads_or_house_on_river2 = did_i_river_quads_or_house_on_river
+        amhor.did_i_river_flush_on_river2 = did_i_river_flush_on_river
+        amhor.did_i_river_straight_on_river2 = did_i_river_straight_on_river
+
+        expected_results = defaultdict(str)
+        expected_results['trips'] = expected_res[0]
+        expected_results['some_house'] = expected_res[1]
+        expected_results['some_flush_made_on_river'] = expected_res[2]
+        expected_results['non_nut_straight_made_on_river_no_straights_avail_on_turn'] = expected_res[3]
+
+        actual_res = amhor.my_hand_ratings_on_both_rivers()
+        hand_ratings_river1 = actual_res[0]
+        hand_ratings_river2 = actual_res[1]
+        for hand in expected_results:
+            assert hand_ratings_river1['sth_strong_completed_on_river'][hand] == expected_results[hand]
+            assert hand_ratings_river2['sth_strong_completed_on_river'][hand] == expected_results[hand]
 
     def test_flow_of_class_TestFillMyHandOnRiver(self):
 

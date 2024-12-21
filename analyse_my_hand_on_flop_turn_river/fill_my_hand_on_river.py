@@ -719,6 +719,9 @@ class FillMyHandOnRiver:
         return False, False
 
     def set_nothing_complete_river1(self):
+        """ Initially I wanted to set it so that if I have top set, then I do NOT have some set.
+        But thinking about it when I reference it in other functions I am more likely to check some set,
+        so leave it as True as well if we have top set."""
         top_set_nothing_complete_river1 = True if self.did_i_river_set_on_river1 == 'top' else False
         top_set_nothing_complete_river2 = True if self.did_i_river_set_on_river2 == 'top' else False
         some_set_nothing_complete_river1 = True if self.did_i_river_set_on_river1 and self.nothing_completed_river1 else False
