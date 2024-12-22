@@ -45,31 +45,33 @@ def click_fold_call_bet(action, my_SPR_before_any_betting,
     if action == 'FOLD':
         pyautogui.moveTo(320, 765)
         pyautogui.write('9')
-        time.sleep(3)
+        time.sleep(1.3)
         # Sometimes, we need to click an additional 'yes'/'confirm'
         pyautogui.moveTo(555, 560)  # coordinates are not right change it here
-        time.sleep(2)
+        time.sleep(1.3)
         pyautogui.write('9')
 
     elif action == 'CALL':
-        pyautogui.moveTo(495, 815)
+        pyautogui.moveTo(480, 775)
+        pyautogui.write('9')
+        time.sleep(1.3)
         pyautogui.write('9')
 
     elif action == 'BET':
-        pyautogui.moveTo(635, 815)
+        pyautogui.moveTo(610, 775)
         pyautogui.write('9')
         time.sleep(1.3)
-        pyautogui.moveTo(535, 815)  # move to the POT button
-        pyautogui.write('9')
+        pyautogui.moveTo(480, 775)  # move to the POT button
         time.sleep(1.3)
-        pyautogui.moveTo(635, 815)
+        pyautogui.moveTo(610, 775)
+        time.sleep(1.3)
         pyautogui.write('9')
 
     else:
         print(f'the action is {action}; BET, CALL or FOLD was not detected for some reason')
         breakpoint()
 
-click_fold_call_bet('FOLD', 10)
+# click_fold_call_bet('BET', 10)
 # print(99pyautogui.position())
 
 # pyautogui.moveTo(555, 560)

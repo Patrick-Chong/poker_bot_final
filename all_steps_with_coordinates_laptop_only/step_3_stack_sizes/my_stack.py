@@ -28,7 +28,7 @@ def get_stack_sizes(my_position, fold_tracker, pot_size):
 		590, 1090, 75, 29))
 	# guy two to my left
 	stack3 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack3.png", region=(
-		589, 1090, 70, 29))  # to do
+		636, 692, 70, 29))  # to do
 	# guy top of screen
 	# two ss for guy top of screen as detection fails only on this seat, sometimes
 	stack4 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack4.png", region=(
@@ -100,4 +100,4 @@ def get_stack_sizes(my_position, fold_tracker, pot_size):
 
 # Note that when running this script in isolation the below will set every stack that cannot be detected (i.e. an empty seat) it will set it to
 # the value of an existing stack that is in the hand.
-# print(get_stack_sizes(4, {1: False, 2: False, 3: False, 4: False, 5: False, 6: False}, 6))
+# print(get_stack_sizes(1, {1: False, 2: False, 3: False, 4: False, 5: False, 6: False}, 6))

@@ -211,21 +211,20 @@ class AnalyseTurnDecision:
                 else:
                     # this is very weak, but if SPR is <= 1.5 and checked on the flop or I was aggressor just get it in
                     # SPR is too low to do anything else.
-                    if my_SPR_before_any_betting <= 1.5:
-                        return 'CALL', False
                     if has_it_been_three_bet:
                         return 'FOLD', False
-                    # Otherwise, call a bet and see what happens on river
-                    if (AMHOT.turned_trips_turn1 or AMHOT.turned_underhouse_turn1 or AMHOT.turned_weak_house_turn1) and \
-                        any([hand_ratings_board2_summary.get('strong_backup_hand'),
-                             hand_ratings_board2_summary.get('made_hand_but_pot_dominated'),
-                             hand_ratings_board2_summary.get('shared_nuts')]):
-                        return 'CALL', False
-                    if (AMHOT.turned_trips_turn2 or AMHOT.turned_underhouse_turn2 or AMHOT.turned_weak_house_turn2) and \
-                        any([hand_ratings_board1_summary.get('strong_backup_hand'),
-                             hand_ratings_board1_summary.get('made_hand_but_pot_dominated'),
-                             hand_ratings_board1_summary.get('shared_nuts')]):
-                        return 'CALL', False
+                    if my_SPR_before_any_betting <= 1.5:
+                        # Otherwise, call a bet and see what happens on river
+                        if (AMHOT.turned_trips_turn1 or AMHOT.turned_underhouse_turn1 or AMHOT.turned_weak_house_turn1) and \
+                            any([hand_ratings_board2_summary.get('strong_backup_hand'),
+                                 hand_ratings_board2_summary.get('made_hand_but_pot_dominated'),
+                                 hand_ratings_board2_summary.get('shared_nuts')]):
+                            return 'CALL', False
+                        if (AMHOT.turned_trips_turn2 or AMHOT.turned_underhouse_turn2 or AMHOT.turned_weak_house_turn2) and \
+                            any([hand_ratings_board1_summary.get('strong_backup_hand'),
+                                 hand_ratings_board1_summary.get('made_hand_but_pot_dominated'),
+                                 hand_ratings_board1_summary.get('shared_nuts')]):
+                            return 'CALL', False
 
         # mini exploit - I don't have anything on paired board but something on other board
         if not any([hand_ratings_board1_summary.get('strong_backup_hand'),
@@ -389,7 +388,6 @@ class AnalyseTurnDecision:
         # two helpers to be used further down below
         straight_completed_on_flop1 = True if AMHOF.is_straight_completed_on_flop1 else False
         straight_completed_on_flop2 = True if AMHOF.is_straight_completed_on_flop2 else False
-
 
         # OPPONENT WAS AGGRESSOR ON FLOP
         if extra_information.get('opp_bet_on_flop'):
