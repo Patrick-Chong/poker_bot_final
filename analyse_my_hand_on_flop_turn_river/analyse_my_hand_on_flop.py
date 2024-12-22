@@ -67,7 +67,7 @@ class AnalyseFlopDecision:
             else:
                 return 'CALL', False
 
-        # top set + nothing completed on other board
+        # top set + nothing completed on other board (I don't have anything rated on other board)
         # I am in position
         if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.nothing_completed_flop2) or \
                 (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.nothing_completed_flop1):
@@ -78,6 +78,11 @@ class AnalyseFlopDecision:
                 return 'BET', False
             # After some thought, I am always at least calling in this spot no matter what.
             return 'CALL', False
+
+        # TO DO: to add later; if other baord completed and checked to me; if hu then bet, if 3-people and
+        # I am last or second last to act and checked to me, BET.
+        # After december play, it is almost better if something completes on other board and
+        # players have checked foryou to be compared to if nothing was completed.
 
     def board_paired_on_flop(self, my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
                              my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,

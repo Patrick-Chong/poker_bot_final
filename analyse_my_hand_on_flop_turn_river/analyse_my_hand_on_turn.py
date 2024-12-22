@@ -352,7 +352,7 @@ class AnalyseTurnDecision:
         """
         if hand_ratings_turn1_summary.get('absolute_nuts') or hand_ratings_turn2_summary.get('absolute_nuts'):
             return 'BET', True
-        # breakpoint()
+
         # helper, if I hit anything in hand_ratings_board1 or hand_ratings_board2
         hit_anything_hand_ratings_turn1 = True if any([hand for hand in (hand_ratings_turn1_summary[level] for level in hand_ratings_turn1_summary)]) else False
         hit_anything_hand_ratings_turn2 = True if any([hand for hand in (hand_ratings_turn2_summary[level] for level in hand_ratings_turn2_summary)]) else False
@@ -394,7 +394,6 @@ class AnalyseTurnDecision:
         # OPPONENT WAS AGGRESSOR ON FLOP
         if extra_information.get('opp_bet_on_flop'):
             # SPLIT OUT INTO <= 3 players vs. the rest (full-ring)
-
             # shared nuts (nut straight) MADE ON TURN, and not made on flop
             if ((hand_ratings_turn1_summary.get('shared_nuts') and not straight_completed_on_flop1) and
                 any([hand_ratings_turn2_summary.get('strong_backup_hand'),
@@ -470,9 +469,9 @@ class AnalyseTurnDecision:
                 else:
                     if no_players_in_pot <= 3:
                         if guy_to_right_bet_size:
-                            return 'CALL', True  # hand not strong enough to check-raise
+                            return 'CALL', False  # hand not strong enough to check-raise
                         else:
-                            return 'CALL', True  # just and get to show down
+                            return 'CALL', False  # just check and get to show down
                     else:
                         if no_players_to_act_ahead_of_me == 0:
                             if not guy_to_right_bet_size:
@@ -490,9 +489,9 @@ class AnalyseTurnDecision:
                         else:
                             if has_it_been_three_bet:
                                 # TO DO: come back, not sure what to do, 3-bet/get it in? both hands are quite strong
-                                return 'CALL', False
+                                return 'BET', True
                             else:
-                                return 'BET', False  # raising here my hand is strong, nut straight with something strong made
+                                return 'BET', True  # raising here my hand is strong, nut straight with something strong made
                     else:
                         # Plan to check raise
                         return 'BET', True
@@ -525,7 +524,7 @@ class AnalyseTurnDecision:
                                 if am_i_in_position_to_bettor:
                                     return 'BET', False
                                 else:
-                                    return 'CALL', True  # check raise, likely opp doesn't have the nut straight as he bet on flop
+                                    return 'BET', False  # check raise, likely opp doesn't have the nut straight as he bet on flop
                                     # but my backup hand is weak, I think check for deception, then can get more value
                                     # on flop as opp doesn't expect us to have nuts if it remains nuts on river           return 'BET', False
             # Same as above but switch turns around

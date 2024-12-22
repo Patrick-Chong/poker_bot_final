@@ -45,22 +45,22 @@ class TestAnalyseFlopDecision:
                              'nothing_completed_flop1,nothing_completed_flop2,'
                              'expected', [
         # I have top set nothing complete on flop1 and flop2
-        # (True, True, {}, {}, 0, 0, True, True, ('BET',True)),
+        (True, True, {}, {}, 0, 0, True, True, ('BET',True)),
         # top set on flop1 + one of (1 / 1.5 / 2 / 3.5 / 4) on flop2; something made that is
-        # (True, False, {}, {'made_hand_unlikely_to_change': True}, 0, 0, True, True, ('BET', True)),
-        # (False, True, {'made_hand_unlikely_to_change': True}, {}, 0, 0, True, True, ('BET', True)),  # top set on flop2 + one of (1 / 1.5 / 2 / 3.5 / 4) in flop1; something made that is
+        (True, False, {}, {'made_hand_unlikely_to_change': True}, 0, 0, True, True, ('BET', True)),
+        (False, True, {'made_hand_unlikely_to_change': True}, {}, 0, 0, True, True, ('BET', True)),  # top set on flop2 + one of (1 / 1.5 / 2 / 3.5 / 4) in flop1; something made that is
         # # top set flop1 + weak draw flop2 + nobody bet
-        # (True, False, {}, {'weak_draw': True}, 0, 0, True, True, ('BET', False)),
-        # (True, False, {}, {'weak_draw': True}, 0, 88, True, True, ('CALL', False)),  # top set flop1 + weak draw flop2 + someone bet
-        # (False, True, {'weak_draw': True}, {}, 0, 0, True, True, ('BET', False)),  # top set flop2 + weak draw flop1 + someone bet
-        # (False, True, {'weak_draw': True}, {}, 0, 88, True, True, ('CALL', False)),  # top set flop2 + weak draw flop1 + someone bet
-        # top set flop1 + nothing complete flop2, I am IP and no one bet
-        # (True, False, {}, {}, 0, 0, True, True, ('BET', False)),
-        # (True, False, {}, {}, 0, 88, True, True, ('CALL', False)),# top set flop1 + nothing complete flop2, I am IP but someone bet
-        # (True, False, {}, {}, 1, 0, True, True, ('CALL', False)),  # top set flop1 + nothing complete flop2, I am IP and no one bet
-        # (False, True, {}, {}, 0, 0, True, True, ('BET', False)),  # top set flop2 + nothing complete flop1, I am IP and no one bet
-        # (False, True, {}, {}, 0, 88, True, True, ('CALL', False)),  # top set flop2 + nothing complete flop1, I am IP but someone bet
-        (False, True, {}, {}, 1, 0, True, True, ('CALL', False)),  # top set flop2 + nothing complete flop1, I am IP and no one bet
+        (True, False, {}, {'weak_draw': True}, 0, 0, True, True, ('BET', False)),
+        (True, False, {}, {'weak_draw': True}, 0, 88, True, True, ('CALL', False)),  # top set flop1 + weak draw flop2 + someone bet
+        (False, True, {'weak_draw': True}, {}, 0, 0, True, True, ('BET', False)),  # top set flop2 + weak draw flop1 + someone bet
+        (False, True, {'weak_draw': True}, {}, 0, 88, True, True, ('CALL', False)),  # top set flop2 + weak draw flop1 + someone bet
+        # top set flop1 + nothing complete flop2, I am IP and no on e bet
+        (True, False, {}, {}, 0, 0, True, True, ('BET', False)),
+        (True, False, {}, {}, 0, 88, True, True, ('CALL', False)),# top set flop1 + nothing complete flop2, I am IP but someone bet
+        (True, False, {}, {}, 1, 0, True, True, ('BET', False)),  # top set flop1 + nothing complete flop2, I am IP and no one bet
+        (False, True, {}, {}, 0, 0, True, True, ('BET', False)),  # top set flop2 + nothing complete flop1, I am IP and no one bet
+        (False, True, {}, {}, 0, 88, True, True, ('CALL', False)),  # top set flop2 + nothing complete flop1, I am IP but someone bet
+        (False, True, {}, {}, 1, 0, True, True, ('BET', False)),  # top set flop2 + nothing complete flop1, I am IP and no one bet
     ])
     def test_flopped_top_set_no_made_straight_or_flush(self, flopped_top_set_no_made_flush_straight_flop1,
                                                        flopped_top_set_no_made_flush_straight_flop2,

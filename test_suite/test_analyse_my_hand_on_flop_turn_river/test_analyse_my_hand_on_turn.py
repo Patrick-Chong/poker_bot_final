@@ -54,9 +54,15 @@ class TestAnalyseTurnDecision:
         AMHOT.did_flush_completed_on_turn1 = did_flush_completed_on_turn1
         AMHOT.did_flush_completed_on_turn2 = did_flush_completed_on_turn2
 
-        actual = atd.analyse_action_on_turn({}, {}, {}, {}, {}, {}, {},
+        # TO DO: this was added later, add unit testing for cases with am_i_in_position_to_bettor
+        am_i_in_position_to_bettor = False
+
+        actual = atd.analyse_action_on_turn({}, {},
+                                            {}, {},
+                                            {},{},
+                                            {},
                                             AMHOF, AMHOT, my_SPR, my_SPR_before_any_betting, no_players_to_act_ahead_of_me,
-                                            guy_to_right_bet_size, has_it_been_three_bet, no_players_in_pot)
+                                            guy_to_right_bet_size, has_it_been_three_bet, no_players_in_pot,am_i_in_position_to_bettor)
         # NOT SURE HOW TO DO IT, come back; it's to do with mock
         # if I figure this out do it for the flop as well because I skipped it.
 
@@ -395,9 +401,9 @@ class TestAnalyseTurnDecision:
         (False, False, False, False, {'shared_nuts': True}, {'shared_nuts': True}, False, False,
          0, 0, 4, 10, 3, False, {}, False, ('BET', True)),
 
-        # # OPPONENT WAS AGGRESSOR ON FLOP, i.e. extra_information.get('opp_bet_on_flop')
+        # OPPONENT WAS AGGRESSOR ON FLOP, i.e. extra_information.get('opp_bet_on_flop')
         # shared nuts (nut straight) COMPLETED ON TURN with something strong to go with it
-        # # <= 3 players in pot, I am in position to bettor, no one bet
+        # <= 3 players in pot, I am in position to bettor, no one bet
         (False, False, False, False, {'shared_nuts': True}, {'strong_backup_hand': True}, False, False,
          0, 0, 4, 2, 3, True, {'opp_bet_on_flop': True}, False, ('BET', True)),
         # Same as above but someone bet
@@ -424,7 +430,7 @@ class TestAnalyseTurnDecision:
         (False, False, False, False, {'shared_nuts': True}, {'strong_backup_hand': True}, False, False,
          0, 4, 4, 2, 6, False, {'opp_bet_on_flop': True}, False, ('BET', False)),
 
-        # I have shared nuts (nut straight) MADE ON TURN with weaker draw
+        # shared nuts (nut straight) MADE ON TURN + weak draw
         # I am in position to bettor, no one bet, <=3 players in pot
         (False, False, False, False, {'shared_nuts': True}, {'weaker_draw': True}, False, False,
          0, 0, 4, 2, 3, True, {'opp_bet_on_flop': True}, False, ('BET', False)),
@@ -433,7 +439,7 @@ class TestAnalyseTurnDecision:
          0, 0, 4, 2, 6, True, {'opp_bet_on_flop': True}, False, ('BET', False)),
         # Exact same as above but I am not last to act
         (False, False, False, False, {'shared_nuts': True}, {'weaker_draw': True}, False, False,
-         2, 0, 4, 2, 6, True, {'opp_bet_on_flop': True}, False, ('BET', False)),
+         2, 0, 4, 2, 6, True, {'opp_bet_on_flop': True}, False, ('CALL', False)),
         # Same as above but someone bet, but not 3-bet, <=3 players in pot
         (False, False, False, False, {'shared_nuts': True}, {'weaker_draw': True}, False, False,
          0, 3, 4, 2, 3, True, {'opp_bet_on_flop': True}, False, ('CALL', False)),
@@ -452,7 +458,7 @@ class TestAnalyseTurnDecision:
          0, 3, 4, 2, 3, False, {'opp_bet_on_flop': True}, False, ('CALL', False)),
         # Same as above but full-ring, I am last to act and checked to me
         (False, False, False, False, {'shared_nuts': True}, {'weaker_draw': True}, False, False,
-         0, 0, 4, 2, 3, False, {'opp_bet_on_flop': True}, False, ('BET', False)),
+         0, 0, 4, 2, 3, False, {'opp_bet_on_flop': True}, False, ('CALL', False)),
         # Same as above but I am not last to act
         (False, False, False, False, {'shared_nuts': True}, {'weaker_draw': True}, False, False,
          3, 0, 4, 2, 3, False, {'opp_bet_on_flop': True}, False, ('CALL', False)),
@@ -487,6 +493,7 @@ class TestAnalyseTurnDecision:
             AMHOT.my_SPR = my_SPR
             AMHOT.my_SPR_before_any_betting = my_SPR_before_any_betting
             AMHOT.no_players_in_pot = no_players_in_pot
+
             actual = atd.analyse_action_on_turn({},{}, {},
                                                 {}, hand_ratings_turn1_summary, hand_ratings_turn2_summary, extra_information,
                                                 AMHOF, AMHOT, my_SPR, my_SPR_before_any_betting, no_players_to_act_ahead_of_me,
@@ -504,16 +511,16 @@ class TestAnalyseTurnDecision:
                              'extra_information,has_it_been_three_bet,'
                              'expected', [
         # shared nuts (nut straight) MADE ON FLOP, and still have nut straight on the turn
-        # I have nut straight with something strong made
+        # I have nut straight with something strong made and <= 3 players in pot
         # I am in position to bettor, and no one bet
         (True, False, False, False, {'shared_nuts': True}, {'strong_backup_hand': True}, False, False,
          0, 0, 4, 2, 3, True, {'opp_bet_on_flop': True}, False, ('BET', True)),
         # Same as above but someone bet, but not 3-bet
         (True, False, False, False, {'shared_nuts': True}, {'strong_backup_hand': True}, False, False,
-         0, 4, 4, 2, 3, True, {'opp_bet_on_flop': True}, False, ('BET', False)),
-        # Same as above but someone bet, but it has been 3-bet
+         0, 4, 4, 2, 3, True, {'opp_bet_on_flop': True}, False, ('BET', True)),
+        # Same as above but someone 3-bet
         (True, False, False, False, {'shared_nuts': True}, {'strong_backup_hand': True}, False, False,
-         0, 4, 4, 2, 3, True, {'opp_bet_on_flop': True}, True, ('CALL', False)),
+         0, 4, 4, 2, 3, True, {'opp_bet_on_flop': True}, True, ('BET', True)),
         # Same as above but I am not in position to bettor
         (True, False, False, False, {'shared_nuts': True}, {'strong_backup_hand': True}, False, False,
          0, 4, 4, 2, 3, False, {'opp_bet_on_flop': True}, True, ('BET', True)),
@@ -586,8 +593,6 @@ class TestAnalyseTurnDecision:
         # Same as above but full ring play, I am last to act and it is checked to me
         (False, False, False, False, {'shared_nuts': True}, {}, False, False,
          0, 0, 4, 10, 3, False, {'opp_bet_on_flop': True}, False, ('BET', False)),
-
-
     ])
     def test_analyse_action_on_turn_nut_straight_made_on_flop(self, is_straight_completed_on_flop1,is_straight_completed_on_flop2,
                                                            did_flush_completed_on_turn1,did_flush_completed_on_turn2,
@@ -801,6 +806,10 @@ class TestAnalyseTurnDecision:
             AMHOT.my_SPR = my_SPR
             AMHOT.my_SPR_before_any_betting = my_SPR_before_any_betting
             AMHOT.no_players_in_pot = no_players_in_pot
+
+            # TO DO: this was added later, add unit testing for cases with am_i_in_position_to_bettor
+            am_i_in_position_to_bettor = False
+
             actual = atd.analyse_action_on_turn({},{}, {},
                                                 {}, hand_ratings_turn1_summary, hand_ratings_turn2_summary, extra_information,
                                                 AMHOF, AMHOT, my_SPR, my_SPR_before_any_betting, no_players_to_act_ahead_of_me,
