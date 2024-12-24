@@ -23,4 +23,4 @@ jobs:
       - name: Test with unittest
         run: |
           cd test_suite
-          python -m unittest discover -s test_suite
+          py.test test_suite
