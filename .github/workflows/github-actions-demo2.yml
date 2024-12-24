@@ -22,5 +22,4 @@ jobs:
           pip install -r requirements.txt
       - name: Test with unittest
         run: |
-          cd test_suite
           py.test test_suite
