@@ -35,10 +35,10 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
             - straight flush
             - non-shared house (other paired card is on other board) - and it is top card paired
             - top set nothing completed
+
         2) Shared nuts:
             - nut straight
             - nut house
-
 
         4) sth_strong_nothing_completed_on_river
             - any set nothing complete
@@ -66,7 +66,6 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         # shared nuts on both rivers
         if hand_ratings_river1_summary.get('shared_nuts') and hand_ratings_river2_summary.get('shared_nuts'):
             return 'BET', True
-
 
         # I have shared nuts on one river and something decent on the other
         if hand_ratings_river1_summary.get('shared_nuts') and (
@@ -154,6 +153,24 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
             if guy_to_right_bet_size and not has_it_been_three_bet:  # Consider checking if I am IP to bettor, I don't want to
                 return 'CALL', False                                 # face a check-raise if someone behind me bet
 
+        # From running bot - if I hit any house/trips on both boards, at least call if not bet myself!
+        if any([hand_ratings_river1['sth_strong_nothing_completed_on_river']['any_set_nothing_complete'] or
+                hand_ratings_river1['sth_strong_nothing_completed_on_river']['top_two_pair_nothing_complete'] or
+                hand_ratings_river1['sth_strong_completed_on_river']['trips'] or
+                hand_ratings_river1['sth_strong_completed_on_river']['some_house']]) and \
+            any([hand_ratings_river2['sth_strong_nothing_completed_on_river']['any_set_nothing_complete'] or
+                hand_ratings_river2['sth_strong_nothing_completed_on_river']['top_two_pair_nothing_complete'] or
+                hand_ratings_river2['sth_strong_completed_on_river']['trips'] or
+                hand_ratings_river2['sth_strong_completed_on_river']['some_house']]):
+            # TO CONSIDER LATER: add extra_information.get('i_bet_on_turn') or extra_information.get('checked_on_turn'):
+            if no_players_to_act_ahead_of_me == 0:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    if my_SPR_before_any_betting <= 1.5:
+                        return 'BET', False
+                    if not has_it_been_three_bet:
+                        return 'CALL', False
 
         # check/fold - I don't have a strong enough hand
         if not self.guy_to_right_bet_size:

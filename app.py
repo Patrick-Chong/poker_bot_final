@@ -76,10 +76,14 @@ def my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size, my_positio
     So I want to use my_SPR_before_betting.
     The former is used more for pot odds calculation.
     """
+    SPR_of_table = dict()
+    for opp in stack_tracker:
+        SPR_of_table[opp] = stack_tracker[opp] / pot_size
+
     if has_it_been_three_bet:
-        return (stack_tracker[my_position] / (pot_size * 4)), (stack_tracker[my_position] / pot_size)
+        return (stack_tracker[my_position] / (pot_size * 4)), (stack_tracker[my_position] / pot_size), SPR_of_table
     else:
-        return (stack_tracker[my_position] / pot_size), (stack_tracker[my_position] / pot_size)
+        return (stack_tracker[my_position] / pot_size), (stack_tracker[my_position] / pot_size), SPR_of_table
 
 
 def are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
@@ -218,7 +222,7 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
     has_it_been_three_bet = True if sum(colour in ('orange', 'pink') for colour in player_plaques.values()) >= 2 else False
     am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques, my_position=my_position)
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
-    my_SPR, my_SPR_before_any_betting = my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size, my_position=my_position)
+    my_SPR, my_SPR_before_any_betting, SPR_of_table = my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size, my_position=my_position)
     print(f'stack_tracker looks like: {stack_tracker}')
     no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position)
 
@@ -228,7 +232,8 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
                                                                             my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
                                                                             hand_ratings_board1_summary, hand_ratings_board2_summary,
                                                                             AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                                                                            my_SPR, my_SPR_before_any_betting, extra_information, has_it_been_three_bet)
+                                                                            my_SPR, my_SPR_before_any_betting, extra_information,
+                                                                            has_it_been_three_bet, SPR_of_table, my_position)
     # Consider check-raise condition
     check_raise_conditions_met = are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
                                                                 pot_size, my_SPR, stack_tracker, guy_to_right_bet_size,
@@ -259,7 +264,7 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
-    my_SPR, my_SPR_before_any_betting = my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size, my_position=my_position)
+    my_SPR, my_SPR_before_any_betting, SPR_tracker_of_table = my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size, my_position=my_position)
     no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position)
     ATD = AnalyseTurnDecision(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind)
     action_on_turn, check_raise_hand_condition = ATD.analyse_action_on_turn(my_hand_rating_made_on_turn1, my_hand_rating_made_on_turn2,
@@ -297,7 +302,7 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
-    my_SPR, my_SPR_before_any_betting = my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size, my_position=my_position)
+    my_SPR, my_SPR_before_any_betting, SPR_tracker_of_table = my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size, my_position=my_position)
     no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position)
 
     ARD = AnalyseRiverDecision(guy_to_right_bet_size, pot_size, num_list, suit_list, river1, river2)
@@ -398,8 +403,6 @@ def check_pre_flop_edge_case():
     """
     if my_pos_in_current_hand != rfot.take_ss_and_determine_position():
         return True
-    print('pre_flop edge case checked and it is NOT an edge case')
-    logger.info('pre_flop edge case checked and it is NOT an edge case')
     return False
 
 def check_if_previous_street_detected(street_to_num_mapper, streets_completed, street_we_are_on):
@@ -456,6 +459,13 @@ def analyse_current_street(streets_completed, street_we_are_on, action, extra_in
         if check_if_previous_street_detected(street_to_num_mapper, streets_completed, street_we_are_on):
             return 'FOLD', {}, 'previous_street_detected'
 
+    # Don't believe I need the below return, but my bot broke with
+    #       File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 502, in run_new_hand
+    #     action, extra_information, end_hand_reason = analyse_current_street(streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
+    # TypeError: cannot unpack non-iterable NoneType object
+    # looking on the web what causes this is if nothing is returned
+    return action, extra_information, False
+
 
 
 # I am passing in the below arguments just for unit testing
@@ -474,11 +484,16 @@ def run_new_hand(extra_information={},
         street_we_are_on = ftr.determine_on_what_street()
         latest_street = max(street_to_num_mapper[street] for street in streets_completed if streets_completed[street])
 
-        # We jump into this while statement once we have filled in out current hand (in fill_my_hand... it marks the current street as True),
+        # We jump into this while statement once 99we have filled in out current hand (in fill_my_hand... it marks the current street as True),
         # and we stay in this while statement until we are in a different street.
         # We do this because if it is our turn to act twice but in the same street, then we don't need to run fill_my_hand... again,
         # only need to run analyse_my_hand...
         while streets_completed[street_we_are_on]:
+            # Check that fill_my_hand... has been run on current street.
+            if any([(street_we_are_on == 'on_flop' and not AMHOF) or (street_we_are_on == 'on_turn' and not AMHOT) or (street_we_are_on == 'on_river' and not AMHOR)]):
+                logger.info(f'ending_current_hand_we_moved_to_analysis on street: {street_we_are_on} without running fill_my_hand...')
+                return f'ending_current_hand_we_moved_to_analysis on street: {street_we_are_on} without running fill_my_hand...'
+
             # We are on the next street
             street_we_are_on = ftr.determine_on_what_street()
             if street_to_num_mapper[street_we_are_on] > latest_street:
@@ -487,13 +502,15 @@ def run_new_hand(extra_information={},
             # We are in a previous street than the latest one, so must be next hand -> FOLD
             if check_if_previous_street_detected(street_to_num_mapper, streets_completed, street_we_are_on):
                 logger.info(f'end_of_current_hand_previous_street_detected_so_new_hand')
+                logger.error(f'latest_street is: {latest_street}, street_to_num_mapper[street_we_are_on] is: {street_to_num_mapper[street_we_are_on]},'
+                     f'street_to_num_mapper looks like: {street_to_num_mapper}, streets_completed looks like: {streets_completed}')
                 return 'end_of_current_hand_previous_street_detected_so_new_hand'
 
             # We are on same street, and it is my turn to act again
             if check_my_turn_to_act.is_it_my_turn_to_act() and streets_completed[street_we_are_on] and street_we_are_on == ftr.determine_on_what_street():
                 if street_we_are_on == 'pre_flop_play' and check_pre_flop_edge_case():
                     logger.info(f'end_of_current_hand_due_to_pre_flop_edge_case')
-                    return 'end_of_current_hand_due_to_pre_flop_edge_case' # return and end the hand
+                    return 'end_of_current_hand_due_to_pre_flop_edge_case'
                 action, extra_information, end_hand_reason = analyse_current_street(streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
                                                                    my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
                                                                    hand_ratings_board1_summary, hand_ratings_board2_summary,
@@ -510,14 +527,6 @@ def run_new_hand(extra_information={},
                     click_fold_call_bet('FOLD', 10)
                     logger.info(f'FOLDING current hand')
                     return 'end_of_current_hand_we_folded_after_analyse_current_street'
-
-        # Check if we are in a previous street to the latest one seen.
-        # Leaving this here for now but I don't think this is scenario is ever possible
-        # street_we_are_on = ftr.determine_on_what_street()
-        # if street_to_num_mapper[street_we_are_on] < latest_street:
-        #     print('we are in a previous street to the latest one, i.e. new hand, so FOLDING')
-        #     logger.info('we are in a previous street to the latest one, i.e. new hand, so FOLDING')
-        #     return 'end_of_current_hand_previous_street_detected_so_new_hand'
 
         # Fill in strength of my hand on each street
         if not streets_completed[street_we_are_on]:
@@ -573,7 +582,7 @@ while True:
         if ftr.determine_on_what_street() in ('pre_flop_play', 'on_flop'):  # on_flop in case it is bomb pot
             # Below will keep the bot running even if an Exception is hit
             try:
-                return_sth_to_help_unit_testing = run_new_hand()  # ENTRY POINT!!!!
+                return_sth_to_help_unit_testing = run_new_hand(streets_completed = {'pre_flop_play': False, 'on_flop': False, 'on_turn': False, 'on_river': False, 'first_run': True})  # ENTRY POINT!!!!
             except Exception as err:
                 os.system("echo 'BEER TIME!'")
                 os.system("say 'BEER TIME!'")

@@ -1,5 +1,12 @@
 import pyautogui
 import time
+import logging
+logging.basicConfig(filename='test2.txt',
+                    filemode='a',
+                    format='%(asctime)s, %(message)s',
+                    datefmt='%Y-%m-%d,%H:%M:%S',
+                    level=logging.DEBUG)
+logger = logging.getLogger('amhof')
 
 from poker_bot_final.all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river import FlopTurnRiver
 
@@ -40,6 +47,8 @@ def click_fold_call_bet(action, my_SPR_before_any_betting,
         if my_SPR_before_any_betting <= 1.99:  # my_SPR is too low to CR, just bet, it is most likely going to go in
             action = 'BET'
         else:
+            print('CHECK RAISING!!!')
+            logger.info('CHECK RAISING!!!')
             action = 'CALL'  # this is a CHECK
 
     if action == 'FOLD':

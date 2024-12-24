@@ -90,12 +90,22 @@ class AnalyseFlopDecision:
                              AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                              my_SPR, my_SPR_before_any_betting, extra_information, hit_anything_hand_ratings_flop1, hit_anything_hand_ratings_flop2,
                              has_it_been_three_bet):
-
+        # ADD LATER POTENTIALLY:
         # if SPR is <= 1, and I have any sort of trips or house
         # (with the exception it wasn't three bet pre_flop and there is an ace on
         # the flop that is paired) ; then just get it in regardless. TO DO: NEED TO ADD THE LATTER OF THIS into code.
         # if my_SPR_before_any_betting <= 1:
         #     return 'BET', True
+
+        # From bot review 6; trips top card paired with 3 or more overs + nut flush or nut wrap draws other board -> BET
+        if (AMHOF.flopped_trips_with_three_or_more_overcards_flop1 and hand_ratings_flop2_summary) or \
+           (AMHOF.flopped_trips_with_three_or_more_overcards_flop2 and hand_ratings_flop1_summary):
+            if not guy_to_right_bet_size:
+                return 'BET'
+            else:
+                # Someone could have nut house so call and proceed with caution
+                # Even if three-bet I'd still call I have enough equity without something on other board too.
+                return 'CALL'
 
         # possible non-nutted houses on flop: 1) underhouse, 2) trips, 3) nut house with overhouse avail
         # N.B. reminder: only 'one' house is possible on the flop, no such thing as second or third nut house.
@@ -291,7 +301,8 @@ class AnalyseFlopDecision:
                                my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
                                hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                               my_SPR, my_SPR_before_any_betting, extra_information, has_it_been_three_bet):
+                               my_SPR, my_SPR_before_any_betting, extra_information, has_it_been_three_bet,
+                               SPR_of_table, my_position):
         """
         Options here:
         - hand_ratings_flop1_made;
@@ -312,6 +323,13 @@ class AnalyseFlopDecision:
         # need to be careful, if it is multiway the pot could be quite big relative to your stack, so maybe only
         # if it is heads up go in regardless - LEAVE THIS FOR NOW.
 
+        # FOLLOW ON FROM ABOVE: look at bot review 4, where the SPR of opponents are 1.5 or less.
+        # Can get it in with a lot less equity wise. e.g. suited to almost the nuts on both boards
+        if all(SPR_of_table[opp] <= 2.5 for opp in SPR_of_table if opp != my_position):
+            if (AMHOF.flopped_nut_flush_draw_flop1 or AMHOF.flopped_second_nut_flush_draw_flop1) and \
+                    (AMHOF.flopped_nut_flush_draw_flop2 or AMHOF.flopped_second_nut_flush_draw_flop2):
+                return 'BET', True
+
         # 0.5
         # N.B. Second argument returned is whether to check-raise
         if hand_ratings_flop1_summary.get('made_hand_wont_change') or hand_ratings_flop2_summary.get('made_hand_wont_change'):
@@ -331,11 +349,12 @@ class AnalyseFlopDecision:
         # Treat board pairing separately
         if AMHOF.is_board_paired_on_flop1 or AMHOF.is_board_paired_on_flop2:
             return self.board_paired_on_flop(my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
-                             my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
-                             hand_ratings_flop1_summary, hand_ratings_flop2_summary,
-                             AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                             my_SPR, my_SPR_before_any_betting, extra_information, hit_anything_hand_ratings_flop1, hit_anything_hand_ratings_flop2,
-                             has_it_been_three_bet)
+                                             my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
+                                             hand_ratings_flop1_summary, hand_ratings_flop2_summary,
+                                             AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
+                                             my_SPR, my_SPR_before_any_betting, extra_information,
+                                             hit_anything_hand_ratings_flop1, hit_anything_hand_ratings_flop2,
+                                             has_it_been_three_bet)
         # Treat flush completing separately
         if AMHOF.is_flush_completed_on_flop1 or AMHOF.is_flush_completed_on_flop2:
             return self.flush_completed_on_flop(my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,

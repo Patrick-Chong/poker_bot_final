@@ -53,6 +53,10 @@ class PotSizeAndActionBehindMe:
 				final_pot_size = float(final_pot_size)
 				if final_pot_size >= big_blind * 18:
 					print('###############BIG POT ALERT!!###################')
+					logger.info('###############BIG POT ALERT!!###################')
+					print(f'pot size is: {final_pot_size}')
+					logger.info(f'pot size is: {final_pot_size}')
+
 				return final_pot_size
 			except:
 				print('HITTING A BREAKPOINT!! something went wrong with pot size string to float conversion; check if youre running pre flop there is no pot!')

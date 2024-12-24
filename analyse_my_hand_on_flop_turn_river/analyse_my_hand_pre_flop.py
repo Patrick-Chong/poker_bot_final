@@ -149,8 +149,8 @@ class ShouldWePlayThisPreFlopHand(PreFlopHandCombinations):
         # e.g. A 10 10 9 7 2; flop 8 6 2 and 10 7 5
         # There is something stronger about having the pair in the wrap, than say having Q Q 10 9 7
         # Because more of the cards are taken! So the opp cannot have much of it, or if he does it's not as strong! at least on one of the boards
-        if self.single_suited_ace_f and self.is_three_card_wrap_plus_pair_in_my_hand:
-            print('extra_pre_flop_hand qualified: Scenario 8) suited ace + three card wrap plus pair in my hand')
+        if self.single_suited_ace_f and self.is_three_card_wrap_plus_pair_in_my_hand and self.medium_pair_at_least_7_f:
+            print('extra_pre_flop_hand qualified: Scenario 8) suited ace + three card wrap plus pair in my hand + medium pair')
             return True
 
         # 9) All 6 cards connected
@@ -168,7 +168,6 @@ class ShouldWePlayThisPreFlopHand(PreFlopHandCombinations):
             return True
 
         return False
-
 
 
 class RunPreFlop(PreFlopHandCombinations):
@@ -218,6 +217,7 @@ class RunPreFlop(PreFlopHandCombinations):
         # if my hand has 4 high running cards with ace and is suited to those cards with one suited to ace (or even not)
         # and I am in position 5 or 6 worth three-betting. Or calling a three-bet
         if self.four_high_cards_above_10_with_ace_double_suited_f:
+            print('December 2024 pre_flop hand hit, so playing it')
             if self.my_position in premium_positions:
                 if not self.has_it_been_three_bet:
                     return 'BET'
