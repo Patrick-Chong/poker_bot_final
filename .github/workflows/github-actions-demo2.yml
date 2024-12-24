@@ -1,0 +1,12 @@
+name: Java CI with Gradle
+on:
+  push
+jobs:
+  test_with_gradle:
+    runs-on: ubuntu-latest
+    steps:
+
+    - name: Test
+      run: |
+        chmod +x gradlew
+        ./gradlew test --stacktrace
