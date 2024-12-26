@@ -1028,3 +1028,9 @@ ZeroDivisionError: division by zero
 2024-12-23,12:24:02, Running analysis on_flop to see what action to take
 2024-12-23,12:24:15, previous_street_detected
 2024-12-23,12:24:15, ending current hand because: previous_street_detected
+2024-12-26,10:16:12, Bot detection hit!!
+NoneType: None
+2024-12-26,10:20:07, Bot detection hit!!
+NoneType: None
+2024-12-26,10:20:15, Bot detection hit!!
+NoneType: None

@@ -19,6 +19,10 @@ from poker_bot_final.analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_river
 from poker_bot_final.CLICKING import click_fold_call_bet
 from poker_bot_final.get_static_info_pre_flop import MyPositionClass
 import os
+import sys
+import pyautogui
+from PIL import Image
+import multiprocessing
 
 
 ftr = FlopTurnRiver()
@@ -35,8 +39,49 @@ logging.basicConfig(filename='test2.txt',
 logger = logging.getLogger('amhof')
 
 
+def do_nothing_just_wait():
+    count = 0
+    while True:
+        time.sleep(1)
+        count += 1
+        print(f'doing nothing for {count} second')
+        if count == 20:
+            break
+
+
+def bot_detection():
+    """Function will run in the background and every 5 second scan a part of the
+    screen to see if it is totally black - if so it will make a noise"""
+    while True:
+        screenshot1 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/bot_detection1.png", region=(
+            500, 460, 40, 40))
+        # screenshot2 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/bot_detection2.png", region=(
+        #     1350, 460, 40, 40))
+        bot_detection_image1_path = f"{sys.path[0]}/photo_dump/bot_detection1.png"
+        # bot_detection_image2_path = f"{sys.path[0]}/photo_dump/bot_detection2.png"
+        # screenshot1.show()
+        # screenshot2.show()
+
+        ss1 = Image.open(bot_detection_image1_path)
+        pixels = list(ss1.getdata())
+        # black pixels, the RGB values are extremely close to each other
+        black_pixel_count = 0
+        for pixel in pixels:
+            R,G,B,C = pixel
+            if abs(R - G) + abs(G - B) <= 10:
+                black_pixel_count += 1
+
+        if black_pixel_count / len(pixels) >= 0.9:
+            os.system("echo 'SOLVE BOT PUZZLE PLEASE!'")
+            os.system("say 'SOLVE BOT PUZZLE PLEASE!'")
+            logging.exception('Bot detection hit!!')
+            print(f'Bot detection hit!!')
+
+        time.sleep(6)
+
+
 def calculate_no_players_to_act(fold_tracker, my_position):
-    """Simply calcs how many plyrs to act ahead of me."""
+    """Simply calcs how many players to act ahead of me."""
     # Gather positions between me and button
     if my_position == 6:
         return 0
@@ -567,40 +612,50 @@ def generate_print_and_log_static_info():
     return my_position, num_list, suit_list, big_blind, my_pos_in_current_hand
 
 
-while True:
-    if check_if_my_cards_are_live():
-        print('#################### NOW STARTING A NEW HAND ###############')
-        # Start by generating the static information; run all the coordinates scripts
-        try:
-            my_position, num_list, suit_list, big_blind, my_pos_in_current_hand = generate_print_and_log_static_info()
-        except Exception as err:
-            print(f'station info generation raised an exception here is the error: {err}')
-            logging.error(f'station info generation raised an exception here is the error: {err}')
-            click_fold_call_bet('FOLD', 10)  # Folding current hand to move to next hand
-            breakpoint()  # Break here because if static generation failed likely it will fail on all runs, so stop bot from running**
-
-        if ftr.determine_on_what_street() in ('pre_flop_play', 'on_flop'):  # on_flop in case it is bomb pot
-            # Below will keep the bot running even if an Exception is hit
+if __name__ == '__main__':
+    while True:
+        if check_if_my_cards_are_live():
+            print('#################### NOW STARTING A NEW HAND ###############')
+            # Start by generating the static information; run all the coordinates scripts
             try:
-                return_sth_to_help_unit_testing = run_new_hand(streets_completed = {'pre_flop_play': False, 'on_flop': False, 'on_turn': False, 'on_river': False, 'first_run': True})  # ENTRY POINT!!!!
+                my_position, num_list, suit_list, big_blind, my_pos_in_current_hand = generate_print_and_log_static_info()
             except Exception as err:
-                os.system("echo 'BEER TIME!'")
-                os.system("say 'BEER TIME!'")
-                logging.exception('Hit an Exception in code, see test2.txt for more details')
-                print(f'Exception in code hit, it looks like: {err}')
-        else:
-            # we started running the bot when it is the turn or river, so we missed any flop or turn detection,
-            # FOLD and move to next hand.
-            if check_if_my_cards_are_live():
-                while not check_my_turn_to_act.is_it_my_turn_to_act():
-                    time.sleep(4)
-                click_fold_call_bet('FOLD', 10)
+                print(f'station info generation raised an exception here is the error: {err}')
+                logging.error(f'station info generation raised an exception here is the error: {err}')
+                click_fold_call_bet('FOLD', 10)  # Folding current hand to move to next hand
+                breakpoint()  # Break here because if static generation failed likely it will fail on all runs, so stop bot from running**
 
-    else:
-        time.sleep(2)
-#
-#
-# BELOW IS TO HELP TRACK TIMING OF FUNCTIONS
-# start_time = time.time()
-# end_time = time.time()
-# print(f'RPF above and pre_flop_action takes {round(end_time-start_time)}, "seconds")')
+            if ftr.determine_on_what_street() in ('pre_flop_play', 'on_flop'):  # on_flop in case it is bomb pot
+                # Below will keep the bot running even if an Exception is hit
+                try:
+                    return_sth_to_help_unit_testing = run_new_hand(streets_completed = {'pre_flop_play': False, 'on_flop': False, 'on_turn': False, 'on_river': False, 'first_run': True})  # ENTRY POINT!!!!
+                    p1 = multiprocessing.Process(target=run_new_hand)
+                    p2 = multiprocessing.Process(target=bot_detection)
+                    p1.start()
+                    p2.start()
+                    p1.join()
+                    p2.join()
+
+                except Exception as err:
+                    os.system("echo 'BEER TIME!'")
+                    os.system("say 'BEER TIME!'")
+                    logging.exception('Hit an Exception in code, see test2.txt for more details')
+                    print(f'Exception in code hit, it looks like: {err}')
+            else:
+                # we started running the bot when it is the turn or river, so we missed any flop or turn detection,
+                # FOLD and move to next hand.
+                if check_if_my_cards_are_live():
+                    while not check_my_turn_to_act.is_it_my_turn_to_act():
+                        time.sleep(4)
+                    click_fold_call_bet('FOLD', 10)
+
+        else:
+            time.sleep(2)
+
+
+# print(bot_detection())
+
+# # BELOW IS TO HELP TRACK TIMING OF FUNCTIONS
+# # start_time = time.time()
+# # end_time = time.time()
+# # print(f'RPF above and pre_flop_action takes {round(end_time-start_time)}, "seconds")')
