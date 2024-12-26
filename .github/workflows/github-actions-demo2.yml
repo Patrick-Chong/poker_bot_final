@@ -21,4 +21,4 @@ jobs:
       - name: Display Python version
        # run: python -c "import sys; print(sys.version)"
         run: |
-          py.test test_suite
+          python -m unittest discover -s ./test  -p 'test_*.py'
