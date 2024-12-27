@@ -620,6 +620,7 @@ if __name__ == '__main__':
             try:
                 my_position, num_list, suit_list, big_blind, my_pos_in_current_hand = generate_print_and_log_static_info()
             except Exception as err:
+                print(f'station info generation raised an exception here is the error: {err}')
                 print(f'static info generation raised an exception here is the error: {err}')
                 print('folding hand')
                 logging.error(f'station info generation raised an exception here is the error: {err}')
