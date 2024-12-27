@@ -1,4 +1,8 @@
+
 import logging
+
+from poker_bot_final.test_suite.test_analyse_my_hand_on_flop_turn_river.test_analyse_my_hand_on_flop import \
+    has_it_been_three_bet
 
 logging.getLogger('PIL').setLevel(logging.ERROR)
 # Add any third party imports here
@@ -9,7 +13,7 @@ logging.basicConfig(filename='test2.txt',
                     level=logging.DEBUG)
 logger = logging.getLogger('something1')
 
-from ..analyse_my_hand_on_flop_turn_river.fill_my_hand_pre_flop import PreFlopHandCombinations
+from poker_bot_final.analyse_my_hand_on_flop_turn_river.fill_my_hand_pre_flop import PreFlopHandCombinations
 
 
 class ShouldWePlayThisPreFlopHand(PreFlopHandCombinations):

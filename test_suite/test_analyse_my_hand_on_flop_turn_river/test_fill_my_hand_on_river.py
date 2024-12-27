@@ -1,7 +1,7 @@
 import pytest
 import mock
 from collections import Counter, defaultdict
-from ... analyse_my_hand_on_flop_turn_river.fill_my_hand_on_river import FillMyHandOnRiver
+from poker_bot_final.analyse_my_hand_on_flop_turn_river.fill_my_hand_on_river import FillMyHandOnRiver
 
 
 stack_tracker = {1:500, 2:600, 3:100, 4:100, 5:300, 6:200}

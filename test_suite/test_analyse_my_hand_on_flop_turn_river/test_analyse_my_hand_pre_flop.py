@@ -1,7 +1,7 @@
 import pytest
 import mock
 
-from ... analyse_my_hand_on_flop_turn_river.analyse_my_hand_pre_flop import ShouldWePlayThisPreFlopHand, RunPreFlop
+from poker_bot_final.analyse_my_hand_on_flop_turn_river.analyse_my_hand_pre_flop import ShouldWePlayThisPreFlopHand, RunPreFlop
 
 
 class TestShouldWePlayThisPreFlopHand:

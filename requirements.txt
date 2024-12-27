@@ -234,7 +234,6 @@ pytest<=7.1.2
 pytest-cov<=3.0.0
 python-constraint<=1.4.0
 python-dateutil<=2.8.2
-python-xlib<=0.33
 pytweening<=1.0.4
 pytz<=2022.1
 PyWavelets<=1.4.1
