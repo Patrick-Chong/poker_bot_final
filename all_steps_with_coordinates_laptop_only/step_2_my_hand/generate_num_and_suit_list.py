@@ -156,8 +156,7 @@ def generate_num_list_from_my_hand():
 	common_num_cards = {'A', 'K', 'Q', 'J', '10', '9', '8', '7', '6', '5', '4', '3', '2'}
 	num_list_detection = []
 
-	ss_of_my_hand = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/my_hand.png",
-										 region=(509, 124, 148, 34))
+	ss_of_my_hand = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/my_hand.png", region=(509, 124, 148, 34))
 	# ss_of_my_hand.show()
 
 	#  (LEFT, UPPER, RIGHT, LOWER).

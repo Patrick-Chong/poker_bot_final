@@ -1,5 +1,5 @@
-from analyse_my_hand_on_flop_turn_river.analyse_my_hand_pre_flop import ShouldWePlayThisPreFlopHand
-from analyse_my_hand_on_flop_turn_river.fill_my_hand_pre_flop import PreFlopHandCombinations
+from ... analyse_my_hand_on_flop_turn_river.analyse_my_hand_pre_flop import ShouldWePlayThisPreFlopHand
+from ...analyse_my_hand_on_flop_turn_river.fill_my_hand_pre_flop import PreFlopHandCombinations
 import pytest
 import mock
 

@@ -1,6 +1,6 @@
 import pytest
 import mock
-from analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop import FlopHelper, FillHandOnFlop
+from ... analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop import FlopHelper, FillHandOnFlop
 
 
 

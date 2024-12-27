@@ -1,6 +1,6 @@
 import pytest
 import mock
-from analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop import AnalyseFlopDecision
+from ... analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop import AnalyseFlopDecision
 
 
 my_position = 6
