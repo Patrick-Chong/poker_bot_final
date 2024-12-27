@@ -5,7 +5,7 @@ Because this information doesn't change while we are in the same hand.
 """
 import logging
 logging.getLogger('PIL').setLevel(logging.ERROR)
-from poker_bot_final.all_steps_with_coordinates_laptop_only.step_2_my_hand.generate_num_and_suit_list import generate_num_list_from_my_hand
+from .all_steps_with_coordinates_laptop_only.step_2_my_hand.generate_num_and_suit_list import generate_num_list_from_my_hand
 import sys
 from PIL import Image, ImageChops
 import pyautogui

@@ -1,6 +1,6 @@
 import pytest
 import mock
-from poker_bot_final.analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_river import AnalyseRiverDecision
+from ... analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_river import AnalyseRiverDecision
 
 # DEFAULT values when their values doesn't matter in the function but need to be passed as an argument
 stack_tracker = {1:500, 2:600, 3:100, 4:100, 5:300, 6:200}

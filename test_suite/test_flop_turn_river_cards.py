@@ -4,7 +4,7 @@ In this test package I will write unit tests to make sure that all the functions
 Also, I will test how long it takes to run each of the classes- as timing is crucial when running the bot in real time.
 """
 import mock, pytest
-from poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards import TheFlop
+from .. all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards import TheFlop
 
 
 class TestTheFlop:
