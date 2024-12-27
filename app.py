@@ -620,10 +620,11 @@ if __name__ == '__main__':
             try:
                 my_position, num_list, suit_list, big_blind, my_pos_in_current_hand = generate_print_and_log_static_info()
             except Exception as err:
-                print(f'station info generation raised an exception here is the error: {err}')
+                print(f'static info generation raised an exception here is the error: {err}')
+                print('folding hand')
                 logging.error(f'station info generation raised an exception here is the error: {err}')
+                logging.error('folding hand')
                 click_fold_call_bet('FOLD', 10)  # Folding current hand to move to next hand
-                breakpoint()  # Break here because if static generation failed likely it will fail on all runs, so stop bot from running**
 
             if ftr.determine_on_what_street() in ('pre_flop_play', 'on_flop'):  # on_flop in case it is bomb pot
                 # Below will keep the bot running even if an Exception is hit
