@@ -7,7 +7,6 @@ EXTRA NOTES:
 import logging
 logging.getLogger('PIL').setLevel(logging.ERROR)
 from collections import defaultdict
-from all_steps_with_coordinates_laptop_only.step_7_detect_whos_turn_to_act.whos_turn_to_act import IsItMyTurnToAct
 import cv2
 import sys
 from collections import Counter

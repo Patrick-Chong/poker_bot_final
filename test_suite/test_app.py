@@ -1,6 +1,6 @@
 import pytest, unittest, mock
 from mock import patch
-from app import (are_check_raise_conditions_met, go_to_the_right_street, run_this_on_pre_flop_app_dot_py,
+from ..app import (are_check_raise_conditions_met, go_to_the_right_street, run_this_on_pre_flop_app_dot_py,
                                  fill_my_hand_rating_on_flop_turn_river, run_new_hand, analyse_current_street,
                                  calculate_no_players_to_act, am_i_in_position_to_bettor_calculator, my_SPR_calculator)
 

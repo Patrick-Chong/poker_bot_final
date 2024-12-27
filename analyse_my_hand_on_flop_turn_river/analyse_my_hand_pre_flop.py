@@ -9,7 +9,7 @@ logging.basicConfig(filename='test2.txt',
                     level=logging.DEBUG)
 logger = logging.getLogger('something1')
 
-from analyse_my_hand_on_flop_turn_river.fill_my_hand_pre_flop import PreFlopHandCombinations
+from ..analyse_my_hand_on_flop_turn_river.fill_my_hand_pre_flop import PreFlopHandCombinations
 
 
 class ShouldWePlayThisPreFlopHand(PreFlopHandCombinations):
