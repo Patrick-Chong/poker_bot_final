@@ -515,11 +515,14 @@ def analyse_current_street(streets_completed, street_we_are_on, action, extra_in
 
 # I am passing in the below arguments just for unit testing
 def run_new_hand(extra_information={},
-                 streets_completed = {'pre_flop_play': False, 'on_flop': False, 'on_turn': False, 'on_river': False, 'first_run': True},
+                 streets_completed = {},
                  my_hand_rating_made_on_board1=0, my_hand_rating_made_on_board2=0, my_hand_rating_draw_on_board1=0, my_hand_rating_draw_on_board2=0,
                  hand_ratings_board1_summary={}, hand_ratings_board2_summary={},
                  flop_turn_river_cards_board_1=None, flop_turn_river_cards_board_2=None,
                  AMHOF=None, AMHOT=None, AMHOR=None,
+                 num_list=[],
+                 suit_list=[],
+                 my_position=6,
                  street_to_num_mapper = {'first_run': -1, 'pre_flop_play': 0, 'on_flop': 1, 'on_turn': 2, 'on_river': 3}):
 
     # Our hand should be live here
@@ -612,47 +615,48 @@ def generate_print_and_log_static_info():
     return my_position, num_list, suit_list, big_blind, my_pos_in_current_hand
 
 
-if __name__ == '__main__':
-    while True:
-        if check_if_my_cards_are_live():
-            print('#################### NOW STARTING A NEW HAND ###############')
-            # Start by generating the static information; run all the coordinates scripts
+# if __name__ == '__main__':
+while True:
+    if check_if_my_cards_are_live():
+        print('#################### NOW STARTING A NEW HAND ###############')
+        # Start by generating the static information; run all the coordinates scripts
+        try:
+            my_position, num_list, suit_list, big_blind, my_pos_in_current_hand = generate_print_and_log_static_info()
+        except Exception as err:
+            print(f'station info generation raised an exception here is the error: {err}')
+            logging.error(f'station info generation raised an exception here is the error: {err}')
+            click_fold_call_bet('FOLD', 10)  # Folding current hand to move to next hand
+            breakpoint()
+
+        if ftr.determine_on_what_street() in ('pre_flop_play', 'on_flop'):  # on_flop in case it is bomb pot
+            # Below will keep the bot running even if an Exception is hit
             try:
-                my_position, num_list, suit_list, big_blind, my_pos_in_current_hand = generate_print_and_log_static_info()
+                return_sth_to_help_unit_testing = run_new_hand(num_list=num_list,
+                                                               suit_list=suit_list,
+                                                               my_position=my_position,
+                                                               streets_completed={'pre_flop_play': False, 'on_flop': False, 'on_turn': False, 'on_river': False, 'first_run': True})  # ENTRY POINT!!!!
+                # p1 = multiprocessing.Process(target=run_new_hand)
+                # p2 = multiprocessing.Process(target=bot_detection)
+                # p1.start()
+                # p2.start()
+                # p1.join()
+                # p2.join()
+
             except Exception as err:
-                print(f'station info generation raised an exception here is the error: {err}')
-                print(f'static info generation raised an exception here is the error: {err}')
-                print('folding hand')
-                logging.error(f'station info generation raised an exception here is the error: {err}')
-                logging.error('folding hand')
-                click_fold_call_bet('FOLD', 10)  # Folding current hand to move to next hand
-
-            if ftr.determine_on_what_street() in ('pre_flop_play', 'on_flop'):  # on_flop in case it is bomb pot
-                # Below will keep the bot running even if an Exception is hit
-                try:
-                    return_sth_to_help_unit_testing = run_new_hand(streets_completed = {'pre_flop_play': False, 'on_flop': False, 'on_turn': False, 'on_river': False, 'first_run': True})  # ENTRY POINT!!!!
-                    p1 = multiprocessing.Process(target=run_new_hand)
-                    p2 = multiprocessing.Process(target=bot_detection)
-                    p1.start()
-                    p2.start()
-                    p1.join()
-                    p2.join()
-
-                except Exception as err:
-                    os.system("echo 'BEER TIME!'")
-                    os.system("say 'BEER TIME!'")
-                    logging.exception('Hit an Exception in code, see test2.txt for more details')
-                    print(f'Exception in code hit, it looks like: {err}')
-            else:
-                # we started running the bot when it is the turn or river, so we missed any flop or turn detection,
-                # FOLD and move to next hand.
-                if check_if_my_cards_are_live():
-                    while not check_my_turn_to_act.is_it_my_turn_to_act():
-                        time.sleep(4)
-                    click_fold_call_bet('FOLD', 10)
-
+                os.system("echo 'BEER TIME!'")
+                os.system("say 'BEER TIME!'")
+                logging.exception('Hit an Exception in code, see test2.txt for more details')
+                print(f'Exception in code hit, it looks like: {err}')
         else:
-            time.sleep(2)
+            # we started running the bot when it is the turn or river, so we missed any flop or turn detection,
+            # FOLD and move to next hand.
+            if check_if_my_cards_are_live():
+                while not check_my_turn_to_act.is_it_my_turn_to_act():
+                    time.sleep(4)
+                click_fold_call_bet('FOLD', 10)
+
+    else:
+        time.sleep(2)
 
 
 # print(bot_detection())
