@@ -304,3 +304,188 @@ NoneType: None
 2024-12-27,22:29:32, Running analysis on_flop to see what action to take
 2024-12-27,22:29:39, someone bet, my hand is not strong enough to continue
 2024-12-27,22:29:48, FOLDING current hand
+2024-12-28,15:32:41, my_position is: 2
+2024-12-28,15:32:41, num_list is: [13, 12, 7, 2, 2, 2]
+2024-12-28,15:32:41, suit_list is: ['D', 'D', 'D', 'S', 'H', 'C']
+2024-12-28,15:32:41, big_blind is: 0.2
+2024-12-28,15:32:42, Filling hand_rating on street pre_flop_play
+2024-12-28,15:32:42, 5k strat nor extra hand qualified will check fold this pre_flop hand
+2024-12-28,15:33:07, Running analysis pre_flop to see what action to take
+2024-12-28,15:33:09, my hand did not meet 5k strat or extra_hands strat pre_flop, so folding
+2024-12-28,15:33:18, FOLDING current hand
+2024-12-28,15:33:21, ######## Misdetected a card pre_flop, folding hand #########
+2024-12-28,15:33:21, my_position is: 2
+2024-12-28,15:33:21, num_list is: [2]
+2024-12-28,15:33:21, suit_list is: ['S', 'S', 'S', 'S', 'S', 'S']
+2024-12-28,15:33:21, big_blind is: 0.2
+2024-12-28,15:33:22, Filling hand_rating on street pre_flop_play
+2024-12-28,15:33:24, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 636, in <module>
+    return_sth_to_help_unit_testing = run_new_hand(num_list=num_list,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 588, in run_new_hand
+    AMHOF, AMHOT, AMHOR) = fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information, AMHOF, AMHOT, AMHOR,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 395, in fill_my_hand_rating_on_flop_turn_river
+    SWPTPFH = ShouldWePlayThisPreFlopHand(my_position, num_list, suit_list)
+  File "/Users/patrickchong/Desktop/poker_bot_final/analyse_my_hand_on_flop_turn_river/analyse_my_hand_pre_flop.py", line 22, in __init__
+    PreFlopHandCombinations.__init__(self, my_position, num_list, suit_list)
+  File "/Users/patrickchong/Desktop/poker_bot_final/analyse_my_hand_on_flop_turn_river/fill_my_hand_pre_flop.py", line 40, in __init__
+    self.single_suited_ace_f = self.single_suited_ace()
+  File "/Users/patrickchong/Desktop/poker_bot_final/analyse_my_hand_on_flop_turn_river/fill_my_hand_pre_flop.py", line 141, in single_suited_ace
+    if self.num_list[1] == 14:
+IndexError: list index out of range
+2024-12-28,15:34:15, my_position is: 1
+2024-12-28,15:34:15, num_list is: [11, 11, 6, 4, 3, 2]
+2024-12-28,15:34:15, suit_list is: ['H', 'D', 'S', 'D', 'D', 'H']
+2024-12-28,15:34:15, big_blind is: 0.2
+2024-12-28,15:34:16, Filling hand_rating on street pre_flop_play
+2024-12-28,15:34:16, 5k strat nor extra hand qualified will check fold this pre_flop hand
+2024-12-28,15:34:31, Running analysis pre_flop to see what action to take
+2024-12-28,15:34:33, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 636, in <module>
+    return_sth_to_help_unit_testing = run_new_hand(num_list=num_list,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 564, in run_new_hand
+    action, extra_information, end_hand_reason = analyse_current_street(streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 485, in analyse_current_street
+    action, extra_information = go_to_the_right_street(action, street_we_are_on, extra_information,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 202, in go_to_the_right_street
+    action, extra_information = run_this_on_pre_flop_app_dot_py(my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, street_we_are_on)
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 236, in run_this_on_pre_flop_app_dot_py
+    pot_size = PSABM.total_bet_amount_under_pot()
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_laptop_only/step_5_how_muchbet_and_in_pot/pot_size_and_action_behind.py", line 83, in total_bet_amount_under_pot
+    return float(total_bet_amount_under_pot)
+ValueError: could not convert string to float: '7/0)\n'
+2024-12-28,15:34:36, my_position is: 1
+2024-12-28,15:34:36, num_list is: [11, 11, 6, 4, 3, 2]
+2024-12-28,15:34:36, suit_list is: ['H', 'D', 'S', 'D', 'D', 'H']
+2024-12-28,15:34:36, big_blind is: 0.2
+2024-12-28,15:34:37, Filling hand_rating on street pre_flop_play
+2024-12-28,15:34:37, 5k strat nor extra hand qualified will check fold this pre_flop hand
+2024-12-28,15:36:22, ######## Misdetected a card pre_flop, folding hand #########
+2024-12-28,15:36:22, station info generation raised an exception here is the error: invalid literal for int() with base 10: 'a'
+2024-12-28,15:38:42, my_position is: 5
+2024-12-28,15:38:42, num_list is: [13, 13, 12, 8, 6, 2]
+2024-12-28,15:38:42, suit_list is: ['S', 'C', 'C', 'D', 'H', 'C']
+2024-12-28,15:38:42, big_blind is: 0.2
+2024-12-28,15:38:43, Filling hand_rating on street on_flop
+2024-12-28,15:38:45, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-28,15:38:45, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-28,15:38:51, Running analysis on_flop to see what action to take
+2024-12-28,15:38:57, someone bet, my hand is not strong enough to continue
+2024-12-28,15:39:07, FOLDING current hand
+2024-12-28,15:39:52, my_position is: 4
+2024-12-28,15:39:52, num_list is: [11, 11, 10, 9, 7, 4]
+2024-12-28,15:39:52, suit_list is: ['H', 'D', 'C', 'D', 'D', 'C']
+2024-12-28,15:39:52, big_blind is: 0.2
+2024-12-28,15:39:53, Filling hand_rating on street on_flop
+2024-12-28,15:39:55, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-28,15:39:55, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': True, 'monster_draw': False, 'weak_draw': True, 'strong_draw': False}
+2024-12-28,15:39:57, Running analysis on_flop to see what action to take
+2024-12-28,15:40:04, everyone checked behind me, so I am checking
+2024-12-28,15:40:07, Running analysis on_flop to see what action to take
+2024-12-28,15:40:13, everyone checked behind me, so I am checking
+2024-12-28,15:40:32, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2024-12-28,15:40:32, Filling hand_rating on street on_turn
+2024-12-28,15:40:35, I did not hit anything on TURN
+2024-12-28,15:40:35, hand_ratings_turn1_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
+2024-12-28,15:40:35, hand_ratings_turn2_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': True, 'stronger_draw': False, 'weaker_draw': False}
+2024-12-28,15:40:49, Running analysis on_turn to see what action to take
+2024-12-28,15:41:03, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': True, 'on_river': False, 'first_run': True}
+2024-12-28,15:41:03, previous_street_detected
+2024-12-28,15:41:03, end_of_current_hand_previous_street_detected_so_new_hand
+2024-12-28,15:41:03, latest_street is: 2, street_to_num_mapper[street_we_are_on] is: 0,street_to_num_mapper looks like: {'first_run': -1, 'pre_flop_play': 0, 'on_flop': 1, 'on_turn': 2, 'on_river': 3}, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': True, 'on_river': False, 'first_run': True}
+2024-12-28,15:41:19, my_position is: 4
+2024-12-28,15:41:19, num_list is: [11, 11, 10, 9, 7, 4]
+2024-12-28,15:41:19, suit_list is: ['H', 'D', 'C', 'D', 'D', 'C']
+2024-12-28,15:41:19, big_blind is: 0.2
+2024-12-28,15:41:39, my_position is: 4
+2024-12-28,15:41:39, num_list is: [11, 11, 10, 9, 7, 4]
+2024-12-28,15:41:39, suit_list is: ['H', 'D', 'C', 'D', 'D', 'C']
+2024-12-28,15:41:39, big_blind is: 0.2
+2024-12-28,15:42:16, my_position is: 2
+2024-12-28,15:42:16, num_list is: [13, 8, 7, 6, 4, 2]
+2024-12-28,15:42:16, suit_list is: ['D', 'D', 'S', 'C', 'D', 'H']
+2024-12-28,15:42:16, big_blind is: 0.2
+2024-12-28,15:42:17, Filling hand_rating on street on_flop
+2024-12-28,15:42:18, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': True, 'strong_draw': False}
+2024-12-28,15:42:18, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-28,15:42:20, Running analysis on_flop to see what action to take
+2024-12-28,15:42:27, everyone checked behind me, so I am checking
+2024-12-28,15:42:30, Running analysis on_flop to see what action to take
+2024-12-28,15:42:36, everyone checked behind me, so I am checking
+2024-12-28,15:43:59, my_position is: 1
+2024-12-28,15:43:59, num_list is: [12, 8, 8, 7, 5, 2]
+2024-12-28,15:43:59, suit_list is: ['S', 'S', 'H', 'S', 'S', 'S']
+2024-12-28,15:43:59, big_blind is: 0.2
+2024-12-28,15:44:00, Filling hand_rating on street on_flop
+2024-12-28,15:44:02, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-28,15:44:02, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-28,15:44:03, Running analysis on_flop to see what action to take
+2024-12-28,15:44:10, everyone checked behind me, so I am checking
+2024-12-28,15:44:19, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2024-12-28,15:44:20, Filling hand_rating on street on_turn
+2024-12-28,15:44:23, I did not hit anything on TURN
+2024-12-28,15:44:23, hand_ratings_turn1_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
+2024-12-28,15:44:23, hand_ratings_turn2_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
+2024-12-28,15:44:24, Running analysis on_turn to see what action to take
+2024-12-28,15:44:34, Running analysis on_turn to see what action to take
+2024-12-28,15:44:42, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 636, in <module>
+    return_sth_to_help_unit_testing = run_new_hand(num_list=num_list,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 564, in run_new_hand
+    action, extra_information, end_hand_reason = analyse_current_street(streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 485, in analyse_current_street
+    action, extra_information = go_to_the_right_street(action, street_we_are_on, extra_information,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 217, in go_to_the_right_street
+    action, extra_information = run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 329, in run_this_on_the_turn_app_dot_py
+    click_fold_call_bet(action_on_turn, my_SPR_before_any_betting, check_raise_conditions_met=check_raise_conditions,
+  File "/Users/patrickchong/Desktop/poker_bot_final/CLICKING.py", line 65, in click_fold_call_bet
+    pyautogui.write('9')
+  File "/Users/patrickchong/miniconda3/envs/plo/lib/python3.10/site-packages/pyautogui/__init__.py", line 597, in wrapper
+    failSafeCheck()
+  File "/Users/patrickchong/miniconda3/envs/plo/lib/python3.10/site-packages/pyautogui/__init__.py", line 1722, in failSafeCheck
+    raise FailSafeException(
+pyautogui.FailSafeException: PyAutoGUI fail-safe triggered from mouse moving to a corner of the screen. To disable this fail-safe, set pyautogui.FAILSAFE to False. DISABLING FAIL-SAFE IS NOT RECOMMENDED.
+2024-12-28,15:45:02, my_position is: 6
+2024-12-28,15:45:02, num_list is: [14, 10, 7, 5, 3, 3]
+2024-12-28,15:45:02, suit_list is: ['S', 'S', 'C', 'C', 'H', 'D']
+2024-12-28,15:45:02, big_blind is: 0.2
+2024-12-28,15:45:03, Filling hand_rating on street on_flop
+2024-12-28,15:45:05, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-28,15:45:05, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': True, 'strong_draw': False}
+2024-12-28,15:45:09, Running analysis on_flop to see what action to take
+2024-12-28,15:45:27, FOLDING current hand
+2024-12-28,15:46:27, my_position is: 4
+2024-12-28,15:46:27, num_list is: [14, 12, 8, 8, 6, 6]
+2024-12-28,15:46:27, suit_list is: ['C', 'H', 'S', 'H', 'S', 'D']
+2024-12-28,15:46:27, big_blind is: 0.2
+2024-12-28,15:46:28, Filling hand_rating on street on_flop
+2024-12-28,15:46:30, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-28,15:46:30, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-28,15:46:34, Running analysis on_flop to see what action to take
+2024-12-28,15:46:52, FOLDING current hand
+2024-12-28,15:46:57, my_position is: 2
+2024-12-28,15:46:57, num_list is: [12, 11, 7, 6, 5, 2]
+2024-12-28,15:46:57, suit_list is: ['D', 'H', 'S', 'D', 'C', 'S']
+2024-12-28,15:46:57, big_blind is: 0.2
+2024-12-28,15:46:58, Filling hand_rating on street on_flop
+2024-12-28,15:47:00, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-28,15:47:00, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-28,15:47:07, Running analysis on_flop to see what action to take
+2024-12-28,15:47:13, everyone checked behind me, so I am checking
+2024-12-28,15:47:35, Running analysis on_flop to see what action to take
+2024-12-28,15:47:41, someone bet, my hand is not strong enough to continue
+2024-12-28,15:47:53, FOLDING current hand
+2024-12-28,15:48:20, my_position is: 1
+2024-12-28,15:48:20, num_list is: [14, 14, 8, 7, 5, 3]
+2024-12-28,15:48:20, suit_list is: ['S', 'H', 'H', 'C', 'D', 'C']
+2024-12-28,15:48:20, big_blind is: 0.2
+2024-12-28,15:48:21, Filling hand_rating on street on_flop
+2024-12-28,15:48:23, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-28,15:48:23, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-28,15:48:25, Running analysis on_flop to see what action to take
+2024-12-28,15:48:38, previous_street_detected
+2024-12-28,15:48:38, ending current hand because: previous_street_detected

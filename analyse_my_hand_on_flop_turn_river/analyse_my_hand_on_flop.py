@@ -297,12 +297,50 @@ class AnalyseFlopDecision:
             return 'CALL', False
         return 'FOLD', False
 
+    def check_vid_scenario(self, AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
+                               my_SPR, my_SPR_before_any_betting, extra_information, has_it_been_three_bet,
+                               SPR_of_table, my_position, player_plaques, no_players_in_pot):
+        """This function will cover the flop scenarios from the videos I've recorded playing.
+        More description of these hands in test_flop.py"""
+        # Scenario1; top two with ace on both boards; both boards one-toned
+        if AMHOF.flopped_top_two_pair_on_flop1 and AMHOF.flopped_top_two_pair_on_flop2:
+            if AMHOF.flop1_one_toned and AMHOF.flop2_one_toned:
+                if no_players_in_pot <= 3:
+                    if not guy_to_right_bet_size:
+                        return True, 'BET', False
+                    else:
+                        if not has_it_been_three_bet:
+                            return True, 'CALL', False
+
+        # Scenario2; trips one board and nut flush draw other
+        if (AMHOF.flopped_trips_flop1 and AMHOF.nut_flush_draw_flop2) or \
+                (AMHOF.flopped_trips_flop2 and AMHOF.nut_flush_draw_flop1):
+            if no_players_in_pot <= 3:
+                if not guy_to_right_bet_size:
+                    return True, 'BET', False
+                else:
+                    if not has_it_been_three_bet:
+                        return True, 'CALL', False
+
+        # Scenario3; top two pair with ace and nut flush nut wrap AKQJ10
+        if (AMHOF.AKQJ10_wrap_with_flush_redraw_flop1 and AMHOF.nut_flush_draw_flop1 and AMHOF.flopped_top_two_pair_on_flop2) or \
+                (AMHOF.AKQJ10_wrap_with_flush_redraw_flop2 and AMHOF.nut_flush_draw_flop2 and AMHOF.flopped_top_two_pair_on_flop1):
+
+            if not guy_to_right_bet_size:
+                return True, 'BET', False
+            else:
+                if not has_it_been_three_bet:
+                    return True, 'CALL', False
+
+        return False, 'vid_scenario_not_met', None
+
+
     def analyse_action_on_flop(self, my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
                                my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
                                hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                my_SPR, my_SPR_before_any_betting, extra_information, has_it_been_three_bet,
-                               SPR_of_table, my_position):
+                               SPR_of_table, my_position, player_plaques, no_players_in_pot):
         """
         Options here:
         - hand_ratings_flop1_made;
@@ -322,6 +360,14 @@ class AnalyseFlopDecision:
         # TO DO: If my SPR is <= 1 on the flop, then pot and go all in regardless, too shallow to do anything else
         # need to be careful, if it is multiway the pot could be quite big relative to your stack, so maybe only
         # if it is heads up go in regardless - LEAVE THIS FOR NOW.
+
+        # Check vid scenario
+        met_vid_scenario, action, check_raise = self.check_vid_scenario(AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
+                                                                        my_SPR, my_SPR_before_any_betting, extra_information, has_it_been_three_bet,
+                                                                        SPR_of_table, my_position, player_plaques, no_players_in_pot)
+
+        if met_vid_scenario:
+            return action, check_raise
 
         # FOLLOW ON FROM ABOVE: look at bot review 4, where the SPR of opponents are 1.5 or less.
         # Can get it in with a lot less equity wise. e.g. suited to almost the nuts on both boards
@@ -467,6 +513,7 @@ class AnalyseFlopDecision:
         else:
             print('someone bet, my hand is not strong enough to continue')
             logger.info('someone bet, my hand is not strong enough to continue')
+            print(f'player_plaques looks like {player_plaques}')
             return 'FOLD', False
 
     #     Reminder for CHECK-RAISING:
