@@ -141,21 +141,22 @@ class TestScenarios(TestFlopScenarios):
         assert action_on_flop == 'BET'
         assert not check_raise_hand_condition
 
-
-    # Late December 2024 - 'scenario3_flop_turn_top_two_with_ace_and_nut_flush_draw_nut_wrap_ob'
+    # Late December 2024 - 'scenario4_monster_draw_plus_weak_draw_someone_bet_flop_SPR_4_above_call'
     def test_scenario4(self):
         """
-        I have top two pair with ace one board, and nut flush draw nut wrap AKQJ10 other board.
-        No matter 3 way or full ring, call a BET or BET myself.
+        I have nut wrap and nut flush draw on one board, and a weak draw on another.
+        I think it is worth a call on the flop if SPR >= 4, and it has just been bet only.
+
+        Can extend this to monster draw (nut flush + nut wrap) + anything rated on other board.
         """
-        guy_to_right_bet_size = 0
+        guy_to_right_bet_size = 10
         pot_size = 30
         my_position = 6
-        num_list = [13, 13, 12, 9, 8, 2]
-        suit_list = ['D', 'C', 'S', 'D', 'C', 'S']
+        num_list = [14, 13, 11, 10, 9, 3]
+        suit_list = ['C', 'H', 'C', 'D', 'C', 'D']
         big_blind = 2
 
-        flop1, flop2 = [[10,'H'], [7,'D'], [3,'D']], [[13,'D'], [5,'S'], [2,'S']]
+        flop1, flop2 = [[11,'H'], [8,'H'], [2,'D']], [[12,'C'], [8,'C'], [3,'S']]
         extra_information = {}
         no_players_to_act_ahead_of_me = 1
         my_SPR = 20
@@ -173,25 +174,26 @@ class TestScenarios(TestFlopScenarios):
                                                                        my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
                                                                        no_players_in_pot)
 
-        assert action_on_flop == 'BET'
+        assert action_on_flop == 'CALL'
         assert not check_raise_hand_condition
 
-    # Late December 2024 - 'scenario3_flop_turn_top_two_with_ace_and_nut_flush_draw_nut_wrap_ob'
     def test_scenario5(self):
         """
-        I have top two pair with ace one board, and nut flush draw nut wrap AKQJ10 other board.
-        No matter 3 way or full ring, call a BET or BET myself.
+        I have nut wrap and nut flush draw on one board, and a weak draw on another.
+        I think it is worth a call on the flop if SPR >= 4, and it has just been bet only.
+
+        Can extend this to monster draw (nut flush + nut wrap) + anything rated on other board.
         """
         guy_to_right_bet_size = 0
         pot_size = 30
         my_position = 6
-        num_list = [14, 14, 8, 7, 5, 2]
-        suit_list = ['C', 'S', 'S', 'H', 'C', 'C']
+        num_list = [14, 14, 12, 7, 6, 4]
+        suit_list = ['H', 'S', 'H', 'D', 'C', 'S']
         big_blind = 2
 
-        flop1, flop2 = [[14,'H'], [11,'D'], [9,'D']], [[14,'D'], [6,'S'], [5,'S']]
+        flop1, flop2 = [[14,'S'], [7,'S'], [5,'H']], [[10,'H'], [8,'S'], [6,'S']]
         extra_information = {}
-        no_players_to_act_ahead_of_me = 1
+        no_players_to_act_ahead_of_me = 2
         my_SPR = 20
         my_SPR_before_any_betting = 20
         has_it_been_three_bet = False
@@ -207,5 +209,5 @@ class TestScenarios(TestFlopScenarios):
                                                                        my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
                                                                        no_players_in_pot)
         breakpoint()
-        assert action_on_flop == 'BET'
+        assert action_on_flop == 'CALL'
         assert not check_raise_hand_condition

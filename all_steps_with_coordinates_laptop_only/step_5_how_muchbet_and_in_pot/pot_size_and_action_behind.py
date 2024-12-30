@@ -80,7 +80,18 @@ class PotSizeAndActionBehindMe:
 			# Determine if we need to add a decimal point
 			# I REMOVED LOGIC BELOW- COMPARE IT TO MY STACK, BECAUSE THAT'S THE ONLY STACK I WILL BE DETECTING!
 
-		return float(total_bet_amount_under_pot)
+		# misdetected '7.00' with '7A00\n' before
+		try:
+			total_bet_amount_under_pot =float(total_bet_amount_under_pot)
+			return total_bet_amount_under_pot
+		except:
+			digits_in_bet_amount = [dig for dig in total_bet_amount_under_pot if dig.isdigit()]
+			if digits_in_bet_amount.count('0') == 2:
+				for digit in digits_in_bet_amount:
+					if digit != '0':
+						return float(digit)
+
+			return float(10000)  # if I return an extremely high pot amount I will fold most likely unless I have a monster.
 
 
 # x = PotSizeAndActionBehindMe(1)

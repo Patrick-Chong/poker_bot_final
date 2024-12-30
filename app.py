@@ -629,6 +629,8 @@ while True:
             print(f'station info generation raised an exception here is the error: {err}')
             logging.error(f'station info generation raised an exception here is the error: {err}')
             click_fold_call_bet('FOLD', 10)  # Folding current hand to move to next hand
+            os.system("echo 'PLEASE RE-START THE BOT, AN ERROR HAS BEEN HIT, CHECK IF PUZZLE ON SCREEN!!'")
+            os.system("say 'PLEASE RE-START THE BOT, AN ERROR HAS BEEN HIT, CHECK IF PUZZLE ON SCREEN!!'")
             breakpoint()
 
         if ftr.determine_on_what_street() in ('pre_flop_play', 'on_flop'):  # on_flop in case it is bomb pot

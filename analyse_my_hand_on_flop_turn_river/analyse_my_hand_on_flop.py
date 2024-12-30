@@ -42,6 +42,7 @@ class AnalyseFlopDecision:
                                                   hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                                   AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                                   my_SPR):
+        breakpoint()
         # I have top set nothing complete on both flops
         if AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flopped_top_set_no_made_flush_straight_flop2:
             return 'BET', True
@@ -67,6 +68,10 @@ class AnalyseFlopDecision:
             else:
                 return 'CALL', False
 
+        # TOP SET WITH NUT FLUSH DRAW?? + anything rated on other board -> BET
+        # See scenario1_for_reference_only in Late December 2024 directory
+
+
         # top set + nothing completed on other board (I don't have anything rated on other board)
         # I am in position
         if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.nothing_completed_flop2) or \
@@ -83,6 +88,12 @@ class AnalyseFlopDecision:
         # I am last or second last to act and checked to me, BET.
         # After december play, it is almost better if something completes on other board and
         # players have checked foryou to be compared to if nothing was completed.
+
+        # Check/Folding
+        if guy_to_right_bet_size:
+            return 'FOLD', False
+        else:
+            return 'CALL', False
 
     def board_paired_on_flop(self, my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
                              my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
@@ -101,11 +112,11 @@ class AnalyseFlopDecision:
         if (AMHOF.flopped_trips_with_three_or_more_overcards_flop1 and hand_ratings_flop2_summary) or \
            (AMHOF.flopped_trips_with_three_or_more_overcards_flop2 and hand_ratings_flop1_summary):
             if not guy_to_right_bet_size:
-                return 'BET'
+                return 'BET', False
             else:
                 # Someone could have nut house so call and proceed with caution
                 # Even if three-bet I'd still call I have enough equity without something on other board too.
-                return 'CALL'
+                return 'CALL', False
 
         # possible non-nutted houses on flop: 1) underhouse, 2) trips, 3) nut house with overhouse avail
         # N.B. reminder: only 'one' house is possible on the flop, no such thing as second or third nut house.
@@ -299,7 +310,8 @@ class AnalyseFlopDecision:
 
     def check_vid_scenario(self, AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                my_SPR, my_SPR_before_any_betting, extra_information, has_it_been_three_bet,
-                               SPR_of_table, my_position, player_plaques, no_players_in_pot):
+                               SPR_of_table, my_position, player_plaques, no_players_in_pot,
+                               hand_ratings_flop1_summary, hand_ratings_flop2_summary):
         """This function will cover the flop scenarios from the videos I've recorded playing.
         More description of these hands in test_flop.py"""
         # Scenario1; top two with ace on both boards; both boards one-toned
@@ -327,6 +339,15 @@ class AnalyseFlopDecision:
                 (AMHOF.AKQJ10_wrap_with_flush_redraw_flop2 and AMHOF.nut_flush_draw_flop2 and AMHOF.flopped_top_two_pair_on_flop1):
 
             if not guy_to_right_bet_size:
+                return True, 'BET', False
+            else:
+                if not has_it_been_three_bet:
+                    return True, 'CALL', False
+
+        # Scenario4; scenario4_monster_draw_plus_weak_draw_someone_bet_flop_SPR_4_above_call
+        if (hand_ratings_flop1_summary.get('monster_draw') and any(hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary)) or \
+                (hand_ratings_flop2_summary.get('monster_draw') and any(hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop1_summary)):
+            if not guy_to_right_bet_size and no_players_to_act_ahead_of_me == 0:
                 return True, 'BET', False
             else:
                 if not has_it_been_three_bet:
@@ -364,7 +385,8 @@ class AnalyseFlopDecision:
         # Check vid scenario
         met_vid_scenario, action, check_raise = self.check_vid_scenario(AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                                                         my_SPR, my_SPR_before_any_betting, extra_information, has_it_been_three_bet,
-                                                                        SPR_of_table, my_position, player_plaques, no_players_in_pot)
+                                                                        SPR_of_table, my_position, player_plaques, no_players_in_pot,
+                                                                        hand_ratings_flop1_summary, hand_ratings_flop2_summary)
 
         if met_vid_scenario:
             return action, check_raise

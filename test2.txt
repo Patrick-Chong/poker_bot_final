@@ -1,491 +1,377 @@
-2024-12-27,19:20:05, my_position is: 5
-2024-12-27,19:20:05, num_list is: [11, 8, 7, 6, 4, 3]
-2024-12-27,19:20:05, suit_list is: ['H', 'S', 'D', 'S', 'D', 'D']
-2024-12-27,19:20:05, big_blind is: 0.2
-2024-12-27,19:20:06, Filling hand_rating on street on_flop
-2024-12-27,19:20:08, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-27,19:20:08, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-27,19:20:16, Running analysis on_flop to see what action to take
-2024-12-27,19:20:16, ###############BIG POT ALERT!!###################
-2024-12-27,19:20:16, pot size is: 14.4
-2024-12-27,19:20:32, FOLDING current hand
-2024-12-27,19:20:42, Bot detection hit!!
-NoneType: None
-2024-12-27,19:20:51, Bot detection hit!!
-NoneType: None
-2024-12-27,19:20:59, Bot detection hit!!
-NoneType: None
-2024-12-27,19:21:07, Bot detection hit!!
-NoneType: None
-2024-12-27,19:21:15, Bot detection hit!!
-NoneType: None
-2024-12-27,19:21:24, Bot detection hit!!
-NoneType: None
-2024-12-27,19:21:32, Bot detection hit!!
-NoneType: None
-2024-12-27,19:21:40, Bot detection hit!!
-NoneType: None
-2024-12-27,19:21:49, Bot detection hit!!
-NoneType: None
-2024-12-27,19:21:57, Bot detection hit!!
-NoneType: None
-2024-12-27,19:22:06, Bot detection hit!!
-NoneType: None
-2024-12-27,19:22:14, Bot detection hit!!
-NoneType: None
-2024-12-27,19:22:22, Bot detection hit!!
-NoneType: None
-2024-12-27,19:22:37, Bot detection hit!!
-NoneType: None
-2024-12-27,19:22:45, Bot detection hit!!
-NoneType: None
-2024-12-27,19:22:53, Bot detection hit!!
-NoneType: None
-2024-12-27,19:23:02, Bot detection hit!!
-NoneType: None
-2024-12-27,19:23:10, Bot detection hit!!
-NoneType: None
-2024-12-27,19:23:25, Bot detection hit!!
-NoneType: None
-2024-12-27,19:24:02, my_position is: 2
-2024-12-27,19:24:02, num_list is: [14, 13, 11, 9, 7, 5]
-2024-12-27,19:24:02, suit_list is: ['C', 'D', 'S', 'S', 'S', 'S']
-2024-12-27,19:24:02, big_blind is: 0.2
-2024-12-27,19:24:03, Filling hand_rating on street on_flop
-2024-12-27,19:24:05, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-27,19:24:05, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-27,19:24:10, Running analysis on_flop to see what action to take
-2024-12-27,19:24:11, ###############BIG POT ALERT!!###################
-2024-12-27,19:24:11, pot size is: 12.6
-2024-12-27,19:24:17, everyone checked behind me, so I am checking
-2024-12-27,19:24:46, Running analysis on_flop to see what action to take
-2024-12-27,19:24:46, ###############BIG POT ALERT!!###################
-2024-12-27,19:24:46, pot size is: 12.6
-2024-12-27,19:24:52, someone bet, my hand is not strong enough to continue
-2024-12-27,19:25:01, FOLDING current hand
-2024-12-27,19:25:18, Bot detection hit!!
-NoneType: None
-2024-12-27,19:25:33, Bot detection hit!!
-NoneType: None
-2024-12-27,19:25:41, Bot detection hit!!
-NoneType: None
-2024-12-27,19:25:49, Bot detection hit!!
-NoneType: None
-2024-12-27,19:25:57, Bot detection hit!!
-NoneType: None
-2024-12-27,19:26:06, Bot detection hit!!
-NoneType: None
-2024-12-27,19:26:20, Bot detection hit!!
-NoneType: None
-2024-12-27,19:26:29, Bot detection hit!!
-NoneType: None
-2024-12-27,19:26:37, Bot detection hit!!
-NoneType: None
-2024-12-27,20:31:10, my_position is: 5
-2024-12-27,20:31:10, num_list is: [11, 10, 8, 6, 5, 4]
-2024-12-27,20:31:10, suit_list is: ['C', 'D', 'C', 'S', 'H', 'S']
-2024-12-27,20:31:10, big_blind is: 0.2
-2024-12-27,20:31:11, Filling hand_rating on street on_flop
-2024-12-27,20:31:13, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': True}
-2024-12-27,20:31:13, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-27,20:31:20, Running analysis on_flop to see what action to take
-2024-12-27,20:31:26, everyone checked behind me, so I am checking
-2024-12-27,20:31:30, Running analysis on_flop to see what action to take
-2024-12-27,20:31:36, everyone checked behind me, so I am checking
-2024-12-27,20:31:46, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
-2024-12-27,20:31:47, Filling hand_rating on street on_turn
-2024-12-27,20:31:49,  I hit the following on the TURN: turned_nut_straight_turn1
-2024-12-27,20:31:49,  I hit the following on the TURN: turned_top_pair_with_another_pair_turn1
-2024-12-27,20:31:49, hand_ratings_turn1_summary looks like: {'absolute_nuts': False, 'shared_nuts': True, 'strong_backup_hand': True, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
-2024-12-27,20:31:49, hand_ratings_turn2_summary looks like: {'absolute_nuts': False, 'shared_nuts': True, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
-2024-12-27,20:32:15, Running analysis on_turn to see what action to take
-2024-12-27,20:32:42, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': True, 'on_river': False, 'first_run': True}
-2024-12-27,20:32:42, Filling hand_rating on street on_river
-2024-12-27,20:32:45, river1 looks like: [(10, 'H'), (7, 'S'), [4, 'C'], (3, 'C'), [3, 'S']] and river2 looks like: [[14, 'D'], (12, 'H'), [9, 'C'], (8, 'S'), (4, 'D')]
-2024-12-27,20:32:45, hand_ratings_river1 looks like: {'non_shared_nuts': {'nut_flush': False, 'overhouse': False, 'quads': False, 'straight_flush': False, 'non_shared_house': False, 'top_set_nothing_completed': False}, 'shared_nuts': {'nut_straight': False, 'nut_house': False}, 'sth_strong_nothing_completed_on_river': {'any_set_nothing_complete': False, 'top_two_pair_nothing_complete': False}, 'sth_strong_completed_on_river': {'trips': False, 'some_house': False, 'some_flush_made_on_river': False, 'non_nut_straight_made_on_river_no_straights_avail_on_turn': False}}
-2024-12-27,20:32:45, hand_ratings_river2 looks like: {'non_shared_nuts': {'nut_flush': False, 'overhouse': False, 'quads': False, 'straight_flush': False, 'non_shared_house': False, 'top_set_nothing_completed': False}, 'shared_nuts': {'nut_house': False, 'nut_straight': True}, 'sth_strong_nothing_completed_on_river': {'any_set_nothing_complete': False, 'top_two_pair_nothing_complete': False}, 'sth_strong_completed_on_river': {'trips': False, 'some_house': False, 'some_flush_made_on_river': False, 'non_nut_straight_made_on_river_no_straights_avail_on_turn': False}}
-2024-12-27,20:32:49, Running analysis on_river to see what action to take
-2024-12-27,20:32:50, ###############BIG POT ALERT!!###################
-2024-12-27,20:32:50, pot size is: 10.8
-2024-12-27,20:33:03, previous_street_detected
-2024-12-27,20:33:03, ending current hand because: previous_street_detected
-2024-12-27,20:33:07, Bot detection hit!!
-NoneType: None
-2024-12-27,20:34:36, my_position is: 3
-2024-12-27,20:34:36, num_list is: [13, 11, 9, 8, 4, 3]
-2024-12-27,20:34:36, suit_list is: ['H', 'D', 'D', 'D', 'H', 'H']
-2024-12-27,20:34:36, big_blind is: 0.2
-2024-12-27,20:34:37, Filling hand_rating on street on_flop
-2024-12-27,20:34:39, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-27,20:34:39, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-27,20:35:02, previous_street_detected
-2024-12-27,20:35:02, end_of_current_hand_previous_street_detected_so_new_hand
-2024-12-27,20:35:02, latest_street is: 1, street_to_num_mapper[street_we_are_on] is: 0,street_to_num_mapper looks like: {'first_run': -1, 'pre_flop_play': 0, 'on_flop': 1, 'on_turn': 2, 'on_river': 3}, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
-2024-12-27,20:36:21, my_position is: 2
-2024-12-27,20:36:21, num_list is: [12, 12, 11, 8, 5, 4]
-2024-12-27,20:36:21, suit_list is: ['H', 'D', 'S', 'D', 'C', 'D']
-2024-12-27,20:36:21, big_blind is: 0.2
-2024-12-27,20:36:22, Filling hand_rating on street on_flop
-2024-12-27,20:36:24, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-27,20:36:24, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': True, 'strong_draw': False}
-2024-12-27,20:36:26, Running analysis on_flop to see what action to take
-2024-12-27,20:36:26, ###############BIG POT ALERT!!###################
-2024-12-27,20:36:26, pot size is: 6.0
-2024-12-27,20:36:32, everyone checked behind me, so I am checking
-2024-12-27,20:36:51, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
-2024-12-27,20:36:52, Filling hand_rating on street on_turn
-2024-12-27,20:36:54, I did not hit anything on TURN
-2024-12-27,20:36:54, hand_ratings_turn1_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
-2024-12-27,20:36:54, hand_ratings_turn2_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
-2024-12-27,20:37:01, Running analysis on_turn to see what action to take
-2024-12-27,20:37:01, ###############BIG POT ALERT!!###################
-2024-12-27,20:37:01, pot size is: 6.0
-2024-12-27,20:37:46, Running analysis on_turn to see what action to take
-2024-12-27,20:37:47, ###############BIG POT ALERT!!###################
-2024-12-27,20:37:47, pot size is: 6.0
-2024-12-27,20:38:02, FOLDING current hand
-2024-12-27,20:40:39, ######## Misdetected a card pre_flop, folding hand #########
-2024-12-27,20:40:39, station info generation raised an exception here is the error: invalid literal for int() with base 10: '='
-2024-12-27,20:40:39, folding hand
-2024-12-27,20:47:12, ######## Misdetected a card pre_flop, folding hand #########
-2024-12-27,20:47:12, station info generation raised an exception here is the error: invalid literal for int() with base 10: 'N'
-2024-12-27,20:47:12, folding hand
-2024-12-27,20:47:21, ######## Misdetected a card pre_flop, folding hand #########
-2024-12-27,20:47:21, my_position is: 2
-2024-12-27,20:47:21, num_list is: []
-2024-12-27,20:47:21, suit_list is: ['S', 'S', 'S', 'S', 'S', 'S']
-2024-12-27,20:47:21, big_blind is: 0.2
-2024-12-27,21:09:06, ######## Misdetected a card pre_flop, folding hand #########
-2024-12-27,21:09:06, station info generation raised an exception here is the error: invalid literal for int() with base 10: 'N'
-2024-12-27,21:09:06, folding hand
-2024-12-27,22:11:27, my_position is: 5
-2024-12-27,22:11:27, num_list is: [12, 9, 7, 6, 6, 6]
-2024-12-27,22:11:27, suit_list is: ['S', 'D', 'S', 'S', 'H', 'D']
-2024-12-27,22:11:27, big_blind is: 0.2
-2024-12-27,22:11:28, Filling hand_rating on street on_flop
-2024-12-27,22:11:30, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-27,22:11:30, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-27,22:11:42, Running analysis on_flop to see what action to take
-2024-12-27,22:11:42, ###############BIG POT ALERT!!###################
-2024-12-27,22:11:42, pot size is: 4.8
-2024-12-27,22:11:48, someone bet, my hand is not strong enough to continue
-2024-12-27,22:11:57, FOLDING current hand
-2024-12-27,22:12:44, my_position is: 4
-2024-12-27,22:12:44, num_list is: [14, 14, 13, 11, 4, 2]
-2024-12-27,22:12:44, suit_list is: ['S', 'H', 'D', 'S', 'D', 'H']
-2024-12-27,22:12:44, big_blind is: 0.2
-2024-12-27,22:12:45, Filling hand_rating on street on_flop
-2024-12-27,22:12:47, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': True, 'made_nuts_but_vulnerable': True, 'made_hand_but_pot_dominated': True, 'monster_draw': False, 'weak_draw': True, 'strong_draw': True}
-2024-12-27,22:12:47, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': True, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-27,22:12:57, Running analysis on_flop to see what action to take
-2024-12-27,22:12:57, ###############BIG POT ALERT!!###################
-2024-12-27,22:12:57, pot size is: 4.8
-2024-12-27,22:15:15, my_position is: 2
-2024-12-27,22:15:15, num_list is: [14, 14, 13, 8, 4, 2]
-2024-12-27,22:15:15, suit_list is: ['H', 'C', 'D', 'H', 'H', 'H']
-2024-12-27,22:15:15, big_blind is: 0.2
-2024-12-27,22:15:16, Filling hand_rating on street on_flop
-2024-12-27,22:15:18, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-27,22:15:18, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-27,22:15:20, Running analysis on_flop to see what action to take
-2024-12-27,22:15:20, ###############BIG POT ALERT!!###################
-2024-12-27,22:15:20, pot size is: 5.4
-2024-12-27,22:15:35, FOLDING current hand
-2024-12-27,22:15:57, ######## Misdetected a card pre_flop, folding hand #########
-2024-12-27,22:15:57, station info generation raised an exception here is the error: invalid literal for int() with base 10: 'a'
-2024-12-27,22:15:57, folding hand
-2024-12-27,22:17:27, my_position is: 6
-2024-12-27,22:17:27, num_list is: [14, 13, 10, 9, 6, 3]
-2024-12-27,22:17:27, suit_list is: ['D', 'S', 'C', 'D', 'H', 'S']
-2024-12-27,22:17:27, big_blind is: 0.2
-2024-12-27,22:17:28, Filling hand_rating on street on_flop
-2024-12-27,22:17:30, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-27,22:17:30, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-27,22:17:51, Running analysis on_flop to see what action to take
-2024-12-27,22:17:51, ###############BIG POT ALERT!!###################
-2024-12-27,22:17:51, pot size is: 3.6
-2024-12-27,22:17:57, someone bet, my hand is not strong enough to continue
-2024-12-27,22:18:07, FOLDING current hand
-2024-12-27,22:19:15, my_position is: 5
-2024-12-27,22:19:15, num_list is: [14, 14, 13, 12, 8, 5]
-2024-12-27,22:19:15, suit_list is: ['H', 'D', 'S', 'D', 'C', 'H']
-2024-12-27,22:19:15, big_blind is: 0.2
-2024-12-27,22:19:15, Filling hand_rating on street on_flop
-2024-12-27,22:19:17, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-27,22:19:17, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-27,22:19:39, Running analysis on_flop to see what action to take
-2024-12-27,22:19:55, FOLDING current hand
-2024-12-27,22:20:14, my_position is: 4
-2024-12-27,22:20:14, num_list is: [14, 13, 13, 6, 3, 2]
-2024-12-27,22:20:14, suit_list is: ['H', 'S', 'H', 'S', 'D', 'H']
-2024-12-27,22:20:14, big_blind is: 0.2
-2024-12-27,22:20:15, Filling hand_rating on street on_flop
-2024-12-27,22:20:17, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-27,22:20:17, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-27,22:20:38, Running analysis on_flop to see what action to take
-2024-12-27,22:20:53, FOLDING current hand
-2024-12-27,22:21:34, my_position is: 3
-2024-12-27,22:21:34, num_list is: [14, 14, 12, 9, 9, 6]
-2024-12-27,22:21:34, suit_list is: ['H', 'D', 'S', 'S', 'H', 'H']
-2024-12-27,22:21:34, big_blind is: 0.2
-2024-12-27,22:21:35, Filling hand_rating on street on_flop
-2024-12-27,22:21:37, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-27,22:21:37, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-27,22:21:55, my_position is: 3
-2024-12-27,22:21:55, num_list is: [14, 14, 12, 9, 9, 6]
-2024-12-27,22:21:55, suit_list is: ['H', 'D', 'S', 'S', 'H', 'H']
-2024-12-27,22:21:55, big_blind is: 0.2
-2024-12-27,22:21:56, Filling hand_rating on street on_flop
-2024-12-27,22:21:58, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-27,22:21:58, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-27,22:22:03, Running analysis on_flop to see what action to take
-2024-12-27,22:22:19, FOLDING current hand
-2024-12-27,22:22:31, my_position is: 2
-2024-12-27,22:22:31, num_list is: [14, 12, 9, 6, 5, 4]
-2024-12-27,22:22:31, suit_list is: ['S', 'S', 'H', 'D', 'H', 'H']
-2024-12-27,22:22:31, big_blind is: 0.2
-2024-12-27,22:22:32, Filling hand_rating on street on_flop
-2024-12-27,22:22:34, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-27,22:22:34, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-27,22:22:36, Running analysis on_flop to see what action to take
-2024-12-27,22:22:51, FOLDING current hand
-2024-12-27,22:23:27, my_position is: 1
-2024-12-27,22:23:27, num_list is: [13, 10, 9, 8, 6, 5]
-2024-12-27,22:23:27, suit_list is: ['S', 'S', 'S', 'H', 'S', 'D']
-2024-12-27,22:23:27, big_blind is: 0.2
-2024-12-27,22:23:28, Filling hand_rating on street on_flop
-2024-12-27,22:23:29, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-27,22:23:29, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-27,22:23:31, Running analysis on_flop to see what action to take
-2024-12-27,22:23:32, ###############BIG POT ALERT!!###################
-2024-12-27,22:23:32, pot size is: 4.5
-2024-12-27,22:23:38, someone bet, my hand is not strong enough to continue
-2024-12-27,22:23:47, FOLDING current hand
-2024-12-27,22:24:34, my_position is: 6
-2024-12-27,22:24:34, num_list is: [11, 10, 9, 8, 7, 5]
-2024-12-27,22:24:34, suit_list is: ['D', 'S', 'H', 'S', 'D', 'S']
-2024-12-27,22:24:34, big_blind is: 0.2
-2024-12-27,22:24:35, Filling hand_rating on street on_flop
-2024-12-27,22:24:37, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-27,22:24:37, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': True, 'strong_draw': False}
-2024-12-27,22:24:51, Running analysis on_flop to see what action to take
-2024-12-27,22:24:57, everyone checked behind me, so I am checking
-2024-12-27,22:25:00, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
-2024-12-27,22:25:01, Filling hand_rating on street on_turn
-2024-12-27,22:26:31, my_position is: 4
-2024-12-27,22:26:31, num_list is: [14, 12, 12, 11, 9, 8]
-2024-12-27,22:26:31, suit_list is: ['C', 'H', 'C', 'H', 'D', 'D']
-2024-12-27,22:26:31, big_blind is: 0.2
-2024-12-27,22:26:32, Filling hand_rating on street on_flop
-2024-12-27,22:26:33, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': True}
-2024-12-27,22:26:33, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': True, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-27,22:26:42, Running analysis on_flop to see what action to take
-2024-12-27,22:26:42, ###############BIG POT ALERT!!###################
-2024-12-27,22:26:42, pot size is: 5.0
-2024-12-27,22:27:48, my_position is: 3
-2024-12-27,22:27:48, num_list is: [14, 10, 9, 6, 6, 3]
-2024-12-27,22:27:48, suit_list is: ['C', 'S', 'H', 'S', 'H', 'H']
-2024-12-27,22:27:48, big_blind is: 0.2
-2024-12-27,22:27:49, Filling hand_rating on street on_flop
-2024-12-27,22:27:51, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-27,22:27:51, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-27,22:28:08, Running analysis on_flop to see what action to take
-2024-12-27,22:28:14, everyone checked behind me, so I am checking
-2024-12-27,22:28:46, Running analysis on_flop to see what action to take
-2024-12-27,22:28:52, someone bet, my hand is not strong enough to continue
-2024-12-27,22:29:02, FOLDING current hand
-2024-12-27,22:29:28, my_position is: 2
-2024-12-27,22:29:28, num_list is: [14, 13, 9, 8, 8, 3]
-2024-12-27,22:29:28, suit_list is: ['H', 'C', 'D', 'S', 'C', 'C']
-2024-12-27,22:29:28, big_blind is: 0.2
-2024-12-27,22:29:29, Filling hand_rating on street on_flop
-2024-12-27,22:29:30, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-27,22:29:30, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-27,22:29:32, Running analysis on_flop to see what action to take
-2024-12-27,22:29:39, someone bet, my hand is not strong enough to continue
-2024-12-27,22:29:48, FOLDING current hand
-2024-12-28,15:32:41, my_position is: 2
-2024-12-28,15:32:41, num_list is: [13, 12, 7, 2, 2, 2]
-2024-12-28,15:32:41, suit_list is: ['D', 'D', 'D', 'S', 'H', 'C']
-2024-12-28,15:32:41, big_blind is: 0.2
-2024-12-28,15:32:42, Filling hand_rating on street pre_flop_play
-2024-12-28,15:32:42, 5k strat nor extra hand qualified will check fold this pre_flop hand
-2024-12-28,15:33:07, Running analysis pre_flop to see what action to take
-2024-12-28,15:33:09, my hand did not meet 5k strat or extra_hands strat pre_flop, so folding
-2024-12-28,15:33:18, FOLDING current hand
-2024-12-28,15:33:21, ######## Misdetected a card pre_flop, folding hand #########
-2024-12-28,15:33:21, my_position is: 2
-2024-12-28,15:33:21, num_list is: [2]
-2024-12-28,15:33:21, suit_list is: ['S', 'S', 'S', 'S', 'S', 'S']
-2024-12-28,15:33:21, big_blind is: 0.2
-2024-12-28,15:33:22, Filling hand_rating on street pre_flop_play
-2024-12-28,15:33:24, Hit an Exception in code, see test2.txt for more details
+2024-12-29,10:18:46, my_position is: 6
+2024-12-29,10:18:46, num_list is: [14, 12, 10, 9, 7, 2]
+2024-12-29,10:18:46, suit_list is: ['D', 'S', 'C', 'C', 'D', 'S']
+2024-12-29,10:18:46, big_blind is: 0.2
+2024-12-29,10:18:47, Filling hand_rating on street on_flop
+2024-12-29,10:18:48, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': True, 'strong_draw': False}
+2024-12-29,10:18:48, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-29,10:19:21, Running analysis on_flop to see what action to take
+2024-12-29,10:19:21, ###############BIG POT ALERT!!###################
+2024-12-29,10:19:21, pot size is: 6.0
+2024-12-29,10:19:39, FOLDING current hand
+2024-12-29,10:20:38, my_position is: 5
+2024-12-29,10:20:38, num_list is: [11, 10, 9, 9, 8, 2]
+2024-12-29,10:20:38, suit_list is: ['D', 'S', 'C', 'D', 'S', 'D']
+2024-12-29,10:20:38, big_blind is: 0.2
+2024-12-29,10:20:39, Filling hand_rating on street on_flop
+2024-12-29,10:20:41, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': True, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-29,10:20:41, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-29,10:20:58, Running analysis on_flop to see what action to take
+2024-12-29,10:20:59, ###############BIG POT ALERT!!###################
+2024-12-29,10:20:59, pot size is: 3.6
+2024-12-29,10:21:05, someone bet, my hand is not strong enough to continue
+2024-12-29,10:21:16, FOLDING current hand
+2024-12-29,10:21:40, my_position is: 4
+2024-12-29,10:21:40, num_list is: [12, 10, 8, 6, 5, 5]
+2024-12-29,10:21:40, suit_list is: ['D', 'C', 'C', 'S', 'H', 'C']
+2024-12-29,10:21:40, big_blind is: 0.2
+2024-12-29,10:21:41, Filling hand_rating on street on_flop
+2024-12-29,10:21:43, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-29,10:21:43, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-29,10:21:46, Running analysis on_flop to see what action to take
+2024-12-29,10:21:46, ###############BIG POT ALERT!!###################
+2024-12-29,10:21:46, pot size is: 4.0
+2024-12-29,10:22:04, FOLDING current hand
+2024-12-29,10:22:30, my_position is: 3
+2024-12-29,10:22:30, num_list is: [9, 8, 7, 6, 4, 4]
+2024-12-29,10:22:30, suit_list is: ['C', 'D', 'H', 'C', 'S', 'C']
+2024-12-29,10:22:30, big_blind is: 0.2
+2024-12-29,10:22:31, Filling hand_rating on street on_flop
+2024-12-29,10:22:33, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-29,10:22:33, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-29,10:22:35, Running analysis on_flop to see what action to take
+2024-12-29,10:22:35, ###############BIG POT ALERT!!###################
+2024-12-29,10:22:35, pot size is: 5.0
+2024-12-29,10:22:41, someone bet, my hand is not strong enough to continue
+2024-12-29,10:22:52, FOLDING current hand
+2024-12-29,10:23:25, my_position is: 1
+2024-12-29,10:23:25, num_list is: [14, 12, 10, 9, 4, 2]
+2024-12-29,10:23:25, suit_list is: ['H', 'D', 'S', 'C', 'C', 'S']
+2024-12-29,10:23:25, big_blind is: 0.2
+2024-12-29,10:23:26, Filling hand_rating on street on_flop
+2024-12-29,10:23:28, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-29,10:23:28, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-29,10:23:30, Running analysis on_flop to see what action to take
+2024-12-29,10:24:11, Running analysis on_flop to see what action to take
+2024-12-29,10:24:16, Hit an Exception in code, see test2.txt for more details
 Traceback (most recent call last):
-  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 636, in <module>
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 637, in <module>
     return_sth_to_help_unit_testing = run_new_hand(num_list=num_list,
-  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 588, in run_new_hand
-    AMHOF, AMHOT, AMHOR) = fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information, AMHOF, AMHOT, AMHOR,
-  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 395, in fill_my_hand_rating_on_flop_turn_river
-    SWPTPFH = ShouldWePlayThisPreFlopHand(my_position, num_list, suit_list)
-  File "/Users/patrickchong/Desktop/poker_bot_final/analyse_my_hand_on_flop_turn_river/analyse_my_hand_pre_flop.py", line 22, in __init__
-    PreFlopHandCombinations.__init__(self, my_position, num_list, suit_list)
-  File "/Users/patrickchong/Desktop/poker_bot_final/analyse_my_hand_on_flop_turn_river/fill_my_hand_pre_flop.py", line 40, in __init__
-    self.single_suited_ace_f = self.single_suited_ace()
-  File "/Users/patrickchong/Desktop/poker_bot_final/analyse_my_hand_on_flop_turn_river/fill_my_hand_pre_flop.py", line 141, in single_suited_ace
-    if self.num_list[1] == 14:
-IndexError: list index out of range
-2024-12-28,15:34:15, my_position is: 1
-2024-12-28,15:34:15, num_list is: [11, 11, 6, 4, 3, 2]
-2024-12-28,15:34:15, suit_list is: ['H', 'D', 'S', 'D', 'D', 'H']
-2024-12-28,15:34:15, big_blind is: 0.2
-2024-12-28,15:34:16, Filling hand_rating on street pre_flop_play
-2024-12-28,15:34:16, 5k strat nor extra hand qualified will check fold this pre_flop hand
-2024-12-28,15:34:31, Running analysis pre_flop to see what action to take
-2024-12-28,15:34:33, Hit an Exception in code, see test2.txt for more details
-Traceback (most recent call last):
-  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 636, in <module>
-    return_sth_to_help_unit_testing = run_new_hand(num_list=num_list,
-  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 564, in run_new_hand
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 565, in run_new_hand
     action, extra_information, end_hand_reason = analyse_current_street(streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
-  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 485, in analyse_current_street
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 486, in analyse_current_street
     action, extra_information = go_to_the_right_street(action, street_we_are_on, extra_information,
-  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 202, in go_to_the_right_street
-    action, extra_information = run_this_on_pre_flop_app_dot_py(my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, street_we_are_on)
-  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 236, in run_this_on_pre_flop_app_dot_py
-    pot_size = PSABM.total_bet_amount_under_pot()
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 207, in go_to_the_right_street
+    action, extra_information = run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 262, in run_this_on_the_flop_app_dot_py
+    total_pot_including_bets = PSABM.total_bet_amount_under_pot()
   File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_laptop_only/step_5_how_muchbet_and_in_pot/pot_size_and_action_behind.py", line 83, in total_bet_amount_under_pot
     return float(total_bet_amount_under_pot)
-ValueError: could not convert string to float: '7/0)\n'
-2024-12-28,15:34:36, my_position is: 1
-2024-12-28,15:34:36, num_list is: [11, 11, 6, 4, 3, 2]
-2024-12-28,15:34:36, suit_list is: ['H', 'D', 'S', 'D', 'D', 'H']
-2024-12-28,15:34:36, big_blind is: 0.2
-2024-12-28,15:34:37, Filling hand_rating on street pre_flop_play
-2024-12-28,15:34:37, 5k strat nor extra hand qualified will check fold this pre_flop hand
-2024-12-28,15:36:22, ######## Misdetected a card pre_flop, folding hand #########
-2024-12-28,15:36:22, station info generation raised an exception here is the error: invalid literal for int() with base 10: 'a'
-2024-12-28,15:38:42, my_position is: 5
-2024-12-28,15:38:42, num_list is: [13, 13, 12, 8, 6, 2]
-2024-12-28,15:38:42, suit_list is: ['S', 'C', 'C', 'D', 'H', 'C']
-2024-12-28,15:38:42, big_blind is: 0.2
-2024-12-28,15:38:43, Filling hand_rating on street on_flop
-2024-12-28,15:38:45, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-28,15:38:45, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-28,15:38:51, Running analysis on_flop to see what action to take
-2024-12-28,15:38:57, someone bet, my hand is not strong enough to continue
-2024-12-28,15:39:07, FOLDING current hand
-2024-12-28,15:39:52, my_position is: 4
-2024-12-28,15:39:52, num_list is: [11, 11, 10, 9, 7, 4]
-2024-12-28,15:39:52, suit_list is: ['H', 'D', 'C', 'D', 'D', 'C']
-2024-12-28,15:39:52, big_blind is: 0.2
-2024-12-28,15:39:53, Filling hand_rating on street on_flop
-2024-12-28,15:39:55, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-28,15:39:55, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': True, 'monster_draw': False, 'weak_draw': True, 'strong_draw': False}
-2024-12-28,15:39:57, Running analysis on_flop to see what action to take
-2024-12-28,15:40:04, everyone checked behind me, so I am checking
-2024-12-28,15:40:07, Running analysis on_flop to see what action to take
-2024-12-28,15:40:13, everyone checked behind me, so I am checking
-2024-12-28,15:40:32, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
-2024-12-28,15:40:32, Filling hand_rating on street on_turn
-2024-12-28,15:40:35, I did not hit anything on TURN
-2024-12-28,15:40:35, hand_ratings_turn1_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
-2024-12-28,15:40:35, hand_ratings_turn2_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': True, 'stronger_draw': False, 'weaker_draw': False}
-2024-12-28,15:40:49, Running analysis on_turn to see what action to take
-2024-12-28,15:41:03, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': True, 'on_river': False, 'first_run': True}
-2024-12-28,15:41:03, previous_street_detected
-2024-12-28,15:41:03, end_of_current_hand_previous_street_detected_so_new_hand
-2024-12-28,15:41:03, latest_street is: 2, street_to_num_mapper[street_we_are_on] is: 0,street_to_num_mapper looks like: {'first_run': -1, 'pre_flop_play': 0, 'on_flop': 1, 'on_turn': 2, 'on_river': 3}, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': True, 'on_river': False, 'first_run': True}
-2024-12-28,15:41:19, my_position is: 4
-2024-12-28,15:41:19, num_list is: [11, 11, 10, 9, 7, 4]
-2024-12-28,15:41:19, suit_list is: ['H', 'D', 'C', 'D', 'D', 'C']
-2024-12-28,15:41:19, big_blind is: 0.2
-2024-12-28,15:41:39, my_position is: 4
-2024-12-28,15:41:39, num_list is: [11, 11, 10, 9, 7, 4]
-2024-12-28,15:41:39, suit_list is: ['H', 'D', 'C', 'D', 'D', 'C']
-2024-12-28,15:41:39, big_blind is: 0.2
-2024-12-28,15:42:16, my_position is: 2
-2024-12-28,15:42:16, num_list is: [13, 8, 7, 6, 4, 2]
-2024-12-28,15:42:16, suit_list is: ['D', 'D', 'S', 'C', 'D', 'H']
-2024-12-28,15:42:16, big_blind is: 0.2
-2024-12-28,15:42:17, Filling hand_rating on street on_flop
-2024-12-28,15:42:18, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': True, 'strong_draw': False}
-2024-12-28,15:42:18, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-28,15:42:20, Running analysis on_flop to see what action to take
-2024-12-28,15:42:27, everyone checked behind me, so I am checking
-2024-12-28,15:42:30, Running analysis on_flop to see what action to take
-2024-12-28,15:42:36, everyone checked behind me, so I am checking
-2024-12-28,15:43:59, my_position is: 1
-2024-12-28,15:43:59, num_list is: [12, 8, 8, 7, 5, 2]
-2024-12-28,15:43:59, suit_list is: ['S', 'S', 'H', 'S', 'S', 'S']
-2024-12-28,15:43:59, big_blind is: 0.2
-2024-12-28,15:44:00, Filling hand_rating on street on_flop
-2024-12-28,15:44:02, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-28,15:44:02, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-28,15:44:03, Running analysis on_flop to see what action to take
-2024-12-28,15:44:10, everyone checked behind me, so I am checking
-2024-12-28,15:44:19, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
-2024-12-28,15:44:20, Filling hand_rating on street on_turn
-2024-12-28,15:44:23, I did not hit anything on TURN
-2024-12-28,15:44:23, hand_ratings_turn1_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
-2024-12-28,15:44:23, hand_ratings_turn2_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
-2024-12-28,15:44:24, Running analysis on_turn to see what action to take
-2024-12-28,15:44:34, Running analysis on_turn to see what action to take
-2024-12-28,15:44:42, Hit an Exception in code, see test2.txt for more details
+ValueError: could not convert string to float: '7A00)\n'
+2024-12-29,10:24:18, my_position is: 1
+2024-12-29,10:24:18, num_list is: [14, 12, 10, 9, 4, 2]
+2024-12-29,10:24:18, suit_list is: ['H', 'D', 'S', 'C', 'C', 'S']
+2024-12-29,10:24:18, big_blind is: 0.2
+2024-12-29,10:24:19, Filling hand_rating on street on_flop
+2024-12-29,10:24:21, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-29,10:24:21, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-29,10:26:49, my_position is: 5
+2024-12-29,10:26:49, num_list is: [14, 13, 10, 10, 9, 6]
+2024-12-29,10:26:49, suit_list is: ['H', 'S', 'H', 'D', 'D', 'H']
+2024-12-29,10:26:49, big_blind is: 0.2
+2024-12-29,10:26:50, Filling hand_rating on street on_flop
+2024-12-29,10:26:52, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-29,10:26:52, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-29,10:27:14, Running analysis on_flop to see what action to take
+2024-12-29,10:27:14, ###############BIG POT ALERT!!###################
+2024-12-29,10:27:14, pot size is: 9.6
+2024-12-29,10:27:20, everyone checked behind me, so I am checking
+2024-12-29,10:27:27, Filling hand_rating on street on_turn
+2024-12-29,10:27:29,  I hit the following on the TURN: turned_top_pair_with_another_pair_turn1
+2024-12-29,10:27:29, I hit the following on the TURN: turned_some_set_with_something_completed_turn1
+2024-12-29,10:27:29, hand_ratings_turn1_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': True, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': True}
+2024-12-29,10:27:29, hand_ratings_turn2_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
+2024-12-29,10:27:55, Running analysis on_turn to see what action to take
+2024-12-29,10:27:55, ###############BIG POT ALERT!!###################
+2024-12-29,10:27:55, pot size is: 9.6
+2024-12-29,10:28:23, Running analysis on_turn to see what action to take
+2024-12-29,10:28:23, ###############BIG POT ALERT!!###################
+2024-12-29,10:28:23, pot size is: 9.6
+2024-12-29,10:28:40, FOLDING current hand
+2024-12-29,10:28:57, my_position is: 4
+2024-12-29,10:28:57, num_list is: [14, 13, 13, 11, 7, 4]
+2024-12-29,10:28:57, suit_list is: ['H', 'S', 'H', 'H', 'C', 'H']
+2024-12-29,10:28:57, big_blind is: 0.2
+2024-12-29,10:28:58, Filling hand_rating on street on_flop
+2024-12-29,10:29:00, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-29,10:29:00, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-29,10:29:05, Running analysis on_flop to see what action to take
+2024-12-29,10:29:05, ###############BIG POT ALERT!!###################
+2024-12-29,10:29:05, pot size is: 8.4
+2024-12-29,10:29:23, FOLDING current hand
+2024-12-29,10:30:03, my_position is: 3
+2024-12-29,10:30:03, num_list is: [8, 8, 7, 4, 2, 2]
+2024-12-29,10:30:03, suit_list is: ['C', 'D', 'H', 'C', 'C', 'D']
+2024-12-29,10:30:03, big_blind is: 0.2
+2024-12-29,10:30:04, Filling hand_rating on street on_flop
+2024-12-29,10:30:06, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-29,10:30:06, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-29,10:30:09, Running analysis on_flop to see what action to take
+2024-12-29,10:30:09, ###############BIG POT ALERT!!###################
+2024-12-29,10:30:09, pot size is: 9.6
+2024-12-29,10:30:15, everyone checked behind me, so I am checking
+2024-12-29,10:30:32, Running analysis on_flop to see what action to take
+2024-12-29,10:30:32, ###############BIG POT ALERT!!###################
+2024-12-29,10:30:32, pot size is: 9.6
+2024-12-29,10:30:38, someone bet, my hand is not strong enough to continue
+2024-12-29,10:30:49, FOLDING current hand
+2024-12-29,10:31:18, my_position is: 2
+2024-12-29,10:31:18, num_list is: [14, 13, 8, 8, 3, 2]
+2024-12-29,10:31:18, suit_list is: ['S', 'C', 'S', 'H', 'S', 'S']
+2024-12-29,10:31:18, big_blind is: 0.2
+2024-12-29,10:31:19, Filling hand_rating on street on_flop
+2024-12-29,10:31:20, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-29,10:31:20, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': True, 'monster_draw': False, 'weak_draw': True, 'strong_draw': True}
+2024-12-29,10:31:22, Running analysis on_flop to see what action to take
+2024-12-29,10:31:23, ###############BIG POT ALERT!!###################
+2024-12-29,10:31:23, pot size is: 6.0
+2024-12-29,10:31:28, everyone checked behind me, so I am checking
+2024-12-29,10:31:44, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2024-12-29,10:31:44, Filling hand_rating on street on_turn
+2024-12-29,10:31:47, I did not hit anything on TURN
+2024-12-29,10:31:47, hand_ratings_turn1_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
+2024-12-29,10:31:47, hand_ratings_turn2_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': True, 'made_hand_but_pot_dominated': False, 'stronger_draw': True, 'weaker_draw': False}
+2024-12-29,10:31:48, Running analysis on_turn to see what action to take
+2024-12-29,10:31:49, ###############BIG POT ALERT!!###################
+2024-12-29,10:31:49, pot size is: 6.0
+2024-12-29,10:32:29, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': True, 'on_river': False, 'first_run': True}
+2024-12-29,10:32:30, Filling hand_rating on street on_river
+2024-12-29,10:32:32, river1 looks like: [(14, 'D'), (11, 'H'), [11, 'D'], [9, 'D'], (7, 'S')] and river2 looks like: [(14, 'H'), (13, 'S'), [8, 'C'], (4, 'S'), [3, 'D']]
+2024-12-29,10:32:32, hand_ratings_river1 looks like: {'non_shared_nuts': {'nut_flush': False, 'overhouse': False, 'quads': False, 'straight_flush': False, 'non_shared_house': False, 'top_set_nothing_completed': False}, 'shared_nuts': {'nut_straight': False, 'nut_house': False}, 'sth_strong_nothing_completed_on_river': {'any_set_nothing_complete': False, 'top_two_pair_nothing_complete': False}, 'sth_strong_completed_on_river': {'trips': False, 'some_house': False, 'some_flush_made_on_river': False, 'non_nut_straight_made_on_river_no_straights_avail_on_turn': False}}
+2024-12-29,10:32:32, hand_ratings_river2 looks like: {'non_shared_nuts': {'nut_flush': False, 'overhouse': False, 'quads': False, 'straight_flush': False, 'non_shared_house': False, 'top_set_nothing_completed': False}, 'shared_nuts': {'nut_house': False, 'nut_straight': False}, 'sth_strong_nothing_completed_on_river': {'any_set_nothing_complete': False, 'top_two_pair_nothing_complete': False}, 'sth_strong_completed_on_river': {'trips': False, 'some_house': False, 'some_flush_made_on_river': False, 'non_nut_straight_made_on_river_no_straights_avail_on_turn': False}}
+2024-12-29,10:32:37, Running analysis on_river to see what action to take
+2024-12-29,10:32:38, ###############BIG POT ALERT!!###################
+2024-12-29,10:32:38, pot size is: 6.0
+2024-12-29,10:32:55, FOLDING current hand
+2024-12-29,10:33:09, my_position is: 1
+2024-12-29,10:33:09, num_list is: [8, 7, 7, 6, 3, 2]
+2024-12-29,10:33:09, suit_list is: ['D', 'C', 'D', 'H', 'S', 'S']
+2024-12-29,10:33:09, big_blind is: 0.2
+2024-12-29,10:33:10, Filling hand_rating on street on_flop
+2024-12-29,10:33:12, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': True, 'strong_draw': False}
+2024-12-29,10:33:12, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-29,10:33:13, Running analysis on_flop to see what action to take
+2024-12-29,10:33:14, ###############BIG POT ALERT!!###################
+2024-12-29,10:33:14, pot size is: 9.6
+2024-12-29,10:33:20, everyone checked behind me, so I am checking
+2024-12-29,10:33:50, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2024-12-29,10:33:51, Filling hand_rating on street on_turn
+2024-12-29,10:33:53, I did not hit anything on TURN
+2024-12-29,10:33:53, hand_ratings_turn1_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
+2024-12-29,10:33:53, hand_ratings_turn2_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': True, 'stronger_draw': False, 'weaker_draw': False}
+2024-12-29,10:33:55, Running analysis on_turn to see what action to take
+2024-12-29,10:33:55, ###############BIG POT ALERT!!###################
+2024-12-29,10:33:55, pot size is: 9.6
+2024-12-29,10:34:27, Running analysis on_turn to see what action to take
+2024-12-29,10:34:28, ###############BIG POT ALERT!!###################
+2024-12-29,10:34:28, pot size is: 9.6
+2024-12-29,10:34:45, FOLDING current hand
+2024-12-29,10:35:04, my_position is: 6
+2024-12-29,10:35:04, num_list is: [13, 12, 11, 6, 6, 3]
+2024-12-29,10:35:04, suit_list is: ['D', 'C', 'C', 'S', 'C', 'D']
+2024-12-29,10:35:04, big_blind is: 0.2
+2024-12-29,10:35:05, Filling hand_rating on street on_flop
+2024-12-29,10:35:07, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-29,10:35:07, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': True, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-29,10:35:45, Running analysis on_flop to see what action to take
+2024-12-29,10:35:46, ###############BIG POT ALERT!!###################
+2024-12-29,10:35:46, pot size is: 4.8
+2024-12-29,10:35:51, everyone checked behind me, so I am checking
+2024-12-29,10:35:55, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2024-12-29,10:35:55, Filling hand_rating on street on_turn
+2024-12-29,10:35:57, I did not hit anything on TURN
+2024-12-29,10:35:57, hand_ratings_turn1_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
+2024-12-29,10:35:57, hand_ratings_turn2_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': True}
+2024-12-29,10:36:20, Running analysis on_turn to see what action to take
+2024-12-29,10:36:21, ###############BIG POT ALERT!!###################
+2024-12-29,10:36:21, pot size is: 4.8
+2024-12-29,10:36:38, FOLDING current hand
+2024-12-29,10:37:16, my_position is: 5
+2024-12-29,10:37:16, num_list is: [14, 14, 10, 7, 3, 3]
+2024-12-29,10:37:16, suit_list is: ['C', 'D', 'C', 'D', 'H', 'D']
+2024-12-29,10:37:16, big_blind is: 0.2
+2024-12-29,10:37:17, Filling hand_rating on street on_flop
+2024-12-29,10:37:19, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': True, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-29,10:37:19, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': True, 'strong_draw': False}
+2024-12-29,10:37:30, Running analysis on_flop to see what action to take
+2024-12-29,10:37:31, ###############BIG POT ALERT!!###################
+2024-12-29,10:37:31, pot size is: 4.2
+2024-12-29,10:37:40, Hit an Exception in code, see test2.txt for more details
 Traceback (most recent call last):
-  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 636, in <module>
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 637, in <module>
     return_sth_to_help_unit_testing = run_new_hand(num_list=num_list,
-  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 564, in run_new_hand
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 565, in run_new_hand
     action, extra_information, end_hand_reason = analyse_current_street(streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
-  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 485, in analyse_current_street
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 486, in analyse_current_street
     action, extra_information = go_to_the_right_street(action, street_we_are_on, extra_information,
-  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 217, in go_to_the_right_street
-    action, extra_information = run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
-  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 329, in run_this_on_the_turn_app_dot_py
-    click_fold_call_bet(action_on_turn, my_SPR_before_any_betting, check_raise_conditions_met=check_raise_conditions,
-  File "/Users/patrickchong/Desktop/poker_bot_final/CLICKING.py", line 65, in click_fold_call_bet
-    pyautogui.write('9')
-  File "/Users/patrickchong/miniconda3/envs/plo/lib/python3.10/site-packages/pyautogui/__init__.py", line 597, in wrapper
-    failSafeCheck()
-  File "/Users/patrickchong/miniconda3/envs/plo/lib/python3.10/site-packages/pyautogui/__init__.py", line 1722, in failSafeCheck
-    raise FailSafeException(
-pyautogui.FailSafeException: PyAutoGUI fail-safe triggered from mouse moving to a corner of the screen. To disable this fail-safe, set pyautogui.FAILSAFE to False. DISABLING FAIL-SAFE IS NOT RECOMMENDED.
-2024-12-28,15:45:02, my_position is: 6
-2024-12-28,15:45:02, num_list is: [14, 10, 7, 5, 3, 3]
-2024-12-28,15:45:02, suit_list is: ['S', 'S', 'C', 'C', 'H', 'D']
-2024-12-28,15:45:02, big_blind is: 0.2
-2024-12-28,15:45:03, Filling hand_rating on street on_flop
-2024-12-28,15:45:05, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-28,15:45:05, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': True, 'strong_draw': False}
-2024-12-28,15:45:09, Running analysis on_flop to see what action to take
-2024-12-28,15:45:27, FOLDING current hand
-2024-12-28,15:46:27, my_position is: 4
-2024-12-28,15:46:27, num_list is: [14, 12, 8, 8, 6, 6]
-2024-12-28,15:46:27, suit_list is: ['C', 'H', 'S', 'H', 'S', 'D']
-2024-12-28,15:46:27, big_blind is: 0.2
-2024-12-28,15:46:28, Filling hand_rating on street on_flop
-2024-12-28,15:46:30, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-28,15:46:30, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-28,15:46:34, Running analysis on_flop to see what action to take
-2024-12-28,15:46:52, FOLDING current hand
-2024-12-28,15:46:57, my_position is: 2
-2024-12-28,15:46:57, num_list is: [12, 11, 7, 6, 5, 2]
-2024-12-28,15:46:57, suit_list is: ['D', 'H', 'S', 'D', 'C', 'S']
-2024-12-28,15:46:57, big_blind is: 0.2
-2024-12-28,15:46:58, Filling hand_rating on street on_flop
-2024-12-28,15:47:00, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-28,15:47:00, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-28,15:47:07, Running analysis on_flop to see what action to take
-2024-12-28,15:47:13, everyone checked behind me, so I am checking
-2024-12-28,15:47:35, Running analysis on_flop to see what action to take
-2024-12-28,15:47:41, someone bet, my hand is not strong enough to continue
-2024-12-28,15:47:53, FOLDING current hand
-2024-12-28,15:48:20, my_position is: 1
-2024-12-28,15:48:20, num_list is: [14, 14, 8, 7, 5, 3]
-2024-12-28,15:48:20, suit_list is: ['S', 'H', 'H', 'C', 'D', 'C']
-2024-12-28,15:48:20, big_blind is: 0.2
-2024-12-28,15:48:21, Filling hand_rating on street on_flop
-2024-12-28,15:48:23, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-28,15:48:23, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
-2024-12-28,15:48:25, Running analysis on_flop to see what action to take
-2024-12-28,15:48:38, previous_street_detected
-2024-12-28,15:48:38, ending current hand because: previous_street_detected
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 207, in go_to_the_right_street
+    action, extra_information = run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 278, in run_this_on_the_flop_app_dot_py
+    action_on_flop, check_raise_hand_condition = AFD.analyse_action_on_flop(my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
+ValueError: too many values to unpack (expected 2)
+2024-12-29,10:37:43, my_position is: 5
+2024-12-29,10:37:43, num_list is: [14, 14, 10, 7, 3, 3]
+2024-12-29,10:37:43, suit_list is: ['C', 'D', 'C', 'D', 'H', 'D']
+2024-12-29,10:37:43, big_blind is: 0.2
+2024-12-29,10:39:13, my_position is: 4
+2024-12-29,10:39:13, num_list is: [14, 14, 7, 6, 5, 3]
+2024-12-29,10:39:13, suit_list is: ['H', 'D', 'S', 'H', 'D', 'H']
+2024-12-29,10:39:13, big_blind is: 0.2
+2024-12-29,10:39:14, Filling hand_rating on street on_flop
+2024-12-29,10:39:16, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': True, 'strong_draw': False}
+2024-12-29,10:39:16, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-29,10:39:27, Running analysis on_flop to see what action to take
+2024-12-29,10:39:27, ###############BIG POT ALERT!!###################
+2024-12-29,10:39:27, pot size is: 9.6
+2024-12-29,10:39:33, someone bet, my hand is not strong enough to continue
+2024-12-29,10:39:45, FOLDING current hand
+2024-12-29,10:40:13, my_position is: 3
+2024-12-29,10:40:13, num_list is: [14, 10, 9, 8, 4, 3]
+2024-12-29,10:40:13, suit_list is: ['S', 'C', 'H', 'C', 'H', 'D']
+2024-12-29,10:40:13, big_blind is: 0.2
+2024-12-29,10:40:14, Filling hand_rating on street on_flop
+2024-12-29,10:40:16, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': True, 'strong_draw': False}
+2024-12-29,10:40:16, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-29,10:40:32, Running analysis on_flop to see what action to take
+2024-12-29,10:40:33, ###############BIG POT ALERT!!###################
+2024-12-29,10:40:33, pot size is: 4.8
+2024-12-29,10:40:39, someone bet, my hand is not strong enough to continue
+2024-12-29,10:40:50, FOLDING current hand
+2024-12-29,10:41:37, my_position is: 2
+2024-12-29,10:41:37, num_list is: [12, 11, 10, 9, 8, 4]
+2024-12-29,10:41:37, suit_list is: ['C', 'D', 'H', 'S', 'C', 'C']
+2024-12-29,10:41:37, big_blind is: 0.2
+2024-12-29,10:41:38, Filling hand_rating on street on_flop
+2024-12-29,10:41:40, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-29,10:41:40, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-29,10:41:42, Running analysis on_flop to see what action to take
+2024-12-29,10:41:42, ###############BIG POT ALERT!!###################
+2024-12-29,10:41:42, pot size is: 6.0
+2024-12-29,10:42:28, my_position is: 2
+2024-12-29,10:42:28, num_list is: [12, 11, 10, 9, 8, 4]
+2024-12-29,10:42:28, suit_list is: ['C', 'D', 'H', 'S', 'C', 'C']
+2024-12-29,10:42:28, big_blind is: 0.2
+2024-12-29,10:43:27, my_position is: 1
+2024-12-29,10:43:27, num_list is: [13, 10, 9, 7, 3, 2]
+2024-12-29,10:43:27, suit_list is: ['D', 'C', 'H', 'D', 'C', 'C']
+2024-12-29,10:43:27, big_blind is: 0.2
+2024-12-29,10:43:28, Filling hand_rating on street on_flop
+2024-12-29,10:43:36, my_position is: 1
+2024-12-29,10:43:36, num_list is: [13, 10, 9, 7, 3, 2]
+2024-12-29,10:43:36, suit_list is: ['D', 'C', 'H', 'D', 'C', 'C']
+2024-12-29,10:43:36, big_blind is: 0.2
+2024-12-29,10:43:37, Filling hand_rating on street on_flop
+2024-12-29,10:43:50, my_position is: 1
+2024-12-29,10:43:50, num_list is: [13, 10, 9, 7, 3, 2]
+2024-12-29,10:43:50, suit_list is: ['D', 'C', 'H', 'D', 'C', 'C']
+2024-12-29,10:43:50, big_blind is: 0.2
+2024-12-29,10:43:51, Filling hand_rating on street on_flop
+2024-12-29,10:44:00, my_position is: 1
+2024-12-29,10:44:00, num_list is: [13, 10, 9, 7, 3, 2]
+2024-12-29,10:44:00, suit_list is: ['D', 'C', 'H', 'D', 'C', 'C']
+2024-12-29,10:44:00, big_blind is: 0.2
+2024-12-29,10:44:07, my_position is: 1
+2024-12-29,10:44:07, num_list is: [13, 10, 9, 7, 3, 2]
+2024-12-29,10:44:07, suit_list is: ['D', 'C', 'H', 'D', 'C', 'C']
+2024-12-29,10:44:07, big_blind is: 0.2
+2024-12-29,10:45:29, my_position is: 6
+2024-12-29,10:45:29, num_list is: [14, 7, 6, 5, 3, 2]
+2024-12-29,10:45:29, suit_list is: ['H', 'S', 'S', 'S', 'S', 'H']
+2024-12-29,10:45:29, big_blind is: 0.2
+2024-12-29,10:45:30, Filling hand_rating on street on_flop
+2024-12-29,10:45:32, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': True, 'strong_draw': False}
+2024-12-29,10:45:32, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-29,10:45:42, Running analysis on_flop to see what action to take
+2024-12-29,10:45:48, someone bet, my hand is not strong enough to continue
+2024-12-29,10:46:00, FOLDING current hand
+2024-12-29,10:47:22, my_position is: 5
+2024-12-29,10:47:22, num_list is: [13, 13, 12, 9, 8, 5]
+2024-12-29,10:47:22, suit_list is: ['S', 'H', 'H', 'D', 'S', 'H']
+2024-12-29,10:47:22, big_blind is: 0.2
+2024-12-29,10:47:23, Filling hand_rating on street on_flop
+2024-12-29,10:47:25, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-29,10:47:25, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-29,10:47:30, Running analysis on_flop to see what action to take
+2024-12-29,10:47:30, ###############BIG POT ALERT!!###################
+2024-12-29,10:47:30, pot size is: 9.6
+2024-12-29,10:48:04, Running analysis on_flop to see what action to take
+2024-12-29,10:48:04, ###############BIG POT ALERT!!###################
+2024-12-29,10:48:04, pot size is: 9.6
+2024-12-29,10:48:21, FOLDING current hand
+2024-12-29,10:48:24, my_position is: 4
+2024-12-29,10:48:24, num_list is: [12, 12, 12, 11, 5, 2]
+2024-12-29,10:48:24, suit_list is: ['H', 'C', 'D', 'S', 'D', 'H']
+2024-12-29,10:48:24, big_blind is: 0.2
+2024-12-29,10:48:25, Filling hand_rating on street on_flop
+2024-12-29,10:48:27, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-29,10:48:27, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': True, 'strong_draw': False}
+2024-12-29,10:48:46, Filling hand_rating on street on_turn
+2024-12-29,10:48:49, I did not hit anything on TURN
+2024-12-29,10:48:49, hand_ratings_turn1_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
+2024-12-29,10:48:49, hand_ratings_turn2_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
+2024-12-29,10:49:08, Running analysis on_turn to see what action to take
+2024-12-29,10:49:08, ###############BIG POT ALERT!!###################
+2024-12-29,10:49:08, pot size is: 7.2
+2024-12-29,10:49:25, FOLDING current hand
+2024-12-29,10:50:08, my_position is: 3
+2024-12-29,10:50:08, num_list is: [14, 13, 11, 3, 2, 2]
+2024-12-29,10:50:08, suit_list is: ['D', 'C', 'H', 'H', 'H', 'D']
+2024-12-29,10:50:08, big_blind is: 0.2
+2024-12-29,10:50:09, Filling hand_rating on street on_flop
+2024-12-29,10:50:10, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-29,10:50:10, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-29,10:50:12, Running analysis on_flop to see what action to take
+2024-12-29,10:50:13, ###############BIG POT ALERT!!###################
+2024-12-29,10:50:13, pot size is: 10.8
+2024-12-29,10:50:18, everyone checked behind me, so I am checking
+2024-12-29,20:34:27, my_position is: 5
+2024-12-29,20:34:27, num_list is: [14, 13, 12, 7, 6, 2]
+2024-12-29,20:34:27, suit_list is: ['C', 'C', 'C', 'H', 'D', 'D']
+2024-12-29,20:34:27, big_blind is: 0.2
+2024-12-29,20:34:28, Filling hand_rating on street pre_flop_play
+2024-12-29,20:34:46, Running analysis pre_flop to see what action to take
+2024-12-29,20:34:48, my hand met the extra_hands to play pre_flop
+2024-12-29,20:35:16, Filling hand_rating on street on_flop
+2024-12-29,20:35:17, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-29,20:35:17, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-29,20:35:22, Running analysis on_flop to see what action to take
+2024-12-29,20:35:22, ###############BIG POT ALERT!!###################
+2024-12-29,20:35:22, pot size is: 8.4
+2024-12-29,20:35:40, Filling hand_rating on street on_turn
+2024-12-29,20:35:42,  I hit the following on the TURN: turned_top_pair_with_another_pair_turn1
+2024-12-29,20:35:42, hand_ratings_turn1_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': True, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
+2024-12-29,20:35:42, hand_ratings_turn2_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
+2024-12-29,20:35:45, previous_street_detected
+2024-12-29,20:35:45, end_of_current_hand_previous_street_detected_so_new_hand
+2024-12-29,20:35:45, latest_street is: 2, street_to_num_mapper[street_we_are_on] is: 0,street_to_num_mapper looks like: {'first_run': -1, 'pre_flop_play': 0, 'on_flop': 1, 'on_turn': 2, 'on_river': 3}, streets_completed looks like: {'pre_flop_play': True, 'on_flop': True, 'on_turn': True, 'on_river': False, 'first_run': True}
+2024-12-29,21:00:49, my_position is: 6
+2024-12-29,21:00:49, num_list is: [10, 6, 5, 5, 4, 3]
+2024-12-29,21:00:49, suit_list is: ['C', 'S', 'C', 'D', 'S', 'C']
+2024-12-29,21:00:49, big_blind is: 0.2
+2024-12-29,21:00:50, Filling hand_rating on street pre_flop_play
+2024-12-29,21:00:50, 5k strat nor extra hand qualified will check fold this pre_flop hand
+2024-12-29,21:00:55, Running analysis pre_flop to see what action to take
+2024-12-29,21:00:57, my hand did not meet 5k strat or extra_hands strat pre_flop, so folding
+2024-12-29,21:06:14, my_position is: 6
+2024-12-29,21:06:14, num_list is: [14, 12, 9, 9, 7, 5]
+2024-12-29,21:06:14, suit_list is: ['C', 'D', 'S', 'C', 'C', 'S']
+2024-12-29,21:06:14, big_blind is: 0.2
+2024-12-29,21:06:15, Filling hand_rating on street pre_flop_play
+2024-12-29,21:06:15, 5k strat nor extra hand qualified will check fold this pre_flop hand
+2024-12-29,21:06:20, Running analysis pre_flop to see what action to take
+2024-12-29,21:06:22, my hand did not meet 5k strat or extra_hands strat pre_flop, so folding
+2024-12-29,21:06:39, Next street detected, streets_completed looks like: {'pre_flop_play': True, 'on_flop': False, 'on_turn': False, 'on_river': False, 'first_run': True}
+2024-12-29,21:06:39, Filling hand_rating on street on_flop
+2024-12-29,21:06:41, hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': True, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': True, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-29,21:06:41, hand_ratings_flop2_summary looks like: {'made_hand_wont_change': False, 'made_hand_unlikely_to_change': False, 'made_nuts_but_vulnerable': False, 'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False, 'strong_draw': False}
+2024-12-29,21:07:12, Running analysis on_flop to see what action to take
