@@ -26,7 +26,7 @@ class FlopTurnRiver:
 		# crop_flop_turn_river = [(340, 1, 400, 300)]  # river
 		for pos, crop_coord in enumerate(crop_flop_turn_river):
 			cropped_image = image_of_flop_turn_river_cards.crop(crop_coord)
-			cropped_image.show()
+			# cropped_image.show()
 			if FlopTurnRiver.check_card(cropped_image):
 				if pos == 0:
 					return 'on_river'
