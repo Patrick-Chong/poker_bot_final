@@ -45,6 +45,10 @@ class PotSizeAndActionBehindMe:
 			new_im = im.resize((109, 45))
 			# new_im.show()
 			pot_size = pytesseract.image_to_string(new_im, config='--psm 6')
+			if '.' not in pot_size:
+				final_pot_size = [char for char in pot_size if char.isdigit()]
+				final_pot_size = ''.join(final_pot_size)
+				return float(final_pot_size)
 			final_pot_size = ''
 			for char in pot_size:
 				if char.isdigit() or char == '.':
@@ -56,11 +60,13 @@ class PotSizeAndActionBehindMe:
 					logger.info('###############BIG POT ALERT!!###################')
 					print(f'pot size is: {final_pot_size}')
 					logger.info(f'pot size is: {final_pot_size}')
-
 				return final_pot_size
 			except:
 				print('HITTING A BREAKPOINT!! something went wrong with pot size string to float conversion; check if youre running pre flop there is no pot!')
-				pot_size.show()
+				print(f'pot size with error looks like {pot_size}')
+				logger.info(f'pot size with error looks like {pot_size}')
+				print(f'final_pot_size with error looks like {final_pot_size}')
+				logger.info(f'final_pot_size with error looks like {final_pot_size}')
 				breakpoint()
 
 	def total_bet_amount_under_pot(self):

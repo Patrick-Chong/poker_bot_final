@@ -69,11 +69,11 @@ def click_fold_call_bet(action, my_SPR_before_any_betting,
     elif action == 'BET':
         pyautogui.moveTo(610, 775)
         pyautogui.write('9')
-        time.sleep(2)
+        time.sleep(1.3)
         pyautogui.moveTo(480, 775)  # move to the POT button
-        time.sleep(1.6)
+        time.sleep(1.2)
         pyautogui.moveTo(610, 775)
-        time.sleep(1.6)
+        time.sleep(1.2)
         pyautogui.write('9')
 
     else:
