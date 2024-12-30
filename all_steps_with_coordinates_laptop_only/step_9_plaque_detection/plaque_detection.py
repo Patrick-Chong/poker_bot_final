@@ -133,4 +133,5 @@ def get_plaques(my_position):
 # Note that when running this script in isolation the below will set every stack that cannot be detected (i.e. an empty seat) it will set it to
 # the value of an existing stack that is in the hand.
 # player_plaques = get_plaques(6)
-# print(detect_colour_of_my_button(player_plaques))
+# # print(detect_colour_of_my_button(player_plaques))
+# print(player_plaques)

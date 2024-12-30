@@ -264,6 +264,8 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     player_plaques = get_plaques(my_position)  # dictionary of player position to their color of plaque
     guy_to_right_bet_size = pot_size if any(colour == 'orange' for colour in player_plaques.values()) else 0
+    if guy_to_right_bet_size:
+        print(f'someone has bet on flop and player_plaques looks like: {player_plaques}')
     has_it_been_three_bet = True if sum(colour in ('orange', 'pink') for colour in player_plaques.values()) >= 2 else False
     am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques, my_position=my_position)
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
@@ -278,7 +280,8 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
                                                                             hand_ratings_board1_summary, hand_ratings_board2_summary,
                                                                             AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                                                             my_SPR, my_SPR_before_any_betting, extra_information,
-                                                                            has_it_been_three_bet, SPR_of_table, my_position)
+                                                                            has_it_been_three_bet, SPR_of_table, my_position, player_plaques,
+                                                                            no_players_in_pot)
     # Consider check-raise condition
     check_raise_conditions_met = are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
                                                                 pot_size, my_SPR, stack_tracker, guy_to_right_bet_size,
@@ -626,6 +629,8 @@ while True:
             print(f'station info generation raised an exception here is the error: {err}')
             logging.error(f'station info generation raised an exception here is the error: {err}')
             click_fold_call_bet('FOLD', 10)  # Folding current hand to move to next hand
+            os.system("echo 'PLEASE RE-START THE BOT, AN ERROR HAS BEEN HIT, CHECK IF PUZZLE ON SCREEN!!'")
+            os.system("say 'PLEASE RE-START THE BOT, AN ERROR HAS BEEN HIT, CHECK IF PUZZLE ON SCREEN!!'")
             breakpoint()
 
         if ftr.determine_on_what_street() in ('pre_flop_play', 'on_flop'):  # on_flop in case it is bomb pot
@@ -643,8 +648,8 @@ while True:
                 # p2.join()
 
             except Exception as err:
-                os.system("echo 'BEER TIME!'")
-                os.system("say 'BEER TIME!'")
+                os.system("echo 'PLEASE RE-START THE BOT, AN ERROR HAS BEEN HIT!!'")
+                os.system("say 'PLEASE RE-START THE BOT, AN ERROR HAS BEEN HIT!!'")
                 logging.exception('Hit an Exception in code, see test2.txt for more details')
                 print(f'Exception in code hit, it looks like: {err}')
         else:
