@@ -42,7 +42,7 @@ class AnalyseFlopDecision:
                                                   hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                                   AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                                   my_SPR):
-        breakpoint()
+        # breakpoint()
         # I have top set nothing complete on both flops
         if AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flopped_top_set_no_made_flush_straight_flop2:
             return 'BET', True
@@ -67,10 +67,6 @@ class AnalyseFlopDecision:
                 return 'BET', False
             else:
                 return 'CALL', False
-
-        # TOP SET WITH NUT FLUSH DRAW?? + anything rated on other board -> BET
-        # See scenario1_for_reference_only in Late December 2024 directory
-
 
         # top set + nothing completed on other board (I don't have anything rated on other board)
         # I am in position
@@ -352,6 +348,22 @@ class AnalyseFlopDecision:
             else:
                 if not has_it_been_three_bet:
                     return True, 'CALL', False
+
+        # scenario1_for_reference_only TOP SET WITH NUT FLUSH DRAW (str8 not completed) + anything rated on other board -> BET
+        # (not exactly top set in the vid, but middle set and I have top pair - not sure if I should rate this as top set)
+        if (AMHOF.flopped_what_set_flop1 == 'top' and AMHOF.flopped_nut_flush_draw_flop1 and not AMHOF.is_straight_completed_on_flop1 and \
+            any([hand_ratings_flop2_summary.get(rated) for rated in hand_ratings_flop2_summary])) or \
+                (AMHOF.flopped_what_set_flop2 == 'top' and AMHOF.flopped_nut_flush_draw_flop2 and not AMHOF.is_straight_completed_on_flop2 and \
+                    any([hand_ratings_flop1_summary.get(rated) for rated in hand_ratings_flop1_summary])):
+            return True, 'BET', True
+
+        # scenario6_nut_straight_closed_and_nut_wrap_plus_flush_draw_ob
+        # my bot already bets, but does not check raise - but in the vid I check raised and won everything hu.
+        if (AMHOF.flopped_nut_straight_flop1 and AMHOF.open_or_closed_straight_flop1=='C' and \
+            AMHOF.flopped_any_flush_draw_flop2 and AMHOF.flopped_nut_wrap_on_any_flop2) or \
+           (AMHOF.flopped_nut_straight_flop2 and AMHOF.open_or_closed_straight_flop2 == 'C' and \
+             AMHOF.flopped_any_flush_draw_flop1 and AMHOF.flopped_nut_wrap_on_any_flop1):
+            return True, 'BET', True
 
         return False, 'vid_scenario_not_met', None
 
