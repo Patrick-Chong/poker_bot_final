@@ -554,6 +554,8 @@ class FlopHelper:
                     pass
 
             # Two gap between top two cards and gap of at least 2 between second and third card
+            # (Note the gap with the third card is important otherwise a straight could already be on the flop!)
+            # OR hitting one of the straight draws could complete a bigger straight, which we don't want.
             # e.g. 10 7 5
             if flop_nums[0] - flop_nums[1] == 3 and flop_nums[1] - flop_nums[2] >= 2:
                 if flop_nums[0] == 14:
@@ -561,6 +563,11 @@ class FlopHelper:
                     pass
                 else:
                     two_card_straight_combis_on_flop.append([flop_nums[0] - 1, flop_nums[0] - 2])  # 9 8
+
+            # Two gap between second and third card
+            # e.g. Q 6 3
+            if flop_nums[1] - flop_nums[2] == 3 and flop_nums[0] - flop_nums[1] >= 2:
+                two_card_straight_combis_on_flop.append([flop_nums[1] - 1, flop_nums[1] - 2])  # 5, 4
 
             # if no gap between second and third card and a gap of 4 between first two cards
             # e.g. 10 6 5 ; if 9 6 5 then made straight is on board

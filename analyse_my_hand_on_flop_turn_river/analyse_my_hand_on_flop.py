@@ -309,7 +309,7 @@ class AnalyseFlopDecision:
                                SPR_of_table, my_position, player_plaques, no_players_in_pot,
                                hand_ratings_flop1_summary, hand_ratings_flop2_summary):
         """This function will cover the flop scenarios from the videos I've recorded playing.
-        More description of these hands in test_flop.py"""
+        More description of these hands in test_videos_scenarios/test_flop.py"""
         # Scenario1; top two with ace on both boards; both boards one-toned
         if AMHOF.flopped_top_two_pair_on_flop1 and AMHOF.flopped_top_two_pair_on_flop2:
             if AMHOF.flop1_one_toned and AMHOF.flop2_one_toned:
@@ -365,7 +365,29 @@ class AnalyseFlopDecision:
              AMHOF.flopped_any_flush_draw_flop1 and AMHOF.flopped_nut_wrap_on_any_flop1):
             return True, 'BET', True
 
-        return False, 'vid_scenario_not_met', None
+        return False, 'no_vid_scenario_met', False
+
+    def bot_run_scenarios(self, AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
+                          my_SPR, my_SPR_before_any_betting, extra_information, has_it_been_three_bet,
+                          SPR_of_table, my_position, player_plaques, no_players_in_pot,
+                          hand_ratings_flop1_summary, hand_ratings_flop2_summary,
+                          pot_size, total_pot_including_bets):
+        """This function will cover the flop scenarios from the bot_runs I've recorded.
+           More description of these hands in test_bot_runs/test_flop.py"""
+
+        # Scenario1; Nut flush draw + other board not completed,
+        # SPR_before_bet >= 10, someone bet, and either multiple callers or players to act ahead; CALL the bet
+        if (AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.nothing_completed_flop2) or \
+            (AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.nothing_completed_flop1):
+            if guy_to_right_bet_size and not has_it_been_three_bet:
+                if (total_pot_including_bets > 2 * pot_size) or no_players_to_act_ahead_of_me >= 1:
+                    if my_SPR_before_any_betting >= 10:
+                        return True, 'CALL', False
+
+
+
+
+        return False, 'no_bot_run_scenario_met', None
 
 
     def analyse_action_on_flop(self, my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
@@ -373,7 +395,8 @@ class AnalyseFlopDecision:
                                hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                my_SPR, my_SPR_before_any_betting, extra_information, has_it_been_three_bet,
-                               SPR_of_table, my_position, player_plaques, no_players_in_pot):
+                               SPR_of_table, my_position, player_plaques, no_players_in_pot,
+                               pot_size, total_pot_including_bets):
         """
         Options here:
         - hand_ratings_flop1_made;
@@ -395,15 +418,29 @@ class AnalyseFlopDecision:
         # if it is heads up go in regardless - LEAVE THIS FOR NOW.
 
         # Check vid scenario
-        met_vid_scenario, action, check_raise = self.check_vid_scenario(AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
+        met_vid_scenario, vid_action, vid_check_raise = self.check_vid_scenario(AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                                                         my_SPR, my_SPR_before_any_betting, extra_information, has_it_been_three_bet,
                                                                         SPR_of_table, my_position, player_plaques, no_players_in_pot,
                                                                         hand_ratings_flop1_summary, hand_ratings_flop2_summary)
 
         if met_vid_scenario:
-            return action, check_raise
+            return vid_action, vid_check_raise
 
-        # FOLLOW ON FROM ABOVE: look at bot review 4, where the SPR of opponents are 1.5 or less.
+        # Bot_run scenarios
+        met_bot_run_scenario, br_action, br_check_raise = self.bot_run_scenarios(AMHOF, guy_to_right_bet_size,
+                                                                        no_players_to_act_ahead_of_me,
+                                                                        my_SPR, my_SPR_before_any_betting,
+                                                                        extra_information, has_it_been_three_bet,
+                                                                        SPR_of_table, my_position, player_plaques,
+                                                                        no_players_in_pot,
+                                                                        hand_ratings_flop1_summary,
+                                                                        hand_ratings_flop2_summary,
+                                                                        pot_size, total_pot_including_bets)
+        if met_bot_run_scenario:
+            return br_action, br_check_raise
+
+
+        # From bot review 4, where the SPR of opponents are 1.5 or less.
         # Can get it in with a lot less equity wise. e.g. suited to almost the nuts on both boards
         if all(SPR_of_table[opp] <= 2.5 for opp in SPR_of_table if opp != my_position):
             if (AMHOF.flopped_nut_flush_draw_flop1 or AMHOF.flopped_second_nut_flush_draw_flop1) and \

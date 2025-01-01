@@ -281,7 +281,7 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
                                                                             AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                                                             my_SPR, my_SPR_before_any_betting, extra_information,
                                                                             has_it_been_three_bet, SPR_of_table, my_position, player_plaques,
-                                                                            no_players_in_pot)
+                                                                            no_players_in_pot, pot_size, total_pot_including_bets)
     # Consider check-raise condition
     check_raise_conditions_met = are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
                                                                 pot_size, my_SPR, stack_tracker, guy_to_right_bet_size,
