@@ -351,7 +351,7 @@ class AnalyseTurnDecision:
         if hand_ratings_turn1_summary.get('absolute_nuts') or hand_ratings_turn2_summary.get('absolute_nuts'):
             return 'BET', True
 
-        # If I have a straight, i.e. shared nuts on either turns, run shared_nuts logic below these 'specuil cases'
+        # If I have a straight, i.e. shared nuts on either turns, run shared_nuts logic below these 'special cases'
         if not hand_ratings_turn1_summary.get('shared_nuts') and not hand_ratings_turn2_summary.get('shared_nuts'):
             # helper, if I hit anything in hand_ratings_board1 or hand_ratings_board2
             hit_anything_hand_ratings_turn1 = True if any([hand for hand in (hand_ratings_turn1_summary[level] for level in hand_ratings_turn1_summary)]) else False
@@ -623,6 +623,22 @@ class AnalyseTurnDecision:
 
         # I WAS AGGRESSOR ON FLOP OR NO AGGRESSOR
         if extra_information.get('i_bet_on_flop') or extra_information.get('checked_on_flop'):
+            # See test_bot_run2_turn.py / test_bot_run_scenario1
+            if (hand_ratings_turn1_summary.get('shared_nuts') and AMHOF.flopped_any_flush_flop2) or \
+                (hand_ratings_turn2_summary.get('shared_nuts') and AMHOF.flopped_any_flush_flop1):
+                if no_players_to_act_ahead_of_me <= 1:
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+                    else:
+                        if has_it_been_three_bet:
+                            return 'FOLD', False  # not sure about this one but you might be getting rolled if you call, so fold
+                        else:
+                            return 'CALL', False
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    if not has_it_been_three_bet:
+                        return 'CALL', False
 
             # shared nuts (nut straight) MADE ON TURN + strong made hand or strong draw
             # TO DO LATER: maybe split out the stronger_draw, as I would play more passively since not made hand

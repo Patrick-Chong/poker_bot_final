@@ -748,6 +748,11 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_any_flush_draw_flop1 = self.flopped_any_flush_draw_flop1 if not self.flopped_nut_flush_draw_flop1 else False
         self.flopped_any_flush_draw_flop2 = self.flopped_any_flush_draw_flop2 if not self.flopped_nut_flush_draw_flop2 else False
 
+        # Flopped any flush
+        self.flopped_any_flush_flop_generator = self.any_flush()
+        self.flopped_any_flush_flop1 = self.flopped_any_flush_flop_generator[0]
+        self.flopped_any_flush_flop2 = self.flopped_any_flush_flop_generator[1]
+
         self.any_two_pair_generator = self.any_two_pair()
         self.any_two_pair_flop1 = self.any_two_pair_generator[0]
         self.any_two_pair_flop2 = self.any_two_pair_generator[1]
@@ -1985,6 +1990,21 @@ class FillHandOnFlop(FlopHelper):
         if self.is_board_paired_on_flop2 or self.is_flush_completed_on_flop2:
             flush_draw_flop1 = False
         return flush_draw_flop1, flush_draw_flop2
+
+    def any_flush(self):
+        flopped_any_flush_flop1 = False
+        flopped_any_flush_flop2 = False
+        if self.nut_flush_suit_flop1:
+            flush_completed_suit_flop1 = self.nut_flush_suit_flop1
+            if self.suit_list.count(flush_completed_suit_flop1) >= 2:
+                flopped_any_flush_flop1 = True
+
+        if self.nut_flush_suit_flop2:
+            flush_completed_suit_flop2 = self.nut_flush_suit_flop2
+            if self.suit_list.count(flush_completed_suit_flop2) >= 2:
+                flopped_any_flush_flop2 = True
+
+        return flopped_any_flush_flop1, flopped_any_flush_flop2
 
     def any_two_pair(self):
         """Returns True if I have ANY two pair on the flop"""

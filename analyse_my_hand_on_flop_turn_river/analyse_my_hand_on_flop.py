@@ -309,7 +309,7 @@ class AnalyseFlopDecision:
                                SPR_of_table, my_position, player_plaques, no_players_in_pot,
                                hand_ratings_flop1_summary, hand_ratings_flop2_summary):
         """This function will cover the flop scenarios from the videos I've recorded playing.
-        More description of these hands in test_videos_scenarios/test_flop.py"""
+        More description of these hands in test_videos_scenarios/test_vid1_flop.py"""
         # Scenario1; top two with ace on both boards; both boards one-toned
         if AMHOF.flopped_top_two_pair_on_flop1 and AMHOF.flopped_top_two_pair_on_flop2:
             if AMHOF.flop1_one_toned and AMHOF.flop2_one_toned:
@@ -373,9 +373,9 @@ class AnalyseFlopDecision:
                           hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                           pot_size, total_pot_including_bets):
         """This function will cover the flop scenarios from the bot_runs I've recorded.
-           More description of these hands in test_bot_runs/test_flop.py"""
+           More description of these hands in test_bot_runs/test_vid1_flop.py"""
 
-        # Scenario1; Nut flush draw + other board not completed,
+        # bot_run1 (I think it's bot_run1) Scenario1; Nut flush draw + other board not completed,
         # SPR_before_bet >= 10, someone bet, and either multiple callers or players to act ahead; CALL the bet
         if (AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.nothing_completed_flop2) or \
             (AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.nothing_completed_flop1):
@@ -384,7 +384,14 @@ class AnalyseFlopDecision:
                     if my_SPR_before_any_betting >= 10:
                         return True, 'CALL', False
 
-
+        # bot_run2 scenario1_nut_house_with_nut_flush_draw_and_something_made_ob
+        if (AMHOF.nut_house_on_flop1 and AMHOF.flopped_nut_flush_draw_flop2 and any([AMHOF.flopped_what_set_flop2,
+                                                                                     AMHOF.any_two_pair_flop2,
+                                                                                     AMHOF.overpair_on_flop2])) or \
+            (AMHOF.nut_house_on_flop2 and AMHOF.flopped_nut_flush_draw_flop1 and any([AMHOF.flopped_what_set_flop1,
+                                                                                      AMHOF.any_two_pair_flop1,
+                                                                                      AMHOF.overpair_on_flop1])):
+            return True, 'BET', True
 
 
         return False, 'no_bot_run_scenario_met', None
