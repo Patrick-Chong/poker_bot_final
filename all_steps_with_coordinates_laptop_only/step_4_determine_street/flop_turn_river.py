@@ -19,6 +19,7 @@ class FlopTurnRiver:
 		# (LEFT, UPPER, RIGHT, LOWER)
 		image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/flop.png", region=(
 			730, 785, 470, 60))
+
 		# image.show()
 
 		image_of_flop_turn_river_cards = Image.open(f"{sys.path[0]}/photo_dump/flop.png")
@@ -72,5 +73,5 @@ class FlopTurnRiver:
 			return True
 
 
-# x = FlopTurnRiver()
-# print(x.determine_on_what_street())
+x = FlopTurnRiver()
+print(x.determine_on_what_street())
