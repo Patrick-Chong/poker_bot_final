@@ -196,7 +196,6 @@ def generate_num_list_from_my_hand():
 		elif num == ')':  # needs more testing
 			num_list[pos] = '5'
 
-
 	if not all(card in common_num_cards for card in num_list) or len(num_list) < 6:
 		print('######## Misdetected a card pre_flop, folding hand #########')
 		logging.error('######## Misdetected a card pre_flop, folding hand #########')

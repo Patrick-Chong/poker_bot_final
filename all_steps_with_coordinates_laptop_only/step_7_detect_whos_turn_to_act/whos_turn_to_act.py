@@ -40,23 +40,6 @@ class IsItMyTurnToAct:
 		since a big part of it will be black/grey as the timer runs down! And since we are using colour to
 		analyse it, it's best to scan the start of the bar which will stay yellow the longest.
 		"""
-		# Yellow strip just below my hand at top of screen
-		# my_strip = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/my_top_yellow_strip.png", region=(535, 203, 10, 10))
-		# # my_strip.show()
-		# import time
-		# counter = 0
-		# while True:
-		# 	time.sleep(2)
-		# 	my_strip = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/my_top_yellow_strip_{counter}.png", region=(535, 203, 10, 10))
-		# 	my_strip = Image.open(f"{sys.path[0]}/photo_dump/my_top_yellow_strip_{counter}.png", "r")
-		# 	if IsItMyTurnToAct.detect_yellow_strip(my_strip):
-		# 		# return True
-		# 		print('True')
-		# 		print(f'counter number {counter} is True')
-		# 		counter+=1
-		# 	else:
-		# 		# return False
-		# 		print('False')
 		my_strip = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/my_top_yellow_strip.png", region=(
 			535, 200, 10, 10))
 		my_strip = Image.open(f"{sys.path[0]}/photo_dump/my_top_yellow_strip.png", "r")

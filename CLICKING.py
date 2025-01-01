@@ -1,6 +1,9 @@
 import pyautogui
 import time
 import logging
+import sys
+import os
+from PIL import Image
 logging.basicConfig(filename='test2.txt',
                     filemode='a',
                     format='%(asctime)s, %(message)s',
@@ -11,6 +14,32 @@ logger = logging.getLogger('amhof')
 from poker_bot_final.all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river import FlopTurnRiver
 
 ftr = FlopTurnRiver()
+
+
+def bot_detection(top_left_image_path, top_right_image_path):
+    pixels_top_left = list(top_left_image_path.getdata())
+    pixels_top_right = list(top_right_image_path.getdata())
+    black_left_detection = 0
+    black_right_detection = 0
+
+    for pixel in pixels_top_left:
+        r, g, b, c = pixel
+        # black pixels will have first three numbers all very low (less than 10, but > 0)
+        if 0<r<10 and 0<g<10 and 0<b<10:
+            black_left_detection += 1
+
+    for pixel in pixels_top_right:
+        r, g, b, c = pixel
+        # black pixels will have first three numbers all very low (less than 10, but > 0)
+        if 0<r<10 and 0<g<10 and 0<b<10:
+            black_right_detection += 1
+
+    if black_left_detection >= 800 or black_right_detection >= 800 :
+        os.system("echo 'Bot detection has been hit, please solve the puzzle'")
+        os.system("say 'Bot detection has been hit, please solve the puzzle'")
+        logging.error(f'Bot detection has been hit flop_turn_river.py')
+        print(f'Bot detection has been hit flop_turn_river.py')
+        raise Exception('Bot detection has been hit in flop_turn_river.py')
 
 
 def click_fold_call_bet(action, my_SPR_before_any_betting,
@@ -59,6 +88,15 @@ def click_fold_call_bet(action, my_SPR_before_any_betting,
         pyautogui.moveTo(555, 560)  # coordinates are not right change it here
         time.sleep(1.3)
         pyautogui.write('9')
+        # check for bot detection - previously it ALWAYS popped up after I clicked fold
+        top_left = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/top_left_bot_detect.png", region=(
+            570, 280, 50, 50))
+        top_right = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/top_right_bot_detect.png", region=(
+            1200, 280, 50, 50))
+        top_left_image_path = Image.open(f"{sys.path[0]}/photo_dump/top_left_bot_detect.png")
+        top_right_image_path = Image.open(f"{sys.path[0]}/photo_dump/top_right_bot_detect.png")
+
+        bot_detection(top_left_image_path, top_right_image_path)
 
     elif action == 'CALL':
         pyautogui.moveTo(480, 775)
@@ -80,7 +118,8 @@ def click_fold_call_bet(action, my_SPR_before_any_betting,
         print(f'the action is {action}; BET, CALL or FOLD was not detected for some reason')
         breakpoint()
 
-# click_fold_call_bet('BET', 10)
-# print(pyautogui.position())
+# click_fold_call_bet('FOLD', 10)
 
+# helpers:
+# print(pyautogui.position())
 # pyautogui.moveTo(555, 560)
