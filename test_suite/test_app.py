@@ -2,9 +2,10 @@ import pytest, unittest, mock
 from mock import patch
 from poker_bot_final.app import (are_check_raise_conditions_met, go_to_the_right_street, run_this_on_pre_flop_app_dot_py,
                                  fill_my_hand_rating_on_flop_turn_river, run_new_hand, analyse_current_street,
-                                 calculate_no_players_to_act, am_i_in_position_to_bettor_calculator, my_SPR_calculator)
+                                 calculate_no_players_to_act, am_i_in_position_to_bettor_calculator, my_SPR_calculator,
+                                 check_real_bet)
 
-###############################
+############################### (R)!!!!!!!!!!!
 """
 Note when running unit test on app.py you need to comment out the while loop at 
 the bottom of the page of it will free, because it's a "while True" statement. 
@@ -439,6 +440,20 @@ def test_run_new_hand_previous_street_detected(mock_determine_on_what_street, mo
     mock_is_it_my_turn_to_act.return_value = True
     mock_check_pre_flop_edge_case.return_value = pre_flop_edge_case
 
-    actual = run_new_hand(streets_completed = streets_completed)
+    actual = run_new_hand(streets_completed=streets_completed)
+
+    assert actual == expected
+
+
+@pytest.mark.parametrize('player_plaques, pot_size, total_pot_including_bets,expected', [
+    # two oranges detected, i.e. it has been bet then raised
+    ({1:'grey', 2: 'grey', 3: 'grey', 4: 'blue', 5:'orange', 6: 'orange'}, 10, 35, True),
+    # less than 30% pot bet
+    ({1:'grey', 2: 'grey', 3: 'orange', 4: 'green', 5:'blue', 6: 'grey'},10, 14, False),
+    # normal bet, let's say pot size
+    ({1:'grey', 2: 'grey', 3: 'orange', 4: 'green', 5:'blue', 6: 'grey'},10, 30, True),
+])
+def test_check_real_bet(player_plaques, pot_size, total_pot_including_bets, expected):
+    actual = check_real_bet(player_plaques, pot_size, total_pot_including_bets)
 
     assert actual == expected
