@@ -309,7 +309,7 @@ class AnalyseFlopDecision:
                                SPR_of_table, my_position, player_plaques, no_players_in_pot,
                                hand_ratings_flop1_summary, hand_ratings_flop2_summary):
         """This function will cover the flop scenarios from the videos I've recorded playing.
-        More description of these hands in test_videos_scenarios/test_vid1_flop.py"""
+        More description of these hands in test_videos_scenarios/test_late_December_2024.py"""
         # Scenario1; top two with ace on both boards; both boards one-toned
         if AMHOF.flopped_top_two_pair_on_flop1 and AMHOF.flopped_top_two_pair_on_flop2:
             if AMHOF.flop1_one_toned and AMHOF.flop2_one_toned:
@@ -341,8 +341,10 @@ class AnalyseFlopDecision:
                     return True, 'CALL', False
 
         # Scenario4; scenario4_monster_draw_plus_weak_draw_someone_bet_flop_SPR_4_above_call
-        if (hand_ratings_flop1_summary.get('monster_draw') and any(hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary)) or \
-                (hand_ratings_flop2_summary.get('monster_draw') and any(hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop1_summary)):
+        if (AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_nut_wrap_on_any_flop1 and
+            AMHOF.flopped_nut_straight_on_open_or_non_rainbow_flop2) or \
+            (AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.flopped_nut_wrap_on_any_flop2 and
+            AMHOF.flopped_nut_straight_on_open_or_non_rainbow_flop1):
             if not guy_to_right_bet_size and no_players_to_act_ahead_of_me == 0:
                 return True, 'BET', False
             else:
@@ -373,7 +375,7 @@ class AnalyseFlopDecision:
                           hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                           pot_size, total_pot_including_bets):
         """This function will cover the flop scenarios from the bot_runs I've recorded.
-           More description of these hands in test_bot_runs/test_vid1_flop.py"""
+           More description of these hands in test_bot_runs/test_late_December_2024.py"""
 
         # bot_run1 (I think it's bot_run1) Scenario1; Nut flush draw + other board not completed,
         # SPR_before_bet >= 10, someone bet, and either multiple callers or players to act ahead; CALL the bet
@@ -393,9 +395,39 @@ class AnalyseFlopDecision:
                                                                                       AMHOF.overpair_on_flop1])):
             return True, 'BET', True
 
+        # bot_run7 scenario1_nut_flush_both_boards_nut_wrap_one_and_top_pair_ob
+        if AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_nut_flush_draw_flop2 and \
+                AMHOF.nut_flush_draw_suit_on_flop1 == AMHOF.nut_flush_draw_suit_on_flop2:
+            if AMHOF.flopped_nut_wrap_on_any_flop1 or AMHOF.flopped_nut_wrap_on_any_flop2:
+                return True, 'BET', True
+
+        # bot_run7 scenario2_nut_flush_draw_with_good_pot_odds
+        if (AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.is_board_paired_on_flop2) or \
+            (AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.is_board_paired_on_flop1):
+            if no_players_to_act_ahead_of_me <= 1:
+                if guy_to_right_bet_size and not has_it_been_three_bet:
+                    if my_SPR_before_any_betting >= 4 and my_SPR <= 3:
+                        # my_SPR <= 3 is important; this guarantees a few players called and pot odds is good!
+                        return True, 'CALL', False
+
+        # bot_run7 scenario3_nut_flush_draw_some_wrap_noth_completed_ob
+        if (hand_ratings_flop1_summary.get('monster_draw') and AMHOF.nothing_completed_flop2) or \
+                (hand_ratings_flop2_summary.get('monster_draw') and AMHOF.nothing_completed_flop1):
+            if no_players_to_act_ahead_of_me <= 1:
+                if not has_it_been_three_bet:
+                    if my_SPR >= 12:
+                        return True, 'CALL', False
+
+        # bot_run7
+        if (hand_ratings_flop1_summary.get('monster_draw') and AMHOF.nothing_completed_flop2) or \
+                (hand_ratings_flop2_summary.get('monster_draw') and AMHOF.nothing_completed_flop1):
+            if no_players_to_act_ahead_of_me <= 1:
+                if not has_it_been_three_bet:
+                    if my_SPR >= 12:
+                        return True, 'CALL', False
+
 
         return False, 'no_bot_run_scenario_met', None
-
 
     def analyse_action_on_flop(self, my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
                                my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
@@ -415,15 +447,11 @@ class AnalyseFlopDecision:
             - 'monster_draw'
             - 'weak_draw'
             - 'strong_draw'
-
-
-        If the decision is to BET and get it all in if possible, you want to return True as second
-        argument - it represents 'check_raise_hand_condition' met.
         """
         # TO DO: If my SPR is <= 1 on the flop, then pot and go all in regardless, too shallow to do anything else
         # need to be careful, if it is multiway the pot could be quite big relative to your stack, so maybe only
         # if it is heads up go in regardless - LEAVE THIS FOR NOW.
-
+        breakpoint()
         # Check vid scenario
         met_vid_scenario, vid_action, vid_check_raise = self.check_vid_scenario(AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                                                         my_SPR, my_SPR_before_any_betting, extra_information, has_it_been_three_bet,

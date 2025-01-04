@@ -683,7 +683,7 @@ while True:
         time.sleep(2)
 
 
-print(bot_detection())
+# print(bot_detection())
 
 # BELOW IS TO HELP TRACK TIMING OF FUNCTIONS
 # start_time = time.time()

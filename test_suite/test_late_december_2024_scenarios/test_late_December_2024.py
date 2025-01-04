@@ -18,7 +18,7 @@ class TestFlopScenarios:
                      hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
                      extra_information, no_players_to_act_ahead_of_me, my_SPR,
                      my_SPR_before_any_betting, has_it_been_three_bet, player_plaques, SPR_of_table,
-                     no_players_in_pot):
+                     no_players_in_pot,total_pot_including_bets):
         # I don't think any of the made or draw variables actually are used, so set them to empty dicts
         my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2 = {}, {}
         my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2 = {}, {}
@@ -29,7 +29,7 @@ class TestFlopScenarios:
                                                                                 AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                                                                 my_SPR, my_SPR_before_any_betting, extra_information,
                                                                                 has_it_been_three_bet, SPR_of_table, my_position, player_plaques,
-                                                                                no_players_in_pot)
+                                                                                no_players_in_pot, pot_size, total_pot_including_bets)
 
         return action_on_flop, check_raise_hand_condition
 
@@ -48,6 +48,7 @@ class TestScenarios(TestFlopScenarios):
         """
         guy_to_right_bet_size = 0
         pot_size = 30
+        total_pot_including_bets = 30
         my_position = 2
         num_list = [14, 10, 9, 8, 7, 4]
         suit_list = ['C', 'H', 'S', 'C', 'C', 'C']
@@ -69,7 +70,7 @@ class TestScenarios(TestFlopScenarios):
                                                                        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
                                                                        extra_information, no_players_to_act_ahead_of_me, my_SPR,
                                                                        my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
-                                                                       no_players_in_pot)
+                                                                       no_players_in_pot, total_pot_including_bets)
         assert action_on_flop == 'BET'
         assert not check_raise_hand_condition
 
@@ -82,6 +83,7 @@ class TestScenarios(TestFlopScenarios):
         """
         guy_to_right_bet_size = 0
         pot_size = 30
+        total_pot_including_bets = 30
         my_position = 5
         num_list = [14, 14, 11, 6, 6, 5]
         suit_list = ['D', 'H', 'D', 'H', 'D', 'D']
@@ -103,7 +105,7 @@ class TestScenarios(TestFlopScenarios):
                                                                        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
                                                                        extra_information, no_players_to_act_ahead_of_me, my_SPR,
                                                                        my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
-                                                                       no_players_in_pot)
+                                                                       no_players_in_pot, total_pot_including_bets)
         assert action_on_flop == 'BET'
         assert not check_raise_hand_condition
 
@@ -115,6 +117,7 @@ class TestScenarios(TestFlopScenarios):
         """
         guy_to_right_bet_size = 0
         pot_size = 30
+        total_pot_including_bets = 30
         my_position = 5
         num_list = [14, 11, 10, 8, 7, 3]
         suit_list = ['C', 'C', 'D', 'S', 'C', 'C']
@@ -136,7 +139,7 @@ class TestScenarios(TestFlopScenarios):
                                                                        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
                                                                        extra_information, no_players_to_act_ahead_of_me, my_SPR,
                                                                        my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
-                                                                       no_players_in_pot)
+                                                                       no_players_in_pot, total_pot_including_bets)
 
         assert action_on_flop == 'BET'
         assert not check_raise_hand_condition
@@ -151,6 +154,7 @@ class TestScenarios(TestFlopScenarios):
         """
         guy_to_right_bet_size = 10
         pot_size = 30
+        total_pot_including_bets = 30
         my_position = 6
         num_list = [14, 13, 11, 10, 9, 3]
         suit_list = ['C', 'H', 'C', 'D', 'C', 'D']
@@ -172,7 +176,7 @@ class TestScenarios(TestFlopScenarios):
                                                                        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
                                                                        extra_information, no_players_to_act_ahead_of_me, my_SPR,
                                                                        my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
-                                                                       no_players_in_pot)
+                                                                       no_players_in_pot, total_pot_including_bets)
 
         assert action_on_flop == 'CALL'
         assert not check_raise_hand_condition
@@ -189,6 +193,7 @@ class TestScenarios(TestFlopScenarios):
         """
         guy_to_right_bet_size = 0
         pot_size = 30
+        total_pot_including_bets = 30
         my_position = 6
         num_list = [14, 14, 12, 7, 6, 4]
         suit_list = ['H', 'S', 'H', 'D', 'C', 'S']
@@ -210,7 +215,7 @@ class TestScenarios(TestFlopScenarios):
                                                                        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
                                                                        extra_information, no_players_to_act_ahead_of_me, my_SPR,
                                                                        my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
-                                                                       no_players_in_pot)
+                                                                       no_players_in_pot, total_pot_including_bets)
 
         assert action_on_flop == 'BET'
         assert check_raise_hand_condition
@@ -226,6 +231,7 @@ class TestScenarios(TestFlopScenarios):
         """
         guy_to_right_bet_size = 0
         pot_size = 30
+        total_pot_including_bets = 30
         my_position = 1
         num_list = [13, 11, 10, 8, 7, 6]
         suit_list = ['H', 'H', 'S', 'H', 'H', 'S']
@@ -247,6 +253,6 @@ class TestScenarios(TestFlopScenarios):
                                                                        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
                                                                        extra_information, no_players_to_act_ahead_of_me, my_SPR,
                                                                        my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
-                                                                       no_players_in_pot)
+                                                                       no_players_in_pot, total_pot_including_bets)
         assert action_on_flop == 'BET'
         assert check_raise_hand_condition
