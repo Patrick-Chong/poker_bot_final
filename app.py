@@ -307,6 +307,9 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
     click_fold_call_bet(action_on_flop, my_SPR_before_any_betting, check_raise_conditions_met=check_raise_conditions_met,
                         expected_street=street_we_are_on)
 
+    print(f'guy_to_right_bet_size ON FLOP looks like: {guy_to_right_bet_size}')
+    print(f'has_it_been_three_bet ON FLOP looks like: {has_it_been_three_bet}')
+    print(f'no_players_to_act_ahead_of_me ON FLOP looks like: {no_players_to_act_ahead_of_me}')
     extra_information['my_on_flop_action'] = action_on_flop
     extra_information['i_bet_on_flop'] = True if action_on_flop == 'BET' else False
     extra_information['opp_bet_on_flop'] = True if (guy_to_right_bet_size and action_on_flop == 'CALL') else False
@@ -347,7 +350,10 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
 
     click_fold_call_bet(action_on_turn, my_SPR_before_any_betting, check_raise_conditions_met=check_raise_conditions,
                         guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on)
-
+    # Running this after to not waste time, but I care if my bot detects a bet/3-bet so log and print it
+    print(f'guy_to_right_bet_size ON TURN looks like: {guy_to_right_bet_size}')
+    print(f'has_it_been_three_bet ON TURN looks like: {has_it_been_three_bet}')
+    print(f'no_players_to_act_ahead_of_me ON TURN looks like: {no_players_to_act_ahead_of_me}')
     extra_information['i_bet_on_turn'] = True if action_on_turn == 'BET' else False
     extra_information['opp_bet_on_turn'] = True if guy_to_right_bet_size else False
     extra_information['checked_on_turn'] = True if not guy_to_right_bet_size and action_on_turn == 'CALL' else False
@@ -391,6 +397,9 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
 
     click_fold_call_bet(action_on_river, my_SPR_before_any_betting, check_raise_conditions_met=check_raise_conditions,
                         guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on)
+    print(f'guy_to_right_bet_size ON RIVER looks like: {guy_to_right_bet_size}')
+    print(f'has_it_been_three_bet ON RIVER looks like: {has_it_been_three_bet}')
+    print(f'no_players_to_act_ahead_of_me ON RIVER looks like: {no_players_to_act_ahead_of_me}')
     extra_information['my_on_river_action'] = action_on_river
     return action_on_river, extra_information
 

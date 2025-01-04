@@ -3,15 +3,5 @@
   <component name="VcsDirectoryMappings">
     <mapping directory="" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/.." vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/../bmll-docs" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/../bmll-meta" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/../bmll-nexus" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/../bmll2" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/../dbutils" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/../dd-services" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/../jobserve" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/../jobserve/build/_deps/googletest-src" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/../jobserve/build/rebuilder/third_party/hdf5-blosc/blosc/src/project_blosc" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/../metric-configuration" vcs="Git" />
   </component>
 </project>

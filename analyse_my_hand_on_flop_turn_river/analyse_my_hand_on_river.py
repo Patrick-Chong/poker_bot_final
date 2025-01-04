@@ -167,8 +167,6 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                 if not guy_to_right_bet_size:
                     return 'BET', False
                 else:
-                    if my_SPR_before_any_betting <= 1.5:
-                        return 'BET', False
                     if not has_it_been_three_bet:
                         return 'CALL', False
 

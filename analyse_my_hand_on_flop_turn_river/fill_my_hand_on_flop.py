@@ -716,8 +716,12 @@ class FillHandOnFlop(FlopHelper):
         self.nothing_completed_flop2 = True if (not self.is_board_paired_on_flop2 and not self.is_flush_completed_on_flop2 and not self.is_straight_completed_on_flop2) else False
 
         self.any_straight_or_wrap_draw_generator = self.any_straight_or_wrap_draw()
-        self.any_straight_or_wrap_draw_flop1 = self.any_straight_or_wrap_draw_generator[0]
-        self.any_straight_or_wrap_draw_flop2 = self.any_straight_or_wrap_draw_generator[1]
+        self.any_straight_draw_flop1 = self.any_straight_or_wrap_draw_generator[0]
+        self.any_straight_draw_flop2 = self.any_straight_or_wrap_draw_generator[1]
+        self.any_wrap_draw_flop1 = self.any_straight_or_wrap_draw_generator[2]
+        self.any_wrap_draw_flop2 = self.any_straight_or_wrap_draw_generator[3]
+        self.any_straight_or_wrap_draw_flop1 = True if self.any_straight_draw_flop1 or self.any_wrap_draw_flop1 else False
+        self.any_straight_or_wrap_draw_flop2 = True if self.any_straight_draw_flop2 or self.any_wrap_draw_flop2 else False
 
         self.list_of_nums_pairs_in_my_hand = self.paired_nums_in_my_hand()
 
@@ -789,15 +793,17 @@ class FillHandOnFlop(FlopHelper):
 
         # trips helper
         self.trips_checker_generator = self.trips_checker()
-        self.flopped_trips_with_three_or_more_overcards_flop1 = self.trips_checker_generator[0]
-        self.flopped_trips_with_three_or_more_overcards_flop2 = self.trips_checker_generator[1]
-        self.flopped_trips_with_less_than_three_overcards_flop1 = self.trips_checker_generator[2]
-        self.flopped_trips_with_less_than_three_overcards_flop2 = self.trips_checker_generator[3]
-        # Rating trips 6 made - move down so nothing crashes
+        self.flopped_trips_tcp_three_more_overcards_flop1 = self.trips_checker_generator[0]
+        self.flopped_trips_tcp_three_more_overcards_flop2 = self.trips_checker_generator[1]
+        self.flopped_trips_tcp_less_than_three_more_overcards_flop1 = self.trips_checker_generator[2]
+        self.flopped_trips_tcp_less_than_three_more_overcards_flop2 = self.trips_checker_generator[3]
+        self.flopped_trips_non_tcp_flop1 = self.trips_checker_generator[4]
+        self.flopped_trips_non_tcp_flop2 = self.trips_checker_generator[5]
+        # Rating trips 6 made - move down here so nothing crashes
         self.flopped_trips_flop1 = True if (
-                self.flopped_trips_with_three_or_more_overcards_flop1 or self.flopped_trips_with_less_than_three_overcards_flop1) else False
+                self.flopped_trips_tcp_three_more_overcards_flop1 or self.flopped_trips_tcp_less_than_three_more_overcards_flop1 or self.flopped_trips_non_tcp_flop1) else False
         self.flopped_trips_flop2 = True if (
-                self.flopped_trips_with_three_or_more_overcards_flop2 or self.flopped_trips_with_less_than_three_overcards_flop2) else False
+                self.flopped_trips_tcp_three_more_overcards_flop2 or self.flopped_trips_tcp_less_than_three_more_overcards_flop2 or self.flopped_trips_non_tcp_flop2) else False
 
         # Wrap draw helper (N.B. If I have nut wrap I nullify non-nut wrap below)
         self.flopped_nut_wrap_on_flop_generator = self.flopped_nut_wrap_on_rainbow_board()
@@ -1435,37 +1441,55 @@ class FillHandOnFlop(FlopHelper):
 
     def trips_checker(self):
         """
-        I’ll rate trips a 6 if I have 3 or more overlords. Otherwise I’ll rate it a 5.5
-        Board paired high, means the first two cards must make up the paired cards! As flop is reverse sorted.
-        Initially I didn't rate trips with overcards, but trips can be strongish if no resistance, so worth rating
-        at least.
+        Checks if I have:
+        - trips where top card is paired and three or more overcards in my hand
+        - trips where top card is paired and less than three overcards in my hand
+        - trips where non-top card is paired
         """
-        trips_in_my_hand_flop1 = False
-        trips_in_my_hand_flop2 = False
-        my_overcards_to_trips_on_flop1 = 0
-        my_overcards_to_trips_on_flop2 = 0
+        top_card_paired_trips_three_more_overcards_flop1 = False
+        top_card_paired_trips_three_more_overcards_flop2 = False
+        top_card_paired_trips_less_than_three_overcards_flop1 = False
+        top_card_paired_trips_less_than_three_overcards_flop2 = False
+        non_top_card_paired_trips_in_my_hand_flop1 = False
+        non_top_card_paired_trips_in_my_hand_flop2 = False
+        overcards_flop1_count = 0
+        overcards_flop2_count = 0
         # Check if I have trips on a 'high' paired board
         if self.high_or_low_paired_board_flop1 == 'high':
-            trips_in_my_hand_flop1 = True if self.flop1[0][0] in self.num_list else False
+            top_card_paired_trips_three_more_overcards_flop1 = True if self.flop1[0][0] in self.num_list else False
             for card in self.num_list:
-                if card > self.flop1[0][0]:
-                    my_overcards_to_trips_on_flop1 += 1
+                if card > self.flop1_nums[2]:
+                    overcards_flop1_count += 1
+            top_card_paired_trips_three_more_overcards_flop1 = True if overcards_flop1_count >=3 and top_card_paired_trips_three_more_overcards_flop1 else False
+            top_card_paired_trips_less_than_three_overcards_flop1 = True if overcards_flop1_count < 3 and top_card_paired_trips_three_more_overcards_flop1 else False
         if self.high_or_low_paired_board_flop2 == 'high':
-            trips_in_my_hand_flop2 = True if self.flop2[0][0] in self.num_list else False
+            top_card_paired_trips_three_more_overcards_flop2 = True if self.flop2[0][0] in self.num_list else False
             for card in self.num_list:
-                if card > self.flop2[0][0]:
-                    my_overcards_to_trips_on_flop2 += 1
+                if card > self.flop2_nums[2]:
+                    overcards_flop2_count += 1
+            top_card_paired_trips_three_more_overcards_flop2 = True if overcards_flop2_count >= 3 and top_card_paired_trips_three_more_overcards_flop2 else False
+            top_card_paired_trips_less_than_three_overcards_flop2 = True if overcards_flop2_count < 3 and top_card_paired_trips_three_more_overcards_flop2 else False
         # Check if I have trips on a 'low' paired board
         if self.high_or_low_paired_board_flop1 == 'low':
-            trips_in_my_hand_flop1 = True if self.flop1[1][0] in self.num_list else False
+            non_top_card_paired_trips_in_my_hand_flop1 = True if self.flop1[1][0] in self.num_list else False
         if self.high_or_low_paired_board_flop2 == 'low':
-            trips_in_my_hand_flop2 = True if self.flop2[1][0] in self.num_list else False
-        flopped_trips_with_three_or_more_overcards_flop1 = True if my_overcards_to_trips_on_flop1 >= 3 and trips_in_my_hand_flop1 and self.high_or_low_paired_board_flop1 == 'high' else False
-        flopped_trips_with_less_than_three_overcards_flop1 = True if not flopped_trips_with_three_or_more_overcards_flop1 and trips_in_my_hand_flop1 and self.high_or_low_paired_board_flop1 == 'high' else False
-        flopped_trips_with_three_or_more_overcards_flop2 = True if my_overcards_to_trips_on_flop2 >= 3 and trips_in_my_hand_flop2 and self.high_or_low_paired_board_flop2 == 'high' else False
-        flopped_trips_with_less_than_three_overcards_flop2 = True if not flopped_trips_with_three_or_more_overcards_flop2 and trips_in_my_hand_flop2 and self.high_or_low_paired_board_flop2 == 'high' else False
-        return flopped_trips_with_three_or_more_overcards_flop1, flopped_trips_with_three_or_more_overcards_flop2, \
-               flopped_trips_with_less_than_three_overcards_flop1, flopped_trips_with_less_than_three_overcards_flop2
+            non_top_card_paired_trips_in_my_hand_flop2 = True if self.flop2[1][0] in self.num_list else False
+
+        # Nullify, if I have the non-paired card in my hand I have the house, and this is account for elsewhere.
+        if self.flop1_nums[2] in self.num_list:
+            top_card_paired_trips_three_more_overcards_flop1 = False
+            top_card_paired_trips_less_than_three_overcards_flop1 = False
+        if self.flop1_nums[0] in self.num_list:
+            non_top_card_paired_trips_in_my_hand_flop1 = False
+        if self.flop2_nums[2] in self.num_list:
+            top_card_paired_trips_three_more_overcards_flop2 = False
+            top_card_paired_trips_less_than_three_overcards_flop2 = False
+        if self.flop2_nums[0] in self.num_list:
+            non_top_card_paired_trips_in_my_hand_flop2 = False
+
+        return top_card_paired_trips_three_more_overcards_flop1, top_card_paired_trips_three_more_overcards_flop2, \
+               top_card_paired_trips_less_than_three_overcards_flop1, top_card_paired_trips_less_than_three_overcards_flop2, \
+               non_top_card_paired_trips_in_my_hand_flop1, non_top_card_paired_trips_in_my_hand_flop2,
 
     def nut_straight_on_closed_rainbow_board(self):
         flopped_nut_straight_on_closed_rainbow_flop1 = False
@@ -1907,31 +1931,29 @@ class FillHandOnFlop(FlopHelper):
 
     def any_straight_or_wrap_draw(self):
         """Returns True if I have ANY straight or wrap draw on the flop"""
-        straight_or_wrap_draw_on_flop1 = False
-        straight_or_wrap_draw_on_flop2 = False
+        any_wrap_draw_flop1 = False
+        any_wrap_draw_flop2 = False
         any_straight_draw_flop1 = False
         any_straight_draw_flop2 = False
         # check if there is a wrap possible on flop and if I have any wrap
         if self.three_card_wrap_combis_on_flop1 and any(all(card in self.num_list for card in wrap) for wrap in self.three_card_wrap_combis_on_flop1):
-            straight_or_wrap_draw_on_flop1 = True
+            any_wrap_draw_flop1 = True
         if self.three_card_wrap_combis_on_flop2 and any(all(card in self.num_list for card in wrap) for wrap in self.three_card_wrap_combis_on_flop2):
-            straight_or_wrap_draw_on_flop2 = True
+            any_wrap_draw_flop2 = True
         # check if there is a straight draw possible and if I have it
         if self.two_card_straight_draw_combi_flop1 and any(all(card in self.num_list for card in str_drw_combi) for str_drw_combi in self.two_card_straight_draw_combi_flop1):
-            straight_or_wrap_draw_on_flop1 = True
             any_straight_draw_flop1 = True
         if self.two_card_straight_draw_combi_flop2 and any(all(card in self.num_list for card in str_drw_combi) for str_drw_combi in self.two_card_straight_draw_combi_flop2):
-            straight_or_wrap_draw_on_flop2 = True
             any_straight_draw_flop2 = True
 
         # nullify if any of these completed: flush, board pair or straight
         if self.is_straight_completed_on_flop1 or self.is_board_paired_on_flop1 or self.is_flush_completed_on_flop1:
-            straight_or_wrap_draw_on_flop1 = False
+            any_wrap_draw_flop1 = False
             any_straight_draw_flop1 = False
         if self.is_straight_completed_on_flop2 or self.is_board_paired_on_flop2 or self.is_flush_completed_on_flop2:
-            straight_or_wrap_draw_on_flop2 = False
+            any_wrap_draw_flop2 = False
             any_straight_draw_flop2 = False
-        return straight_or_wrap_draw_on_flop1, straight_or_wrap_draw_on_flop2, any_straight_draw_flop1, any_straight_draw_flop2
+        return any_straight_draw_flop1, any_straight_draw_flop2, any_wrap_draw_flop1, any_wrap_draw_flop2
 
     def how_nutted_is_my_flush(self):
         """Returns how nutted my flush draw is: first, second, third or baby

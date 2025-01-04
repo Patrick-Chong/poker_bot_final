@@ -179,23 +179,23 @@ class TestScenarios(TestFlopScenarios):
         more players in pot.
         So I want my_SPR >= 9.
         """
-        guy_to_right_bet_size = 2.
+        guy_to_right_bet_size = 6.3
         pot_size = 6.3
-        total_pot_including_bets = 8.4
-        my_position = 6
-        num_list = [14, 13, 9, 5, 4, 2]
-        suit_list = ['S', 'S', 'C', 'S', 'C', 'H']
+        total_pot_including_bets = 18.9
+        my_position = 3
+        num_list = [13, 10, 10, 7, 2, 2]
+        suit_list = ['S', 'H', 'D', 'C', 'S', 'H']
         big_blind = 2
 
-        flop1, flop2 = [[9,'S'], [6,'H'], [4,'H']], [[12,'D'], [4,'S'], [3,'S']]
+        flop1, flop2 = [[13,'H'], [8,'H'], [5,'D']], [[11,'C'], [10,'C'], [8,'S']]
         extra_information = {}
         no_players_to_act_ahead_of_me = 0
-        my_SPR = 29
+        my_SPR = 11
         my_SPR_before_any_betting = 32
         has_it_been_three_bet = False
-        player_plaques = {1:None, 2: 'grey', 3: 'grey', 4: 'grey', 5:'grey', 6: 'orange'}
-        SPR_of_table = {1:32, 2: 0, 3: 0, 4: 0, 5: 0, 6: 27}
-        no_players_in_pot = 2
+        player_plaques = {1:'green', 2: 'grey', 3: None, 4: 'orange', 5:'grey', 6: 'grey'}
+        SPR_of_table = {1:5, 2: 0, 3: 11, 4: 12, 5: 0, 6: 0}
+        no_players_in_pot = 3
 
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list, flop1, flop2, my_position, extra_information)
 
@@ -205,4 +205,52 @@ class TestScenarios(TestFlopScenarios):
                                                                        my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
                                                                        no_players_in_pot, total_pot_including_bets)
         assert action_on_flop == 'CALL'
+        assert not check_raise_hand_condition
+
+    # bot_run7 - scenario5_trips_both_boards_one_top_paired_one_bottom_paired
+    # 12:03 -> end_of_vid
+    def test_bot_run_scenario5(self):
+        """
+        I have trips on both flops, and is top paired and one is bottom paired.
+
+        # bot_run7 scenario5 trips on both boards, one top card paired and other non-top card paired
+        # To generalise this scenario, let's say if trips both boards, then bet if not bet.
+        # If bet, call. If three bet, only call if you have top card paired trips with 3 or more overs.
+        """
+        guy_to_right_bet_size = 0
+        pot_size = 5.4
+        total_pot_including_bets = 5.4
+        my_position = 6
+        num_list = [14, 13, 11, 11, 5, 4]
+        suit_list = ['D', 'H', 'S', 'C', 'S', 'D']
+        big_blind = 2
+
+        flop1, flop2 = [[14, 'H'], [14, 'H'], [6, 'D']], [[6, 'C'], [4, 'C'], [4, 'S']]
+        extra_information = {}
+        no_players_to_act_ahead_of_me = 0
+        my_SPR = 40
+        my_SPR_before_any_betting = 40
+        has_it_been_three_bet = False
+        player_plaques = {1: 'blue', 2: 'blue', 3: 'blue', 4: 'blue', 5: 'blue', 6: None}
+        SPR_of_table = {1: 20, 2: 20, 3: 20, 4: 20, 5: 5, 6: 40}
+        no_players_in_pot = 6
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list,
+                                                                                                        suit_list,
+                                                                                                        flop1,
+                                                                                                        flop2,
+                                                                                                        my_position,
+                                                                                                        extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position,
+                                                                       num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary,
+                                                                       hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information,
+                                                                       no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting,
+                                                                       has_it_been_three_bet, player_plaques,
+                                                                       SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets)
+        assert action_on_flop == 'BET'
         assert not check_raise_hand_condition
