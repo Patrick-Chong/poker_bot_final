@@ -47,7 +47,7 @@ class TestScenarios(TestFlopScenarios):
         Not sure why it bet, I think it may have misdetected guy_to_right_bet_size
         So I am printing this out now on every street together with a few other important
         variables.
-        That, or is misdetected trips somehow, I have refactored now so should be right. 
+        That, or is misdetected trips somehow, I have refactored now so should be right.
         """
         guy_to_right_bet_size = 9
         pot_size = 9
