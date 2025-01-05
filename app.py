@@ -192,6 +192,10 @@ def check_real_bet(player_plaques, pot_size, total_pot_including_bets):
     """This function will check if someone bet < 30% pot, as I will treat this as a check.
        It will account for the fact that if others called behind the bet.
     """
+    # not one bet
+    if not any(colour in ('orange', 'pink') for colour in player_plaques.values()):
+        return False
+
     # it has been bet then raised
     if sum(colour == 'orange' for colour in player_plaques.values()) >= 2:
         return True
@@ -202,8 +206,27 @@ def check_real_bet(player_plaques, pot_size, total_pot_including_bets):
 
     # less than 30% has been bet
     if each_bet_amount / pot_size <= 0.3:
+        print('fake bet detected')
+        logger.info('fake bet detected')
         return False
     return True
+
+def check_real_three_bet(player_plaques, pot_size, total_pot_including_bets):
+    """At the moment, without this function I consider a three bet, if two oranges or orange and a pink
+    detected. But this could mean someone bets pot and the next guy raises by 0.01 more.
+    This isn't a 3-bet.
+    So I want it such that the 3-bet amount is at least twice the bet amount.
+    I don't detect bets, but this means that the total_pot_size should be at least
+    4X the pot_size, PLUS 1X for every caller (green plaque)
+    """
+    if sum(colour in ('orange', 'pink') for colour in player_plaques.values()) <= 2:
+        return False
+    else:
+        number_of_callers = sum(colour in ('green') for colour in player_plaques.values())
+        if total_pot_including_bets >= pot_size * 3.5 + (number_of_callers * pot_size):
+            # it should bet pot_size * 4, but someone people don't bet the pot, so account for that a bit
+            return True
+    return False
 
 
 def go_to_the_right_street(action, street_we_are_on, extra_information,
@@ -254,8 +277,8 @@ def run_this_on_pre_flop_app_dot_py(does_my_hand_meet_5k_strat, extra_pre_flop_h
     total_pot_including_bets = PSABM.total_bet_amount_under_pot()
 
     player_plaques = get_plaques(my_position)  # dictionary of player position to their color of plaque
-    guy_to_right_bet_size = pot_size if any(colour == 'orange' for colour in player_plaques.values()) and check_real_bet(player_plaques, pot_size, total_pot_including_bets) else 0
-    has_it_been_three_bet = True if sum(colour in ('orange', 'pink') for colour in player_plaques.values()) >= 2 else False
+    guy_to_right_bet_size = pot_size if check_real_bet(player_plaques, pot_size, total_pot_including_bets) else 0
+    has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets) else False
 
     RPF = RunPreFlop(my_position, num_list, suit_list, big_blind, pot_size, guy_to_right_bet_size, has_it_been_three_bet)
     action_pre_flop, extra_information = RPF.pre_flop_action(does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play)
@@ -281,10 +304,8 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     player_plaques = get_plaques(my_position)  # dictionary of player position to their color of plaque
-    guy_to_right_bet_size = pot_size if any(colour == 'orange' for colour in player_plaques.values()) and check_real_bet(player_plaques, pot_size, total_pot_including_bets) else 0
-    if guy_to_right_bet_size:
-        print(f'someone has bet on flop and player_plaques looks like: {player_plaques}')
-    has_it_been_three_bet = True if sum(colour in ('orange', 'pink') for colour in player_plaques.values()) >= 2 else False
+    guy_to_right_bet_size = pot_size if check_real_bet(player_plaques, pot_size, total_pot_including_bets) else 0
+    has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets) else False
     am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques, my_position=my_position)
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
     my_SPR, my_SPR_before_any_betting, SPR_of_table = my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size, my_position=my_position)
@@ -310,6 +331,9 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
     print(f'guy_to_right_bet_size ON FLOP looks like: {guy_to_right_bet_size}')
     print(f'has_it_been_three_bet ON FLOP looks like: {has_it_been_three_bet}')
     print(f'no_players_to_act_ahead_of_me ON FLOP looks like: {no_players_to_act_ahead_of_me}')
+    logger.info(f'guy_to_right_bet_size ON FLOP looks like: {guy_to_right_bet_size}')
+    logger.info(f'has_it_been_three_bet ON FLOP looks like: {has_it_been_three_bet}')
+    logger.info(f'no_players_to_act_ahead_of_me ON FLOP looks like: {no_players_to_act_ahead_of_me}')
     extra_information['my_on_flop_action'] = action_on_flop
     extra_information['i_bet_on_flop'] = True if action_on_flop == 'BET' else False
     extra_information['opp_bet_on_flop'] = True if (guy_to_right_bet_size and action_on_flop == 'CALL') else False
@@ -327,8 +351,8 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
     pot_size = PSABM.pot_size(big_blind)
     total_pot_including_bets = PSABM.total_bet_amount_under_pot()
     player_plaques = get_plaques(my_position)  # dictionary of player position to their color of plaque
-    guy_to_right_bet_size = pot_size if any(colour == 'orange' for colour in player_plaques.values()) and check_real_bet(player_plaques, pot_size, total_pot_including_bets) else 0
-    has_it_been_three_bet = True if sum(colour in ('orange', 'pink') for colour in player_plaques.values()) >= 2 else False
+    guy_to_right_bet_size = pot_size if check_real_bet(player_plaques, pot_size, total_pot_including_bets) else 0
+    has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets) else False
     am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques, my_position=my_position)
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
@@ -354,6 +378,9 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
     print(f'guy_to_right_bet_size ON TURN looks like: {guy_to_right_bet_size}')
     print(f'has_it_been_three_bet ON TURN looks like: {has_it_been_three_bet}')
     print(f'no_players_to_act_ahead_of_me ON TURN looks like: {no_players_to_act_ahead_of_me}')
+    logger.info(f'guy_to_right_bet_size ON TURN looks like: {guy_to_right_bet_size}')
+    logger.info(f'has_it_been_three_bet ON TURN looks like: {has_it_been_three_bet}')
+    logger.info(f'no_players_to_act_ahead_of_me ON TURN looks like: {no_players_to_act_ahead_of_me}')
     extra_information['i_bet_on_turn'] = True if action_on_turn == 'BET' else False
     extra_information['opp_bet_on_turn'] = True if guy_to_right_bet_size else False
     extra_information['checked_on_turn'] = True if not guy_to_right_bet_size and action_on_turn == 'CALL' else False
@@ -369,8 +396,8 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
     pot_size = PSABM.pot_size(big_blind)
     total_pot_including_bets = PSABM.total_bet_amount_under_pot()
     player_plaques = get_plaques(my_position)  # dictionary of player position to their color of plaque
-    guy_to_right_bet_size = pot_size if any(colour == 'orange' for colour in player_plaques.values()) and check_real_bet(player_plaques, pot_size, total_pot_including_bets) else 0
-    has_it_been_three_bet = True if sum(colour in ('orange', 'pink') for colour in player_plaques.values()) >= 2 else False
+    guy_to_right_bet_size = pot_size if check_real_bet(player_plaques, pot_size, total_pot_including_bets) else 0
+    has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets) else False
     am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques, my_position=my_position)
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
@@ -400,6 +427,9 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
     print(f'guy_to_right_bet_size ON RIVER looks like: {guy_to_right_bet_size}')
     print(f'has_it_been_three_bet ON RIVER looks like: {has_it_been_three_bet}')
     print(f'no_players_to_act_ahead_of_me ON RIVER looks like: {no_players_to_act_ahead_of_me}')
+    logger.info(f'guy_to_right_bet_size ON RIVER looks like: {guy_to_right_bet_size}')
+    logger.info(f'has_it_been_three_bet ON RIVER looks like: {has_it_been_three_bet}')
+    logger.info(f'no_players_to_act_ahead_of_me ON RIVER looks like: {no_players_to_act_ahead_of_me}')
     extra_information['my_on_river_action'] = action_on_river
     return action_on_river, extra_information
 
