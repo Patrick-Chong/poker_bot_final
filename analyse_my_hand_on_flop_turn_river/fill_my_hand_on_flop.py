@@ -889,6 +889,9 @@ class FillHandOnFlop(FlopHelper):
         self.nut_house_not_shared_generator = self.nut_house_not_shared()
         self.nut_house_not_shared_flop1 = self.nut_house_not_shared_generator[0]
         self.nut_house_not_shared_flop2 = self.nut_house_not_shared_generator[1]
+        self.trips_tcp_not_shared_flop_generator = self.trips_tcp_not_shared_flop()
+        self.trips_tcp_not_shared_flop1 = self.trips_tcp_not_shared_flop_generator[0]
+        self.trips_tcp_not_shared_flop2 = self.trips_tcp_not_shared_flop_generator[1]
 
         # MADE_HAND_UNLIKELY_TO_CHANGE
         # 1) nut straight with house flush redraw
@@ -1438,6 +1441,22 @@ class FillHandOnFlop(FlopHelper):
             if self.flop2_nums[0] in self.flop1_nums:
                 flopped_nut_house_not_shared_flop2 = True
         return flopped_nut_house_not_shared_flop1, flopped_nut_house_not_shared_flop2
+
+    def trips_tcp_not_shared_flop(self):
+        """Returns True if I have top card paired trips that is non-shared as the other trips card
+        is on the other flop.
+        e.g. 10 10 7 is on one flop and i have 10 in my hand, and the other 10 is on other flop
+        BUT I DO NOT HAVE THE 7."""
+        trips_tcp_not_shared_flop1 = False
+        trips_tcp_not_shared_flop2 = False
+        if self.high_or_low_paired_board_flop1 == 'high' and not self.nut_house_on_flop1:
+            # NOT having the nut house, implies I have trips only**
+            if self.flop1_nums[0] in self.flop2_nums:
+                trips_tcp_not_shared_flop1 = True
+        if self.high_or_low_paired_board_flop2 == 'high' and not self.nut_house_on_flop2:
+            if self.flop2_nums[0] in self.flop1_nums:
+                trips_tcp_not_shared_flop2 = True
+        return trips_tcp_not_shared_flop1, trips_tcp_not_shared_flop2
 
     def trips_checker(self):
         """
