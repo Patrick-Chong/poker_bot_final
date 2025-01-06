@@ -94,6 +94,9 @@ class FillMyHandOnTurn:
         self.turned_second_nut_flush_turn2 = self.did_i_turn_any_flush_gen[5]
 
         # any made straight;
+        self.turned_second_nut_straight_turn_gen = self.turned_second_nut_straight_turn()
+        self.turned_second_nut_straight_turn1 = self.turned_second_nut_straight_turn_gen[0]
+        self.turned_second_nut_straight_turn2 = self.turned_second_nut_straight_turn_gen[1]
         self.did_i_turn_any_straight_gen = self.did_i_turn_any_straight()
         self.turned_some_straight_turn1 = self.did_i_turn_any_straight_gen[1]
         self.turned_some_straight_turn2 = self.did_i_turn_any_straight_gen[3]
@@ -741,9 +744,9 @@ class FillMyHandOnTurn:
                         two_card_completing_straights += [[num1+2, num1+1], [num1+1, num3-1], [num3-1, num3-2]]
 
         if two_card_completing_straights:
-            # Next two lines removes duplicates
+            # Next few lines removes duplicates
             two_card_completing_straights.sort(reverse=True)
-            list(two_card_completing_straights for two_card_completing_straights,_ in itertools.groupby(two_card_completing_straights))
+            two_card_completing_straights = list(two_card_completing_straights for two_card_completing_straights, _ in itertools.groupby(two_card_completing_straights))
             for pos, two_card in enumerate(two_card_completing_straights):
                 two_card_completing_straights[pos] = sorted(two_card, reverse=True)
             return True, two_card_completing_straights
@@ -1244,6 +1247,19 @@ class FillMyHandOnTurn:
 
         return (turned_nut_flush_turn1, turned_some_flush_turn1, turned_nut_flush_turn2, turned_some_flush_turn2,
                 turned_second_nut_flush_turn1, turned_second_nut_flush_turn2)
+
+    def turned_second_nut_straight_turn(self):
+        turned_second_nut_straight_turn1 = False
+        turned_second_nut_straight_turn2 = False
+
+        if len(self.two_card_combi_completing_straight_on_turn1) >= 2:
+            if all(card in self.num_list for card in self.two_card_combi_completing_straight_on_turn1[1]):
+                turned_second_nut_straight_turn1 = True
+        if len(self.two_card_combi_completing_straight_on_turn2) >= 2:
+            if all(card in self.num_list for card in self.two_card_combi_completing_straight_on_turn2[1]):
+                turned_second_nut_straight_turn2 = True
+        return turned_second_nut_straight_turn1, turned_second_nut_straight_turn2
+
 
     def did_i_turn_any_straight(self):
         """

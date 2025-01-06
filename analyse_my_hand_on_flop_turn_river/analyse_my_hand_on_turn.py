@@ -21,8 +21,18 @@ class AnalyseTurnDecision:
 
     def turned_top_set_nothing_completed_on_a_turn(self, no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, hand_rating_on_turn1_made, hand_rating_on_turn2_made,
                                 hand_rating_on_turn1_draw, hand_rating_on_turn2_draw, hand_ratings_board1_summary, hand_ratings_board2_summary,
-                                hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOT, my_SPR,
+                                hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
                                 my_SPR_before_any_betting, no_players_in_pot):
+
+        # Continuation from bot_run8 scenario2_on_flop, scenario2_turn_continued_aggression_from_flop_with_second_nuts_and_nuts
+        if (AMHOT.turned_top_set_nothing_completed_turn1 and AMHOT.turned_second_nut_straight_turn2 and AMHOF.flopped_second_nut_straight_flop2) or \
+                (AMHOT.turned_top_set_nothing_completed_turn2 and AMHOT.turned_second_nut_straight_turn1 and AMHOF.flopped_second_nut_straight_flop1):
+            if extra_information.get('i_bet_on_flop'):
+                if not guy_to_right_bet_size:
+                    return 'BET', True
+                else:
+                    return 'CALL', False
+
 
         # top set one turn and something rated on other
         if (AMHOT.turned_top_set_nothing_completed_turn1 and hit_anything_hand_ratings_turn2) or \
@@ -359,9 +369,9 @@ class AnalyseTurnDecision:
             # Treat top set nothing complete separately
             if AMHOT.turned_top_set_nothing_completed_turn1 or AMHOT.turned_top_set_nothing_completed_turn2:
                 return self.turned_top_set_nothing_completed_on_a_turn(no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, hand_rating_on_turn1_made, hand_rating_on_turn2_made,
-                                             hand_rating_on_turn1_draw, hand_rating_on_turn2_draw, hand_ratings_turn1_summary, hand_ratings_turn2_summary,
-                                             hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOT, my_SPR,
-                                             my_SPR_before_any_betting, no_players_in_pot)
+                                                                     hand_rating_on_turn1_draw, hand_rating_on_turn2_draw, hand_ratings_turn1_summary, hand_ratings_turn2_summary,
+                                                                     hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
+                                                                     my_SPR_before_any_betting, no_players_in_pot)
 
             # Treat nut house separately (top card paired)
             if AMHOT.turned_nut_house_turn1 or AMHOT.turned_nut_house_turn2:

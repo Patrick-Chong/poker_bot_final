@@ -196,7 +196,7 @@ def check_real_bet(player_plaques, pot_size, total_pot_including_bets):
     if not any(colour in ('orange', 'pink') for colour in player_plaques.values()):
         return False
 
-    # it has been bet then raised
+    # it has been bet then raised: 3-bet
     if sum(colour == 'orange' for colour in player_plaques.values()) >= 2:
         return True
 
@@ -205,10 +205,11 @@ def check_real_bet(player_plaques, pot_size, total_pot_including_bets):
     each_bet_amount = total_bet_just_this_street / number_of_callers
 
     # less than 30% has been bet
-    if each_bet_amount / pot_size <= 0.3:
-        print('fake bet detected')
-        logger.info('fake bet detected')
-        return False
+    if sum(colour == 'orange' for colour in player_plaques.values()) == 1:
+        if each_bet_amount / pot_size <= 0.3:
+            print('fake bet detected')
+            logger.info('fake bet detected')
+            return False
     return True
 
 def check_real_three_bet(player_plaques, pot_size, total_pot_including_bets):
@@ -222,10 +223,15 @@ def check_real_three_bet(player_plaques, pot_size, total_pot_including_bets):
     if sum(colour in ('orange', 'pink') for colour in player_plaques.values()) <= 2:
         return False
     else:
-        number_of_callers = sum(colour in ('green') for colour in player_plaques.values())
+        number_of_callers = sum(colour =='green' for colour in player_plaques.values())
         if total_pot_including_bets >= pot_size * 3.5 + (number_of_callers * pot_size):
             # it should bet pot_size * 4, but someone people don't bet the pot, so account for that a bit
+            print('real 3-bet detected')
+            logger.info('real 3-bet detected')
             return True
+        else:
+            print('fake 3-bet detected')
+            logger.info('fake 3-bet detected')
     return False
 
 
@@ -282,7 +288,10 @@ def run_this_on_pre_flop_app_dot_py(does_my_hand_meet_5k_strat, extra_pre_flop_h
 
     RPF = RunPreFlop(my_position, num_list, suit_list, big_blind, pot_size, guy_to_right_bet_size, has_it_been_three_bet)
     action_pre_flop, extra_information = RPF.pre_flop_action(does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play)
-    click_fold_call_bet(action_pre_flop, 100, expected_street='pre_flop_play')  # we don't use second argument in pre_flop (my_SPR_before_any_betting)
+    if action_pre_flop == 'FOLD':
+        pass
+    else:
+        click_fold_call_bet(action_pre_flop, 100, expected_street='pre_flop_play')  # we don't use second argument in pre_flop (my_SPR_before_any_betting)
 
     # Available for me to use on future streets:
     # extra_information['i_bet_pre_flop']
@@ -325,9 +334,11 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
     check_raise_conditions_met = are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
                                                                 pot_size, my_SPR, stack_tracker, guy_to_right_bet_size,
                                                                 'flop', check_raise_hand_condition)
-    click_fold_call_bet(action_on_flop, my_SPR_before_any_betting, check_raise_conditions_met=check_raise_conditions_met,
-                        expected_street=street_we_are_on)
-
+    if action_on_flop == 'FOLD':
+        pass
+    else:
+        click_fold_call_bet(action_on_flop, my_SPR_before_any_betting, check_raise_conditions_met=check_raise_conditions_met,
+                            expected_street=street_we_are_on)
     print(f'guy_to_right_bet_size ON FLOP looks like: {guy_to_right_bet_size}')
     print(f'has_it_been_three_bet ON FLOP looks like: {has_it_been_three_bet}')
     print(f'no_players_to_act_ahead_of_me ON FLOP looks like: {no_players_to_act_ahead_of_me}')
@@ -372,8 +383,11 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
                                    pot_size, my_SPR, stack_tracker, guy_to_right_bet_size,
                                    'turn', check_raise_hand_condition)
 
-    click_fold_call_bet(action_on_turn, my_SPR_before_any_betting, check_raise_conditions_met=check_raise_conditions,
-                        guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on)
+    if action_on_turn == 'FOLD':
+        pass
+    else:
+        click_fold_call_bet(action_on_turn, my_SPR_before_any_betting, check_raise_conditions_met=check_raise_conditions,
+                            guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on)
     # Running this after to not waste time, but I care if my bot detects a bet/3-bet so log and print it
     print(f'guy_to_right_bet_size ON TURN looks like: {guy_to_right_bet_size}')
     print(f'has_it_been_three_bet ON TURN looks like: {has_it_been_three_bet}')
@@ -421,9 +435,11 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
     check_raise_conditions = are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
                                    pot_size, my_SPR, stack_tracker, guy_to_right_bet_size,
                                    'river', check_raise_hand_condition)
-
-    click_fold_call_bet(action_on_river, my_SPR_before_any_betting, check_raise_conditions_met=check_raise_conditions,
-                        guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on)
+    if action_on_river == 'FOLD':
+        pass
+    else:
+        click_fold_call_bet(action_on_river, my_SPR_before_any_betting, check_raise_conditions_met=check_raise_conditions,
+                            guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on)
     print(f'guy_to_right_bet_size ON RIVER looks like: {guy_to_right_bet_size}')
     print(f'has_it_been_three_bet ON RIVER looks like: {has_it_been_three_bet}')
     print(f'no_players_to_act_ahead_of_me ON RIVER looks like: {no_players_to_act_ahead_of_me}')
@@ -431,6 +447,7 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
     logger.info(f'has_it_been_three_bet ON RIVER looks like: {has_it_been_three_bet}')
     logger.info(f'no_players_to_act_ahead_of_me ON RIVER looks like: {no_players_to_act_ahead_of_me}')
     extra_information['my_on_river_action'] = action_on_river
+
     return action_on_river, extra_information
 
 
@@ -548,7 +565,6 @@ def analyse_current_street(streets_completed, street_we_are_on, action, extra_in
                                                                flop_turn_river_cards_board_1, flop_turn_river_cards_board_2,
                                                                AMHOF, AMHOT, AMHOR)
             if action == 'FOLD':
-                click_fold_call_bet('FOLD', 10)
                 return 'FOLD', extra_information, False
             street_we_are_on = ftr.determine_on_what_street()
             if check_if_previous_street_detected(street_to_num_mapper, streets_completed, street_we_are_on):
@@ -633,8 +649,7 @@ def run_new_hand(extra_information={},
                     return end_hand_reason
 
                 if action == 'FOLD':
-                    click_fold_call_bet('FOLD', 10)
-                    logger.info(f'FOLDING current hand')
+                    logger.info('FOLDING, end_of_current_hand_we_folded_after_analyse_current_street')
                     return 'end_of_current_hand_we_folded_after_analyse_current_street'
 
         # Fill in strength of my hand on each street
@@ -651,7 +666,6 @@ def run_new_hand(extra_information={},
             if misdetected_board:
                 print('####################  BOARD WAS MISDETECTED, FOLDING CURRENT HAND  ###########################')
                 print(f'We are on street {ftr.determine_on_what_street()}')
-                click_fold_call_bet('FOLD', 10)
                 return 'misdetected_hand_folding_and_moving_to_next_hand'
 
 
@@ -698,12 +712,9 @@ while True:
                                                                suit_list=suit_list,
                                                                my_position=my_position,
                                                                streets_completed={'pre_flop_play': False, 'on_flop': False, 'on_turn': False, 'on_river': False, 'first_run': True})  # ENTRY POINT!!!!
-                # p1 = multiprocessing.Process(target=run_new_hand)
-                # p2 = multiprocessing.Process(target=bot_detection)
-                # p1.start()
-                # p2.start()
-                # p1.join()
-                # p2.join()
+                # Just so that I am clicking ONE TIME when FOLDING, click here only
+                # If we are here, it means we have broken out of current hand for whatever reason
+                click_fold_call_bet('FOLD', 10)
 
             except Exception as err:
                 os.system("echo 'PLEASE RE-START THE BOT, AN ERROR HAS BEEN HIT!!'")

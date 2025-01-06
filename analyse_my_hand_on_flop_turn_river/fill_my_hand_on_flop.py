@@ -779,6 +779,13 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_nut_straight_generator = self.flopped_nut_straight()
         self.flopped_nut_straight_flop1 = self.flopped_nut_straight_generator[0]
         self.flopped_nut_straight_flop2 = self.flopped_nut_straight_generator[1]
+        # Worth detecting if I have second nut straight or some straight
+        self.flopped_second_nut_straight_generator = self.flopped_second_nut_straight()
+        self.flopped_second_nut_straight_flop1 = self.flopped_second_nut_straight_generator[0]
+        self.flopped_second_nut_straight_flop2 = self.flopped_second_nut_straight_generator[1]
+        self.flopped_some_straight_generator = self.flopped_some_straight()
+        self.flopped_some_straight_flop1 = self.flopped_some_straight_generator[0]
+        self.flopped_some_straight_flop2 = self.flopped_some_straight_generator[1]
 
         # If I have nut flush draw (same suit) on both boards
         self.nut_flush_draw_both_flops_generator = self.nut_flush_draw_both_flops()
@@ -2016,6 +2023,35 @@ class FillHandOnFlop(FlopHelper):
             if all(card in self.num_list for card in self.two_card_combis_that_complete_the_straight_on_flop2[0]):
                 flopped_nut_straight_flop2 = True
         return flopped_nut_straight_flop1, flopped_nut_straight_flop2
+
+    def flopped_second_nut_straight(self):
+        """Returns if I have the second nut straight on either flops"""
+        flopped_second_nut_straight_flop1 = False
+        flopped_second_nut_straight_flop2 = False
+        if len(self.two_card_combis_that_complete_the_straight_on_flop1) >= 2:
+            if all(card in self.num_list for card in self.two_card_combis_that_complete_the_straight_on_flop1[1]):
+                flopped_second_nut_straight_flop1 = True
+        if len(self.two_card_combis_that_complete_the_straight_on_flop2) >= 2:
+            if all(card in self.num_list for card in self.two_card_combis_that_complete_the_straight_on_flop2[1]):
+                flopped_second_nut_straight_flop2 = True
+        return flopped_second_nut_straight_flop1, flopped_second_nut_straight_flop2
+
+    def flopped_some_straight(self):
+        """Returns if I have flopped some straight, includes second nut and nut straight"""
+        flopped_some_straight_flop1 = False
+        flopped_some_straight_flop2 = False
+        if self.two_card_combis_that_complete_the_straight_on_flop1:
+            for combi in self.two_card_combis_that_complete_the_straight_on_flop1:
+               if all(card in self.num_list for card in combi):
+                flopped_some_straight_flop1 = True
+                break
+        if self.two_card_combis_that_complete_the_straight_on_flop2:
+            for combi in self.two_card_combis_that_complete_the_straight_on_flop2:
+               if all(card in self.num_list for card in combi):
+                flopped_some_straight_flop2 = True
+                break
+
+        return flopped_some_straight_flop1, flopped_some_straight_flop2
 
     def any_flush_draw(self):
         """Returns True if I have ANY flush draw on the flop"""

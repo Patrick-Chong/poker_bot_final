@@ -42,7 +42,7 @@ class AnalyseFlopDecision:
                                                   hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                                   AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                                   my_SPR, my_SPR_before_any_betting, has_it_been_three_bet):
-
+        # breakpoint()
         # I have top set nothing complete on both flops
         if AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flopped_top_set_no_made_flush_straight_flop2:
             return 'BET', True
@@ -90,6 +90,16 @@ class AnalyseFlopDecision:
                     if my_SPR_before_any_betting >= 10:
                         # if my_SPR_before_any_betting >= 10 and it hasn't been three-bet,
                         # then the max player can bet is pot => bet is < 10% of my stack
+                        return 'CALL', False
+
+        # From bot_run8 scenario3_top_set_with_second_nut_straight
+        if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flopped_second_nut_straight_flop2) or \
+            (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.flopped_second_nut_straight_flop1):
+            if no_players_to_act_ahead_of_me <= 2:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    if not has_it_been_three_bet:
                         return 'CALL', False
 
 
