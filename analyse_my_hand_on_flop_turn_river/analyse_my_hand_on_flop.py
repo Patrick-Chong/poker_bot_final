@@ -150,6 +150,14 @@ class AnalyseFlopDecision:
             else:
                  return 'CALL', True
 
+        # Similar to directly below where I have trips with 3 or more overs,
+        # but I have something very strong on other flop like set or monster_draw. Get it in.
+        if (AMHOF.flopped_trips_tcp_three_more_overcards_flop1 and
+                any([AMHOF.flopped_what_set_flop2 or hand_ratings_flop2_summary.get('monster_draw')])) or \
+           (AMHOF.flopped_trips_tcp_three_more_overcards_flop2 and
+                any([AMHOF.flopped_what_set_flop1 or hand_ratings_flop1_summary.get('monster_draw')])) :
+            return 'BET', True
+
         # From scenario?? late December 2024; trips top card paired with 3 or more overs + nut flush or nut wrap draws other board -> BET
         if (AMHOF.flopped_trips_tcp_three_more_overcards_flop1 and any([hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary])) or \
            (AMHOF.flopped_trips_tcp_three_more_overcards_flop2 and any([hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop1_summary])):
@@ -522,7 +530,7 @@ class AnalyseFlopDecision:
         # TO DO: If my SPR is <= 1 on the flop, then pot and go all in regardless, too shallow to do anything else
         # need to be careful, if it is multiway the pot could be quite big relative to your stack, so maybe only
         # if it is heads up go in regardless - LEAVE THIS FOR NOW.
-        breakpoint()
+        # breakpoint()
         # Check vid scenario
         met_vid_scenario, vid_action, vid_check_raise = self.check_vid_scenario(AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                                                         my_SPR, my_SPR_before_any_betting, extra_information, has_it_been_three_bet,
@@ -545,7 +553,6 @@ class AnalyseFlopDecision:
                                                                         flopped_something_weak_flop1, flopped_something_weak_flop2)
         if met_bot_run_scenario:
             return br_action, br_check_raise
-
 
         # From bot review 4, where the SPR of opponents are 1.5 or less.
         # Can get it in with a lot less equity wise. e.g. suited to almost the nuts on both boards
@@ -640,19 +647,19 @@ class AnalyseFlopDecision:
                 any([hand_ratings_flop1_summary.get('made_hand_but_pot_dominated'),
                      hand_ratings_flop1_summary.get('strong_draw'),
                      hand_ratings_flop1_summary.get('monster_draw')]):
-            if no_players_to_act_ahead_of_me == 0:
+            if no_players_to_act_ahead_of_me == 0 or my_SPR >= 15:
                 if not self.guy_to_right_bet_size:
-                    if my_SPR >= 4 or my_SPR <= 1:
-                        return 'BET', False
-                else:  # TO DO: Add fold to 3-bet here
+                    return 'BET', False
+                else:
                     if has_it_been_three_bet:
                         return 'FOLD', False
-                    if my_SPR >= 4 or my_SPR <= 1:
-                        return 'CALL', False
+                    # Not sure whether I should go with it, if it has been 3-bet!
+                    # if my_SPR >= 4 or my_SPR <= 1:
+                    #     return 'CALL', False
             else:
                 if not self.guy_to_right_bet_size:
                     return 'CALL', False  # checking, OOP you do not want to BET if you have unsure hand
-                else:  # TO DO: Add fold to 3-bet here DONE
+                else:
                     if has_it_been_three_bet:
                         return 'FOLD', False
                     if my_SPR >= 4 or my_SPR <= 1:
@@ -664,9 +671,9 @@ class AnalyseFlopDecision:
             if no_players_to_act_ahead_of_me == 0:
                 if not self.guy_to_right_bet_size:
                     # can be more aggro later, lets take the free card
-                    return 'CALL', False
+                    # TO DO: add SPR consideration so that if opp check raises I have implied odds to call.
+                    return 'BET', False
                 else:
-                    # TO DO: add fold to three-bet DONE
                     # I am calling a bet or checking if I am last to act
                     if has_it_been_three_bet:
                         return 'FOLD', False
@@ -679,7 +686,7 @@ class AnalyseFlopDecision:
                 return 'BET', False
             else:
                 return 'CALL', False  # even three bets I would call and go with, with two monster draws
-
+        breakpoint()
         # check folding, hand not strong enough
         if not self.guy_to_right_bet_size:
             print('everyone checked behind me, so I am checking')
