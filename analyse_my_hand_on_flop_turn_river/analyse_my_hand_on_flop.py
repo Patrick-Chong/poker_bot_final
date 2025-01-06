@@ -686,7 +686,7 @@ class AnalyseFlopDecision:
                 return 'BET', False
             else:
                 return 'CALL', False  # even three bets I would call and go with, with two monster draws
-        breakpoint()
+
         # check folding, hand not strong enough
         if not self.guy_to_right_bet_size:
             print('everyone checked behind me, so I am checking')
