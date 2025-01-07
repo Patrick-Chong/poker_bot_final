@@ -19,7 +19,6 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         self.suit_list = suit_list
 
         self.pot_size = pot_size
-        self.guy_to_right_bet_size = guy_to_right_bet_size
 
     def analyse_my_hand_against_river(self, fold_tracker, my_position, guy_to_right_bet_size, extra_information,
                                       AMHOF, AMHOT, AMHOR, no_players_to_act_ahead_of_me,
@@ -60,8 +59,6 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
 
         # non-shared nuts on one river
         if hand_ratings_river1_summary.get('non_shared_nuts') or hand_ratings_river2_summary.get('non_shared_nuts'):
-            # want to consider if I have overhouse and opp has quads?
-            # TODO: maybe: later need to change this, maybe or is it just a cooler?
             return 'BET', True
         # shared nuts on both rivers
         if hand_ratings_river1_summary.get('shared_nuts') and hand_ratings_river2_summary.get('shared_nuts'):
@@ -79,21 +76,23 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                         if not has_it_been_three_bet:
                             return 'CALL', False
                         else:
+                            # it has been 3-bet
                             if hand_ratings_river2_summary.get('sth_strong_nothing_completed_on_river'):
-                                return 'CALL', False  # there's a good chance I am getting 3/4
+                                return 'CALL', False  # there's a good chance I am getting 3/4ed
                             if my_SPR_before_any_betting <= 1.5:
                                 return 'CALL', False
-                            return 'FOLD', False
+                # I am not last to act
                 else:
                     if not guy_to_right_bet_size:
-                        if extra_information.get('checked_on_turn') or no_players_in_pot <= 3:
+                        if extra_information.get('checked_on_turn') or no_players_to_act_ahead_of_me <= 1:
                             return 'BET', False
                     else:
                         if not has_it_been_three_bet:
                             return 'CALL', False
                         else:
+                            # it has been 3-bet
                             if hand_ratings_river2_summary.get('sth_strong_nothing_completed_on_river'):
-                                return 'CALL', False  # there's a good chance I am getting 3/4
+                                return 'CALL', False  # there's a good chance I am getting 3/4ed
                             else:
                                 return 'FOLD', False
         # Exactly the same as above but with rivers swapped around
@@ -112,7 +111,6 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                             return 'CALL', False  # there's a good chance I am getting 3/4
                         if my_SPR_before_any_betting <= 1.5:
                             return 'CALL', False
-                        return 'FOLD', False
             else:
                 if not guy_to_right_bet_size:
                     if extra_information.get('checked_on_turn') or no_players_in_pot <= 3:
@@ -128,7 +126,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                                 return 'CALL', False
                             return 'FOLD', False
 
-        # Below are considerations where I hit something decent made on the turn
+        # Below are considerations where I HIT SOMETHING DECENT MADE ON TURN
         turned_something_made_turn1 = True if any([AMHOT.turned_second_nut_flush_turn1, (
             AMHOT.turned_second_nut_house_turn1, AMHOT.turned_weak_house_turn1, AMHOT.turned_underhouse_turn1,
             AMHOT.turned_trips_turn1), AMHOT.turned_some_straight_turn1]) else False
@@ -171,7 +169,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                         return 'CALL', False
 
         # check/fold - I don't have a strong enough hand
-        if not self.guy_to_right_bet_size:
+        if not guy_to_right_bet_size:
             return 'CALL', False
         else:
             return 'FOLD', False
