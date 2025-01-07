@@ -183,7 +183,7 @@ class TestScenarios(TestFlopScenarios):
                                                                        has_it_been_three_bet, player_plaques,
                                                                        SPR_of_table,
                                                                        no_players_in_pot, total_pot_including_bets)
-        breakpoint()
+        # breakpoint()
 
         assert action_on_flop == 'BET'
         assert not check_raise_hand_condition

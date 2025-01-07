@@ -522,7 +522,7 @@ class AnalyseFlopDecision:
         # TO DO: If my SPR is <= 1 on the flop, then pot and go all in regardless, too shallow to do anything else
         # need to be careful, if it is multiway the pot could be quite big relative to your stack, so maybe only
         # if it is heads up go in regardless - LEAVE THIS FOR NOW.
-        breakpoint()
+        # breakpoint()
         # Check vid scenario
         met_vid_scenario, vid_action, vid_check_raise = self.check_vid_scenario(AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                                                         my_SPR, my_SPR_before_any_betting, extra_information, has_it_been_three_bet,

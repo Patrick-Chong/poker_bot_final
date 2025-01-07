@@ -22,6 +22,10 @@ no_players_to_act_ahead_of_me = 0
 hit_anything_hand_ratings_flop1 = False
 hit_anything_hand_ratings_flop2 = False
 has_it_been_three_bet = False
+SPR_of_table = {}
+player_plaques = {}
+no_players_in_pot = 5
+total_pot_including_bets = pot_size
 
 class TestAnalyseFlopDecision:
     @pytest.mark.parametrize('guy_to_right_bet_size,pot_size,expected', [
@@ -84,7 +88,7 @@ class TestAnalyseFlopDecision:
                                                                    my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
                                                                    hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                                                    AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                                                                   my_SPR)
+                                                                   my_SPR, my_SPR_before_any_betting, has_it_been_three_bet)
             assert actual == expected
 
     @pytest.mark.parametrize('flopped_underhouse_flop1,flopped_trips_flop1,flopped_house_with_overhouse_avail_flop1,'
@@ -405,7 +409,9 @@ class TestAnalyseFlopDecision:
                                                 my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
                                                 hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                                 AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                                                my_SPR, my_SPR_before_any_betting, extra_information, has_it_been_three_bet)
+                                                my_SPR, my_SPR_before_any_betting, extra_information, has_it_been_three_bet,
+                                                SPR_of_table, my_position, player_plaques, no_players_in_pot,
+                                                pot_size, total_pot_including_bets)
             assert actual == expected_res
 
     @pytest.mark.parametrize(

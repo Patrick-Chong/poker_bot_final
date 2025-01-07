@@ -713,7 +713,7 @@ class FillHandOnFlop(FlopHelper):
         self.nothing_completed_flop1 = True if (not self.is_board_paired_on_flop1 and not self.is_flush_completed_on_flop1 and not self.is_straight_completed_on_flop1) else False
         self.nothing_completed_flop2 = True if (not self.is_board_paired_on_flop2 and not self.is_flush_completed_on_flop2 and not self.is_straight_completed_on_flop2) else False
 
-        self.any_straight_or_wrap_draw_in_my_hand_generator = self.any_straight_or_wrap_draw()
+        self.any_straight_or_wrap_draw_in_my_hand_generator = self.any_straight_or_wrap_draw_in_my_hand()
         self.any_straight_draw_flop1 = self.any_straight_or_wrap_draw_in_my_hand_generator[0]
         self.any_straight_draw_flop2 = self.any_straight_or_wrap_draw_in_my_hand_generator[1]
         self.any_wrap_draw_flop1 = self.any_straight_or_wrap_draw_in_my_hand_generator[2]
@@ -853,8 +853,8 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_nut_wrap_on_non_rainbow_board_flop1 = self.flopped_nut_wrap_on_flop_generator[2]
         self.flopped_nut_wrap_on_non_rainbow_board_flop2 = self.flopped_nut_wrap_on_flop_generator[3]
 
-        self.open_ended_straight_flop1_non_rainbow = self.any_straight_or_wrap_draw_generator[2]
-        self.open_ended_straight_flop2_non_rainbow = self.any_straight_or_wrap_draw_generator[3]
+        self.open_ended_straight_flop1_non_rainbow = self.any_straight_or_wrap_draw_in_my_hand_generator[0]
+        self.open_ended_straight_flop2_non_rainbow = self.any_straight_or_wrap_draw_in_my_hand_generator[1]
         
         self.nut_flush_draw_flop1 = self.nut_flush_draw_generator[0]
         self.nut_flush_draw_flop2 = self.nut_flush_draw_generator[1]
@@ -1953,7 +1953,7 @@ class FillHandOnFlop(FlopHelper):
 
         return nut_flush_draw_flop1, nut_flush_draw_flop2
 
-    def any_straight_or_wrap_draw(self):
+    def any_straight_or_wrap_draw_in_my_hand(self):
         """Returns True if I have ANY straight or wrap draw on the flop"""
         any_wrap_draw_flop1 = False
         any_wrap_draw_flop2 = False
