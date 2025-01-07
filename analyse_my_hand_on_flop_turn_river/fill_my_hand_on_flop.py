@@ -601,8 +601,6 @@ class FlopHelper:
         (R)!!!! ONE THING TO NOTE IS THAT IN THIS CASE I CAN RETURN ALL STRAIGHT FLUSH COMBIS ON EITHER
         BOARDS ALL IN ONE - DON'Y NEED TO SPLIT UP INTO FLOP1 AND FLOP2 !!! - THINK ABOUT IT ;) """
         two_card_straight_flush_combis = []
-        flop1_nums = [card[0] for card in self.flop1]
-        flop2_nums = [card[0] for card in self.flop2]
 
         if self.is_flush_completed_on_flop1 and self.two_card_combis_that_complete_the_straight_on_flop1:
             # check for each straight completing combi if the suits are the flush completing kind, if so we have a straight flush!
@@ -715,11 +713,11 @@ class FillHandOnFlop(FlopHelper):
         self.nothing_completed_flop1 = True if (not self.is_board_paired_on_flop1 and not self.is_flush_completed_on_flop1 and not self.is_straight_completed_on_flop1) else False
         self.nothing_completed_flop2 = True if (not self.is_board_paired_on_flop2 and not self.is_flush_completed_on_flop2 and not self.is_straight_completed_on_flop2) else False
 
-        self.any_straight_or_wrap_draw_generator = self.any_straight_or_wrap_draw()
-        self.any_straight_draw_flop1 = self.any_straight_or_wrap_draw_generator[0]
-        self.any_straight_draw_flop2 = self.any_straight_or_wrap_draw_generator[1]
-        self.any_wrap_draw_flop1 = self.any_straight_or_wrap_draw_generator[2]
-        self.any_wrap_draw_flop2 = self.any_straight_or_wrap_draw_generator[3]
+        self.any_straight_or_wrap_draw_in_my_hand_generator = self.any_straight_or_wrap_draw()
+        self.any_straight_draw_flop1 = self.any_straight_or_wrap_draw_in_my_hand_generator[0]
+        self.any_straight_draw_flop2 = self.any_straight_or_wrap_draw_in_my_hand_generator[1]
+        self.any_wrap_draw_flop1 = self.any_straight_or_wrap_draw_in_my_hand_generator[2]
+        self.any_wrap_draw_flop2 = self.any_straight_or_wrap_draw_in_my_hand_generator[3]
         self.any_straight_or_wrap_draw_flop1 = True if self.any_straight_draw_flop1 or self.any_wrap_draw_flop1 else False
         self.any_straight_or_wrap_draw_flop2 = True if self.any_straight_draw_flop2 or self.any_wrap_draw_flop2 else False
 
