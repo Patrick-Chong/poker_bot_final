@@ -1122,11 +1122,13 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop1_draw['monster_draw']['nut_flush_nut_wrap_flop1'] = self.nut_flush_nut_wrap_flop1
         hand_ratings_flop1_draw['monster_draw']['nut_flush_draw_and_open_ended_straight_flop1'] = self.nut_flush_draw_and_open_ended_straight_flop1
         hand_ratings_flop1_draw['monster_draw']['AKQJ10_wrap_nut_flush_draw_flop1'] = self.AKQJ10_wrap_nut_flush_draw_flop1
+        hand_ratings_flop1_draw['monster_draw']['nut_flush_draw_any_set_flop1'] = self.nut_flush_draw_any_set_flop1
         # flop2
         hand_ratings_flop2_draw['monster_draw']['flopped_nut_flush_draw_any_wrap_flop2'] = self.flopped_nut_flush_draw_any_wrap_flop2
         hand_ratings_flop2_draw['monster_draw']['nut_flush_nut_wrap_flop2'] = self.nut_flush_nut_wrap_flop2
         hand_ratings_flop2_draw['monster_draw']['nut_flush_draw_and_open_ended_straight_flop2'] = self.nut_flush_draw_and_open_ended_straight_flop2
         hand_ratings_flop2_draw['monster_draw']['AKQJ10_wrap_nut_flush_draw_flop2'] = self.AKQJ10_wrap_nut_flush_draw_flop2
+        hand_ratings_flop1_draw['monster_draw']['nut_flush_draw_any_set_flop2'] = self.nut_flush_draw_any_set_flop2
 
         # summary of what I hit on turn
         hand_ratings_flop1_summary = dict()
@@ -1637,20 +1639,20 @@ class FillHandOnFlop(FlopHelper):
         flop1_nut_flush_nums_index_tracker = []
         flop2_nut_flush_nums_index_tracker = []
         if self.is_flush_completed_on_flop1:
-            for card in self.num_list:
+            for pos,card in enumerate(self.num_list):
                 if card == self.nut_flush_nums_flop1:
-                    flop1_nut_flush_nums_index_tracker.append(self.num_list.index(card))
+                    flop1_nut_flush_nums_index_tracker.append(pos)
         for index in flop1_nut_flush_nums_index_tracker:
             if self.suit_list[index] == self.nut_flush_suit_flop1:
                 flop1_nut_flush = True
-
         if self.is_flush_completed_on_flop2:
-            for card in self.num_list:
+            for pos,card in enumerate(self.num_list):
                 if card == self.nut_flush_nums_flop2:
-                    flop2_nut_flush_nums_index_tracker.append(self.num_list.index(card))
+                    flop2_nut_flush_nums_index_tracker.append(pos)
         for index in flop2_nut_flush_nums_index_tracker:
             if self.suit_list[index] == self.nut_flush_suit_flop2:
                 flop2_nut_flush = True
+
         return flop1_nut_flush, flop2_nut_flush
 
     def top_set_no_made_flush_straight_checker(self):

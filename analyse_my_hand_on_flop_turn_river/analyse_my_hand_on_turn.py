@@ -236,23 +236,14 @@ class AnalyseTurnDecision:
                             return 'CALL', False
 
         # mini exploit - I don't have anything on paired board but something on other board
-        if not any([hand_ratings_board1_summary.get('strong_backup_hand'),
-                    hand_ratings_board1_summary.get('made_hand_but_pot_dominated'),
-                    hand_ratings_board1_summary.get('stronger_draw'),
-                    hand_ratings_board1_summary.get('shared_nuts')]) or \
-                any([hand_ratings_board2_summary.get('strong_backup_hand'),
-                     hand_ratings_board2_summary.get('made_hand_but_pot_dominated'),
-                     hand_ratings_board2_summary.get('stronger_draw'),
-                     hand_ratings_board2_summary.get('shared_nuts')]):
+        if (AMHOT.did_board_pair_on_turn1 and any([hand_ratings_board2_summary[rated] for rated in hand_ratings_board2_summary])) or \
+                (AMHOT.did_board_pair_on_turn2 and any([hand_ratings_board1_summary[rated] for rated in hand_ratings_board1_summary])):
             if extra_information.get('i_bet_on_flop') or extra_information.get('checked_on_flop'):
-                if no_players_to_act_ahead_of_me == 0:
+                if no_players_to_act_ahead_of_me <= 1:
+                    # I want to be in position in case someone calls, then easier decision on the river.
                     if not self.guy_to_right_bet_size:
                         if my_SPR >= 4:
                             return 'BET', False
-                # Special condition where <= 3 players in pot
-                if no_players_in_pot <= 3:
-                    if not self.guy_to_right_bet_size:
-                        return 'BET', False
 
         # Check folding, my hand is not strong enough
         if not guy_to_right_bet_size:
