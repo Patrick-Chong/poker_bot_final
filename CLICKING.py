@@ -76,8 +76,8 @@ def click_fold_call_bet(action, my_SPR_before_any_betting,
         if my_SPR_before_any_betting <= 1.99:  # my_SPR is too low to CR, just bet, it is most likely going to go in
             action = 'BET'
         else:
-            print('CHECK RAISING!!!')
-            logger.info('CHECK RAISING!!!')
+            print('##### I AM CHECK RAISING ######')
+            logger.info('##### I AM CHECK RAISING ######')
             action = 'CALL'  # this is a CHECK
 
     if action == 'FOLD':

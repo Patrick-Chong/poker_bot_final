@@ -387,12 +387,10 @@ class FillMyHandOnTurn:
         hand_ratings_turn1_made['strong_backup_hand']['turned_some_set_nothing_completed_turn1'] = self.turned_some_set_nothing_completed_turn1
         hand_ratings_turn1_made['strong_backup_hand']['turned_top_two_pair_turn1'] = self.turned_top_two_pair_turn1
         hand_ratings_turn1_made['strong_backup_hand']['turned_top_pair_with_another_pair_turn1'] = self.turned_top_pair_with_another_pair_turn1
-        hand_ratings_turn1_made['strong_backup_hand']['turned_trips_turn1'] = self.turned_trips_turn1
         # flop2
         hand_ratings_turn2_made['strong_backup_hand']['turned_some_set_nothing_completed_turn2'] = self.turned_some_set_nothing_completed_turn2
         hand_ratings_turn2_made['strong_backup_hand']['turned_top_two_pair_turn2'] = self.turned_top_two_pair_turn2
         hand_ratings_turn2_made['strong_backup_hand']['turned_top_pair_with_another_pair_turn2'] = self.turned_top_pair_with_another_pair_turn2
-        hand_ratings_turn2_made['strong_backup_hand']['turned_trips_turn2'] = self.turned_trips_turn2
 
         # MADE HAND POTENTIALLY DOMINATED
         # flop1

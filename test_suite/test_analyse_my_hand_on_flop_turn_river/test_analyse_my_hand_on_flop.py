@@ -22,21 +22,12 @@ no_players_to_act_ahead_of_me = 0
 hit_anything_hand_ratings_flop1 = False
 hit_anything_hand_ratings_flop2 = False
 has_it_been_three_bet = False
+SPR_of_table = {}
+player_plaques = {}
+no_players_in_pot = 5
+total_pot_including_bets = pot_size
 
 class TestAnalyseFlopDecision:
-    @pytest.mark.parametrize('guy_to_right_bet_size,pot_size,expected', [
-        (0, 5, False),
-        (5, 6, False),
-        (11, 3, True),
-    ])
-    def test_has_it_been_three_bet_or_more(self, guy_to_right_bet_size, pot_size, expected):
-        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
-            afd = AnalyseFlopDecision(guy_to_right_bet_size, pot_size,
-                                      my_position, num_list, suit_list, big_blind)
-            afd.pot_size = pot_size
-            afd.guy_to_right_bet_size = guy_to_right_bet_size
-            actual = afd.has_it_been_three_bet_or_more()
-            assert actual == expected
 
     @pytest.mark.parametrize('flopped_top_set_no_made_flush_straight_flop1,'
                              'flopped_top_set_no_made_flush_straight_flop2,'
@@ -84,7 +75,7 @@ class TestAnalyseFlopDecision:
                                                                    my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
                                                                    hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                                                    AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                                                                   my_SPR)
+                                                                   my_SPR, my_SPR_before_any_betting, has_it_been_three_bet)
             assert actual == expected
 
     @pytest.mark.parametrize('flopped_underhouse_flop1,flopped_trips_flop1,flopped_house_with_overhouse_avail_flop1,'
@@ -405,7 +396,9 @@ class TestAnalyseFlopDecision:
                                                 my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
                                                 hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                                 AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                                                my_SPR, my_SPR_before_any_betting, extra_information, has_it_been_three_bet)
+                                                my_SPR, my_SPR_before_any_betting, extra_information, has_it_been_three_bet,
+                                                SPR_of_table, my_position, player_plaques, no_players_in_pot,
+                                                pot_size, total_pot_including_bets)
             assert actual == expected_res
 
     @pytest.mark.parametrize(

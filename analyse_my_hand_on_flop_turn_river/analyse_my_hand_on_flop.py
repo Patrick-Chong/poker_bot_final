@@ -19,23 +19,33 @@ class AnalyseFlopDecision:
         self.suit_list = suit_list
         self.big_blind = big_blind
 
-    def has_it_been_three_bet_or_more(self):
-        """This won't be perfect because someone could bet small, and someone after that could raise pot.
-        So it won't be exactly 3 or 4x pot for example.
-        To be safe, I would say that since a 'BET' is 1X the pot. Let's say that 2.5X or more is considered a
-        three bet.
+    def flopped_any_set_nut_flush_draw_flop(self, my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
+                                            my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
+                                            hand_ratings_flop1_summary, hand_ratings_flop2_summary,
+                                            AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
+                                            my_SPR, my_SPR_before_any_betting, has_it_been_three_bet):
+        # top set nut flush draw + something rated ob
+        if (AMHOF.flopped_top_set_nut_flush_draw_flop1 and any(hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary)) or \
+            (AMHOF.flopped_top_set_nut_flush_draw_flop2 and any(hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop1_summary)):
+            return 'BET', False
 
-        And I've checked that the pot size is how much is in the pot, and does NOT include what people
-        have bet in this round of betting.
+        # any set nut flush draw
 
-        OUTSTANDING ISSUE:  as mentioned above, that distinction is quite important, whether someone
-        has bet and others have called or soeone has raised a bet.
-        Does it make a difference?
-        Yes, the difference is that you are calling 1x the pot vs 3 or 4X the pot!!
-        If you can differentiate this then there is no difference beyond it."""
-        if self.guy_to_right_bet_size >= 2.5*self.pot_size:
-            return True
-        return False
+        # even if I have just top set nut flush draw, if no one bet before me, I should bet.
+        # good chance I will hit absolute non-shared nuts on turn
+        if AMHOF.flopped_top_set_nut_flush_draw_flop1:
+            if not guy_to_right_bet_size:
+                return 'BET', False
+            else:
+                # regardless of other board, I think I would call this if it hasn't been 3-bet
+                if not has_it_been_three_bet:
+                    return 'CALL', False
+                else:
+                    # money likely going in, so check if other flop completed.
+
+
+
+
 
     def flopped_top_set_no_made_straight_or_flush(self, my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
                                                   my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
@@ -566,6 +576,13 @@ class AnalyseFlopDecision:
         if hand_ratings_flop1_summary.get('made_hand_wont_change') or hand_ratings_flop2_summary.get('made_hand_wont_change'):
             return 'BET', True
 
+        # Treat nut flush draw with any set separately
+        if AMHOF.flopped_any_set_nut_flush_draw_flop1 or AMHOF.flopped_any_set_nut_flush_draw_flop2:
+            return self.flopped_any_set_nut_flush_draw_flop(my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
+                                                            my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
+                                                            hand_ratings_flop1_summary, hand_ratings_flop2_summary,
+                                                            AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
+                                                            my_SPR, my_SPR_before_any_betting, has_it_been_three_bet)
 
         # Treat top set nothing completed separately
         if AMHOF.flopped_top_set_no_made_flush_straight_flop1 or AMHOF.flopped_top_set_no_made_flush_straight_flop2:
@@ -698,7 +715,7 @@ class AnalyseFlopDecision:
             print(f'player_plaques looks like {player_plaques}')
             return 'FOLD', False
 
-    #     Reminder for CHECK-RAISING:
+    #     Reminder for CHECK-RAISING ON THE FLOP**:
     #     SPR CONSIDERATIONS
     #     1. An SPR of 12x the pot on the flop means if you bet pot on each street all the money can go in by the river.
     #     2. An SPR of 27x the pot on the flop, if I go for a check raise on the flop, and bet the pot on every subsequent
