@@ -80,6 +80,7 @@ class FlopHelper:
         self.straight_draw_on_flop_generator = self.straight_draw_on_flop()
         self.two_card_straight_draw_combi_flop1 = self.straight_draw_on_flop_generator[0]
         self.two_card_straight_draw_combi_flop2 = self.straight_draw_on_flop_generator[1]
+        # self.one_card_inside_
 
         # Is the flop a rainbow_board
         self.is_flop_rainbow_generator = self.is_flop_rainbow()
@@ -831,6 +832,13 @@ class FillHandOnFlop(FlopHelper):
         self.top_set_two_toned_flop1 = True if self.flopped_top_set_no_made_flush_straight_flop1 and self.flop1_two_toned else False
         self.top_set_two_toned_flop2 = True if self.flopped_top_set_no_made_flush_straight_flop2 and self.flop2_two_toned else False
 
+        # Top set / any set with nut flush draw
+        self.flopped_top_or_any_set_nut_flush_draw_generator = self.flopped_top_or_any_set_nut_flush_draw()
+        self.flopped_top_set_nut_flush_draw_flop1 = self.flopped_top_or_any_set_nut_flush_draw_generator[0]
+        self.flopped_top_set_nut_flush_draw_flop2 = self.flopped_top_or_any_set_nut_flush_draw_generator[1]
+        self.flopped_any_set_nut_flush_draw_flop1 = self.flopped_top_or_any_set_nut_flush_draw_generator[2]
+        self.flopped_any_set_nut_flush_draw_flop2 = self.flopped_top_or_any_set_nut_flush_draw_generator[3]
+
         # underhouse helper
         self.flopped_underhouse_generator = self.flopped_under_house()
         self.flopped_underhouse_flop1 = self.flopped_underhouse_generator[0]
@@ -1008,7 +1016,6 @@ class FillHandOnFlop(FlopHelper):
         self.AKQJ10_wrap_nut_flush_draw_flop2 = self.AKQJ10_wrap_nut_flush_draw_generator[1]
 
     def my_hand_ratings_on_both_flops(self, extra_information):
-
         hand_ratings_flop1_made = dict()
         hand_ratings_flop2_made = dict()
         hand_ratings_flop1_draw = dict()
@@ -1668,6 +1675,13 @@ class FillHandOnFlop(FlopHelper):
             top_set_no_made_flush_straight_flop2 = False
 
         return top_set_no_made_flush_straight_flop1, top_set_no_made_flush_straight_flop2
+
+    def flopped_top_or_any_set_nut_flush_draw(self):
+        top_set_nut_flush_draw_flop1 = True if self.flopped_what_set_flop1 == 'top' and self.flopped_nut_flush_draw_flop1 else False
+        top_set_nut_flush_draw_flop2 = True if self.flopped_what_set_flop2 == 'top' and self.flopped_nut_flush_draw_flop2 else False
+        any_set_nut_flush_draw_flop1 = True if self.flopped_what_set_flop1 and self.flopped_nut_flush_draw_flop1 else False
+        any_set_nut_flush_draw_flop2 = True if self.flopped_what_set_flop2 and self.flopped_nut_flush_draw_flop2 else False
+        return top_set_nut_flush_draw_flop1, top_set_nut_flush_draw_flop2, any_set_nut_flush_draw_flop1, any_set_nut_flush_draw_flop2
 
     def nut_flush_draw_any_wrap_or_straight(self):
         flopped_non_nut_wrap_nut_flush_draw_flop1 = True if self.flopped_nut_flush_draw_flop1 and self.any_straight_or_wrap_draw_flop1 else False

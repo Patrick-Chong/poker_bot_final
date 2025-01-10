@@ -187,3 +187,48 @@ class TestScenarios(TestFlopScenarios):
 
         assert action_on_flop == 'BET'
         assert not check_raise_hand_condition
+
+    # testing two scenarios from email
+    def test_bot_run_scenario4(self):
+        """
+        nut flush draw with inside straight d
+        """
+        guy_to_right_bet_size = 0
+        pot_size = 3
+        total_pot_including_bets = 3
+        my_position = 4
+        num_list = [14, 14, 13, 12, 2, 2]
+        suit_list = ['H', 'D', 'D', 'C', 'C', 'C']
+        big_blind = 2
+
+        flop1, flop2 = [[14, 'S'], [3, 'D'], [2, 'D']], [[14, 'C'], [7, 'C'], [3, 'C']]
+        extra_information = {}
+        no_players_to_act_ahead_of_me = 2
+        my_SPR = 8
+        my_SPR_before_any_betting = 8
+        has_it_been_three_bet = False
+        player_plaques = {1: 'blue', 2: 'blue', 3: 'blue', 4: None, 5: None, 6: None}
+        SPR_of_table = {1: 4.5, 2: 9, 3: 9, 4: 1.3, 5: 10, 6: 9.3}
+        no_players_in_pot = 6
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list,
+                                                                                                        suit_list,
+                                                                                                        flop1,
+                                                                                                        flop2,
+                                                                                                        my_position,
+                                                                                                        extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position,
+                                                                       num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary,
+                                                                       hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information,
+                                                                       no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting,
+                                                                       has_it_been_three_bet, player_plaques,
+                                                                       SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets)
+        breakpoint()
+
+        assert action_on_flop == 'BET'
+        assert not check_raise_hand_condition
