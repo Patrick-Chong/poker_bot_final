@@ -13,6 +13,8 @@ class FlopHelper:
     def __init__(self, num_list, suit_list, flop1, flop2):
         self.flop1 = flop1
         self.flop2 = flop2
+        self.flop1_nums = [card[0] for card in flop1]
+        self.flop2_nums = [card[0] for card in flop2]
         # self.flop1 = [[14, 'S'], [6, 'S'], [5, 'C']]
         self.num_list = num_list
         self.suit_list = suit_list
@@ -628,7 +630,11 @@ class FlopHelper:
         return flop1_is_dry, flop2_is_dry
 
     def one_toned_flop(self):
-        """Returns True if the board is one toned, i.e. only flush draw or straight draw present but NOT both."""
+        """Returns True if the board is one toned.
+        N.B. One toned flush is intuitive.
+        For one-toned straight if two or less gap then it is True.
+        BUT for two-toned, the straight needs to be one gap or less,
+        two gap I won't count it."""
         flop1_one_toned = False
         flop2_one_toned = False
         if (self.is_flush_draw_on_flop1 and not self.two_card_straight_draw_combi_flop1) or (not self.is_flush_draw_on_flop1 and self.two_card_straight_draw_combi_flop1) or \
@@ -640,9 +646,14 @@ class FlopHelper:
         return flop1_one_toned, flop2_one_toned
 
     def two_toned_check(self):
-        """Returns True if flop has both a flush and straight draw on board """
-        flop1_two_toned = True if self.nut_flush_draw_nums_on_flop1 and self.two_card_straight_draw_combi_flop1 else False
-        flop2_two_toned = True if self.nut_flush_draw_nums_on_flop2 and self.two_card_straight_draw_combi_flop2 else False
+        """Returns True if flop has both a flush and straight draw on board.
+        N.B. IMPORTANTLY:
+        For the straight part of two-toned I will only consider if the two cards have at
+        most one gap between them. If they have two gaps, it won't count."""
+        flop1_nums_max_one_gapper = True if (self.flop1_nums[0] - self.flop1_nums[1] in (1, 2)) or (self.flop1_nums[1] - self.flop1_nums[2] in (1, 2)) else False
+        flop2_nums_max_one_gapper = True if (self.flop2_nums[0] - self.flop2_nums[1] in (1, 2)) or (self.flop2_nums[1] - self.flop2_nums[2] in (1, 2)) else False
+        flop1_two_toned = True if self.nut_flush_draw_nums_on_flop1 and flop1_nums_max_one_gapper else False
+        flop2_two_toned = True if self.nut_flush_draw_nums_on_flop2 and flop2_nums_max_one_gapper else False
         return flop1_two_toned, flop2_two_toned
     
     def wrap_condition_for_very_connected_board_gen(self):
@@ -965,7 +976,7 @@ class FillHandOnFlop(FlopHelper):
         self.nut_flush_draw_any_set_flop1 = self.nut_flush_draw_any_set_generator[2]
         self.nut_flush_draw_any_set_flop2 = self.nut_flush_draw_any_set_generator[3]
 
-        # STRONG BUT POTENTIALLY DOMINATED HANDS
+        # MADE BUT POTENTIALLY DOMINATED HANDS
         # 1) any set with nothing completed
         # 2) top two pair with nut flush draw
         # 3) two pair ace king nothing completed and not three bet pre_flop by others
@@ -986,6 +997,18 @@ class FillHandOnFlop(FlopHelper):
         self.AKQJ10_wrap_top_two_pair_or_two_pair_with_top_pair_generator = self.wrap_top_two_pair_or_two_pair_with_top_pair()
         self.AKQJ10_wrap_top_two_pair_or_two_pair_with_top_pair_flop1 = self.AKQJ10_wrap_top_two_pair_or_two_pair_with_top_pair_generator[0]
         self.AKQJ10_wrap_top_two_pair_or_two_pair_with_top_pair_flop2 = self.AKQJ10_wrap_top_two_pair_or_two_pair_with_top_pair_generator[1]
+
+        self.top_two_pair_on_dry_flop_gen = self.top_two_pair_on_dry_flop()
+        self.top_two_pair_on_dry_flop1 = self.top_two_pair_on_dry_flop_gen[0]
+        self.top_two_pair_on_dry_flop2 = self.top_two_pair_on_dry_flop_gen[1]
+
+        self.any_set_on_dry_flop_gen = self.any_set_on_dry_flop()
+        self.any_set_on_dry_flop1 = self.any_set_on_dry_flop_gen[0]
+        self.any_set_on_dry_flop2 = self.any_set_on_dry_flop_gen[1]
+
+        self.any_set_on_one_toned_flop_gen = self.any_set_on_one_toned_flop()
+        self.any_set_on_one_toned_flop1 = self.any_set_on_one_toned_flop_gen[0]
+        self.any_set_on_one_toned_flop2 = self.any_set_on_one_toned_flop_gen[1]
 
         # MONSTER DRAW
         # 1) nut flush draw any wrap or straight draw
@@ -1111,11 +1134,17 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop1_made['made_hand_but_pot_dominated']['flopped_top_two_pair_with_nut_flush_draw_flop1'] = self.flopped_top_two_pair_with_nut_flush_draw_flop1
         hand_ratings_flop1_made['made_hand_but_pot_dominated']['two_pair_ace_king_no_three_bet_pre_flop1'] = self.two_pair_ace_king_no_three_bet_pre_flop1
         hand_ratings_flop1_made['made_hand_but_pot_dominated']['AKQJ10_wrap_top_two_pair_or_two_pair_with_top_pair_flop1'] = self.AKQJ10_wrap_top_two_pair_or_two_pair_with_top_pair_flop1
+        hand_ratings_flop1_made['made_hand_but_pot_dominated']['top_two_pair_on_dry_flop1'] = self.top_two_pair_on_dry_flop1
+        hand_ratings_flop1_made['made_hand_but_pot_dominated']['any_set_on_dry_flop1'] = self.any_set_on_dry_flop1
+        hand_ratings_flop1_made['made_hand_but_pot_dominated']['any_set_on_one_toned_flop1'] = self.any_set_on_one_toned_flop1
         # flop2
         hand_ratings_flop2_made['made_hand_but_pot_dominated']['flopped_any_set_nothing_completed_flop2'] = self.flopped_any_set_nothing_completed_flop2
         hand_ratings_flop2_made['made_hand_but_pot_dominated']['flopped_top_two_pair_with_nut_flush_draw_flop2'] = self.flopped_top_two_pair_with_nut_flush_draw_flop2
         hand_ratings_flop2_made['made_hand_but_pot_dominated']['two_pair_ace_king_no_three_bet_pre_flop2'] = self.two_pair_ace_king_no_three_bet_pre_flop2
         hand_ratings_flop2_made['made_hand_but_pot_dominated']['AKQJ10_wrap_top_two_pair_or_two_pair_with_top_pair_flop2'] = self.AKQJ10_wrap_top_two_pair_or_two_pair_with_top_pair_flop2
+        hand_ratings_flop2_made['made_hand_but_pot_dominated']['top_two_pair_on_dry_flop2'] = self.top_two_pair_on_dry_flop2
+        hand_ratings_flop2_made['made_hand_but_pot_dominated']['any_set_on_dry_flop2'] = self.any_set_on_dry_flop2
+        hand_ratings_flop2_made['made_hand_but_pot_dominated']['any_set_on_one_toned_flop2'] = self.any_set_on_one_toned_flop2
         # MONSTER DRAW
         # flop1
         hand_ratings_flop1_draw['monster_draw']['flopped_nut_flush_draw_any_wrap_flop1'] = self.flopped_nut_flush_draw_any_wrap_flop1
@@ -1873,6 +1902,21 @@ class FillHandOnFlop(FlopHelper):
         if len(set(flop_nums)) < 3:
             AKQJ10_wrap_top_two_pair_or_two_pair_with_top_pair_flop2 = False
         return AKQJ10_wrap_top_two_pair_or_two_pair_with_top_pair_flop1, AKQJ10_wrap_top_two_pair_or_two_pair_with_top_pair_flop2
+
+    def top_two_pair_on_dry_flop(self):
+        top_two_pair_dry_flop1 = True if self.flopped_top_two_pair_on_flop1 and self.dry_flop1 else False
+        top_two_pair_dry_flop2 = True if self.flopped_top_two_pair_on_flop2 and self.dry_flop2 else False
+        return top_two_pair_dry_flop1, top_two_pair_dry_flop2
+
+    def any_set_on_dry_flop(self):
+        any_set_on_dry_flop1 = True if self.flopped_what_set_flop1 and self.dry_flop1 else False
+        any_set_on_dry_flop2 = True if self.flopped_what_set_flop2 and self.dry_flop2 else False
+        return any_set_on_dry_flop1, any_set_on_dry_flop2
+
+    def any_set_on_one_toned_flop(self):
+        any_set_on_one_toned_flop1 = True if self.flopped_what_set_flop1 and self.flop1_one_toned else False
+        any_set_on_one_toned_flop2 = True if self.flopped_what_set_flop2 and self.flop2_one_toned else False
+        return any_set_on_one_toned_flop1, any_set_on_one_toned_flop2
 
     def AKQJ10_wrap_nut_flush_draw(self):
         AKQJ10_wrap_nut_flush_draw_flop1 = True if self.AKQJ10_wrap_with_flush_redraw_flop1 and self.flopped_nut_flush_draw_flop1 else False
