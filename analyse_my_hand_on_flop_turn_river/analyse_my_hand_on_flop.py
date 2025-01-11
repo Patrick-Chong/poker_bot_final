@@ -42,7 +42,7 @@ class AnalyseFlopDecision:
                     return 'CALL', False
                 else:
                     # money likely going in, so check if other flop completed.
-
+                    return 'CALL', False
 
 
 
@@ -617,7 +617,8 @@ class AnalyseFlopDecision:
                              my_SPR, extra_information, flopped_something_weak_flop1, flopped_something_weak_flop2,
                             has_it_been_three_bet)
 
-        # MAIN STRATEGY
+        # BELOW is strat for when BOTH flops are NOT completed
+
         # 1 + anything (except 3, then call a BET or BET if checked to me)
         if hand_ratings_flop1_summary.get('made_hand_unlikely_to_change') and any([hand_ratings_flop2_summary.get('made_nuts_but_vulnerable'),
                                                                                    hand_ratings_flop2_summary.get('made_hand_but_pot_dominated'),
@@ -703,6 +704,26 @@ class AnalyseFlopDecision:
                 return 'BET', False
             else:
                 return 'CALL', False  # even three bets I would call and go with, with two monster draws
+
+        # bot_run12_flop - monster_draw_SPR_greater_than_four_facing_bet
+        if hand_ratings_flop1_summary.get('monster_draw') or hand_ratings_flop2_summary.get('monster_draw'):
+            if my_SPR_before_any_betting >= 4 and not has_it_been_three_bet:
+                return 'CALL', False
+
+        # bot_run12_flop - scenario2_strong_draw_and_weak_draw_in_position_full_ring
+        if (hand_ratings_flop1_summary.get('strong_draw') or hand_ratings_flop2_summary.get('weak_draw')) or \
+                (hand_ratings_flop2_summary.get('strong_draw') or hand_ratings_flop1_summary.get('weak_draw')):
+            if no_players_to_act_ahead_of_me <= 1:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+
+        # bot_run12_flop - scenario3_top_set_on_straight_made_board_SPR_greater_than_four_last_to_act_facing_bet
+        if (AMHOF.flopped_top_set_on_made_straight_flop1 and (AMHOF.nothing_completed_flop2 or flopped_something_weak_flop2 or any(hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary))) or \
+                (AMHOF.flopped_top_set_on_made_straight_flop2 and (AMHOF.nothing_completed_flop1 or flopped_something_weak_flop1 or any(hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop1_summary))):
+            if no_players_to_act_ahead_of_me <= 1:
+                if my_SPR_before_any_betting >= 4:
+                    if not has_it_been_three_bet:
+                        return 'CALL', False
 
         # check folding, hand not strong enough
         if not self.guy_to_right_bet_size:
