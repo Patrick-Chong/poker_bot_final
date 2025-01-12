@@ -171,5 +171,112 @@ class TestScenarios(TestFlopScenarios):
                                                                        has_it_been_three_bet, player_plaques,
                                                                        SPR_of_table,
                                                                        no_players_in_pot, total_pot_including_bets)
+
+        assert action_on_flop == 'CALL'
+        assert not check_raise_hand_condition
+
+    # 21:10
+    # bot_run12 - scenario4_trips_under_card_paired_with_three_or_more_overcards_nothing_complete_ob
+    def test_bot_run_scenario4(self):
+        """
+        In this case I have trips with 3 overs, under card is paired so need to be careful.
+        I think it's ok to bet.
+        If raised, then fold.
+        Betting to see where I am, and likely everyone also missed.
+
+        Or the guy with the other trips is scared and fill fold; as I am repping a house.
+
+        ALSO ADDING: flopped_pair_of_aces_one_toned_or_dry_flop1; to something_weak
+        I think pair of aces is quite strong on dry or one-toned board; likely to hit two pair, which will be good
+        a lot of the time.
+        """
+        guy_to_right_bet_size = 0
+        pot_size = 12.6
+        total_pot_including_bets = 12.6
+        my_position = 1
+        num_list = [14, 13, 13, 11, 5, 4]
+        suit_list = ['C', 'S', 'C', 'D', 'H', 'S']
+        big_blind = 0.6
+
+        flop1, flop2 = [[10, 'S'], [5, 'S'], [5, 'D']], [[14, 'D'], [8, 'C'], [6, 'S']]
+        extra_information = {}
+        no_players_to_act_ahead_of_me = 5
+        my_SPR = 9.8
+        my_SPR_before_any_betting = 9.8
+        has_it_been_three_bet = False
+        player_plaques = {1: None, 2: None, 3: None, 4: None, 5: None, 6: None}
+        SPR_of_table = {1: 6, 2: 10, 3: 2, 4: 10, 5: 1.5, 6: 9.7}
+        no_players_in_pot = 6
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list,
+                                                                                                        suit_list,
+                                                                                                        flop1,
+                                                                                                        flop2,
+                                                                                                        my_position,
+                                                                                                        extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position,
+                                                                       num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary,
+                                                                       hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information,
+                                                                       no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting,
+                                                                       has_it_been_three_bet, player_plaques,
+                                                                       SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets)
+
+        assert action_on_flop == 'BET'
+        assert not check_raise_hand_condition
+
+    # 22:35
+    # bot_run12 - scenario5_strong_and_weak_draw_last_to_act_bet_but_not_three_bet
+    def test_bot_run_scenario5(self):
+        """
+        I have a pretty strong draw, and am last to act.
+        This is detected fine on flop1, but on flop2 it doesn't rate anything.
+
+        But it should. I have third nut flush draw, with inside straight.
+        It looks stronger than it is, but this should be rated a WEAK DRAW.
+        At least, and I should be calling this bet.
+
+        When I look on the river what the others have, I am dominating both
+        players...at least on the flop.
+        """
+        guy_to_right_bet_size = 2.7
+        pot_size = 5.4
+        total_pot_including_bets = 10.8
+        my_position = 6
+        num_list = [13, 12, 11, 9, 7, 5]
+        suit_list = ['C', 'S', 'H', 'H', 'S', 'C']
+        big_blind = 0.6
+
+        flop1, flop2 = [[13, 'S'], [10, 'H'], [4, 'S']], [[14, 'C'], [12, 'H'], [8, 'H']]
+        extra_information = {}
+        no_players_to_act_ahead_of_me = 0
+        my_SPR = 12
+        my_SPR_before_any_betting = 24
+        has_it_been_three_bet = False
+        player_plaques = {1: 'blue', 2: 'blue', 3: 'orange', 4: 'green', 5: 'grey', 6: None}
+        SPR_of_table = {1: 18, 2: 35, 3: 4, 4: 25, 5: 0, 6: 24}
+        no_players_in_pot = 5
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list,
+                                                                                                        suit_list,
+                                                                                                        flop1,
+                                                                                                        flop2,
+                                                                                                        my_position,
+                                                                                                        extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position,
+                                                                       num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary,
+                                                                       hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information,
+                                                                       no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting,
+                                                                       has_it_been_three_bet, player_plaques,
+                                                                       SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets)
         assert action_on_flop == 'CALL'
         assert not check_raise_hand_condition

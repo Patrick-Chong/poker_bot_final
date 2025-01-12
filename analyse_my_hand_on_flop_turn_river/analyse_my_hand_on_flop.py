@@ -242,6 +242,16 @@ class AnalyseFlopDecision:
         #
         #             return 'BET', False  # FOLD to any resistance
 
+        # bot_run12 - scenario4_trips_under_card_paired_with_three_or_more_overcards_nothing_complete_ob
+        if (AMHOF.flopped_non_top_card_paired_trips_three_more_overcards_flop1 and flopped_something_weak_flop2) or \
+                (AMHOF.flopped_non_top_card_paired_trips_three_more_overcards_flop2 and flopped_something_weak_flop1):
+            if not guy_to_right_bet_size:
+                return 'BET', False
+            else:
+                # I think fold to a 3-bet, you are likely not good, or there are much better spots.
+                if not has_it_been_three_bet:
+                    return 'CALL', False
+
         # Check/Folding
         if guy_to_right_bet_size:
             return 'FOLD', False
@@ -533,9 +543,11 @@ class AnalyseFlopDecision:
         # But if I have literally nothing on one flop, then even monster but non-nutted on other board worth folding
         # Includes: any_two_pair, any_flush_draw, any_set_on_any_board, any_straight_or_wrap_draw
         flopped_something_weak_flop1 = any([AMHOF.any_two_pair_flop1, AMHOF.flopped_any_flush_draw_flop1,
-                                            AMHOF.flopped_what_set_flop1, AMHOF.any_straight_or_wrap_draw_flop1])
+                                            AMHOF.flopped_what_set_flop1, AMHOF.any_straight_or_wrap_draw_flop1,
+                                            AMHOF.flopped_pair_of_aces_one_toned_or_dry_flop1])
         flopped_something_weak_flop2 = any([AMHOF.any_two_pair_flop2, AMHOF.flopped_any_flush_draw_flop2,
-                                            AMHOF.flopped_what_set_flop2, AMHOF.any_straight_or_wrap_draw_flop2])
+                                            AMHOF.flopped_what_set_flop2, AMHOF.any_straight_or_wrap_draw_flop2,
+                                            AMHOF.flopped_pair_of_aces_one_toned_or_dry_flop2])
 
         # TO DO: If my SPR is <= 1 on the flop, then pot and go all in regardless, too shallow to do anything else
         # need to be careful, if it is multiway the pot could be quite big relative to your stack, so maybe only
@@ -710,12 +722,16 @@ class AnalyseFlopDecision:
             if my_SPR_before_any_betting >= 4 and not has_it_been_three_bet:
                 return 'CALL', False
 
-        # bot_run12_flop - scenario2_strong_draw_and_weak_draw_in_position_full_ring
+        # bot_run12_flop - scenario2_strong_draw_and_weak_draw_in_position_full_ring (bet below)
+        # bot_run12_flop - scenario5_strong_and_weak_draw_last_to_act_bet_but_not_three_bet (call below)
         if (hand_ratings_flop1_summary.get('strong_draw') or hand_ratings_flop2_summary.get('weak_draw')) or \
                 (hand_ratings_flop2_summary.get('strong_draw') or hand_ratings_flop1_summary.get('weak_draw')):
             if no_players_to_act_ahead_of_me <= 1:
                 if not guy_to_right_bet_size:
                     return 'BET', False
+                else:
+                    if not has_it_been_three_bet:
+                        return 'CALL', False
 
         # bot_run12_flop - scenario3_top_set_on_straight_made_board_SPR_greater_than_four_last_to_act_facing_bet
         if (AMHOF.flopped_top_set_on_made_straight_flop1 and (AMHOF.nothing_completed_flop2 or flopped_something_weak_flop2 or any(hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary))) or \

@@ -131,3 +131,51 @@ class TestScenarios(TestTurnScenarios):
 
         assert action_on_turn == 'CALL'
         assert not check_raise_hand_condition
+
+    # 21:56
+    # bot_run12_scenario3_nut_house_over_house_avail_checked_on_flop_noth_complete_ob
+    def test_bot_run_scenario3(self):
+        """
+        Checked on flop, made nut_house_with_over_house_avail on flop1, and other flop nothing completed, one_toned_straight.
+        """
+        guy_to_right_bet_size = 0
+        pot_size = 12.8
+        total_pot_including_bets = 2.8
+        my_position = 1
+        num_list = [14, 13, 13, 11, 5, 4]
+        suit_list = ['C', 'S', 'C', 'D', 'H', 'S']
+        big_blind = 0.6
+
+        turn1, turn2 = [[14, 'H'], [10, 'S'], [5, 'S'], [5, 'D']], [[14, 'D'], [8, 'C'], [6, 'S'], [2, 'S']]
+        extra_information = {'checked_on_flop': True}
+        no_players_to_act_ahead_of_me = 5
+        my_SPR = 9.8
+        my_SPR_before_any_betting = 9.8
+        has_it_been_three_bet = False
+        player_plaques = {1: None, 2: None, 3: None, 4: None, 5: None, 6: None}
+        SPR_of_table = {1: 6, 2: 10, 3: 2, 4: 10, 5: 1.5, 6: 9.7}
+        no_players_in_pot = 6
+        am_i_in_position_to_bettor = True
+
+        # AMHOF is added just as a filler so things don't break downstream
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[10, 'S'], [5, 'S'], [5, 'D']], [[14, 'D'], [8, 'C'], [6, 'S']],
+                               my_position, extra_information)
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list,
+                                                                                                        suit_list,
+                                                                                                        turn1,
+                                                                                                        turn2)
+
+        action_on_turn, check_raise_hand_condition = self.analyse_turn(guy_to_right_bet_size, pot_size, my_position,
+                                                                       num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary,
+                                                                       hand_ratings_board2_summary, AMHOT,
+                                                                       extra_information,
+                                                                       no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting,
+                                                                       has_it_been_three_bet, player_plaques,
+                                                                       SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets,
+                                                                       am_i_in_position_to_bettor, AMHOF)
+
+        assert action_on_turn == 'BET'
+        assert not check_raise_hand_condition
