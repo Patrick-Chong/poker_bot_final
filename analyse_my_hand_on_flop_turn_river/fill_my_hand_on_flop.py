@@ -101,6 +101,8 @@ class FlopHelper:
         self.nullify_straight_flush_board_pair_generator = self.nullify_straight_flush_board_pair()
         self.flop1_straight_flush_board_paired_nullified = self.nullify_straight_flush_board_pair_generator[0]
         self.flop2_straight_flush_board_paired_nullified = self.nullify_straight_flush_board_pair_generator[1]
+        self.flop1_flush_board_pair_nullified_only = self.nullify_straight_flush_board_pair_generator[2]
+        self.flop2_flush_board_pair_nullified_only = self.nullify_straight_flush_board_pair_generator[3]
 
         # one-toned flop check; either flush draw or straight draw on flop but not both
         self.one_toned_flop_generator = self.one_toned_flop()
@@ -113,11 +115,13 @@ class FlopHelper:
         # This is to help the wrap condition for both_flop_combination_rating_check #3
         self.wrap_condition_for_very_connected_board = self.wrap_condition_for_very_connected_board_gen()
 
-
     def nullify_straight_flush_board_pair(self):
-        flop1_nullified = True if self.is_flush_completed_on_flop1 or self.is_board_paired_on_flop1 or self.is_straight_completed_on_flop1 else False
-        flop2_nullified = True if self.is_flush_completed_on_flop2 or self.is_board_paired_on_flop2 or self.is_straight_completed_on_flop2 else False
-        return flop1_nullified, flop2_nullified
+        flop1_straight_flush_bp_nullified = True if self.is_flush_completed_on_flop1 or self.is_board_paired_on_flop1 or self.is_straight_completed_on_flop1 else False
+        flop2_straight_flush_bp_nullified = True if self.is_flush_completed_on_flop2 or self.is_board_paired_on_flop2 or self.is_straight_completed_on_flop2 else False
+        flop1_flush_bp_nullified_only = True if self.is_flush_completed_on_flop1 or self.is_board_paired_on_flop1 else False
+        flop2_flush_bp_nullified_only = True if self.is_flush_completed_on_flop2 or self.is_board_paired_on_flop2 else False
+        
+        return flop1_straight_flush_bp_nullified, flop2_straight_flush_bp_nullified, flop1_flush_bp_nullified_only, flop2_flush_bp_nullified_only
 
     def is_any_board_paired_on_flop(self):
         """
@@ -586,6 +590,10 @@ class FlopHelper:
         for combi in two_card_flop2_straight_draw_combis:
             if all(num in valid_nums_range for num in combi):
                 final_two_card_flop2_straight_draw_combis.append(combi)
+        
+        # DO NOT nullify, see flopped_any_straight_draw_on_straight_completed_flop
+        # I consider straight draws even if straight completed.
+        # JUST MAKE SURE WHEN I RATE STRAIGHT COMPLETED I NULLIFY THERE. e.g. in flopped_nut_straight_...
         return final_two_card_flop1_straight_draw_combis, final_two_card_flop2_straight_draw_combis
 
     def is_flop_rainbow(self):
@@ -730,12 +738,12 @@ class FillHandOnFlop(FlopHelper):
         self.nothing_completed_flop2 = True if (not self.is_board_paired_on_flop2 and not self.is_flush_completed_on_flop2 and not self.is_straight_completed_on_flop2) else False
 
         self.any_straight_or_wrap_draw_in_my_hand_generator = self.any_straight_or_wrap_draw_in_my_hand()
-        self.any_straight_draw_flop1 = self.any_straight_or_wrap_draw_in_my_hand_generator[0]
-        self.any_straight_draw_flop2 = self.any_straight_or_wrap_draw_in_my_hand_generator[1]
-        self.any_wrap_draw_flop1 = self.any_straight_or_wrap_draw_in_my_hand_generator[2]
-        self.any_wrap_draw_flop2 = self.any_straight_or_wrap_draw_in_my_hand_generator[3]
-        self.any_straight_or_wrap_draw_flop1 = True if self.any_straight_draw_flop1 or self.any_wrap_draw_flop1 else False
-        self.any_straight_or_wrap_draw_flop2 = True if self.any_straight_draw_flop2 or self.any_wrap_draw_flop2 else False
+        self.flopped_any_straight_draw_flop1 = self.any_straight_or_wrap_draw_in_my_hand_generator[0]
+        self.flopped_any_straight_draw_flop2 = self.any_straight_or_wrap_draw_in_my_hand_generator[1]
+        self.flopped_any_wrap_draw_flop1 = self.any_straight_or_wrap_draw_in_my_hand_generator[2]
+        self.flopped_any_wrap_draw_flop2 = self.any_straight_or_wrap_draw_in_my_hand_generator[3]
+        self.flopped_any_straight_or_wrap_draw_flop1 = True if self.flopped_any_straight_draw_flop1 or self.flopped_any_wrap_draw_flop1 else False
+        self.flopped_any_straight_or_wrap_draw_flop2 = True if self.flopped_any_straight_draw_flop2 or self.flopped_any_wrap_draw_flop2 else False
 
         # Inside straight draw
         self.inside_straight_draw_on_flop_gen = self.inside_straight_draw_on_flop()
@@ -894,16 +902,21 @@ class FillHandOnFlop(FlopHelper):
         self.nut_flush_draw_flop1 = self.nut_flush_draw_generator[0]
         self.nut_flush_draw_flop2 = self.nut_flush_draw_generator[1]
 
-        self.any_wrap_flopped_any_flush_draw_flop1 = True if self.flopped_any_flush_draw_flop1 and self.any_straight_or_wrap_draw_flop1 else False
-        self.any_wrap_flopped_any_flush_draw_flop2 = True if self.flopped_any_flush_draw_flop2 and self.any_straight_or_wrap_draw_flop2 else False
+        self.any_wrap_flopped_any_flush_draw_flop1 = True if self.flopped_any_flush_draw_flop1 and self.flopped_any_straight_or_wrap_draw_flop1 else False
+        self.any_wrap_flopped_any_flush_draw_flop2 = True if self.flopped_any_flush_draw_flop2 and self.flopped_any_straight_or_wrap_draw_flop2 else False
 
         self.set_on_made_straight_flop_generator = self.set_on_made_straight_flop()
         self.flopped_any_set_on_made_straight_flop1 = self.set_on_made_straight_flop_generator[2]
         self.flopped_any_set_on_made_straight_flop2 = self.set_on_made_straight_flop_generator[3]
 
         self.flopped_any_flush_inside_straight_flop_gen = self.flopped_any_flush_inside_straight_flop()
-        self.flopped_any_flush_inside_straight_flop1 = self.flopped_any_flush_inside_straight_flop_gen[0]
-        self.flopped_any_flush_inside_straight_flop2 = self.flopped_any_flush_inside_straight_flop_gen[1]
+        self.flopped_any_flush_with_inside_straight_flop1 = self.flopped_any_flush_inside_straight_flop_gen[0]
+        self.flopped_any_flush_with_inside_straight_flop2 = self.flopped_any_flush_inside_straight_flop_gen[1]
+        
+        # Special case - straight draw on straight completed flop
+        self.flopped_any_straight_draw_on_straight_completed_flop_gen = self.flopped_any_straight_draw_on_straight_completed_flop()
+        self.flopped_any_straight_draw_straight_completed_flop1 = self.flopped_any_straight_draw_on_straight_completed_flop_gen[0]
+        self.flopped_any_straight_draw_straight_completed_flop2 = self.flopped_any_straight_draw_on_straight_completed_flop_gen[1]
 
         # STRONG DRAW
         # 1) any wrap rainbow   2) AKQJ10 wrap
@@ -1099,14 +1112,16 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop1_draw['weak_draw']['nut_flush_draw_flop1'] = self.nut_flush_draw_flop1
         hand_ratings_flop1_draw['weak_draw']['any_wrap_flopped_any_flush_draw_flop1'] = self.any_wrap_flopped_any_flush_draw_flop1
         hand_ratings_flop2_draw['weak_draw']['any_set_on_made_straight_flop1'] = self.flopped_any_set_on_made_straight_flop1
-        hand_ratings_flop1_draw['weak_draw']['flopped_any_flush_inside_straight_flop1'] = self.flopped_any_flush_inside_straight_flop1
+        hand_ratings_flop1_draw['weak_draw']['flopped_any_flush_with_inside_straight_flop1'] = self.flopped_any_flush_with_inside_straight_flop1
+        hand_ratings_flop2_draw['weak_draw']['flopped_any_straight_draw_straight_completed_flop1'] = self.flopped_any_straight_draw_straight_completed_flop1
         # flop2
         hand_ratings_flop2_draw['weak_draw']['flopped_nut_wrap_on_non_rainbow_board_flop2'] = self.flopped_nut_wrap_on_non_rainbow_board_flop2
         hand_ratings_flop2_draw['weak_draw']['open_ended_straight_flop2_non_rainbow'] = self.open_ended_straight_flop2_non_rainbow
         hand_ratings_flop2_draw['weak_draw']['nut_flush_draw_flop2'] = self.nut_flush_draw_flop2
         hand_ratings_flop2_draw['weak_draw']['any_wrap_flopped_any_flush_draw_flop2'] = self.any_wrap_flopped_any_flush_draw_flop2
         hand_ratings_flop2_draw['weak_draw']['any_set_on_made_straight_flop2'] = self.flopped_any_set_on_made_straight_flop2
-        hand_ratings_flop2_draw['weak_draw']['flopped_any_flush_inside_straight_flop2'] = self.flopped_any_flush_inside_straight_flop2
+        hand_ratings_flop2_draw['weak_draw']['flopped_any_flush_with_inside_straight_flop2'] = self.flopped_any_flush_with_inside_straight_flop2
+        hand_ratings_flop2_draw['weak_draw']['flopped_any_straight_draw_straight_completed_flop2'] = self.flopped_any_straight_draw_straight_completed_flop2
         # STRONG DRAW
         # flop1
         hand_ratings_flop1_draw['strong_draw']['flopped_any_wrap_on_rainbow_board_flop1'] = self.flopped_any_wrap_on_rainbow_board_flop1
@@ -1418,9 +1433,9 @@ class FillHandOnFlop(FlopHelper):
         return flopped_top_set_on_made_straight_flop1, flopped_top_set_on_made_straight_flop2, flopped_any_set_on_made_straight_flop1, flopped_any_set_on_made_straight_flop2
 
     def flopped_any_flush_inside_straight_flop(self):
-        flopped_any_flush_inside_straight_flop1 = True if self.flopped_inside_straight_draw_on_flop1 and self.flopped_any_flush_draw_flop1 else False
-        flopped_any_flush_inside_straight_flop2 = True if self.flopped_inside_straight_draw_on_flop2 and self.flopped_any_flush_draw_flop2 else False
-        return flopped_any_flush_inside_straight_flop1, flopped_any_flush_inside_straight_flop2
+        flopped_any_flush_with_inside_straight_flop1 = True if self.flopped_inside_straight_draw_on_flop1 and self.flopped_any_flush_draw_flop1 else False
+        flopped_any_flush_with_inside_straight_flop2 = True if self.flopped_inside_straight_draw_on_flop2 and self.flopped_any_flush_draw_flop2 else False
+        return flopped_any_flush_with_inside_straight_flop1, flopped_any_flush_with_inside_straight_flop2
 
     def flopped_nut_straight_on_open_or_non_rainbow_flop(self):
         """Returns True if I flopped the nut straight on EITHER an open straight & rainbow board OR closed non-rainbow or rainbow board.
@@ -1789,8 +1804,8 @@ class FillHandOnFlop(FlopHelper):
         return top_set_nut_flush_draw_flop1, top_set_nut_flush_draw_flop2, any_set_nut_flush_draw_flop1, any_set_nut_flush_draw_flop2
 
     def nut_flush_draw_any_wrap_or_straight(self):
-        flopped_non_nut_wrap_nut_flush_draw_flop1 = True if self.flopped_nut_flush_draw_flop1 and self.any_straight_or_wrap_draw_flop1 else False
-        flopped_non_nut_wrap_nut_flush_draw_flop2 = True if self.flopped_nut_flush_draw_flop2 and self.any_straight_or_wrap_draw_flop2 else False
+        flopped_non_nut_wrap_nut_flush_draw_flop1 = True if self.flopped_nut_flush_draw_flop1 and self.flopped_any_straight_or_wrap_draw_flop1 else False
+        flopped_non_nut_wrap_nut_flush_draw_flop2 = True if self.flopped_nut_flush_draw_flop2 and self.flopped_any_straight_or_wrap_draw_flop2 else False
         return flopped_non_nut_wrap_nut_flush_draw_flop1, flopped_non_nut_wrap_nut_flush_draw_flop2
 
     def flopped_nut_straight_with_house_or_flush_redraw(self):
@@ -2094,29 +2109,39 @@ class FillHandOnFlop(FlopHelper):
 
     def any_straight_or_wrap_draw_in_my_hand(self):
         """Returns True if I have ANY straight or wrap draw on the flop"""
-        any_wrap_draw_flop1 = False
-        any_wrap_draw_flop2 = False
-        any_straight_draw_flop1 = False
-        any_straight_draw_flop2 = False
+        flopped_any_wrap_draw_flop1 = False
+        flopped_any_wrap_draw_flop2 = False
+        flopped_any_straight_draw_flop1 = False
+        flopped_any_straight_draw_flop2 = False
         # check if there is a wrap possible on flop and if I have any wrap
         if self.three_card_wrap_combis_on_flop1 and any(all(card in self.num_list for card in wrap) for wrap in self.three_card_wrap_combis_on_flop1):
-            any_wrap_draw_flop1 = True
+            flopped_any_wrap_draw_flop1 = True
         if self.three_card_wrap_combis_on_flop2 and any(all(card in self.num_list for card in wrap) for wrap in self.three_card_wrap_combis_on_flop2):
-            any_wrap_draw_flop2 = True
+            flopped_any_wrap_draw_flop2 = True
         # check if there is a straight draw possible and if I have it
         if self.two_card_straight_draw_combi_flop1 and any(all(card in self.num_list for card in str_drw_combi) for str_drw_combi in self.two_card_straight_draw_combi_flop1):
-            any_straight_draw_flop1 = True
+            flopped_any_straight_draw_flop1 = True
         if self.two_card_straight_draw_combi_flop2 and any(all(card in self.num_list for card in str_drw_combi) for str_drw_combi in self.two_card_straight_draw_combi_flop2):
-            any_straight_draw_flop2 = True
+            flopped_any_straight_draw_flop2 = True
         # nullify if any of these completed: flush, board pair or straight
         if self.is_straight_completed_on_flop1 or self.is_board_paired_on_flop1 or self.is_flush_completed_on_flop1:
-            any_wrap_draw_flop1 = False
-            any_straight_draw_flop1 = False
+            flopped_any_wrap_draw_flop1 = False
+            flopped_any_straight_draw_flop1 = False
         if self.is_straight_completed_on_flop2 or self.is_board_paired_on_flop2 or self.is_flush_completed_on_flop2:
-            any_wrap_draw_flop2 = False
-            any_straight_draw_flop2 = False
-        return any_straight_draw_flop1, any_straight_draw_flop2, any_wrap_draw_flop1, any_wrap_draw_flop2
-
+            flopped_any_wrap_draw_flop2 = False
+            flopped_any_straight_draw_flop2 = False
+        return flopped_any_straight_draw_flop1, flopped_any_straight_draw_flop2, flopped_any_wrap_draw_flop1, flopped_any_wrap_draw_flop2
+    
+    def flopped_any_straight_draw_on_straight_completed_flop(self):
+        """
+        Initially I was writing out combis, but actually no need- if I have any combis from 
+        two_card_straight_draw_combi; then I have a straight draw! 
+        Even if the straight is already completed.
+        """
+        flopped_straight_draw_on_straight_completed_board_flop1 = True if self.flopped_any_straight_draw_flop1 and self.is_straight_completed_on_flop1 else False
+        flopped_straight_draw_on_straight_completed_board_flop2 = True if self.flopped_any_straight_draw_flop2 and self.is_straight_completed_on_flop2 else False
+        return flopped_straight_draw_on_straight_completed_board_flop1, flopped_straight_draw_on_straight_completed_board_flop2
+        
     def inside_straight_draw_on_flop(self):
         """
         Will return True if I have any nutted inside straight draws; e.g.
@@ -2234,6 +2259,9 @@ class FillHandOnFlop(FlopHelper):
         if self.two_card_combis_that_complete_the_straight_on_flop2:
             if all(card in self.num_list for card in self.two_card_combis_that_complete_the_straight_on_flop2[0]):
                 flopped_nut_straight_flop2 = True
+        # Nullify if board paired or flush completed
+        flopped_nut_straight_flop1 = flopped_nut_straight_flop1 if not self.flop1_flush_board_pair_nullified_only else False
+        flopped_nut_straight_flop2 = flopped_nut_straight_flop2 if not self.flop2_flush_board_pair_nullified_only else False
         return flopped_nut_straight_flop1, flopped_nut_straight_flop2
 
     def flopped_second_nut_straight(self):
