@@ -543,10 +543,10 @@ class AnalyseFlopDecision:
         # But if I have literally nothing on one flop, then even monster but non-nutted on other board worth folding
         # Includes: any_two_pair, any_flush_draw, any_set_on_any_board, any_straight_or_wrap_draw
         flopped_something_weak_flop1 = any([AMHOF.any_two_pair_flop1, AMHOF.flopped_any_flush_draw_flop1,
-                                            AMHOF.flopped_what_set_flop1, AMHOF.any_straight_or_wrap_draw_flop1,
+                                            AMHOF.flopped_what_set_flop1, AMHOF.flopped_any_straight_or_wrap_draw_flop1,
                                             AMHOF.flopped_pair_of_aces_one_toned_or_dry_flop1])
         flopped_something_weak_flop2 = any([AMHOF.any_two_pair_flop2, AMHOF.flopped_any_flush_draw_flop2,
-                                            AMHOF.flopped_what_set_flop2, AMHOF.any_straight_or_wrap_draw_flop2,
+                                            AMHOF.flopped_what_set_flop2, AMHOF.flopped_any_straight_or_wrap_draw_flop2,
                                             AMHOF.flopped_pair_of_aces_one_toned_or_dry_flop2])
 
         # TO DO: If my SPR is <= 1 on the flop, then pot and go all in regardless, too shallow to do anything else
