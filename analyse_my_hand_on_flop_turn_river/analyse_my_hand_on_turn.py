@@ -298,7 +298,15 @@ class AnalyseTurnDecision:
     def turned_top_set_nothing_completed_on_a_turn(self, no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, hand_rating_on_turn1_made, hand_rating_on_turn2_made,
                                 hand_rating_on_turn1_draw, hand_rating_on_turn2_draw, hand_ratings_board1_summary, hand_ratings_board2_summary,
                                 hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
-                                my_SPR_before_any_betting, no_players_in_pot):
+                                my_SPR_before_any_betting, no_players_in_pot, SPR_tracker_of_table):
+
+        # if we are in here, it means I have top_set_nothing_complete on at least one turn
+        # if SPR is low, then just get it in regardless of other turn as long as other
+        # turn not complete- I don't want to get free-rolled, if it is complete!
+        if (AMHOT.turned_top_set_nothing_completed_turn1 and AMHOT.nothing_completed_turn2) or \
+                (AMHOT.turned_top_set_nothing_completed_turn2 and AMHOT.nothing_completed_turn1):
+            if my_SPR_before_any_betting <= 1.5 or max(SPR_tracker_of_table[opp] for opp in SPR_tracker_of_table if SPR_tracker_of_table[opp] > 0) <= 1.5:
+                return 'BET', False
 
         # Continuation from bot_run8 scenario2_on_flop, scenario2_turn_continued_aggression_from_flop_with_second_nuts_and_nuts
         if (AMHOT.turned_top_set_nothing_completed_turn1 and AMHOT.turned_second_nut_straight_turn2 and AMHOF.flopped_second_nut_straight_flop2) or \
@@ -314,32 +322,18 @@ class AnalyseTurnDecision:
                 (AMHOT.turned_top_set_nothing_completed_turn2 and hit_anything_hand_ratings_turn1):
             return 'BET', True
 
-        # top set one turn other turn flush or board pair - this is handled in other function for board pair
-        # or flush completed.
-        # I AM SEMI BLUFFING**
-        if (AMHOT.turned_top_set_nothing_completed_turn1 and (AMHOT.did_flush_completed_on_turn2 or AMHOT.did_board_pair_on_turn2)) or \
-                (AMHOT.turned_top_set_nothing_completed_turn2 and (AMHOT.did_flush_completed_on_turn1 or AMHOT.did_board_pair_on_turn1)):
-            # I am in position
-            if no_players_to_act_ahead_of_me == 0:
-                if not guy_to_right_bet_size:
-                    if my_SPR >= 4:
-                        return 'BET', False  # FOLD TO A RAISE
-            if no_players_in_pot <= 3:
-                if extra_information.get('checked_on_flop'):
-                    if not guy_to_right_bet_size:
-                        if no_players_to_act_ahead_of_me <= 1:
-                            if my_SPR >= 4:
-                                return 'BET', False  # FOLD TO A RAISE
-
         # top set one turn and nothing completed on other turn
         if (AMHOT.turned_top_set_nothing_completed_turn1 and AMHOT.nothing_completed_turn2) or \
             (AMHOT.turned_top_set_nothing_completed_turn2 and AMHOT.nothing_completed_turn1):
-            if no_players_to_act_ahead_of_me == 0:
+            if no_players_to_act_ahead_of_me <= 1:
                 if not self.guy_to_right_bet_size:
                     return 'BET', False  # I think I would get it in- especially if I have overpair on non-completed board
-            # else:
-                # if I am not last to act then just check, since i have nothing on other board.
-                # lets stick with playing tight to begin.
+                else:
+                    # bot_run13_scenario1 - top_set_two_toned_board_nothing_complete_ob_overpair_inside_straight
+                    # MY HAND IS WEAK overall; especially if top set is on two toned turn.
+                    # and if SPR is >= 4 on the river unless I hit a house or some miracle on weak draw turn,
+                    # it will be uncomfortable.
+                    return 'CALL', False
             if no_players_in_pot <= 3:
                 if extra_information.get('checked_on_flop'):
                     if not guy_to_right_bet_size:
@@ -352,7 +346,7 @@ class AnalyseTurnDecision:
             (AMHOT.turned_top_set_nothing_completed_turn2 and AMHOT.did_straight_complete_on_turn1):
             if no_players_to_act_ahead_of_me == 0:
                 if not self.guy_to_right_bet_size:
-                   if my_SPR >= 4:
+                    if my_SPR >= 4:
                         return 'BET', False  # I think fold to a raise because I am getting rolled if I don't have the straight
             # else:
             #     # I think fold if I am OOP, I have better spots
@@ -569,7 +563,8 @@ class AnalyseTurnDecision:
     def analyse_action_on_turn(self, hand_rating_on_turn1_made, hand_rating_on_turn2_made, hand_rating_on_turn1_draw,
                                hand_rating_on_turn2_draw, hand_ratings_turn1_summary, hand_ratings_turn2_summary, extra_information,
                                AMHOF, AMHOT, my_SPR, my_SPR_before_any_betting, no_players_to_act_ahead_of_me,
-                               guy_to_right_bet_size, has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor):
+                               guy_to_right_bet_size, has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor,
+                               SPR_tracker_of_table):
         """
         1) absolute nuts:
             - nut flush
@@ -636,7 +631,7 @@ class AnalyseTurnDecision:
                 return self.turned_top_set_nothing_completed_on_a_turn(no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, hand_rating_on_turn1_made, hand_rating_on_turn2_made,
                                                                      hand_rating_on_turn1_draw, hand_rating_on_turn2_draw, hand_ratings_turn1_summary, hand_ratings_turn2_summary,
                                                                      hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
-                                                                     my_SPR_before_any_betting, no_players_in_pot)
+                                                                     my_SPR_before_any_betting, no_players_in_pot, SPR_tracker_of_table)
             # Treat Straight completed on turn separately
             if hand_ratings_turn1_summary.get('shared_nuts') or hand_ratings_turn2_summary.get('shared_nuts'):
                 return self.turned_nut_straight_on_a_turn(no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, hand_rating_on_turn1_made, hand_rating_on_turn2_made,

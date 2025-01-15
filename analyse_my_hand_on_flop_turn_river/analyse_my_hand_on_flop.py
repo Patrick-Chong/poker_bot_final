@@ -44,9 +44,6 @@ class AnalyseFlopDecision:
                     # money likely going in, so check if other flop completed.
                     return 'CALL', False
 
-
-
-
     def flopped_top_set_no_made_straight_or_flush(self, my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
                                                   my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
                                                   hand_ratings_flop1_summary, hand_ratings_flop2_summary,
@@ -68,7 +65,7 @@ class AnalyseFlopDecision:
                                                                          hand_ratings_flop1_summary.get('made_hand_but_pot_dominated'),
                                                                          hand_ratings_flop1_summary.get('monster_draw'),
                                                                          hand_ratings_flop1_summary.get('strong_draw')])):
-                return 'BET', True
+            return 'BET', True
 
         # top set + (3)
         if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and hand_ratings_flop2_summary.get('weak_draw')) or \
@@ -76,6 +73,9 @@ class AnalyseFlopDecision:
             if not guy_to_right_bet_size:
                 return 'BET', False
             else:
+                # bot_run13 - top_set_noth_complete_and_weaker_draw_ob_both_flops_one_toned
+                if AMHOF.flop1_one_toned and AMHOF.flop2_one_toned:
+                    return 'BET', False
                 return 'CALL', False
 
         # top set + nothing completed on other board (I don't have anything rated on other board)
@@ -130,14 +130,24 @@ class AnalyseFlopDecision:
                              AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                              my_SPR, my_SPR_before_any_betting, extra_information,
                              flopped_something_weak_flop1, flopped_something_weak_flop2,
-                             has_it_been_three_bet):
+                             has_it_been_three_bet, no_players_in_pot):
+
+        # Treat nut house separately
+        if AMHOF.nut_house_on_flop1 or AMHOF.nut_house_on_flop2:
+            return self.flopped_nut_house(my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
+                                          my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
+                                          hand_ratings_flop1_summary, hand_ratings_flop2_summary,
+                                          AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
+                                          my_SPR, extra_information, flopped_something_weak_flop1, flopped_something_weak_flop2,
+                                          has_it_been_three_bet, no_players_in_pot)
+
         # ADD LATER POTENTIALLY:
         # if SPR is <= 1, and I have any sort of trips or house
         # (with the exception it wasn't three bet pre_flop and there is an ace on
         # the flop that is paired) ; then just get it in regardless. TO DO: NEED TO ADD THE LATTER OF THIS into code.
         # if my_SPR_before_any_betting <= 1:
         #     return 'BET', True
-
+        # breakpoint()
         # I have non-shared nut house on flop.
         if AMHOF.nut_house_not_shared_flop1 or AMHOF.nut_house_not_shared_flop2:
             # later can add more complex stuff if other board is completed etc, but for now bet and get it in.
@@ -193,7 +203,7 @@ class AnalyseFlopDecision:
 
         # possible non-nutted houses on flop: 1) underhouse, 2) trips, 3) nut house with overhouse avail
         # N.B. reminder: only 'one' house is possible on the flop, no such thing as second or third nut house.
-        if no_players_to_act_ahead_of_me == 0:
+        if no_players_to_act_ahead_of_me <= 1:
             if not guy_to_right_bet_size:
                 if (AMHOF.flopped_underhouse_flop1 or AMHOF.flopped_trips_flop1 or AMHOF.flopped_house_with_overhouse_avail_flop1) and \
                         (AMHOF.nothing_completed_flop2 or flopped_something_weak_flop2) or \
@@ -212,7 +222,7 @@ class AnalyseFlopDecision:
                             return 'CALL', False  # fold to 3-bet
 
         else:
-            if my_SPR >= 4 or my_SPR <= 1:
+            if my_SPR >= 9 or my_SPR <= 1:  # SPR not in danger zone
                 if (AMHOF.flopped_underhouse_flop1 or AMHOF.flopped_trips_flop1 or AMHOF.flopped_house_with_overhouse_avail_flop1) and \
                     any([hand_ratings_flop2_summary.get('made_hand_unlikely_to_change'),
                          hand_ratings_flop2_summary.get('made_hand_but_pot_dominated'),
@@ -326,7 +336,7 @@ class AnalyseFlopDecision:
                              hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                              AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                              my_SPR, extra_information, flopped_something_weak_flop1, flopped_something_weak_flop2,
-                             has_it_been_three_bet):
+                             has_it_been_three_bet, no_players_in_pot):
 
         if AMHOF.nut_house_on_flop1 and AMHOF.nut_house_on_flop2:
             return 'BET', True
@@ -345,46 +355,38 @@ class AnalyseFlopDecision:
 
         if (AMHOF.nut_house_on_flop1 and hand_ratings_flop2_summary.get('weak_draw')) or \
             (AMHOF.nut_house_on_flop2 and hand_ratings_flop1_summary.get('weak_draw')):
-            if no_players_to_act_ahead_of_me == 0:
+            if no_players_to_act_ahead_of_me <= 0:
                 if not guy_to_right_bet_size:
                     return 'BET', False
             return 'CALL', False  # I think I would call a three-bet, actually maybe I will, leave it for now.
 
         # nut house one flop, but nothing on other flop and that flop nothing is completed
-        if AMHOF.nut_house_on_flop1 and not flopped_something_weak_flop2:
-            if AMHOF.nothing_completed_flop2:
-                if no_players_to_act_ahead_of_me == 0:
+        if AMHOF.nut_house_on_flop1 and AMHOF.nothing_completed_flop2:
+            if no_players_to_act_ahead_of_me <= 1:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    # I think even 3-bet I would call but leave here for now
+                    return 'CALL', False
+            else:
+                if no_players_in_pot <= 3:
                     if not guy_to_right_bet_size:
                         return 'BET', False
                     else:
                         return 'CALL', False
-                else:
-                    return 'CALL', False  # I think I would call a 3-bet even but ideally not get it in yet
-            else:
-                if no_players_to_act_ahead_of_me == 0:
-                    if not guy_to_right_bet_size:
-                        return 'BET', False  # semi bluff
-                    else:
-                        return 'FOLD', False  # sticky situation I have nuts on one board but other complete and I have nothing, still call and see turn
-                                              # potentially fold to three-bet? Leave it like this for now, i.e. not folding to 3-bet.
-                                              # I think best to fold for now
-                                              # it folds automatically but leave here in case I want to play it in future
 
-        if AMHOF.nut_house_on_flop2 and not flopped_something_weak_flop1:
-            if AMHOF.nothing_completed_flop1:
-                if no_players_to_act_ahead_of_me == 0:
+        if AMHOF.nut_house_on_flop2 and AMHOF.nothing_completed_flop1:
+            if no_players_to_act_ahead_of_me <= 1:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    return 'CALL', False
+            else:
+                if no_players_in_pot <= 3:
                     if not guy_to_right_bet_size:
                         return 'BET', False
                     else:
                         return 'CALL', False
-                else:
-                    return 'CALL', False  # I think I would call a 3-bet even but ideally not get it in yet
-            else:
-                if no_players_to_act_ahead_of_me == 0:
-                    if not guy_to_right_bet_size:
-                        return 'BET', False  # I think I would call a 3-bet even but ideally not get it in yet
-                    else:
-                        return 'FOLD', False  # same as above, folding for now.
 
         # check/folding, hand not strong enough to continue
         if not guy_to_right_bet_size:
@@ -611,7 +613,7 @@ class AnalyseFlopDecision:
                                              AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                              my_SPR, my_SPR_before_any_betting, extra_information,
                                              flopped_something_weak_flop1, flopped_something_weak_flop2,
-                                             has_it_been_three_bet)
+                                             has_it_been_three_bet, no_players_in_pot)
         # Treat flush completing separately
         if AMHOF.is_flush_completed_on_flop1 or AMHOF.is_flush_completed_on_flop2:
             return self.flush_completed_on_flop(my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
@@ -620,14 +622,7 @@ class AnalyseFlopDecision:
                              AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                              my_SPR, extra_information, flopped_something_weak_flop1, flopped_something_weak_flop2,
                              has_it_been_three_bet)
-        # Treat nut house separately
-        if AMHOF.nut_house_on_flop1 or AMHOF.nut_house_on_flop2:
-            return self.flopped_nut_house(my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
-                             my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
-                             hand_ratings_flop1_summary, hand_ratings_flop2_summary,
-                             AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                             my_SPR, extra_information, flopped_something_weak_flop1, flopped_something_weak_flop2,
-                            has_it_been_three_bet)
+
 
         # BELOW is strat for when BOTH flops are NOT completed
 

@@ -108,7 +108,7 @@ def am_i_in_position_to_bettor_calculator(player_plaques, my_position=None):
     return True
 
 
-def my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size, my_position=None):
+def my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size, player_plaques, my_position=None):
     """
     V IMPORTANT TO NOTE:
     If it has NOT been three bet, then calculate my_SPR as my_stack divided by pot.
@@ -119,10 +119,18 @@ def my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size, my_positio
     But let's say an early position bet and there are 5 callers, my_SPR would be very low.
     So I want to use my_SPR_before_betting.
     The former is used more for pot odds calculation.
+
+    For SPR of opponents:
+    I want to only calculate SPR of those in the hand who have not folded.
+    But be careful because I reference this as numbers so cannot be False/True.
+    I think I can default SPR of those who have folded to 0-> just need to remember that I am doing this.
+    Because the only reason for this now is to see the max SPR of others in pot to make decisions.
     """
     SPR_of_table = dict()
     for opp in stack_tracker:
         SPR_of_table[opp] = stack_tracker[opp] / pot_size
+        if player_plaques[opp] == 'grey':
+            SPR_of_table[opp] = 0
 
     if has_it_been_three_bet:
         return (stack_tracker[my_position] / (pot_size * 4)), (stack_tracker[my_position] / pot_size), SPR_of_table
@@ -205,12 +213,13 @@ def check_real_bet(player_plaques, pot_size, total_pot_including_bets):
     each_bet_amount = total_bet_just_this_street / number_of_callers
 
     # less than 30% has been bet
-    if sum(colour == 'orange' for colour in player_plaques.values()) == 1:
+    if sum(colour in ('orange', 'pink') for colour in player_plaques.values()) == 1:
         if each_bet_amount / pot_size <= 0.3:
             print('fake bet detected')
             logger.info('fake bet detected')
             return False
     return True
+
 
 def check_real_three_bet(player_plaques, pot_size, total_pot_including_bets):
     """At the moment, without this function I consider a three bet, if two oranges or orange and a pink
@@ -317,7 +326,7 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
     has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets) else False
     am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques, my_position=my_position)
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
-    my_SPR, my_SPR_before_any_betting, SPR_of_table = my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size, my_position=my_position)
+    my_SPR, my_SPR_before_any_betting, SPR_of_table = my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size, player_plaques, my_position=my_position)
     print(f'stack_tracker looks like: {stack_tracker}')
     no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position)
 
@@ -368,15 +377,16 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
-    my_SPR, my_SPR_before_any_betting, SPR_tracker_of_table = my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size, my_position=my_position)
+    my_SPR, my_SPR_before_any_betting, SPR_tracker_of_table = my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size, player_plaques, my_position=my_position)
     no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position)
     ATD = AnalyseTurnDecision(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind)
     action_on_turn, check_raise_hand_condition = ATD.analyse_action_on_turn(my_hand_rating_made_on_turn1, my_hand_rating_made_on_turn2,
-                                                              my_hand_rating_draw_on_turn1, my_hand_rating_draw_on_turn2,
-                                                              hand_ratings_turn1_summary, hand_ratings_turn2_summary,
-                                                              extra_information, AMHOF, AMHOT, my_SPR, my_SPR_before_any_betting,
-                                                              no_players_to_act_ahead_of_me, guy_to_right_bet_size,
-                                                              has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor)
+                                                                            my_hand_rating_draw_on_turn1, my_hand_rating_draw_on_turn2,
+                                                                            hand_ratings_turn1_summary, hand_ratings_turn2_summary,
+                                                                            extra_information, AMHOF, AMHOT, my_SPR, my_SPR_before_any_betting,
+                                                                            no_players_to_act_ahead_of_me, guy_to_right_bet_size,
+                                                                            has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor,
+                                                                            SPR_tracker_of_table)
 
     # Add check raise check here
     check_raise_conditions = are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
@@ -416,7 +426,7 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
-    my_SPR, my_SPR_before_any_betting, SPR_tracker_of_table = my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size, my_position=my_position)
+    my_SPR, my_SPR_before_any_betting, SPR_tracker_of_table = my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size, player_plaques, my_position=my_position)
     no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position)
 
     ARD = AnalyseRiverDecision(guy_to_right_bet_size, pot_size, num_list, suit_list, river1, river2)
