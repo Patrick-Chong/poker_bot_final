@@ -793,9 +793,9 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_any_flush_flop1 = self.flopped_any_flush_flop_generator[0]
         self.flopped_any_flush_flop2 = self.flopped_any_flush_flop_generator[1]
 
-        self.any_two_pair_generator = self.any_two_pair()
-        self.any_two_pair_flop1 = self.any_two_pair_generator[0]
-        self.any_two_pair_flop2 = self.any_two_pair_generator[1]
+        self.flopped_any_two_pair_generator = self.flopped_any_two_pair()
+        self.flopped_any_two_pair_flop1 = self.flopped_any_two_pair_generator[0]
+        self.flopped_any_two_pair_flop2 = self.flopped_any_two_pair_generator[1]
 
         # Two pair helper, don't move it further down because the block just below this references this
         self.top_two_pair_generator = self.top_two_pair()
@@ -1741,8 +1741,8 @@ class FillHandOnFlop(FlopHelper):
         return top_two_pair_flop1, top_two_pair_flop2, top_two_pair_cards_flop1, top_two_pair_cards_flop2
     
     def flopped_two_pair_with_top_pair(self):
-        flopped_two_pair_with_top_pair_flop1 = True if self.any_two_pair_flop1 and self.flop1_nums[0] in self.num_list else False
-        flopped_two_pair_with_top_pair_flop2 = True if self.any_two_pair_flop2 and self.flop2_nums[0] in self.num_list else False
+        flopped_two_pair_with_top_pair_flop1 = True if self.flopped_any_two_pair_flop1 and self.flop1_nums[0] in self.num_list else False
+        flopped_two_pair_with_top_pair_flop2 = True if self.flopped_any_two_pair_flop2 and self.flop2_nums[0] in self.num_list else False
         return flopped_two_pair_with_top_pair_flop1, flopped_two_pair_with_top_pair_flop2
 
     def overpair_on_flop(self):
@@ -2346,7 +2346,7 @@ class FillHandOnFlop(FlopHelper):
 
         return flopped_any_flush_flop1, flopped_any_flush_flop2
 
-    def any_two_pair(self):
+    def flopped_any_two_pair(self):
         """Returns True if I have ANY two pair on the flop"""
         flopped_two_pairs_on_flop1 = False
         flopped_two_pairs_on_flop2 = False

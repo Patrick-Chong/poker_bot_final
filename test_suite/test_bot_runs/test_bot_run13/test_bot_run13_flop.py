@@ -241,3 +241,220 @@ class TestScenarios(TestFlopScenarios):
                                                                        no_players_in_pot, total_pot_including_bets)
         assert action_on_flop == 'BET'
         assert not check_raise_hand_condition
+
+    # 12:54
+    # bot_run13 - scenario6_top_two_pair_dry_board_with_top_pair_ace_ob_one_toned_straight
+    def test_bot_run_scenario6(self):
+        """
+        Both boards are dry (actually one is one_toned straight with two gaps),
+        I have top two one board Q 6 ; and top pair of ace other board.
+
+        I think a bet is in order if <= 1 person ahead of me.
+
+        ADDING;
+        - top two pair one board, and other board pair of ace.
+        - Or top two pair with ace one board, and other board two pair
+        Should BET.
+        (N.B. this would be in the main flop analysis function where nothing is completed)
+
+        Not sure I want to continue if someone bets though. Since my hand can be hugely dominated it is one
+        where I want to be aggressor and in position. Unless I hit house on turn, the plan is NOT for
+        this to be a big pot.
+        """
+        guy_to_right_bet_size = 0
+        pot_size = 3.6
+        total_pot_including_bets = 3.6
+        my_position = 6
+        num_list = [14, 12, 10, 9, 6, 3]
+        suit_list = ['S', 'C', 'C', 'H', 'C', 'C']
+        big_blind = 0.6
+
+        flop1, flop2 = [[14,'D'], [7,'C'], [4,'H']], [[12,'S'], [6,'H'], [2,'D']]
+        extra_information = {}
+        no_players_to_act_ahead_of_me = 0
+        my_SPR = 17
+        my_SPR_before_any_betting = 17
+        has_it_been_three_bet = False
+        player_plaques = {1:'blue', 2:'blue', 3: 'blue', 4:'blue', 5:'blue', 6: 'blue'}
+        SPR_of_table = {1:17, 2: 6.5, 3: 5, 4: 2, 5:20, 6: 7}
+        no_players_in_pot = 6
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list, flop1, flop2, my_position, extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets)
+        assert action_on_flop == 'BET'
+        assert not check_raise_hand_condition
+
+
+    # 15:14
+    # bot_run13 - scenario7_monster_draw_both_flops_nut_flush_same_suit_both_flops
+    def test_bot_run_scenario7(self):
+        """
+        It bets now after some shuffling of the code;
+        issue was that it was hitting one of the vid scenarios; these should not be in their own
+        function; they should be added to the completed functions or non-completed functions.
+
+        DONE: moved the vid scenarios out of its own function and into the non-completed main analyse flop function
+        or one of the completed functions like board pair or flush completed.
+        """
+        guy_to_right_bet_size = 0
+        pot_size = 3.6
+        total_pot_including_bets = 3.6
+        my_position = 4
+        num_list = [14, 13, 11, 8, 8, 2]
+        suit_list = ['H', 'C', 'H', 'S', 'D', 'C']
+        big_blind = 0.6
+
+        flop1, flop2 = [[14,'C'], [13,'S'], [10,'C']], [[12,'C'], [11,'D'], [6,'C']]
+        extra_information = {}
+        no_players_to_act_ahead_of_me = 0
+        my_SPR = 18
+        my_SPR_before_any_betting = 18
+        has_it_been_three_bet = False
+        player_plaques = {1:'blue', 2:'blue', 3: 'blue', 4:None, 5:None, 6: None}
+        SPR_of_table = {1:17, 2: 6.5, 3: 5, 4: 2, 5:20, 6: 7}
+        no_players_in_pot = 6
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list, flop1, flop2, my_position, extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets)
+        assert action_on_flop == 'BET'
+        assert not check_raise_hand_condition
+
+
+    # 18:52
+    # bot_run13 - scenario8_second_set_kings_noth_complete_one_flop_board_paired_low_ob
+    def test_bot_run_scenario8(self):
+        """
+        I have second set (kings) nothing completed on one board, and other board is low card paired.
+        Checked to me in position, SPR is very high -> BET! as semi-bluff
+
+        ADDED: small exploit at the end of the board_paired function on flop.
+
+        N.B. Could add more scenario like if I am OOP, but I don't want that.
+        Let's keep it 'tight' where I am maximising my play to the best.
+        It feels sloppy if I am not last or second last to act to bet with a semi-bluff.
+        At least for now.
+        """
+        guy_to_right_bet_size = 0
+        pot_size = 3
+        total_pot_including_bets = 3
+        my_position = 6
+        num_list = [13, 13, 7, 6, 4, 3]
+        suit_list = ['S', 'H', 'C', 'S', 'D', 'D']
+        big_blind = 0.6
+
+        flop1, flop2 = [[14,'C'], [13,'D'], [7,'S']], [[11,'S'], [4,'H'], [4,'C']]
+        extra_information = {}
+        no_players_to_act_ahead_of_me = 0
+        my_SPR = 20
+        my_SPR_before_any_betting = 20
+        has_it_been_three_bet = False
+        player_plaques = {1:'blue', 2:'blue', 3: 'blue', 4:'blue', 5:'blue', 6: None}
+        SPR_of_table = {1:17, 2: 6.5, 3: 5, 4: 2, 5:20, 6: 7}
+        no_players_in_pot = 5
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list, flop1, flop2, my_position, extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets)
+
+        assert action_on_flop == 'BET'
+        assert not check_raise_hand_condition
+
+
+     # 19:43
+    # bot_run13 - scenario9_AKQJ10_wrap_both_flops_both_rainbow_flops
+    def test_bot_run_scenario9(self):
+        """
+        I have AKQJ10 wrap on both flops and no flush draws on both flop.
+        I check when bot plays, but I think I should bet for sure, especially if board is non-flush draw.
+        Can extend this to NUT WRAPS!!! Doesn't need to be just AKQJ10
+
+        ADDING: if nut wraps both boards, and both are rainbow -> BET if no one bet and call any sort of bet.
+
+        Creating another scenario below this function with:
+        I think I should bet if I have the flush draw and there is flush on board, if I have nut wrap on both.
+        Especially if I am last or second last to act!
+        Otherwise, check is right.
+        """
+        guy_to_right_bet_size = 0
+        pot_size = 3
+        total_pot_including_bets = 3
+        my_position = 3
+        num_list = [13, 12, 11, 10, 3, 2]
+        suit_list = ['H', 'C', 'D', 'S', 'C', 'D']
+        big_blind = 0.6
+
+        flop1, flop2 = [[14,'C'], [12,'S'], [6,'H']], [[14,'S'], [11,'C'], [3,'H']]
+        extra_information = {}
+        no_players_to_act_ahead_of_me = 2
+        my_SPR = 20
+        my_SPR_before_any_betting = 20
+        has_it_been_three_bet = False
+        player_plaques = {1:'blue', 2:'blue', 3: None, 4:None, 5:None, 6: None}
+        SPR_of_table = {1:17, 2: 6.5, 3: 5, 4: 2, 5:20, 6: 7}
+        no_players_in_pot = 5
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list, flop1, flop2, my_position, extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets)
+        assert action_on_flop == 'BET'
+        assert not check_raise_hand_condition
+
+    # build out of previous scenario9 above
+    # bot_run13 - scenario9_5_nut_wrap_both_boards_and_flush_draw_if_one_avail
+    def test_bot_run_scenario9_5(self):
+        """
+        I think I should bet if I have nut wrap on both flops and the flush draw and there is flush on board.
+        Especially if I am last or second last to act!
+        Otherwise, check is right.
+
+        (R)!!!
+        KEEP IN MIND THE RULE ABOUT BETTING DRAWS OOP:
+        - if I am last to act I can be more aggro with draws.
+        The less I am in position better to take a free card and get there THEN bet!!!
+        Because with the former there is more fold equity.
+        """
+        guy_to_right_bet_size = 0
+        pot_size = 3
+        total_pot_including_bets = 3
+        my_position = 3
+        num_list = [13, 12, 11, 10, 3, 2]
+        suit_list = ['H', 'C', 'D', 'S', 'C', 'D']
+        big_blind = 0.6
+
+        flop1, flop2 = [[14,'C'], [12,'C'], [6,'H']], [[14,'S'], [11,'C'], [3,'H']]
+        extra_information = {}
+        no_players_to_act_ahead_of_me = 1
+        my_SPR = 20
+        my_SPR_before_any_betting = 20
+        has_it_been_three_bet = False
+        player_plaques = {1:'blue', 2:'blue', 3: None, 4:None, 5:None, 6: None}
+        SPR_of_table = {1:17, 2: 6.5, 3: 5, 4: 2, 5:20, 6: 7}
+        no_players_in_pot = 5
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list, flop1, flop2, my_position, extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets)
+        assert action_on_flop == 'BET'
+        assert not check_raise_hand_condition

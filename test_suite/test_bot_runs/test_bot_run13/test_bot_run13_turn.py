@@ -32,7 +32,7 @@ class TestTurnScenarios:
 class TestScenarios(TestTurnScenarios):
 
     # 12:09
-    # bot_run13_scenario1 - top_set_two_toned_board_nothing_complete_ob_overpair_inside_straight
+    # bot_run13_scenario1 - top_set_two_toned_board_nothing_complete_ob_low_SPR
     def test_bot_run_scenario1(self):
         """
         I had top set nothing complete on flop, on turn nothing completed but it became
@@ -54,8 +54,13 @@ class TestScenarios(TestTurnScenarios):
         ADDING: same as on flop, if overpair + inside straight draw -> rate it as WEAK DRAW
         (ACTUALLY, NOT ADDING THE ABOVE).
 
-        On second thought, if SPR >= 1.5 and I am facing a pot sized bet, not sure if I should continue.
+        ADDING: On second thought, if SPR >= 1.5 and I am facing a pot sized bet, not sure if I should continue.
         I think so actually, the top set is too strong.
+
+        ***********
+        LATER: worth considering if I am in position SPR is <= 3 and it was bet to me, I think call.
+        But if OOP I think fold!!!
+        ************
         """
         guy_to_right_bet_size = 2.63
         pot_size = 32.4
@@ -85,6 +90,96 @@ class TestScenarios(TestTurnScenarios):
                                                                        extra_information, no_players_to_act_ahead_of_me, my_SPR,
                                                                        my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
                                                                        no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF)
-        breakpoint()
-        assert action_on_turn == 'CALL'
+        assert action_on_turn == 'BET'
+        assert not check_raise_hand_condition
+
+    # 13:29
+    # bot_run13_scenario2 - both_boards_paired_nut_house_with_overhouse_avail_and_noth_on_ob
+    def test_bot_run_scenario2(self):
+        """
+        Not sure why it checked in game - should be betting.
+        (yes it does bet - it didn't in the game, but I think my code changed since then)
+
+        And should call a bet even. But fold to 3-bet.
+        (yes it does call)
+        """
+        guy_to_right_bet_size = 0
+        pot_size = 3.6
+        total_pot_including_bets = 3.6
+        my_position = 0
+        num_list = [14, 12, 10, 9, 6, 3]
+        suit_list = ['S', 'C', 'C', 'H', 'C', 'C']
+        big_blind = 0.6
+
+        turn1, turn2 = [[14,'D'], [7,'C'], [7,'D'], [4,'H']], [[12,'S'], [6,'H'], [6,'D'], [2,'D']]
+        extra_information = {'checked_on_flop':True}
+        no_players_to_act_ahead_of_me = 0
+        my_SPR = 17
+        my_SPR_before_any_betting = 17
+        has_it_been_three_bet = False
+        player_plaques = {1:'blue', 2:'blue', 3: 'blue', 4:'blue', 5:'blue', 6: 'blue'}
+        SPR_of_table = {1:17, 2: 6.5, 3: 5, 4: 2, 5:20, 6: 7}
+        no_players_in_pot = 6
+        am_i_in_position_to_bettor = True
+
+        # AMHOF is added just as a filler so things don't break downstream
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[14,'D'], [7,'C'], [4,'H']], [[12,'S'], [6,'H'], [2,'D']], my_position, extra_information)
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2)
+
+        action_on_turn, check_raise_hand_condition = self.analyse_turn(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF)
+
+        assert action_on_turn == 'BET'
+        assert not check_raise_hand_condition
+
+
+    # 13:29
+    # bot_run13_scenario3 -
+    def test_bot_run_scenario3(self):
+        """
+        I have nut flush on one turn and the other turn is paired.
+
+        It does bet now, I noticed this issue before where board pair was being hit first.
+
+        Not actually sure why it doesn't bet, even before, because I start the turn analysis function
+        saying that if I have the absolute nuts on either boards, and nut flush is one of them, then
+        just bet.
+        Nothing misdetected in the logs.
+        It says previous street detected on the turn, so that might be why.
+
+        MONITOR
+        """
+        guy_to_right_bet_size = 0
+        pot_size = 3.6
+        total_pot_including_bets = 3.6
+        my_position = 4
+        num_list = [14, 13, 11, 8, 8, 2]
+        suit_list = ['H', 'C', 'H', 'S', 'D', 'C']
+        big_blind = 0.6
+
+        turn1, turn2 = [[14,'C'], [13,'S'], [10,'C'], [8, 'C']], [[12,'C'], [12, 'D'], [11,'D'], [6,'C']]
+        extra_information = {'checked_on_flop':True}
+        no_players_to_act_ahead_of_me = 2
+        my_SPR = 17
+        my_SPR_before_any_betting = 17
+        has_it_been_three_bet = False
+        player_plaques = {1:'blue', 2:'blue', 3: 'blue', 4:None, 5:None, 6: None}
+        SPR_of_table = {1:17, 2: 6.5, 3: 5, 4: 2, 5:20, 6: 7}
+        no_players_in_pot = 6
+        am_i_in_position_to_bettor = True
+
+        # AMHOF is added just as a filler so things don't break downstream
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[14,'C'], [13,'S'], [10,'C']], [[12,'C'], [11,'D'], [6,'C']], my_position, extra_information)
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2)
+
+        action_on_turn, check_raise_hand_condition = self.analyse_turn(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF)
+
+        assert action_on_turn == 'BET'
         assert not check_raise_hand_condition

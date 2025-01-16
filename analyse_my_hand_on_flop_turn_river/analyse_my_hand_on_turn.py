@@ -103,7 +103,7 @@ class AnalyseTurnDecision:
         # other turn and the opp bet on the flop. I could be dead.
         # THE EXCEPTION is if I hit trips and top card paired
         # Keep in mind, this function is for any houses that is not the nuts and not strong.
-        # breakpoint()
+
         # Treat nut house separately (top card paired)
         if AMHOT.turned_nut_house_turn1 or AMHOT.turned_nut_house_turn2:
             return self.turned_nut_house_on_a_turn(no_players_to_act_ahead_of_me, extra_information,
@@ -194,6 +194,7 @@ class AnalyseTurnDecision:
                             return 'BET', False
 
         # bot_run12_scenario2_turned_second_nut_house_SPR_high_checked_on_flop_facing_bet
+        # bot_run13_scenario2 - both_boards_paired_nut_house_with_overhouse_avail_and_noth_on_ob (no one bet in scenario, but if someone did we would be here)
         # extend to ANY nut house hit on turn that was not there on flop
         if (not AMHOF.is_board_paired_on_flop1 and (hand_ratings_turn1_summary.get('made_hand_but_pot_dominated') or AMHOT.turned_trips_turn1)) or \
                 (not AMHOF.is_board_paired_on_flop2 and (hand_ratings_turn2_summary.get('made_hand_but_pot_dominated') or AMHOT.turned_trips_turn2)):
@@ -303,9 +304,10 @@ class AnalyseTurnDecision:
         # if we are in here, it means I have top_set_nothing_complete on at least one turn
         # if SPR is low, then just get it in regardless of other turn as long as other
         # turn not complete- I don't want to get free-rolled, if it is complete!
+        # bot_run13_scenario1 - top_set_two_toned_board_nothing_complete_ob_low_SPR
         if (AMHOT.turned_top_set_nothing_completed_turn1 and AMHOT.nothing_completed_turn2) or \
                 (AMHOT.turned_top_set_nothing_completed_turn2 and AMHOT.nothing_completed_turn1):
-            if my_SPR_before_any_betting <= 1.5 or max(SPR_tracker_of_table[opp] for opp in SPR_tracker_of_table if SPR_tracker_of_table[opp] > 0) <= 1.5:
+            if my_SPR_before_any_betting <= 1.1 or max(SPR_tracker_of_table[opp] for opp in SPR_tracker_of_table if SPR_tracker_of_table[opp] > 0) <= 1.5:
                 return 'BET', False
 
         # Continuation from bot_run8 scenario2_on_flop, scenario2_turn_continued_aggression_from_flop_with_second_nuts_and_nuts
