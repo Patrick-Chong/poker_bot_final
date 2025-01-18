@@ -1061,6 +1061,10 @@ class FillHandOnFlop(FlopHelper):
         self.top_two_pair_on_dry_flop1 = self.top_two_pair_on_dry_flop_gen[0]
         self.top_two_pair_on_dry_flop2 = self.top_two_pair_on_dry_flop_gen[1]
 
+        self.top_two_pair_with_ace_or_king_one_toned_flop_gen = self.top_two_pair_with_ace_or_king_one_toned_flop()
+        self.top_two_pair_with_ace_or_king_one_toned_flop1 = self.top_two_pair_with_ace_or_king_one_toned_flop_gen[0]
+        self.top_two_pair_with_ace_or_king_one_toned_flop2 = self.top_two_pair_with_ace_or_king_one_toned_flop_gen[1]
+
         self.any_set_on_dry_flop_gen = self.any_set_on_dry_flop()
         self.any_set_on_dry_flop1 = self.any_set_on_dry_flop_gen[0]
         self.any_set_on_dry_flop2 = self.any_set_on_dry_flop_gen[1]
@@ -1170,6 +1174,7 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop1_made['made_hand_unlikely_to_change']['nut_straight_on_closed_rainbow_board_flop1'] = self.nut_straight_on_closed_rainbow_board_flop1
         hand_ratings_flop1_made['made_hand_unlikely_to_change']['flopped_top_set_nut_wrap_flop1'] = self.flopped_top_set_nut_wrap_flop1
         hand_ratings_flop1_made['made_hand_unlikely_to_change']['flopped_any_set_nut_wrap_rainbow_flop1'] = self.flopped_any_set_nut_wrap_rainbow_flop1
+        hand_ratings_flop1_made['made_hand_unlikely_to_change']['flopped_top_set_nut_flush_draw_flop1'] = self.flopped_top_set_nut_flush_draw_flop1
         # flop2
         hand_ratings_flop2_made['made_hand_unlikely_to_change']['flopped_top_set_dry_flop2'] = self.flopped_top_set_dry_flop2
         hand_ratings_flop2_made['made_hand_unlikely_to_change']['flopped_top_set_one_toned_flop2'] = self.flopped_top_set_one_toned_flop2
@@ -1182,6 +1187,7 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop2_made['made_hand_unlikely_to_change']['nut_straight_on_closed_rainbow_board_flop2'] = self.nut_straight_on_closed_rainbow_board_flop2
         hand_ratings_flop2_made['made_hand_unlikely_to_change']['flopped_top_set_nut_wrap_flop2'] = self.flopped_top_set_nut_wrap_flop2
         hand_ratings_flop2_made['made_hand_unlikely_to_change']['flopped_any_set_nut_wrap_rainbow_flop2'] = self.flopped_any_set_nut_wrap_rainbow_flop2
+        hand_ratings_flop2_made['made_hand_unlikely_to_change']['flopped_top_set_nut_flush_draw_flop2'] = self.flopped_top_set_nut_flush_draw_flop2
         # MADE HAND VULNERABLE
         # flop1
         hand_ratings_flop1_made['made_nuts_but_vulnerable']['top_set_two_toned_flop1'] = self.top_set_two_toned_flop1
@@ -1206,6 +1212,7 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop1_made['made_hand_but_pot_dominated']['two_pair_ace_king_no_three_bet_pre_flop1'] = self.two_pair_ace_king_no_three_bet_pre_flop1
         hand_ratings_flop1_made['made_hand_but_pot_dominated']['AKQJ10_wrap_top_two_pair_or_two_pair_with_top_pair_flop1'] = self.AKQJ10_wrap_top_two_pair_or_two_pair_with_top_pair_flop1
         hand_ratings_flop1_made['made_hand_but_pot_dominated']['top_two_pair_on_dry_flop1'] = self.top_two_pair_on_dry_flop1
+        hand_ratings_flop1_made['made_hand_but_pot_dominated']['top_two_pair_with_ace_or_king_one_toned_flop1'] = self.top_two_pair_with_ace_or_king_one_toned_flop1
         hand_ratings_flop1_made['made_hand_but_pot_dominated']['any_set_on_dry_flop1'] = self.any_set_on_dry_flop1
         hand_ratings_flop1_made['made_hand_but_pot_dominated']['any_set_on_one_toned_flop1'] = self.any_set_on_one_toned_flop1
         # flop2
@@ -1214,6 +1221,7 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop2_made['made_hand_but_pot_dominated']['two_pair_ace_king_no_three_bet_pre_flop2'] = self.two_pair_ace_king_no_three_bet_pre_flop2
         hand_ratings_flop2_made['made_hand_but_pot_dominated']['AKQJ10_wrap_top_two_pair_or_two_pair_with_top_pair_flop2'] = self.AKQJ10_wrap_top_two_pair_or_two_pair_with_top_pair_flop2
         hand_ratings_flop2_made['made_hand_but_pot_dominated']['top_two_pair_on_dry_flop2'] = self.top_two_pair_on_dry_flop2
+        hand_ratings_flop2_made['made_hand_but_pot_dominated']['top_two_pair_with_ace_or_king_one_toned_flop2'] = self.top_two_pair_with_ace_or_king_one_toned_flop2
         hand_ratings_flop2_made['made_hand_but_pot_dominated']['any_set_on_dry_flop2'] = self.any_set_on_dry_flop2
         hand_ratings_flop2_made['made_hand_but_pot_dominated']['any_set_on_one_toned_flop2'] = self.any_set_on_one_toned_flop2
         # MONSTER DRAW
@@ -2022,6 +2030,11 @@ class FillHandOnFlop(FlopHelper):
         top_two_pair_dry_flop1 = True if self.flopped_top_two_pair_on_flop1 and self.dry_flop1 else False
         top_two_pair_dry_flop2 = True if self.flopped_top_two_pair_on_flop2 and self.dry_flop2 else False
         return top_two_pair_dry_flop1, top_two_pair_dry_flop2
+
+    def top_two_pair_with_ace_or_king_one_toned_flop(self):
+        top_two_pair_with_ace_or_king_one_toned_flop1 = True if self.flopped_top_two_pair_on_flop1 and (self.flop1_nums[0] == 14 or self.flop1_nums[0] == 13) and self.flop1_one_toned else False
+        top_two_pair_with_ace_or_king_one_toned_flop2 = False if self.flopped_top_two_pair_on_flop2 and (self.flop2_nums[0] == 14 or self.flop2_nums[0] == 13) and self.flop2_one_toned else False
+        return top_two_pair_with_ace_or_king_one_toned_flop1, top_two_pair_with_ace_or_king_one_toned_flop2
 
     def any_set_on_dry_flop(self):
         any_set_on_dry_flop1 = True if self.flopped_what_set_flop1 and self.dry_flop1 else False
