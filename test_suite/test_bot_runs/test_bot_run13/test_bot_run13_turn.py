@@ -135,7 +135,6 @@ class TestScenarios(TestTurnScenarios):
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition
 
-
     # 13:29
     # bot_run13_scenario3 -
     def test_bot_run_scenario3(self):
@@ -181,5 +180,46 @@ class TestScenarios(TestTurnScenarios):
                                                                        my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
                                                                        no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF)
 
+        assert action_on_turn == 'BET'
+        assert not check_raise_hand_condition
+
+
+    # 24:13
+    # bot_run13_scenario3_turned_nut_house_overhouse_avail_checked_on_flop
+    def test_bot_run_scenario4(self):
+        """
+        Initially thought extend to any house, but yes other houses like underhouse if I am more in position.
+        But for nut house with overhouse avail, bet from any position.
+
+        Reminder: the less nutted your hand and the more you're guessing the more you should be in position.
+        """
+        guy_to_right_bet_size = 0
+        pot_size = 2.4
+        total_pot_including_bets = 2.4
+        my_position = 1
+        num_list = [14, 12, 7, 5, 3, 2]
+        suit_list = ['C', 'C', 'S', 'C', 'D', 'D']
+        big_blind = 0.6
+
+        turn1, turn2 = [[14,'H'], [7,'D'], [7,'H'], [4, 'C']], [[10,'S'], [9, 'S'], [9,'H'], [4,'H']]
+        extra_information = {'checked_on_flop':True}
+        no_players_to_act_ahead_of_me = 3
+        my_SPR = 21
+        my_SPR_before_any_betting = 21
+        has_it_been_three_bet = False
+        player_plaques = {1:None, 2:None, 3: None, 4:None, 5:None, 6: None}
+        SPR_of_table = {1:17, 2: 0, 3: 0, 4: 2, 5:20, 6: 7}
+        no_players_in_pot = 4
+        am_i_in_position_to_bettor = True
+
+        # AMHOF is added just as a filler so things don't break downstream
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[14,'H'], [7,'D'], [4, 'C']], [[10,'S'], [9, 'S'], [4,'H']], my_position, extra_information)
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2)
+
+        action_on_turn, check_raise_hand_condition = self.analyse_turn(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF)
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition
