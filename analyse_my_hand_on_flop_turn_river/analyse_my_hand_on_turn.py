@@ -330,7 +330,7 @@ class AnalyseTurnDecision:
         if (AMHOT.turned_top_set_nothing_completed_turn1 and AMHOT.nothing_completed_turn2) or \
                 (AMHOT.turned_top_set_nothing_completed_turn2 and AMHOT.nothing_completed_turn1):
             if my_SPR_before_any_betting <= 1.1 or max(SPR_of_table[opp] for opp in SPR_of_table if SPR_of_table[opp] > 0) <= 1.5:
-                return 'BET', False
+                return 'BET', True
 
         # Continuation from bot_run8 scenario2_on_flop, scenario2_turn_continued_aggression_from_flop_with_second_nuts_and_nuts
         if (AMHOT.turned_top_set_nothing_completed_turn1 and AMHOT.turned_second_nut_straight_turn2 and AMHOF.flopped_second_nut_straight_flop2) or \

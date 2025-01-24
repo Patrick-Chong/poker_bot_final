@@ -1,4 +1,5 @@
 import pytest
+
 from poker_bot_final.analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop import FillHandOnFlop
 from poker_bot_final.analyse_my_hand_on_flop_turn_river.fill_my_hand_on_turn import FillMyHandOnTurn
 from poker_bot_final.analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_turn import AnalyseTurnDecision
@@ -25,31 +26,13 @@ class TestTurnScenarios:
         action_on_turn, check_raise_hand_condition = ATD.analyse_action_on_turn(hand_rating_on_turn1_made, hand_rating_on_turn2_made, hand_rating_on_turn1_draw,
                                                                                 hand_rating_on_turn2_draw, hand_ratings_turn1_summary, hand_ratings_turn2_summary, extra_information,
                                                                                 AMHOF, AMHOT, my_SPR, my_SPR_before_any_betting, no_players_to_act_ahead_of_me,
-                                                                                guy_to_right_bet_size, has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor,
-                                                                                SPR_of_table)
+                                                                                guy_to_right_bet_size, has_it_been_three_bet, no_players_in_pot,
+                                                                                am_i_in_position_to_bettor, SPR_of_table)
 
         return action_on_turn, check_raise_hand_condition
 
-
 class TestScenarios(TestTurnScenarios):
-
-    @pytest.mark.parametrize('guy_to_right_bet_size,'
-                             'pot_size,'
-                             'total_pot_including_bets,my_position,'
-                             'extra_information,no_players_to_act_ahead_of_me,'
-                             'my_SPR,my_SPR_before_any_betting,'
-                             'has_it_been_three_bet, player_plaques, SPR_of_table,'
-                             'no_players_in_pot, am_i_in_position_to_bettor, action_on_turn', [
-        # top set nothing complete both turns.
-        (0, 3.5, 3.5, 5, {'i_bet_on_flop':True}, 2, 23, 23, False,
-         {1:'blue', 2:'blue', 3: None, 4:None, 5:None, 6: None},
-         {1:7, 2: 12, 3: 14, 4: 2, 5:20, 6: 11}, 5, False, 'BET'),
-    ])
-    def test_bot_run_scenario1(self, guy_to_right_bet_size, pot_size, total_pot_including_bets, my_position,
-                               extra_information, no_players_to_act_ahead_of_me, my_SPR, my_SPR_before_any_betting,
-                               has_it_been_three_bet, player_plaques, SPR_of_table, no_players_in_pot, am_i_in_position_to_bettor,
-                               action_on_turn):
-        """
+    """
         I'm thinking how to code out all the scenarios into one or a few functions;
         can split into all_nutted_hands and all_drawing_hands in two lists.
 
@@ -58,16 +41,14 @@ class TestScenarios(TestTurnScenarios):
         Then run next scenario across all combis, then assert what that would do,
         etc.
 
-        No need to feed in turn1,turn2 and go through analye_turn, can trust that works.
+        No need to feed in turn1,turn2 and go through analyse_turn, can trust that works.
         Mock AMHOT, and set what I have directly, then run it through analyse_turn and see the result!
 
         But then hand_ratings_board1_summary, hand_ratings_board2_summary are not filled?
 
-        Second though could set up turns and just run them through set_up_fill_turn_ratings.
+        Second thought could set up turns and just run them through set_up_fill_turn_ratings.
 
         ***************
-        What I want to test is simply that in all my scenarios I will check raise get it in.
-        And commit stacks.
 
         OK, start by writing out all the cenarios, then can run them through each functiona nd each function
         can represent one of all_nutted_hand, then can combine with other combis.
@@ -88,13 +69,14 @@ class TestScenarios(TestTurnScenarios):
         BUT THAT IS CONSIDERED ELSEWHERE.
         CAN IN FACT REMOVE ALL SPR CONSIDERATIONS FROM TURN AND FLOP ANALYSIS.
         AND SPR CONSIDERATIONS.
-        - ACTUALLY I DO, FOR CALLING BETS?
-        - YES I DO, SO CAN REMOVE FOR ANY CHECK-RAISING CONSIDERATIONS.
 
-        so  NO NEED TO CONSIDER ANY OF the above scenarios, because in this case I am NOT calling any bets, only:
+        so  NO NEED TO CONSIDER ANY OF the scenarios, because in this case I am NOT calling any bets, only:
         1) betting myself or;
         2) check raising.
         and that is considered downstream in are_check_raise_conditions_met in app.py
+
+        ******* Here, all we need to test is that action_on_turn = BET, and check_raise = True!
+        That's it. *********
 
         (no need)Scenario3: Low SPR, say 1 < ? or something like that < 1.5 maybe?
         (I want to commit stacks, so if low SPR and my hand is strong on turn, just bet)
@@ -102,14 +84,106 @@ class TestScenarios(TestTurnScenarios):
         So no need this low scenario-> if low scenario just BET and set check_raise=True.
         Downstream it will consider SPR and decide whether to BET.
         """
-        num_list = [12, 12, 8, 8, 4, 3]
-        suit_list = ['C', 'H', 'D', 'C', 'H', 'H']
+
+    @pytest.mark.parametrize('turn2, extra_information, num_list, suit_list, guy_to_right_bet_size,'
+                             'has_it_been_three_bet,exp_action_on_turn, exp_check_raise', [
+        # top_set_nothing_complete
+        ([[13,'S'], [8,'C'], [6, 'D'], [2,'D']], {}, [12, 12, 8, 8, 4, 3], ['C', 'H', 'D', 'C', 'H', 'H'],
+         0, False, 'BET', True),  # not bet
+        ([[13,'S'], [8,'C'], [6, 'D'], [2,'D']], {}, [12, 12, 8, 8, 4, 3], ['C', 'H', 'D', 'C', 'H', 'H'],
+         0, False, 'BET', True),  # someone bet
+        ([[13,'S'], [8,'C'], [6, 'D'], [2,'D']], {}, [12, 12, 8, 8, 4, 3], ['C', 'H', 'D', 'C', 'H', 'H'],
+         0, False, 'BET', True),  # someone 3-bet
+        #
+        # # middle or bottom set
+        ([[13,'S'], [8,'C'], [6, 'D'], [2,'D']], {}, [12, 12, 6, 6, 4, 3], ['C', 'H', 'D', 'C', 'H', 'H'],
+         0, False, 'BET', True),  # not bet
+        ([[13,'S'], [8,'C'], [6, 'D'], [2,'D']], {}, [12, 12, 6, 6, 4, 3], ['C', 'H', 'D', 'C', 'H', 'H'],
+         0, False, 'BET', True),  # someone bet
+        ([[13,'S'], [8,'C'], [6, 'D'], [2,'D']], {}, [12, 12, 6, 6, 4, 3], ['C', 'H', 'D', 'C', 'H', 'H'],
+         0, False, 'BET', True),  # someone 3-bet
+        ([[13,'S'], [8,'C'], [6, 'D'], [3,'D']], {}, [12, 12, 6, 5, 3, 3], ['C', 'H', 'D', 'C', 'H', 'H'],
+         0, False, 'BET', True),  # not bet
+        ([[13,'S'], [8,'C'], [6, 'D'], [3,'D']], {}, [12, 12, 6, 5, 3, 3], ['C', 'H', 'D', 'C', 'H', 'H'],
+         0, False, 'BET', True),  # someone bet
+        ([[13,'S'], [8,'C'], [6, 'D'], [3,'D']], {}, [12, 12, 6, 5, 3, 3], ['C', 'H', 'D', 'C', 'H', 'H'],
+         0, False, 'BET', True),  # someone 3-bet
+        #
+        # # some set nut flush on completed straight board
+        ([[13,'S'], [8,'C'], [6, 'D'], [5,'D']], {}, [14, 12, 12, 6, 6, 3], ['D', 'H', 'D', 'C', 'H', 'H'],
+         0, False, 'BET', True),  # not bet
+        ([[13,'S'], [8,'C'], [6, 'D'], [2,'D']], {}, [14, 12, 12, 6, 6, 3], ['D', 'H', 'D', 'C', 'H', 'H'],
+         0, False, 'BET', True),  # someone bet
+        ([[13,'S'], [8,'C'], [6, 'D'], [2,'D']], {}, [14, 12, 12, 6, 6, 3], ['D', 'H', 'D', 'C', 'H', 'H'],
+         0, False, 'BET', True),  # someone 3-bet
+        #
+        # # top set some flush on completed straight board
+        ([[8,'S'], [7,'C'], [6, 'D'], [5,'D']], {}, [12, 12, 8, 8, 2, 2], ['D', 'H', 'D', 'C', 'H', 'H'],
+         0, False, 'BET', True),  # not bet
+        ([[8,'S'], [7,'C'], [6, 'D'], [2,'D']], {}, [12, 12, 8, 8, 2, 2], ['D', 'H', 'D', 'C', 'H', 'H'],
+         0, False, 'BET', True),  # someone bet
+        ([[8,'S'], [7,'C'], [6, 'D'], [2,'D']], {}, [12, 12, 8, 8, 2, 2], ['D', 'H', 'D', 'C', 'H', 'H'],
+         0, False, 'BET', True),  # someone 3-bet
+
+        # straight + flush draw
+        ([[13,'S'], [7,'C'], [6, 'D'], [2,'D']], {}, [12, 12, 9, 8, 3, 3], ['D', 'H', 'D', 'C', 'H', 'H'],
+         0, False, 'BET', True),  # not bet
+        ([[13,'S'], [7,'C'], [6, 'D'], [2,'D']], {}, [12, 12, 9, 8, 3, 3], ['D', 'H', 'D', 'C', 'H', 'H'],
+         0, False, 'BET', True),  # someone bet
+        ([[13,'S'], [7,'C'], [6, 'D'], [2,'D']], {}, [12, 12, 9, 8, 3, 3], ['D', 'H', 'D', 'C', 'H', 'H'],
+         0, False, 'BET', True),  # someone 3-bet
+
+        # two pair w top pair + flush draw
+        ([[13,'S'], [7,'C'], [6, 'D'], [2,'D']], {}, [13, 12, 12, 6, 3, 3], ['D', 'H', 'D', 'C', 'H', 'H'],
+         0, False, 'BET', True),  # not bet
+        ([[13,'S'], [7,'C'], [6, 'D'], [2,'D']], {}, [13, 12, 12, 6, 3, 3], ['D', 'H', 'D', 'C', 'H', 'H'],
+         0, False, 'BET', True),  # someone bet
+        ([[13,'S'], [7,'C'], [6, 'D'], [2,'D']], {}, [13, 12, 12, 6, 3, 3], ['D', 'H', 'D', 'C', 'H', 'H'],
+         0, False, 'BET', True),  # someone 3-bet
+
+        # two pair w top pair + straight draw
+        ([[13,'S'], [7,'C'], [6, 'D'], [2,'D']], {}, [13, 12, 12, 8, 6, 5], ['D', 'H', 'C', 'C', 'H', 'H'],
+         0, False, 'BET', True),  # not bet
+        ([[13,'S'], [7,'C'], [6, 'D'], [2,'D']], {}, [13, 12, 12, 8, 6, 5], ['D', 'H', 'C', 'C', 'H', 'H'],
+         0, False, 'BET', True),  # someone bet
+        ([[13,'S'], [7,'C'], [6, 'D'], [2,'D']], {}, [13, 12, 12, 8, 6, 5], ['D', 'H', 'C', 'C', 'H', 'H'],
+         0, False, 'BET', True),  # someone 3-bet
+
+        # set on completed straight
+        ([[13,'S'], [7,'C'], [6, 'D'], [5,'D']], {}, [13, 12, 12, 8, 5, 5], ['D', 'H', 'C', 'C', 'H', 'H'],
+         0, False, 'BET', True),  # not bet
+        ([[13,'S'], [7,'C'], [6, 'D'], [5,'D']], {}, [13, 12, 12, 8, 5, 5], ['D', 'H', 'C', 'C', 'H', 'H'],
+         0, False, 'BET', True),  # someone bet
+        ([[13,'S'], [7,'C'], [6, 'D'], [5,'D']], {}, [13, 12, 12, 8, 5, 5], ['D', 'H', 'C', 'C', 'H', 'H'],
+         0, False, 'BET', True),  # someone 3-bet
+
+        # LOW SPR -> BET REGARDLESS; if I have top set nothing complete one turn
+
+    ])
+    def test_bot_run_scenario1(self, turn2, extra_information, num_list, suit_list, guy_to_right_bet_size,
+                               has_it_been_three_bet, exp_action_on_turn, exp_check_raise):
+        """Top set nothing complete one turn"""
+        guy_to_right_bet_size = guy_to_right_bet_size
+        has_it_been_three_bet = has_it_been_three_bet
+        pot_size = 3.5
+        total_pot_including_bets = 3.5
+        my_position = 5
+        num_list = num_list
+        suit_list = suit_list
         big_blind = 2
 
-        turn1, turn2 = [[12,'C'], [10,'C'], [3,'D'], [2, 'H']], [[8,'S'], [7,'C'], [3, 'D'], [2,'D']]
+        turn1, turn2 = [[12,'C'], [8,'C'], [3,'D'], [2, 'H']], turn2
+        extra_information = {}
+        no_players_to_act_ahead_of_me = 3
+        my_SPR = 10
+        my_SPR_before_any_betting = 14
+        player_plaques = {1:None, 2: None, 3: None, 4: None, 5:None, 6: None}
+        SPR_of_table = {1:7, 2: 12, 3: 14, 4: 2, 5:20, 6: 11}
+        no_players_in_pot = 5
+        am_i_in_position_to_bettor = True
 
-        # AMHOF is added just as a filler so things don't break downstream
-        AMHOF = FillHandOnFlop(num_list, suit_list, [[12,'C'], [10,'C'], [3,'D']], [[8,'S'], [7,'C'], [3, 'D']], my_position, extra_information)
+        # Just filling the below with whatever to have access to AMHOF
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[6,'C'], [3,'C'], [2,'D']], [[12,'S'], [6,'C'], [3, 'D']], my_position, extra_information)
 
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2)
 
@@ -118,7 +192,5 @@ class TestScenarios(TestTurnScenarios):
                                                                        extra_information, no_players_to_act_ahead_of_me, my_SPR,
                                                                        my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
                                                                        no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF)
-        assert action_on_turn == 'CALL'
-        assert check_raise_hand_condition
-
-
+        assert action_on_turn == exp_action_on_turn
+        assert exp_check_raise

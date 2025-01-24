@@ -139,6 +139,10 @@ class FillMyHandOnTurn:
         self.turned_some_flush_draw_on_turn1 = self.is_flush_draw_on_turn_gen[2]
         self.turned_some_flush_draw_on_turn2 = self.is_flush_draw_on_turn_gen[3]
 
+        # any straight + flush draw (N.B. if you have wrap you have straight draw so no need to add wrap)
+        self.turned_some_straight_and_flush_draw_turn1 = True if self.turned_some_flush_draw_on_turn1 and self.turned_any_straight_draw_turn1 else False
+        self.turned_some_straight_and_flush_draw_turn2 = True if self.turned_some_flush_draw_on_turn2 and self.turned_any_straight_draw_turn2 else False
+
         # top set nothing completed
         self.top_set_no_made_straight_or_flush_turn_gen = self.top_set_no_made_straight_or_flush_turn()
         self.turned_top_set_nothing_completed_turn1 = self.top_set_no_made_straight_or_flush_turn_gen[0]
@@ -370,11 +374,14 @@ class FillMyHandOnTurn:
         hand_ratings_turn1_draw['weaker_draw']['turned_some_wrap_draw_turn1'] = self.turned_some_wrap_draw_turn1
         hand_ratings_turn1_draw['weaker_draw']['turned_top_set_with_something_completed_turn1'] = self.turned_top_set_with_something_completed_turn1
         hand_ratings_turn1_draw['weaker_draw']['turned_some_set_with_something_completed_turn1'] = self.turned_some_set_with_something_completed_turn1
+        hand_ratings_turn1_draw['weaker_draw']['turned_some_straight_and_flush_draw_turn1'] = self.turned_some_straight_and_flush_draw_turn1
+
         # flop2
         hand_ratings_turn2_draw['weaker_draw']['turned_nut_wrap_draw_turn2'] = self.turned_nut_wrap_draw_turn2
         hand_ratings_turn2_draw['weaker_draw']['turned_some_wrap_draw_turn2'] = self.turned_some_wrap_draw_turn2
         hand_ratings_turn2_draw['weaker_draw']['turned_top_set_with_something_completed_turn2'] = self.turned_top_set_with_something_completed_turn2
         hand_ratings_turn2_draw['weaker_draw']['turned_some_set_with_something_completed_turn2'] = self.turned_some_set_with_something_completed_turn2
+        hand_ratings_turn2_draw['weaker_draw']['turned_some_straight_and_flush_draw_turn2'] = self.turned_some_straight_and_flush_draw_turn2
 
         # ABSOLUTE NUTS
         # flop1
