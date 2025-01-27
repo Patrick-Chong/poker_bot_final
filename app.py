@@ -146,11 +146,11 @@ def are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
                                    pot_size, my_SPR, stack_tracker, guy_to_right_bet_size,
                                    street_we_are_on, check_raise_hand_condition, my_position=False):
     """
-    Calculations below on when to check-raise
-    (To guide this calculation, I want to check-raise in any scenario, where after I've check raised,
-    if opponent calls, on the next street they have no more than 1/2 of the pot).
+    Calculations below on when to check-raise ON THE TURN;
+    (To guide this calculation, ON TURN I want to check-raise such that if opp calls,
+     on the next street they have < 1 SPR on the river).
 
-     If pot is 1He bets I CR to 4, there is 9 in the middle
+     If pot is 1, He bets, and I CR to 4, there is 9 in the middle
      So on the next street if he has 4.5 that’s Half the stack.
      So he would have had 13.5
 
@@ -159,9 +159,11 @@ def are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
 
      In conclusion of the above, I should check-raise if 2.5 < his_stack < 13.5 Anything else BET.
 
-     CAVEAT;
-     - ON THE FLOP, you would want the above, but such that if you bet the TURN full pot (since you're OOP)
-     then opponent has no more than 1/2 their stack in the pot
+     ############################################
+     Calculations below on when to check-raise ON THE FLOP;
+     - You want to check raise if you can get it into situation such that a full pot size bet on turn and river
+     would either get the money all in, or there is still money left.
+     (Keep in mind you are OOP, and I've chosen hands to CR where nuts are unlikely to change or I am dominating other hands)
 
      If pot is 1 He bets I CR to 4, there is 9 in the middle
      If I pot 9 there is 27 in the middle and if he has 13.5 in his stack that’s half the pot
@@ -173,24 +175,14 @@ def are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
         # means my hand isn't strong enough or isn't a hand I want to check-raise get it in with.
         return False
     if not no_players_to_act_ahead_of_me:
+        # I am last so check raising not possible
         return False
     if guy_to_right_bet_size:
         # if someone behind me bets, I am just three-betting if I have strong hand
-        # so check raise does not apply here.
-        # ACTUALLY, IF YOU GO FOR CHECK RAISE THE COMPUTER WILL UNDERSTAND IT THE SAME AS A BET,
-        # BUT THAT'S OKAY BECAUSE IN click_fold_call_bet I WILL BET/RAISE IF THIS FUNCTION HERE RETURNS FALSE
-        # AND THE ACTION ON ME IS TO BET.
+        # so check raise does not apply here. Just 'BET' will raise it.
         return False
 
-    pos_of_players_ahead_of_me = []
-    pos_of_players_ahead_of_me_not_folded = []
-    if my_position != 6:
-        pos_of_players_ahead_of_me = [pos for pos in range(my_position+1, 7)]
-    for pos in pos_of_players_ahead_of_me:
-        if not fold_tracker[pos]:
-            pos_of_players_ahead_of_me_not_folded.append(pos)
-    if not pos_of_players_ahead_of_me_not_folded:
-        return False
+    if street_we_are_on == 'flop' and
 
     if street_we_are_on == 'turn' and 2.5 < my_SPR < 13.5:
         return True
