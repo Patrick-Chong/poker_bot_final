@@ -76,8 +76,6 @@ class FillMyHandOnTurn:
         self.two_card_straight_draw_combis_on_turn2 = self.two_card_straight_draw_combis_on_turn_gen[1]
 
 
-
-
         """ ##################    HELPER FUNCTIONS ONLY     ##############"""
         # SET helper function
         self.set_on_turn_gen = self.set_on_turn()
@@ -268,8 +266,8 @@ class FillMyHandOnTurn:
         
         self.turned_two_pair_with_top_pair_and_flush_draw_turn1 = True if self.turned_two_pair_with_top_pair_turn1 and self.turned_some_flush_draw_on_turn1 else False
         self.turned_two_pair_with_top_pair_and_flush_draw_turn2 = True if self.turned_two_pair_with_top_pair_turn2 and self.turned_some_flush_draw_on_turn2 else False
-        self.turned_two_pair_with_top_pair_and_straight_draw_turn1 = True if self.turned_two_pair_with_top_pair_turn1 and self.turned_straight_flush_on_turn1 else False
-        self.turned_two_pair_with_top_pair_and_straight_draw_turn2 = True if self.turned_two_pair_with_top_pair_turn2 and self.turned_straight_flush_on_turn2 else False
+        self.turned_two_pair_with_top_pair_and_straight_draw_turn1 = True if self.turned_two_pair_with_top_pair_turn1 and self.turned_any_straight_draw_turn1 else False
+        self.turned_two_pair_with_top_pair_and_straight_draw_turn2 = True if self.turned_two_pair_with_top_pair_turn2 and self.turned_any_straight_draw_turn2 else False
 
         # TO DO: wonder if I should make a check if I turned it and it wasn't there on flop
         # or if no one bet or I bet on flop; this would be much stronger.

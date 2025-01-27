@@ -616,13 +616,14 @@ class AnalyseTurnDecision:
         # test4 one turn I have some set nut flush draw on straight completed turn,
         # other turn I have top set some flush draw on straight completed turn
         # Main function plays all correct but when it is 3-bet, I should call - can restrict it to just if I am IP to bettor
+        # ALSO test5 top set some flush on straight completed board on both boards.
         if (AMHOT.turned_nut_flush_draw_some_set_with_straight_compl_turn1 and AMHOT.top_set_some_flush_draw_straight_completed_turn2) or \
             (AMHOT.turned_nut_flush_draw_some_set_with_straight_compl_turn2 and AMHOT.top_set_some_flush_draw_straight_completed_turn1):
             if guy_to_right_bet_size and has_it_been_three_bet:
                 if no_players_to_act_ahead_of_me <= 1:
                     return True, 'CALL', False  # N.B. SPR likely to be very low on river, so just go with it if this is the case on river
             higest_SPR_of_players_in_pot = max(SPR_of_table.values())
-            if higest_SPR_of_players_in_pot <= 2.5 or my_SPR_before_any_betting <= 2.5:
+            if higest_SPR_of_players_in_pot <= 2.5 or my_SPR_before_any_betting <= 2.5:  # NOT SURE ABOUT THIS ONE - I think okay for now, maybe do 1.5 SPR?
                 return True, 'BET', True
 
         # test4 some set and nut flush draw on straight completed turn,
@@ -675,6 +676,57 @@ class AnalyseTurnDecision:
             if higest_SPR_of_players_in_pot <= 1 or my_SPR_before_any_betting <= 1:
                 return True, 'BET', True
 
+        # test5 top set some flush on straight completed turn
+        # other turn I have straight draw and flush draw, neither necessarily nuttes
+        if (AMHOT.top_set_some_flush_draw_straight_completed_turn1 and AMHOT.turned_some_straight_and_flush_draw_turn2) or \
+                (AMHOT.top_set_some_flush_draw_straight_completed_turn2 and AMHOT.turned_some_straight_and_flush_draw_turn1):
+            higest_SPR_of_players_in_pot = max(SPR_of_table.values())
+            if higest_SPR_of_players_in_pot <= 1 or my_SPR_before_any_betting <= 1:
+                return True, 'BET', True
+            if no_players_to_act_ahead_of_me <=1:
+                if not guy_to_right_bet_size:
+                    return True, 'BET', False
+                else:
+                    if not has_it_been_three_bet:
+                        return True, 'CALL', False
+        # test5 top set some flush on straight completed turn
+        # other turn I have two pair with top pair and flush draw
+        # All scenarios plays right in main function except SPR <= 1
+        if (AMHOT.top_set_some_flush_draw_straight_completed_turn1 and AMHOT.turned_two_pair_with_top_pair_and_flush_draw_turn2) or \
+            (AMHOT.top_set_some_flush_draw_straight_completed_turn2 and AMHOT.turned_two_pair_with_top_pair_and_flush_draw_turn1):
+            higest_SPR_of_players_in_pot = max(SPR_of_table.values())
+            if higest_SPR_of_players_in_pot <= 1 or my_SPR_before_any_betting <= 1:
+                return True, 'BET', True
+
+        # test5 top set some flush on straight completed turn
+        # other turn I have two pair with top pair and straight draw
+        if (AMHOT.top_set_some_flush_draw_straight_completed_turn1 and AMHOT.turned_two_pair_with_top_pair_and_straight_draw_turn2) or \
+            (AMHOT.top_set_some_flush_draw_straight_completed_turn2 and AMHOT.turned_two_pair_with_top_pair_and_straight_draw_turn1):
+            higest_SPR_of_players_in_pot = max(SPR_of_table.values())
+            if higest_SPR_of_players_in_pot <= 1 or my_SPR_before_any_betting <= 1:
+                return True, 'BET', True
+            if no_players_to_act_ahead_of_me <= 1:
+                if not guy_to_right_bet_size:
+                    return True, 'BET', False
+                else:
+                    if not has_it_been_three_bet:
+                        return True, 'CALL', False
+
+        # test5 top set some flush on straight completed turn
+        # other turn I have set on completed straight
+        if (AMHOT.top_set_some_flush_draw_straight_completed_turn1 and AMHOT.turned_some_set_with_something_completed_turn2) or \
+            (AMHOT.top_set_some_flush_draw_straight_completed_turn2 and AMHOT.turned_some_set_with_something_completed_turn1):
+            higest_SPR_of_players_in_pot = max(SPR_of_table.values())
+            if higest_SPR_of_players_in_pot <= 1 or my_SPR_before_any_betting <= 1:
+                return True, 'BET', True
+            if no_players_to_act_ahead_of_me <= 1:
+                if not guy_to_right_bet_size:
+                    return True, 'BET', False
+                else:
+                    if not has_it_been_three_bet:
+                        return True, 'CALL', False
+
+        # breakpoint()
         return False, 'filler', False
 
 
@@ -780,6 +832,7 @@ class AnalyseTurnDecision:
                     (hand_ratings_turn2_summary.get('strong_backup_hand') and hand_ratings_turn1_summary.get('stronger_draw')) or \
                     (hand_ratings_turn1_summary.get('stronger_draw') and hand_ratings_turn2_summary.get('stronger_draw')) or \
                     (hand_ratings_turn1_summary.get('strong_backup_hand') and hand_ratings_turn2_summary.get('strong_backup_hand')):
+                # breakpoint()
                 if no_players_to_act_ahead_of_me <= 1:
                     if not guy_to_right_bet_size:
                         return 'BET', False
@@ -789,7 +842,9 @@ class AnalyseTurnDecision:
                             return 'CALL', False
                 else:
                     if not guy_to_right_bet_size:
-                        return 'BET', False
+                        # hands aren't nutted, I initially had this as BET, but better in long run to
+                        # check it through or check call a bet. Because when opp bets odds ae thawt they have the straight.
+                        return 'CALL', False
                     else:
                         if not has_it_been_three_bet:
                             return 'CALL', False

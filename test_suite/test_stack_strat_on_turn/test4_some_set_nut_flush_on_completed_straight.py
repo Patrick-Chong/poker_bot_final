@@ -127,9 +127,10 @@ class TestScenarios(TestTurnScenarios):
                                                       has_it_been_three_bet, exp_action_on_turn, no_players_to_act_ahead_of_me,
                                                       SPR_of_table, exp_check_raise):
         """
-        This will test some set with nut flush;
-        - it will get it in with combi of anyting in all_nutted hands, but will call with combi
-        of drawing_hand
+        REMINDER ABOUT PLAYING DRAWS:
+        As a reminder, only continue with draws in position, continue aggressively if no
+        one has shown interest. If too much action, FOLD.
+        OOP, take the free card, DO NOT be aggressive in any way!!!
         """
         guy_to_right_bet_size = guy_to_right_bet_size
         has_it_been_three_bet = has_it_been_three_bet

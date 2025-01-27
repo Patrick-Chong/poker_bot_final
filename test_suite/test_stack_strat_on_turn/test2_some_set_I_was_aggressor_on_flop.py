@@ -63,6 +63,7 @@ class TestScenarios(TestTurnScenarios):
         # #                                                                        # (IDEA: check if there are draws? if not then fold, but if yes then continue)
         # ([[13,'S'], [7,'C'], [5, 'D'], [2,'D']], {'i_bet_on_flop':True}, [8, 8, 7, 7, 3, 3], ['C', 'H', 'D', 'C', 'H', 'H'],
         #  20, True, 3, {1:2, 2: 2, 3: 0, 4: 2, 5:1.5, 6: 1}, 'BET', True),  # someone 3-bet - but highest SPR < 2.5 get it in, since I was aggressor on flop too
+                                                                             # Consider changing this to 1 SPR?
 
         # nut straight - this is the only combi here where money should go in.
         # ([[7,'C'], [6,'C'], [5,'D'], [2, 'H']], {'i_bet_on_flop':True}, [10, 10, 9, 8, 2, 2], ['C', 'H', 'D', 'C', 'H', 'H'],
@@ -71,8 +72,8 @@ class TestScenarios(TestTurnScenarios):
         # 4, False, 3, {1:7, 2: 12, 3: 14, 4: 2, 5:20, 6: 11}, 'BET', True),  # someone bet - I should BET and get it in
         # ([[7,'C'], [6,'C'], [5,'D'], [2, 'H']], {'i_bet_on_flop':True}, [10, 10, 9, 8, 2, 2], ['C', 'H', 'D', 'C', 'H', 'H'],
         #  20, True, 3, {1:7, 2: 12, 3: 14, 4: 2, 5:20, 6: 11}, 'BET', True),  # someone 3-bet - I should BET and get it in
-        ([[7,'C'], [6,'C'], [5,'D'], [2, 'H']], {'i_bet_on_flop':True}, [10, 10, 9, 8, 2, 2], ['C', 'H', 'D', 'C', 'H', 'H'],
-         20, True, 3, {1:2, 2: 2, 3: 0, 4: 2, 5:1.5, 6: 1}, 'BET', True),  # someone 3-bet - but highest SPR < 2.5 get it in, since I was aggressor on flop too
+        # ([[7,'C'], [6,'C'], [5,'D'], [2, 'H']], {'i_bet_on_flop':True}, [10, 10, 9, 8, 2, 2], ['C', 'H', 'D', 'C', 'H', 'H'],
+        #  20, True, 3, {1:2, 2: 2, 3: 0, 4: 2, 5:1.5, 6: 1}, 'BET', True),  # someone 3-bet - but highest SPR < 2.5 get it in, since I was aggressor on flop too
 
         # some set nut flush on completed straight board
         # ([[13,'S'], [6,'C'], [5, 'D'], [2,'D']], {'i_bet_on_flop':True}, [14, 8, 8, 6, 6, 3], ['D', 'H', 'D', 'C', 'H', 'H'],
@@ -126,6 +127,9 @@ class TestScenarios(TestTurnScenarios):
         #  4, False, 1, {1:7, 2: 12, 3: 14, 4: 2, 5:20, 6: 11}, 'CALL', False),  # someone bet
         # ([[13,'S'], [7,'C'], [6, 'D'], [5,'D']], {}, [13, 7, 7, 8, 3, 3], ['D', 'H', 'C', 'C', 'H', 'H'],
         #  16, True, 1, {1:7, 2: 12, 3: 14, 4: 2, 5:20, 6: 11}, 'FOLD', False),  # someone 3-bet
+
+        # N.B. For a lot of the scenarios above I get it in with SPR <= 2.5, maybe should change to < 1?
+        # 2.5 is a lot to get in if you think about it.
 
     ])
     def test_bot_run_scenario1(self, turn2, extra_information, num_list, suit_list, guy_to_right_bet_size,

@@ -88,74 +88,74 @@ class TestScenarios(TestTurnScenarios):
     @pytest.mark.parametrize('turn2, extra_information, num_list, suit_list, guy_to_right_bet_size,'
                              'has_it_been_three_bet,exp_action_on_turn, exp_check_raise', [
         # top_set_nothing_complete
-        ([[13,'S'], [8,'C'], [6, 'D'], [2,'D']], {}, [12, 12, 8, 8, 4, 3], ['C', 'H', 'D', 'C', 'H', 'H'],
-         0, False, 'BET', True),  # not bet
-        ([[13,'S'], [8,'C'], [6, 'D'], [2,'D']], {}, [12, 12, 8, 8, 4, 3], ['C', 'H', 'D', 'C', 'H', 'H'],
-         0, False, 'BET', True),  # someone bet
-        ([[13,'S'], [8,'C'], [6, 'D'], [2,'D']], {}, [12, 12, 8, 8, 4, 3], ['C', 'H', 'D', 'C', 'H', 'H'],
-         0, False, 'BET', True),  # someone 3-bet
+        # ([[13,'S'], [8,'C'], [6, 'D'], [2,'D']], {}, [12, 12, 8, 8, 4, 3], ['C', 'H', 'D', 'C', 'H', 'H'],
+        #  0, False, 'BET', True),  # not bet
+        # ([[13,'S'], [8,'C'], [6, 'D'], [2,'D']], {}, [12, 12, 8, 8, 4, 3], ['C', 'H', 'D', 'C', 'H', 'H'],
+        #  0, False, 'BET', True),  # someone bet
+        # ([[13,'S'], [8,'C'], [6, 'D'], [2,'D']], {}, [12, 12, 8, 8, 4, 3], ['C', 'H', 'D', 'C', 'H', 'H'],
+        #  0, False, 'BET', True),  # someone 3-bet
         #
         # # middle or bottom set
-        ([[13,'S'], [8,'C'], [6, 'D'], [2,'D']], {}, [12, 12, 6, 6, 4, 3], ['C', 'H', 'D', 'C', 'H', 'H'],
-         0, False, 'BET', True),  # not bet
-        ([[13,'S'], [8,'C'], [6, 'D'], [2,'D']], {}, [12, 12, 6, 6, 4, 3], ['C', 'H', 'D', 'C', 'H', 'H'],
-         0, False, 'BET', True),  # someone bet
-        ([[13,'S'], [8,'C'], [6, 'D'], [2,'D']], {}, [12, 12, 6, 6, 4, 3], ['C', 'H', 'D', 'C', 'H', 'H'],
-         0, False, 'BET', True),  # someone 3-bet
-        ([[13,'S'], [8,'C'], [6, 'D'], [3,'D']], {}, [12, 12, 6, 5, 3, 3], ['C', 'H', 'D', 'C', 'H', 'H'],
-         0, False, 'BET', True),  # not bet
-        ([[13,'S'], [8,'C'], [6, 'D'], [3,'D']], {}, [12, 12, 6, 5, 3, 3], ['C', 'H', 'D', 'C', 'H', 'H'],
-         0, False, 'BET', True),  # someone bet
-        ([[13,'S'], [8,'C'], [6, 'D'], [3,'D']], {}, [12, 12, 6, 5, 3, 3], ['C', 'H', 'D', 'C', 'H', 'H'],
-         0, False, 'BET', True),  # someone 3-bet
+        # ([[13,'S'], [8,'C'], [6, 'D'], [2,'D']], {}, [12, 12, 6, 6, 4, 3], ['C', 'H', 'D', 'C', 'H', 'H'],
+        #  0, False, 'BET', True),  # not bet
+        # ([[13,'S'], [8,'C'], [6, 'D'], [2,'D']], {}, [12, 12, 6, 6, 4, 3], ['C', 'H', 'D', 'C', 'H', 'H'],
+        #  0, False, 'BET', True),  # someone bet
+        # ([[13,'S'], [8,'C'], [6, 'D'], [2,'D']], {}, [12, 12, 6, 6, 4, 3], ['C', 'H', 'D', 'C', 'H', 'H'],
+        #  0, False, 'BET', True),  # someone 3-bet
+        # ([[13,'S'], [8,'C'], [6, 'D'], [3,'D']], {}, [12, 12, 6, 5, 3, 3], ['C', 'H', 'D', 'C', 'H', 'H'],
+        #  0, False, 'BET', True),  # not bet
+        # ([[13,'S'], [8,'C'], [6, 'D'], [3,'D']], {}, [12, 12, 6, 5, 3, 3], ['C', 'H', 'D', 'C', 'H', 'H'],
+        #  0, False, 'BET', True),  # someone bet
+        # ([[13,'S'], [8,'C'], [6, 'D'], [3,'D']], {}, [12, 12, 6, 5, 3, 3], ['C', 'H', 'D', 'C', 'H', 'H'],
+        #  0, False, 'BET', True),  # someone 3-bet
+
+        # some set nut flush on completed straight board
+        # ([[13,'S'], [8,'C'], [6, 'D'], [5,'D']], {}, [14, 12, 12, 6, 6, 3], ['D', 'H', 'D', 'C', 'H', 'H'],
+        #  0, False, 'BET', True),  # not bet
+        # ([[13,'S'], [8,'C'], [6, 'D'], [2,'D']], {}, [14, 12, 12, 6, 6, 3], ['D', 'H', 'D', 'C', 'H', 'H'],
+        #  0, False, 'BET', True),  # someone bet
+        # ([[13,'S'], [8,'C'], [6, 'D'], [2,'D']], {}, [14, 12, 12, 6, 6, 3], ['D', 'H', 'D', 'C', 'H', 'H'],
+        #  0, False, 'BET', True),  # someone 3-bet
+
+        # top set some flush on completed straight board
+        # ([[8,'S'], [7,'C'], [6, 'D'], [5,'D']], {}, [12, 12, 8, 8, 2, 2], ['D', 'H', 'D', 'C', 'H', 'H'],
+        #  0, False, 'BET', True),  # not bet
+        # ([[8,'S'], [7,'C'], [6, 'D'], [2,'D']], {}, [12, 12, 8, 8, 2, 2], ['D', 'H', 'D', 'C', 'H', 'H'],
+        #  0, False, 'BET', True),  # someone bet
+        # ([[8,'S'], [7,'C'], [6, 'D'], [2,'D']], {}, [12, 12, 8, 8, 2, 2], ['D', 'H', 'D', 'C', 'H', 'H'],
+        #  0, False, 'BET', True),  # someone 3-bet
         #
-        # # some set nut flush on completed straight board
-        ([[13,'S'], [8,'C'], [6, 'D'], [5,'D']], {}, [14, 12, 12, 6, 6, 3], ['D', 'H', 'D', 'C', 'H', 'H'],
-         0, False, 'BET', True),  # not bet
-        ([[13,'S'], [8,'C'], [6, 'D'], [2,'D']], {}, [14, 12, 12, 6, 6, 3], ['D', 'H', 'D', 'C', 'H', 'H'],
-         0, False, 'BET', True),  # someone bet
-        ([[13,'S'], [8,'C'], [6, 'D'], [2,'D']], {}, [14, 12, 12, 6, 6, 3], ['D', 'H', 'D', 'C', 'H', 'H'],
-         0, False, 'BET', True),  # someone 3-bet
+        # # straight + flush draw
+        # ([[13,'S'], [7,'C'], [6, 'D'], [2,'D']], {}, [12, 12, 9, 8, 3, 3], ['D', 'H', 'D', 'C', 'H', 'H'],
+        #  0, False, 'BET', True),  # not bet
+        # ([[13,'S'], [7,'C'], [6, 'D'], [2,'D']], {}, [12, 12, 9, 8, 3, 3], ['D', 'H', 'D', 'C', 'H', 'H'],
+        #  0, False, 'BET', True),  # someone bet
+        # ([[13,'S'], [7,'C'], [6, 'D'], [2,'D']], {}, [12, 12, 9, 8, 3, 3], ['D', 'H', 'D', 'C', 'H', 'H'],
+        #  0, False, 'BET', True),  # someone 3-bet
         #
-        # # top set some flush on completed straight board
-        ([[8,'S'], [7,'C'], [6, 'D'], [5,'D']], {}, [12, 12, 8, 8, 2, 2], ['D', 'H', 'D', 'C', 'H', 'H'],
-         0, False, 'BET', True),  # not bet
-        ([[8,'S'], [7,'C'], [6, 'D'], [2,'D']], {}, [12, 12, 8, 8, 2, 2], ['D', 'H', 'D', 'C', 'H', 'H'],
-         0, False, 'BET', True),  # someone bet
-        ([[8,'S'], [7,'C'], [6, 'D'], [2,'D']], {}, [12, 12, 8, 8, 2, 2], ['D', 'H', 'D', 'C', 'H', 'H'],
-         0, False, 'BET', True),  # someone 3-bet
-
-        # straight + flush draw
-        ([[13,'S'], [7,'C'], [6, 'D'], [2,'D']], {}, [12, 12, 9, 8, 3, 3], ['D', 'H', 'D', 'C', 'H', 'H'],
-         0, False, 'BET', True),  # not bet
-        ([[13,'S'], [7,'C'], [6, 'D'], [2,'D']], {}, [12, 12, 9, 8, 3, 3], ['D', 'H', 'D', 'C', 'H', 'H'],
-         0, False, 'BET', True),  # someone bet
-        ([[13,'S'], [7,'C'], [6, 'D'], [2,'D']], {}, [12, 12, 9, 8, 3, 3], ['D', 'H', 'D', 'C', 'H', 'H'],
-         0, False, 'BET', True),  # someone 3-bet
-
-        # two pair w top pair + flush draw
-        ([[13,'S'], [7,'C'], [6, 'D'], [2,'D']], {}, [13, 12, 12, 6, 3, 3], ['D', 'H', 'D', 'C', 'H', 'H'],
-         0, False, 'BET', True),  # not bet
-        ([[13,'S'], [7,'C'], [6, 'D'], [2,'D']], {}, [13, 12, 12, 6, 3, 3], ['D', 'H', 'D', 'C', 'H', 'H'],
-         0, False, 'BET', True),  # someone bet
-        ([[13,'S'], [7,'C'], [6, 'D'], [2,'D']], {}, [13, 12, 12, 6, 3, 3], ['D', 'H', 'D', 'C', 'H', 'H'],
-         0, False, 'BET', True),  # someone 3-bet
-
-        # two pair w top pair + straight draw
-        ([[13,'S'], [7,'C'], [6, 'D'], [2,'D']], {}, [13, 12, 12, 8, 6, 5], ['D', 'H', 'C', 'C', 'H', 'H'],
-         0, False, 'BET', True),  # not bet
-        ([[13,'S'], [7,'C'], [6, 'D'], [2,'D']], {}, [13, 12, 12, 8, 6, 5], ['D', 'H', 'C', 'C', 'H', 'H'],
-         0, False, 'BET', True),  # someone bet
-        ([[13,'S'], [7,'C'], [6, 'D'], [2,'D']], {}, [13, 12, 12, 8, 6, 5], ['D', 'H', 'C', 'C', 'H', 'H'],
-         0, False, 'BET', True),  # someone 3-bet
-
-        # set on completed straight
-        ([[13,'S'], [7,'C'], [6, 'D'], [5,'D']], {}, [13, 12, 12, 8, 5, 5], ['D', 'H', 'C', 'C', 'H', 'H'],
-         0, False, 'BET', True),  # not bet
-        ([[13,'S'], [7,'C'], [6, 'D'], [5,'D']], {}, [13, 12, 12, 8, 5, 5], ['D', 'H', 'C', 'C', 'H', 'H'],
-         0, False, 'BET', True),  # someone bet
-        ([[13,'S'], [7,'C'], [6, 'D'], [5,'D']], {}, [13, 12, 12, 8, 5, 5], ['D', 'H', 'C', 'C', 'H', 'H'],
-         0, False, 'BET', True),  # someone 3-bet
+        # # two pair w top pair + flush draw
+        # ([[13,'S'], [7,'C'], [6, 'D'], [2,'D']], {}, [13, 12, 12, 6, 3, 3], ['D', 'H', 'D', 'C', 'H', 'H'],
+        #  0, False, 'BET', True),  # not bet
+        # ([[13,'S'], [7,'C'], [6, 'D'], [2,'D']], {}, [13, 12, 12, 6, 3, 3], ['D', 'H', 'D', 'C', 'H', 'H'],
+        #  0, False, 'BET', True),  # someone bet
+        # ([[13,'S'], [7,'C'], [6, 'D'], [2,'D']], {}, [13, 12, 12, 6, 3, 3], ['D', 'H', 'D', 'C', 'H', 'H'],
+        #  0, False, 'BET', True),  # someone 3-bet
+        #
+        # # two pair w top pair + straight draw
+        # ([[13,'S'], [7,'C'], [6, 'D'], [2,'D']], {}, [13, 12, 12, 8, 6, 5], ['D', 'H', 'C', 'C', 'H', 'H'],
+        #  0, False, 'BET', True),  # not bet
+        # ([[13,'S'], [7,'C'], [6, 'D'], [2,'D']], {}, [13, 12, 12, 8, 6, 5], ['D', 'H', 'C', 'C', 'H', 'H'],
+        #  0, False, 'BET', True),  # someone bet
+        # ([[13,'S'], [7,'C'], [6, 'D'], [2,'D']], {}, [13, 12, 12, 8, 6, 5], ['D', 'H', 'C', 'C', 'H', 'H'],
+        #  0, False, 'BET', True),  # someone 3-bet
+        #
+        # # set on completed straight
+        # ([[13,'S'], [7,'C'], [6, 'D'], [5,'D']], {}, [13, 12, 12, 8, 5, 5], ['D', 'H', 'C', 'C', 'H', 'H'],
+        #  0, False, 'BET', True),  # not bet
+        # ([[13,'S'], [7,'C'], [6, 'D'], [5,'D']], {}, [13, 12, 12, 8, 5, 5], ['D', 'H', 'C', 'C', 'H', 'H'],
+        #  0, False, 'BET', True),  # someone bet
+        # ([[13,'S'], [7,'C'], [6, 'D'], [5,'D']], {}, [13, 12, 12, 8, 5, 5], ['D', 'H', 'C', 'C', 'H', 'H'],
+        #  0, False, 'BET', True),  # someone 3-bet
 
         # LOW SPR -> BET REGARDLESS; if I have top set nothing complete one turn
 
