@@ -135,8 +135,9 @@ class TestAnalyseTurnDecision:
             AMHOT.my_SPR = my_SPR
             AMHOT.my_SPR_before_any_betting = my_SPR_before_any_betting
             AMHOT.no_players_in_pot = no_players_in_pot
-            actual = atd.turned_top_set_nothing_completed_on_a_turn(no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, {}, {},
-                                                                    {}, {}, {}, {}, hit_anything_hand_ratings_turn1,hit_anything_hand_ratings_turn2, AMHOT, my_SPR, my_SPR_before_any_betting, no_players_in_pot)
+            actual = atd.turned_top_set_nothing_completed_on_a_turn(no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size,
+                                                                    {}, {}, hit_anything_hand_ratings_turn1,hit_anything_hand_ratings_turn2,
+                                                                    AMHOF, AMHOT, my_SPR, my_SPR_before_any_betting, no_players_in_pot, SPR_of_table)
             assert actual == expected
 
     @pytest.mark.parametrize('turned_nut_house_turn1,turned_nut_house_turn2,'
@@ -378,7 +379,7 @@ class TestAnalyseTurnDecision:
             AMHOT.my_SPR_before_any_betting = my_SPR_before_any_betting
             AMHOT.no_players_in_pot = no_players_in_pot
             actual = atd.flush_completed_on_turn_play(no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size,
-                                                      {}, {}, {}, {}, hand_ratings_board1_summary,hand_ratings_board2_summary,
+                                                      hand_ratings_board1_summary,hand_ratings_board2_summary,
                                                       hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOT, my_SPR,
                                                       my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet)
             assert actual == expected

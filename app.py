@@ -144,7 +144,7 @@ def my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size, player_pla
 
 def are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
                                    pot_size, my_SPR, my_SPR_before_any_betting, stack_tracker, guy_to_right_bet_size,
-                                   street_we_are_on, check_raise_hand_condition, my_position=False):
+                                   street_we_are_on, check_raise_hand_condition):
     """
     Calculations below on when to check-raise ON THE TURN;
     (To guide this calculation, ON TURN I want to check-raise such that if opp calls,
@@ -243,7 +243,7 @@ def check_real_three_bet(player_plaques, pot_size, total_pot_including_bets):
     if sum(colour in ('orange', 'pink') for colour in player_plaques.values()) <= 2:
         return False
     else:
-        number_of_callers = sum(colour =='green' for colour in player_plaques.values())
+        number_of_callers = sum(colour == 'green' for colour in player_plaques.values())
         if total_pot_including_bets >= pot_size * 3.5 + (number_of_callers * pot_size):
             # it should bet pot_size * 4, but someone people don't bet the pot, so account for that a bit
             print('real 3-bet detected')
@@ -257,7 +257,6 @@ def check_real_three_bet(player_plaques, pot_size, total_pot_including_bets):
 
 def go_to_the_right_street(action, street_we_are_on, extra_information,
                            my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
-                           my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
                            hand_ratings_board1_summary, hand_ratings_board2_summary,
                            flop_turn_river_cards_board_1, flop_turn_river_cards_board_2,
                            AMHOF, AMHOT, AMHOR):
@@ -271,8 +270,6 @@ def go_to_the_right_street(action, street_we_are_on, extra_information,
         print('Running analysis on_flop to see what action to take')
         logger.info('Running analysis on_flop to see what action to take')
         action, extra_information = run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
-                                                                    my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
-                                                                    my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
                                                                     hand_ratings_board1_summary, hand_ratings_board2_summary,
                                                                     street_we_are_on)
     elif street_we_are_on == 'on_turn':
@@ -281,8 +278,6 @@ def go_to_the_right_street(action, street_we_are_on, extra_information,
         if not AMHOT:
             print('broke in app.py like 100 running turn analysis without filling in my turn hand ratings??? ')
         action, extra_information = run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
-                                                                    my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
-                                                                    my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
                                                                     hand_ratings_board1_summary, hand_ratings_board2_summary,
                                                                     street_we_are_on)
     elif street_we_are_on == 'on_river':
@@ -322,8 +317,6 @@ def run_this_on_pre_flop_app_dot_py(does_my_hand_meet_5k_strat, extra_pre_flop_h
 
 
 def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
-                                    my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
-                                    my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
                                     hand_ratings_board1_summary, hand_ratings_board2_summary,
                                     street_we_are_on):
 
@@ -343,9 +336,7 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
 
     AFD = AnalyseFlopDecision(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind)
 
-    action_on_flop, check_raise_hand_condition = AFD.analyse_action_on_flop(my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
-                                                                            my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
-                                                                            hand_ratings_board1_summary, hand_ratings_board2_summary,
+    action_on_flop, check_raise_hand_condition = AFD.analyse_action_on_flop(hand_ratings_board1_summary, hand_ratings_board2_summary,
                                                                             AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                                                             my_SPR, my_SPR_before_any_betting, extra_information,
                                                                             has_it_been_three_bet, SPR_of_table, my_position, player_plaques,
@@ -374,8 +365,6 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
 
 
 def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
-                                    my_hand_rating_made_on_turn1, my_hand_rating_made_on_turn2,
-                                    my_hand_rating_draw_on_turn1, my_hand_rating_draw_on_turn2,
                                     hand_ratings_turn1_summary, hand_ratings_turn2_summary,
                                     street_we_are_on):
 
@@ -392,9 +381,7 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
     my_SPR, my_SPR_before_any_betting, SPR_tracker_of_table = my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size, player_plaques, my_position=my_position)
     no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position)
     ATD = AnalyseTurnDecision(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind)
-    action_on_turn, check_raise_hand_condition = ATD.analyse_action_on_turn(my_hand_rating_made_on_turn1, my_hand_rating_made_on_turn2,
-                                                                            my_hand_rating_draw_on_turn1, my_hand_rating_draw_on_turn2,
-                                                                            hand_ratings_turn1_summary, hand_ratings_turn2_summary,
+    action_on_turn, check_raise_hand_condition = ATD.analyse_action_on_turn(hand_ratings_turn1_summary, hand_ratings_turn2_summary,
                                                                             extra_information, AMHOF, AMHOT, my_SPR, my_SPR_before_any_betting,
                                                                             no_players_to_act_ahead_of_me, guy_to_right_bet_size,
                                                                             has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor,
@@ -402,7 +389,7 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
 
     # Add check raise check here
     check_raise_conditions = are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
-                                   pot_size, my_SPR, stack_tracker, guy_to_right_bet_size,
+                                   pot_size, my_SPR, my_SPR_before_any_betting, stack_tracker, guy_to_right_bet_size,
                                    'turn', check_raise_hand_condition)
 
     if action_on_turn == 'FOLD':
@@ -455,7 +442,7 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
 
     # Add check raise check here
     check_raise_conditions = are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
-                                   pot_size, my_SPR, stack_tracker, guy_to_right_bet_size,
+                                   pot_size, my_SPR, my_SPR_before_any_betting, stack_tracker, guy_to_right_bet_size,
                                    'river', check_raise_hand_condition)
     if action_on_river == 'FOLD':
         pass
@@ -582,7 +569,6 @@ def analyse_current_street(streets_completed, street_we_are_on, action, extra_in
             # if it is my turn to act, it means I acted and someone bet or raised ahead of me, so it is my turn again.
             action, extra_information = go_to_the_right_street(action, street_we_are_on, extra_information,
                                                                my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
-                                                               my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
                                                                hand_ratings_board1_summary, hand_ratings_board2_summary,
                                                                flop_turn_river_cards_board_1, flop_turn_river_cards_board_2,
                                                                AMHOF, AMHOT, AMHOR)

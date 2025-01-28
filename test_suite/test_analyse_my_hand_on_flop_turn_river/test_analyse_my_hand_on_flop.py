@@ -71,9 +71,7 @@ class TestAnalyseFlopDecision:
             AMHOF.flopped_top_set_no_made_flush_straight_flop2 =flopped_top_set_no_made_flush_straight_flop2
             no_players_to_act_ahead_of_me =no_players_to_act_ahead_of_me
 
-            actual = afd.flopped_top_set_no_made_straight_or_flush(my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
-                                                                   my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
-                                                                   hand_ratings_flop1_summary, hand_ratings_flop2_summary,
+            actual = afd.flopped_top_set_no_made_straight_or_flush(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                                                    AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                                                    my_SPR, my_SPR_before_any_betting, has_it_been_three_bet)
             assert actual == expected
@@ -186,12 +184,10 @@ class TestAnalyseFlopDecision:
             AMHOF.is_flush_completed_on_flop2 = is_flush_completed_on_flop2
             AMHOF.how_nutted_is_my_flush_flop1 = how_nutted_is_my_flush_flop1
             AMHOF.how_nutted_is_my_flush_flop2 = how_nutted_is_my_flush_flop2
-            actual = afd.flush_completed_on_flop(my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
-                                              my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
-                                              hand_ratings_flop1_summary, hand_ratings_flop2_summary,
-                                              AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                                              my_SPR, extra_information, hit_anything_hand_ratings_flop1,
-                                              hit_anything_hand_ratings_flop2, has_it_been_three_bet)
+            actual = afd.flush_completed_on_flop(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
+                                                 AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
+                                                 my_SPR, extra_information, hit_anything_hand_ratings_flop1,
+                                                 hit_anything_hand_ratings_flop2, has_it_been_three_bet)
             assert actual == expected
 
     @pytest.mark.parametrize('nut_house_on_flop1,nut_house_on_flop2,'
@@ -278,12 +274,10 @@ class TestAnalyseFlopDecision:
             AMHOF.hand_ratings_flop2_summary = hand_ratings_flop2_summary
             AMHOF.hit_anything_hand_ratings_flop1 = hit_anything_hand_ratings_flop1
             AMHOF.hit_anything_hand_ratings_flop2 = hit_anything_hand_ratings_flop2
-            actual = afd.flopped_nut_house(my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
-                                                 my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
-                                                 hand_ratings_flop1_summary, hand_ratings_flop2_summary,
-                                                 AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                                                 my_SPR, extra_information, hit_anything_hand_ratings_flop1,
-                                                 hit_anything_hand_ratings_flop2)
+            actual = afd.flopped_nut_house(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
+                                           AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
+                                           my_SPR, extra_information, hit_anything_hand_ratings_flop1,
+                                           hit_anything_hand_ratings_flop2, has_it_been_three_bet, no_players_in_pot)
             assert actual == expected
 
     @pytest.mark.parametrize('nut_house_on_flop1,nut_house_on_flop2,'
@@ -340,12 +334,11 @@ class TestAnalyseFlopDecision:
             AMHOF.nothing_completed_flop1 = nothing_completed_flop1
             AMHOF.nothing_completed_flop2 = nothing_completed_flop2
 
-            actual = afd.flopped_nut_house(my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
-                                           my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
-                                           hand_ratings_flop1_summary, hand_ratings_flop2_summary,
+            actual = afd.flopped_nut_house(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                            AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                                           my_SPR, extra_information, hit_anything_hand_ratings_flop1, hit_anything_hand_ratings_flop2,
-                                           has_it_been_three_bet)
+                                           my_SPR, extra_information, hit_anything_hand_ratings_flop1,
+                                           hit_anything_hand_ratings_flop2,
+                                           has_it_been_three_bet, no_players_in_pot)
             assert actual == expected
 
     @pytest.mark.parametrize(
