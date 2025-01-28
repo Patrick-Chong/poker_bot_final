@@ -143,33 +143,45 @@ def my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size, player_pla
 
 
 def are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
-                                   pot_size, my_SPR, stack_tracker, guy_to_right_bet_size,
+                                   pot_size, my_SPR, my_SPR_before_any_betting, stack_tracker, guy_to_right_bet_size,
                                    street_we_are_on, check_raise_hand_condition, my_position=False):
     """
     Calculations below on when to check-raise ON THE TURN;
     (To guide this calculation, ON TURN I want to check-raise such that if opp calls,
-     on the next street they have < 1 SPR on the river).
+     on the next street they have <= 1 SPR on the river).
 
-     If pot is 1, He bets, and I CR to 4, there is 9 in the middle
-     So on the next street if he has 4.5 that’s Half the stack.
-     So he would have had 13.5
+     And I should bet out if on the river <= SPR.
 
-     If I bet 1 and he calls, pot is 3 On next street he would need 1.5 to have Half the pot in his stack
-     And on prev street he would need to have 2.5
-
-     In conclusion of the above, I should check-raise if 2.5 < his_stack < 13.5 Anything else BET.
+     Calculations:
+     - If SPR is 4 then a bet on the turn would leave SPR 1 on the river.
+     - If SPR is 13 then a check raise would leave SPR of 1 on the river.
 
      ############################################
      Calculations below on when to check-raise ON THE FLOP;
      - You want to check raise if you can get it into situation such that a full pot size bet on turn and river
-     would either get the money all in, or there is still money left.
+     would either get the money all in, or anything more than that.
      (Keep in mind you are OOP, and I've chosen hands to CR where nuts are unlikely to change or I am dominating other hands)
 
-     If pot is 1 He bets I CR to 4, there is 9 in the middle
-     If I pot 9 there is 27 in the middle and if he has 13.5 in his stack that’s half the pot
-     So he would have had to start out with 27 + 13.5 = 40.5***
+     If pot is 1 He bets I CR to 4, there is 9 in the middle on the turn
+     If I pot 9 there is 27 on the river.
+     So he would have had to start out with 27 + 9 + 4 = 40; such that if I CR on flop and pot turn and river, money goes in.
 
-     - ON THE TURN, do exactly as calculated higher up.
+     I supposed the question left to answer is how small would a stack be such that you would just lead out?
+     Well, again I would want all the money to go in by river.
+     If bet 1 on flop, he calls, there is 3 in the middle.
+     I bet 3 on turn, he calls, there is 9 in the middle.
+     On the river there is 9 to bet, so total would be: 9 + 3 + 1 = 13
+
+     But if I was to give a bit of leeway, I would say I would want to bet out if SPR is 15ish on the flop.
+     And I would want to check raise if SPR is 40ish or more on the flop.
+
+     How about SPR 15 to 40? it won't be perfect;
+     *****
+     so let's say SPR 20 or LESS -> BET
+     say SPR more than 20 -> CHECK RAISE
+     *****
+
+
     """
     if not check_raise_hand_condition:
         # means my hand isn't strong enough or isn't a hand I want to check-raise get it in with.
@@ -182,12 +194,15 @@ def are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
         # so check raise does not apply here. Just 'BET' will raise it.
         return False
 
-    if street_we_are_on == 'flop' and
-
-    if street_we_are_on == 'turn' and 2.5 < my_SPR < 13.5:
+    if street_we_are_on == 'flop' and my_SPR_before_any_betting >= 20:
         return True
-    if street_we_are_on == 'flop':  # if SPR is high I would still check raise? Yes I believe so.
-        return True                 # idea of check raising on flop is to get as much in the pot as possible.
+
+    if street_we_are_on == 'turn' and 4 < my_SPR_before_any_betting and my_SPR_before_any_betting < 13.5:
+        return True
+
+    # I've made up 2 but can change it. I think it makes sense
+    if street_we_are_on == 'river' and my_SPR_before_any_betting >= 2:
+        return True
 
     return False
 
@@ -338,8 +353,8 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
                                                                             am_i_in_position_to_bettor)
     # Consider check-raise condition
     check_raise_conditions_met = are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
-                                                                pot_size, my_SPR, stack_tracker, guy_to_right_bet_size,
-                                                                'flop', check_raise_hand_condition)
+                                                                pot_size, my_SPR, my_SPR_before_any_betting, stack_tracker,
+                                                                guy_to_right_bet_size, 'flop', check_raise_hand_condition)
     if action_on_flop == 'FOLD':
         pass
     else:
