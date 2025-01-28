@@ -19,10 +19,9 @@ class AnalyseTurnDecision:
         self.suit_list = suit_list
         self.big_blind = big_blind
 
-    def turned_nut_house_on_a_turn(self, no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, hand_rating_on_turn1_made, hand_rating_on_turn2_made,
-                                hand_rating_on_turn1_draw, hand_rating_on_turn2_draw, hand_ratings_board1_summary, hand_ratings_board2_summary,
-                                hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
-                                my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet):
+    def turned_nut_house_on_a_turn(self, no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, hand_ratings_board1_summary, hand_ratings_board2_summary,
+                                   hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
+                                   my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet):
         # I have a nut house at least, which is why we are in this function
         if my_SPR_before_any_betting <= 1:
             return 'BET', True
@@ -90,11 +89,10 @@ class AnalyseTurnDecision:
             return 'CALL', False
         return 'FOLD', False
 
-    def board_paired_on_turn(self, no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, hand_rating_on_turn1_made, hand_rating_on_turn2_made,
-                                hand_rating_on_turn1_draw, hand_rating_on_turn2_draw, hand_ratings_turn1_summary, hand_ratings_turn2_summary,
-                                hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
-                                my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet,
-                                turned_something_weak_turn1, turned_something_weak_turn2, am_i_in_position_to_bettor):
+    def board_paired_on_turn(self, no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, hand_ratings_turn1_summary,
+                             hand_ratings_turn2_summary, hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF,
+                             AMHOT, my_SPR, my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet,
+                             turned_something_weak_turn1, turned_something_weak_turn2, am_i_in_position_to_bettor):
         """
         Note the best hand I have in this function is mediocre like trips, underhouse, second/third nut house.
         If I had any of the other, it is dealt with before this function overhouse, quads, etc.
@@ -108,10 +106,8 @@ class AnalyseTurnDecision:
         # Treat nut house separately (top card paired)
         if AMHOT.turned_nut_house_turn1 or AMHOT.turned_nut_house_turn2:
             return self.turned_nut_house_on_a_turn(no_players_to_act_ahead_of_me, extra_information,
-                                                   guy_to_right_bet_size, hand_rating_on_turn1_made,
-                                                   hand_rating_on_turn2_made,
-                                                   hand_rating_on_turn1_draw, hand_rating_on_turn2_draw,
-                                                   hand_ratings_turn1_summary, hand_ratings_turn2_summary,
+                                                   guy_to_right_bet_size, hand_ratings_turn1_summary,
+                                                   hand_ratings_turn2_summary,
                                                    hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2,
                                                    AMHOF, AMHOT, my_SPR, my_SPR_before_any_betting, no_players_in_pot,
                                                    has_it_been_three_bet)
@@ -250,8 +246,8 @@ class AnalyseTurnDecision:
             return 'CALL', False
         return 'FOLD', False
 
-    def flush_completed_on_turn_play(self, no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, hand_rating_on_turn1_made, hand_rating_on_turn2_made,
-                                     hand_rating_on_turn1_draw, hand_rating_on_turn2_draw, hand_ratings_board1_summary, hand_ratings_board2_summary,
+    def flush_completed_on_turn_play(self, no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size,
+                                     hand_ratings_board1_summary, hand_ratings_board2_summary,
                                      hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOT, my_SPR,
                                      my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet):
         """
@@ -318,8 +314,8 @@ class AnalyseTurnDecision:
             return 'CALL', False
         return 'FOLD', False
 
-    def turned_top_set_nothing_completed_on_a_turn(self, no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, hand_rating_on_turn1_made, hand_rating_on_turn2_made,
-                                                   hand_rating_on_turn1_draw, hand_rating_on_turn2_draw, hand_ratings_board1_summary, hand_ratings_board2_summary,
+    def turned_top_set_nothing_completed_on_a_turn(self, no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size,
+                                                   hand_ratings_board1_summary, hand_ratings_board2_summary,
                                                    hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
                                                    my_SPR_before_any_betting, no_players_in_pot, SPR_of_table):
 
@@ -730,8 +726,7 @@ class AnalyseTurnDecision:
         return False, 'filler', False
 
 
-    def analyse_action_on_turn(self, hand_rating_on_turn1_made, hand_rating_on_turn2_made, hand_rating_on_turn1_draw,
-                               hand_rating_on_turn2_draw, hand_ratings_turn1_summary, hand_ratings_turn2_summary, extra_information,
+    def analyse_action_on_turn(self, hand_ratings_turn1_summary, hand_ratings_turn2_summary, extra_information,
                                AMHOF, AMHOT, my_SPR, my_SPR_before_any_betting, no_players_to_act_ahead_of_me,
                                guy_to_right_bet_size, has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor,
                                SPR_of_table):
@@ -799,20 +794,18 @@ class AnalyseTurnDecision:
         # breakpoint()
         # if board pairs, very binary so treat it separately;
         if AMHOT.did_board_pair_on_turn1 or AMHOT.did_board_pair_on_turn2:
-            return self.board_paired_on_turn(no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, hand_rating_on_turn1_made, hand_rating_on_turn2_made,
-                                             hand_rating_on_turn1_draw, hand_rating_on_turn2_draw, hand_ratings_turn1_summary, hand_ratings_turn2_summary,
+            return self.board_paired_on_turn(no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, hand_ratings_turn1_summary, hand_ratings_turn2_summary,
                                              hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR, my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet,
                                              turned_something_weak_turn1, turned_something_weak_turn2, am_i_in_position_to_bettor)
         # if flush completes, very binary so treat it separately;
         if AMHOT.did_flush_completed_on_turn1 or AMHOT.did_flush_completed_on_turn2:
-            return self.flush_completed_on_turn_play(no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, hand_rating_on_turn1_made, hand_rating_on_turn2_made,
-                                                     hand_rating_on_turn1_draw, hand_rating_on_turn2_draw, hand_ratings_turn1_summary, hand_ratings_turn2_summary,
+            return self.flush_completed_on_turn_play(no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size,
+                                                     hand_ratings_turn1_summary, hand_ratings_turn2_summary,
                                                      hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOT, my_SPR,
                                                      my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet)
         # Treat top set nothing complete separately
         if AMHOT.turned_top_set_nothing_completed_turn1 or AMHOT.turned_top_set_nothing_completed_turn2:
-            return self.turned_top_set_nothing_completed_on_a_turn(no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, hand_rating_on_turn1_made, hand_rating_on_turn2_made,
-                                                                 hand_rating_on_turn1_draw, hand_rating_on_turn2_draw, hand_ratings_turn1_summary, hand_ratings_turn2_summary,
+            return self.turned_top_set_nothing_completed_on_a_turn(no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, hand_ratings_turn1_summary, hand_ratings_turn2_summary,
                                                                  hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
                                                                  my_SPR_before_any_betting, no_players_in_pot, SPR_of_table)
         # Treat Straight completed on turn separately
