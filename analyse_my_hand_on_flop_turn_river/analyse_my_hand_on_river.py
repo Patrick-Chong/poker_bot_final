@@ -17,7 +17,6 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         FillMyHandOnRiver.__init__(self, num_list, suit_list, river1, river2)
         self.num_list = num_list
         self.suit_list = suit_list
-
         self.pot_size = pot_size
 
     def analyse_my_hand_against_river(self, fold_tracker, my_position, guy_to_right_bet_size, extra_information,
@@ -25,7 +24,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                                       hand_ratings_river1, hand_ratings_river2,
                                       hand_ratings_river1_summary, hand_ratings_river2_summary,
                                       has_it_been_three_bet, no_players_in_pot,
-                                      my_SPR, my_SPR_before_any_betting):
+                                      my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me):
         """
         1) Non-shared nuts
             - nut flush
@@ -54,8 +53,9 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         like a straight completed or flush completed and I don't have the nut straight or nut flush but have
         some flush or straight and it was e.g. checked around on turn, then I know chances are my made hand is good.
         """
-        # N.B. at the end of fill_my_hand_on_river I print what the summaries ratings of both rivers are
-        # so no need to do it here, it should be clear when logging what I hit, if anything.
+        # higest_SPR_of_other_players_in_pot use this and my_SPR_before_betting to make better decisions
+        # As opp's SPR could be < 1, not just my SPR.
+        higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
 
         # non-shared nuts on one river
         if hand_ratings_river1_summary.get('non_shared_nuts') or hand_ratings_river2_summary.get('non_shared_nuts'):
@@ -68,62 +68,63 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         if hand_ratings_river1_summary.get('shared_nuts') and (
                 hand_ratings_river2_summary.get('sth_strong_nothing_completed_on_river') or
                 hand_ratings_river2_summary.get('sth_strong_completed_on_river')):
-
-                if no_players_to_act_ahead_of_me == 0:
-                    if not guy_to_right_bet_size:
-                            return 'BET', False
-                    else:
-                        if not has_it_been_three_bet:
-                            return 'CALL', False
-                        else:
-                            # it has been 3-bet
-                            if hand_ratings_river2_summary.get('sth_strong_nothing_completed_on_river'):
-                                return 'CALL', False  # there's a good chance I am getting 3/4ed
-                            if my_SPR_before_any_betting <= 1.5:
-                                return 'CALL', False
-                # I am not last to act
-                else:
-                    if not guy_to_right_bet_size:
-                        if extra_information.get('checked_on_turn') or no_players_to_act_ahead_of_me <= 1:
-                            return 'BET', False
-                    else:
-                        if not has_it_been_three_bet:
-                            return 'CALL', False
-                        else:
-                            # it has been 3-bet
-                            if hand_ratings_river2_summary.get('sth_strong_nothing_completed_on_river'):
-                                return 'CALL', False  # there's a good chance I am getting 3/4ed
-                            else:
-                                return 'FOLD', False
-        # Exactly the same as above but with rivers swapped around
-        if hand_ratings_river2_summary.get('shared_nuts') and (
-                hand_ratings_river1_summary.get('sth_strong_nothing_completed_on_river') or
-                hand_ratings_river1_summary.get('sth_strong_completed_on_river')):
-
-            if no_players_to_act_ahead_of_me == 0:
+            if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
+                return 'BET', False
+            # I am IP
+            if no_players_to_act_ahead_of_me <= 1:
                 if not guy_to_right_bet_size:
                     return 'BET', False
                 else:
                     if not has_it_been_three_bet:
                         return 'CALL', False
                     else:
-                        if hand_ratings_river1_summary.get('sth_strong_nothing_completed_on_river'):
-                            return 'CALL', False  # there's a good chance I am getting 3/4
-                        if my_SPR_before_any_betting <= 1.5:
-                            return 'CALL', False
+                        # it has been 3-bet
+                        if hand_ratings_river2_summary.get('sth_strong_nothing_completed_on_river'):
+                            return 'CALL', False  # there's a good chance I am getting 3/4ed
+            # I am OOP
             else:
                 if not guy_to_right_bet_size:
-                    if extra_information.get('checked_on_turn') or no_players_in_pot <= 3:
+                    if extra_information.get('checked_on_turn'):
                         return 'BET', False
                 else:
                     if not has_it_been_three_bet:
                         return 'CALL', False
                     else:
-                        if hand_ratings_river1_summary.get('sth_strong_nothing_completed_on_river'):
-                            return 'CALL', False  # there's a good chance I am getting 3/4
+                        # it has been 3-bet
+                        if hand_ratings_river2_summary.get('sth_strong_nothing_completed_on_river'):
+                            return 'CALL', False  # there's a good chance I am getting 3/4ed, but off that opp would check on turn
                         else:
-                            if my_SPR_before_any_betting <= 1.5:
-                                return 'CALL', False
+                            return 'FOLD', False
+        # Exactly the same as above but with rivers swapped around
+        if hand_ratings_river2_summary.get('shared_nuts') and (
+                hand_ratings_river1_summary.get('sth_strong_nothing_completed_on_river') or
+                hand_ratings_river1_summary.get('sth_strong_completed_on_river')):
+            if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
+                return 'BET', False
+            # I am IP
+            if no_players_to_act_ahead_of_me <= 1:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    if not has_it_been_three_bet:
+                        return 'CALL', False
+                    else:
+                        # it has been 3-bet
+                        if hand_ratings_river2_summary.get('sth_strong_nothing_completed_on_river'):
+                            return 'CALL', False  # there's a good chance I am getting 3/4ed
+            # I am OOP
+            else:
+                if not guy_to_right_bet_size:
+                    if extra_information.get('checked_on_turn'):
+                        return 'BET', False
+                else:
+                    if not has_it_been_three_bet:
+                        return 'CALL', False
+                    else:
+                        # it has been 3-bet
+                        if hand_ratings_river2_summary.get('sth_strong_nothing_completed_on_river'):
+                            return 'CALL', False  # there's a good chance I am getting 3/4ed, but off that opp would check on turn
+                        else:
                             return 'FOLD', False
 
         # Below are considerations where I HIT SOMETHING DECENT MADE ON TURN
@@ -137,7 +138,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         # I hit shared nuts on one river, and something made on turn
         if ((hand_ratings_river1_summary.get('shared_nuts') and turned_something_made_turn2) or
                 (hand_ratings_river2_summary.get('shared_nuts') and turned_something_made_turn1)):
-            if no_players_to_act_ahead_of_me == 0:
+            if no_players_to_act_ahead_of_me <= 1:
                 if not guy_to_right_bet_size:
                     return 'BET', False
 
@@ -145,7 +146,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                 if not guy_to_right_bet_size:
                     return 'BET', False
                 else:
-                    if not has_it_been_three_bet:  # consider a call if it has been 3-bet.
+                    if not has_it_been_three_bet:  # consider a call even if it has been 3-bet, but folding for now.
                         return 'CALL', False
 
             if guy_to_right_bet_size and not has_it_been_three_bet:  # Consider checking if I am IP to bettor, I don't want to
@@ -161,12 +162,15 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                 hand_ratings_river2['sth_strong_completed_on_river']['trips'] or
                 hand_ratings_river2['sth_strong_completed_on_river']['some_house']]):
             # TO CONSIDER LATER: add extra_information.get('i_bet_on_turn') or extra_information.get('checked_on_turn'):
-            if no_players_to_act_ahead_of_me == 0:
+            if no_players_to_act_ahead_of_me <= 1:
                 if not guy_to_right_bet_size:
                     return 'BET', False
                 else:
                     if not has_it_been_three_bet:
                         return 'CALL', False
+
+        # TODO: one big consideration is if nuts change don the river and you are hu or even not and it is checked to you
+        # this is a high risk pay but worth it in a lot of situations, just writing here as a reminder
 
         # check/fold - I don't have a strong enough hand
         if not guy_to_right_bet_size:

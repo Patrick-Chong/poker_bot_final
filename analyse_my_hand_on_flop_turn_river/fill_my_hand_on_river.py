@@ -189,20 +189,18 @@ class FillMyHandOnRiver:
         2) If the board paired the highest card.
         3) Count of each river nums using Counter from collections library
         """
-        river1_nums = [card[0] for card in self.river1]
-        river2_nums = [card[0] for card in self.river2]
         board_paired_highest_card_river1 = False
         board_paired_highest_card_river2 = False
 
-        count_of_each_nums_on_river1 = Counter(river1_nums)  # Counter(10: 2, 7: 1, 4: 1})
-        count_of_each_nums_on_river2 = Counter(river2_nums)
-        board_paired_river1 = True if any(count_of_each_nums_on_river1[num] >=2 for num in count_of_each_nums_on_river1) else False
-        board_paired_river2 = True if any(count_of_each_nums_on_river2[num] >=2 for num in count_of_each_nums_on_river2) else False
+        count_of_each_nums_on_river1 = Counter(self.river1_nums)  # Counter(10: 2, 7: 1, 4: 1})
+        count_of_each_nums_on_river2 = Counter(self.river2_nums)
+        board_paired_river1 = True if any(count_of_each_nums_on_river1[num] >= 2 for num in count_of_each_nums_on_river1) else False
+        board_paired_river2 = True if any(count_of_each_nums_on_river2[num] >= 2 for num in count_of_each_nums_on_river2) else False
 
-        if len(set(river1_nums)) <= 4:
+        if len(set(self.river1_nums)) <= 4:
             if count_of_each_nums_on_river1[self.river1[0][0]] >= 2:
                 board_paired_highest_card_river1 = True
-        if len(set(river2_nums)) <= 4:
+        if len(set(self.river2_nums)) <= 4:
             if count_of_each_nums_on_river2[self.river2[0][0]] >= 2:
                 board_paired_highest_card_river2 = True
 
