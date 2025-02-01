@@ -712,7 +712,7 @@ class AnalyseFlopDecision:
                     # UNLESS plan is to hit nuts and CR on turn.
                     if not has_it_been_three_bet:
                         return 'CALL', False
-        # LEFT OFF HERE
+
         # bot_run13 - scenario9_5_nut_wrap_both_flops_and_flush_draw_if_flush_draw_avail
         if (AMHOF.flopped_nut_wrap_on_rainbow_board_flop1 or (AMHOF.flopped_nut_wrap_on_any_flop1 and AMHOF.is_flush_draw_on_flop1 and AMHOF.flopped_any_flush_draw_flop1)) and \
             (AMHOF.flopped_nut_wrap_on_rainbow_board_flop2 or (AMHOF.flopped_nut_wrap_on_any_flop2 and AMHOF.is_flush_draw_on_flop2 and AMHOF.flopped_any_flush_draw_flop2)):
@@ -722,24 +722,35 @@ class AnalyseFlopDecision:
                 else:
                     if not has_it_been_three_bet:
                         return True, 'CALL', False
+            # If I am OOP, do not bet out, and call a bet- you have potential to set up nut nut on turn
+            # or nut with a strong draw on other board, and perfect for check-raising.
+            # Can add response to 3-bet later, for now fold to 3-bet.
+            if guy_to_right_bet_size and not has_it_been_three_bet:
+                return 'CALL', False
 
         # bot_run12_flop - scenario3_top_set_on_straight_made_board_SPR_greater_than_four_last_to_act_facing_bet
         if (AMHOF.flopped_top_set_on_made_straight_flop1 and (AMHOF.nothing_completed_flop2 or flopped_something_weak_flop2 or any(hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary))) or \
                 (AMHOF.flopped_top_set_on_made_straight_flop2 and (AMHOF.nothing_completed_flop1 or flopped_something_weak_flop1 or any(hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop1_summary))):
             if no_players_to_act_ahead_of_me <= 1:
-                if my_SPR_before_any_betting >= 4:
+                if guy_to_right_bet_size:
                     if not has_it_been_three_bet:
-                        return 'CALL', False
+                        if not danger_zone_spr:
+                            return 'CALL', False
+                else:
+                    # semi-bluffing, get ready to fold to any raises.
+                    return 'BET', False
 
         # late_December_2024 video Scenario1; top two with ace on both boards; both boards one-toned
         if AMHOF.flopped_top_two_pair_on_flop1 and AMHOF.flopped_top_two_pair_on_flop2:
             if AMHOF.flop1_one_toned and AMHOF.flop2_one_toned:
-                if no_players_in_pot <= 3 or no_players_to_act_ahead_of_me <= 1:
+                if no_players_to_act_ahead_of_me <= 1:
                     if not guy_to_right_bet_size:
                         return True, 'BET', False
                     else:
-                        if not has_it_been_three_bet:
+                        if not has_it_been_three_bet and not danger_zone_spr:
                             return True, 'CALL', False
+                if not guy_to_right_bet_size:
+                    return 'BET', False
 
         # bot_run13 - scenario6_top_two_pair_dry_board_with_top_pair_ace_ob_one_toned_straight
         if (AMHOF.dry_flop1 or AMHOF.flop1_one_toned) and (AMHOF.dry_flop2 or AMHOF.flop2_one_toned):
@@ -759,7 +770,7 @@ class AnalyseFlopDecision:
             (AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.nothing_completed_flop1):
             if guy_to_right_bet_size and not has_it_been_three_bet:
                 if my_SPR_before_any_betting >= 9:
-                    return True, 'CALL', False
+                    return 'CALL', False
 
         # late_December_2024 scenario6_nut_straight_closed_and_nut_wrap_plus_flush_draw_ob
         # my bot already bets, but does not check raise - but in the vid I check raised and won everything hu.
@@ -767,7 +778,7 @@ class AnalyseFlopDecision:
             AMHOF.flopped_any_flush_draw_flop2 and AMHOF.flopped_nut_wrap_on_any_flop2) or \
            (AMHOF.flopped_nut_straight_flop2 and AMHOF.open_or_closed_straight_flop2 == 'C' and
              AMHOF.flopped_any_flush_draw_flop1 and AMHOF.flopped_nut_wrap_on_any_flop1):
-            return True, 'BET', True
+            return 'BET', True
 
         # semi-bluffing
         # bot_run7 scenario4_middle_set_straight_made_have_something_ob
@@ -778,7 +789,7 @@ class AnalyseFlopDecision:
             if no_players_to_act_ahead_of_me <= 1 or am_i_in_position_to_bettor:
                 if guy_to_right_bet_size and not has_it_been_three_bet:
                     if my_SPR_before_any_betting >= 9:  # see comments of test why SPR of 9.
-                        return True, 'CALL', False
+                        return 'CALL', False
 
         # check folding, hand not strong enough
         if not guy_to_right_bet_size:
