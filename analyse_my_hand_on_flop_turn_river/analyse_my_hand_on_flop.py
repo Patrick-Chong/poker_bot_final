@@ -72,7 +72,8 @@ class AnalyseFlopDecision:
                              AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                              my_SPR, my_SPR_before_any_betting, extra_information,
                              flopped_something_weak_flop1, flopped_something_weak_flop2,
-                             has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor):
+                             has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor,
+                             higest_SPR_of_other_players_in_pot, danger_zone_spr):
 
         # Treat nut house separately
         if AMHOF.nut_house_on_flop1 or AMHOF.nut_house_on_flop2:
@@ -82,7 +83,7 @@ class AnalyseFlopDecision:
                                           has_it_been_three_bet, no_players_in_pot)
 
         # ADD LATER POTENTIALLY:
-        # if SPR is <= 1; main function I think covers this - can check.
+        # if SPR is <= 1; main function I think covers this - check.
 
         # I have non-shared nut house on flop (i.e. absolute nuts non-shared)
         if AMHOF.nut_house_not_shared_flop1 or AMHOF.nut_house_not_shared_flop2:
@@ -98,7 +99,7 @@ class AnalyseFlopDecision:
                 return 'BET', True
             else:
                 if am_i_in_position_to_bettor:
-                    return 'CALL', False  # can make more money I think calling here.
+                    return 'CALL', False  # can make more money I think calling here rather than raising.
                 else:
                     return 'BET', True  # if I am OOP to bettor I prefer a raise than call.
 
@@ -116,13 +117,24 @@ class AnalyseFlopDecision:
             if not guy_to_right_bet_size:
                 return 'BET', False
             else:
-                if has_it_been_three_bet:
-                    if no_players_to_act_ahead_of_me <= 1:
-                        # Someone could have nut house so call and proceed with caution
-                        # Even if three-bet I'd still call I have enough equity without something on other board too.
-                        return 'CALL', False
-                    else:
-                        return 'FOLD', False  # I think position is important since my hand is still a drawing hand
+                if not has_it_been_three_bet:
+                    return 'CALL', False
+                else:
+                    # Someone definitely has the house if 3-bet
+                    # I think only continue if I have something strong (anythign rated but weak_draw) on the other flop
+                    # I have 36% to hit my nut house with the 3 overcards.
+                    if (AMHOF.flopped_trips_tcp_three_more_overcards_flop1 and any([hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary if rated != 'weak_draw'])) or \
+                                (AMHOF.flopped_trips_tcp_three_more_overcards_flop2 and any([hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop1_summary if rated != 'weak_draw'])):
+                        if no_players_to_act_ahead_of_me <= 1:
+                            # I think position is important to realise the implied odds for when you hit.
+                            return 'CALL', False
+                        else:
+                            # but I think I have too much equity to fold,
+                            # unless SPR is in the danger zone, then I think I can fold
+                            if danger_zone_spr:
+                                return 'FOLD', False
+                            else:
+                                return 'CALL', False
 
         # bot_run7 scenario5 trips on both boards, one top card paired and other non-top card paired
         # To generalise, let's say if trips both boards, then bet if not bet.
@@ -134,11 +146,14 @@ class AnalyseFlopDecision:
                 if not has_it_been_three_bet:
                     return 'CALL', False
                 else:
+                    # careful here, I don't really want to get it in unless I have nuts
                     if AMHOF.flopped_trips_tcp_three_more_overcards_flop1 or AMHOF.flopped_trips_tcp_three_more_overcards_flop2:
-                        return 'CALL', False
+                        if danger_zone_spr:
+                            return 'FOLD', False
+                        else:
+                            return 'CALL', False
 
         # possible non-nutted houses on flop: 1) underhouse, 2) trips, 3) nut house with overhouse avail
-        # N.B. reminder: only 'one' house is possible on the flop, no such thing as second or third nut house.
         if no_players_to_act_ahead_of_me <= 1:
             if not guy_to_right_bet_size:
                 if (AMHOF.flopped_underhouse_flop1 or AMHOF.flopped_trips_flop1 or AMHOF.flopped_house_with_overhouse_avail_flop1) and \
@@ -151,32 +166,31 @@ class AnalyseFlopDecision:
                         (AMHOF.nothing_completed_flop2 or flopped_something_weak_flop2) or \
                    (AMHOF.flopped_underhouse_flop2 or AMHOF.flopped_trips_flop2 or AMHOF.flopped_house_with_overhouse_avail_flop2) and \
                         (AMHOF.nothing_completed_flop1 or flopped_something_weak_flop1):
-                    if my_SPR >= 4 or my_SPR <= 1:
-                        if has_it_been_three_bet:
-                            return 'FOLD', False
-                        else:
-                            return 'CALL', False  # fold to 3-bet
+                    if not has_it_been_three_bet and (my_SPR_before_any_betting >= 4 or higest_SPR_of_other_players_in_pot <= 1.5):
+                        # if SPR is between 1.5 and 4, I prefer to fold and save money for better spots, as my hand could be dominated.
+                        return 'CALL', False
+                    if my_SPR_before_any_betting <= 1.5:  # SPR too shallow to fold
+                        return 'BET', True
+                    # fold to 3-bet, unlikely someone 3-bets without having the nuts and you are being dominated...
 
         else:
-            if my_SPR >= 9 or my_SPR <= 1:  # SPR not in danger zone
-                if (AMHOF.flopped_underhouse_flop1 or AMHOF.flopped_trips_flop1 or AMHOF.flopped_house_with_overhouse_avail_flop1) and \
-                    any([hand_ratings_flop2_summary.get('made_hand_unlikely_to_change'),
-                         hand_ratings_flop2_summary.get('made_hand_but_pot_dominated'),
-                         hand_ratings_flop2_summary.get('strong_draw'),
-                         hand_ratings_flop2_summary.get('monster_draw')]) or \
-                    (AMHOF.flopped_underhouse_flop2 or AMHOF.flopped_trips_flop2 or AMHOF.flopped_house_with_overhouse_avail_flop2) and \
-                    any([hand_ratings_flop1_summary.get('made_hand_unlikely_to_change'),
-                         hand_ratings_flop1_summary.get('made_hand_but_pot_dominated'),
-                         hand_ratings_flop1_summary.get('strong_draw'),
-                         hand_ratings_flop1_summary.get('monster_draw')]):
-                    if guy_to_right_bet_size:
-                        if has_it_been_three_bet:
-                            return 'FOLD', False
-                        else:
-                            return 'CALL', False  # TO DO: fold to 3-bet (e.g. if someone behind you raises or if it was 3-bet before you)
-
-                    else:
-                        return 'BET', False
+            # I am OOP here, more than one player ahead of me to act
+            if (AMHOF.flopped_underhouse_flop1 or AMHOF.flopped_trips_flop1 or AMHOF.flopped_house_with_overhouse_avail_flop1) and \
+                any([hand_ratings_flop2_summary.get('made_hand_unlikely_to_change'),
+                     hand_ratings_flop2_summary.get('made_hand_but_pot_dominated'),
+                     hand_ratings_flop2_summary.get('strong_draw'),
+                     hand_ratings_flop2_summary.get('monster_draw')]) or \
+                (AMHOF.flopped_underhouse_flop2 or AMHOF.flopped_trips_flop2 or AMHOF.flopped_house_with_overhouse_avail_flop2) and \
+                any([hand_ratings_flop1_summary.get('made_hand_unlikely_to_change'),
+                     hand_ratings_flop1_summary.get('made_hand_but_pot_dominated'),
+                     hand_ratings_flop1_summary.get('strong_draw'),
+                     hand_ratings_flop1_summary.get('monster_draw')]):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    if not has_it_been_three_bet and not danger_zone_spr:
+                        return 'CALL', False
+                # As per above, fold to 3-bet, someone likely has the dominating hand..
 
         # bot_run12 - scenario4_trips_under_card_paired_with_three_or_more_overcards_nothing_complete_ob
         if (AMHOF.flopped_non_top_card_paired_trips_three_more_overcards_flop1 and flopped_something_weak_flop2) or \
@@ -185,7 +199,7 @@ class AnalyseFlopDecision:
                 return 'BET', False
             else:
                 # I think fold to a 3-bet, you are likely not good, or there are much better spots.
-                if not has_it_been_three_bet:
+                if not has_it_been_three_bet or my_SPR_before_any_betting <= 1:
                     return 'CALL', False
 
         # late_December_2024 Scenario2; trips one board and nut flush draw other
@@ -229,10 +243,17 @@ class AnalyseFlopDecision:
 
     def flush_completed_on_flop(self, hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                 AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                                my_SPR, extra_information, flopped_something_weak_flop1, flopped_something_weak_flop2,
-                                has_it_been_three_bet):
+                                my_SPR, my_SPR_before_any_betting, extra_information, has_it_been_three_bet,
+                                danger_zone_spr, no_players_in_pot):
+        """In this function no need to consider any combinations of board pairing,
+        only boards where flush completed, and other flop either:
+            - nothing completed
+            - flush completed
+            - straight completed
+        """
 
-        # exploit
+        # semi-bluff in position
+        # I have something decent/strong on other flop
         if AMHOF.is_flush_completed_on_flop1 and any([hand_ratings_flop2_summary.get('made_hand_unlikely_to_change'),
                          hand_ratings_flop2_summary.get('made_hand_but_pot_dominated'),
                          hand_ratings_flop2_summary.get('strong_draw'),
@@ -241,17 +262,11 @@ class AnalyseFlopDecision:
                          hand_ratings_flop1_summary.get('made_hand_but_pot_dominated'),
                          hand_ratings_flop1_summary.get('strong_draw'),
                          hand_ratings_flop1_summary.get('monster_draw')]):
-            if no_players_to_act_ahead_of_me <= 0:
-                if not guy_to_right_bet_size:
-                    if my_SPR >= 4:
-                        return 'BET', False  # fold to any resistance
-
-            # Add later, just play nuts for now
-            # else:
-            #     # TO DO: if last to act bets, and I have flush and something decent on other board, call to see what happens on turn
-            #     # typically if they don't have it, they will check the turn
-            #     # Need functionality to detect if last to act bets, so add this later
-            #     pass
+            if no_players_to_act_ahead_of_me <= 1:
+                if no_players_in_pot <= 4:  # can change later but I don't want to run this unless less players in pot
+                    if not guy_to_right_bet_size:
+                        if my_SPR_before_any_betting >= 3:
+                            return 'BET', False  # fold to any resistance
 
         # I have second nut flush and something decent on other board
         if AMHOF.how_nutted_is_my_flush_flop1 == 'second' and any([
@@ -264,23 +279,22 @@ class AnalyseFlopDecision:
                          hand_ratings_flop1_summary.get('made_hand_but_pot_dominated'),
                          hand_ratings_flop1_summary.get('strong_draw'),
                          hand_ratings_flop1_summary.get('monster_draw')]):
-            if no_players_to_act_ahead_of_me == 0:
+            if no_players_to_act_ahead_of_me <= 1:
                 if guy_to_right_bet_size:
-                    if has_it_been_three_bet:
+                    if has_it_been_three_bet:  # definitely fold to 3-bet
                         return 'FOLD', False
                     else:
-                        if my_SPR >= 4 or my_SPR <= 1:
-                            return 'CALL', False  # definitely fold to 3-bet
+                        if not danger_zone_spr:
+                            return 'CALL', False
                 else:
-                    if my_SPR >= 4 or my_SPR <= 1:
-                        return 'BET', False  # fold to 3-bet
+                    # I want to add danger_zone_sor here but I don't think so, just bet if checked to you
+                    # this late and fold to any raise.
+                    return 'BET', False  # fold to 3-bet
 
-            # Add later, just play nuts for now
-            # else:
-            #     # fold to any bet OOP, there are much better spots
-            #     # unless last to act is betting, then can bluff catch?
-            #     # but need to functionality to detect last to act betting.
-            #     pass
+            # if not guy_to_right_bet_size:
+            #     # I think this is fine, my hand is strong enough
+            #     # after some thought, better not play too aggro, much better spots that I can play aggro
+            #     return 'BET', False
 
         # Check/Folding
         if guy_to_right_bet_size:
@@ -290,7 +304,8 @@ class AnalyseFlopDecision:
 
     def flopped_top_set_no_made_straight_or_flush(self, hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                                   AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                                                  my_SPR, my_SPR_before_any_betting, has_it_been_three_bet):
+                                                  my_SPR, my_SPR_before_any_betting, has_it_been_three_bet,
+                                                  higest_SPR_of_other_players_in_pot):
         # breakpoint()
         # I have top set nothing complete on both flops
         if AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flopped_top_set_no_made_flush_straight_flop2:
@@ -309,55 +324,73 @@ class AnalyseFlopDecision:
                                                                          hand_ratings_flop1_summary.get('strong_draw')])):
             return 'BET', True
 
-        # top set + (3)
-        if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and hand_ratings_flop2_summary.get('weak_draw')) or \
-                (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and hand_ratings_flop1_summary.get('weak_draw')):
-            if not guy_to_right_bet_size:
-                return 'BET', False
-            else:
-                # bot_run13 - top_set_noth_complete_and_weaker_draw_ob_both_flops_one_toned
-                if AMHOF.flop1_one_toned and AMHOF.flop2_one_toned:
+        # top set + weak_draw
+        # bot_run13 - top_set_noth_complete_and_weaker_draw_ob_both_flops_one_toned
+        if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and hand_ratings_flop2_summary.get('weak_draw') and (AMHOF.flop1_one_toned or AMHOF.dry_flop1)) or \
+                (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and hand_ratings_flop1_summary.get('weak_draw') and (AMHOF.flop2_one_toned or AMHOF.dry_flop2)):
+            return 'BET', True
+        if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and hand_ratings_flop2_summary.get('weak_draw') and AMHOF.flop1_two_toned) or \
+                (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and hand_ratings_flop1_summary.get('weak_draw') and AMHOF.flop2_two_toned):
+            # the weaker my hand the more I want to play in position.
+            # unless I am in position I don't think it's a good idea to bloat the pot.
+            if no_players_to_act_ahead_of_me <= 1:
+                if not guy_to_right_bet_size:
                     return 'BET', False
+            if guy_to_right_bet_size and not has_it_been_three_bet:
+                # my top set is vulnerable, idea is to check/raise or raise the turn when
+                # board pairs or nothing completes where I have top set
                 return 'CALL', False
 
         # top set + nothing completed on other board (I don't have anything rated on other board)
-        # I am in position
+        # similar to above my hand isn't the strongest, so only be aggro in position
+        # From bot_run8 scenario1_on_flop
         if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.nothing_completed_flop2) or \
                 (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.nothing_completed_flop1):
-            if no_players_to_act_ahead_of_me == 0:
-                if not self.guy_to_right_bet_size:
+            # I am in position
+            if no_players_to_act_ahead_of_me <= 1:
+                if not guy_to_right_bet_size:
                     return 'BET', False
-            if not self.guy_to_right_bet_size:
+            if not guy_to_right_bet_size:
+                # I think this is fine.
                 return 'BET', False
             # After some thought, I am always at least calling in this spot no matter what.
+            # NOT SURE here, but I think call is fine, can change later if not.
             return 'CALL', False
 
-        # From bot_run8 scenario1_on_flop
-        # Small bet relative to my stack, I have top set nothing complete on one flop, and nothing on other.
-        # I am IN POSITION. Should call once.
-        # Say the bet is 10% or less of my stack, I will call.
-        if AMHOF.flopped_top_set_no_made_flush_straight_flop1 or AMHOF.flopped_top_set_no_made_flush_straight_flop2:
-            if no_players_to_act_ahead_of_me <= 1:
-                if not has_it_been_three_bet:
-                    if my_SPR_before_any_betting >= 9:
-                        # if my_SPR_before_any_betting >= 9 and it hasn't been three-bet,
-                        # then the max player can bet is pot => bet is < 10% of my stack
-                        return 'CALL', False
-
         # From bot_run8 scenario3_top_set_with_second_nut_straight
-        if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flopped_second_nut_straight_flop2) or \
-            (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.flopped_second_nut_straight_flop1):
-            if no_players_to_act_ahead_of_me <= 2:
+        if AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flopped_second_nut_straight_flop2:
+            if no_players_to_act_ahead_of_me <= 1:
                 if not guy_to_right_bet_size:
                     return 'BET', False
                 else:
                     if not has_it_been_three_bet:
                         return 'CALL', False
+                    else:
+                        if AMHOF.flopped_what_set_flop2 or AMHOF.flopped_any_flush_draw_flop2 or AMHOF.flopped_any_straight_or_wrap_draw_flop2:
+                            # I THINK? - someone most likely has the nut straight, but if I have a redraw.. worth calling or even getting it in
+                            # TODO: when straight complete, nullify straight draw, unless it is the higher straight draw**
+                            return 'CALL', False
 
-        # TO DO: to add later; if other baord completed and checked to me; if hu then bet, if 3-people and
-        # I am last or second last to act and checked to me, BET.
-        # After december play, it is almost better if something completes on other board and
-        # players have checked foryou to be compared to if nothing was completed.
+        if AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.flopped_second_nut_straight_flop1:
+            if no_players_to_act_ahead_of_me <= 1:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    if not has_it_been_three_bet:
+                        return 'CALL', False
+                    else:
+                        if AMHOF.flopped_what_set_flop1 or AMHOF.flopped_any_flush_draw_flop1 or AMHOF.flopped_any_straight_or_wrap_draw_flop1:
+                            # I THINK? - someone most likely has the nut straight, but if I have a redraw.. worth calling or even getting it in
+                            # TODO: when straight complete, nullify straight draw, unless it is the higher straight draw**
+                            return 'CALL', False
+
+        # semi-bluff as blanket bet
+        if AMHOF.flopped_top_set_no_made_flush_straight_flop1 or AMHOF.flopped_top_set_no_made_flush_straight_flop2:
+            if no_players_to_act_ahead_of_me <= 1:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+            if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
+                return 'BET', False
 
         # Check/Folding
         if guy_to_right_bet_size:
@@ -368,18 +401,19 @@ class AnalyseFlopDecision:
     def flopped_any_set_nut_flush_draw_flop(self, hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                             AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                             my_SPR, my_SPR_before_any_betting, has_it_been_three_bet,
-                                            flopped_something_weak_flop1, flopped_something_weak_flop2):
+                                            flopped_something_weak_flop1, flopped_something_weak_flop2,
+                                            higest_SPR_of_other_players_in_pot):
         """N.B. I rated any_set_nut_flush_draw in main ratings, so no need to add lots of scenarios here."""
         # top set nut flush draw + something rated ob
         # late_December_2024 scenario1_for_reference_only TOP SET WITH NUT FLUSH DRAW (str8 not completed) + anything rated on other board -> BET
         # (not exactly top set in the vid, but middle set and I have top pair - not sure if I should rate this as top set)
         if (AMHOF.flopped_top_set_nut_flush_draw_flop1 and (any(hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary) or AMHOF.nothing_completed_flop2 or flopped_something_weak_flop2)) or \
                 (AMHOF.flopped_top_set_nut_flush_draw_flop2 and any(hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop1_summary) or AMHOF.nothing_completed_flop2 or flopped_something_weak_flop2):
-            return 'BET', False
+            return 'BET', True
 
-        # even if I have just top set nut flush draw, if no one bet before me, I should bet.
+        # Top set nut flush draw - NOW RATED AS made_hand_unlikely_to_change**
         # good chance I will hit absolute non-shared nuts on turn
-        # (I think this scenario is covered above and in other places)
+        # below is a blanket to make sure we play it
         if AMHOF.flopped_top_set_nut_flush_draw_flop1 or AMHOF.flopped_top_set_nut_flush_draw_flop2:
             if not guy_to_right_bet_size:
                 return 'BET', False
@@ -387,14 +421,18 @@ class AnalyseFlopDecision:
                 # regardless of other board, I think I would call this if it hasn't been 3-bet
                 if not has_it_been_three_bet:
                     return 'CALL', False
-                else:
-                    # money likely going in, so check if other flop completed.
-                    return 'CALL', False
+                if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
+                    return 'BET', False
+                if has_it_been_three_bet:
+                    # only get it in if you have something on other board, else FOLD if your SPR is anything > 1.5
+                    if (AMHOF.flopped_top_set_nut_flush_draw_flop1 and flopped_something_weak_flop2) or \
+                            (AMHOF.flopped_top_set_nut_flush_draw_flop2 and flopped_something_weak_flop1):
+                        return 'CALL', False
 
     def analyse_action_on_flop(self, hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                my_SPR, my_SPR_before_any_betting, extra_information, has_it_been_three_bet,
-                               SPR_of_table, my_position, player_plaques, no_players_in_pot,
+                               SPR_of_table_not_including_me, my_position, player_plaques, no_players_in_pot,
                                pot_size, total_pot_including_bets, am_i_in_position_to_bettor):
         """
         Options here:
@@ -420,11 +458,28 @@ class AnalyseFlopDecision:
                                             AMHOF.flopped_what_set_flop2, AMHOF.flopped_any_straight_or_wrap_draw_flop2,
                                             AMHOF.flopped_pair_of_aces_one_toned_or_dry_flop2])
 
+        # higest_SPR_of_other_players_in_pot use this and my_SPR_before_betting to make better decisions
+        # As opp's SPR could be < 1, not just my SPR.
+        higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
+
+        # Danger_zone_spr;
+        # This is to help with cases where I DO NOT have nutted hand and my hand is potentially dominated
+        # So if SPR is in the 'danger zone', i.e. I have enough back to make the FOLD worthwhile to save money,
+        # if it is 3-bet.
+        # I used this to decide if I should BET as first_bettor, and to FOLD to 3-bets after I have bet!
+        # RULE: danger_zone_spr is if my SPR or highest SPR of those in pot is between 1.5 to 4.
+        # use this in combination of detect_real_3_bet to fold to raises after I have bet**
+        # It isn't really for first_bettor; more for the latter.
+        # ONLY THING I WAS FEARFUL OF:
+        # That (I think) is considered is if I bet and someone raises all in
+        # then I fold, but I have 3-bet detection that will just consider that a bet if the raise is not big enough!
+        danger_zone_spr = True if (4 <= my_SPR_before_any_betting > 1.5) or (4 >= higest_SPR_of_other_players_in_pot > 1.5) else False
+
         # TO DO: If my SPR is <= 1 on the flop, if I hit anything except for weak draw on either hand
         # and SPR <= 1, I should auto go all in on flop for sure.
         # N.B. just to note that if it is multi-way it can easily be SPR <= 1, but I think still
         # my hand rating is my hand rating regardless of however many in the pot.
-        if my_SPR_before_any_betting <= 1.3:
+        if my_SPR_before_any_betting <= 1.3 or higest_SPR_of_other_players_in_pot < 1.3:
             if any(hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop1_summary if rated != 'weak_draw') or \
                     any(hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary if rated != 'weak_draw'):
                 return 'BET', False  # no need to check raise, just bet and get it in SPR too shallow
@@ -436,7 +491,7 @@ class AnalyseFlopDecision:
 
         # From bot review 4, where the SPR of opponents are 1.5 or less.
         # Can get it in with a lot less equity wise. e.g. suited to almost the nuts on both boards
-        if all(SPR_of_table[opp] <= 2.5 for opp in SPR_of_table if opp != my_position):
+        if higest_SPR_of_other_players_in_pot <= 2.5 or my_SPR_before_any_betting <= 2.5:
             if (AMHOF.flopped_nut_flush_draw_flop1 or AMHOF.flopped_second_nut_flush_draw_flop1) and \
                     (AMHOF.flopped_nut_flush_draw_flop2 or AMHOF.flopped_second_nut_flush_draw_flop2):
                 return 'BET', True
@@ -450,26 +505,29 @@ class AnalyseFlopDecision:
                                              AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                              my_SPR, my_SPR_before_any_betting, extra_information,
                                              flopped_something_weak_flop1, flopped_something_weak_flop2,
-                                             has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor)
+                                             has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor,
+                                             higest_SPR_of_other_players_in_pot, danger_zone_spr)
         # Treat flush completing separately
         if AMHOF.is_flush_completed_on_flop1 or AMHOF.is_flush_completed_on_flop2:
             return self.flush_completed_on_flop(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                                 AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                                                my_SPR, extra_information, flopped_something_weak_flop1, flopped_something_weak_flop2,
-                                                has_it_been_three_bet)
+                                                my_SPR, my_SPR_before_any_betting, extra_information, has_it_been_three_bet,
+                                                danger_zone_spr, no_players_in_pot)
 
         # Treat top set nothing completed separately
         if AMHOF.flopped_top_set_no_made_flush_straight_flop1 or AMHOF.flopped_top_set_no_made_flush_straight_flop2:
             return self.flopped_top_set_no_made_straight_or_flush(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                                                   AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                                                                  my_SPR, my_SPR_before_any_betting, has_it_been_three_bet)
+                                                                  my_SPR, my_SPR_before_any_betting, has_it_been_three_bet,
+                                                                  higest_SPR_of_other_players_in_pot)
 
         # Treat nut flush draw with any set separately
         if AMHOF.flopped_any_set_nut_flush_draw_flop1 or AMHOF.flopped_any_set_nut_flush_draw_flop2:
             return self.flopped_any_set_nut_flush_draw_flop(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                                             AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                                             my_SPR, my_SPR_before_any_betting, has_it_been_three_bet,
-                                                            flopped_something_weak_flop1, flopped_something_weak_flop2)
+                                                            flopped_something_weak_flop1, flopped_something_weak_flop2,
+                                                            higest_SPR_of_other_players_in_pot)
 
         ###############################
         # BELOW deals with all scenarios where nothing completed on BOTH flops
@@ -498,10 +556,13 @@ class AnalyseFlopDecision:
             return 'BET', True
         if (hand_ratings_flop1_summary.get('made_hand_unlikely_to_change') and hand_ratings_flop2_summary.get('weak_draw')) or \
                 (hand_ratings_flop2_summary.get('made_hand_unlikely_to_change') and hand_ratings_flop1_summary.get('weak_draw')):
-            if not guy_to_right_bet_size:
-                return 'BET', False
-            else:
-                return 'CALL', False
+            if no_players_to_act_ahead_of_me <= 1:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    return 'CALL', False
+            if guy_to_right_bet_size:
+                return 'CALL', False  # your hand is still very much a draw
 
         # 1.5 + 1.5
         if hand_ratings_flop1_summary.get('made_nuts_but_vulnerable') and hand_ratings_flop2_summary.get('made_nuts_but_vulnerable'):
@@ -512,44 +573,41 @@ class AnalyseFlopDecision:
                 any([hand_ratings_flop2_summary.get('made_hand_but_pot_dominated'),
                      hand_ratings_flop2_summary.get('strong_draw'),
                      hand_ratings_flop2_summary.get('monster_draw')]):
+            if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
+                return 'BET', False
             if no_players_to_act_ahead_of_me <= 1:
-                if not self.guy_to_right_bet_size:
-                    if my_SPR_before_any_betting >= 9:
-                        return 'BET', False
-                else:  # TO DO: Add fold to 3-bet here DONE
-                    if has_it_been_three_bet:
-                        return 'FOLD', False
-                    if my_SPR_before_any_betting >= 9:
-                        return 'CALL', False
-            else:
-                if not self.guy_to_right_bet_size:
-                    return 'CALL', False  # checking, OOP you do not want to BET if you have unsure hand
-                else:  # TO DO: Add fold to 3-bet here DONE
-                    if has_it_been_three_bet:
-                        return 'FOLD', False
-                    if my_SPR_before_any_betting >= 9:
-                        return 'CALL', False
-        if (hand_ratings_flop2_summary.get('made_hand_but_pot_dominated') or hand_ratings_flop2_summary.get('made_nuts_but_vulnerable')) and \
-                any([hand_ratings_flop1_summary.get('made_hand_but_pot_dominated'),
-                     hand_ratings_flop1_summary.get('strong_draw'),
-                     hand_ratings_flop1_summary.get('monster_draw')]):
-            if no_players_to_act_ahead_of_me <= 1 or my_SPR_before_any_betting >= 9:
-                if not self.guy_to_right_bet_size:
+                if not guy_to_right_bet_size:
                     return 'BET', False
                 else:
                     if has_it_been_three_bet:
                         return 'FOLD', False
-                    # Not sure whether I should go with it, if it has been 3-bet!
-                    # if my_SPR >= 4 or my_SPR <= 1:
-                    #     return 'CALL', False
             else:
-                if not self.guy_to_right_bet_size:
+                if not guy_to_right_bet_size:
                     return 'CALL', False  # checking, OOP you do not want to BET if you have unsure hand
                 else:
                     if has_it_been_three_bet:
                         return 'FOLD', False
-                    if my_SPR_before_any_betting >= 9:
-                        return 'CALL', False
+                    return 'CALL', False
+        # exact same as above but flops switched around, could combine them
+        if (hand_ratings_flop2_summary.get('made_hand_but_pot_dominated') or hand_ratings_flop2_summary.get('made_nuts_but_vulnerable')) and \
+                any([hand_ratings_flop1_summary.get('made_hand_but_pot_dominated'),
+                     hand_ratings_flop1_summary.get('strong_draw'),
+                     hand_ratings_flop1_summary.get('monster_draw')]):
+            if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
+                return 'BET', False
+            if no_players_to_act_ahead_of_me <= 1:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    if has_it_been_three_bet:
+                        return 'FOLD', False
+            else:
+                if not guy_to_right_bet_size:
+                    return 'CALL', False  # checking, OOP you do not want to BET if you have unsure hand
+                else:
+                    if has_it_been_three_bet:
+                        return 'FOLD', False
+                    return 'CALL', False
 
         # SPECIAL CASE - same nut flush draw on both boards;
         # bot_run7 scenario1_nut_flush_both_boards_nut_wrap_one_and_top_pair_ob
@@ -562,50 +620,85 @@ class AnalyseFlopDecision:
         if ((hand_ratings_flop1_summary.get('strong_draw') and hand_ratings_flop2_summary.get('monster_draw')) or
                 (hand_ratings_flop2_summary.get('strong_draw') and hand_ratings_flop1_summary.get('monster_draw'))):
             if no_players_to_act_ahead_of_me <= 1:
-                if not self.guy_to_right_bet_size:
-                    # can be more aggro later, lets take the free card
-                    # TO DO: add SPR consideration so that if opp check raises I have implied odds to call.
+                if not guy_to_right_bet_size:
                     return 'BET', False
                 else:
-                    # I am calling a bet or checking if I am last to act
+                    # I should call a bet or checking if I am last to act
                     if has_it_been_three_bet:
                         return 'FOLD', False
-                    if my_SPR >= 3:  # not between 1 and 4, you want implied odds!
+                    if my_SPR_before_any_betting >= 9 or higest_SPR_of_other_players_in_pot >= 9:
+                        # To call SPR needs to be enough on the next street to make it worth it, you want implied odds!
+                        # let's say at least half pot left on turn to make it worth it, but then are you ever folding?
+                        # I'd say if I have this combi I have enough equity to continue no matter what
+                        # I suppose if board pairs I'd fold on turn.
                         return 'CALL', False
+            else:
+                if guy_to_right_bet_size:
+                    return 'CALL', False
+                # can be more aggro later, lets take the free card even if checked to us
+                # AIM here is to set up turn so I have a made hand one board and strong draw on other board.
+                # or made hands both boards! - and it will be disguised since I checked flop
+                # we are OOP so perfect set up for CR.
+                return 'CALL', False
 
         # 4 + 4
         if hand_ratings_flop1_summary.get('monster_draw') and hand_ratings_flop2_summary.get('monster_draw'):
-            if not guy_to_right_bet_size:
+            if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
                 return 'BET', False
+            if no_players_to_act_ahead_of_me <= 1:
+                if not guy_to_right_bet_size:  # betting here since I need to make the most of position, I can rep more hands if I bet earlier!
+                    return 'BET', False
+                else:
+                    return 'CALL', False  # even three bets I would call and go with, with two monster draws
             else:
-                return 'CALL', False  # even three bets I would call and go with, with two monster draws
+                if guy_to_right_bet_size:
+                    return 'CALL', False
+                # can be more aggro later, lets take the free card even if checked to us
+                # AIM here is to set up turn so I have a made hand one board and strong draw on other board.
+                # or made hands both boards! - and it will be disguised since I checked flop
+                # we are OOP so perfect set up for CR.
+                return 'CALL', False
 
         # bot_run7 scenario3_nut_flush_draw_some_wrap_noth_completed_ob
         # late_December_2024 Scenario4; scenario4_monster_draw_plus_weak_draw_someone_bet_flop_SPR_4_above_call
         if (hand_ratings_flop1_summary.get('monster_draw') and (AMHOF.nothing_completed_flop2 or hand_ratings_flop2_summary.get('weak_draw'))) or \
                 (hand_ratings_flop2_summary.get('monster_draw') and (AMHOF.nothing_completed_flop1 or hand_ratings_flop1_summary.get('weak_draw'))):
-            if no_players_to_act_ahead_of_me <= 1 or my_SPR_before_any_betting >= 4:
+            # Don't want to play this aggressively, take free card and set up the turn with two draws,
+            # by playing passively it also disguises the strenght of your hand when you hit on turn.
+            if not danger_zone_spr:
                 if not has_it_been_three_bet:
-                    if my_SPR >= 4:
+                    if my_SPR_before_any_betting >= 4:
                         return True, 'CALL', False
 
         # bot_run12_flop - monster_draw_SPR_greater_than_four_facing_bet
         if hand_ratings_flop1_summary.get('monster_draw') or hand_ratings_flop2_summary.get('monster_draw'):
-            if my_SPR_before_any_betting >= 4 and not has_it_been_three_bet:
+            # See above, I copied and pasted this play, and removed the comments so I am not repeating myself.
+            if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
+                return 'BET', False
+            if no_players_to_act_ahead_of_me <= 1:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    return 'CALL', False
+            else:
+                if guy_to_right_bet_size:
+                    return 'CALL', False
                 return 'CALL', False
 
         # bot_run13 - scenario9_AKQJ10_wrap_both_flops_both_rainbow_flops
         if hand_ratings_flop1_summary.get('strong_draw') and hand_ratings_flop2_summary.get('strong_draw'):
-            if no_players_to_act_ahead_of_me <= 1 or my_SPR_before_any_betting >= 9:
+            # See above, I copied and pasted this play, and removed the comments so I am not repeating myself.
+            if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
+                return 'BET', False
+            if no_players_to_act_ahead_of_me <= 1:
                 if not guy_to_right_bet_size:
                     return 'BET', False
                 else:
-                    if am_i_in_position_to_bettor:
-                        if not has_it_been_three_bet:
-                            return 'CALL', False
-                    else:
-                        if my_SPR_before_any_betting >= 9:
-                            return 'CALL', False
+                    return 'CALL', False
+            else:
+                if guy_to_right_bet_size:
+                    return 'CALL', False
+                return 'CALL', False
 
         # bot_run12_flop - scenario2_strong_draw_and_weak_draw_in_position_full_ring (bet below)
         # bot_run12_flop - scenario5_strong_and_weak_draw_last_to_act_bet_but_not_three_bet (call below)
@@ -615,9 +708,11 @@ class AnalyseFlopDecision:
                 if not guy_to_right_bet_size:
                     return 'BET', False
                 else:
+                    # Fold if I am not in position to opp, I don't like drawing oop- this is the weakest play.
+                    # UNLESS plan is to hit nuts and CR on turn.
                     if not has_it_been_three_bet:
                         return 'CALL', False
-
+        # LEFT OFF HERE
         # bot_run13 - scenario9_5_nut_wrap_both_flops_and_flush_draw_if_flush_draw_avail
         if (AMHOF.flopped_nut_wrap_on_rainbow_board_flop1 or (AMHOF.flopped_nut_wrap_on_any_flop1 and AMHOF.is_flush_draw_on_flop1 and AMHOF.flopped_any_flush_draw_flop1)) and \
             (AMHOF.flopped_nut_wrap_on_rainbow_board_flop2 or (AMHOF.flopped_nut_wrap_on_any_flop2 and AMHOF.is_flush_draw_on_flop2 and AMHOF.flopped_any_flush_draw_flop2)):
@@ -686,7 +781,7 @@ class AnalyseFlopDecision:
                         return True, 'CALL', False
 
         # check folding, hand not strong enough
-        if not self.guy_to_right_bet_size:
+        if not guy_to_right_bet_size:
             print('everyone checked behind me, so I am checking')
             logger.info('everyone checked behind me, so I am checking')
             return 'CALL', False

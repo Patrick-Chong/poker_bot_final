@@ -130,16 +130,17 @@ def my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size, player_pla
     I think I can default SPR of those who have folded to 0-> just need to remember that I am doing this.
     Because the only reason for this now is to see the max SPR of others in pot to make decisions.
     """
-    SPR_of_table = dict()
+    SPR_of_table_not_including_me = dict()
     for opp in stack_tracker:
-        SPR_of_table[opp] = stack_tracker[opp] / pot_size
-        if player_plaques[opp] == 'grey':
-            SPR_of_table[opp] = 0
+        if opp != my_position:  # don't include my stack in there
+            SPR_of_table_not_including_me[opp] = stack_tracker[opp] / pot_size
+            if player_plaques[opp] == 'grey':
+                SPR_of_table_not_including_me[opp] = 0
 
     if has_it_been_three_bet:
-        return (stack_tracker[my_position] / (pot_size * 4)), (stack_tracker[my_position] / pot_size), SPR_of_table
+        return (stack_tracker[my_position] / (pot_size * 4)), (stack_tracker[my_position] / pot_size), SPR_of_table_not_including_me
     else:
-        return (stack_tracker[my_position] / pot_size), (stack_tracker[my_position] / pot_size), SPR_of_table
+        return (stack_tracker[my_position] / pot_size), (stack_tracker[my_position] / pot_size), SPR_of_table_not_including_me
 
 
 def are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
@@ -330,7 +331,7 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
     has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets) else False
     am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques, my_position=my_position)
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
-    my_SPR, my_SPR_before_any_betting, SPR_of_table = my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size, player_plaques, my_position=my_position)
+    my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me = my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size, player_plaques, my_position=my_position)
     print(f'stack_tracker looks like: {stack_tracker}')
     no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position)
 
@@ -339,7 +340,7 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
     action_on_flop, check_raise_hand_condition = AFD.analyse_action_on_flop(hand_ratings_board1_summary, hand_ratings_board2_summary,
                                                                             AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                                                             my_SPR, my_SPR_before_any_betting, extra_information,
-                                                                            has_it_been_three_bet, SPR_of_table, my_position, player_plaques,
+                                                                            has_it_been_three_bet, SPR_of_table_not_including_me, my_position, player_plaques,
                                                                             no_players_in_pot, pot_size, total_pot_including_bets,
                                                                             am_i_in_position_to_bettor)
     # Consider check-raise condition
@@ -378,14 +379,14 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
-    my_SPR, my_SPR_before_any_betting, SPR_tracker_of_table = my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size, player_plaques, my_position=my_position)
+    my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me = my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size, player_plaques, my_position=my_position)
     no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position)
     ATD = AnalyseTurnDecision(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind)
     action_on_turn, check_raise_hand_condition = ATD.analyse_action_on_turn(hand_ratings_turn1_summary, hand_ratings_turn2_summary,
                                                                             extra_information, AMHOF, AMHOT, my_SPR, my_SPR_before_any_betting,
                                                                             no_players_to_act_ahead_of_me, guy_to_right_bet_size,
                                                                             has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor,
-                                                                            SPR_tracker_of_table)
+                                                                            SPR_of_table_not_including_me)
 
     # Add check raise check here
     check_raise_conditions = are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
