@@ -181,8 +181,6 @@ def are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
      so let's say SPR 20 or LESS -> BET
      say SPR more than 20 -> CHECK RAISE
      *****
-
-
     """
     if not check_raise_hand_condition:
         # means my hand isn't strong enough or isn't a hand I want to check-raise get it in with.
@@ -195,7 +193,7 @@ def are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
         # so check raise does not apply here. Just 'BET' will raise it.
         return False
 
-    if street_we_are_on == 'flop' and my_SPR_before_any_betting >= 20:
+    if street_we_are_on == 'flop' and my_SPR_before_any_betting >= 12:
         return True
 
     if street_we_are_on == 'turn' and 4 < my_SPR_before_any_betting and my_SPR_before_any_betting < 13.5:
@@ -351,7 +349,7 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
         pass
     else:
         click_fold_call_bet(action_on_flop, my_SPR_before_any_betting, check_raise_conditions_met=check_raise_conditions_met,
-                            expected_street=street_we_are_on)
+                            expected_street=street_we_are_on, SPR_of_table_not_including_me=SPR_of_table_not_including_me)
     print(f'guy_to_right_bet_size ON FLOP looks like: {guy_to_right_bet_size}')
     print(f'has_it_been_three_bet ON FLOP looks like: {has_it_been_three_bet}')
     print(f'no_players_to_act_ahead_of_me ON FLOP looks like: {no_players_to_act_ahead_of_me}')
@@ -397,7 +395,8 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
         pass
     else:
         click_fold_call_bet(action_on_turn, my_SPR_before_any_betting, check_raise_conditions_met=check_raise_conditions,
-                            guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on)
+                            guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
+                            SPR_of_table_not_including_me=SPR_of_table_not_including_me)
     # Running this after to not waste time, but I care if my bot detects a bet/3-bet so log and print it
     print(f'guy_to_right_bet_size ON TURN looks like: {guy_to_right_bet_size}')
     print(f'has_it_been_three_bet ON TURN looks like: {has_it_been_three_bet}')
@@ -449,7 +448,8 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
         pass
     else:
         click_fold_call_bet(action_on_river, my_SPR_before_any_betting, check_raise_conditions_met=check_raise_conditions,
-                            guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on)
+                            guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
+                            SPR_of_table_not_including_me=SPR_of_table_not_including_me)
     print(f'guy_to_right_bet_size ON RIVER looks like: {guy_to_right_bet_size}')
     print(f'has_it_been_three_bet ON RIVER looks like: {has_it_been_three_bet}')
     print(f'no_players_to_act_ahead_of_me ON RIVER looks like: {no_players_to_act_ahead_of_me}')

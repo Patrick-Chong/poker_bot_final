@@ -479,7 +479,7 @@ class AnalyseFlopDecision:
         # and SPR <= 1, I should auto go all in on flop for sure.
         # N.B. just to note that if it is multi-way it can easily be SPR <= 1, but I think still
         # my hand rating is my hand rating regardless of however many in the pot.
-        if my_SPR_before_any_betting <= 1.3 or higest_SPR_of_other_players_in_pot < 1.3:
+        if my_SPR_before_any_betting <= 1 or higest_SPR_of_other_players_in_pot <= 1:
             if any(hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop1_summary if rated != 'weak_draw') or \
                     any(hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary if rated != 'weak_draw'):
                 return 'BET', False  # no need to check raise, just bet and get it in SPR too shallow
