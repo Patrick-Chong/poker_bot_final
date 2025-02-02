@@ -262,6 +262,10 @@ class AnalyseFlopDecision:
                          hand_ratings_flop1_summary.get('made_hand_but_pot_dominated'),
                          hand_ratings_flop1_summary.get('strong_draw'),
                          hand_ratings_flop1_summary.get('monster_draw')]):
+            # TODO: one fear, and it's not just here is that if there are lots of players in the
+            # pot, and it was just raised pre_flop and then lots of calls, the pot will be
+            # quite big, and I don't want to semi-bluff these spots; variance is very high.
+            # so need to add more requirements that it is max 3 players.
             if no_players_to_act_ahead_of_me <= 1:
                 if no_players_in_pot <= 3:  # can change later but I don't want to run this unless less players in pot
                     if not guy_to_right_bet_size:

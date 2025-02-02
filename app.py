@@ -679,7 +679,6 @@ def run_new_hand(extra_information={},
 
 
 def generate_print_and_log_static_info():
-
     # generate static information
     my_position = rfot.take_ss_and_determine_position()
     print(f'my_position:{my_position}')
@@ -688,24 +687,27 @@ def generate_print_and_log_static_info():
     suit_list = num_suit_list_generator[1]
     print(f'num_list:{num_list}')
     print(f'suit_list:{suit_list}')
-    big_blind = 0.2
 
     logger.info(f"my_position is: {my_position}")
     logger.info(f"num_list is: {num_list}")
     logger.info(f"suit_list is: {suit_list}")
-    logger.info(f"big_blind is: {big_blind}")
     my_pos_in_current_hand = my_position
 
-    return my_position, num_list, suit_list, big_blind, my_pos_in_current_hand
+    return my_position, num_list, suit_list, my_pos_in_current_hand
 
 
-# if __name__ == '__main__':
 while True:
+    # We only want to ask for big_blind input ONCE
+    try:
+        big_blind = float(big_blind)
+    except:
+        big_blind = float(input("Enter what the big blind is: "))
+
     if check_if_my_cards_are_live():
         print('#################### NOW STARTING A NEW HAND ###############')
         # Start by generating the static information; run all the coordinates scripts
         try:
-            my_position, num_list, suit_list, big_blind, my_pos_in_current_hand = generate_print_and_log_static_info()
+            my_position, num_list, suit_list, my_pos_in_current_hand = generate_print_and_log_static_info()
         except Exception as err:
             print(f'station info generation raised an exception here is the error: {err}')
             logging.error(f'station info generation raised an exception here is the error: {err}')
