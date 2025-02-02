@@ -244,7 +244,7 @@ class AnalyseFlopDecision:
     def flush_completed_on_flop(self, hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                 AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                 my_SPR, my_SPR_before_any_betting, extra_information, has_it_been_three_bet,
-                                danger_zone_spr, no_players_in_pot):
+                                danger_zone_spr, no_players_in_pot, higest_SPR_of_other_players_in_pot):
         """In this function no need to consider any combinations of board pairing,
         only boards where flush completed, and other flop either:
             - nothing completed
@@ -263,7 +263,7 @@ class AnalyseFlopDecision:
                          hand_ratings_flop1_summary.get('strong_draw'),
                          hand_ratings_flop1_summary.get('monster_draw')]):
             if no_players_to_act_ahead_of_me <= 1:
-                if no_players_in_pot <= 4:  # can change later but I don't want to run this unless less players in pot
+                if no_players_in_pot <= 3:  # can change later but I don't want to run this unless less players in pot
                     if not guy_to_right_bet_size:
                         if my_SPR_before_any_betting >= 3:
                             return 'BET', False  # fold to any resistance
@@ -279,6 +279,8 @@ class AnalyseFlopDecision:
                          hand_ratings_flop1_summary.get('made_hand_but_pot_dominated'),
                          hand_ratings_flop1_summary.get('strong_draw'),
                          hand_ratings_flop1_summary.get('monster_draw')]):
+            if my_SPR_before_any_betting <= 1 or higest_SPR_of_other_players_in_pot <= 1:
+                return 'BET', False
             if no_players_to_act_ahead_of_me <= 1:
                 if guy_to_right_bet_size:
                     if has_it_been_three_bet:  # definitely fold to 3-bet
@@ -512,7 +514,7 @@ class AnalyseFlopDecision:
             return self.flush_completed_on_flop(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                                 AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                                 my_SPR, my_SPR_before_any_betting, extra_information, has_it_been_three_bet,
-                                                danger_zone_spr, no_players_in_pot)
+                                                danger_zone_spr, no_players_in_pot, higest_SPR_of_other_players_in_pot)
 
         # Treat top set nothing completed separately
         if AMHOF.flopped_top_set_no_made_flush_straight_flop1 or AMHOF.flopped_top_set_no_made_flush_straight_flop2:

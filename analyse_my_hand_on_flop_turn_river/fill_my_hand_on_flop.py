@@ -1505,6 +1505,15 @@ class FillHandOnFlop(FlopHelper):
                     if all(card in self.num_list for card in three_card_comb):
                         flopped_any_wrap_on_rainbow_board_flop2 = True
 
+        if not self.is_flop1_rainbow:
+            flopped_nut_wrap_on_rainbow_board_flop1 = False
+            flopped_nut_wrap_on_non_rainbow_board_flop1 = False
+            flopped_any_wrap_on_rainbow_board_flop1 = False
+        if not self.is_flop2_rainbow:
+            flopped_nut_wrap_on_rainbow_board_flop2 = False
+            flopped_nut_wrap_on_non_rainbow_board_flop2 = False
+            flopped_any_wrap_on_rainbow_board_flop2 = False
+
         return flopped_nut_wrap_on_rainbow_board_flop1, flopped_nut_wrap_on_rainbow_board_flop2, \
                flopped_nut_wrap_on_non_rainbow_board_flop1, flopped_nut_wrap_on_non_rainbow_board_flop2, \
                flopped_any_wrap_on_rainbow_board_flop1, flopped_any_wrap_on_rainbow_board_flop2
