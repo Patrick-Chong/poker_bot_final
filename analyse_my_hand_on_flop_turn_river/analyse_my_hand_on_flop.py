@@ -621,7 +621,7 @@ class AnalyseFlopDecision:
         #         AMHOF.nut_flush_draw_suit_on_flop1 == AMHOF.nut_flush_draw_suit_on_flop2:
         #     if AMHOF.flopped_nut_wrap_on_any_flop1 or AMHOF.flopped_nut_wrap_on_any_flop2:
         #         return True, 'BET', True
-
+        # breakpoint()
         # 3.5 + 4
         if ((hand_ratings_flop1_summary.get('strong_draw') and hand_ratings_flop2_summary.get('monster_draw')) or
                 (hand_ratings_flop2_summary.get('strong_draw') and hand_ratings_flop1_summary.get('monster_draw'))):
@@ -631,7 +631,10 @@ class AnalyseFlopDecision:
                 else:
                     # I should call a bet or checking if I am last to act
                     if has_it_been_three_bet:
-                        return 'FOLD', False
+                        # THIS WAS A FOLD BEFORE, BUT
+                        # See dec_X10_scenario1.5 scenario1_5_nut_wrap_rainbow_board_top_two_pairs_ob, hand too strong to fold
+                        # SPR is lower than 9
+                        return 'CALL', False
                     if my_SPR_before_any_betting >= 9 or higest_SPR_of_other_players_in_pot >= 9:
                         # To call SPR needs to be enough on the next street to make it worth it, you want implied odds!
                         # let's say at least half pot left on turn to make it worth it, but then are you ever folding?
@@ -677,7 +680,9 @@ class AnalyseFlopDecision:
                         return True, 'CALL', False
 
         # bot_run12_flop - monster_draw_SPR_greater_than_four_facing_bet
-        if hand_ratings_flop1_summary.get('monster_draw') or hand_ratings_flop2_summary.get('monster_draw'):
+        # dec_X10_scenario1 - scenario1_nut_wrap_rainbow_board_top_two_pairs_ob
+        # dec_X10_scenario1.5 scenario1_5_nut_wrap_rainbow_board_top_two_pairs_ob
+        if hand_ratings_flop1_summary.get('monster_draw') and AMHOF.nothing_completed_flop2:
             # See above, I copied and pasted this play, and removed the comments so I am not repeating myself.
             if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
                 return 'BET', False
@@ -685,11 +690,35 @@ class AnalyseFlopDecision:
                 if not guy_to_right_bet_size:
                     return 'BET', False
                 else:
-                    return 'CALL', False
+                    if has_it_been_three_bet:
+                        if any(hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary):
+                            return 'CALL', False
+                        # if nothing rated on other board, FOLD. There are better situations
             else:
                 if guy_to_right_bet_size:
-                    return 'CALL', False
-                return 'CALL', False
+                    if not has_it_been_three_bet:
+                        return 'CALL', False
+                    else:
+                        if any(hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary):
+                            return 'CALL', False
+        if hand_ratings_flop2_summary.get('monster_draw') and AMHOF.nothing_completed_flop1:
+            if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
+                return 'BET', False
+            if no_players_to_act_ahead_of_me <= 1:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    if has_it_been_three_bet:
+                        if any(hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop1_summary):
+                            return 'CALL', False
+                        # if nothing rated on other board, FOLD. There are better situations
+            else:
+                if guy_to_right_bet_size:
+                    if not has_it_been_three_bet:
+                        return 'CALL', False
+                    else:
+                        if any(hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop1_summary):
+                            return 'CALL', False
 
         # bot_run13 - scenario9_AKQJ10_wrap_both_flops_both_rainbow_flops
         if hand_ratings_flop1_summary.get('strong_draw') and hand_ratings_flop2_summary.get('strong_draw'):
