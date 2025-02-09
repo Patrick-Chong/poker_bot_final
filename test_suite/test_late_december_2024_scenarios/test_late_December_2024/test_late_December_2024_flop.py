@@ -18,25 +18,21 @@ class TestFlopScenarios:
                      hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
                      extra_information, no_players_to_act_ahead_of_me, my_SPR,
                      my_SPR_before_any_betting, has_it_been_three_bet, player_plaques, SPR_of_table,
-                     no_players_in_pot,total_pot_including_bets):
-        # I don't think any of the made or draw variables actually are used, so set them to empty dicts
-        my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2 = {}, {}
-        my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2 = {}, {}
+                     no_players_in_pot,total_pot_including_bets, am_i_in_position_to_bettor):
         AFD = AnalyseFlopDecision(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind)
-        action_on_flop, check_raise_hand_condition = AFD.analyse_action_on_flop(my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
-                                                                                my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
-                                                                                hand_ratings_board1_summary, hand_ratings_board2_summary,
+        action_on_flop, check_raise_hand_condition = AFD.analyse_action_on_flop(hand_ratings_board1_summary, hand_ratings_board2_summary,
                                                                                 AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                                                                 my_SPR, my_SPR_before_any_betting, extra_information,
                                                                                 has_it_been_three_bet, SPR_of_table, my_position, player_plaques,
-                                                                                no_players_in_pot, pot_size, total_pot_including_bets)
+                                                                                no_players_in_pot, pot_size, total_pot_including_bets,
+                                                                                am_i_in_position_to_bettor)
 
         return action_on_flop, check_raise_hand_condition
 
 
 class TestScenarios(TestFlopScenarios):
 
-    # Late December 2024 - 'scenario1_flop_and_turn'
+    # Late December 2024 - 'scenario1_made_but_pot_dominated_both_flops'
     def test_scenario1(self):
         """
         Top two pair on both boards with ace on both boards.
@@ -63,6 +59,7 @@ class TestScenarios(TestFlopScenarios):
         player_plaques = {1:None, 2: None, 3: None, 4: None, 5:None, 6: None}
         SPR_of_table = {1:0, 2: 13.2, 3: 5, 4: 0, 5:0, 6: 9.8}
         no_players_in_pot = 3
+        am_i_in_position_to_bettor = False
 
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list, flop1, flop2, my_position, extra_information)
 
@@ -70,7 +67,8 @@ class TestScenarios(TestFlopScenarios):
                                                                        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
                                                                        extra_information, no_players_to_act_ahead_of_me, my_SPR,
                                                                        my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
-                                                                       no_players_in_pot, total_pot_including_bets)
+                                                                       no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor)
+        # breakpoint()
         assert action_on_flop == 'BET'
         assert not check_raise_hand_condition
 
@@ -144,7 +142,7 @@ class TestScenarios(TestFlopScenarios):
         assert action_on_flop == 'BET'
         assert not check_raise_hand_condition
 
-    # Late December 2024 - 'scenario4_monster_draw_plus_weak_draw_someone_bet_flop_SPR_4_above_call'
+    # Late December 2024 - 'scenario4_monster_draw_nothing_ob_someone_bet_flop_SPR_4_above_call'
     def test_scenario4(self):
         """
         I have nut wrap and nut flush draw on one board, and a weak draw on another.
@@ -169,6 +167,7 @@ class TestScenarios(TestFlopScenarios):
         player_plaques = {1:None, 2: None, 3: None, 4: None, 5:None, 6: None}
         SPR_of_table = {1: 0, 2: 20, 3: 9.8, 4: 0, 5: 0, 6: 6.5}
         no_players_in_pot = 3
+        am_i_in_position_to_bettor = True
 
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list, flop1, flop2, my_position, extra_information)
 
@@ -176,8 +175,8 @@ class TestScenarios(TestFlopScenarios):
                                                                        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
                                                                        extra_information, no_players_to_act_ahead_of_me, my_SPR,
                                                                        my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
-                                                                       no_players_in_pot, total_pot_including_bets)
-
+                                                                       no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor)
+        breakpoint()
         assert action_on_flop == 'CALL'
         assert not check_raise_hand_condition
 

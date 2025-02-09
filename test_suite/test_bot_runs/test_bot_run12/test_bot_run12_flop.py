@@ -15,18 +15,14 @@ class TestFlopScenarios:
                      hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
                      extra_information, no_players_to_act_ahead_of_me, my_SPR,
                      my_SPR_before_any_betting, has_it_been_three_bet, player_plaques, SPR_of_table,
-                     no_players_in_pot, total_pot_including_bets):
-        # I don't think any of the made or draw variables actually are used, so set them to empty dicts
-        my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2 = {}, {}
-        my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2 = {}, {}
+                     no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor):
         AFD = AnalyseFlopDecision(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind)
-        action_on_flop, check_raise_hand_condition = AFD.analyse_action_on_flop(my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
-                                                                                my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
-                                                                                hand_ratings_board1_summary, hand_ratings_board2_summary,
+        action_on_flop, check_raise_hand_condition = AFD.analyse_action_on_flop(hand_ratings_board1_summary, hand_ratings_board2_summary,
                                                                                 AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                                                                 my_SPR, my_SPR_before_any_betting, extra_information,
                                                                                 has_it_been_three_bet, SPR_of_table, my_position, player_plaques,
-                                                                                no_players_in_pot, pot_size, total_pot_including_bets)
+                                                                                no_players_in_pot, pot_size, total_pot_including_bets,
+                                                                                am_i_in_position_to_bettor)
 
         return action_on_flop, check_raise_hand_condition
 
@@ -34,7 +30,7 @@ class TestFlopScenarios:
 class TestScenarios(TestFlopScenarios):
 
     # 5:36 -> 6:36
-    # bot_run12 - monster_draw_SPR_greater_than_four_facing_bet
+    # bot_run12 - made_hand_pot_dominated_both_flops_in_position_BET
     def test_bot_run_scenario1(self):
         """
         If I have nut flush draw inside straight draw:
@@ -73,6 +69,7 @@ class TestScenarios(TestFlopScenarios):
         player_plaques = {1:'grey', 2: None, 3: 'grey', 4:None, 5:None, 6: None}
         SPR_of_table = {1:0, 2: 0, 3: 0, 4: 0, 5:24, 6: 2.3}
         no_players_in_pot = 2
+        am_i_in_position_to_bettor = False
 
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list, flop1, flop2, my_position, extra_information)
 
@@ -80,7 +77,8 @@ class TestScenarios(TestFlopScenarios):
                                                                        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
                                                                        extra_information, no_players_to_act_ahead_of_me, my_SPR,
                                                                        my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
-                                                                       no_players_in_pot, total_pot_including_bets)
+                                                                       no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor)
+        # breakpoint()
         assert action_on_flop == 'CALL'
         assert not check_raise_hand_condition
 
@@ -88,13 +86,7 @@ class TestScenarios(TestFlopScenarios):
     # bot_run12 - scenario2_strong_draw_and_weak_draw_in_position_full_ring
     def test_bot_run_scenario2(self):
         """
-        I am last to act (but I think I should do this second last to act too).
-        I have second nut flush draw, nut straight draw one board.
-
-        And other board I have some straight draw.
-        Neither flops are completed.
-
-        Checked to me.
+        Added strong_draw rating: if I have second nut flush draw with straight draw.
         """
         guy_to_right_bet_size = 0
         pot_size = 7.5
@@ -113,6 +105,7 @@ class TestScenarios(TestFlopScenarios):
         player_plaques = {1:None, 2: None, 3: None, 4:None, 5:None, 6: None}
         SPR_of_table = {1:0, 2: 10, 3: 8, 4: 3, 5:5, 6: 13}
         no_players_in_pot = 5
+        am_i_in_position_to_bettor = False
 
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list, flop1, flop2, my_position, extra_information)
 
@@ -120,7 +113,7 @@ class TestScenarios(TestFlopScenarios):
                                                                        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
                                                                        extra_information, no_players_to_act_ahead_of_me, my_SPR,
                                                                        my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
-                                                                       no_players_in_pot, total_pot_including_bets)
+                                                                       no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor)
         assert action_on_flop == 'BET'
         assert not check_raise_hand_condition
 
@@ -234,14 +227,17 @@ class TestScenarios(TestFlopScenarios):
     def test_bot_run_scenario5(self):
         """
         I have a pretty strong draw, and am last to act.
-        This is detected fine on flop1, but on flop2 it doesn't rate anything.
+        Issue is that my wrap nor flush is nutted!
 
-        But it should. I have third nut flush draw, with inside straight.
-        It looks stronger than it is, but this should be rated a WEAK DRAW.
-        At least, and I should be calling this bet.
+        However, both wrap and flush draws are high cards! - which
+        makes it strong.
 
-        When I look on the river what the others have, I am dominating both
-        players...at least on the flop.
+        ADDING strong_draw: if flush and wrap are above 10,
+        strictly above 10.
+
+        I don't actually have it in this hand - which I think makes my hand weaker.
+        So leave it, just for reference.
+        I only have straight draw + flush draw
         """
         guy_to_right_bet_size = 2.7
         pot_size = 5.4
@@ -260,6 +256,7 @@ class TestScenarios(TestFlopScenarios):
         player_plaques = {1: 'blue', 2: 'blue', 3: 'orange', 4: 'green', 5: 'grey', 6: None}
         SPR_of_table = {1: 18, 2: 35, 3: 4, 4: 25, 5: 0, 6: 24}
         no_players_in_pot = 5
+        am_i_in_position_to_bettor = False
 
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list,
                                                                                                         suit_list,
@@ -277,6 +274,8 @@ class TestScenarios(TestFlopScenarios):
                                                                        my_SPR_before_any_betting,
                                                                        has_it_been_three_bet, player_plaques,
                                                                        SPR_of_table,
-                                                                       no_players_in_pot, total_pot_including_bets)
+                                                                       no_players_in_pot, total_pot_including_bets,
+                                                                       am_i_in_position_to_bettor)
+        breakpoint()
         assert action_on_flop == 'CALL'
         assert not check_raise_hand_condition

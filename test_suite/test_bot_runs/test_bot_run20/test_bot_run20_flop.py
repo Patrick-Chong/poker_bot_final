@@ -85,7 +85,7 @@ class TestScenarios(TestFlopScenarios):
 
         One thing this hand shows is HOW POWERFUL NUT WRAP IS!
         EVEN ON NON-RAINBOW BOARD WHERE I DON'T HAVE FLUSH DRAW.
-        NOTICE NO ONE ELSE DID!! 
+        NOTICE NO ONE ELSE DID!!
         """
         guy_to_right_bet_size = 10
         pot_size = 3

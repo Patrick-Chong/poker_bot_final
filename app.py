@@ -99,14 +99,21 @@ def am_i_in_position_to_bettor_calculator(player_plaques, my_position=None):
     if there is an orange, if there is then I am IP to the person betting
     otherwise I am OOP.
 
+    Actually if there are two oranges, it could be that someone behind me bet, I called,
+    then someone ahead of me raised!
+    So let's say that I am in position to bettor if the is ONE orange plauqe, and he is behind me,
+    i.e. is not between me and the button going forwards.
+    (No need to code this, this will always be considered the way I wrote the code- if anyone
+    between me and button going forward has orange plaque -> I am not in position!)
+
     N.B. TO BE CLEAR, this calculates if I am in position of the bettor on the CURRENT STREET.
     Because it is often useful to know if I am in position of bettor of previous street, but I will
     do that in another function.
     """
     if my_position == 6:
         return True  # I am in position to everyone
-    players_between_the_button_to_me = [pos for pos in range(my_position+1, 7)]
-    for player in players_between_the_button_to_me:
+    players_from_me_to_button_going_forward = [pos for pos in range(my_position+1, 7)]
+    for player in players_from_me_to_button_going_forward:
         if player_plaques[player] == 'orange':
             return False
     return True
