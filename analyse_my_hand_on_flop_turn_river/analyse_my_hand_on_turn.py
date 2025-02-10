@@ -839,7 +839,7 @@ class AnalyseTurnDecision:
             return self.turned_nut_straight_on_a_turn(no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, hand_ratings_turn1_summary,
                                                       hand_ratings_turn2_summary, hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
                                                       my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet, am_i_in_position_to_bettor,
-                                                      SPR_of_table_not_including_me)
+                                                      higest_SPR_of_other_players_in_pot)
         # breakpoint()
         ##########################
         # BELOW are all hands where both turns are **NOT** completed, or they would be covered above

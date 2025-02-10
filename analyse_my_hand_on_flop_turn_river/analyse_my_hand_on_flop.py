@@ -690,7 +690,7 @@ class AnalyseFlopDecision:
         # dec_X10_scenario1.5 scenario1_5_nut_wrap_rainbow_board_top_two_pairs_ob
         # bot_run7 scenario3_nut_flush_draw_some_wrap_noth_completed_ob
         # late_December_2024 Scenario4; scenario4_monster_draw_nothing_ob_someone_bet_flop_SPR_4_above_call
-        breakpoint()
+        # breakpoint()
         if (hand_ratings_flop1_summary.get('monster_draw') and AMHOF.nothing_completed_flop2) or \
                 (hand_ratings_flop2_summary.get('monster_draw') and AMHOF.nothing_completed_flop1):
             if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
