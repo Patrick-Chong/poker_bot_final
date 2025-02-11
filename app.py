@@ -363,6 +363,7 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
     logger.info(f'guy_to_right_bet_size ON FLOP looks like: {guy_to_right_bet_size}')
     logger.info(f'has_it_been_three_bet ON FLOP looks like: {has_it_been_three_bet}')
     logger.info(f'no_players_to_act_ahead_of_me ON FLOP looks like: {no_players_to_act_ahead_of_me}')
+    logger.info(f'action_on_flop looks like: {action_on_flop}')
     extra_information['my_on_flop_action'] = action_on_flop
     extra_information['i_bet_on_flop'] = True if action_on_flop == 'BET' else False
     extra_information['opp_bet_on_flop'] = True if (guy_to_right_bet_size and action_on_flop == 'CALL') else False
