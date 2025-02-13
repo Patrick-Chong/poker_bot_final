@@ -121,11 +121,11 @@ class AnalyseFlopDecision:
                     return 'CALL', False
                 else:
                     # Someone definitely has the house if 3-bet
-                    # I think only continue if I have something strong (anythign rated but weak_draw) on the other flop
+                    # I think only continue if I have something strong (anything rated but weak_draw) on the other flop
                     # I have 36% to hit my nut house with the 3 overcards.
                     if (AMHOF.flopped_trips_tcp_three_more_overcards_flop1 and any([hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary if rated != 'weak_draw'])) or \
                                 (AMHOF.flopped_trips_tcp_three_more_overcards_flop2 and any([hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop1_summary if rated != 'weak_draw'])):
-                        if no_players_to_act_ahead_of_me <= 1:
+                        if no_players_to_act_ahead_of_me <= 1 or am_i_in_position_to_bettor:
                             # I think position is important to realise the implied odds for when you hit.
                             return 'CALL', False
                         else:

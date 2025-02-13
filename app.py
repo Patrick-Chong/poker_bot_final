@@ -349,14 +349,16 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
                                                                             no_players_in_pot, pot_size, total_pot_including_bets,
                                                                             am_i_in_position_to_bettor)
     # Consider check-raise condition
-    check_raise_conditions_met = are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
-                                                                pot_size, my_SPR, my_SPR_before_any_betting, stack_tracker,
-                                                                guy_to_right_bet_size, 'flop', check_raise_hand_condition)
+    check_raise_conditions = are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
+                                   pot_size, my_SPR, my_SPR_before_any_betting, stack_tracker, guy_to_right_bet_size,
+                                   'flop', check_raise_hand_condition)
+
     if action_on_flop == 'FOLD':
         pass
     else:
-        click_fold_call_bet(action_on_flop, my_SPR_before_any_betting, check_raise_conditions_met=check_raise_conditions_met,
-                            expected_street=street_we_are_on, SPR_of_table_not_including_me=SPR_of_table_not_including_me)
+        click_fold_call_bet(action_on_flop, my_SPR_before_any_betting, check_raise_conditions_met=check_raise_conditions,
+                            guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
+                            SPR_of_table_not_including_me=SPR_of_table_not_including_me)
     print(f'guy_to_right_bet_size ON FLOP looks like: {guy_to_right_bet_size}')
     print(f'has_it_been_three_bet ON FLOP looks like: {has_it_been_three_bet}')
     print(f'no_players_to_act_ahead_of_me ON FLOP looks like: {no_players_to_act_ahead_of_me}')

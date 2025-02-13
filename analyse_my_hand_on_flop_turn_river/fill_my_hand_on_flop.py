@@ -68,17 +68,16 @@ class FlopHelper:
         self.third_nut_flush_draw_suit_flop2 = self.nut_flush_draw_suit_on_flop2
 
         # Is there a wrap draw on either flops
-        # DO NOT CHANGE THE WAY WE PASS IN FLOP1 AND FLOP2 or function itself will be very long.
-        self.wrap_draw_on_flop_generator = FlopHelper.wrap_draw_on_flop(self.flop1)
+        # N.B. The wrap draw below account for the fact that if straight is completed;
+        # in that case it will only contain higher wrap draws to the straight if available.
+        self.wrap_draw_on_flop_generator = self.wrap_draw_on_flop()
         self.is_wrap_draw_on_flop1 = self.wrap_draw_on_flop_generator[0]
-        self.is_wrap_closed_on_flop1 = self.wrap_draw_on_flop_generator[1]
-        self.three_card_wrap_combis_on_flop1 = self.wrap_draw_on_flop_generator[2]
-        self.wrap_draw_on_flop_generator = FlopHelper.wrap_draw_on_flop(self.flop2)
-        self.is_wrap_draw_on_flop2 = self.wrap_draw_on_flop_generator[0]
-        self.is_wrap_closed_on_flop2 = self.wrap_draw_on_flop_generator[1]
-        self.three_card_wrap_combis_on_flop2 = self.wrap_draw_on_flop_generator[2]
+        self.three_card_wrap_combis_on_flop1 = self.wrap_draw_on_flop_generator[1]
+        self.is_wrap_draw_on_flop2 = self.wrap_draw_on_flop_generator[2]
+        self.three_card_wrap_combis_on_flop2 = self.wrap_draw_on_flop_generator[3]
 
         # Is there a straight draw on either flops
+        # N.B. Accounts for if straight completed on flop, it will contains only higher straights possible!
         self.two_card_straight_draw_combi_flop_gen = self.two_card_straight_draw_combi_flop()
         self.two_card_straight_draw_combi_flop1 = self.two_card_straight_draw_combi_flop_gen[0]
         self.two_card_straight_draw_combi_flop2 = self.two_card_straight_draw_combi_flop_gen[1]
@@ -409,8 +408,7 @@ class FlopHelper:
 
         return second_nut_flush_draw_nums_flop1, second_nut_flush_draw_nums_flop2, third_nut_flush_draw_nums_flop1, third_nut_flush_draw_nums_flop2
 
-    @staticmethod
-    def wrap_draw_on_flop(flop):
+    def wrap_draw_on_flop(self,):
         """
         This function will return
         1) True if there is a wrap draw on the flop.
@@ -418,171 +416,170 @@ class FlopHelper:
         3) a list of all the three_card_wrap_combis_on_flop.
         For example, flop_nums= 12 6 5 then this returns [9, 8, 7], [8, 7, 4], [7, 4, 3], [4, 3, 2].
 
-        There is only a wrap draw if there is a two gapper between two of the cards, e.g. 10 9 2.
-        Or if there is a three gapper between two cards and no gap between other cards.
-        I'll call the latter closed wrap, it is easier to deal with.
+        If straight completed, need to nullify a bit, but not completely;
+        possible wraps;
+        8 7 - then third card must be 6 5 or 4 only for straight to be completed.
+        8 6 - third card must be 5 or 4
+        8 5
+        8 4 - straight can't be completed, so nw
 
-        Note that I will only be strict on the second/third card wrap where the gap between
-        the first and second card needs to be a certain amount apart so there is no made straight
-        already on the flop.
-        But for wraps between first two cards, I won't make this condition for second and third
-        card, because even if straight completed, there is higher wrap that I want to capture.
-        And I can always nullify in the flopped_wrap_draw function.
+        If below conditions met then we won't nullify completely if ***straight completed***;
+        For all of them you need the above to be the first two cards of the flop
+        Then, in first case;
+            - if third card is 6, keep nut wrap only (11 10 9)
+            - if third card is 5, keep top two wraps (11 10 9) and (10 9 6)
+            - if third card is 4, keep top three wraps (11 10 9) and (10 9 6) and (9 6 5)
+            N.B. The last wrap of the second and third case complete the straight, but you have higher wrap redraw.
+        Then, in second case;
+            - if third card is a 5, keep nut wrap (10 9 7)
+            - if third card is a 4, keep top two wraps (10 9 7) and (9 7 5)
+        Then, in last case;
+            - third card can only be a 4 for straight to complete, so only keep top nut wrap (9 7 6)
+        N.B. In the above combis I have the straight in many of the cases with the higher straight re-draw.
+
+        N.B. Add the wraps that complete the straight too, it helps out massively with other functions
+        where you have nut straight with wrap re-draw!
         """
-        # Nullify wrap if board paired or flush completed
-        flop_suit = [card[1] for card in flop]
-        if len(set(flop_suit)) == 1:
-            # Flush completed already, no flush draw
-            return False, None, []
-        flop_nums = [card[0] for card in flop]
-        if len(set(flop_nums)) < 3:
-            return False, None, []
 
-        flop_nums = [card[0] for card in flop]
+        both_flop_nums = [self.flop1_nums, self.flop2_nums]
         closed_wrap = True
         three_card_wrap_combis_on_flop = []
-
-        # 12 8 2 or 12 6 2 - three gappers
-        if flop_nums[0] - flop_nums[1] == 4:
-            three_card_wrap_combis_on_flop.append([flop_nums[0]-1, flop_nums[0]-2, flop_nums[0]-3])
-        if flop_nums[1] - flop_nums[2] == 4:
-            three_card_wrap_combis_on_flop.append([flop_nums[1]-1, flop_nums[1]-2, flop_nums[1]-3])
-
-        # 10 7 2 - third card must be lowe than 6, otherwise made straight is on board - two gappers
-        if flop_nums[0] - flop_nums[1] == 3:
-            if not flop_nums[0] == 14:
-                three_card_wrap_combis_on_flop.append([flop_nums[0]+1, flop_nums[0]-1, flop_nums[0]-2])
-                three_card_wrap_combis_on_flop.append([flop_nums[0]-1, flop_nums[0]-2, flop_nums[1]-1])
+        three_card_wrap_combis_on_flop1 = []
+        three_card_wrap_combis_on_flop2 = []
+        for flop_nums in both_flop_nums:
+            for indx in range(len(flop_nums) - 1):
+                if flop_nums[indx] - flop_nums[indx+1] == 1:  # 8 7
+                    three_card_wrap_combis_on_flop.append([flop_nums[indx] + 3, flop_nums[indx] + 2, flop_nums[indx] + 1])
+                    three_card_wrap_combis_on_flop.append([flop_nums[indx] + 2, flop_nums[indx] + 1, flop_nums[indx+1] - 1])
+                    three_card_wrap_combis_on_flop.append([flop_nums[indx] + 1, flop_nums[indx+1] - 1, flop_nums[indx+1] - 2])
+                    three_card_wrap_combis_on_flop.append([flop_nums[indx+1] - 1, flop_nums[indx+1] - 2, flop_nums[indx+1] - 3])
+                if flop_nums[indx] - flop_nums[indx+1] == 2:  # 8 6
+                    three_card_wrap_combis_on_flop.append([flop_nums[indx] + 2, flop_nums[indx] + 1, flop_nums[indx] - 1])
+                    three_card_wrap_combis_on_flop.append([flop_nums[indx] + 1, flop_nums[indx] - 1, flop_nums[indx+1] - 1])
+                    three_card_wrap_combis_on_flop.append([flop_nums[indx] - 1, flop_nums[1] - 1, flop_nums[indx+1] - 2])
+                if flop_nums[indx] - flop_nums[indx+1] == 3:  # 8 5
+                    three_card_wrap_combis_on_flop.append([flop_nums[indx] + 1, flop_nums[indx] - 1, flop_nums[indx] - 2])
+                    three_card_wrap_combis_on_flop.append([flop_nums[indx] - 1, flop_nums[indx] - 2, flop_nums[indx+1] - 1])
+                if flop_nums[indx] - flop_nums[indx+1] == 4:  # 8 4
+                    three_card_wrap_combis_on_flop.append([flop_nums[indx] - 1, flop_nums[indx] - 2, flop_nums[indx] - 3])
+            if flop_nums == self.flop1_nums:
+                three_card_wrap_combis_on_flop1 = three_card_wrap_combis_on_flop
+                three_card_wrap_combis_on_flop = []
             else:
-                # edge case, if first card on flop is 14, we can't wrap higher than it
-                three_card_wrap_combis_on_flop.append([flop_nums[0]-1, flop_nums[0]-2, flop_nums[1]-1])
-        # 13 7 4
-        if flop_nums[1] - flop_nums[2] == 3 and flop_nums[0] - flop_nums[1] > 1:
-            # no edge case here, because if flop_nums[1] == 14, then the first two card, 14, are paired...
-            three_card_wrap_combis_on_flop.append([flop_nums[1]+1, flop_nums[1]-1, flop_nums[1]-2])
-            three_card_wrap_combis_on_flop.append([flop_nums[1]-1, flop_nums[1]-2, flop_nums[2]-1])
-            closed_wrap = False
+                three_card_wrap_combis_on_flop2 = three_card_wrap_combis_on_flop
+                three_card_wrap_combis_on_flop = []
 
-        # 13 11 8 or 12 7 5; one gapper
-        if flop_nums[0] - flop_nums[1] == 2 and flop_nums[1] - flop_nums[2] > 2:
-            if flop_nums[0] == 14:
-                three_card_wrap_combis_on_flop.append([flop_nums[0]-1, flop_nums[1]-1, flop_nums[1]-2])
-            else:
-                three_card_wrap_combis_on_flop.append([flop_nums[0]+2, flop_nums[0]+1, flop_nums[0]-1])
-                three_card_wrap_combis_on_flop.append([flop_nums[0]+1, flop_nums[0]-1, flop_nums[1]-1])
-                three_card_wrap_combis_on_flop.append([flop_nums[0]-1, flop_nums[1]-1, flop_nums[1]-2])
+        # Nullify-ish if straight completed
+        if self.is_straight_completed_on_flop1:
+            if self.flop1_nums[0] - self.flop1_nums[1] == 1:  # 8 7
+                if self.flop1_nums[1] - self.flop1_nums[2] == 1:  # 6
+                    three_card_wrap_combis_on_flop1 = three_card_wrap_combis_on_flop1[0]
+                elif self.flop1_nums[1] - self.flop1_nums[2] == 2:  # 5
+                    three_card_wrap_combis_on_flop1 = three_card_wrap_combis_on_flop1[:2]
+                elif self.flop1_nums[1] - self.flop1_nums[2] == 3:  # 4
+                    three_card_wrap_combis_on_flop1 = three_card_wrap_combis_on_flop1[:3]
+                else:
+                    three_card_wrap_combis_on_flop1 = []
+        if self.is_straight_completed_on_flop2:
+            if self.flop2_nums[0] - self.flop2_nums[1] == 1:  # 8 7
+                if self.flop2_nums[1] - self.flop2_nums[2] == 1:  # 6
+                    three_card_wrap_combis_on_flop2 = three_card_wrap_combis_on_flop2[0]
+                elif self.flop2_nums[1] - self.flop2_nums[2] == 2:  # 5
+                    three_card_wrap_combis_on_flop2 = three_card_wrap_combis_on_flop2[:2]
+                elif self.flop2_nums[1] - self.flop2_nums[2] == 3:  # 4
+                    three_card_wrap_combis_on_flop2 = three_card_wrap_combis_on_flop2[:3]
+                else:
+                    three_card_wrap_combis_on_flop2 = []
 
-        if flop_nums[1] - flop_nums[2] == 2 and flop_nums[0] - flop_nums[1] > 2:
-            three_card_wrap_combis_on_flop.append([flop_nums[1]+2, flop_nums[1]+1, flop_nums[1]-1])
-            three_card_wrap_combis_on_flop.append([flop_nums[1]+1, flop_nums[1]-1, flop_nums[2]-1])
-            three_card_wrap_combis_on_flop.append([flop_nums[1]-1, flop_nums[2]-1, flop_nums[2]-2])
+        # Remove any numbers higher than 14;
+        # I reference three_card_wrap_combi[0] in other functions
+        final_three_card_wrap_combis_on_flop1 = []
+        for combi in three_card_wrap_combis_on_flop1:
+            if all(num <= 14 for num in combi):
+                final_three_card_wrap_combis_on_flop1.append(combi)
+        final_three_card_wrap_combis_on_flop2 = []
+        for combi in three_card_wrap_combis_on_flop2:
+            if all(num <= 14 for num in combi):
+                final_three_card_wrap_combis_on_flop2.append(combi)
 
-        # 10 9 2 - the third card must be lower than 6, otherwise made straight is on board
-        if flop_nums[0] - flop_nums[1] == 1:
-            if flop_nums[0] == 14:  # 14 13 2
-                three_card_wrap_combis_on_flop.append([flop_nums[1]-1, flop_nums[1]-2, flop_nums[1]-3])
-            elif flop_nums[0] == 13:  # 13 12 2
-                three_card_wrap_combis_on_flop.append([flop_nums[0]+1, flop_nums[1]-1, flop_nums[1]-2])
-                three_card_wrap_combis_on_flop.append([flop_nums[1]-1, flop_nums[1]-2, flop_nums[1]-3])
-            else:
-                three_card_wrap_combis_on_flop.append([flop_nums[0]+3, flop_nums[0]+2, flop_nums[0]+1])
-                three_card_wrap_combis_on_flop.append([flop_nums[0]+2, flop_nums[0]+1, flop_nums[1]-1])
-                three_card_wrap_combis_on_flop.append([flop_nums[0]+1, flop_nums[1]-1, flop_nums[1]-2])
-                three_card_wrap_combis_on_flop.append([flop_nums[1]-1, flop_nums[1]-2, flop_nums[1]-3])
-        # 13 8 7 - first two cards must have difference of at least 4, otherwise made straight is on board
-        if flop_nums[0] - flop_nums[1] > 3 and flop_nums[1] - flop_nums[2] == 1:
-            # no edge case here - I've checked, flop_nums[1] cannot be 14 or 13
-            three_card_wrap_combis_on_flop.append([flop_nums[1]+3, flop_nums[1]+2, flop_nums[1]+1])
-            three_card_wrap_combis_on_flop.append([flop_nums[1]+2, flop_nums[1]+1, flop_nums[2]-1])
-            three_card_wrap_combis_on_flop.append([flop_nums[1]+1, flop_nums[2]-1, flop_nums[2]-2])
-            three_card_wrap_combis_on_flop.append([flop_nums[2]-1, flop_nums[2]-2, flop_nums[2]-3])
+        # Nullify if board paired or flush completed
+        if self.is_board_paired_on_flop1 or self.is_flush_completed_on_flop1:
+            final_three_card_wrap_combis_on_flop1 = []
+        if self.is_board_paired_on_flop2 or self.is_flush_completed_on_flop2:
+            final_three_card_wrap_combis_on_flop2 = []
 
-        # removing any duplicate three card combis in three_card_wrap_combis_on_flop
-        three_card_wrap_combis_on_flop = set(tuple(three_card_combo) for three_card_combo in three_card_wrap_combis_on_flop)
-        three_card_wrap_combis_on_flop = [list(three_card_combo) for three_card_combo in three_card_wrap_combis_on_flop]
-
-        # Sorting wrap in order of nuttiness, I rate higher wraps higher, so the order does matter!
-        three_card_wrap_combis_on_flop = sorted(three_card_wrap_combis_on_flop, key=lambda x: x[0], reverse=True)
-
-        if not three_card_wrap_combis_on_flop:
-            return False, None, []
-        return True, closed_wrap, three_card_wrap_combis_on_flop
+        wrap_draw_flop1 = True if final_three_card_wrap_combis_on_flop1 else False
+        wrap_draw_flop2 = True if final_three_card_wrap_combis_on_flop2 else False
+        return wrap_draw_flop1, final_three_card_wrap_combis_on_flop1, wrap_draw_flop2, final_three_card_wrap_combis_on_flop2
 
     def two_card_straight_draw_combi_flop(self):
         """
         This function will simply return a list of all the two card straight draw combis.
+        
+        I used this list in a few places to determine if I have a straight draw.
+        So nullify/empty the list if board paired or flush complete.
 
-        The way to check is to make sure there is at most two gaps between each card and also enough gap between
-        the last card so that a made straight is not possible.
-        
-        NOTE: MAYBE TO DO: 
-        - in places I reference this function or its attributes to decide if I have a straight 
-        draw, and rely on it nullifying if board paired or straight complete. 
-        But don't do it, remove those references, the nullification should be done in 
-        did_straight_complete, and if board paired or flush complete, nullify there. 
-        
-        The only thing this function should do is return all straight draw two card combis. 
-        
-        The reason is that if board paired my straight draw might be good, and same with if straight is complete, 
-        if no one has it, my straight draw may be good. 
-        Only way to tell is how people play, which is NOT dealt in this function.
+        Straight complete is a special case, where if I have higher straight draw I will still consider it.
+
+        All possible scenarios of straight draws; ••if straight complete•• but I have higher straight draw.
+        8 7  (only keep 10 9 and 9 6 for higher straight draw)
+        8 6  (only keep 9 7 for the higher straight draw)
+        8 5  (empty the list, there is no higher straight draw if straight is completed)
+
+        ## If straight completed on flop, do not nullify completely:
+        The at most a difference of 3 allows for straight draw to be possible.
+        It can be tricky, so let's say that we won't nullify if there is a straight made.
+        And if the straight draw making cards are the first two cards; i.e. the 8 7 or 8 6 above
+        are the first two cards on the flop, and I have either the nut or second nut straight draw.
+        If these conditions met, then do not nullify; or rather KEEP THE TOP TWO STRAIGHT DRAWS ONLY.
         """
         two_card_flop1_straight_draw_combis = []
         two_card_flop2_straight_draw_combis = []
-        for pos, num in enumerate(self.flop1_nums):
-            if pos <= 1:  # second last card is in position 2
-                if num - self.flop1_nums[pos + 1] == 1:  # 10 9
-                    if num + 2 not in self.flop1_nums and num + 1 not in self.flop1_nums:  # 12 11
-                        two_card_flop1_straight_draw_combis.append([num + 2, num + 1])
-                    if num + 1 not in self.flop1_nums and self.flop1_nums[pos + 1] - 1 not in self.flop1_nums:  # 11 8
-                        two_card_flop1_straight_draw_combis.append([num + 1, self.flop1_nums[pos + 1] - 1])
-                    if self.flop1_nums[pos + 1] - 1 not in self.flop1_nums and self.flop1_nums[
-                        pos + 1] - 2 not in self.flop1_nums:  # 8 7
-                        two_card_flop1_straight_draw_combis.append(
-                            [self.flop1_nums[pos + 1] - 1, self.flop1_nums[pos + 1] - 2])
-                elif num - self.flop1_nums[pos + 1] == 2:  # 10 8
-                    if num + 1 not in self.flop1_nums and num - 1 not in self.flop1_nums:  # 11 9
-                        two_card_flop1_straight_draw_combis.append([num + 1, num - 1])
-                    if num - 1 not in self.flop1_nums and self.flop1_nums[pos + 1] - 1 not in self.flop1_nums:  # 9 8
-                        two_card_flop1_straight_draw_combis.append([num - 1, self.flop1_nums[pos + 1] - 1])
-                elif num - self.flop1_nums[pos + 1] == 2:  # 10 7
-                    if num - 1 not in self.flop1_nums and num - 2 not in self.flop1_nums:  # 9 8
-                        two_card_flop1_straight_draw_combis.append([num - 1, num - 2])
+        two_card_flop_straight_draw_combis = []
+        for flop in [self.flop1_nums, self.flop2_nums]:
+            for indx in range(len(flop) - 1):
+                if flop[indx] - flop[indx+1] == 1:  # 8 7
+                    two_card_flop_straight_draw_combis.append([flop[indx]+2, flop[indx] + 1])
+                    two_card_flop_straight_draw_combis.append([flop[indx] + 1, flop[indx+1] - 1])
+                    two_card_flop_straight_draw_combis.append([flop[indx+1] - 1, flop[indx+1] - 2])
+                if flop[indx] - flop[indx+1] == 2:  # 8 6
+                    two_card_flop_straight_draw_combis.append([flop[indx] + 1, flop[indx] - 1])
+                    two_card_flop_straight_draw_combis.append([flop[indx] - 1, flop[indx+1] - 1])
+                if flop[indx] - flop[indx+1] == 3:  # 8 5
+                    two_card_flop_straight_draw_combis.append([flop[indx] - 1, flop[indx] - 2])
+            if flop == self.flop1_nums:
+                two_card_flop1_straight_draw_combis = two_card_flop_straight_draw_combis
+            else:
+                two_card_flop2_straight_draw_combis = two_card_flop_straight_draw_combis
 
-        for pos, num in enumerate(self.flop2_nums):
-            if pos <=1:  # second last card is in position 2
-                if num - self.flop2_nums[pos + 1] == 1:  # 10 9
-                    if num + 2 not in self.flop2_nums and num + 1 not in self.flop2_nums:  # 12 11
-                        two_card_flop2_straight_draw_combis.append([num + 2, num + 1])
-                    if num + 1 not in self.flop2_nums and self.flop2_nums[pos + 1] - 1 not in self.flop2_nums:  # 11 8
-                        two_card_flop2_straight_draw_combis.append([num + 1, self.flop2_nums[pos + 1] - 1])
-                    if self.flop2_nums[pos + 1] - 1 not in self.flop2_nums and self.flop2_nums[
-                        pos + 1] - 2 not in self.flop2_nums:  # 8 7
-                        two_card_flop2_straight_draw_combis.append(
-                            [self.flop2_nums[pos + 1] - 1, self.flop2_nums[pos + 1] - 2])
-                elif num - self.flop2_nums[pos + 1] == 2:  # 10 8
-                    if num + 1 not in self.flop2_nums and num - 1 not in self.flop2_nums:  # 11 9
-                        two_card_flop2_straight_draw_combis.append([num + 1, num - 1])
-                    if num - 1 not in self.flop2_nums and self.flop2_nums[pos + 1] - 1 not in self.flop2_nums:  # 9 8
-                        two_card_flop2_straight_draw_combis.append([num - 1, self.flop2_nums[pos + 1] - 1])
-                elif num - self.flop2_nums[pos + 1] == 2:  # 10 7
-                    if num - 1 not in self.flop2_nums and num - 2 not in self.flop2_nums:  # 9 8
-                        two_card_flop2_straight_draw_combis.append([num - 1, num - 2])
-        # Remove any combis where num is > 14 or < 1
-        valid_nums_range = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
-        final_two_card_flop1_straight_draw_combis = []
-        final_two_card_flop2_straight_draw_combis = []
-        for combi in two_card_flop1_straight_draw_combis:
-            if all(num in valid_nums_range for num in combi):
-                final_two_card_flop1_straight_draw_combis.append(combi)
-        for combi in two_card_flop2_straight_draw_combis:
-            if all(num in valid_nums_range for num in combi):
-                final_two_card_flop2_straight_draw_combis.append(combi)
-        
-        # DO NOT nullify, see flopped_any_straight_draw_on_straight_completed_flop
-        # I consider straight draws even if straight completed.
-        # JUST MAKE SURE WHEN I RATE STRAIGHT COMPLETED I NULLIFY THERE. e.g. in flopped_nut_straight_...
-        return final_two_card_flop1_straight_draw_combis, final_two_card_flop2_straight_draw_combis
+        # Nullify-ish if straight completed
+        if self.is_straight_completed_on_flop1:
+            if self.flop1_nums[0] - self.flop1_nums[1] == 2:  # 8 6 (then third card must be a 5 or 4)
+                if len(two_card_flop1_straight_draw_combis) >= 1:
+                    two_card_flop1_straight_draw_combis = two_card_flop1_straight_draw_combis[0]
+            elif self.flop1_nums[0] - self.flop1_nums[1] == 1:  # 8 7
+                if len(two_card_flop1_straight_draw_combis) >= 2:
+                    two_card_flop1_straight_draw_combis = two_card_flop1_straight_draw_combis[:2]
+            else:
+                two_card_flop1_straight_draw_combis = []
+
+        if self.is_straight_completed_on_flop2:
+            if self.flop2_nums[0] - self.flop2_nums[1] == 2:
+                if len(two_card_flop2_straight_draw_combis) >= 1:
+                    two_card_flop2_straight_draw_combis = two_card_flop2_straight_draw_combis[0]
+            elif self.flop2_nums[0] - self.flop2_nums[1] == 1:
+                if len(two_card_flop2_straight_draw_combis) >= 2:
+                    two_card_flop2_straight_draw_combis = two_card_flop2_straight_draw_combis[:2]
+            else:
+                two_card_flop2_straight_draw_combis = []
+
+        # Nullify completely if flush completed or board paired
+        if self.is_board_paired_on_flop1 or self.is_flush_completed_on_flop1:
+            two_card_flop1_straight_draw_combis = []
+        if self.is_board_paired_on_flop2 or self.is_flush_completed_on_flop2:
+            two_card_flop2_straight_draw_combis = []
+
+        return two_card_flop1_straight_draw_combis, two_card_flop2_straight_draw_combis
 
     def is_flop_rainbow(self):
         flop1_suit = [card[1] for card in self.flop1]
@@ -1253,7 +1250,7 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop2_draw['monster_draw']['nut_flush_draw_any_set_flop2'] = self.nut_flush_draw_any_set_flop2
         hand_ratings_flop2_draw['monster_draw']['nut_flush_draw_inside_straight_draw_flop2'] = self.nut_flush_draw_inside_straight_draw_flop2
         hand_ratings_flop2_draw['monster_draw']['flopped_nut_wrap_on_rainbow_board_flop2'] = self.flopped_nut_wrap_on_rainbow_board_flop2
-        breakpoint()
+        # breakpoint()
         # summary of what I hit on turn
         hand_ratings_flop1_summary = dict()
         hand_ratings_flop2_summary = dict()
@@ -1486,8 +1483,10 @@ class FillHandOnFlop(FlopHelper):
 
     def flopped_nut_wrap_on_rainbow_board(self):
         """
-        N.B. On any given flop, where there is a wrap draw there is only one nut wrap combination.
-        And it is the first item in the list:  self.three_card_wrap_combis_on_flop
+        Returns if I flopped;
+        flopped_nut_wrap_on_rainbow_board_flop
+        flopped_nut_wrap_on_non_rainbow_board_flop
+        flopped_any_wrap_on_rainbow_board_flop
         """
         flopped_nut_wrap_on_rainbow_board_flop1 = False
         flopped_nut_wrap_on_rainbow_board_flop2 = False
@@ -1503,11 +1502,8 @@ class FillHandOnFlop(FlopHelper):
                 else:
                     flopped_nut_wrap_on_non_rainbow_board_flop1 = True
             elif len(self.three_card_wrap_combis_on_flop1) >= 2:
-                for three_card_comb in self.three_card_wrap_combis_on_flop1:
-                    if all(card in self.num_list for card in three_card_comb):
-                        flopped_any_wrap_on_rainbow_board_flop1 = True
-            elif all(card in self.num_list for card in self.three_card_wrap_combis_on_flop1[0]):
-                     flopped_any_wrap_on_rainbow_board_flop1 = True
+                if any(all(card in self.num_list for card in wrap) for wrap in self.three_card_wrap_combis_on_flop1):
+                    flopped_any_wrap_on_rainbow_board_flop1 = True if self.is_flop1_rainbow else False
         if self.three_card_wrap_combis_on_flop2:
             if all(card in self.num_list for card in self.three_card_wrap_combis_on_flop2[0]):
                 if self.is_flop2_rainbow:
@@ -1515,18 +1511,8 @@ class FillHandOnFlop(FlopHelper):
                 else:
                     flopped_nut_wrap_on_non_rainbow_board_flop2 = True
             elif len(self.three_card_wrap_combis_on_flop2) >= 2:
-                for three_card_comb in self.three_card_wrap_combis_on_flop2:
-                    if all(card in self.num_list for card in three_card_comb):
-                        flopped_any_wrap_on_rainbow_board_flop2 = True
-
-        if not self.is_flop1_rainbow:
-            flopped_nut_wrap_on_rainbow_board_flop1 = False
-            flopped_nut_wrap_on_non_rainbow_board_flop1 = False
-            flopped_any_wrap_on_rainbow_board_flop1 = False
-        if not self.is_flop2_rainbow:
-            flopped_nut_wrap_on_rainbow_board_flop2 = False
-            flopped_nut_wrap_on_non_rainbow_board_flop2 = False
-            flopped_any_wrap_on_rainbow_board_flop2 = False
+                if any(all(card in self.num_list for card in wrap) for wrap in self.three_card_wrap_combis_on_flop2):
+                    flopped_any_wrap_on_rainbow_board_flop2 = True if self.is_flop2_rainbow else False
 
         return flopped_nut_wrap_on_rainbow_board_flop1, flopped_nut_wrap_on_rainbow_board_flop2, \
                flopped_nut_wrap_on_non_rainbow_board_flop1, flopped_nut_wrap_on_non_rainbow_board_flop2, \
@@ -1877,36 +1863,21 @@ class FillHandOnFlop(FlopHelper):
     def flopped_nut_straight_with_nut_wrap_redraw_rainbow_flop(self):
         """Returns True if I hit the nut straight with higher straight redraw on rainbow board.
 
-        e.g. Q98 and I have 13,11,10
-        I remember stacking people when hitting the higher straight because people with 11,10 won't let it go
-        even if higher straight comes in, i.e. if 11 or 10 hits on the turn or river!
-        So this has value.
-        N.B. An Excellent/Easy way to check this is to check if I have the 'nut wrap' and that the straight is completed!
-
-        or if flop is 3 5 7 and I have 4 6 7 8 in my hand.
-
-        I initially thought it had to be only closed straights, but I'm wrong:
-        e.g. 3 5 6 and I have 4 7 8 9 in my hand!
-        or 3 4 5 and I have 6 7 8 in my hand.
-
-        N.B. See reasons_for_ratings 2
+        N.B. When calculating flopped_any_wrap_draw_flop, I account for straight completing,
+        and only leave in the higher wrap possible to the made straight :)
         """
         flopped_nut_straight_higher_straight_redraw_on_rainbow_flop1 = False
         flopped_nut_straight_higher_straight_redraw_on_rainbow_flop2 = False
         if self.is_flop1_rainbow:
-            if self.three_card_wrap_combis_on_flop1 and self.two_card_combis_that_complete_the_straight_on_flop1:
-                if all(card in self.num_list for card in self.three_card_wrap_combis_on_flop1[0]):
-                    if all(card in self.num_list for card in self.two_card_combis_that_complete_the_straight_on_flop1[0]):
-                        flopped_nut_straight_higher_straight_redraw_on_rainbow_flop1 = True
-
+            if self.flopped_any_wrap_draw_flop1 and self.flopped_nut_straight_flop1:
+                flopped_nut_straight_higher_straight_redraw_on_rainbow_flop1 = True
         if self.is_flop2_rainbow:
-            if self.three_card_wrap_combis_on_flop2 and self.two_card_combis_that_complete_the_straight_on_flop2:
-                if all(card in self.num_list for card in self.three_card_wrap_combis_on_flop2[0]):
-                    if all(card in self.num_list for card in self.two_card_combis_that_complete_the_straight_on_flop2[0]):
-                        flopped_nut_straight_higher_straight_redraw_on_rainbow_flop2 = True
+            if self.flopped_any_wrap_draw_flop2 and self.flopped_nut_straight_flop2:
+                flopped_nut_straight_higher_straight_redraw_on_rainbow_flop2 = True
 
         # no need to nullify, if rainbow board and straight completed not possible for flush or board pair.
-        return flopped_nut_straight_higher_straight_redraw_on_rainbow_flop1, flopped_nut_straight_higher_straight_redraw_on_rainbow_flop2
+        return flopped_nut_straight_higher_straight_redraw_on_rainbow_flop1,\
+               flopped_nut_straight_higher_straight_redraw_on_rainbow_flop2
 
     def nut_straight_with_AKQJ10(self):
         """
@@ -1955,56 +1926,50 @@ class FillHandOnFlop(FlopHelper):
 
     def AKQJ10_wrap(self):
         """
-        This function will consider the scenario where I have an AKQJ10 wrap on:
-        1) rainbow board - rate it a 6
-        2) a non-rainbow board where I have at least Q high flush - rate it a 6 (not 6.5 as it is still a draw!)
-        3) a non-rainbow board where I DO NOT have the flush draw or flush draw lower than Q - rate it a 5.5
+        This function will return whether I have an AKQJ10 wrap on:
+        1) rainbow board
+        2) a non-rainbow board
 
-        Reminder that in another function if I have nut flush draw with ANY wrap, it is rated a 6.75.
+        The only checkI need to do to see if I have AKQJ10 wrap is;
+            - any card in the wrap is 14, and I have that wrap of course
+            - top two cards of flop are >= 10, and in any wrap combi all cards are >= 10
+            If neither of the above are True, then there isn't a AKQJ10 wrap available on the flop.
         """
         AKQJ10_wrap_on_flop1_in_my_hand = False
         AKQJ10_wrap_on_flop2_in_my_hand = False
-        flop1_nums = set(num for num in self.flop1_nums)
-        flop2_nums = set(num for num in self.flop2_nums)
-        top_five_cards = {14, 13, 12, 11, 10}
-        cards_in_both_flop1_and_top_5_cards = flop1_nums.intersection(top_five_cards)
-        cards_in_both_flop2_and_top_5_cards = flop2_nums.intersection(top_five_cards)
-        cards_in_top_5_cards_but_not_in_flop1 = [card for card in top_five_cards if card not in flop1_nums]
-        cards_in_top_5_cards_but_not_in_flop2 = [card for card in top_five_cards if card not in flop2_nums]
-
-        # check if there is AKQJ10 wrap and if I have the wrap
-        if len(cards_in_both_flop1_and_top_5_cards) == 2 and len(cards_in_top_5_cards_but_not_in_flop1) == 3:
-            three_wrap_cards_in_my_hand_flop1 = [card for card in cards_in_top_5_cards_but_not_in_flop1 if card in self.num_list]
-            # For a wrap, there should be 2 cards on the flop in the top_5_cards and 3 cards NOT on the flop, and in my hand instead!
-            if len(three_wrap_cards_in_my_hand_flop1) == 3:
+        for wrap in self.three_card_wrap_combis_on_flop1:
+            # Condition 1 in comments above
+            if any(card == 14 for card in wrap) and all(card in self.num_list for card in wrap):
                 AKQJ10_wrap_on_flop1_in_my_hand = True
-        if len(cards_in_both_flop2_and_top_5_cards) == 2 and len(cards_in_top_5_cards_but_not_in_flop2) == 3:
-            three_wrap_cards_in_my_hand_flop2 = [card for card in cards_in_top_5_cards_but_not_in_flop2 if card in self.num_list]
-            # For a wrap, there should be 2 cards on the flop in the top_5_cards and 3 cards NOT on the flop, and in my hand instead!
-            if len(three_wrap_cards_in_my_hand_flop2) == 3:
+            # Condition 2
+            if self.flop1_nums[0] >= 10 and self.flop1_nums[1] >= 10:
+                if all(card >= 10 for card in wrap) and all(card in self.num_list for card in wrap):
+                    AKQJ10_wrap_on_flop1_in_my_hand = True
+
+        for wrap in self.three_card_wrap_combis_on_flop2:
+            # Condition 1
+            if any(card == 14 for card in wrap) and all(card in self.num_list for card in wrap):
                 AKQJ10_wrap_on_flop2_in_my_hand = True
+            # Condition 2
+            if self.flop2_nums[0] >= 10 and self.flop2_nums[1] >= 10:
+                if all(card >= 10 for card in wrap) and all(card in self.num_list for card in wrap):
+                    AKQJ10_wrap_on_flop2_in_my_hand = True
 
         # check if rainbow board
-        AKQJ10_wrap_on_rainbow_flop1_board = True if AKQJ10_wrap_on_flop1_in_my_hand and not self.is_flush_draw_on_flop1 else False
-        AKQJ10_wrap_on_rainbow_flop2_board = True if AKQJ10_wrap_on_flop2_in_my_hand and not self.is_flush_draw_on_flop2 else False
+        AKQJ10_wrap_on_rainbow_flop1_board = True if AKQJ10_wrap_on_flop1_in_my_hand and self.is_flop1_rainbow else False
+        AKQJ10_wrap_on_rainbow_flop2_board = True if AKQJ10_wrap_on_flop2_in_my_hand and self.is_flop2_rainbow else False
 
-        # check if non-rainbow board and if so if I have the flush draw (Q' high at least)
+        # check if non-rainbow board and if so if I have the flush draw
         AKQJ10_wrap_with_flush_redraw_flop1 = False
         AKQJ10_wrap_with_flush_redraw_flop2 = False
 
         if AKQJ10_wrap_on_flop1_in_my_hand and self.is_flush_draw_on_flop1:
-            index_of_flush_suit = [self.suit_list.index(card_suit) for card_suit in self.suit_list if card_suit == self.nut_flush_draw_suit_on_flop1]
-            if self.suit_list.count(self.nut_flush_draw_suit_on_flop1) >= 2:
-                if index_of_flush_suit:
-                    if self.num_list[index_of_flush_suit[0]] >= 12:
-                        AKQJ10_wrap_with_flush_redraw_flop1 = True
+            if self.flopped_any_flush_draw_flop1:
+                AKQJ10_wrap_with_flush_redraw_flop1 = True
 
         if AKQJ10_wrap_on_flop2_in_my_hand and self.is_flush_draw_on_flop2:
-            index_of_flush_suit = [self.suit_list.index(card_suit) for card_suit in self.suit_list if card_suit == self.nut_flush_draw_suit_on_flop2]
-            if self.suit_list.count(self.nut_flush_draw_suit_on_flop2) >= 2:
-                if index_of_flush_suit:
-                    if self.num_list[index_of_flush_suit[0]] >= 12:
-                        AKQJ10_wrap_with_flush_redraw_flop2 = True
+            if self.flopped_any_flush_draw_flop2:
+                AKQJ10_wrap_with_flush_redraw_flop2 = True
 
         # if flush or paired board, rate this hand/function as 0, because the wrap is worthless
         if self.is_flush_completed_on_flop1 or self.is_board_paired_on_flop1:
@@ -2179,23 +2144,24 @@ class FillHandOnFlop(FlopHelper):
         flopped_any_straight_draw_flop1 = False
         flopped_any_straight_draw_flop2 = False
         # check if there is a wrap possible on flop and if I have any wrap
-        if self.three_card_wrap_combis_on_flop1 and any(all(card in self.num_list for card in wrap) for wrap in self.three_card_wrap_combis_on_flop1):
+        if any(all(card in self.num_list for card in wrap) for wrap in self.three_card_wrap_combis_on_flop1):
             flopped_any_wrap_draw_flop1 = True
-        if self.three_card_wrap_combis_on_flop2 and any(all(card in self.num_list for card in wrap) for wrap in self.three_card_wrap_combis_on_flop2):
+        if any(all(card in self.num_list for card in wrap) for wrap in self.three_card_wrap_combis_on_flop2):
             flopped_any_wrap_draw_flop2 = True
         # check if there is a straight draw possible and if I have it
-        if self.two_card_straight_draw_combi_flop1 and any(all(card in self.num_list for card in str_drw_combi) for str_drw_combi in self.two_card_straight_draw_combi_flop1):
+        if any(all(card in self.num_list for card in str_drw_combi) for str_drw_combi in self.two_card_straight_draw_combi_flop1):
             flopped_any_straight_draw_flop1 = True
-        if self.two_card_straight_draw_combi_flop2 and any(all(card in self.num_list for card in str_drw_combi) for str_drw_combi in self.two_card_straight_draw_combi_flop2):
+        if any(all(card in self.num_list for card in str_drw_combi) for str_drw_combi in self.two_card_straight_draw_combi_flop2):
             flopped_any_straight_draw_flop2 = True
         # nullify if any of these completed: flush, board pair or straight
-        if self.is_straight_completed_on_flop1 or self.is_board_paired_on_flop1 or self.is_flush_completed_on_flop1:
+        if self.is_board_paired_on_flop1 or self.is_flush_completed_on_flop1:
             flopped_any_wrap_draw_flop1 = False
             flopped_any_straight_draw_flop1 = False
-        if self.is_straight_completed_on_flop2 or self.is_board_paired_on_flop2 or self.is_flush_completed_on_flop2:
+        if self.is_board_paired_on_flop2 or self.is_flush_completed_on_flop2:
             flopped_any_wrap_draw_flop2 = False
             flopped_any_straight_draw_flop2 = False
-        return flopped_any_straight_draw_flop1, flopped_any_straight_draw_flop2, flopped_any_wrap_draw_flop1, flopped_any_wrap_draw_flop2
+        return flopped_any_straight_draw_flop1, flopped_any_straight_draw_flop2,\
+               flopped_any_wrap_draw_flop1, flopped_any_wrap_draw_flop2
     
     def flopped_any_straight_draw_on_straight_completed_flop(self):
         """

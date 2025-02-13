@@ -28,7 +28,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         """
         1) Non-shared nuts
             - nut flush
-            - overhouse
+            - overhouse (removed, condifered separately)
             - quads
             - straight flush
             - non-shared house (other paired card is on other board) - and it is top card paired
@@ -56,6 +56,25 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         # higest_SPR_of_other_players_in_pot use this and my_SPR_before_betting to make better decisions
         # As opp's SPR could be < 1, not just my SPR.
         higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
+
+        # Overhouse - don't go all in unless something strong on other river too OR I have nut overhouse, so only losing to quads.
+        # N.B. Because there could be another overhouse bigger than mine!
+        if AMHOR.did_i_river_quads_or_house_on_river1 == 'over_house':
+            if any(hand_ratings_river2_summary.get(rating) for rating in hand_ratings_river2_summary):
+                return 'BET', True
+            elif self.num_list.count(self.river1_nums[0]) >= 2:
+                return 'BET', True
+            else:
+                if has_it_been_three_bet:
+                    return 'CALL', False
+        if AMHOR.did_i_river_quads_or_house_on_river2 == 'over_house':
+            if any(hand_ratings_river1_summary.get(rating) for rating in hand_ratings_river1_summary):
+                return 'BET', True
+            elif self.num_list.count(self.river2_nums[0]) >= 2:
+                return 'BET', True
+            else:
+                if has_it_been_three_bet:
+                    return 'CALL', False
 
         # non-shared nuts on one river
         if hand_ratings_river1_summary.get('non_shared_nuts') or hand_ratings_river2_summary.get('non_shared_nuts'):
