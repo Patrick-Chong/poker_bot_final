@@ -109,13 +109,21 @@ def am_i_in_position_to_bettor_calculator(player_plaques, my_position=None):
     N.B. TO BE CLEAR, this calculates if I am in position of the bettor on the CURRENT STREET.
     Because it is often useful to know if I am in position of bettor of previous street, but I will
     do that in another function.
+
+    N.B. ALSO, if no one has bet, then return False! - the way I use the variable returned by
+    this function is to check if I am in position, then I am betting. So if no one has bet,
+    return False. FYI I use it like this:
+
+    am_i_in_position = True if no_players_to_act_ahead_of_me <= 1 or am_i_in_position_to_bettor else False
     """
     if my_position == 6:
         return True  # I am in position to everyone
     players_from_me_to_button_going_forward = [pos for pos in range(my_position+1, 7)]
     for player in players_from_me_to_button_going_forward:
         if player_plaques[player] == 'orange':
-            return False
+            return False  # if last person who bet is between me and button going forward, then I am not in position to them.
+    if not any(player_plaques[player] == 'orange' for player in player_plaques):
+        return False  # If no one bet return False
     return True
 
 

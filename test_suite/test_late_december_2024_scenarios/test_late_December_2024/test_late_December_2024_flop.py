@@ -68,7 +68,7 @@ class TestScenarios(TestFlopScenarios):
                                                                        extra_information, no_players_to_act_ahead_of_me, my_SPR,
                                                                        my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
                                                                        no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor)
-        # breakpoint()
+        breakpoint()
         assert action_on_flop == 'BET'
         assert not check_raise_hand_condition
 
@@ -225,8 +225,7 @@ class TestScenarios(TestFlopScenarios):
         Nut straight closed on one flop (with flush draw but not necessary).
         Other flop I have nut wrap with flush draw - non-nut flush draw.
 
-        ****My bot already bets, but does not check raise - but in real list I check raised and
-        wont everything heads up.******
+        Changed made_hand_unlikely_to_change + weak_draw -> BET if checked to me in any position.
         """
         guy_to_right_bet_size = 0
         pot_size = 30
@@ -245,6 +244,7 @@ class TestScenarios(TestFlopScenarios):
         player_plaques = {1:None, 2: None, 3: None, 4: None, 5:None, 6: None}
         SPR_of_table = {1: 24, 2: 20, 3: 5, 4: 0, 5: 0, 6: 11}
         no_players_in_pot = 3
+        am_i_in_position_to_bettor = False
 
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list, flop1, flop2, my_position, extra_information)
 
@@ -252,6 +252,7 @@ class TestScenarios(TestFlopScenarios):
                                                                        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
                                                                        extra_information, no_players_to_act_ahead_of_me, my_SPR,
                                                                        my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
-                                                                       no_players_in_pot, total_pot_including_bets)
+                                                                       no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor)
+        breakpoint()
         assert action_on_flop == 'BET'
         assert check_raise_hand_condition

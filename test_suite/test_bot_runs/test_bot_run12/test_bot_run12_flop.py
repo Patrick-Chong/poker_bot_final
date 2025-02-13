@@ -146,6 +146,7 @@ class TestScenarios(TestFlopScenarios):
         player_plaques = {1: 'blue', 2: 'blue', 3: 'blue', 4: 'orange', 5: 'green', 6: None}
         SPR_of_table = {1: 6, 2: 10, 3: 2, 4: 10, 5: 1.5, 6: 9.7}
         no_players_in_pot = 6
+        am_i_in_position_to_bettor = False
 
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list,
                                                                                                         suit_list,
@@ -163,7 +164,8 @@ class TestScenarios(TestFlopScenarios):
                                                                        my_SPR_before_any_betting,
                                                                        has_it_been_three_bet, player_plaques,
                                                                        SPR_of_table,
-                                                                       no_players_in_pot, total_pot_including_bets)
+                                                                       no_players_in_pot, total_pot_including_bets,
+                                                                       am_i_in_position_to_bettor)
 
         assert action_on_flop == 'CALL'
         assert not check_raise_hand_condition
