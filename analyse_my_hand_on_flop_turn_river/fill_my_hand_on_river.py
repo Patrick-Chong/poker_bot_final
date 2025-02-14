@@ -126,14 +126,12 @@ class FillMyHandOnRiver:
         hand_ratings_river2['sth_strong_completed_on_river'] = dict()
 
         hand_ratings_river1['non_shared_nuts']['nut_flush'] = True if self.did_i_river_flush_on_river1 == 'nut' else False
-        hand_ratings_river1['non_shared_nuts']['overhouse'] = True if self.did_i_river_quads_or_house_on_river1 == 'over_house' else False
         hand_ratings_river1['non_shared_nuts']['quads'] = True if self.did_i_river_quads_or_house_on_river1 == 'quads' else False
         hand_ratings_river1['non_shared_nuts']['straight_flush'] = True if self.did_i_river_straight_flush_river1 else False
         hand_ratings_river1['non_shared_nuts']['non_shared_house'] = True if self.rivered_nut_house_non_shared_river1 else False
         hand_ratings_river1['non_shared_nuts']['top_set_nothing_completed'] = True if self.did_i_river_top_set_nothing_complete_river1 else False
 
         hand_ratings_river2['non_shared_nuts']['nut_flush'] = True if self.did_i_river_flush_on_river2 == 'nut' else False
-        hand_ratings_river2['non_shared_nuts']['overhouse'] = True if self.did_i_river_quads_or_house_on_river2 == 'over_house' else False
         hand_ratings_river2['non_shared_nuts']['quads'] = True if self.did_i_river_quads_or_house_on_river2 == 'quads' else False
         hand_ratings_river2['non_shared_nuts']['straight_flush'] = True if self.did_i_river_straight_flush_river2 else False
         hand_ratings_river2['non_shared_nuts']['non_shared_house'] = True if self.rivered_nut_house_non_shared_river2 else False

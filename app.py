@@ -99,20 +99,38 @@ def am_i_in_position_to_bettor_calculator(player_plaques, my_position=None):
     if there is an orange, if there is then I am IP to the person betting
     otherwise I am OOP.
 
+    Actually if there are two oranges, it could be that someone behind me bet, I called,
+    then someone ahead of me raised!
+    So let's say that I am in position to bettor if the is ONE orange plauqe, and he is behind me,
+    i.e. is not between me and the button going forwards.
+    (No need to code this, this will always be considered the way I wrote the code- if anyone
+    between me and button going forward has orange plaque -> I am not in position!)
+
     N.B. TO BE CLEAR, this calculates if I am in position of the bettor on the CURRENT STREET.
     Because it is often useful to know if I am in position of bettor of previous street, but I will
     do that in another function.
+
+    N.B. ALSO, if no one has bet, then return False! - the way I use the variable returned by
+    this function is to check if I am in position, then I am betting. So if no one has bet,
+    return False. FYI I use it like this:
+
+    am_i_in_position = True if no_players_to_act_ahead_of_me <= 1 or am_i_in_position_to_bettor else False
     """
     if my_position == 6:
         return True  # I am in position to everyone
-    players_between_the_button_to_me = [pos for pos in range(my_position+1, 7)]
-    for player in players_between_the_button_to_me:
+    players_from_me_to_button_going_forward = [pos for pos in range(my_position+1, 7)]
+    for player in players_from_me_to_button_going_forward:
         if player_plaques[player] == 'orange':
-            return False
+            return False  # if last person who bet is between me and button going forward, then I am not in position to them.
+    if not any(player_plaques[player] == 'orange' for player in player_plaques):
+        return False  # If no one bet return False
     return True
 
 
-def my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size, player_plaques, my_position=None):
+def my_SPR_calculator(stack_tracker, has_it_been_three_bet,
+                      pot_size, total_pot_including_bets,
+                      player_plaques, guy_to_right_bet_size,
+                      my_position=None):
     """
     V IMPORTANT TO NOTE:
     If it has NOT been three bet, then calculate my_SPR as my_stack divided by pot.
@@ -130,6 +148,11 @@ def my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size, player_pla
     I think I can default SPR of those who have folded to 0-> just need to remember that I am doing this.
     Because the only reason for this now is to see the max SPR of others in pot to make decisions.
     """
+    # If not one bet, more reliable to use total_pot_including_bets because of others
+    # go all in, the pot_size moves up a bit and there are like 3 numbers;
+    # see bot_run22 the first scenario in the video.
+    pot_size = total_pot_including_bets if not guy_to_right_bet_size else pot_size
+
     SPR_of_table_not_including_me = dict()
     for opp in stack_tracker:
         if opp != my_position:  # don't include my stack in there
@@ -326,11 +349,15 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     player_plaques = get_plaques(my_position)  # dictionary of player position to their color of plaque
     guy_to_right_bet_size = pot_size if check_real_bet(player_plaques, pot_size, total_pot_including_bets) else 0
+    if not guy_to_right_bet_size and not any(player_plaques[player]=='pink' for player in player_plaques):
+        # See bot_run22 17:26; until I figure out why BET not detected, leave this extra check here
+        guy_to_right_bet_size = pot_size if total_pot_including_bets != pot_size else 0
     has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets) else False
     am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques, my_position=my_position)
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
-    my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me = my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size, player_plaques, my_position=my_position)
-    print(f'stack_tracker looks like: {stack_tracker}')
+    my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me = my_SPR_calculator(stack_tracker, has_it_been_three_bet,
+                                                                                         pot_size, total_pot_including_bets,
+                                                                                         player_plaques, guy_to_right_bet_size, my_position=my_position)
     no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position)
 
     AFD = AnalyseFlopDecision(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind)
@@ -342,20 +369,27 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
                                                                             no_players_in_pot, pot_size, total_pot_including_bets,
                                                                             am_i_in_position_to_bettor)
     # Consider check-raise condition
-    check_raise_conditions_met = are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
-                                                                pot_size, my_SPR, my_SPR_before_any_betting, stack_tracker,
-                                                                guy_to_right_bet_size, 'flop', check_raise_hand_condition)
+    check_raise_conditions = are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
+                                   pot_size, my_SPR, my_SPR_before_any_betting, stack_tracker, guy_to_right_bet_size,
+                                   'flop', check_raise_hand_condition)
+
     if action_on_flop == 'FOLD':
         pass
     else:
-        click_fold_call_bet(action_on_flop, my_SPR_before_any_betting, check_raise_conditions_met=check_raise_conditions_met,
-                            expected_street=street_we_are_on, SPR_of_table_not_including_me=SPR_of_table_not_including_me)
+        click_fold_call_bet(action_on_flop, my_SPR_before_any_betting, check_raise_conditions_met=check_raise_conditions,
+                            guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
+                            SPR_of_table_not_including_me=SPR_of_table_not_including_me)
+    print(f'stack_tracker looks like: {stack_tracker}')
     print(f'guy_to_right_bet_size ON FLOP looks like: {guy_to_right_bet_size}')
     print(f'has_it_been_three_bet ON FLOP looks like: {has_it_been_three_bet}')
     print(f'no_players_to_act_ahead_of_me ON FLOP looks like: {no_players_to_act_ahead_of_me}')
     logger.info(f'guy_to_right_bet_size ON FLOP looks like: {guy_to_right_bet_size}')
     logger.info(f'has_it_been_three_bet ON FLOP looks like: {has_it_been_three_bet}')
     logger.info(f'no_players_to_act_ahead_of_me ON FLOP looks like: {no_players_to_act_ahead_of_me}')
+    logger.info(f'player_plaques ON FLOP looks like: {player_plaques}')
+    logger.info(f'SPR_of_table_not_including_me ON FLOP looks like: {SPR_of_table_not_including_me}')
+    # higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
+    logger.info(f'action_on_flop looks like: {action_on_flop}')
     extra_information['my_on_flop_action'] = action_on_flop
     extra_information['i_bet_on_flop'] = True if action_on_flop == 'BET' else False
     extra_information['opp_bet_on_flop'] = True if (guy_to_right_bet_size and action_on_flop == 'CALL') else False
@@ -372,12 +406,17 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
     total_pot_including_bets = PSABM.total_bet_amount_under_pot()
     player_plaques = get_plaques(my_position)  # dictionary of player position to their color of plaque
     guy_to_right_bet_size = pot_size if check_real_bet(player_plaques, pot_size, total_pot_including_bets) else 0
+    if not guy_to_right_bet_size and not any(player_plaques[player]=='pink' for player in player_plaques):
+        # See bot_run22 17:26; until I figure out why BET not detected, leave this extra check here
+        guy_to_right_bet_size = pot_size if total_pot_including_bets != pot_size else 0
     has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets) else False
     am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques, my_position=my_position)
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
-    my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me = my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size, player_plaques, my_position=my_position)
+    my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me = my_SPR_calculator(stack_tracker, has_it_been_three_bet,
+                                                                                         pot_size, total_pot_including_bets,
+                                                                                         player_plaques, guy_to_right_bet_size, my_position=my_position)
     no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position)
     ATD = AnalyseTurnDecision(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind)
     action_on_turn, check_raise_hand_condition = ATD.analyse_action_on_turn(hand_ratings_turn1_summary, hand_ratings_turn2_summary,
@@ -403,7 +442,11 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
     print(f'no_players_to_act_ahead_of_me ON TURN looks like: {no_players_to_act_ahead_of_me}')
     logger.info(f'guy_to_right_bet_size ON TURN looks like: {guy_to_right_bet_size}')
     logger.info(f'has_it_been_three_bet ON TURN looks like: {has_it_been_three_bet}')
+    logger.info(f'player_plaques ON TURN looks like: {player_plaques}')
     logger.info(f'no_players_to_act_ahead_of_me ON TURN looks like: {no_players_to_act_ahead_of_me}')
+    logger.info(f'SPR_of_table_not_including_me ON TURN looks like: {SPR_of_table_not_including_me}')
+    # higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
+    logger.info(f'action_on_turn is: {action_on_turn}')
     extra_information['i_bet_on_turn'] = True if action_on_turn == 'BET' else False
     extra_information['opp_bet_on_turn'] = True if guy_to_right_bet_size else False
     extra_information['checked_on_turn'] = True if not guy_to_right_bet_size and action_on_turn == 'CALL' else False
@@ -420,12 +463,17 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
     total_pot_including_bets = PSABM.total_bet_amount_under_pot()
     player_plaques = get_plaques(my_position)  # dictionary of player position to their color of plaque
     guy_to_right_bet_size = pot_size if check_real_bet(player_plaques, pot_size, total_pot_including_bets) else 0
+    if not guy_to_right_bet_size and not any(player_plaques[player]=='pink' for player in player_plaques):
+        # See bot_run22 17:26; until I figure out why BET not detected, leave this extra check here
+        guy_to_right_bet_size = pot_size if total_pot_including_bets != pot_size else 0
     has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets) else False
     am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques, my_position=my_position)
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
-    my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me = my_SPR_calculator(stack_tracker, has_it_been_three_bet, pot_size, player_plaques, my_position=my_position)
+    my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me = my_SPR_calculator(stack_tracker, has_it_been_three_bet,
+                                                                                         pot_size, total_pot_including_bets,
+                                                                                         player_plaques, guy_to_right_bet_size, my_position=my_position)
     no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position)
 
     ARD = AnalyseRiverDecision(guy_to_right_bet_size, pot_size, num_list, suit_list, river1, river2)
@@ -455,7 +503,11 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
     print(f'no_players_to_act_ahead_of_me ON RIVER looks like: {no_players_to_act_ahead_of_me}')
     logger.info(f'guy_to_right_bet_size ON RIVER looks like: {guy_to_right_bet_size}')
     logger.info(f'has_it_been_three_bet ON RIVER looks like: {has_it_been_three_bet}')
+    logger.info(f'player_plaques ON RIVER looks like: {player_plaques}')
     logger.info(f'no_players_to_act_ahead_of_me ON RIVER looks like: {no_players_to_act_ahead_of_me}')
+    logger.info(f'SPR_of_table_not_including_me ON RIVER looks like: {SPR_of_table_not_including_me}')
+    # higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
+    logger.info(f'action_on_river is: {action_on_river}')
     extra_information['my_on_river_action'] = action_on_river
 
     return action_on_river, extra_information
@@ -679,7 +731,6 @@ def run_new_hand(extra_information={},
 
 
 def generate_print_and_log_static_info():
-
     # generate static information
     my_position = rfot.take_ss_and_determine_position()
     print(f'my_position:{my_position}')
@@ -688,24 +739,27 @@ def generate_print_and_log_static_info():
     suit_list = num_suit_list_generator[1]
     print(f'num_list:{num_list}')
     print(f'suit_list:{suit_list}')
-    big_blind = 0.2
 
     logger.info(f"my_position is: {my_position}")
     logger.info(f"num_list is: {num_list}")
     logger.info(f"suit_list is: {suit_list}")
-    logger.info(f"big_blind is: {big_blind}")
     my_pos_in_current_hand = my_position
 
-    return my_position, num_list, suit_list, big_blind, my_pos_in_current_hand
+    return my_position, num_list, suit_list, my_pos_in_current_hand
 
 
-# if __name__ == '__main__':
 while True:
+    # We only want to ask for big_blind input ONCE
+    try:
+        big_blind = float(big_blind)
+    except:
+        big_blind = float(input("Enter what the big blind is: "))
+
     if check_if_my_cards_are_live():
         print('#################### NOW STARTING A NEW HAND ###############')
         # Start by generating the static information; run all the coordinates scripts
         try:
-            my_position, num_list, suit_list, big_blind, my_pos_in_current_hand = generate_print_and_log_static_info()
+            my_position, num_list, suit_list, my_pos_in_current_hand = generate_print_and_log_static_info()
         except Exception as err:
             print(f'station info generation raised an exception here is the error: {err}')
             logging.error(f'station info generation raised an exception here is the error: {err}')

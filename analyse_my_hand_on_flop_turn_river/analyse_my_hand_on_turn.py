@@ -401,7 +401,7 @@ class AnalyseTurnDecision:
                                       hand_ratings_turn1_summary, hand_ratings_turn2_summary,
                                       hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
                                       my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet, am_i_in_position_to_bettor,
-                                      SPR_of_table_not_including_me):
+                                      higest_SPR_of_other_players_in_pot):
         # two helpers to be used further down below
         straight_completed_on_flop1 = True if AMHOF.is_straight_completed_on_flop1 else False
         straight_completed_on_flop2 = True if AMHOF.is_straight_completed_on_flop2 else False
@@ -434,7 +434,6 @@ class AnalyseTurnDecision:
         # same as above nut straight MADE ON TURN, but with with weaker draw
         if (straight_completed_on_turn_not_flop1 and hand_ratings_turn2_summary.get('weaker_draw')) or \
                 (straight_completed_on_turn_not_flop2 and hand_ratings_turn1_summary.get('weaker_draw')):
-            higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
             if higest_SPR_of_other_players_in_pot <= 2.5 or my_SPR_before_any_betting <= 2.5:
                 return 'BET', True
             if no_players_to_act_ahead_of_me <= 1:
@@ -542,15 +541,22 @@ class AnalyseTurnDecision:
                     if not guy_to_right_bet_size:
                         return 'BET', False
                     else:
-                        if has_it_been_three_bet:
-                            return 'FOLD', False  # not sure about this one but you are highly likely getting rolled, so fold
-                        else:
-                            return 'CALL', False
+                        # Reconsider below has_it_been_three_bet after other scenarios hit
+                        # if has_it_been_three_bet:
+                        #     return 'FOLD', False  # not sure about this one but you are highly likely getting rolled, so fold
+                        return 'CALL', False
                 if not guy_to_right_bet_size:
                     return 'BET', False
                 else:
                     if not has_it_been_three_bet:
                         return 'CALL', False
+
+        # dec_X10_2024 - scenario2_low_spr_turned_nut_straight_one_board
+        if higest_SPR_of_other_players_in_pot <= 1.5 or my_SPR_before_any_betting <= 1.5:
+            # N.B. Any higher SPR I would want something on other turned, as I could be getting rolled
+            # and I have enough to get away from the hand.
+            if AMHOT.turned_nut_straight_turn1 or AMHOT.turned_nut_straight_turn2:
+                return 'BET', False
 
         # Semi-bluff
         # From both_hands_turn... if I made AKQJ10 straight on turn and last to act, checked to me => BET
@@ -833,7 +839,7 @@ class AnalyseTurnDecision:
             return self.turned_nut_straight_on_a_turn(no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, hand_ratings_turn1_summary,
                                                       hand_ratings_turn2_summary, hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
                                                       my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet, am_i_in_position_to_bettor,
-                                                      SPR_of_table_not_including_me)
+                                                      higest_SPR_of_other_players_in_pot)
         # breakpoint()
         ##########################
         # BELOW are all hands where both turns are **NOT** completed, or they would be covered above

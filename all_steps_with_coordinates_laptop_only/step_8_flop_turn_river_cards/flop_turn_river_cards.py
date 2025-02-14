@@ -203,7 +203,7 @@ class TheFlop:
 		flop1_num = [i[:len(i)-1] for i in flop1_num]  # screenshot has additional chars, so only choose the number
 		flop1_num, misdetected_flop = TheFlop.number_corrector(flop1_num)
 		if misdetected_flop:
-			return 'flop1_num_misdetected', 'flop1_num_misdetected', True
+			return 'flop1_num_misdetected', flop1_num, True
 
 		for pos, num in enumerate(flop1_num):
 			if len(num) != 1 and num != '10':
@@ -217,7 +217,7 @@ class TheFlop:
 		flop2_num = [i[:len(i)-1] for i in flop2_num]  # screenshot has additional chars, so only choose the number
 		flop2_num, misdetected_flop = TheFlop.number_corrector(flop2_num)
 		if misdetected_flop:
-			return 'flop2_num_misdetected', 'flop2_num_misdetected', True
+			return 'flop2_num_misdetected', flop2_num, True
 
 		for pos, num in enumerate(flop2_num):
 			if len(num) != 1 and num != '10':
@@ -229,7 +229,7 @@ class TheFlop:
 				# just replace the current file that is saved with that name- too much headache. I'll capture
 				# the misdetects in the video recording
 				# os.rename(f"{sys.path[0]}/photo_dump/flop2_card.png", '/Users/patrickchong/Desktop/PLO6_printer_simpler/misdetected_cards/flop2_card.png')
-				return 'flop2_num_misdetected', 'flop2_num_misdetected', True
+				return 'flop2_num_misdetected', flop2_num, True
 
 		# converting J Q K A to -> 11, 12, 13, 14 ; it also turns all the values into an integer
 		flop1_num, misdetected_num_on_flop1 = TheFlop.convert_j_q_k_a(flop1_num)

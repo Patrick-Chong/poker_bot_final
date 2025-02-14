@@ -59,7 +59,8 @@ def click_fold_call_bet(action, my_SPR_before_any_betting,
     """
     # higest_SPR_of_other_players_in_pot use this and my_SPR_before_betting to make better decisions
     # As opp's SPR could be < 1, not just my SPR.
-    higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
+    if SPR_of_table_not_including_me:
+        higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
 
     if action == 'BET' and check_raise_conditions_met:
         if my_SPR_before_any_betting <= 1.99 or higest_SPR_of_other_players_in_pot <= 1.99:

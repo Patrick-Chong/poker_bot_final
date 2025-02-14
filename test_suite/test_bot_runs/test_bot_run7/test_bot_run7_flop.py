@@ -15,18 +15,15 @@ class TestFlopScenarios:
                      hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
                      extra_information, no_players_to_act_ahead_of_me, my_SPR,
                      my_SPR_before_any_betting, has_it_been_three_bet, player_plaques, SPR_of_table,
-                     no_players_in_pot, total_pot_including_bets):
+                     no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor):
         # I don't think any of the made or draw variables actually are used, so set them to empty dicts
-        my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2 = {}, {}
-        my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2 = {}, {}
         AFD = AnalyseFlopDecision(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind)
-        action_on_flop, check_raise_hand_condition = AFD.analyse_action_on_flop(my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
-                                                                                my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
-                                                                                hand_ratings_board1_summary, hand_ratings_board2_summary,
+        action_on_flop, check_raise_hand_condition = AFD.analyse_action_on_flop(hand_ratings_board1_summary, hand_ratings_board2_summary,
                                                                                 AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                                                                 my_SPR, my_SPR_before_any_betting, extra_information,
                                                                                 has_it_been_three_bet, SPR_of_table, my_position, player_plaques,
-                                                                                no_players_in_pot, pot_size, total_pot_including_bets)
+                                                                                no_players_in_pot, pot_size, total_pot_including_bets,
+                                                                                am_i_in_position_to_bettor)
 
         return action_on_flop, check_raise_hand_condition
 
@@ -144,6 +141,7 @@ class TestScenarios(TestFlopScenarios):
         player_plaques = {1:None, 2: 'grey', 3: 'grey', 4: 'grey', 5:'grey', 6: 'orange'}
         SPR_of_table = {1:32, 2: 0, 3: 0, 4: 0, 5: 0, 6: 27}
         no_players_in_pot = 2
+        am_i_in_position_to_bettor = False
 
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list, flop1, flop2, my_position, extra_information)
 
@@ -151,11 +149,12 @@ class TestScenarios(TestFlopScenarios):
                                                                        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
                                                                        extra_information, no_players_to_act_ahead_of_me, my_SPR,
                                                                        my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
-                                                                       no_players_in_pot, total_pot_including_bets)
+                                                                       no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor)
+        # breakpoint()
         assert action_on_flop == 'CALL'
         assert not check_raise_hand_condition
 
-    # bot_run7 - scenario4_middle_set_straight_made_have_something_ob
+    # bot_run7 - scenario4_middle_set_straight_made_have_something_weak_ob
     # 10:18 -> 11:44
     def test_bot_run_scenario4(self):
         """
@@ -196,6 +195,7 @@ class TestScenarios(TestFlopScenarios):
         player_plaques = {1:'green', 2: 'grey', 3: None, 4: 'orange', 5:'grey', 6: 'grey'}
         SPR_of_table = {1:5, 2: 0, 3: 11, 4: 12, 5: 0, 6: 0}
         no_players_in_pot = 3
+        am_i_in_position_to_bettor = False
 
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list, flop1, flop2, my_position, extra_information)
 
@@ -203,7 +203,7 @@ class TestScenarios(TestFlopScenarios):
                                                                        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
                                                                        extra_information, no_players_to_act_ahead_of_me, my_SPR,
                                                                        my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
-                                                                       no_players_in_pot, total_pot_including_bets)
+                                                                       no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor)
         assert action_on_flop == 'CALL'
         assert not check_raise_hand_condition
 
