@@ -863,7 +863,7 @@ class FillMyHandOnTurn:
         if self.turn1_nums[2] in AKQJ10_nums_turn1:
             AKQJ10_nums_turn1.remove(self.turn1_nums[2])
         if len(AKQJ10_nums_turn1) == 2:
-            two_cards_completing_AKQJ10_straight_turn1 = AKQJ10_nums_turn1
+            two_cards_completing_AKQJ10_straight_turn1 = [AKQJ10_nums_turn1]
         if self.turn2_nums[0] in AKQJ10_nums_turn2:
             AKQJ10_nums_turn2.remove(self.turn2_nums[0])
         if self.turn2_nums[1] in AKQJ10_nums_turn2:
@@ -871,13 +871,13 @@ class FillMyHandOnTurn:
         if self.turn2_nums[2] in AKQJ10_nums_turn2:
             AKQJ10_nums_turn2.remove(self.turn2_nums[2])
         if len(AKQJ10_nums_turn1) == 2:
-            two_cards_completing_AKQJ10_straight_turn2 = AKQJ10_nums_turn2
+            two_cards_completing_AKQJ10_straight_turn2 = [AKQJ10_nums_turn2]
 
         # Nullifying
         if self.did_board_pair_on_turn1 or self.did_flush_completed_on_turn1:
-            two_cards_completing_AKQJ10_straight_turn1 = []
+            two_cards_completing_AKQJ10_straight_turn1 = [[]]
         if self.did_board_pair_on_turn2 or self.did_flush_completed_on_turn2:
-            two_cards_completing_AKQJ10_straight_turn2 = []
+            two_cards_completing_AKQJ10_straight_turn2 = [[]]
 
         return two_cards_completing_AKQJ10_straight_turn1, two_cards_completing_AKQJ10_straight_turn2
 
