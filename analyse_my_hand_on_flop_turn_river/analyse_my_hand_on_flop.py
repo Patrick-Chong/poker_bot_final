@@ -103,6 +103,19 @@ class AnalyseFlopDecision:
                 else:
                     return 'BET', True  # if I am OOP to bettor I prefer a raise than call.
 
+        # bot_run22_scenario4_trips_underpaired_non_shared
+        # Similar to the above but bottom card paired this time
+        # BET from any position if raised lean towards fold, I wanted to continue if other board I have
+        # something strong but don't think I want to unless SPR is low.
+        # Even if someone bet I am on shaky grounds. Final thoughts are that this is a small/medium pot hand.
+        # I don't want to go crazy as I could be dominated.
+        if AMHOF.trips_bcp_not_shared_flop1 or AMHOF.trips_bcp_not_shared_flop2:
+            if not guy_to_right_bet_size:
+                return 'BET', False
+            else:
+                if not has_it_been_three_bet and am_i_in_position_to_bettor:
+                    return 'CALL', False
+
         # Similar to directly below where I have trips with 3 or more overs,
         # but I have something very strong on other flop like set or monster_draw. Get it in.
         if (AMHOF.flopped_trips_tcp_three_more_overcards_flop1 and
@@ -233,7 +246,17 @@ class AnalyseFlopDecision:
                 if guy_to_right_bet_size and not has_it_been_three_bet:
                     if my_SPR_before_any_betting >= 4 and my_SPR <= 3:
                         # my_SPR <= 3 is important; this guarantees a few players called and pot odds is good!
-                        return True, 'CALL', False
+                        return 'CALL', False
+
+        # SEMI-BLUFF, if I have monster draw one board and other board paired, checked to me in IP -> BET
+        # One thing, I wouldn't want to do this if SPR was too low! (I think)
+        # Just bet for now and see what happens, worst thing I have monster draw on OB
+        if (hand_ratings_flop1_summary.get('monster_draw') and AMHOF.is_board_paired_on_flop2) or \
+                (hand_ratings_flop2_summary.get('monster_draw') and AMHOF.is_board_paired_on_flop1):
+            if no_players_to_act_ahead_of_me <= 1:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+            # FOLD to any raises, unless SPR is super low like < 1. Then I'm priced in.
 
         # Check/Folding
         if guy_to_right_bet_size:
@@ -297,10 +320,15 @@ class AnalyseFlopDecision:
                     # this late and fold to any raise.
                     return 'BET', False  # fold to 3-bet
 
-            # if not guy_to_right_bet_size:
-            #     # I think this is fine, my hand is strong enough
-            #     # after some thought, better not play too aggro, much better spots that I can play aggro
-            #     return 'BET', False
+        # SEMI-BLUFF, if I have monster draw one board and other board flush completed, checked to me in IP -> BET
+        # One thing, I wouldn't want to do this if SPR was too low! (I think)
+        # Just bet for now and see what happens, worst thing I have monster draw on OB
+        if (hand_ratings_flop1_summary.get('monster_draw') and AMHOF.is_flush_completed_on_flop2) or \
+                (hand_ratings_flop2_summary.get('monster_draw') and AMHOF.is_flush_completed_on_flop1):
+            if no_players_to_act_ahead_of_me <= 1:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+            # FOLD to any raises, unless SPR is super low like < 1. Then I'm priced in.
 
         # Check/Folding
         if guy_to_right_bet_size:
@@ -531,7 +559,7 @@ class AnalyseFlopDecision:
             if any(hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop1_summary if rated != 'weak_draw') or \
                     any(hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary if rated != 'weak_draw'):
                 return 'BET', False  # no need to check raise, just bet and get it in SPR too shallow
-
+        # breakpoint()
         # absolute nuts
         # N.B. Second argument returned is whether to check-raise
         if hand_ratings_flop1_summary.get('made_hand_wont_change') or hand_ratings_flop2_summary.get('made_hand_wont_change'):
@@ -569,7 +597,7 @@ class AnalyseFlopDecision:
                                                             my_SPR, my_SPR_before_any_betting, has_it_been_three_bet,
                                                             flopped_something_weak_flop1, flopped_something_weak_flop2,
                                                             higest_SPR_of_other_players_in_pot)
-
+        # breakpoint()
         ###############################
         # BELOW are all scenarios where nothing completed on BOTH flops
         ###############################
@@ -717,6 +745,9 @@ class AnalyseFlopDecision:
            (hand_ratings_flop2_summary.get('made_hand_but_pot_dominated') and any([hand_ratings_flop1_summary.get('made_hand_but_pot_dominated'),
                                                                                    hand_ratings_flop1_summary.get('strong_draw')])):
             # breakpoint()
+            # bot_run22 scenario2 top two pair above 10 no flush draw and non-nut straight + nut flush draw ob
+            if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
+                return 'BET', False
             # N.B. Folding to 3-bet in all circumstance (unless SPR is very low?) - this is not a big pot hand.
             if am_i_in_position:
                 if not guy_to_right_bet_size:
@@ -790,6 +821,17 @@ class AnalyseFlopDecision:
                     if not guy_to_right_bet_size and no_players_to_act_ahead_of_me == 0:  # don't change this
                         # semi-bluffing, get ready to fold to any raises.
                         return 'BET', False
+
+        # SEMI-BLUFF
+        # if I have monster draw one board and other board flush completed, checked to me in IP -> BET
+        # One thing, I wouldn't want to do this if SPR was too low! (I think)
+        # Just bet for now and see what happens, worst thing I have monster draw on OB
+        # bot_run22 scenario7.5 monster draw one flop and other flop straight completed check to me
+        if (AMHOF.is_straight_completed_on_flop1 and hand_ratings_flop2_summary.get('monster_draw')) or \
+            (AMHOF.is_straight_completed_on_flop2 and hand_ratings_flop1_summary.get('monster_draw')):
+            if no_players_to_act_ahead_of_me <= 1:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
 
         # check folding, hand not strong enough
         if not guy_to_right_bet_size:
