@@ -341,7 +341,8 @@ class FillMyHandOnRiver:
         straight_completed_on_river1 = True if two_card_completing_straights_river_1 else False
         straight_completed_on_river2 = True if two_card_completing_straights_river_2 else False
 
-        # Any not real combis in two_card_completing_straights_river_1, remove, because I reference two_card_completing_straights_river_1[0] in other functions
+        # Any not real combis in two_card_completing_straights_river_1, remove,
+        # because I reference two_card_completing_straights_river_1[0] in other functions
         final_two_card_completing_straights_river_1 = []
         if two_card_completing_straights_river_1:
             for enum,combi in enumerate(two_card_completing_straights_river_1):
