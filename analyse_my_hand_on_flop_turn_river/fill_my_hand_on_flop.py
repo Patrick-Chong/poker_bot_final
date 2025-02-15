@@ -834,6 +834,11 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_top_two_pair_above_ten_flop1 = self.top_two_pair_above_ten_generator[0]
         self.flopped_top_two_pair_above_ten_flop2 = self.top_two_pair_above_ten_generator[1]
 
+        # two pair with ace or king helper - it is used in two places at least below
+        self.top_two_pair_with_ace_or_king_one_toned_flop_gen = self.top_two_pair_with_ace_or_king_one_toned_flop()
+        self.top_two_pair_with_ace_or_king_one_toned_flop1 = self.top_two_pair_with_ace_or_king_one_toned_flop_gen[0]
+        self.top_two_pair_with_ace_or_king_one_toned_flop2 = self.top_two_pair_with_ace_or_king_one_toned_flop_gen[1]
+
         ################# WHAT DO I HAVE ##################
         # WEAK DRAW
         # 1) any wrap non-rainbow   2) open ended straight draw rainbow and non-rainbow 
@@ -1020,7 +1025,6 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_top_two_pair_above_ten_nothing_complete_flop1 = True if self.flopped_top_two_pair_above_ten_flop1 and self.nothing_completed_flop1 else False
         self.flopped_top_two_pair_above_ten_nothing_complete_flop2 = True if self.flopped_top_two_pair_above_ten_flop2 and self.nothing_completed_flop2 else False
 
-        self.top_two_pair_with_ace_or_king_one_toned_flop_gen = self.top_two_pair_with_ace_or_king_one_toned_flop()
         self.top_two_pair_with_ace_or_king_one_toned_flop1 = self.top_two_pair_with_ace_or_king_one_toned_flop_gen[0]
         self.top_two_pair_with_ace_or_king_one_toned_flop2 = self.top_two_pair_with_ace_or_king_one_toned_flop_gen[1]
 
