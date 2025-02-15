@@ -15,6 +15,7 @@ logger = logging.getLogger('something1')
 def detect_colour_of_my_button(all_plaque_paths):
     colour_of_plaques = []
     for plaque_path in all_plaque_paths:
+        # breakpoint()
         # image_path = f"{sys.path[0]}/photo_dump/all_in.png"
 
         # im = Image.open(image_path)
@@ -51,9 +52,14 @@ def detect_colour_of_my_button(all_plaque_paths):
             colour_of_plaques.append('grey')
         else:
             index_of_max_pixel = allin_call_check_bet.index(max_pixel_count)
-            # do we even need to map no plaque? Let's do it just in case
-            # TO DO: the issue is that no plaque gets detected as orange sometimes.
             index_to_colour = {0: 'pink', 1: 'green', 2: 'blue', 3: 'orange'}
+            # edge case for avatar with green hair, it always detects orange,
+            # so set it to none when the hair is being detected (i.e. no plaque in
+            # from of the player.
+            if pixels_second_always_twice_as_large_as_firs_and_third > 200 and \
+                pixels_first_is_twice_as_big_as_second_and_third > 200:
+                colour_of_plaques.append('no_plaque')
+                continue
             if pixels_all_three_numbers_are_close_to_each_other >= 500:
                 colour_of_plaques.append('no_plaque')
             else:
@@ -70,24 +76,24 @@ def get_plaques(my_position):
     stack_tracker = dict()
     # App coordinates
 
-    # my stack
-    pyautogui.screenshot(f"{sys.path[0]}/photo_dump/plaque1.png", region=(875, 1383, 77, 30))
+    # my plaque
+    plaque1 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/plaque1.png", region=(838, 1193, 77, 26))
     plaque1_path = f"{sys.path[0]}/photo_dump/plaque1.png"
     # guy to my left
-    pyautogui.screenshot(f"{sys.path[0]}/photo_dump/plaque2.png", region=(618, 910, 79, 25))
+    plaque2 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/plaque2.png", region=(618, 910, 78, 24))
     plaque2_path = f"{sys.path[0]}/photo_dump/plaque2.png"
     # guy two to my left
-    pyautogui.screenshot(f"{sys.path[0]}/photo_dump/plaque3.png", region=(665, 528, 77, 21))  # to do
+    plaque3 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/plaque3.png", region=(665, 528, 74, 21))  # to do
     plaque3_path = f"{sys.path[0]}/photo_dump/plaque3.png"
     # guy top of screen
     # two ss for guy top of screen as detection fails only on this seat, sometimes
-    pyautogui.screenshot(f"{sys.path[0]}/photo_dump/plaque4.png", region=(846, 302, 71, 22))
+    plaque4 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/plaque4.png", region=(846, 302, 71, 22))
     plaque4_path = f"{sys.path[0]}/photo_dump/plaque4.png"
     # top of screen + 1
-    pyautogui.screenshot(f"{sys.path[0]}/photo_dump/plaque5.png", region=(1082, 528, 76, 23))
+    plaque5 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/plaque5.png", region=(1082, 528, 76, 23))
     plaque5_path = f"{sys.path[0]}/photo_dump/plaque5.png"
     # top of screen + 2
-    pyautogui.screenshot(f"{sys.path[0]}/photo_dump/plaque6.png", region=(1125, 910, 76, 21))
+    plaque6 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/plaque6.png", region=(1125, 910, 76, 21))
     plaque6_path = f"{sys.path[0]}/photo_dump/plaque6.png"
 
     # plaque1.show()
@@ -104,6 +110,7 @@ def get_plaques(my_position):
     # plaque5_path = f"{sys.path[0]}/photo_dump/bet.png"
     # plaque6_path = f"{sys.path[0]}/photo_dump/fold.png"
     all_plaque_paths = [plaque1_path, plaque2_path, plaque3_path, plaque4_path, plaque5_path, plaque6_path]
+    # all_plaque_paths = [plaque3_path]  # for debugging individual plaques
 
     # this function will return the colour, e.g. orange, green, blue, grey, etc.
     # of each plaque, in the same order that it is passed in
@@ -132,6 +139,6 @@ def get_plaques(my_position):
 
 # Note that when running this script in isolation the below will set every stack that cannot be detected (i.e. an empty seat) it will set it to
 # the value of an existing stack that is in the hand.
-# player_plaques = get_plaques(6)
-# # print(detect_colour_of_my_button(player_plaques))
+# player_plaques = get_plaques(2)
+# print(detect_colour_of_my_button(player_plaques))
 # print(player_plaques)
