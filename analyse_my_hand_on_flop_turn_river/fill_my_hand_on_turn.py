@@ -41,10 +41,10 @@ class FillMyHandOnTurn:
         self.second_nut_flush_nums_turn2 = self.flush_complete_on_turn[7]
 
         # Did straight complete
-        self.any_straight_completed_on_turn_generator = FillMyHandOnTurn.any_straight_completed_on_turn(self.turn1)
+        self.any_straight_completed_on_turn_generator = self.any_straight_completed_on_turn()
         self.did_straight_complete_on_turn1 = self.any_straight_completed_on_turn_generator[0]
         self.two_card_combi_completing_straight_on_turn1 = self.any_straight_completed_on_turn_generator[1]
-        self.any_straight_completed_on_turn_generator = FillMyHandOnTurn.any_straight_completed_on_turn(self.turn2)
+        self.any_straight_completed_on_turn_generator = self.any_straight_completed_on_turn()
         self.did_straight_complete_on_turn2 = self.any_straight_completed_on_turn_generator[0]
         self.two_card_combi_completing_straight_on_turn2 = self.any_straight_completed_on_turn_generator[1]
 
@@ -591,21 +591,27 @@ class FillMyHandOnTurn:
         return two_card_straight_flush_combis_on_turn
 
     def two_card_straight_draw_combis_on_turn(self):
-        """Way to do it is iterate through each nums on turn.
-           And compare it its right nums;
-           1) if gap is 0 (difference of 1 between nums):
-                - check card to its left, and two to its left,
-                    if it is not a flop card, then add that to the two card combi.
-                - check one to its left, and one to the right of the right card we are comparing to, and add same as above.
-                - check one right to right card and two right to right card, and add same as above.
-              if gap is 1:
-                - check left to current card and right card to current card being iterated over; if not flop cards, add to combi
-                - check right card to current card, and right card to right card; if not flop cards, add to combi
-              if gap is 2:
-                - if left card to left card and right card to right card is not in flop, then add the two gapper to the combi,
+        """
+        Simply gather all the two card combis between two numbers if they are close enough together.
+        
+        If straight completed, then we only care if there is a bigger straight. 
+        And that is only possible if you are drawing to a straight with the FIRST TWO cards of the turn. 
+        And if the first two cards are close enough. 
+        Can be complicated, as a higher straight is possible with middle two cards, but let's ignore that, 
+        as you want the nut straight if you are going to draw with a straight out there. 
+        e.g. 
+        10 7 5 3 ; only keep 9 8 straight draw
+        
+        N.B. if the first three cards make a straight, there is no higher straight to draw to.
+        SO empty the list of two card straight draws.
+        If the third card is one away from second card,
+        i.e. 8 7 6 -> no higher straight draw
+             8 7 5 -> 10 9 higher straight draw
+             8 7 4 -> 10 9 and 9 6 higher straight draw
 
-            N.B. Just thinking ahead, there are times where my straight plays even if board is paied, so I'm wondering
-            if I should nullify if board is paired. I think so. Let's play tight.`
+             8 6 5 -> no higher straight draw
+             8 6 4 -> 9 7 higher straight draw
+
 
         (R)!!! A note as reminder and TO DO.
         In this function, simply collect all 2 card combis that make the straight draw.
@@ -616,41 +622,45 @@ class FillMyHandOnTurn:
            """
         two_card_turn1_straight_draw_combis = []
         two_card_turn2_straight_draw_combis = []
-        for pos,num in enumerate(self.turn1_nums):
-            if pos <= 2:  # second last card is in position 2
-                if num - self.turn1_nums[pos+1] == 1:  # 10 9
-                    if num + 2 not in self.turn1_nums and num + 1 not in self.turn1_nums:  # 12 11
-                        two_card_turn1_straight_draw_combis.append([num + 2, num + 1])
-                    if num + 1 not in self.turn1_nums and self.turn1_nums[pos+1] - 1 not in self.turn1_nums:  # 11 8
-                        two_card_turn1_straight_draw_combis.append([num + 1, self.turn1_nums[pos+1] - 1])
-                    if self.turn1_nums[ pos + 1] - 1 not in self.turn1_nums and self.turn1_nums[ pos + 1] - 2 not in self.turn1_nums:  # 8 7
-                        two_card_turn1_straight_draw_combis.append([self.turn1_nums[ pos + 1] - 1, self.turn1_nums[ pos + 1] - 2])
-                elif num - self.turn1_nums[pos+1] == 2:  # 10 8
-                    if num + 1 not in self.turn1_nums and num - 1 not in self.turn1_nums:  # 11 9
-                        two_card_turn1_straight_draw_combis.append([num + 1, num - 1])
-                    if num - 1 not in self.turn1_nums and self.turn1_nums[pos+1] - 1 not in self.turn1_nums:  # 9 8
-                        two_card_turn1_straight_draw_combis.append([num - 1, self.turn1_nums[pos+1] - 1])
-                elif num - self.turn1_nums[pos + 1] == 2:  # 10 7
-                    if num - 1 not in self.turn1_nums and num - 2 not in self.turn1_nums:  # 9 8
-                        two_card_turn1_straight_draw_combis.append([num - 1, num - 2])
+        two_card_turn_straight_draw_combis = []
+        for turn in [self.turn1_nums, self.turn2_nums]:
+            for indx in range(len(turn) - 1):
+                if turn[indx] - turn[indx + 1] == 1:  # 8 7
+                    two_card_turn_straight_draw_combis.append([turn[indx] + 2, turn[indx] + 1])
+                    two_card_turn_straight_draw_combis.append([turn[indx] + 1, turn[indx + 1] - 1])
+                    two_card_turn_straight_draw_combis.append([turn[indx + 1] - 1, turn[indx + 1] - 2])
+                if turn[indx] - turn[indx + 1] == 2:  # 8 6
+                    two_card_turn_straight_draw_combis.append([turn[indx] + 1, turn[indx] - 1])
+                    two_card_turn_straight_draw_combis.append([turn[indx] - 1, turn[indx + 1] - 1])
+                if turn[indx] - turn[indx + 1] == 3:  # 8 5
+                    two_card_turn_straight_draw_combis.append([turn[indx] - 1, turn[indx] - 2])
+            if turn == self.turn1_nums:
+                # See shallow copy as to why we need [:] at the end, otherwise we are assigning three_card_wrap_combis_on_turn1 to three_card_wrap_combis_on_turn
+                # so when we change the latter later on, the former changes too!!!
+                two_card_turn1_straight_draw_combis = two_card_turn_straight_draw_combis[:]
+            else:
+                two_card_turn2_straight_draw_combis = two_card_turn_straight_draw_combis[:]
 
-        for pos,num in enumerate(self.turn2_nums):
-            if pos <= 2:  # second last card is in position 2
-                if num - self.turn2_nums[pos+1] == 1:  # 10 9
-                    if num + 2 not in self.turn2_nums and num + 1 not in self.turn2_nums:  # 12 11
-                        two_card_turn2_straight_draw_combis.append([num + 2, num + 1])
-                    if num + 1 not in self.turn2_nums and self.turn2_nums[pos+1] - 1 not in self.turn2_nums:  # 11 8
-                        two_card_turn2_straight_draw_combis.append([num + 1, self.turn2_nums[pos+1] - 1])
-                    if self.turn2_nums[ pos + 1] - 1 not in self.turn2_nums and self.turn2_nums[ pos + 1] - 2 not in self.turn2_nums:  # 8 7
-                        two_card_turn2_straight_draw_combis.append([self.turn2_nums[ pos + 1] - 1, self.turn2_nums[ pos + 1] - 2])
-                elif num - self.turn2_nums[pos+1] == 2:  # 10 8
-                    if num + 1 not in self.turn2_nums and num - 1 not in self.turn2_nums:  # 11 9
-                        two_card_turn2_straight_draw_combis.append([num + 1, num - 1])
-                    if num - 1 not in self.turn2_nums and self.turn2_nums[pos+1] - 1 not in self.turn2_nums:  # 9 8
-                        two_card_turn2_straight_draw_combis.append([num - 1, self.turn2_nums[pos+1] - 1])
-                elif num - self.turn2_nums[pos + 1] == 2:  # 10 7
-                    if num - 1 not in self.turn2_nums and num - 2 not in self.turn2_nums:  # 9 8
-                        two_card_turn2_straight_draw_combis.append([num - 1, num - 2])
+        # Nullify-ish if straight completed
+        if self.did_straight_complete_on_turn1:
+            if self.turn1_nums[0] - self.turn1_nums[1] == 1 and self.turn1_nums[1] - self.turn1_nums[2] == 2:  # 8 7 5
+                two_card_turn1_straight_draw_combis = [two_card_turn1_straight_draw_combis[0]]
+            elif self.turn1_nums[0] - self.turn1_nums[1] == 1 and self.turn1_nums[1] - self.turn1_nums[2] == 3:  # 8 7 4
+                two_card_turn1_straight_draw_combis = two_card_turn1_straight_draw_combis[:2]
+            elif self.turn1_nums[0] - self.turn1_nums[1] == 2 and self.turn1_nums[1] - self.turn1_nums[2] == 2:  # 8 6 4
+                two_card_turn1_straight_draw_combis = [two_card_turn1_straight_draw_combis[0]]
+            else:
+                two_card_turn1_straight_draw_combis = []
+
+        if self.did_straight_complete_on_turn2:
+            if self.turn2_nums[0] - self.turn2_nums[1] == 1 and self.turn2_nums[1] - self.turn2_nums[2] == 2:  # 8 7 5
+                two_card_turn2_straight_draw_combis = [two_card_turn2_straight_draw_combis[0]]
+            elif self.turn2_nums[0] - self.turn2_nums[1] == 1 and self.turn2_nums[1] - self.turn2_nums[2] == 3:  # 8 7 4
+                two_card_turn2_straight_draw_combis = two_card_turn2_straight_draw_combis[:2]
+            elif self.turn2_nums[0] - self.turn2_nums[1] == 2 and self.turn2_nums[1] - self.turn2_nums[2] == 2:  # 8 6 4
+                two_card_turn2_straight_draw_combis = [two_card_turn2_straight_draw_combis[0]]
+            else:
+                two_card_turn2_straight_draw_combis = []
 
         # Remove any combis where num is > 14 or < 1
         valid_nums_range = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
@@ -778,72 +788,98 @@ class FillMyHandOnTurn:
         return is_flush_completed_turn1, nut_flush_nums_turn1, nut_flush_suit_turn1, is_flush_completed_turn2, \
                nut_flush_nums_turn2, nut_flush_suit_turn2, second_nut_flush_nums_turn1, second_nut_flush_nums_turn2
 
-    @staticmethod
-    def any_straight_completed_on_turn(turn):
+    def any_straight_completed_on_turn(self):
         """
         This function will return:
         1) If there is a made straight on the turn
         2) A list of two card combis that complete the straight
 
-        Check if there's a straight by look at 3 cards at a time, and since it is sorted we need to check 2 lots of 3,
-        as there are only 4 cards.
-        There is a made straight only if the gap between the 3 cards is no more than 4.
-        e.g. 10, 7, 6 or 10, 8, 6 or 10 9 8
+        10 9 6
+        10 9 7
+        10 9 8
+
+        10 8 7
+        10 8 6
+
+        10 7 6
 
         self.turn1 looks like [[13, 'S'], [10, 'C'], [9, 'S'], [8, 'C']]
         """
-        two_card_completing_straights = []
-        turn_numbers = [card[0] for card in turn]
-        num1_r = turn_numbers[0]
-        num2_r = turn_numbers[1]
-        num3_r = turn_numbers[2]
-        num4_r = turn_numbers[3]
-        num5_r = None
-        # adjustment to consider Ace as 1 as well
-        if num1_r == 14:
-            num5_r = 1
-            turn_numbers += [1]
-        num1, num2, num3 = num1_r, num2_r, num3_r
-        for i in range(3):
-            if i == 1:
-                # checking if there is straight btw second, third and fourth card
-                num1, num2, num3 = num2_r, num3_r, num4_r
-            if i == 2 and num5_r:
-                num1, num2, num3 = num3_r, num4_r, num5_r
-            if (num1 - num2) + (num2 - num3) <= 4:
-                # edge case - if 14 is ever part of straight, only one straight combi possible
-                if num1 == 14:
-                    two_card_completing_straights += [[num for num in reversed(range(10, 15)) if num not in turn_numbers]]
-                # 10 7 6 or 10 9 6
-                elif (num1 - num2) == 3 or (num2 - num3) == 3:
-                    two_card_completing_straights += [[num for num in range(num3, num1+1) if num not in turn_numbers]]
-                # 10 8 6
-                elif (num1 - num2) == 2 and (num2 - num3) == 2:
-                    two_card_completing_straights += [[num1-1, num2-1]]
-                # 10 9 7
-                elif (num1 - num2) == 1 and (num2 - num3) == 2:
-                    two_card_completing_straights += [[num1+1, num2-1], [num2-1, num3-1]]
-                # 10 8 7
-                elif (num1 - num2) == 2 and (num2 - num3) == 1:
-                    two_card_completing_straights += [[num1+1, num1-1], [num1-1, num3-1]]
-                # 10 9 8
-                elif (num1 - num2) == 1 and (num2 - num3) == 1:
-                    # edge case if highest card is 14 or 13
-                    if num1 == 14:
-                        two_card_completing_straights += [[num3-1, num3-2]]
-                    elif num1 == 13:
-                        two_card_completing_straights += [[num1+1, num3-1], [num3-1, num3-2]]
-                    else:
-                        two_card_completing_straights += [[num1+2, num1+1], [num1+1, num3-1], [num3-1, num3-2]]
+        did_straight_complete_on_turn1 = False
+        did_straight_complete_on_turn2 = False
+        two_card_straight_completing_combis_turn1 = []
+        two_card_straight_completing_combis_turn2 = []
+        two_card_straight_completing_combis_turn = []
 
-        if two_card_completing_straights:
-            # Next few lines removes duplicates
-            two_card_completing_straights.sort(reverse=True)
-            two_card_completing_straights = list(two_card_completing_straights for two_card_completing_straights, _ in itertools.groupby(two_card_completing_straights))
-            for pos, two_card in enumerate(two_card_completing_straights):
-                two_card_completing_straights[pos] = sorted(two_card, reverse=True)
-            return True, two_card_completing_straights
-        return False, two_card_completing_straights
+        if 14 in self.turn1_nums:
+            self.turn1_nums.append(1)
+        if 14 in self.turn2_nums:
+            self.turn2_nums.append(1)
+
+        # Work out if there is a straight completed on either turns - dw about board paired, I nullify below
+        if (self.turn1_nums[0] - self.turn1_nums[2] <= 4) or (self.turn1_nums[1] - self.turn1_nums[3] <= 4):
+            did_straight_complete_on_turn1 = True
+        if (self.turn2_nums[0] - self.turn2_nums[2] <= 4) or (self.turn2_nums[1] - self.turn2_nums[3] <= 4):
+            did_straight_complete_on_turn2 = True
+
+        # Work out all the 2 card combis that complete the straight
+        for turn_nums in [self.turn1_nums, self.turn2_nums]:
+            for num in range(2):
+                if turn_nums[num] - turn_nums[num+1] == 1 and turn_nums[num+1] - turn_nums[num+2] == 3:  # 10 9 6
+                    two_card_straight_completing_combis_turn.append([turn_nums[num+1]-1, turn_nums[num+1]-2])
+                if turn_nums[num] - turn_nums[num+1] == 1 and turn_nums[num+1] - turn_nums[num+2] == 2:  # 10 9 7
+                    two_card_straight_completing_combis_turn.append([turn_nums[num]+1, turn_nums[num+1]-1])
+                    two_card_straight_completing_combis_turn.append([turn_nums[num+1]-1, turn_nums[num+2]-1])
+                if turn_nums[num] - turn_nums[num+1] == 1 and turn_nums[num+1] - turn_nums[num+2] == 1:  # 10 9 8
+                    two_card_straight_completing_combis_turn.append([turn_nums[num]+2, turn_nums[num]+1])
+                    two_card_straight_completing_combis_turn.append([turn_nums[num]+1, turn_nums[num+2]-1])
+                    two_card_straight_completing_combis_turn.append([turn_nums[num+2]-1, turn_nums[num+2]-2])
+
+                if turn_nums[num] - turn_nums[num+1] == 2 and turn_nums[num+1] - turn_nums[num+2] == 1:  # 10 8 7
+                    two_card_straight_completing_combis_turn.append([turn_nums[num]+1, turn_nums[num]-1])
+                    two_card_straight_completing_combis_turn.append([turn_nums[num]-1, turn_nums[num+2]-1])
+                if turn_nums[num] - turn_nums[num+1] == 1 and turn_nums[num+1] - turn_nums[num+2] == 2:  # 10 8 6
+                    two_card_straight_completing_combis_turn.append([turn_nums[num]-1, turn_nums[num+1]-1])
+
+                if turn_nums[num] - turn_nums[num+1] == 3 and turn_nums[num+1] - turn_nums[num+2] == 1:  # 10 7 6
+                    two_card_straight_completing_combis_turn.append([turn_nums[num+1]-1, turn_nums[num+1]-2])
+
+            if turn_nums == self.turn1_nums:
+                two_card_straight_completing_combis_turn1 = two_card_straight_completing_combis_turn
+            else:
+                two_card_straight_completing_combis_turn2 = two_card_straight_completing_combis_turn
+
+        # I reference two_card_straight_completing_combis_turn1[0] in some places, so remove anything that is higher than 14
+        final_two_card_straight_completing_combis_turn1 = [combi for combi in two_card_straight_completing_combis_turn1 if not any(card > 14 for card in combi)]
+        final_two_card_straight_completing_combis_turn2 = [combi for combi in two_card_straight_completing_combis_turn2 if not any(card > 14 for card in combi)]
+
+        for two_card_straight_completing_combis_turn in [final_two_card_straight_completing_combis_turn1,
+                                                         final_two_card_straight_completing_combis_turn2]:
+            # Next few lines removes duplicates and sorts from nuttiest to less nutty
+            if two_card_straight_completing_combis_turn:
+                two_card_straight_completing_combis_turn.sort(reverse=True)
+                two_card_straight_completing_combis_turn = list(
+                    two_card_straight_completing_combis_turn for two_card_straight_completing_combis_turn, _ in
+                    itertools.groupby(two_card_straight_completing_combis_turn))
+                for pos, two_card in enumerate(two_card_straight_completing_combis_turn):
+                    two_card_straight_completing_combis_turn[pos] = sorted(two_card, reverse=True)
+
+        # Nullification
+        if self.did_board_pair_on_turn1 or self.did_flush_completed_on_turn1:
+            did_straight_complete_on_turn1 = False
+            two_card_straight_completing_combis_turn1 = []
+        if self.did_board_pair_on_turn2 or self.did_flush_completed_on_turn2:
+            did_straight_complete_on_turn2 = False
+            two_card_straight_completing_combis_turn2 = []
+
+        if 14 in self.turn1_nums:
+            self.turn1_nums.remove(1)
+        if 14 in self.turn2_nums:
+            self.turn2_nums.remove(1)
+
+        return (did_straight_complete_on_turn1, two_card_straight_completing_combis_turn1,
+                did_straight_complete_on_turn2, two_card_straight_completing_combis_turn2)
+
 
     def two_cards_completing_AKQJ10_straight_turn(self):
         """Returns all two card combinations that make the nut straight AKQJ10.

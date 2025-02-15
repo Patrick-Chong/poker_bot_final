@@ -470,7 +470,7 @@ class FlopHelper:
                 three_card_wrap_combis_on_flop2 = three_card_wrap_combis_on_flop[:]
                 three_card_wrap_combis_on_flop = []
 
-        # Nullify-ish if straight completed
+        # Nullify SOME draws if straight completed
         if self.is_straight_completed_on_flop1:
             if self.flop1_nums[0] - self.flop1_nums[1] == 1:  # 8 7
                 if self.flop1_nums[1] - self.flop1_nums[2] == 1:  # 6
@@ -549,9 +549,10 @@ class FlopHelper:
                 if flop[indx] - flop[indx+1] == 3:  # 8 5
                     two_card_flop_straight_draw_combis.append([flop[indx] - 1, flop[indx] - 2])
             if flop == self.flop1_nums:
-                # See shallow copy as to why we need [:] at the end, otherwise we are assgning three_card_wrap_combis_on_flop1 to three_card_wrap_combis_on_flop
+                # See shallow copy as to why we need [:] at the end, otherwise we are assigning three_card_wrap_combis_on_flop1 to three_card_wrap_combis_on_flop
                 # so when we change the latter later on, the former changes too!!!
                 two_card_flop1_straight_draw_combis = two_card_flop_straight_draw_combis[:]
+                two_card_flop_straight_draw_combis = []
             else:
                 two_card_flop2_straight_draw_combis = two_card_flop_straight_draw_combis[:]
 
@@ -575,6 +576,17 @@ class FlopHelper:
                     two_card_flop2_straight_draw_combis = two_card_flop2_straight_draw_combis[:2]
             else:
                 two_card_flop2_straight_draw_combis = []
+
+        # Remove any numbers higher than 14;
+        # I'm not sure but I think I reference two_card_flop1_straight_draw_combis[0] in some places
+        final_two_card_flop1_straight_draw_combis = []
+        for combi in two_card_flop1_straight_draw_combis:
+            if all(num <= 14 for num in combi):
+                final_two_card_flop1_straight_draw_combis.append(combi)
+        final_two_card_flop2_straight_draw_combis = []
+        for combi in two_card_flop2_straight_draw_combis:
+            if all(num <= 14 for num in combi):
+                final_two_card_flop2_straight_draw_combis.append(combi)
 
         # Nullify completely if flush completed or board paired
         if self.is_board_paired_on_flop1 or self.is_flush_completed_on_flop1:
