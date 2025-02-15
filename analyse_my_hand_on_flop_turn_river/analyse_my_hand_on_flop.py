@@ -12,7 +12,6 @@ class AnalyseFlopDecision:
     def __init__(self, guy_to_right_bet_size, pot_size,
                  my_position, num_list, suit_list, big_blind):
 
-        self.guy_to_right_bet_size = guy_to_right_bet_size
         self.pot_size = pot_size
         self.my_position = my_position
         self.num_list = num_list
@@ -466,9 +465,11 @@ class AnalyseFlopDecision:
     def made_nuts_one_board_something_strong_ob_play(self, guy_to_right_bet_size, no_players_to_act_ahead_of_me, has_it_been_three_bet,
                                                 my_SPR_before_any_betting,higest_SPR_of_other_players_in_pot):
         if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
+            logger.info(f'betting from inside function something_made_with_weaker_draw_ob_play')
             return 'BET', False
         if no_players_to_act_ahead_of_me <= 1:
             if not guy_to_right_bet_size:
+                logger.info(f'betting from inside function something_made_with_weaker_draw_ob_play')
                 return 'BET', False
             else:
                 if has_it_been_three_bet:
@@ -481,6 +482,7 @@ class AnalyseFlopDecision:
                 if has_it_been_three_bet:
                     # I have nuts on one hand and something strong on other, never folding.
                     # get it in since I am OOP?
+                    logger.info(f'betting from inside function something_made_with_weaker_draw_ob_play')
                     return 'BET', False
 
     def something_made_with_weaker_draw_ob_play(self, guy_to_right_bet_size, no_players_to_act_ahead_of_me, has_it_been_three_bet,
@@ -488,9 +490,11 @@ class AnalyseFlopDecision:
         """I play the same when I have something decent made one board and weaker draw on other,
         so worth having a separate function to avoid lots of duplicated code."""
         if my_SPR_before_any_betting <= 2.5 or higest_SPR_of_other_players_in_pot <= 2.5:
+            logger.info(f'betting from inside function something_made_with_weaker_draw_ob_play')
             return 'BET', False
         if no_players_to_act_ahead_of_me <= 1:
             if not guy_to_right_bet_size:
+                logger.info(f'betting from inside function something_made_with_weaker_draw_ob_play')
                 return 'BET', False
             else:
                 if not has_it_been_three_bet:
@@ -499,6 +503,7 @@ class AnalyseFlopDecision:
                     return 'FOLD', False
         else:
             if not guy_to_right_bet_size:
+                logger.info(f'betting from inside function something_made_with_weaker_draw_ob_play')
                 return 'BET', False  # not sure about this BET but go with it for now
             else:
                 if has_it_been_three_bet:
@@ -558,11 +563,13 @@ class AnalyseFlopDecision:
         if my_SPR_before_any_betting <= 1 or higest_SPR_of_other_players_in_pot <= 1:
             if any(hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop1_summary if rated != 'weak_draw') or \
                     any(hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary if rated != 'weak_draw'):
+                logger.info(f'betting from line 566')
                 return 'BET', False  # no need to check raise, just bet and get it in SPR too shallow
         # breakpoint()
         # absolute nuts
         # N.B. Second argument returned is whether to check-raise
         if hand_ratings_flop1_summary.get('made_hand_wont_change') or hand_ratings_flop2_summary.get('made_hand_wont_change'):
+            logger.info(f'betting from line 572')
             return 'BET', True  # should always check-raise imo, UNLESS action was more than raised on the flop, then just bet.
 
         # Don't change the below order of function for complete boards; the more 'complete' stuff should come first.
@@ -618,15 +625,18 @@ class AnalyseFlopDecision:
         if hand_ratings_flop1_summary.get('made_hand_unlikely_to_change') and any([hand_ratings_flop2_summary.get('made_nuts_but_vulnerable'),
                                                                                    hand_ratings_flop2_summary.get('made_hand_but_pot_dominated'),
                                                                                    hand_ratings_flop2_summary.get('monster_draw')]):
+            logger.info(f'betting from line 628')
             return 'BET', True
         if hand_ratings_flop2_summary.get('made_hand_unlikely_to_change') and any([hand_ratings_flop1_summary.get('made_nuts_but_vulnerable'),
                                                                                    hand_ratings_flop1_summary.get('made_hand_but_pot_dominated'),
                                                                                    hand_ratings_flop1_summary.get('monster_draw')]):
+            logger.info(f'betting from line 633')
             return 'BET', True
         if (hand_ratings_flop1_summary.get('made_hand_unlikely_to_change') and hand_ratings_flop2_summary.get('weak_draw')) or \
                 (hand_ratings_flop2_summary.get('made_hand_unlikely_to_change') and hand_ratings_flop1_summary.get('weak_draw')):
             # if no_players_to_act_ahead_of_me <= 1:
             # I changed it to bet in any position after late_December_2024 'scenario6_nut_straight_closed_and_nut_wrap_plus_flush_draw_ob.mov'
+            logger.info(f'betting from line 639')
             if not guy_to_right_bet_size:
                 return 'BET', False
             else:
@@ -634,6 +644,7 @@ class AnalyseFlopDecision:
 
         # made_nuts_but_vulnerable + made_nuts_but_vulnerable
         if hand_ratings_flop1_summary.get('made_nuts_but_vulnerable') and hand_ratings_flop2_summary.get('made_nuts_but_vulnerable'):
+            logger.info(f'betting from line 647')
             return 'BET', True
 
         # made_nuts_but_vulnerable + something strong
@@ -669,9 +680,11 @@ class AnalyseFlopDecision:
         # monster_draw + monster_draw
         if hand_ratings_flop1_summary.get('monster_draw') and hand_ratings_flop2_summary.get('monster_draw'):
             if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
+                logger.info(f'betting from line 683')
                 return 'BET', False
             if am_i_in_position:
                 if not guy_to_right_bet_size:  # betting here since I need to make the most of position, I can rep more hands if I bet earlier!
+                    logger.info(f'betting from line 687')
                     return 'BET', False
                 else:
                     return 'CALL', False  # even three bets I would call and go with, with two monster draws
@@ -686,6 +699,7 @@ class AnalyseFlopDecision:
                 # Or maybe bet monster/monster - too strong to check, even calling a 3-bet, I have equity for it!
                 # bot_run13 - scenario9_AKQJ10_wrap_both_flops_both_rainbow_flop
                 else:
+                    logger.info(f'betting from line 702')
                     return 'BET', False
 
         # monster_draw + strong_draw / monster_draw + made_hand_but_pot_dominated / strong_draw + strong_draw
@@ -694,6 +708,7 @@ class AnalyseFlopDecision:
                     (hand_ratings_flop1_summary.get('strong_draw') and (hand_ratings_flop2_summary.get('strong_draw'))):
             if am_i_in_position:
                 if not guy_to_right_bet_size:
+                    logger.info(f'betting from line 711')
                     return 'BET', False
                 else:
                     if has_it_been_three_bet:
@@ -722,6 +737,7 @@ class AnalyseFlopDecision:
         if (hand_ratings_flop1_summary.get('monster_draw') and AMHOF.nothing_completed_flop2) or \
                 (hand_ratings_flop2_summary.get('monster_draw') and AMHOF.nothing_completed_flop1):
             if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
+                logger.info(f'betting from line 740')
                 return 'BET', False
             # Don't want to play this aggressively, take free card and set up the turn with two draws,
             # by playing passively it also disguises the strength of your hand when you hit on turn.
@@ -747,11 +763,13 @@ class AnalyseFlopDecision:
             # breakpoint()
             # bot_run22 scenario2 top two pair above 10 no flush draw and non-nut straight + nut flush draw ob
             if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
+                logger.info(f'betting from line 766')
                 return 'BET', False
             # N.B. Folding to 3-bet in all circumstance (unless SPR is very low?) - this is not a big pot hand.
             if am_i_in_position:
                 if not guy_to_right_bet_size:
                     # bot_run12_flop - scenario2_strong_draw_and_weak_draw_in_position_full_ring (bet below)
+                    logger.info(f'betting from line 772')
                     return 'BET', False
                 else:
                     if not has_it_been_three_bet:
@@ -769,6 +787,7 @@ class AnalyseFlopDecision:
         if higest_SPR_of_other_players_in_pot <= 2.5 or my_SPR_before_any_betting <= 2.5:
             if (AMHOF.flopped_nut_flush_draw_flop1 or AMHOF.flopped_second_nut_flush_draw_flop1) and \
                     (AMHOF.flopped_nut_flush_draw_flop2 or AMHOF.flopped_second_nut_flush_draw_flop2):
+                logger.info(f'betting from line 790')
                 return 'BET', True
 
         # SPECIAL CASE - same nut flush draw on both boards; - checked
@@ -776,6 +795,7 @@ class AnalyseFlopDecision:
         if AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_nut_flush_draw_flop2 and \
                 AMHOF.nut_flush_draw_suit_on_flop1 == AMHOF.nut_flush_draw_suit_on_flop2:
             if not guy_to_right_bet_size:
+                logger.info(f'betting from line 798')
                 return 'BET', False
             else:
                 return 'CALL', False
@@ -786,11 +806,13 @@ class AnalyseFlopDecision:
             if AMHOF.flop1_one_toned and AMHOF.flop2_one_toned:
                 if am_i_in_position:
                     if not guy_to_right_bet_size:
+                        logger.info(f'betting from line 809')
                         return True, 'BET', False
                     else:
                         if not has_it_been_three_bet and not danger_zone_spr:
                             return True, 'CALL', False
                 if not guy_to_right_bet_size:
+                    logger.info(f'betting from line 815')
                     return 'BET', False
 
         # bot_run13 - scenario6_top_two_pair_dry_board_with_top_pair_ace_ob_one_toned_straight - checked
@@ -803,6 +825,7 @@ class AnalyseFlopDecision:
                     (AMHOF.flopped_top_two_pair_on_flop2 and 14 in AMHOF.flop2_nums and AMHOF.flopped_any_two_pair_flop1)):
                 if am_i_in_position:
                     if not guy_to_right_bet_size:
+                        logger.info(f'betting from line 828')
                         return 'BET', False
                     # Not worth calling bet I think - my hands are super vulnerable; crushed by sets for example,
                     # This is a one and done type deal. And so being in position is of utmost importance.
@@ -820,6 +843,7 @@ class AnalyseFlopDecision:
                 else:
                     if not guy_to_right_bet_size and no_players_to_act_ahead_of_me == 0:  # don't change this
                         # semi-bluffing, get ready to fold to any raises.
+                        logger.info(f'betting from line 846')
                         return 'BET', False
 
         # SEMI-BLUFF
@@ -831,6 +855,7 @@ class AnalyseFlopDecision:
             (AMHOF.is_straight_completed_on_flop2 and hand_ratings_flop1_summary.get('monster_draw')):
             if no_players_to_act_ahead_of_me <= 1:
                 if not guy_to_right_bet_size:
+                    logger.info(f'betting from line 858')
                     return 'BET', False
 
         # check folding, hand not strong enough

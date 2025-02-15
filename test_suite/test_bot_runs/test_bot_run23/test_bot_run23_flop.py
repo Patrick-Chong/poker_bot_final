@@ -101,3 +101,50 @@ class TestScenarios(TestFlopScenarios):
         breakpoint()
         assert action_on_flop == 'CALL'
         assert not check_raise_hand_condition
+
+    # 0
+    # bot_run24 - scenario3 it is bot_run24 but I want to test something quitckly when my bot raised...
+    def test_bot_run_scenario3(self):
+        """
+        Not sure why in game it is raising this hand, when I put it in here it just calls...
+        """
+        guy_to_right_bet_size = 1.2
+        pot_size = 1.2
+        total_pot_including_bets = 2.4
+        my_position = 6
+        num_list = [12, 11, 9, 4, 3, 2]
+        suit_list = ['S', 'H', 'D', 'S', 'H', 'C']
+        big_blind = 0.6
+
+        flop1, flop2 = [[6, 'C'], [5, 'S'], [3, 'S']], [[14, 'C'], [8, 'S'], [7, 'S']]
+        extra_information = {}
+        no_players_to_act_ahead_of_me = 1
+        my_SPR = 40
+        my_SPR_before_any_betting = 40
+        has_it_been_three_bet = False
+        player_plaques = {1: None, 2: 'blue', 3: 'blue', 4: None, 5: 'orange', 6:None}
+        SPR_of_table = {1: 0, 2: 40, 3: 40, 4: 0, 5: 17, 6: 40}
+        no_players_in_pot = 4
+        am_i_in_position_to_bettor = False
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list,
+                                                                                                        suit_list,
+                                                                                                        flop1,
+                                                                                                        flop2,
+                                                                                                        my_position,
+                                                                                                        extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position,
+                                                                       num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary,
+                                                                       hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information,
+                                                                       no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting,
+                                                                       has_it_been_three_bet, player_plaques,
+                                                                       SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets,
+                                                                       am_i_in_position_to_bettor)
+        breakpoint()
+        assert action_on_flop == 'CALL'
+        assert not check_raise_hand_condition
