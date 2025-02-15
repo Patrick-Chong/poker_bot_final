@@ -34,9 +34,9 @@ class PlayersLeftInPot:
 		(LEFT, UPPER, RIGHT, LOWER).
 		"""
 		fold_tracker = dict()
-		# My position
-		image1 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/img1.png", region=(
-			1000, 1280, 76, 50))
+		# My position - I always set myself to not folded - no harm in doing this
+		# image1 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/img1.png", region=(
+		# 	1000, 1280, 76, 50))
 		image1_path = f"{sys.path[0]}/photo_dump/img1.png"
 		# Guy to my left
 		image2 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/img2.png", region=(
@@ -92,8 +92,13 @@ class PlayersLeftInPot:
 
 				if pointer == 0:
 					pointer = 1
+		# No harm in always setting myself to not folded.
+		# But it created loads of issues with SPR and betting when
+		# I set my_SPR to 0 or even sometimes, so always set it to False.
+		fold_tracker[my_position] = False
 		return fold_tracker
 
 
 # x = PlayersLeftInPot()
-# print(f"fold_tracker is {x.detect_if_cards_in_hand(2)}")
+# print(f"fold_tracker is"
+# 	  f"{x.detect_if_cards_in_hand(5)}")

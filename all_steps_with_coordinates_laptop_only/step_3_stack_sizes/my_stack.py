@@ -87,17 +87,11 @@ def get_stack_sizes(my_position, fold_tracker, pot_size):
 			# But when running real thing - we consider people who have folded and set their stack to 0.
 			print(f'something went wrong converting a stack: {hand} to float, it is positions {key} stack causing the issue')
 			print(f'So I am setting the stack size of position {key} to the same as my own stack size')
-			temp_stack = 0
-			for pos in stack_tracker:
-				curr_stack = stack_tracker.get(pos)
-				if isinstance(curr_stack, float) and curr_stack > 0:
-					temp_stack = stack_tracker[pos]
-					break
-			stack_tracker[key] = temp_stack
+			stack_tracker[key] = stack_tracker[my_position]
 
 	return stack_tracker
 
 
 # Note that when running this script in isolation the below will set every stack that cannot be detected (i.e. an empty seat) it will set it to
 # the value of an existing stack that is in the hand.
-# print(get_stack_sizes(1, {1: False, 2: False, 3: False, 4: False, 5: False, 6: False}, 6))
+# print(get_stack_sizes(3, {1: False, 2: False, 3: False, 4: False, 5: False, 6: False}, 6))
