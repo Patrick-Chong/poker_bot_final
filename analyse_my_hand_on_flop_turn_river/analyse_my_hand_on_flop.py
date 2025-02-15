@@ -564,6 +564,8 @@ class AnalyseFlopDecision:
             if any(hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop1_summary if rated != 'weak_draw') or \
                     any(hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary if rated != 'weak_draw'):
                 logger.info(f'betting from line 566')
+                logger.info(f'my_SPR_before_any_betting inside function looks like {my_SPR_before_any_betting}')
+                logger.info(f'higest_SPR_of_other_players_in_pot inside function looks like {higest_SPR_of_other_players_in_pot}')
                 return 'BET', False  # no need to check raise, just bet and get it in SPR too shallow
         # breakpoint()
         # absolute nuts

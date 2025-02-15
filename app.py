@@ -364,6 +364,8 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
     my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me = my_SPR_calculator(stack_tracker, has_it_been_three_bet,
                                                                                          pot_size, total_pot_including_bets,
                                                                                          player_plaques, guy_to_right_bet_size, my_position=my_position)
+    logger.info(f'my_SPR ON FLOP looks like: {my_SPR}')
+    logger.info(f'my_SPR_before_any_betting ON FLOP looks like: {my_SPR_before_any_betting}')
     no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position)
 
     AFD = AnalyseFlopDecision(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind)
