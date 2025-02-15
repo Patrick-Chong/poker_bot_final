@@ -217,13 +217,19 @@ def are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
         return False
 
     if street_we_are_on == 'flop' and my_SPR_before_any_betting >= 12:
+        print('##### CHECK RAISE CONDITIONS ARE MET ON FLOP######')
+        logger.info('##### CHECK RAISE CONDITIONS ARE MET ON FLOP######')
         return True
 
     if street_we_are_on == 'turn' and 4 < my_SPR_before_any_betting and my_SPR_before_any_betting < 13.5:
+        print('##### CHECK RAISE CONDITIONS ARE MET ON TURN######')
+        logger.info('##### CHECK RAISE CONDITIONS ARE MET ON TURN######')
         return True
 
     # I've made up 2 but can change it. I think it makes sense
     if street_we_are_on == 'river' and my_SPR_before_any_betting >= 2:
+        print('##### CHECK RAISE CONDITIONS ARE MET ON RIVER######')
+        logger.info('##### CHECK RAISE CONDITIONS ARE MET ON RIVER######')
         return True
 
     return False
@@ -262,7 +268,7 @@ def check_real_three_bet(player_plaques, pot_size, total_pot_including_bets):
     I don't detect bets, but this means that the total_pot_size should be at least
     4X the pot_size, PLUS 1X for every caller (green plaque)
     """
-    if sum(colour in ('orange', 'pink') for colour in player_plaques.values()) <= 2:
+    if sum(colour in ('orange', 'pink') for colour in player_plaques.values()) < 2:
         return False
     else:
         number_of_callers = sum(colour == 'green' for colour in player_plaques.values())
@@ -385,10 +391,8 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
         click_fold_call_bet(action_on_flop, my_SPR_before_any_betting, check_raise_conditions_met=check_raise_conditions,
                             guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
                             SPR_of_table_not_including_me=SPR_of_table_not_including_me)
-    print(f'stack_tracker looks like: {stack_tracker}')
-    print(f'guy_to_right_bet_size ON FLOP looks like: {guy_to_right_bet_size}')
-    print(f'has_it_been_three_bet ON FLOP looks like: {has_it_been_three_bet}')
-    print(f'no_players_to_act_ahead_of_me ON FLOP looks like: {no_players_to_act_ahead_of_me}')
+    logger.info(f'pot_size ON FLOP looks like: {pot_size}')
+    logger.info(f'total_pot_including_bets ON FLOP looks like: {total_pot_including_bets}')
     logger.info(f'guy_to_right_bet_size ON FLOP looks like: {guy_to_right_bet_size}')
     logger.info(f'has_it_been_three_bet ON FLOP looks like: {has_it_been_three_bet}')
     logger.info(f'no_players_to_act_ahead_of_me ON FLOP looks like: {no_players_to_act_ahead_of_me}')
@@ -449,9 +453,8 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
                             guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
                             SPR_of_table_not_including_me=SPR_of_table_not_including_me)
     # Running this after to not waste time, but I care if my bot detects a bet/3-bet so log and print it
-    print(f'guy_to_right_bet_size ON TURN looks like: {guy_to_right_bet_size}')
-    print(f'has_it_been_three_bet ON TURN looks like: {has_it_been_three_bet}')
-    print(f'no_players_to_act_ahead_of_me ON TURN looks like: {no_players_to_act_ahead_of_me}')
+    logger.info(f'pot_size ON TURN looks like: {pot_size}')
+    logger.info(f'total_pot_including_bets ON TURN looks like: {total_pot_including_bets}')
     logger.info(f'guy_to_right_bet_size ON TURN looks like: {guy_to_right_bet_size}')
     logger.info(f'has_it_been_three_bet ON TURN looks like: {has_it_been_three_bet}')
     logger.info(f'player_plaques ON TURN looks like: {player_plaques}')
@@ -516,9 +519,8 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
         click_fold_call_bet(action_on_river, my_SPR_before_any_betting, check_raise_conditions_met=check_raise_conditions,
                             guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
                             SPR_of_table_not_including_me=SPR_of_table_not_including_me)
-    print(f'guy_to_right_bet_size ON RIVER looks like: {guy_to_right_bet_size}')
-    print(f'has_it_been_three_bet ON RIVER looks like: {has_it_been_three_bet}')
-    print(f'no_players_to_act_ahead_of_me ON RIVER looks like: {no_players_to_act_ahead_of_me}')
+    logger.info(f'pot_size ON RIVER looks like: {pot_size}')
+    logger.info(f'total_pot_including_bets ON RIVER looks like: {total_pot_including_bets}')
     logger.info(f'guy_to_right_bet_size ON RIVER looks like: {guy_to_right_bet_size}')
     logger.info(f'has_it_been_three_bet ON RIVER looks like: {has_it_been_three_bet}')
     logger.info(f'player_plaques ON RIVER looks like: {player_plaques}')

@@ -98,7 +98,7 @@ def click_fold_call_bet(action, my_SPR_before_any_betting,
     elif action == 'BET':
         pyautogui.moveTo(610, 775)
         pyautogui.write('9')
-        time.sleep(1.3)
+        time.sleep(1.2)
         pyautogui.moveTo(480, 775)  # move to the POT button
         time.sleep(1.2)
         pyautogui.moveTo(610, 775)
@@ -109,7 +109,7 @@ def click_fold_call_bet(action, my_SPR_before_any_betting,
         print(f'the action is {action}; BET, CALL or FOLD was not detected for some reason')
         breakpoint()
 
-# click_fold_call_bet('FOLD', 10)
+# click_fold_call_bet('BET', 10)
 
 # helpers:
 # print(pyautogui.position())
