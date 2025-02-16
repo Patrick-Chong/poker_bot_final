@@ -273,7 +273,7 @@ class AnalyseFlopDecision:
             - flush completed
             - straight completed
         """
-
+        breakpoint()
         # semi-bluff in position
         # I have something decent/strong on other flop
         if AMHOF.is_flush_completed_on_flop1 and any([hand_ratings_flop2_summary.get('made_hand_unlikely_to_change'),
@@ -318,6 +318,9 @@ class AnalyseFlopDecision:
                     # I want to add danger_zone_sor here but I don't think so, just bet if checked to you
                     # this late and fold to any raise.
                     return 'BET', False  # fold to 3-bet
+
+        # See bot_run8 scenario4, I have top set on the made flush board and the flush - though having the flush doesn't matter a huge deal
+        # On other flop top set and nut flush draw.
 
         # SEMI-BLUFF, if I have monster draw one board and other board flush completed, checked to me in IP -> BET
         # One thing, I wouldn't want to do this if SPR was too low! (I think)
