@@ -365,11 +365,6 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
                                                                                          pot_size, total_pot_including_bets,
                                                                                          player_plaques, guy_to_right_bet_size, my_position=my_position)
 
-
-    if (my_SPR_before_any_betting == 0 or my_SPR == 0) and not fold_tracker[my_position]:
-        os.system("echo 'I have not folded but my SPR is 0, check why?'")
-        os.system("say 'I have not folded but my SPR is 0, check why?'")
-
     print(f'stack_tracker ON FLOP looks like: {stack_tracker}')
     logger.info(f'stack_tracker ON FLOP looks like: {stack_tracker}')
     logger.info(f'my_SPR ON FLOP looks like: {my_SPR}')
@@ -389,11 +384,10 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
                                    pot_size, my_SPR, my_SPR_before_any_betting, stack_tracker, guy_to_right_bet_size,
                                    'flop', check_raise_hand_condition)
 
-    # TO BE REMOVED LATER
-    if action_on_flop == 'BET' and guy_to_right_bet_size:
-        os.system("echo 'Raising a BET please look!'")
-        os.system("say 'Raising a BET please look'")
-        breakpoint()
+    # Might be worth leavign the below in just to get my attention- but tell mum
+    os.system("echo 'Raising a BET please look!'")
+    os.system("say 'Raising a BET please look'")
+
 
     if action_on_flop == 'FOLD':
         pass
@@ -449,11 +443,10 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
                                    pot_size, my_SPR, my_SPR_before_any_betting, stack_tracker, guy_to_right_bet_size,
                                    'turn', check_raise_hand_condition)
 
-    # TO BE REMOVED LATER
-    if action_on_turn == 'BET' and guy_to_right_bet_size:
-        os.system("echo 'Raising a BET please look!'")
-        os.system("say 'Raising a BET please look'")
-        breakpoint()
+    # Might be worth leavign the below in just to get my attention- but tell mum
+    os.system("echo 'Raising a BET please look!'")
+    os.system("say 'Raising a BET please look'")
+
 
     if action_on_turn == 'FOLD':
         pass
@@ -512,11 +505,9 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
                                                         has_it_been_three_bet, no_players_in_pot,
                                                         my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me)
 
-    # TO BE REMOVED LATER
-    if action_on_river == 'BET' and guy_to_right_bet_size:
-        os.system("echo 'Raising a BET please look!'")
-        os.system("say 'Raising a BET please look'")
-        breakpoint()
+    # Might be worth leavign the below in just to get my attention- but tell mum
+    os.system("echo 'Raising a BET please look!'")
+    os.system("say 'Raising a BET please look'")
 
     # Add check raise check here
     check_raise_conditions = are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
