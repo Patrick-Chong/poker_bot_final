@@ -21,8 +21,7 @@ class PotSizeAndActionBehindMe:
 		self.my_position = my_position
 		# self.total_bet_amount_under_pot_f = self.total_bet_amount_under_pot()
 
-	@staticmethod
-	def pot_size(big_blind, pre_flop=False):
+	def pot_size(self, big_blind, pre_flop=False):
 		"""
 		This function simply returns the size of the pot; post flop it takes a ss of the pot.
 		Pre_flop it will simply sum the action_so_far dictionary values.
@@ -62,12 +61,10 @@ class PotSizeAndActionBehindMe:
 					logger.info(f'pot size is: {final_pot_size}')
 				return final_pot_size
 			except:
-				print('HITTING A BREAKPOINT!! something went wrong with pot size string to float conversion; check if youre running pre flop there is no pot!')
-				print(f'pot size with error looks like {pot_size}')
-				logger.info(f'pot size with error looks like {pot_size}')
-				print(f'final_pot_size with error looks like {final_pot_size}')
-				logger.info(f'final_pot_size with error looks like {final_pot_size}')
-				breakpoint()
+				total_bet_amount_under_pot = self.total_bet_amount_under_pot()
+				print(f'Issue detecting pot_size so returning total_bet_amount_under_pot, which is {total_bet_amount_under_pot}')
+				logger.info(f'Issue detecting pot_size so returning total_bet_amount_under_pot, which is {total_bet_amount_under_pot}')
+				return total_bet_amount_under_pot
 
 	def total_bet_amount_under_pot(self):
 		"""
