@@ -17,10 +17,7 @@ class TestFlopScenarios:
                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques, SPR_of_table,
                       no_players_in_pot, total_pot_including_bets, river1, river2, fold_tracker,
-                      flop1, flop2, turn1, turn2):
-        # I don't think any of the made or draw variables actually are used, so set them to empty dicts
-        my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2 = {}, {}
-        my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2 = {}, {}
+                      flop1, flop2, turn1, turn2, SPR_of_table_not_including_me):
         # below are not relevant to what I am testing, so 'mock' them out
         AMHOF = FillHandOnFlop(num_list, suit_list, flop1, flop2, my_position, extra_information)
         AMHOT = FillMyHandOnTurn(num_list, suit_list, turn1, turn2)
@@ -31,7 +28,7 @@ class TestFlopScenarios:
                                                                                        hand_ratings_river1, hand_ratings_river2,
                                                                                        hand_ratings_river1_summary, hand_ratings_river2_summary,
                                                                                        has_it_been_three_bet, no_players_in_pot,
-                                                                                       my_SPR, my_SPR_before_any_betting)
+                                                                                       my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me)
 
         return action_on_flop, check_raise_hand_condition
 
@@ -68,6 +65,7 @@ class TestScenarios(TestFlopScenarios):
         player_plaques = {1:'blue', 2: 'blue', 3: 'blue', 4: 'blue', 5:None, 6: None}
         SPR_of_table = {1:4.5, 2: 9, 3: 9, 4: 1.3, 5:10, 6: 9.3}
         no_players_in_pot = 6
+        SPR_of_table_not_including_me = {plyr: SPR_of_table[plyr] for plyr in SPR_of_table if plyr != my_position}
 
         hand_ratings_river1, hand_ratings_river2, hand_ratings_river1_summary, hand_ratings_river2_summary = self.set_up_fill_river_ratings(num_list, suit_list, river1, river2, my_position, extra_information)
 
@@ -76,7 +74,7 @@ class TestScenarios(TestFlopScenarios):
                                                                        extra_information, no_players_to_act_ahead_of_me, my_SPR,
                                                                        my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
                                                                        no_players_in_pot, total_pot_including_bets, river1, river2, fold_tracker,
-                                                                       flop1, flop2, turn1, turn2)
+                                                                       flop1, flop2, turn1, turn2, SPR_of_table_not_including_me)
         assert action_on_flop == 'BET'
         assert check_raise_hand_condition
 
@@ -112,6 +110,7 @@ class TestScenarios(TestFlopScenarios):
         player_plaques = {1: 'orange', 2: 'green', 3: 'grey', 4: 'grey', 5: None, 6: None}
         SPR_of_table = {1: 4.5, 2: 9, 3: 9, 4: 1.3, 5: 10, 6: 9.3}
         no_players_in_pot = 4
+        SPR_of_table_not_including_me = {plyr: SPR_of_table[plyr] for plyr in SPR_of_table if plyr != my_position}
 
         hand_ratings_river1, hand_ratings_river2, hand_ratings_river1_summary, hand_ratings_river2_summary = self.set_up_fill_river_ratings(
             num_list, suit_list, river1, river2, my_position, extra_information)
@@ -128,6 +127,6 @@ class TestScenarios(TestFlopScenarios):
                                                                         SPR_of_table,
                                                                         no_players_in_pot, total_pot_including_bets,
                                                                         river1, river2, fold_tracker,
-                                                                        flop1, flop2, turn1, turn2)
+                                                                        flop1, flop2, turn1, turn2, SPR_of_table_not_including_me)
         assert action_on_river == 'BET'
         assert check_raise_hand_condition

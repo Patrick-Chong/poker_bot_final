@@ -32,12 +32,14 @@ class TestScenarios(TestFlopScenarios):
     # 00:54 -> 1:19
     def test_bot_run_scenario1(self):
         """
-        I have top set of aces on flop1 and other flop1 straight completed with AQ.
+        I have top set of aces on flop1 and on the other flop straight is completed with but I don't havbe it.
+        I do have inside straight draw with flush draw though on that flop.
 
         It was bet 1.5, my stack is 20 and others are too.
         Should call at least, but my bot folds.
 
-        # Say the bet is 10% or less of my stack, I will call.
+        I have enough equity to get it in vs anything. SO do that. I could be dominated by A Q if someone had that with
+        the nut flush draw on the other board.
 
         ****** TO DO: TO CONSIDER LATER: *********
         - I think this play is more effective in this exactly scenario where nuts can change on other flop!
@@ -58,7 +60,7 @@ class TestScenarios(TestFlopScenarios):
         no_players_to_act_ahead_of_me = 1
         my_SPR = 4
         my_SPR_before_any_betting = 12
-        has_it_been_three_bet = False
+        has_it_been_three_bet = True
         player_plaques = {1:'orange', 2: 'green', 3: 'grey', 4: 'grey', 5:'grey', 6: None}
         SPR_of_table = {1:4.5, 2: 9, 3: 9, 4: 1.3, 5:10, 6: 9.3}
         no_players_in_pot = 3
@@ -67,13 +69,15 @@ class TestScenarios(TestFlopScenarios):
 
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list, flop1, flop2, my_position, extra_information)
 
-        action_on_flop, check_raise_hand_condition = self.analyse_flop(hand_ratings_board1_summary, hand_ratings_board2_summary,
-                                                                      AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                                                                      my_SPR, my_SPR_before_any_betting, extra_information, has_it_been_three_bet,
-                                                                      SPR_of_table_not_including_me, my_position, player_plaques, no_players_in_pot,
-                                                                      pot_size, total_pot_including_bets, am_i_in_position_to_bettor)
-        assert action_on_flop == 'CALL'
-        assert not check_raise_hand_condition
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques, SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets, SPR_of_table_not_including_me,
+                                                                       am_i_in_position_to_bettor)
+        # breakpoint()
+        assert action_on_flop == 'BET'
+        assert check_raise_hand_condition
 
     # bot_run8 - scenario2_trips_top_card_paired_fourth_card_on_other_flop
     # 01:25 -> 2:25
@@ -81,12 +85,10 @@ class TestScenarios(TestFlopScenarios):
         """
         It plays correctly, I just want to make sure it is for the right reasons.
 
-        I have trips on one flop top paired, and the 4th card that makes the trips is on the other board!
-        And other board is not completed.
-
-        Added to board_paired_on_flop function().
+        I have top card paired trips non-shared.
+        I want to BET if checked to me, raise any BET. And call 3-bets.
         """
-        guy_to_right_bet_size = 0
+        guy_to_right_bet_size = 2.7
         pot_size = 2.7
         total_pot_including_bets = 2.7
         my_position = 5
@@ -99,7 +101,7 @@ class TestScenarios(TestFlopScenarios):
         no_players_to_act_ahead_of_me = 1
         my_SPR = 8
         my_SPR_before_any_betting = 8
-        has_it_been_three_bet = False
+        has_it_been_three_bet = True
         player_plaques = {1: 'blue', 2: 'blue', 3: 'blue', 4: 'blue', 5: None, 6: None}
         SPR_of_table = {1: 4.5, 2: 9, 3: 9, 4: 1.3, 5: 10, 6: 9.3}
         no_players_in_pot = 6
@@ -119,7 +121,6 @@ class TestScenarios(TestFlopScenarios):
                                                                        my_SPR_before_any_betting, has_it_been_three_bet, player_plaques, SPR_of_table,
                                                                        no_players_in_pot, total_pot_including_bets, SPR_of_table_not_including_me,
                                                                        am_i_in_position_to_bettor)
-
         assert action_on_flop == 'BET'
         assert not check_raise_hand_condition
 
@@ -140,7 +141,7 @@ class TestScenarios(TestFlopScenarios):
         flopped_second_nut_straight_flop1
         flopped_some_straight_flop1
 
-        N.B. With this vulnerableish hand, I want to be somewhat in position.
+        N.B. With this vulnerable-ish hand, I want to be somewhat in position.
         Otherwise if someone has nut straight I could be getting rolled.
         """
         guy_to_right_bet_size = 0
@@ -153,7 +154,7 @@ class TestScenarios(TestFlopScenarios):
 
         flop1, flop2 = [[10, 'H'], [8, 'S'], [7, 'S']], [[14, 'S'], [7, 'H'], [3, 'C']]
         extra_information = {}
-        no_players_to_act_ahead_of_me = 2
+        no_players_to_act_ahead_of_me = 1
         my_SPR = 8
         my_SPR_before_any_betting = 8
         has_it_been_three_bet = False
@@ -221,6 +222,6 @@ class TestScenarios(TestFlopScenarios):
                                                                        my_SPR_before_any_betting, has_it_been_three_bet, player_plaques, SPR_of_table,
                                                                        no_players_in_pot, total_pot_including_bets, SPR_of_table_not_including_me,
                                                                        am_i_in_position_to_bettor)
-        breakpoint()
+        # breakpoint()
         assert action_on_flop == 'BET'
         assert not check_raise_hand_condition

@@ -871,6 +871,12 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_any_set_on_made_straight_flop1 = self.set_on_made_straight_flop_generator[2]
         self.flopped_any_set_on_made_straight_flop2 = self.set_on_made_straight_flop_generator[3]
 
+        self.set_on_made_flush_flop_generator = self.set_on_made_flush_flop()
+        self.flopped_top_set_on_made_flush_flop1 = self.set_on_made_flush_flop_generator[0]
+        self.flopped_any_set_on_made_flush_flop1 = self.set_on_made_flush_flop_generator[1]
+        self.flopped_top_set_on_made_flush_flop2 = self.set_on_made_flush_flop_generator[2]
+        self.flopped_any_set_on_made_flush_flop2 = self.set_on_made_flush_flop_generator[3]
+
         self.flopped_any_flush_inside_straight_flop_gen = self.flopped_any_flush_inside_straight_flop()
         self.flopped_any_flush_with_inside_straight_flop1 = self.flopped_any_flush_inside_straight_flop_gen[0]
         self.flopped_any_flush_with_inside_straight_flop2 = self.flopped_any_flush_inside_straight_flop_gen[1]
@@ -1458,7 +1464,16 @@ class FillHandOnFlop(FlopHelper):
         flopped_top_set_on_made_straight_flop2 = True if self.flopped_what_set_flop2 == 'top' and self.is_straight_completed_on_flop2 else False
         flopped_any_set_on_made_straight_flop1 = True if self.flopped_what_set_flop1 and self.is_straight_completed_on_flop1 else False
         flopped_any_set_on_made_straight_flop2 = True if self.flopped_what_set_flop2 and self.is_straight_completed_on_flop2 else False
-        return flopped_top_set_on_made_straight_flop1, flopped_top_set_on_made_straight_flop2, flopped_any_set_on_made_straight_flop1, flopped_any_set_on_made_straight_flop2
+        return (flopped_top_set_on_made_straight_flop1, flopped_top_set_on_made_straight_flop2,
+                flopped_any_set_on_made_straight_flop1, flopped_any_set_on_made_straight_flop2)
+
+    def set_on_made_flush_flop(self):
+        flopped_top_set_on_made_flush_flop1 = True if self.flopped_what_set_flop1 == 'top' and self.is_flush_completed_on_flop1 else False
+        flopped_top_set_on_made_flush_flop2 = True if self.flopped_what_set_flop2 == 'top' and self.is_flush_completed_on_flop2 else False
+        flopped_any_set_on_made_flush_flop1 = True if self.flopped_what_set_flop1 and self.is_flush_completed_on_flop1 else False
+        flopped_any_set_on_made_flush_flop2 = True if self.flopped_what_set_flop2 and self.is_flush_completed_on_flop2 else False
+        return (flopped_top_set_on_made_flush_flop1, flopped_any_set_on_made_flush_flop1,
+                flopped_top_set_on_made_flush_flop2, flopped_any_set_on_made_flush_flop2)
 
     def flopped_any_flush_inside_straight_flop(self):
         flopped_any_flush_with_inside_straight_flop1 = True if self.flopped_inside_straight_draw_on_flop1 and self.flopped_any_flush_draw_flop1 else False
@@ -1603,10 +1618,10 @@ class FillHandOnFlop(FlopHelper):
         trips_tcp_not_shared_flop2 = False
         if self.high_or_low_paired_board_flop1 == 'high' and self.flopped_trips_flop1 and not self.nut_house_on_flop1:
             # NOT having the nut house, implies I have trips only**
-            if self.flop1_nums[0] in self.flop2_nums:
+            if self.flop1_nums[0] in self.flop1_nums:
                 trips_tcp_not_shared_flop1 = True
         if self.high_or_low_paired_board_flop2 == 'high' and self.flopped_trips_flop2 and not self.nut_house_on_flop2:
-            if self.flop2_nums[0] in self.flop1_nums:
+            if self.flop2_nums[0] in self.flop2_nums:
                 trips_tcp_not_shared_flop2 = True
         return trips_tcp_not_shared_flop1, trips_tcp_not_shared_flop2
 
