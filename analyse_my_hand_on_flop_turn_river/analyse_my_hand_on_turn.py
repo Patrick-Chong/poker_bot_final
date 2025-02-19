@@ -333,7 +333,7 @@ class AnalyseTurnDecision:
                                                    hand_ratings_board1_summary, hand_ratings_board2_summary,
                                                    hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
                                                    my_SPR_before_any_betting, no_players_in_pot, SPR_of_table_not_including_me,
-                                                   higest_SPR_of_other_players_in_pot):
+                                                   higest_SPR_of_other_players_in_pot, am_i_in_position_to_bettor):
 
         # if we are in here, it means I have top_set_nothing_complete on at least one turn
         # if SPR is low, then just get it in regardless of other turn as long as other
@@ -380,7 +380,7 @@ class AnalyseTurnDecision:
         # top set one turn, straight completed on other
         if (AMHOT.turned_top_set_nothing_completed_turn1 and AMHOT.did_straight_complete_on_turn2) or \
             (AMHOT.turned_top_set_nothing_completed_turn2 and AMHOT.did_straight_complete_on_turn1):
-            if no_players_to_act_ahead_of_me == 0:
+            if no_players_to_act_ahead_of_me <= 1:
                 if not self.guy_to_right_bet_size:
                     if my_SPR >= 4:
                         return 'BET', False  # I think fold to a raise because I am getting rolled if I don't have the straight
@@ -393,6 +393,21 @@ class AnalyseTurnDecision:
                         if no_players_to_act_ahead_of_me <= 1:
                             if my_SPR >= 4:
                                 return 'BET', False  # FOLD TO A RAISE
+
+        # bot_run25 scenario1 top_set_noth_completed one turn, other turn straight completed
+        # (but I have some re-draw to higher straight/wrap OR any set OR flush draw is on board with higher straight possible)
+        # TODO: add last scenario of higher straight possible mentioned directly above this.
+        # Crucially SPR is >= 2.5 and someone is betting into us in position. Would I fold if it was less though?
+        # I wouldn't fold so let's ignore SPR for now. - THINK about this one. The idea is that there is enough for opp to
+        # fold on river too.
+        # Actually I think only call if SPR >= 3. You have to have implied odds for river
+        # Because the straight is unlikely to change. In video it is 2-3 so let's say 2 for now.
+        if (AMHOT.turned_top_set_nothing_completed_turn1 and AMHOT.did_straight_complete_on_turn2 and any(AMHOT.turned_some_set_turn2 or AMHOT.is_flush_draw_on_turn2 or AMHOT.turned_nut_straight_draw_turn2)) or (
+                AMHOT.turned_top_set_nothing_completed_turn2 and AMHOT.did_straight_complete_on_turn1 and any(AMHOT.turned_some_set_turn1 or AMHOT.is_flush_draw_on_turn1 or AMHOT.turned_nut_straight_draw_turn1)):
+            if am_i_in_position_to_bettor or no_players_to_act_ahead_of_me == 0:
+                if guy_to_right_bet_size and (SPR_of_table_not_including_me >= 2 and my_SPR_before_any_betting >= 2):
+                    return 'CALL', False
+                # If checked to me check and take free card - I think; could bet tbh
 
         if not guy_to_right_bet_size:
             return 'CALL', False
@@ -569,6 +584,7 @@ class AnalyseTurnDecision:
                     # What I have here is nut straight basically.
                     return 'BET', False
 
+        # breakpoint()
         # SHOULDN't be many cases here, as other board is not complete...
         return 'FOLD', False
 
@@ -834,9 +850,9 @@ class AnalyseTurnDecision:
             return self.turned_top_set_nothing_completed_on_a_turn(no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, hand_ratings_turn1_summary, hand_ratings_turn2_summary,
                                                                    hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
                                                                    my_SPR_before_any_betting, no_players_in_pot, SPR_of_table_not_including_me,
-                                                                   higest_SPR_of_other_players_in_pot)
+                                                                   higest_SPR_of_other_players_in_pot, am_i_in_position_to_bettor)
         # Treat Straight completed on turn separately
-        if hand_ratings_turn1_summary.get('shared_nuts') or hand_ratings_turn2_summary.get('shared_nuts'):
+        if AMHOT.did_straight_complete_on_turn1 or AMHOT.did_straight_complete_on_turn2:
             return self.turned_nut_straight_on_a_turn(no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, hand_ratings_turn1_summary,
                                                       hand_ratings_turn2_summary, hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
                                                       my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet, am_i_in_position_to_bettor,

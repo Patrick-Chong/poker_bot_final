@@ -52,6 +52,9 @@ class FillMyHandOnTurn:
         self.two_cards_completing_AKQJ10_straight_turn1 = self.two_cards_completing_AKQJ10_straight_turn_generator[0]
         self.two_cards_completing_AKQJ10_straight_turn2 = self.two_cards_completing_AKQJ10_straight_turn_generator[1]
 
+        # Is completed straight open or closed
+
+
         # Any flush draws on turn
         self.flush_draw_on_turn_generator = self.any_flush_draw_on_turn()
         self.is_flush_draw_on_turn1 = self.flush_draw_on_turn_generator[0]
@@ -154,7 +157,7 @@ class FillMyHandOnTurn:
 
         # WEAKER DRAW (flush OR straight draw)    - REMINDER: THIS NEEDS TO BE FIRST BECAUSE OTHER FUNCTIONS CALL ON THESE FUNCTIONS
         # 1) any wrap
-        # 2) open-ended straight draw (TO BE ADDED)
+        # 2) open-ended straight draw
         # 3) set with something completed
 
         self.nut_wrap_or_any_wrap_in_my_hand_turn_generator = self.nut_wrap_or_any_wrap_in_my_hand_turn()
@@ -170,6 +173,13 @@ class FillMyHandOnTurn:
         self.turned_some_set_with_something_completed_turn1 = self.turned_set_with_something_completed_gen[1]
         self.turned_top_set_with_something_completed_turn2 = self.turned_set_with_something_completed_gen[2]
         self.turned_some_set_with_something_completed_turn2 = self.turned_set_with_something_completed_gen[3]
+
+        self.turned_straight_draw_gen = self.turned_straight_draw()
+        self.turned_nut_straight_draw_turn1 = self.turned_straight_draw_gen[0]
+        self.turned_some_straight_draw_turn1 = self.turned_straight_draw_gen[1]
+        self.turned_nut_straight_draw_turn2 = self.turned_straight_draw_gen[2]
+        self.turned_some_straight_draw_turn2 = self.turned_straight_draw_gen[3]
+
 
         # STRONGER DRAW (flush & straight draw)
         # 1) nut flush draw any set
@@ -303,6 +313,7 @@ class FillMyHandOnTurn:
         hand_ratings_turn1_made['shared_nuts'] = dict()
         hand_ratings_turn1_made['strong_backup_hand'] = dict()
         hand_ratings_turn1_made['made_hand_but_pot_dominated'] = dict()
+        hand_ratings_turn1_made['current_nuts'] = dict()
         hand_ratings_turn1_draw['stronger_draw'] = dict()
         hand_ratings_turn1_draw['weaker_draw'] = dict()
 
@@ -310,6 +321,7 @@ class FillMyHandOnTurn:
         hand_ratings_turn2_made['shared_nuts'] = dict()
         hand_ratings_turn2_made['strong_backup_hand'] = dict()
         hand_ratings_turn2_made['made_hand_but_pot_dominated'] = dict()
+        hand_ratings_turn2_made['current_nuts'] = dict()
         hand_ratings_turn2_draw['stronger_draw'] = dict()
         hand_ratings_turn2_draw['weaker_draw'] = dict()
 
@@ -365,6 +377,13 @@ class FillMyHandOnTurn:
         hand_ratings_turn2_made['absolute_nuts']['turned_overhouse_turn2'] = self.turned_overhouse_turn2
         hand_ratings_turn2_made['absolute_nuts']['turned_nut_flush_turn2'] = self.turned_nut_flush_turn2
         hand_ratings_turn2_made['absolute_nuts']['turned_straight_flush_on_turn2'] = self.turned_straight_flush_on_turn2
+
+        # CURRENT nuts but can change
+        # flop1
+        hand_ratings_turn1_made['current_nuts']['turned_top_set_nothing_completed_turn1'] = self.turned_top_set_nothing_completed_turn1
+        # flop2
+        hand_ratings_turn2_made['current_nuts']['turned_top_set_nothing_completed_turn2'] = self.turned_top_set_nothing_completed_turn2
+
 
         # SHARED NUTS
         # flop1
@@ -1622,7 +1641,6 @@ class FillMyHandOnTurn:
         turned_some_set_with_something_completed_turn1 = False
         turned_top_set_with_something_completed_turn2 = False
         turned_some_set_with_something_completed_turn2 = False
-
         if self.did_flush_completed_on_turn1 or self.did_straight_complete_on_turn1:
             if self.turned_top_set_turn1:
                 turned_top_set_with_something_completed_turn1 = True
@@ -1633,10 +1651,27 @@ class FillMyHandOnTurn:
                 turned_top_set_with_something_completed_turn2 = True
             if self.turned_some_set_turn2:
                 turned_some_set_with_something_completed_turn2 = True
-
         # Board pair is nullified in set functions
         return (turned_top_set_with_something_completed_turn1, turned_some_set_with_something_completed_turn1,
                 turned_top_set_with_something_completed_turn2, turned_some_set_with_something_completed_turn2)
+
+    def turned_straight_draw(self):
+        turned_nut_straight_draw_turn1 = False
+        turned_nut_straight_draw_turn2 = False
+        turned_some_straight_draw_turn1 = False
+        turned_some_straight_draw_turn2 = False
+        if self.two_card_straight_draw_combis_on_turn1:
+            if all(card in self.num_list for card in self.two_card_straight_draw_combis_on_turn1[0]):
+                turned_nut_straight_draw_turn1 = True
+            if any(all(card in self.num_list for card in wrap) for wrap in self.two_card_straight_draw_combis_on_turn1):
+                turned_some_straight_draw_turn1 = True
+        if self.two_card_straight_draw_combis_on_turn2:
+            if all(card in self.num_list for card in self.two_card_straight_draw_combis_on_turn2[0]):
+                turned_nut_straight_draw_turn2 = True
+            if any(all(card in self.num_list for card in wrap) for wrap in self.two_card_straight_draw_combis_on_turn2):
+                turned_some_straight_draw_turn2 = True
+        return (turned_nut_straight_draw_turn1, turned_some_straight_draw_turn1,
+                turned_nut_straight_draw_turn2, turned_some_straight_draw_turn2)
 
     def turned_nut_flush_draw_any_wrap(self):
         turned_nut_flush_draw_any_wrap_turn1 = True if self.turned_nut_flush_draw_on_turn1 and self.turned_some_wrap_draw_turn1 else False
