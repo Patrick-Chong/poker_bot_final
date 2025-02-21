@@ -789,7 +789,7 @@ while True:
             click_fold_call_bet('FOLD', 10)  # Folding current hand to move to next hand
             os.system("echo 'PLEASE RE-START THE BOT, AN ERROR HAS BEEN HIT, CHECK IF PUZZLE ON SCREEN!!'")
             os.system("say 'PLEASE RE-START THE BOT, AN ERROR HAS BEEN HIT, CHECK IF PUZZLE ON SCREEN!!'")
-            breakpoint()
+            # breakpoint()
 
         if ftr.determine_on_what_street() in ('pre_flop_play', 'on_flop'):  # on_flop in case it is bomb pot
             # Below will keep the bot running even if an Exception is hit
@@ -803,8 +803,9 @@ while True:
                 click_fold_call_bet('FOLD', 10)
 
             except Exception as err:
-                os.system("echo 'PLEASE RE-START THE BOT, AN ERROR HAS BEEN HIT!!'")
-                os.system("say 'PLEASE RE-START THE BOT, AN ERROR HAS BEEN HIT!!'")
+                os.system("echo 'An error has been hit, folding hand and re-starting the bot!!'")
+                os.system("say 'n error has been hit, folding hand and re-starting the bot!!'")
+                click_fold_call_bet('FOLD', 10)
                 logging.exception('Hit an Exception in code, see test2.txt for more details')
                 print(f'Exception in code hit, it looks like: {err}')
         else:
