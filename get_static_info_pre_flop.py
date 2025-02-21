@@ -5,9 +5,10 @@ Because this information doesn't change while we are in the same hand.
 """
 import logging
 logging.getLogger('PIL').setLevel(logging.ERROR)
-from poker_bot_final.all_steps_with_coordinates_laptop_only.step_2_my_hand.generate_num_and_suit_list import generate_num_list_from_my_hand
+from poker_bot_final.get_static_info_pre_flop import MyPositionClass
+import os
 import sys
-from PIL import Image, ImageChops
+from PIL import Image
 import pyautogui
 logging.basicConfig(filename='test2.txt',
                     filemode='a',
@@ -78,8 +79,11 @@ class MyPositionClass:
             if MyPositionClass.determine_white_pixels(pos):
                 button_with = pos
         if not button_with:
-            print('HITTING A BREAKPOINT!! No button found, check screen position')
-            breakpoint()
+            os.system("echo 'Button was not detected please look'")
+            os.system("say 'Button was not detected please look'")
+            raise Exception('Button was not detected, it could be because someone left table - '
+                            'but button should only be misdetected one time in this case the '
+                            'very next hand')
         if button_with == pos1_path:
             return 6
         elif button_with == pos2_path:
