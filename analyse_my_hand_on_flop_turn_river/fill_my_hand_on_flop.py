@@ -1040,8 +1040,8 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_top_two_pair_above_ten_flop1 = self.top_two_pair_above_ten_generator[0]
         self.flopped_top_two_pair_above_ten_flop2 = self.top_two_pair_above_ten_generator[1]
         # Above isn't nullified
-        self.flopped_top_two_pair_above_ten_nothing_complete_flop1 = True if self.flopped_top_two_pair_above_ten_flop1 and self.nothing_completed_flop1 else False
-        self.flopped_top_two_pair_above_ten_nothing_complete_flop2 = True if self.flopped_top_two_pair_above_ten_flop2 and self.nothing_completed_flop2 else False
+        self.flopped_top_two_pair_above_ten_nothing_complete_one_toned_flop1 = True if self.flopped_top_two_pair_above_ten_flop1 and self.flop1_one_toned else False
+        self.flopped_top_two_pair_above_ten_nothing_complete_one_toned_flop2 = True if self.flopped_top_two_pair_above_ten_flop2 and self.flop2_one_toned else False
 
         self.top_two_pair_with_ace_or_king_one_toned_flop1 = self.top_two_pair_with_ace_or_king_one_toned_flop_gen[0]
         self.top_two_pair_with_ace_or_king_one_toned_flop2 = self.top_two_pair_with_ace_or_king_one_toned_flop_gen[1]
@@ -1212,7 +1212,7 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop1_made['made_hand_but_pot_dominated']['flopped_top_two_pair_with_nut_flush_draw_flop1'] = self.flopped_top_two_pair_with_nut_flush_draw_flop1
         hand_ratings_flop1_made['made_hand_but_pot_dominated']['two_pair_ace_king_no_three_bet_pre_flop1'] = self.two_pair_ace_king_no_three_bet_pre_flop1
         hand_ratings_flop1_made['made_hand_but_pot_dominated']['AKQJ10_wrap_top_two_pair_or_two_pair_with_top_pair_flop1'] = self.AKQJ10_wrap_top_two_pair_or_two_pair_with_top_pair_flop1
-        hand_ratings_flop1_made['made_hand_but_pot_dominated']['flopped_top_two_pair_above_ten_nothing_complete_flop1'] = self.flopped_top_two_pair_above_ten_nothing_complete_flop1
+        hand_ratings_flop1_made['made_hand_but_pot_dominated']['flopped_top_two_pair_above_ten_nothing_complete_flop1'] = self.flopped_top_two_pair_above_ten_nothing_complete_one_toned_flop1
         hand_ratings_flop1_made['made_hand_but_pot_dominated']['top_two_pair_with_ace_or_king_one_toned_flop1'] = self.top_two_pair_with_ace_or_king_one_toned_flop1
         hand_ratings_flop1_made['made_hand_but_pot_dominated']['any_set_on_dry_flop1'] = self.any_set_on_dry_flop1
         hand_ratings_flop1_made['made_hand_but_pot_dominated']['any_set_on_one_toned_flop1'] = self.any_set_on_one_toned_flop1
@@ -1223,7 +1223,7 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop2_made['made_hand_but_pot_dominated']['flopped_top_two_pair_with_nut_flush_draw_flop2'] = self.flopped_top_two_pair_with_nut_flush_draw_flop2
         hand_ratings_flop2_made['made_hand_but_pot_dominated']['two_pair_ace_king_no_three_bet_pre_flop2'] = self.two_pair_ace_king_no_three_bet_pre_flop2
         hand_ratings_flop2_made['made_hand_but_pot_dominated']['AKQJ10_wrap_top_two_pair_or_two_pair_with_top_pair_flop2'] = self.AKQJ10_wrap_top_two_pair_or_two_pair_with_top_pair_flop2
-        hand_ratings_flop2_made['made_hand_but_pot_dominated']['flopped_top_two_pair_above_ten_nothing_complete_flop2'] = self.flopped_top_two_pair_above_ten_nothing_complete_flop2
+        hand_ratings_flop2_made['made_hand_but_pot_dominated']['flopped_top_two_pair_above_ten_nothing_complete_one_toned_flop2'] = self.flopped_top_two_pair_above_ten_nothing_complete_one_toned_flop2
         hand_ratings_flop2_made['made_hand_but_pot_dominated']['top_two_pair_with_ace_or_king_one_toned_flop2'] = self.top_two_pair_with_ace_or_king_one_toned_flop2
         hand_ratings_flop2_made['made_hand_but_pot_dominated']['any_set_on_dry_flop2'] = self.any_set_on_dry_flop2
         hand_ratings_flop2_made['made_hand_but_pot_dominated']['any_set_on_one_toned_flop2'] = self.any_set_on_one_toned_flop2
