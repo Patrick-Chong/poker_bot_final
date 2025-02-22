@@ -52,7 +52,8 @@ class MyPositionClass:
         pos1 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos1.png", region=(798, 1251, 32, 32))
         pos1_path = f"{sys.path[0]}/photo_dump/pos1.png"
         # guy one to my left
-        pos2 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos2.png", region=(681, 1109, 32, 32))
+        pos2 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos2.png", region=(
+            681, 1109, 32, 32))
         pos2_path = f"{sys.path[0]}/photo_dump/pos2.png"
         # guy two to my left
         pos3 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos3.png", region=(723, 710, 32, 32))
