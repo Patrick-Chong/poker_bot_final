@@ -857,6 +857,16 @@ class AnalyseTurnDecision:
                                                       hand_ratings_turn2_summary, hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
                                                       my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet, am_i_in_position_to_bettor,
                                                       higest_SPR_of_other_players_in_pot)
+
+        # Special cases
+        # bot_run28_scenario3 inside straight draw nut flush draw turn1, wrap on rainbow turn2 ob
+        if (AMHOT.turned_nut_flush_draw_inside_straight_draw_turn1 and AMHOT.turned_some_wrap_draw_turn2 and AMHOT.turn2_rainbow) or \
+            (AMHOT.turned_nut_flush_draw_inside_straight_draw_turn2 and AMHOT.turned_some_wrap_draw_turn1 and AMHOT.turn1_rainbow):
+            if no_players_to_act_ahead_of_me <= 1:
+                if guy_to_right_bet_size and not has_it_been_three_bet:
+                    if higest_SPR_of_other_players_in_pot >= 3 and my_SPR_before_any_betting >= 3:
+                        return 'Call', False
+
         # breakpoint()
         ##########################
         # BELOW are all hands where both turns are **NOT** completed, or they would be covered above

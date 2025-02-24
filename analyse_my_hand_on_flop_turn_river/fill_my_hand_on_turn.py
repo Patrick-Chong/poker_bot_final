@@ -20,6 +20,8 @@ class FillMyHandOnTurn:
         self.turn2 = turn2
         self.turn1_nums = [card[0] for card in turn1]
         self.turn2_nums = [card[0] for card in turn2]
+        self.turn1_suits = [card[1] for card in turn1]
+        self.turn2_suits = [card[1] for card in turn2]
 
         # Check what is available to hit on the turn
         # Did board pair
@@ -45,8 +47,8 @@ class FillMyHandOnTurn:
         self.did_straight_complete_on_turn1 = self.any_straight_completed_on_turn_generator[0]
         self.two_card_combi_completing_straight_on_turn1 = self.any_straight_completed_on_turn_generator[1]
         self.any_straight_completed_on_turn_generator = self.any_straight_completed_on_turn()
-        self.did_straight_complete_on_turn2 = self.any_straight_completed_on_turn_generator[0]
-        self.two_card_combi_completing_straight_on_turn2 = self.any_straight_completed_on_turn_generator[1]
+        self.did_straight_complete_on_turn2 = self.any_straight_completed_on_turn_generator[2]
+        self.two_card_combi_completing_straight_on_turn2 = self.any_straight_completed_on_turn_generator[3]
 
         self.two_cards_completing_AKQJ10_straight_turn_generator = self.two_cards_completing_AKQJ10_straight_turn()
         self.two_cards_completing_AKQJ10_straight_turn1 = self.two_cards_completing_AKQJ10_straight_turn_generator[0]
@@ -130,6 +132,15 @@ class FillMyHandOnTurn:
         self.turned_nut_flush_draw_on_turn2 = self.turned_flush_draw_on_turn_gen[1]
         self.turned_some_flush_draw_on_turn1 = self.turned_flush_draw_on_turn_gen[2]
         self.turned_some_flush_draw_on_turn2 = self.turned_flush_draw_on_turn_gen[3]
+        
+        # Inside straight draw helper 
+        self.turned_inside_straight_draw_gen = self.turned_inside_straight_draw()
+        self.turned_inside_straight_draw_turn1 = self.turned_inside_straight_draw_gen[0]
+        self.turned_inside_straight_draw_turn2 = self.turned_inside_straight_draw_gen[1]
+
+        # Rainbow turn helper
+        self.turn1_rainbow = True if len(set(self.turn1_suits)) == 4 else False
+        self.turn2_rainbow = True if len(set(self.turn2_suits)) == 4 else False
 
         # top set nothing completed
         self.top_set_no_made_straight_or_flush_turn_gen = self.top_set_no_made_straight_or_flush_turn()
@@ -179,6 +190,10 @@ class FillMyHandOnTurn:
         self.turned_some_straight_draw_turn1 = self.turned_straight_draw_gen[1]
         self.turned_nut_straight_draw_turn2 = self.turned_straight_draw_gen[2]
         self.turned_some_straight_draw_turn2 = self.turned_straight_draw_gen[3]
+        
+        self.turned_nut_flush_draw_inside_straight_draw_gen = self.turned_nut_flush_draw_inside_straight_draw()
+        self.turned_nut_flush_draw_inside_straight_draw_turn1 = self.turned_nut_flush_draw_inside_straight_draw_gen[0]
+        self.turned_nut_flush_draw_inside_straight_draw_turn2 = self.turned_nut_flush_draw_inside_straight_draw_gen[1]
 
 
         # STRONGER DRAW (flush & straight draw)
@@ -358,6 +373,7 @@ class FillMyHandOnTurn:
         hand_ratings_turn1_draw['weaker_draw']['turned_top_set_with_something_completed_turn1'] = self.turned_top_set_with_something_completed_turn1
         hand_ratings_turn1_draw['weaker_draw']['turned_some_set_with_something_completed_turn1'] = self.turned_some_set_with_something_completed_turn1
         hand_ratings_turn1_draw['weaker_draw']['turned_some_straight_and_flush_draw_turn1'] = self.turned_some_straight_and_flush_draw_turn1
+        hand_ratings_turn1_draw['weaker_draw']['turned_nut_flush_draw_inside_straight_draw_turn1'] = self.turned_nut_flush_draw_inside_straight_draw_turn1
 
         # flop2
         hand_ratings_turn2_draw['weaker_draw']['turned_nut_wrap_draw_turn2'] = self.turned_nut_wrap_draw_turn2
@@ -365,6 +381,7 @@ class FillMyHandOnTurn:
         hand_ratings_turn2_draw['weaker_draw']['turned_top_set_with_something_completed_turn2'] = self.turned_top_set_with_something_completed_turn2
         hand_ratings_turn2_draw['weaker_draw']['turned_some_set_with_something_completed_turn2'] = self.turned_some_set_with_something_completed_turn2
         hand_ratings_turn2_draw['weaker_draw']['turned_some_straight_and_flush_draw_turn2'] = self.turned_some_straight_and_flush_draw_turn2
+        hand_ratings_turn2_draw['weaker_draw']['turned_nut_flush_draw_inside_straight_draw_turn2'] = self.turned_nut_flush_draw_inside_straight_draw_turn2
 
         # ABSOLUTE NUTS
         # flop1
@@ -872,17 +889,17 @@ class FillMyHandOnTurn:
         final_two_card_straight_completing_combis_turn1 = [combi for combi in two_card_straight_completing_combis_turn1 if not any(card > 14 for card in combi)]
         final_two_card_straight_completing_combis_turn2 = [combi for combi in two_card_straight_completing_combis_turn2 if not any(card > 14 for card in combi)]
 
-        for two_card_straight_completing_combis_turn in [final_two_card_straight_completing_combis_turn1,
-                                                         final_two_card_straight_completing_combis_turn2]:
-            # Next few lines removes duplicates and sorts from nuttiest to less nutty
-            if two_card_straight_completing_combis_turn:
-                two_card_straight_completing_combis_turn.sort(reverse=True)
-                two_card_straight_completing_combis_turn = list(
-                    two_card_straight_completing_combis_turn for two_card_straight_completing_combis_turn, _ in
-                    itertools.groupby(two_card_straight_completing_combis_turn))
-                for pos, two_card in enumerate(two_card_straight_completing_combis_turn):
-                    two_card_straight_completing_combis_turn[pos] = sorted(two_card, reverse=True)
-
+        # Remove dupes
+        two_card_straight_completing_combis_turn1 = []
+        two_card_straight_completing_combis_turn2 = []
+        for combi in final_two_card_straight_completing_combis_turn1:
+            if combi not in two_card_straight_completing_combis_turn1:
+                two_card_straight_completing_combis_turn1.append(combi)
+        for combi in final_two_card_straight_completing_combis_turn2:
+            if combi not in two_card_straight_completing_combis_turn2:
+                two_card_straight_completing_combis_turn2.append(combi)
+        two_card_straight_completing_combis_turn1 = sorted(two_card_straight_completing_combis_turn1, reverse=True)
+        two_card_straight_completing_combis_turn2 = sorted(two_card_straight_completing_combis_turn2, reverse=True)
         # Nullification
         if self.did_board_pair_on_turn1 or self.did_flush_completed_on_turn1:
             did_straight_complete_on_turn1 = False
@@ -1410,10 +1427,11 @@ class FillMyHandOnTurn:
                     turned_nut_straight_turn2 = True
                 else:
                     if len(self.two_card_combi_completing_straight_on_turn2) >= 2:
+                        breakpoint()
                         for two_card_combi in self.two_card_combi_completing_straight_on_turn2[1:]:
                             if all(card in self.num_list for card in two_card_combi):
                                 turned_some_straight_turn2 = True
-
+        # breakpoint()
         # NULLIFICATION: if board paired or flush completed , if so rate made straight as 0
         if self.did_board_pair_on_turn1 or self.did_flush_completed_on_turn1:
             turned_nut_straight_turn1, turned_some_straight_turn1 = False, False
@@ -1627,6 +1645,84 @@ class FillMyHandOnTurn:
 
         return turned_nut_flush_draw_on_turn1, turned_nut_flush_draw_on_turn2, turned_some_flush_draw_on_turn1, turned_some_flush_draw_on_turn2
 
+    def turned_inside_straight_draw(self):
+        """
+        Below code was copied from fill_my_hand_flop...
+
+        N.B. since inside straight draw is already very weak on turn, only consider the nuted oned. 
+        i.e. I'll only consider the first three card of the turn.
+
+        UNLESS, the second and third card are let's say 4 gaps away.
+        so e.g. if third card is 4, and second card is 8 or higher, than can consider last three cards on the turn!
+        """
+        if 14 in self.num_list:
+            self.num_list.append(1)
+
+        turn1_inside_straight_draw = False
+        turn2_inside_straight_draw = False
+
+        turn1_nums_combi = [self.turn1_nums[:3], self.turn1_nums[1:4]]
+        turn2_nums_combi = [self.turn2_nums[:3], self.turn2_nums[1:4]]
+        # See comment above, if third and second card are at least 4 spaces away from each other then consider last three cards of turn
+        if self.turn1_nums[1] - self.turn1_nums[2] < 4:
+            del turn1_nums_combi[1]
+        if self.turn2_nums[1] - self.turn2_nums[2] < 4:
+            del turn2_nums_combi[1]
+
+        turns_combi = [turn1_nums_combi, turn2_nums_combi]
+        for pos,turn_combi in enumerate(turns_combi):
+            for turn_nums in turn_combi:
+                if turn_nums[0] - turn_nums[1] == 1:  # 10 9
+                    if turn_nums[0] + 3 in self.num_list and turn_nums[0] + 2 in self.num_list:
+                        turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
+                        turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
+                if turn_nums[1] - turn_nums[2] == 1 and turn_nums[0] - turn_nums[1] >= 4:
+                    if turn_nums[1] + 3 in self.num_list and turn_nums[1] + 2 in self.num_list:
+                        turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
+                        turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
+                    if turn_nums[1] - 1 in self.num_list and turn_nums[2] - 2 in self.num_list:  # 8 7 and, 6 would make inside straight
+                        turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
+                        turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
+                if turn_nums[0] - turn_nums[1] == 2:  # 10 8 ; I have 12 9 or 9 6
+                    if turn_nums[0] + 2 in self.num_list and turn_nums[1] + 1 in self.num_list:
+                        turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
+                        turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
+                    if turn_nums[0] - 1 in self.num_list and turn_nums[1] - 2 in self.num_list:
+                        turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
+                        turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
+                if turn_nums[1] - turn_nums[2] == 2 and turn_nums[0] - turn_nums[1] >= 4:
+                    if turn_nums[1] + 2 in self.num_list and turn_nums[2] + 1 in self.num_list:
+                        turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
+                        turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
+                    if turn_nums[1] - 1 in self.num_list and turn_nums[2] - 2 in self.num_list:
+                        turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
+                        turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
+                if turn_nums[0] - turn_nums[1] == 3:  # 10 7 ; I have 11 9, 11 8 (could add 9 6, but don't want to be dominated)
+                    if turn_nums[0] + 1 in self.num_list and turn_nums[0]-1 in self.num_list:
+                        turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
+                        turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
+                    if turn_nums[0] + 1 in self.num_list and turn_nums[0]-2 in self.num_list:
+                        turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
+                        turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
+                if turn_nums[1] - turn_nums[2] == 3 and turn_nums[0] - turn_nums[1] >= 4:
+                    if turn_nums[1] + 2 in self.num_list and turn_nums[1]-1 in self.num_list:
+                        turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
+                        turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
+                    if turn_nums[1] + 1 in self.num_list and turn_nums[2] + 1 in self.num_list:
+                        turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
+                        turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
+
+        # Nullification board paired or flush complete
+        if self.did_board_pair_on_turn1 or self.did_flush_completed_on_turn1:
+            turn1_inside_straight_draw = False
+        if self.did_board_pair_on_turn2 or self.did_flush_completed_on_turn2:
+            turn2_inside_straight_draw = False
+
+        if 1 in self.num_list:
+            self.num_list.remove(1)
+        
+        return turn1_inside_straight_draw, turn2_inside_straight_draw
+
     def is_straight_flush_on_turn(self):
         straight_flush_turn1 = False
         straight_flush_turn2 = False
@@ -1672,6 +1768,11 @@ class FillMyHandOnTurn:
                 turned_some_straight_draw_turn2 = True
         return (turned_nut_straight_draw_turn1, turned_some_straight_draw_turn1,
                 turned_nut_straight_draw_turn2, turned_some_straight_draw_turn2)
+    
+    def turned_nut_flush_draw_inside_straight_draw(self):
+        turned_nut_flush_draw_inside_straight_draw_turn1 = True if self.turned_nut_flush_draw_on_turn1 and self.turned_inside_straight_draw_turn1 else False
+        turned_nut_flush_draw_inside_straight_draw_turn2 = True if self.turned_nut_flush_draw_on_turn2 and self.turned_inside_straight_draw_turn2 else False
+        return turned_nut_flush_draw_inside_straight_draw_turn1, turned_nut_flush_draw_inside_straight_draw_turn2
 
     def turned_nut_flush_draw_any_wrap(self):
         turned_nut_flush_draw_any_wrap_turn1 = True if self.turned_nut_flush_draw_on_turn1 and self.turned_some_wrap_draw_turn1 else False

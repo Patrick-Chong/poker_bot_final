@@ -2272,55 +2272,58 @@ class FillHandOnFlop(FlopHelper):
         flop1_and_flop2 = [self.flop1_nums, self.flop2_nums]
 
         for flop_nums in flop1_and_flop2:
-            if flop_nums[0] - flop_nums[1] == 1:  # 10 9
-                if flop_nums[0] + 1 in self.num_list and flop_nums[0] + 2 in self.num_list:
+            if flop_nums[0] - flop_nums[1] == 1:  # 10 9, and I have 13 12, 8 7 ; for the latter I am hoping for 6 to hit nut-straight
+                if flop_nums[0] + 3 in self.num_list and flop_nums[0] + 2 in self.num_list:
                     flop1_inside_straight_draw = True if flop_nums == self.flop1_nums else flop1_inside_straight_draw
                     flop2_inside_straight_draw = True if flop_nums == self.flop2_nums else flop2_inside_straight_draw
-            if flop_nums[1] - flop_nums[2] == 1:
-                if flop_nums[1] + 1 in self.num_list and flop_nums[1] + 2 in self.num_list:
+                if flop_nums[1] - 1 in self.num_list and flop_nums[1] - 2 in self.num_list:
                     flop1_inside_straight_draw = True if flop_nums == self.flop1_nums else flop1_inside_straight_draw
                     flop2_inside_straight_draw = True if flop_nums == self.flop2_nums else flop2_inside_straight_draw
-                if flop_nums[1] - 1 in self.num_list and flop_nums[2] - 2 in self.num_list:
+            if flop_nums[1] - flop_nums[2] == 1 and flop_nums[0] - flop_nums[1] >= 4:
+                if flop_nums[1] + 3 in self.num_list and flop_nums[1] + 2 in self.num_list:
                     flop1_inside_straight_draw = True if flop_nums == self.flop1_nums else flop1_inside_straight_draw
                     flop2_inside_straight_draw = True if flop_nums == self.flop2_nums else flop2_inside_straight_draw
-            if flop_nums[0] - flop_nums[1] == 2:  # 10 8 ; I have 12 9 or 9 6 or 9 7
+                if flop_nums[2] - 1 in self.num_list and flop_nums[2] - 2 in self.num_list:
+                    flop1_inside_straight_draw = True if flop_nums == self.flop1_nums else flop1_inside_straight_draw
+                    flop2_inside_straight_draw = True if flop_nums == self.flop2_nums else flop2_inside_straight_draw
+            if flop_nums[0] - flop_nums[1] == 2:  # 10 8 ; I have 12 9 or 9 6
                 if flop_nums[0] + 2 in self.num_list and flop_nums[1] + 1 in self.num_list:
                     flop1_inside_straight_draw = True if flop_nums == self.flop1_nums else flop1_inside_straight_draw
                     flop2_inside_straight_draw = True if flop_nums == self.flop2_nums else flop2_inside_straight_draw
                 if flop_nums[0] - 1 in self.num_list and flop_nums[1] - 2 in self.num_list:
                     flop1_inside_straight_draw = True if flop_nums == self.flop1_nums else flop1_inside_straight_draw
                     flop2_inside_straight_draw = True if flop_nums == self.flop2_nums else flop2_inside_straight_draw
-            if flop_nums[1] - flop_nums[2] == 2:
+            if flop_nums[1] - flop_nums[2] == 2 and flop_nums[0] - flop_nums[1] >= 4:
                 if flop_nums[1] + 2 in self.num_list and flop_nums[2] + 1 in self.num_list:
                     flop1_inside_straight_draw = True if flop_nums == self.flop1_nums else flop1_inside_straight_draw
                     flop2_inside_straight_draw = True if flop_nums == self.flop2_nums else flop2_inside_straight_draw
                 if flop_nums[1] - 1 in self.num_list and flop_nums[2] - 2 in self.num_list:
                     flop1_inside_straight_draw = True if flop_nums == self.flop1_nums else flop1_inside_straight_draw
                     flop2_inside_straight_draw = True if flop_nums == self.flop2_nums else flop2_inside_straight_draw
-            if flop_nums[0] - flop_nums[1] == 3:
-                if flop_nums[0] + 2 in self.num_list and flop_nums[0]-1 in self.num_list:
+            if flop_nums[0] - flop_nums[1] == 3:  # 10 7, and I have 11 9 or 11 8 or 9 6 or 8 6
+                if flop_nums[0] + 1 in self.num_list and flop_nums[0]-1 in self.num_list:
                     flop1_inside_straight_draw = True if flop_nums == self.flop1_nums else flop1_inside_straight_draw
                     flop2_inside_straight_draw = True if flop_nums == self.flop2_nums else flop2_inside_straight_draw
-                if flop_nums[0] + 1 in self.num_list and flop_nums[1] + 1 in self.num_list:
-                    flop1_inside_straight_draw = True if flop_nums == self.flop1_nums else flop1_inside_straight_draw
-                    flop2_inside_straight_draw = True if flop_nums == self.flop2_nums else flop2_inside_straight_draw
-                if flop_nums[0] - 1 in self.num_list and flop_nums[1] - 2 in self.num_list:
+                if flop_nums[0] + 1 in self.num_list and flop_nums[0]-2 in self.num_list:
                     flop1_inside_straight_draw = True if flop_nums == self.flop1_nums else flop1_inside_straight_draw
                     flop2_inside_straight_draw = True if flop_nums == self.flop2_nums else flop2_inside_straight_draw
                 if flop_nums[0] - 1 in self.num_list and flop_nums[1] - 1 in self.num_list:
                     flop1_inside_straight_draw = True if flop_nums == self.flop1_nums else flop1_inside_straight_draw
                     flop2_inside_straight_draw = True if flop_nums == self.flop2_nums else flop2_inside_straight_draw
-            if flop_nums[1] - flop_nums[2] == 3:
-                if flop_nums[1] + 2 in self.num_list and flop_nums[1]-1 in self.num_list:
+                if flop_nums[0] - 2 in self.num_list and flop_nums[1] - 1 in self.num_list:
                     flop1_inside_straight_draw = True if flop_nums == self.flop1_nums else flop1_inside_straight_draw
                     flop2_inside_straight_draw = True if flop_nums == self.flop2_nums else flop2_inside_straight_draw
-                if flop_nums[1] + 1 in self.num_list and flop_nums[2] + 1 in self.num_list:
+            if flop_nums[1] - flop_nums[2] == 3 and flop_nums[0] - flop_nums[1] >= 4:
+                if flop_nums[1] + 1 in self.num_list and flop_nums[1]-1 in self.num_list:
                     flop1_inside_straight_draw = True if flop_nums == self.flop1_nums else flop1_inside_straight_draw
                     flop2_inside_straight_draw = True if flop_nums == self.flop2_nums else flop2_inside_straight_draw
-                if flop_nums[1] - 1 in self.num_list and flop_nums[2] - 2 in self.num_list:
+                if flop_nums[1] + 1 in self.num_list and flop_nums[1]-2 in self.num_list:
                     flop1_inside_straight_draw = True if flop_nums == self.flop1_nums else flop1_inside_straight_draw
                     flop2_inside_straight_draw = True if flop_nums == self.flop2_nums else flop2_inside_straight_draw
                 if flop_nums[1] - 1 in self.num_list and flop_nums[2] - 1 in self.num_list:
+                    flop1_inside_straight_draw = True if flop_nums == self.flop1_nums else flop1_inside_straight_draw
+                    flop2_inside_straight_draw = True if flop_nums == self.flop2_nums else flop2_inside_straight_draw
+                if flop_nums[1] - 2 in self.num_list and flop_nums[2] - 1 in self.num_list:
                     flop1_inside_straight_draw = True if flop_nums == self.flop1_nums else flop1_inside_straight_draw
                     flop2_inside_straight_draw = True if flop_nums == self.flop2_nums else flop2_inside_straight_draw
 
