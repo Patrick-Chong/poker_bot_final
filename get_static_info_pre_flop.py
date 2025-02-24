@@ -5,7 +5,6 @@ Because this information doesn't change while we are in the same hand.
 """
 import logging
 logging.getLogger('PIL').setLevel(logging.ERROR)
-from poker_bot_final.get_static_info_pre_flop import MyPositionClass
 import os
 import sys
 from PIL import Image
