@@ -549,10 +549,10 @@ class AnalyseTurnDecision:
 
         # I WAS AGGRESSOR ON FLOP OR NO AGGRESSOR
         if extra_information.get('i_bet_on_flop') or extra_information.get('checked_on_flop'):
-            # See test_bot_run2_turn.py / test_bot_run_scenario1
-            # I have nut straight one board and other board flush completed on flop and I have some flush
-            if (hand_ratings_turn1_summary.get('shared_nuts') and AMHOF.flopped_any_flush_flop2) or \
-                    (hand_ratings_turn2_summary.get('shared_nuts') and AMHOF.flopped_any_flush_flop1):
+            # See test_bot_run2_turn.py / test_bot_run_scenario1: nut straight one board and other board flush completed on flop and I have some flush
+            # bot_run28_scenario4 turned nut straight one turn and weak nut straight small pair other board nothing complete IP
+            if (hand_ratings_turn1_summary.get('shared_nuts') and (AMHOF.flopped_any_flush_flop2 or AMHOT.nothing_completed_turn2)) or \
+                    (hand_ratings_turn2_summary.get('shared_nuts') and (AMHOF.flopped_any_flush_flop1 or AMHOT.nothing_completed_turn1)):
                 if no_players_to_act_ahead_of_me <= 1:
                     if not guy_to_right_bet_size:
                         return 'BET', False
@@ -586,6 +586,8 @@ class AnalyseTurnDecision:
 
         # breakpoint()
         # SHOULDN't be many cases here, as other board is not complete...
+        if not guy_to_right_bet_size:
+            return 'CALL', False
         return 'FOLD', False
 
     def stack_strat_on_turn(self, AMHOT, guy_to_right_bet_size, has_it_been_three_bet, extra_information,

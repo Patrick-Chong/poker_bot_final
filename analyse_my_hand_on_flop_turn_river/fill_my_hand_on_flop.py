@@ -821,18 +821,29 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_any_set_nut_flush_draw_flop1 = self.flopped_top_or_any_set_nut_flush_draw_generator[2]
         self.flopped_any_set_nut_flush_draw_flop2 = self.flopped_top_or_any_set_nut_flush_draw_generator[3]
 
+
+
         # underhouse helper
         self.flopped_underhouse_generator = self.flopped_under_house()
         self.flopped_underhouse_flop1 = self.flopped_underhouse_generator[0]
         self.flopped_underhouse_flop2 = self.flopped_underhouse_generator[1]
 
+        # nut house with overhouse avail HELPER
+        self.flopped_house_with_overhouse_avail_generator = self.flopped_house_with_overhouse_avail()
+        self.flopped_house_with_overhouse_avail_flop1 = self.flopped_house_with_overhouse_avail_generator[0]
+        self.flopped_house_with_overhouse_avail_flop2 = self.flopped_house_with_overhouse_avail_generator[1]
+
+        # Nut house lower card paired, non - paired card is onother flop too
+        self.flopped_nut_house_lower_card_paired_gen = self.flopped_nut_house_lower_card_paired()
+        self.flopped_nut_house_lower_card_paired_flop1 = self.flopped_nut_house_lower_card_paired_gen[0]
+        self.flopped_nut_house_lower_card_paired_flop2 = self.flopped_nut_house_lower_card_paired_gen[1]
+
         # nut house helper
         self.nut_house_on_flop_generator = self.check_nut_house_on_flop()
-        self.nut_house_on_flop1 = self.nut_house_on_flop_generator[0]
-        self.nut_house_on_flop2 = self.nut_house_on_flop_generator[1]
+        self.flopped_nut_house_on_flop1 = (self.nut_house_on_flop_generator[0] or self.flopped_nut_house_lower_card_paired_flop1)
+        self.flopped_nut_house_on_flop2 = (self.nut_house_on_flop_generator[1] or self.flopped_nut_house_lower_card_paired_flop2)
 
         # nut house with overhouse avail
-        self.flopped_house_with_overhouse_avail_generator = self.flopped_house_with_overhouse_avail()
         self.flopped_house_with_overhouse_avail_flop1 = self.flopped_house_with_overhouse_avail_generator[0]
         self.flopped_house_with_overhouse_avail_flop2 = self.flopped_house_with_overhouse_avail_generator[1]
 
@@ -850,6 +861,11 @@ class FillHandOnFlop(FlopHelper):
         self.top_two_pair_with_ace_or_king_one_toned_flop_gen = self.top_two_pair_with_ace_or_king_one_toned_flop()
         self.top_two_pair_with_ace_or_king_one_toned_flop1 = self.top_two_pair_with_ace_or_king_one_toned_flop_gen[0]
         self.top_two_pair_with_ace_or_king_one_toned_flop2 = self.top_two_pair_with_ace_or_king_one_toned_flop_gen[1]
+
+        # top two pair nut flush draw helper
+        self.flopped_top_two_pair_with_nut_flush_draw_generator = self.flopped_top_two_pair_with_nut_flush_draw()
+        self.flopped_top_two_pair_with_nut_flush_draw_flop1 = self.flopped_top_two_pair_with_nut_flush_draw_generator[0]
+        self.flopped_top_two_pair_with_nut_flush_draw_flop2 = self.flopped_top_two_pair_with_nut_flush_draw_generator[1]
 
         ################# WHAT DO I HAVE ##################
         # WEAK DRAW
@@ -914,6 +930,10 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_flush_and_wrap_above_ten_gen = self.flopped_flush_and_wrap_above_ten()
         self.flopped_flush_and_wrap_above_ten_flop1 = self.flopped_flush_and_wrap_above_ten_gen[0]
         self.flopped_flush_and_wrap_above_ten_flop2 = self.flopped_flush_and_wrap_above_ten_gen[1]
+
+        self.top_two_pair_with_nut_flush_draw_on_straight_completed_flop_gen = self.top_two_pair_with_nut_flush_draw_on_straight_completed_flop()
+        self.flopped_top_two_pair_with_nut_flush_draw_on_straight_completed_flop1 = self.top_two_pair_with_nut_flush_draw_on_straight_completed_flop_gen[0]
+        self.flopped_top_two_pair_with_nut_flush_draw_on_straight_completed_flop2 = self.top_two_pair_with_nut_flush_draw_on_straight_completed_flop_gen[1]
 
         # MADE_HAND_WONT_CHANGE
         # 1) overhouse  2) nut flush  3) quads  4) straight flush
@@ -1025,7 +1045,6 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_any_set_nothing_completed_flop1 = self.flopped_any_set_nothing_completed_flop_generator[0]
         self.flopped_any_set_nothing_completed_flop2 = self.flopped_any_set_nothing_completed_flop_generator[1]
 
-        self.flopped_top_two_pair_with_nut_flush_draw_generator = self.flopped_top_two_pair_with_nut_flush_draw()
         self.flopped_top_two_pair_with_nut_flush_draw_flop1 = self.flopped_top_two_pair_with_nut_flush_draw_generator[0]
         self.flopped_top_two_pair_with_nut_flush_draw_flop2 = self.flopped_top_two_pair_with_nut_flush_draw_generator[1]
 
@@ -1092,7 +1111,7 @@ class FillHandOnFlop(FlopHelper):
 
         hand_ratings_flop1_made['made_hand_wont_change'] = dict()
         hand_ratings_flop1_made['made_hand_unlikely_to_change'] = dict()
-        hand_ratings_flop1_made['made_nuts_but_vulnerable'] = dict()
+        hand_ratings_flop1_made['made_nuts_but_likely_to_change'] = dict()
         hand_ratings_flop1_made['made_hand_but_pot_dominated'] = dict()
         hand_ratings_flop1_draw['monster_draw'] = dict()
         hand_ratings_flop1_draw['weak_draw'] = dict()
@@ -1100,7 +1119,7 @@ class FillHandOnFlop(FlopHelper):
 
         hand_ratings_flop2_made['made_hand_wont_change'] = dict()
         hand_ratings_flop2_made['made_hand_unlikely_to_change'] = dict()
-        hand_ratings_flop2_made['made_nuts_but_vulnerable'] = dict()
+        hand_ratings_flop2_made['made_nuts_but_likely_to_change'] = dict()
         hand_ratings_flop2_made['made_hand_but_pot_dominated'] = dict()
         hand_ratings_flop2_draw['monster_draw'] = dict()
         hand_ratings_flop2_draw['weak_draw'] = dict()
@@ -1137,7 +1156,8 @@ class FillHandOnFlop(FlopHelper):
         #  scenario5_strong_and_weak_draw_last_to_act_bet_but_not_three_bet
         hand_ratings_flop1_draw['strong_draw']['flopped_flush_and_wrap_above_ten_flop1'] = self.flopped_flush_and_wrap_above_ten_flop1
         hand_ratings_flop1_draw['strong_draw']['flopped_any_set_nut_flush_draw_flop1'] = self.flopped_any_set_nut_flush_draw_flop1
-
+        # Bot_run28_Scenario_2
+        hand_ratings_flop1_draw['strong_draw']['flopped_top_two_pair_with_nut_flush_draw_on_straight_completed_flop1'] = self.flopped_top_two_pair_with_nut_flush_draw_on_straight_completed_flop1
         # flop2
         hand_ratings_flop2_draw['strong_draw']['flopped_any_wrap_on_rainbow_board_flop2'] = self.flopped_any_wrap_on_rainbow_board_flop2
         hand_ratings_flop2_draw['strong_draw']['AKQJ10_wrap_on_rainbow_flop2'] = True if self.AKQJ10_wrap_flop2 and self.is_flop2_rainbow else False
@@ -1145,9 +1165,11 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop2_draw['strong_draw']['nut_flush_draw_two_pair_with_top_pair_flop2'] = self.nut_flush_draw_two_pair_with_top_pair_flop2
         hand_ratings_flop2_draw['strong_draw']['top_set_on_made_straight_flop2'] = self.flopped_top_set_on_made_straight_flop2
         hand_ratings_flop2_draw['strong_draw']['flopped_second_nut_flush_draw_and_straight_flop2'] = self.flopped_second_nut_flush_draw_and_straight_draw_flop2
-        #  scenario5_strong_and_weak_draw_last_to_act_bet_but_not_three_bet
+        # Scenario5_strong_and_weak_draw_last_to_act_bet_but_not_three_bet
         hand_ratings_flop2_draw['strong_draw']['flopped_flush_and_wrap_above_ten_flop2'] = self.flopped_flush_and_wrap_above_ten_flop2
         hand_ratings_flop2_draw['strong_draw']['flopped_any_set_nut_flush_draw_flop2'] = self.flopped_any_set_nut_flush_draw_flop2
+        # Bot_run28_Scenario_2
+        hand_ratings_flop2_draw['strong_draw']['flopped_top_two_pair_with_nut_flush_draw_on_straight_completed_flop2'] = self.flopped_top_two_pair_with_nut_flush_draw_on_straight_completed_flop2
 
         # breakpoint()
         # MADE HAND WON'T CHANGE
@@ -1168,7 +1190,7 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop1_made['made_hand_unlikely_to_change']['flopped_top_set_one_toned_flop1'] = self.flopped_top_set_one_toned_flop1
         hand_ratings_flop1_made['made_hand_unlikely_to_change']['flopped_nut_straight_with_house_or_flush_redraw_flop1'] = self.flopped_nut_straight_with_house_or_flush_redraw_flop1
         hand_ratings_flop1_made['made_hand_unlikely_to_change']['flopped_nut_straight_with_nut_wrap_redraw_rainbow_flop1'] = self.flopped_nut_straight_with_nut_wrap_redraw_rainbow_flop1
-        hand_ratings_flop1_made['made_hand_unlikely_to_change']['nut_house_on_flop1'] = self.nut_house_on_flop1
+        hand_ratings_flop1_made['made_hand_unlikely_to_change']['nut_house_on_flop1'] = self.flopped_nut_house_on_flop1
         hand_ratings_flop1_made['made_hand_unlikely_to_change']['nut_straight_with_AKQJ10_rainbow_flop1'] = self.nut_straight_with_AKQJ10_rainbow_flop1
         hand_ratings_flop1_made['made_hand_unlikely_to_change']['nut_flush_draw_top_set_flop1'] = self.nut_flush_draw_top_set_flop1
         hand_ratings_flop1_made['made_hand_unlikely_to_change']['nut_straight_with_AKQJ10_non_rainbow_house_redraw_flop1'] = self.nut_straight_with_AKQJ10_non_rainbow_house_redraw_flop1
@@ -1181,7 +1203,7 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop2_made['made_hand_unlikely_to_change']['flopped_top_set_one_toned_flop2'] = self.flopped_top_set_one_toned_flop2
         hand_ratings_flop2_made['made_hand_unlikely_to_change']['flopped_nut_straight_with_house_or_flush_redraw_flop2'] = self.flopped_nut_straight_with_house_or_flush_redraw_flop2
         hand_ratings_flop2_made['made_hand_unlikely_to_change']['flopped_nut_straight_with_nut_wrap_redraw_rainbow_flop2'] = self.flopped_nut_straight_with_nut_wrap_redraw_rainbow_flop2
-        hand_ratings_flop2_made['made_hand_unlikely_to_change']['nut_house_on_flop2'] = self.nut_house_on_flop2
+        hand_ratings_flop2_made['made_hand_unlikely_to_change']['nut_house_on_flop2'] = self.flopped_nut_house_on_flop2
         hand_ratings_flop2_made['made_hand_unlikely_to_change']['nut_straight_with_AKQJ10_rainbow_flop2'] = self.nut_straight_with_AKQJ10_rainbow_flop2
         hand_ratings_flop2_made['made_hand_unlikely_to_change']['nut_flush_draw_top_set_flop2'] = self.nut_flush_draw_top_set_flop2
         hand_ratings_flop2_made['made_hand_unlikely_to_change']['nut_straight_with_AKQJ10_non_rainbow_house_redraw_flop2'] = self.nut_straight_with_AKQJ10_non_rainbow_house_redraw_flop2
@@ -1189,25 +1211,25 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop2_made['made_hand_unlikely_to_change']['flopped_top_set_nut_wrap_flop2'] = self.flopped_top_set_nut_wrap_flop2
         hand_ratings_flop2_made['made_hand_unlikely_to_change']['flopped_any_set_nut_wrap_rainbow_flop2'] = self.flopped_any_set_nut_wrap_rainbow_flop2
         hand_ratings_flop2_made['made_hand_unlikely_to_change']['flopped_top_set_nut_flush_draw_flop2'] = self.flopped_top_set_nut_flush_draw_flop2
-        # MADE HAND VULNERABLE
+        # MADE NUTS BUT LIKELY TO CHANGE
         # flop1
-        hand_ratings_flop1_made['made_nuts_but_vulnerable']['top_set_two_toned_flop1'] = self.top_set_two_toned_flop1
-        hand_ratings_flop1_made['made_nuts_but_vulnerable']['nut_straight_closed_non_rainbow_flop1_no_flush_redraw'] = self.nut_straight_closed_non_rainbow_flop1_no_flush_redraw
-        hand_ratings_flop1_made['made_nuts_but_vulnerable']['nut_AKQJ10_straight_non_rainbow_flop1_no_flush_redraw'] = self.nut_AKQJ10_straight_non_rainbow_flop1_no_flush_redraw
-        hand_ratings_flop1_made['made_nuts_but_vulnerable']['flopped_house_with_overhouse_avail_flop1'] = self.flopped_house_with_overhouse_avail_flop1
-        hand_ratings_flop1_made['made_nuts_but_vulnerable']['flopped_non_top_set_nut_wrap_non_rainbow_board_flop1'] = self.flopped_non_top_set_nut_wrap_non_rainbow_board_flop1
-        hand_ratings_flop1_made['made_nuts_but_vulnerable']['flopped_nut_straight_on_open_or_non_rainbow_flop1'] = self.flopped_nut_straight_on_open_or_non_rainbow_flop1
-        hand_ratings_flop1_made['made_nuts_but_vulnerable']['nut_flush_draw_any_set_flop1'] = self.nut_flush_draw_any_set_flop1
+        hand_ratings_flop1_made['made_nuts_but_likely_to_change']['top_set_two_toned_flop1'] = self.top_set_two_toned_flop1
+        hand_ratings_flop1_made['made_nuts_but_likely_to_change']['nut_straight_closed_non_rainbow_flop1_no_flush_redraw'] = self.nut_straight_closed_non_rainbow_flop1_no_flush_redraw
+        hand_ratings_flop1_made['made_nuts_but_likely_to_change']['nut_AKQJ10_straight_non_rainbow_flop1_no_flush_redraw'] = self.nut_AKQJ10_straight_non_rainbow_flop1_no_flush_redraw
+        hand_ratings_flop1_made['made_nuts_but_likely_to_change']['flopped_nut_house_on_flop1'] = self.flopped_nut_house_on_flop1
+        hand_ratings_flop1_made['made_nuts_but_likely_to_change']['flopped_nut_straight_on_open_or_non_rainbow_flop1'] = self.flopped_nut_straight_on_open_or_non_rainbow_flop1
         # flop2
-        hand_ratings_flop2_made['made_nuts_but_vulnerable']['top_set_two_toned_flop2'] = self.top_set_two_toned_flop2
-        hand_ratings_flop2_made['made_nuts_but_vulnerable']['nut_straight_closed_non_rainbow_flop2_no_flush_redraw'] = self.nut_straight_closed_non_rainbow_flop2_no_flush_redraw
-        hand_ratings_flop2_made['made_nuts_but_vulnerable']['nut_AKQJ10_straight_non_rainbow_flop2_no_flush_redraw'] = self.nut_AKQJ10_straight_non_rainbow_flop2_no_flush_redraw
-        hand_ratings_flop2_made['made_nuts_but_vulnerable']['flopped_house_with_overhouse_avail_flop2'] = self.flopped_house_with_overhouse_avail_flop2
-        hand_ratings_flop2_made['made_nuts_but_vulnerable']['flopped_non_top_set_nut_wrap_non_rainbow_board_flop2'] = self.flopped_non_top_set_nut_wrap_non_rainbow_board_flop2
-        hand_ratings_flop2_made['made_nuts_but_vulnerable']['flopped_nut_straight_on_open_or_non_rainbow_flop2'] = self.flopped_nut_straight_on_open_or_non_rainbow_flop2
-        hand_ratings_flop2_made['made_nuts_but_vulnerable']['nut_flush_draw_any_set_flop2'] = self.nut_flush_draw_any_set_flop2
+        hand_ratings_flop2_made['made_nuts_but_likely_to_change']['top_set_two_toned_flop2'] = self.top_set_two_toned_flop2
+        hand_ratings_flop2_made['made_nuts_but_likely_to_change']['nut_straight_closed_non_rainbow_flop2_no_flush_redraw'] = self.nut_straight_closed_non_rainbow_flop2_no_flush_redraw
+        hand_ratings_flop2_made['made_nuts_but_likely_to_change']['nut_AKQJ10_straight_non_rainbow_flop2_no_flush_redraw'] = self.nut_AKQJ10_straight_non_rainbow_flop2_no_flush_redraw
+        hand_ratings_flop2_made['made_nuts_but_likely_to_change']['flopped_nut_house_on_flop2'] = self.flopped_nut_house_on_flop2
+        hand_ratings_flop2_made['made_nuts_but_likely_to_change']['flopped_nut_straight_on_open_or_non_rainbow_flop2'] = self.flopped_nut_straight_on_open_or_non_rainbow_flop2
+        
+        # breakpoint()
         # MADE HAND BUT POTENTIALLY DOMINATED
         # flop1
+        hand_ratings_flop1_made['made_hand_but_pot_dominated']['flopped_house_with_overhouse_avail_flop1'] = self.flopped_house_with_overhouse_avail_flop1
+        hand_ratings_flop1_made['made_hand_but_pot_dominated']['flopped_non_top_set_nut_wrap_non_rainbow_board_flop1'] = self.flopped_non_top_set_nut_wrap_non_rainbow_board_flop1
         hand_ratings_flop1_made['made_hand_but_pot_dominated']['flopped_any_set_nothing_completed_flop1'] = self.flopped_any_set_nothing_completed_flop1
         hand_ratings_flop1_made['made_hand_but_pot_dominated']['flopped_top_two_pair_with_nut_flush_draw_flop1'] = self.flopped_top_two_pair_with_nut_flush_draw_flop1
         hand_ratings_flop1_made['made_hand_but_pot_dominated']['two_pair_ace_king_no_three_bet_pre_flop1'] = self.two_pair_ace_king_no_three_bet_pre_flop1
@@ -1217,8 +1239,12 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop1_made['made_hand_but_pot_dominated']['any_set_on_dry_flop1'] = self.any_set_on_dry_flop1
         hand_ratings_flop1_made['made_hand_but_pot_dominated']['any_set_on_one_toned_flop1'] = self.any_set_on_one_toned_flop1
         hand_ratings_flop1_made['made_hand_but_pot_dominated']['flopped_any_straight_flop1'] = self.flopped_some_straight_flop1
+        hand_ratings_flop1_made['made_hand_but_pot_dominated']['nut_flush_draw_any_set_flop1'] = self.nut_flush_draw_any_set_flop1
         # breakpoint()
         # flop2
+        hand_ratings_flop2_made['made_hand_but_pot_dominated']['nut_flush_draw_any_set_flop2'] = self.nut_flush_draw_any_set_flop2
+        hand_ratings_flop2_made['made_hand_but_pot_dominated']['flopped_non_top_set_nut_wrap_non_rainbow_board_flop2'] = self.flopped_non_top_set_nut_wrap_non_rainbow_board_flop2
+        hand_ratings_flop2_made['made_hand_but_pot_dominated']['flopped_house_with_overhouse_avail_flop2'] = self.flopped_house_with_overhouse_avail_flop2
         hand_ratings_flop2_made['made_hand_but_pot_dominated']['flopped_any_set_nothing_completed_flop2'] = self.flopped_any_set_nothing_completed_flop2
         hand_ratings_flop2_made['made_hand_but_pot_dominated']['flopped_top_two_pair_with_nut_flush_draw_flop2'] = self.flopped_top_two_pair_with_nut_flush_draw_flop2
         hand_ratings_flop2_made['made_hand_but_pot_dominated']['two_pair_ace_king_no_three_bet_pre_flop2'] = self.two_pair_ace_king_no_three_bet_pre_flop2
@@ -1260,7 +1286,7 @@ class FillHandOnFlop(FlopHelper):
         # need to check if below loop is correct
         hand_ratings_flop1_summary['made_hand_wont_change'] = True if any([card for card in hand_ratings_flop1_made['made_hand_wont_change'].values()]) else False
         hand_ratings_flop1_summary['made_hand_unlikely_to_change'] = True if any([card for card in hand_ratings_flop1_made['made_hand_unlikely_to_change'].values()]) else False
-        hand_ratings_flop1_summary['made_nuts_but_vulnerable'] = True if any([card for card in hand_ratings_flop1_made['made_nuts_but_vulnerable'].values()]) else False
+        hand_ratings_flop1_summary['made_nuts_but_likely_to_change'] = True if any([card for card in hand_ratings_flop1_made['made_nuts_but_likely_to_change'].values()]) else False
         hand_ratings_flop1_summary['made_hand_but_pot_dominated'] = True if any([card for card in hand_ratings_flop1_made['made_hand_but_pot_dominated'].values()]) else False
         hand_ratings_flop1_summary['monster_draw'] = True if any([card for card in hand_ratings_flop1_draw['monster_draw'].values()]) else False
         hand_ratings_flop1_summary['weak_draw'] = True if any([card for card in hand_ratings_flop1_draw['weak_draw'].values()]) else False
@@ -1268,7 +1294,7 @@ class FillHandOnFlop(FlopHelper):
 
         hand_ratings_flop2_summary['made_hand_wont_change'] = True if any([card for card in hand_ratings_flop2_made['made_hand_wont_change'].values()]) else False
         hand_ratings_flop2_summary['made_hand_unlikely_to_change'] = True if any([card for card in hand_ratings_flop2_made['made_hand_unlikely_to_change'].values()]) else False
-        hand_ratings_flop2_summary['made_nuts_but_vulnerable'] = True if any([card for card in hand_ratings_flop2_made['made_nuts_but_vulnerable'].values()]) else False
+        hand_ratings_flop2_summary['made_nuts_but_likely_to_change'] = True if any([card for card in hand_ratings_flop2_made['made_nuts_but_likely_to_change'].values()]) else False
         hand_ratings_flop2_summary['made_hand_but_pot_dominated'] = True if any([card for card in hand_ratings_flop2_made['made_hand_but_pot_dominated'].values()]) else False
         hand_ratings_flop2_summary['monster_draw'] = True if any([card for card in hand_ratings_flop2_draw['monster_draw'].values()]) else False
         hand_ratings_flop2_summary['weak_draw'] = True if any([card for card in hand_ratings_flop2_draw['weak_draw'].values()]) else False
@@ -1459,6 +1485,12 @@ class FillHandOnFlop(FlopHelper):
             all(card in self.num_list for card in (self.flop2_nums[0], self.flop2_nums[1])) else False
         return flopped_house_with_overhouse_avail_flop1, flopped_house_with_overhouse_avail_flop2
 
+    def flopped_nut_house_lower_card_paired(self):
+        """This is possible if the non_paired higher card is on the other flop."""
+        flop1_nut_house_lower_card_paired = True if self.flopped_house_with_overhouse_avail_flop1 and self.flop1_nums[0] in self.flop2_nums else False
+        flop2_nut_house_lower_card_paired = True if self.flopped_house_with_overhouse_avail_flop2 and self.flop2_nums[0] in self.flop1_nums else False
+        return flop1_nut_house_lower_card_paired, flop2_nut_house_lower_card_paired
+
     def set_on_made_straight_flop(self):
         flopped_top_set_on_made_straight_flop1 = True if self.flopped_what_set_flop1 == 'top' and self.is_straight_completed_on_flop1 else False
         flopped_top_set_on_made_straight_flop2 = True if self.flopped_what_set_flop2 == 'top' and self.is_straight_completed_on_flop2 else False
@@ -1601,10 +1633,10 @@ class FillHandOnFlop(FlopHelper):
         eg. 10 10 7 is on one flop and i have 10 7 in my hand, and the other 10 is on other flop"""
         flopped_nut_house_not_shared_flop1 = False
         flopped_nut_house_not_shared_flop2 = False
-        if self.high_or_low_paired_board_flop1 == 'high' and self.nut_house_on_flop1:
+        if self.high_or_low_paired_board_flop1 == 'high' and self.flopped_nut_house_on_flop1:
             if self.flop1_nums[0] in self.flop2_nums:
                 flopped_nut_house_not_shared_flop1 = True
-        if self.high_or_low_paired_board_flop2 == 'high' and self.nut_house_on_flop2:
+        if self.high_or_low_paired_board_flop2 == 'high' and self.flopped_nut_house_on_flop2:
             if self.flop2_nums[0] in self.flop1_nums:
                 flopped_nut_house_not_shared_flop2 = True
         return flopped_nut_house_not_shared_flop1, flopped_nut_house_not_shared_flop2
@@ -1616,11 +1648,11 @@ class FillHandOnFlop(FlopHelper):
         BUT I DO NOT HAVE THE 7."""
         trips_tcp_not_shared_flop1 = False
         trips_tcp_not_shared_flop2 = False
-        if self.high_or_low_paired_board_flop1 == 'high' and self.flopped_trips_flop1 and not self.nut_house_on_flop1:
+        if self.high_or_low_paired_board_flop1 == 'high' and self.flopped_trips_flop1 and not self.flopped_nut_house_on_flop1:
             # NOT having the nut house, implies I have trips only**
             if self.flop1_nums[0] in self.flop1_nums:
                 trips_tcp_not_shared_flop1 = True
-        if self.high_or_low_paired_board_flop2 == 'high' and self.flopped_trips_flop2 and not self.nut_house_on_flop2:
+        if self.high_or_low_paired_board_flop2 == 'high' and self.flopped_trips_flop2 and not self.flopped_nut_house_on_flop2:
             if self.flop2_nums[0] in self.flop2_nums:
                 trips_tcp_not_shared_flop2 = True
         return trips_tcp_not_shared_flop1, trips_tcp_not_shared_flop2
@@ -1632,11 +1664,11 @@ class FillHandOnFlop(FlopHelper):
         BUT I DO NOT HAVE THE 10."""
         trips_tcp_not_shared_flop1 = False
         trips_tcp_not_shared_flop2 = False
-        if self.high_or_low_paired_board_flop1 == 'low' and self.flopped_trips_flop1 and not self.nut_house_on_flop1:
+        if self.high_or_low_paired_board_flop1 == 'low' and self.flopped_trips_flop1 and not self.flopped_nut_house_on_flop1:
             # NOT having the nut house, implies I have trips only**
             if self.flop1_nums[2] in self.flop2_nums:
                 trips_tcp_not_shared_flop1 = True
-        if self.high_or_low_paired_board_flop2 == 'low' and self.flopped_trips_flop2 and not self.nut_house_on_flop2:
+        if self.high_or_low_paired_board_flop2 == 'low' and self.flopped_trips_flop2 and not self.flopped_nut_house_on_flop2:
             if self.flop2_nums[2] in self.flop1_nums:
                 trips_tcp_not_shared_flop2 = True
         return trips_tcp_not_shared_flop1, trips_tcp_not_shared_flop2
@@ -2240,6 +2272,11 @@ class FillHandOnFlop(FlopHelper):
                 if any(card > 10 for card in wrap_combi):
                     flopped_flush_and_wrap_above_ten_flop2 = True
         return flopped_flush_and_wrap_above_ten_flop1, flopped_flush_and_wrap_above_ten_flop2
+
+    def top_two_pair_with_nut_flush_draw_on_straight_completed_flop(self):
+        flopped_top_two_pair_with_nut_flush_draw_on_straight_completed_flop1 = True if self.is_straight_completed_on_flop1 and self.flopped_top_two_pair_with_nut_flush_draw_flop1 else False
+        flopped_top_two_pair_with_nut_flush_draw_on_straight_completed_flop2 = True if self.is_straight_completed_on_flop2 and self.flopped_top_two_pair_with_nut_flush_draw_flop2 else False
+        return flopped_top_two_pair_with_nut_flush_draw_on_straight_completed_flop1, flopped_top_two_pair_with_nut_flush_draw_on_straight_completed_flop2
 
     # def flopped_nut_straight_draws(self):
     #     """There are times I want to rate my hands if I have nutted straight draws

@@ -59,13 +59,15 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
 
         # Overhouse - don't go all in unless something strong on other river too OR I have nut overhouse, so only losing to quads.
         # N.B. Because there could be another overhouse bigger than mine!
+        # breakpoint()
         if AMHOR.did_i_river_quads_or_house_on_river1 == 'over_house':
             if any(hand_ratings_river2_summary.get(rating) for rating in hand_ratings_river2_summary):
                 return 'BET', True
             elif self.num_list.count(self.river1_nums[0]) >= 2:
                 return 'BET', True
             else:
-                if has_it_been_three_bet:
+                # bot_run28_scenario2_rivered_overhouse_checked_on_turn
+                if not has_it_been_three_bet:
                     return 'CALL', False
         if AMHOR.did_i_river_quads_or_house_on_river2 == 'over_house':
             if any(hand_ratings_river1_summary.get(rating) for rating in hand_ratings_river1_summary):
@@ -73,7 +75,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
             elif self.num_list.count(self.river2_nums[0]) >= 2:
                 return 'BET', True
             else:
-                if has_it_been_three_bet:
+                if not has_it_been_three_bet:
                     return 'CALL', False
 
         # non-shared nuts on one river

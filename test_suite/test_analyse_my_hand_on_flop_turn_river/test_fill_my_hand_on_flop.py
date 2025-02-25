@@ -1173,7 +1173,7 @@ class TestFillHandOnFlop:
             assert hand_ratings_flop1_summary.get('strong_draw') == expected_res[1]
             assert hand_ratings_flop1_summary.get('made_hand_wont_change') == expected_res[2]
             assert hand_ratings_flop1_summary.get('made_hand_unlikely_to_change') == expected_res[3]
-            assert hand_ratings_flop1_summary.get('made_nuts_but_vulnerable') == expected_res[4]
+            assert hand_ratings_flop1_summary.get('made_nuts_but_likely_to_change') == expected_res[4]
             assert hand_ratings_flop1_summary.get('made_hand_but_pot_dominated') == expected_res[5]
             assert hand_ratings_flop1_summary.get('monster_draw') == expected_res[6]
 
@@ -1249,7 +1249,7 @@ class TestFillHandOnFlop:
 
             actual_res = amhof.my_hand_ratings_on_both_flops({})
             hand_ratings_flop1_made = actual_res[0]
-            all_made_hand_ratings = ['made_hand_wont_change', 'made_hand_unlikely_to_change', 'made_nuts_but_vulnerable',
+            all_made_hand_ratings = ['made_hand_wont_change', 'made_hand_unlikely_to_change', 'made_nuts_but_likely_to_change',
                                      'made_hand_but_pot_dominated']
             for made_rating in all_made_hand_ratings:
                 for hand_type in hand_ratings_flop1_made[made_rating]:
@@ -1380,7 +1380,7 @@ class TestFillHandOnFlop:
             actual_res = amhof.my_hand_ratings_on_both_flops({})
             hand_ratings_flop2_made = actual_res[2]
             all_made_hand_ratings = ['made_hand_wont_change', 'made_hand_unlikely_to_change',
-                                     'made_nuts_but_vulnerable',
+                                     'made_nuts_but_likely_to_change',
                                      'made_hand_but_pot_dominated']
             for made_rating in all_made_hand_ratings:
                 for hand_type in hand_ratings_flop2_made[made_rating]:

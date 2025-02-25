@@ -350,11 +350,11 @@ class TestAnalyseFlopDecision:
             ({}, {'made_hand_wont_change': True}, 5, ('BET', True)),
 
             # 1 on flop1 + anything (except 3) flop2
-            ({'made_hand_unlikely_to_change': True}, {'made_nuts_but_vulnerable': True}, 5, ('BET', True)),
+            ({'made_hand_unlikely_to_change': True}, {'made_nuts_but_likely_to_change': True}, 5, ('BET', True)),
             ({'made_hand_unlikely_to_change': True}, {'made_hand_but_pot_dominated': True}, 5, ('BET', True)),
             ({'made_hand_unlikely_to_change': True}, {'monster_draw': True}, 5, ('BET', True)),
             # 1 on flop2 + anything (except 3) flop1
-            ({'made_nuts_but_vulnerable': True}, {'made_hand_unlikely_to_change': True}, 5, ('BET', True)),
+            ({'made_nuts_but_likely_to_change': True}, {'made_hand_unlikely_to_change': True}, 5, ('BET', True)),
             ({'made_hand_but_pot_dominated': True}, {'made_hand_unlikely_to_change': True}, 5, ('BET', True)),
             ({'monster_draw': True}, {'made_hand_unlikely_to_change': True}, 5, ('BET', True)),
 
@@ -365,7 +365,7 @@ class TestAnalyseFlopDecision:
             ({'weak_draw': True}, {'made_hand_unlikely_to_change': True}, 0, ('BET', False)),
 
             # two vulnerable hands flop1 and flop2
-            ({'made_nuts_but_vulnerable': True}, {'made_nuts_but_vulnerable': True}, 5, ('BET', True)),
+            ({'made_nuts_but_likely_to_change': True}, {'made_nuts_but_likely_to_change': True}, 5, ('BET', True)),
         ])
     def test_analyse_action_on_flop_first_half(
             self, my_hand_rating_made_on_flop1,my_hand_rating_made_on_flop2, guy_to_right_bet_size, expected_res):
@@ -404,8 +404,8 @@ class TestAnalyseFlopDecision:
             # no one to act ahead of me
             ({'made_hand_but_pot_dominated': True}, {'made_hand_but_pot_dominated':True}, False, 0, 10, 0, ('BET', False)),  # no one bet
             ({'made_hand_but_pot_dominated': True}, {'made_hand_but_pot_dominated': True}, False, 10, 10, 0, ('CALL', False)),  # someone bet
-            ({'made_nuts_but_vulnerable': True}, {'strong_draw': True}, False, 0, 10, 0, ('BET', False)),  # same as above two but different combi
-            ({'made_nuts_but_vulnerable': True}, {'strong_draw': True}, False, 10, 10, 0, ('CALL', False)),  # same as above two but different combi
+            ({'made_nuts_but_likely_to_change': True}, {'strong_draw': True}, False, 0, 10, 0, ('BET', False)),  # same as above two but different combi
+            ({'made_nuts_but_likely_to_change': True}, {'strong_draw': True}, False, 10, 10, 0, ('CALL', False)),  # same as above two but different combi
             ({'made_hand_but_pot_dominated': True}, {'made_hand_but_pot_dominated': True}, True, 10, 10, 0,('FOLD', False)),  # someone bet, and three-bet
             # same as above but with players to act ahead of me
             ({'made_hand_but_pot_dominated': True}, {'made_hand_but_pot_dominated': True}, False, 0, 10, 2, ('CALL', False)),  # no one bet
@@ -413,8 +413,8 @@ class TestAnalyseFlopDecision:
             ({'made_hand_but_pot_dominated': True}, {'made_hand_but_pot_dominated': True}, False, 10, 3, 2, ('FOLD', False)),  # someone one bet and my SPR is in danger range
 
             # EXACTLY the same as above but with flop1 and flop2 switched; some don't need testing as both hands rated the same
-            ({'strong_draw': True}, {'made_nuts_but_vulnerable': True}, False, 0, 10, 0, ('BET', False)), # same as above two but different combi
-            ({'strong_draw': True}, {'made_nuts_but_vulnerable': True}, False, 10, 10, 0, ('CALL', False)),# same as above two but different combi
+            ({'strong_draw': True}, {'made_nuts_but_likely_to_change': True}, False, 0, 10, 0, ('BET', False)), # same as above two but different combi
+            ({'strong_draw': True}, {'made_nuts_but_likely_to_change': True}, False, 10, 10, 0, ('CALL', False)),# same as above two but different combi
 
             # # 3.5 + 4 ; draws on both flops
             # checked to me and I am last to act
