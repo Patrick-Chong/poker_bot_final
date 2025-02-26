@@ -76,7 +76,7 @@ class AnalyseFlopDecision:
                              flopped_something_weak_flop1, flopped_something_weak_flop2,
                              has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor,
                              higest_SPR_of_other_players_in_pot, danger_zone_spr):
-
+        # breakpoint()
         # Treat nut house separately
         if AMHOF.flopped_nut_house_on_flop1 or AMHOF.flopped_nut_house_on_flop2:
             return self.flopped_nut_house(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
@@ -136,7 +136,7 @@ class AnalyseFlopDecision:
                 any([AMHOF.flopped_what_set_flop1 or hand_ratings_flop1_summary.get('monster_draw')])):
             return 'BET', True
 
-        # From scenario?? late December 2024; trips top card paired with 3 or more overs + nut flush or nut wrap draws other board -> BET
+        # From scenario?? late December 2024; trips top card paired 3 or more overs + nut flush or nut wrap draws other board -> BET
         if (AMHOF.flopped_trips_tcp_three_more_overcards_flop1 and any([hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary])) or \
            (AMHOF.flopped_trips_tcp_three_more_overcards_flop2 and any([hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop1_summary])):
             if not guy_to_right_bet_size:

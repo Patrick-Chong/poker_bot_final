@@ -111,6 +111,12 @@ class AnalyseTurnDecision:
         # THE EXCEPTION is if I hit trips and top card paired
         # Keep in mind, ***** this function is for any houses that is not the nuts and not strong *******
 
+
+        # bot_run28 scenario6 turned_trips on both turns, I was aggressor on flop
+        if AMHOT.turned_trips_turn1 and AMHOT.turned_trips_turn2:
+            if not guy_to_right_bet_size or higest_SPR_of_other_players_in_pot <= 1.5 or my_SPR_before_any_betting <= 1.5:
+                return 'BET', False
+
         # Treat nut house separately (top card paired)
         if AMHOT.turned_nut_house_turn1 or AMHOT.turned_nut_house_turn2:
             return self.turned_nut_house_on_a_turn(no_players_to_act_ahead_of_me, extra_information,
@@ -424,15 +430,21 @@ class AnalyseTurnDecision:
         straight_completed_on_turn_not_flop1 = True if hand_ratings_turn1_summary.get('shared_nuts') and not straight_completed_on_flop1 else False
         straight_completed_on_turn_not_flop2 = True if hand_ratings_turn2_summary.get('shared_nuts') and not straight_completed_on_flop2 else False
         # breakpoint()
+
+
+
+        # See bot_run28 scenario5; and in general I had a look at stronger_draws I would get it in on turn
+        # If I have stronger_draw on one turn and the nut straight on the other.
+        if ((straight_completed_on_turn_not_flop1 or straight_completed_on_flop1) and hand_ratings_turn2_summary.get('stronger_draw')) or\
+            ((straight_completed_on_turn_not_flop2 or straight_completed_on_flop2) and hand_ratings_turn1_summary.get('stronger_draw')):
+            return 'BET', True
+
         # nut straight MADE ON TURN and NOT on flop
         if (straight_completed_on_turn_not_flop1 and
                 any([hand_ratings_turn2_summary.get('strong_backup_hand'),
-                     hand_ratings_turn2_summary.get('made_hand_but_pot_dominated'),
-                     hand_ratings_turn2_summary.get('stronger_draw')])) or \
-           (straight_completed_on_turn_not_flop2 and
+                     hand_ratings_turn2_summary.get('made_hand_but_pot_dominated')])) or (straight_completed_on_turn_not_flop2 and
                 any([hand_ratings_turn1_summary.get('strong_backup_hand'),
-                     hand_ratings_turn1_summary.get('made_hand_but_pot_dominated'),
-                     hand_ratings_turn1_summary.get('stronger_draw')])):
+                     hand_ratings_turn1_summary.get('made_hand_but_pot_dominated')])):
             # breakpoint()
             if no_players_to_act_ahead_of_me <= 1:
                 # i.e. opp bet on flop but checked on the turn
@@ -477,19 +489,6 @@ class AnalyseTurnDecision:
                 # if river SPR is awkward after check raising turn, and you nut straight is vulnerable
                 # then may be worth playing more passively! - leave it like this for now and see what happens.
                 return 'BET', True
-            if hand_ratings_turn2_summary.get('stronger_draw'):
-                if no_players_to_act_ahead_of_me <= 1:
-                    if not guy_to_right_bet_size:
-                        return 'BET', False
-                    if guy_to_right_bet_size:  # calling rather than raising since one hand is still a draw?
-                        return 'CALL', False
-                else:
-                    # Similar to above scenario, my hand is very strong, so I should bet and see where others are even
-                    # if I am OOP. If it is 3-bet then at least worth calling still.
-                    if not guy_to_right_bet_size:
-                        return 'BET', False
-                    else:
-                        return 'CALL', False
 
             if hand_ratings_turn2_summary.get('weaker_draw'):
                 # One hand I have 'nothing' basically; weaker draw so I think play this passively, especially OOP.
@@ -511,19 +510,6 @@ class AnalyseTurnDecision:
                 # if river SPR is awkward after check raising turn, and you nut straight is vulnerable
                 # then may be worth playing more passively! - leave it like this for now and see what happens.
                 return 'BET', True
-            if hand_ratings_turn1_summary.get('stronger_draw'):
-                if no_players_to_act_ahead_of_me == 0:
-                    if not guy_to_right_bet_size:
-                        return 'BET', False
-                    if guy_to_right_bet_size:  # calling rather than raising since one hand is still a draw?
-                        return 'CALL', False
-                else:
-                    # Similar to above scenario, my hand is very strong, so I should bet and see where others are even
-                    # if I am OOP. If it is 3-bet then at least worth calling still.
-                    if not guy_to_right_bet_size:
-                        return 'BET', False
-                    else:
-                        return 'CALL', False
 
             if hand_ratings_turn1_summary.get('weaker_draw'):
                 # One hand I have 'nothing' basically; weaker draw so I think play this passively, especially OOP.

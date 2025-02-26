@@ -1650,10 +1650,10 @@ class FillHandOnFlop(FlopHelper):
         trips_tcp_not_shared_flop2 = False
         if self.high_or_low_paired_board_flop1 == 'high' and self.flopped_trips_flop1 and not self.flopped_nut_house_on_flop1:
             # NOT having the nut house, implies I have trips only**
-            if self.flop1_nums[0] in self.flop1_nums:
+            if self.flop1_nums[0] in self.flop2_nums and self.flop1_nums[0] in self.num_list:
                 trips_tcp_not_shared_flop1 = True
         if self.high_or_low_paired_board_flop2 == 'high' and self.flopped_trips_flop2 and not self.flopped_nut_house_on_flop2:
-            if self.flop2_nums[0] in self.flop2_nums:
+            if self.flop2_nums[0] in self.flop1_nums and self.flop2_nums[0] in self.num_list:
                 trips_tcp_not_shared_flop2 = True
         return trips_tcp_not_shared_flop1, trips_tcp_not_shared_flop2
 

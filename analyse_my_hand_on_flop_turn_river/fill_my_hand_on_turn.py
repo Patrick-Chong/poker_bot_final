@@ -67,12 +67,11 @@ class FillMyHandOnTurn:
         self.list_of_nut_flush_draw_num_suit_on_turn2 = self.flush_draw_on_turn_generator[3]
 
         # Any wrap draws on turn
-        self.wrap_draw_on_turn_generator = self.any_wrap_draw_on_turn(self.turn1)
+        self.wrap_draw_on_turn_generator = self.any_wrap_draw_on_turn()
         self.is_wrap_draw_on_turn1 = self.wrap_draw_on_turn_generator[0]
         self.list_of_all_three_card_wrap_combi_turn1 = self.wrap_draw_on_turn_generator[1]
-        self.wrap_draw_on_turn_generator = self.any_wrap_draw_on_turn(self.turn2)
-        self.is_wrap_draw_on_turn2 = self.wrap_draw_on_turn_generator[0]
-        self.list_of_all_three_card_wrap_combi_turn2 = self.wrap_draw_on_turn_generator[1]
+        self.is_wrap_draw_on_turn2 = self.wrap_draw_on_turn_generator[2]
+        self.list_of_all_three_card_wrap_combi_turn2 = self.wrap_draw_on_turn_generator[3]
         # Is straight flush possible on turn, or rather all two card straight flush combis
         # e.g. [[[8, 'C'], [7, 'C']], [[6, 'D'], [5, 'D']]]
         self.two_card_straight_flush_on_turn_combis = self.two_card_straight_flush_combis_on_turn_generator()
@@ -870,18 +869,18 @@ class FillMyHandOnTurn:
                     two_card_straight_completing_combis_turn.append([turn_nums[num]+2, turn_nums[num]+1])
                     two_card_straight_completing_combis_turn.append([turn_nums[num]+1, turn_nums[num+2]-1])
                     two_card_straight_completing_combis_turn.append([turn_nums[num+2]-1, turn_nums[num+2]-2])
-
                 if turn_nums[num] - turn_nums[num+1] == 2 and turn_nums[num+1] - turn_nums[num+2] == 1:  # 10 8 7
                     two_card_straight_completing_combis_turn.append([turn_nums[num]+1, turn_nums[num]-1])
                     two_card_straight_completing_combis_turn.append([turn_nums[num]-1, turn_nums[num+2]-1])
-                if turn_nums[num] - turn_nums[num+1] == 1 and turn_nums[num+1] - turn_nums[num+2] == 2:  # 10 8 6
+                if turn_nums[num] - turn_nums[num+1] == 2 and turn_nums[num+1] - turn_nums[num+2] == 2:  # 10 8 6
                     two_card_straight_completing_combis_turn.append([turn_nums[num]-1, turn_nums[num+1]-1])
 
                 if turn_nums[num] - turn_nums[num+1] == 3 and turn_nums[num+1] - turn_nums[num+2] == 1:  # 10 7 6
                     two_card_straight_completing_combis_turn.append([turn_nums[num+1]-1, turn_nums[num+1]-2])
 
             if turn_nums == self.turn1_nums:
-                two_card_straight_completing_combis_turn1 = two_card_straight_completing_combis_turn
+                two_card_straight_completing_combis_turn1 = two_card_straight_completing_combis_turn[:]
+                two_card_straight_completing_combis_turn = []
             else:
                 two_card_straight_completing_combis_turn2 = two_card_straight_completing_combis_turn
 
@@ -1022,111 +1021,120 @@ class FillMyHandOnTurn:
         return (is_any_flush_draw_on_turn1, list_of_nut_flush_draw_num_suit_on_turn1,
                 is_any_flush_draw_on_turn2, list_of_nut_flush_draw_num_suit_on_turn2)
 
-    def any_wrap_draw_on_turn(self, turn):
+    def any_wrap_draw_on_turn(self):
         """
         This function returns
         1) if there is a wrap draw possible on the turn
         2) A lit of all 3 card wrap combinations
 
-        I thought about writing a function for straight draw, but not worth it - not enough equity to play it;
-        even if you have a pure wrap draw on turn, you are only 25% at best to hit it on the river.
-
-        Also, haven't considered lower wrap with ace! E.g. if 14 13 5 2 ; I consider 4,3,1 to be a wrap, but I need
-        to map 1 to ACE! - something to do in future.
+        If a straight is completed, just like wrap calculation on flop I will remove some combis.
+        And only leave the nutted ones in.
 
         Also, note that I think in some cases we go over 14, and some go under 1.
         Initially I thought this is okay, but IT IS NOT!!!
         Because in other functions I reference three_card_wrap_combis_on_turn[0] to be the nut wrap for example.
         So remove any that are not real, i.e. that go above 15.
         """
-        turn_nums = [card[0] for card in turn]
+        both_turn_nums = [self.turn1_nums, self.turn2_nums]
         three_card_wrap_combis_on_turn = []
-
-        # 12 8 3 2  - three gapper wrap between first two cards, second and third card, and third and fourth card
-        if turn_nums[0] - turn_nums[1] == 4:
-            three_card_wrap_combis_on_turn.append([turn_nums[0]-1, turn_nums[0]-2, turn_nums[0]-3])
-        if turn_nums[1] - turn_nums[2] == 4:
-            three_card_wrap_combis_on_turn.append([turn_nums[1]-1, turn_nums[1]-2, turn_nums[1]-3])
-        if turn_nums[2] - turn_nums[3] == 4:
-            three_card_wrap_combis_on_turn.append([turn_nums[2]-1, turn_nums[2]-2, turn_nums[2]-3])
-
-        # 10 7 5 2 - two gapper first two cards; the third card must be 5 or lower or a made straight is on board - 2 gapper wrap
-        if turn_nums[0] - turn_nums[1] == 3 and turn_nums[1] - turn_nums[2] > 1:
-            if not turn_nums[0] == 14:
-                three_card_wrap_combis_on_turn.append([turn_nums[0]+1, turn_nums[0]-1, turn_nums[0]-2])
-                three_card_wrap_combis_on_turn.append([turn_nums[0]-1, turn_nums[0]-2, turn_nums[1]-1])
+        three_card_wrap_combis_on_turn1 = []
+        three_card_wrap_combis_on_turn2 = []
+        for turn_nums in both_turn_nums:
+            for indx in range(len(turn_nums) - 1):
+                if turn_nums[indx] - turn_nums[indx + 1] == 1:  # 8 7
+                    three_card_wrap_combis_on_turn.append(
+                        [turn_nums[indx] + 3, turn_nums[indx] + 2, turn_nums[indx] + 1])
+                    three_card_wrap_combis_on_turn.append(
+                        [turn_nums[indx] + 2, turn_nums[indx] + 1, turn_nums[indx + 1] - 1])
+                    three_card_wrap_combis_on_turn.append(
+                        [turn_nums[indx] + 1, turn_nums[indx + 1] - 1, turn_nums[indx + 1] - 2])
+                    three_card_wrap_combis_on_turn.append(
+                        [turn_nums[indx + 1] - 1, turn_nums[indx + 1] - 2, turn_nums[indx + 1] - 3])
+                if turn_nums[indx] - turn_nums[indx + 1] == 2:  # 8 6
+                    three_card_wrap_combis_on_turn.append(
+                        [turn_nums[indx] + 2, turn_nums[indx] + 1, turn_nums[indx] - 1])
+                    three_card_wrap_combis_on_turn.append(
+                        [turn_nums[indx] + 1, turn_nums[indx] - 1, turn_nums[indx + 1] - 1])
+                    three_card_wrap_combis_on_turn.append(
+                        [turn_nums[indx] - 1, turn_nums[indx+1] - 1, turn_nums[indx + 1] - 2])
+                if turn_nums[indx] - turn_nums[indx + 1] == 3:  # 8 5
+                    three_card_wrap_combis_on_turn.append(
+                        [turn_nums[indx] + 1, turn_nums[indx] - 1, turn_nums[indx] - 2])
+                    three_card_wrap_combis_on_turn.append(
+                        [turn_nums[indx] - 1, turn_nums[indx] - 2, turn_nums[indx + 1] - 1])
+                if turn_nums[indx] - turn_nums[indx + 1] == 4:  # 8 4
+                    three_card_wrap_combis_on_turn.append(
+                        [turn_nums[indx] - 1, turn_nums[indx] - 2, turn_nums[indx] - 3])
+            if turn_nums == self.turn1_nums:
+                # See shallow copy as to why we need [:] at the end, otherwise we are assigning
+                # three_card_wrap_combis_on_turn1 to three_card_wrap_combis_on_turn
+                # so when we change the latter later on, the former changes too!!!
+                three_card_wrap_combis_on_turn1 = three_card_wrap_combis_on_turn[:]
+                three_card_wrap_combis_on_turn = []
             else:
-                # edge case, if first card on flop is 14, we can't wrap higher than it
-                three_card_wrap_combis_on_turn.append([turn_nums[0]-1, turn_nums[0]-2, turn_nums[2]-1])
-        # 13 8 5 2 - two gapper second and third card; first card must be larger than 9 and fourth card mus be smaller tha 4, otherwise made straight is on board
-        if turn_nums[1] - turn_nums[2] == 3 and turn_nums[0] - turn_nums[1] > 1 and turn_nums[2] - turn_nums[3] > 1:
-            # no edge case possible, turn_nums[0] cannot be 14 or 13 and for the above condition to be met
-            three_card_wrap_combis_on_turn.append([turn_nums[1]+1, turn_nums[1]-1, turn_nums[1]-2])
-            three_card_wrap_combis_on_turn.append([turn_nums[1]-1, turn_nums[1]-2, turn_nums[2]-1])
-        # 14 13 7 4 - two gapper third and fourth card;
-        if turn_nums[2] - turn_nums[3] == 3 and turn_nums[1] - turn_nums[2] > 1:
-            three_card_wrap_combis_on_turn.append([turn_nums[2]+1, turn_nums[2]-1, turn_nums[2]-2])
-            three_card_wrap_combis_on_turn.append([turn_nums[2]-1, turn_nums[2]-2, turn_nums[3]-1])
+                three_card_wrap_combis_on_turn2 = three_card_wrap_combis_on_turn[:]
+                three_card_wrap_combis_on_turn = []
+        # breakpoint()
 
-        # 10 8 3 2 - one gapper first two cards;
-        if turn_nums[0] - turn_nums[1] == 2:
-            if turn_nums[1] - turn_nums[2] >= 3:  # make sure enough gap so no made straight possible
-                three_card_wrap_combis_on_turn.append([turn_nums[0]+2, turn_nums[0]+1, turn_nums[0]-1])  # 12, 11, 9
-                three_card_wrap_combis_on_turn.append([turn_nums[0]+1, turn_nums[0]-1, turn_nums[1]-1])  # 11, 9, 7
-                three_card_wrap_combis_on_turn.append([turn_nums[0]-1, turn_nums[1]-1, turn_nums[1]-2])  # 9, 7, 6
-        # 14 9 7 2  - one gapper second and third card
-        if turn_nums[1] - turn_nums[2] == 2:
-            if turn_nums[0] - turn_nums[1] >= 3 and turn_nums[2] - turn_nums[3] >= 3:
-                three_card_wrap_combis_on_turn.append([turn_nums[1]+2, turn_nums[1]+1, turn_nums[1]-1])  # 11, 10, 8
-                three_card_wrap_combis_on_turn.append([turn_nums[1]+1, turn_nums[1]-1, turn_nums[2]-1])  # 10, 8, 8
-                three_card_wrap_combis_on_turn.append([turn_nums[1]-1, turn_nums[2]-1, turn_nums[2]-2])  # 8, 6, 5
-        # 14 9 4 2  - one gapper third and fourth card
-        if turn_nums[2] - turn_nums[3] == 2:
-            if turn_nums[1] - turn_nums[2] >= 3:
-                three_card_wrap_combis_on_turn.append([turn_nums[2]+2, turn_nums[2]+1, turn_nums[2]-1])  # 11, 10, 8
-                three_card_wrap_combis_on_turn.append([turn_nums[2]+1, turn_nums[2]-1, turn_nums[3]-1])  # 10, 8, 8
-                three_card_wrap_combis_on_turn.append([turn_nums[2]-1, turn_nums[3]-1, turn_nums[3]-2])  # 8, 6, 5
-
-        # no gapper btw first two cards: 14 13 4 2, second and third card: 14 9 8 2, or third and fourth card: 14 9 3 2
-        if turn_nums[0] - turn_nums[1] == 1 and turn_nums[1] - turn_nums[2] > 3:
-            # difference between second and third card must be more than 3, or a made straight is on board
-            if turn_nums[0] == 14:
-                three_card_wrap_combis_on_turn.append([turn_nums[1]-1, turn_nums[1]-2, turn_nums[1]-3])
-            elif turn_nums[0] == 13:
-                three_card_wrap_combis_on_turn.append([turn_nums[0]+1, turn_nums[1]-1, turn_nums[1]-2])
-                three_card_wrap_combis_on_turn.append([turn_nums[1]-1, turn_nums[1]-2, turn_nums[1]-3])
+        # Nullify SOME draws if straight completed
+        # N.B. Unlike flop, where if straight is completed it must be with 3 cards on flop.
+        # On turn, we need to determine if straight is completed with first three cards or second three cards combi.
+        if self.did_straight_complete_on_turn1:
+            if self.turn1_nums[0] - self.turn1_nums[2] <= 4:  # straight completed with first three cards
+                num = 0
             else:
-                three_card_wrap_combis_on_turn.append([turn_nums[0]+3, turn_nums[0]+2, turn_nums[0]+1])
-                three_card_wrap_combis_on_turn.append([turn_nums[0]+2, turn_nums[0]+1, turn_nums[1]-1])
-                three_card_wrap_combis_on_turn.append([turn_nums[0]+1, turn_nums[1]-1, turn_nums[1]-2])
-                three_card_wrap_combis_on_turn.append([turn_nums[1]-1, turn_nums[1]-2, turn_nums[1]-3])
-        if turn_nums[1] - turn_nums[2] == 1 and turn_nums[0] - turn_nums[1] > 3 and turn_nums[2] - turn_nums[3] > 3:
-            # no edge case where turn_nums[1] == 14 or 13 is possible and for the above condition to hold
-            three_card_wrap_combis_on_turn.append([turn_nums[1]+3, turn_nums[1]+2, turn_nums[1]+1])
-            three_card_wrap_combis_on_turn.append([turn_nums[1]+2, turn_nums[1]+1, turn_nums[2]-1])
-            three_card_wrap_combis_on_turn.append([turn_nums[1]+1, turn_nums[2]-1, turn_nums[2]-2])
-            three_card_wrap_combis_on_turn.append([turn_nums[2]-1, turn_nums[2]-2, turn_nums[2]-3])
-        if turn_nums[2] - turn_nums[3] == 1 and turn_nums[1] - turn_nums[2] > 3:
-            three_card_wrap_combis_on_turn.append([turn_nums[2]+3, turn_nums[2]+2, turn_nums[2]+1])
-            three_card_wrap_combis_on_turn.append([turn_nums[2]+2, turn_nums[2]+1, turn_nums[3]-1])
-            three_card_wrap_combis_on_turn.append([turn_nums[2]+1, turn_nums[3]-1, turn_nums[3]-2])
-            three_card_wrap_combis_on_turn.append([turn_nums[3]-1, turn_nums[3]-2, turn_nums[3]-3])
-
-        # Remove any non-realistic combis from three_card_wrap_combis_on_turn,
-        # because I often reference three_card_wrap_combis_on_turn[0] in other functions
-        final_three_card_wrap_combis_on_turn = []
-        if three_card_wrap_combis_on_turn:
-            for combi in three_card_wrap_combis_on_turn:
-                if any(card > 14 for card in combi):
-                    pass
+                num = 1
+            if self.turn1_nums[num] - self.turn1_nums[num + 1] == 1:  # 8 7
+                if self.turn1_nums[num + 1] - self.turn1_nums[num + 2] == 1:  # 6
+                    three_card_wrap_combis_on_turn1 = [three_card_wrap_combis_on_turn1[0]]
+                elif self.turn1_nums[num + 1] - self.turn1_nums[num + 2] == 2:  # 5
+                    three_card_wrap_combis_on_turn1 = three_card_wrap_combis_on_turn1[:2]
+                elif self.turn1_nums[num + 1] - self.turn1_nums[num + 2] == 3:  # 4
+                    three_card_wrap_combis_on_turn1 = three_card_wrap_combis_on_turn1[:3]
                 else:
-                    final_three_card_wrap_combis_on_turn.append(combi)
+                    three_card_wrap_combis_on_turn1 = []
+            else:
+                # Think about and consider adding more cases
+                three_card_wrap_combis_on_turn1 = []
+        if self.did_straight_complete_on_turn2:
+            if self.turn2_nums[0] - self.turn2_nums[2] <= 4:  # straight completed with first three cards
+                num = 0
+            else:
+                num = 1
+            if self.turn2_nums[num] - self.turn2_nums[num+1] == 1:  # 8 7
+                if self.turn2_nums[num+1] - self.turn2_nums[num+2] == 1:  # 6
+                    three_card_wrap_combis_on_turn2 = [three_card_wrap_combis_on_turn2[0]]
+                elif self.turn2_nums[num+1] - self.turn2_nums[num+2] == 2:  # 5
+                    three_card_wrap_combis_on_turn2 = three_card_wrap_combis_on_turn2[:2]
+                elif self.turn2_nums[num+1] - self.turn2_nums[num+2] == 3:  # 4
+                    three_card_wrap_combis_on_turn2 = three_card_wrap_combis_on_turn2[:3]
+                else:
+                    three_card_wrap_combis_on_turn2 = []
+            else:
+                # Think about and consider adding more cases
+                three_card_wrap_combis_on_turn2 = []
 
-        if not final_three_card_wrap_combis_on_turn:
-            return False, []
-        # Sort combis from largest to smallest
-        final_three_card_wrap_combis_on_turn = sorted(final_three_card_wrap_combis_on_turn,reverse=True)
-        return True, final_three_card_wrap_combis_on_turn
+        # Remove any numbers higher than 14;
+        # I reference three_card_wrap_combi[0] in other functions
+        final_three_card_wrap_combis_on_flop1 = []
+        for combi in three_card_wrap_combis_on_turn1:
+            if all(num <= 14 for num in combi):
+                final_three_card_wrap_combis_on_flop1.append(combi)
+        final_three_card_wrap_combis_on_flop2 = []
+        for combi in three_card_wrap_combis_on_turn2:
+            if all(num <= 14 for num in combi):
+                final_three_card_wrap_combis_on_flop2.append(combi)
+
+        # Nullify if board paired or flush completed
+        if self.did_board_pair_on_turn1 or self.did_flush_completed_on_turn1:
+            three_card_wrap_combis_on_turn1 = []
+        if self.did_board_pair_on_turn2 or self.did_flush_completed_on_turn2:
+            three_card_wrap_combis_on_turn2 = []
+
+        is_there_wrap_on_turn1 = True if three_card_wrap_combis_on_turn1 else False
+        is_there_wrap_on_turn2 = True if three_card_wrap_combis_on_turn2 else False
+        return (is_there_wrap_on_turn1, three_card_wrap_combis_on_turn1,
+                is_there_wrap_on_turn2, three_card_wrap_combis_on_turn2)
 
     #--------------------------------------------------------------------------------------------------
     """
@@ -1427,7 +1435,6 @@ class FillMyHandOnTurn:
                     turned_nut_straight_turn2 = True
                 else:
                     if len(self.two_card_combi_completing_straight_on_turn2) >= 2:
-                        breakpoint()
                         for two_card_combi in self.two_card_combi_completing_straight_on_turn2[1:]:
                             if all(card in self.num_list for card in two_card_combi):
                                 turned_some_straight_turn2 = True
@@ -1521,22 +1528,23 @@ class FillMyHandOnTurn:
         if self.list_of_all_three_card_wrap_combi_turn1:
             if all(card in self.num_list for card in self.list_of_all_three_card_wrap_combi_turn1[0]):
                 nut_wrap_in_my_hand_turn1 = True
+                any_wrap_in_my_hand_turn1 = True
             elif any(all(card in self.num_list for card in wrap) for wrap in self.list_of_all_three_card_wrap_combi_turn1):
                 any_wrap_in_my_hand_turn1 = True
         if self.list_of_all_three_card_wrap_combi_turn2:
             if all(card in self.num_list for card in self.list_of_all_three_card_wrap_combi_turn2[0]):
                 nut_wrap_in_my_hand_turn2 = True
+                any_wrap_in_my_hand_turn2 = True
             elif any(all(card in self.num_list for card in wrap) for wrap in self.list_of_all_three_card_wrap_combi_turn2):
                 any_wrap_in_my_hand_turn2 = True
-
+        # breakpoint()
         # Nullification if board paired or flush completed, if so rate wrap draw as None
-        nut_wrap_in_my_hand_turn1 = False if (self.did_board_pair_on_turn1 or self.did_flush_completed_on_turn1 or self.did_straight_complete_on_turn1) else nut_wrap_in_my_hand_turn1
-        any_wrap_in_my_hand_turn1 = False if (self.did_board_pair_on_turn1 or self.did_flush_completed_on_turn1 or self.did_straight_complete_on_turn1) else any_wrap_in_my_hand_turn1
-        nut_wrap_in_my_hand_turn2 = False if (self.did_board_pair_on_turn2 or self.did_flush_completed_on_turn2 or self.did_straight_complete_on_turn2) else nut_wrap_in_my_hand_turn2
-        any_wrap_in_my_hand_turn2 = False if (self.did_board_pair_on_turn1 or self.did_flush_completed_on_turn1 or self.did_straight_complete_on_turn1) else any_wrap_in_my_hand_turn2
+        # N.B. I got list_of_three_card_wrap_combi to account for straight completing; so no need to nullify here
+        nut_wrap_in_my_hand_turn1 = False if (self.did_board_pair_on_turn1 or self.did_flush_completed_on_turn1) else nut_wrap_in_my_hand_turn1
+        any_wrap_in_my_hand_turn1 = False if (self.did_board_pair_on_turn1 or self.did_flush_completed_on_turn1) else any_wrap_in_my_hand_turn1
+        nut_wrap_in_my_hand_turn2 = False if (self.did_board_pair_on_turn2 or self.did_flush_completed_on_turn2) else nut_wrap_in_my_hand_turn2
+        any_wrap_in_my_hand_turn2 = False if (self.did_board_pair_on_turn1 or self.did_flush_completed_on_turn1) else any_wrap_in_my_hand_turn2
 
-        # any_wrap_in_my_hand_turn1 = True if nut_wrap_in_my_hand_turn1 else any_wrap_in_my_hand_turn1
-        # any_wrap_in_my_hand_turn2 = True if nut_wrap_in_my_hand_turn2 else any_wrap_in_my_hand_turn2
         return nut_wrap_in_my_hand_turn1, nut_wrap_in_my_hand_turn2, any_wrap_in_my_hand_turn1, any_wrap_in_my_hand_turn2
 
     def set_on_turn(self):
