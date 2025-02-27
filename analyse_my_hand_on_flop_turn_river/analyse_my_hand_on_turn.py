@@ -425,6 +425,7 @@ class AnalyseTurnDecision:
                                       hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
                                       my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet, am_i_in_position_to_bettor,
                                       higest_SPR_of_other_players_in_pot):
+        # breakpoint()
         # two helpers to be used further down below
         straight_completed_on_flop1 = True if AMHOF.is_straight_completed_on_flop1 else False
         straight_completed_on_flop2 = True if AMHOF.is_straight_completed_on_flop2 else False
@@ -846,7 +847,7 @@ class AnalyseTurnDecision:
                                                                    my_SPR_before_any_betting, no_players_in_pot, SPR_of_table_not_including_me,
                                                                    higest_SPR_of_other_players_in_pot, am_i_in_position_to_bettor)
         # Treat Straight completed on turn separately
-        if AMHOT.did_straight_complete_on_turn1 or AMHOT.did_straight_complete_on_turn2:
+        if AMHOT.turned_nut_straight_turn1 or AMHOT.turned_nut_straight_turn2:
             return self.turned_nut_straight_on_a_turn(no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, hand_ratings_turn1_summary,
                                                       hand_ratings_turn2_summary, hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
                                                       my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet, am_i_in_position_to_bettor,

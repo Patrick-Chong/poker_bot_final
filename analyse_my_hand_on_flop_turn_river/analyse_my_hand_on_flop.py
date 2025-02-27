@@ -177,7 +177,7 @@ class AnalyseFlopDecision:
                             return 'FOLD', False
                         else:
                             return 'CALL', False
-
+        # breakpoint()
         # possible non-nutted houses on flop: 1) underhouse, 2) trips, 3) nut house with overhouse avail
         if no_players_to_act_ahead_of_me <= 1:
             if not guy_to_right_bet_size:
@@ -199,15 +199,16 @@ class AnalyseFlopDecision:
                     # fold to 3-bet, unlikely someone 3-bets without having the nuts and you are being dominated...
 
         else:
+            # bot_run32_scenario2 trips low card paired, only 2 overs. Top set noth complete ob
             # I am OOP here, more than one player ahead of me to act
             if (AMHOF.flopped_underhouse_flop1 or AMHOF.flopped_trips_flop1 or AMHOF.flopped_house_with_overhouse_avail_flop1) and \
                 any([hand_ratings_flop2_summary.get('made_hand_unlikely_to_change'),
-                     hand_ratings_flop2_summary.get('made_hand_but_pot_dominated'),
+                     hand_ratings_flop2_summary.get('made_hand_but_pot_dominated'),  # Consider removing this
                      hand_ratings_flop2_summary.get('strong_draw'),
                      hand_ratings_flop2_summary.get('monster_draw')]) or \
                 (AMHOF.flopped_underhouse_flop2 or AMHOF.flopped_trips_flop2 or AMHOF.flopped_house_with_overhouse_avail_flop2) and \
                 any([hand_ratings_flop1_summary.get('made_hand_unlikely_to_change'),
-                     hand_ratings_flop1_summary.get('made_hand_but_pot_dominated'),
+                     hand_ratings_flop1_summary.get('made_hand_but_pot_dominated'),  # Consider removing this
                      hand_ratings_flop1_summary.get('strong_draw'),
                      hand_ratings_flop1_summary.get('monster_draw')]):
                 if not guy_to_right_bet_size:

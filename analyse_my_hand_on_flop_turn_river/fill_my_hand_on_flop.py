@@ -1746,7 +1746,7 @@ class FillHandOnFlop(FlopHelper):
         # Check if I have trips on a 'low' paired board
         if self.high_or_low_paired_board_flop1 == 'low':
             overcards_to_non_top_card_paired_flop1 = 0
-            for card in self.num_list:
+            for card in set(self.num_list):
                 if card > self.flop1_nums[0]:
                     overcards_to_non_top_card_paired_flop1 += 1
             non_top_card_paired_trips_in_my_hand_flop1 = True if self.flop1_nums[1] in self.num_list else False
@@ -1754,13 +1754,13 @@ class FillHandOnFlop(FlopHelper):
             non_top_card_paired_trips_less_than_three_overcards_flop1 = True if overcards_to_non_top_card_paired_flop1 < 3 and non_top_card_paired_trips_in_my_hand_flop1 else False
         if self.high_or_low_paired_board_flop2 == 'low':
             overcards_to_non_top_card_paired_flop2 = 0
-            for card in self.num_list:
+            for card in set(self.num_list):
                 if card > self.flop2_nums[0]:
                     overcards_to_non_top_card_paired_flop2 += 1
             non_top_card_paired_trips_in_my_hand_flop2 = True if self.flop2_nums[1] in self.num_list else False
-            non_top_card_paired_trips_three_more_overcards_flop1 = True if overcards_to_non_top_card_paired_flop2 >= 3 and non_top_card_paired_trips_in_my_hand_flop2 else False
+            non_top_card_paired_trips_three_more_overcards_flop2 = True if overcards_to_non_top_card_paired_flop2 >= 3 and non_top_card_paired_trips_in_my_hand_flop2 else False
             non_top_card_paired_trips_less_than_three_overcards_flop2 = True if overcards_to_non_top_card_paired_flop2 < 3 and non_top_card_paired_trips_in_my_hand_flop2 else False
-
+        # breakpoint()
         # Nullify, if I have the non-paired card in my hand I have the house, and this is account for elsewhere.
         if self.flop1_nums[2] in self.num_list:
             top_card_paired_trips_three_more_overcards_flop1 = False
