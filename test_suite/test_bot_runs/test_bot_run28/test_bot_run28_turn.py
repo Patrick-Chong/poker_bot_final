@@ -367,3 +367,107 @@ class TestScenarios(TestTurnScenarios):
         breakpoint()
         assert action_on_turn == 'BET'
         assert check_raise_hand_condition
+
+
+    # 59:27
+    # bot_run28_scenario8
+    def test_bot_run_scenario8(self):
+        """
+        Checked on flop I hit nut straight one board and second nut straight on other.
+        It was just BET before me, and I folded, should at least call if not raise.
+
+        Issue: my second nut straight on turn2 isn't being detected.
+        """
+        guy_to_right_bet_size = 3.6
+        pot_size = 7.2
+        total_pot_including_bets = 3.6
+        my_position = 4
+        num_list = [13, 10, 9, 6, 4, 3]
+        suit_list = ['D', 'C', 'S', 'S', 'D', 'H']
+        big_blind = 0.6
+
+        turn1, turn2 = [[10, 'S'], [7, 'C'], [5, 'H'], [3, 'S']], [[12, 'D'], [9, 'C'], [8, 'C'], [7, 'S']]
+        extra_information = dict()
+        no_players_to_act_ahead_of_me = 2
+        my_SPR = 29
+        my_SPR_before_any_betting = 29
+        has_it_been_three_bet = True
+        player_plaques = {1: 'blue', 2: 'blue', 3: 'orange', 4: None, 5: None, 6: None, }
+        SPR_of_table = {1: 10, 2: 10, 3: 20, 4: 10, 5: 10, 6: 9}
+        SPR_of_table_not_including_me = {opp: SPR_of_table[opp] for opp in SPR_of_table if opp != my_position}
+        no_players_in_pot = 6
+        am_i_in_position_to_bettor = True
+
+        # AMHOF is added just as a filler so things don't break downstream
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[10, 'S'], [5, 'H'], [3, 'S']], [[9, 'C'], [8, 'C'], [7, 'S']],
+                               my_position, extra_information)
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list,
+                                                                                                        suit_list,
+                                                                                                        turn1,
+                                                                                                        turn2)
+
+        action_on_turn, check_raise_hand_condition = self.analyse_turn(guy_to_right_bet_size, pot_size, my_position,
+                                                                       num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary,
+                                                                       hand_ratings_board2_summary, AMHOT,
+                                                                       extra_information,
+                                                                       no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting,
+                                                                       has_it_been_three_bet, player_plaques,
+                                                                       SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets,
+                                                                       am_i_in_position_to_bettor, AMHOF,
+                                                                       SPR_of_table_not_including_me)
+        # breakpoint()
+        assert action_on_turn == 'CALL'
+        assert not check_raise_hand_condition
+
+    # 01:01:01
+    # bot_run28_scenario9
+    def test_bot_run_scenario9(self):
+        """
+        Hit trips on both turns, I was aggressor on flop.
+        """
+        guy_to_right_bet_size = 0
+        pot_size = 9
+        total_pot_including_bets = 9
+        my_position = 1
+        num_list = [13, 8, 7, 5, 3, 2]
+        suit_list = ['H', 'D', 'S', 'H', 'D', 'S']
+        big_blind = 0.6
+
+        turn1, turn2 = [[7, 'H'], [6, 'C'], [5, 'C'], [3, 'D']], [[14, 'H'], [13, 'D'], [13, 'S '], [9, 'S']]
+        extra_information = {'i_bet_on_flop' : True}
+        no_players_to_act_ahead_of_me = 1
+        my_SPR = 8
+        my_SPR_before_any_betting = 8
+        has_it_been_three_bet = False
+        player_plaques = {1: None, 2: None, 3: None, 4: None, 5: None, 6: None, }
+        SPR_of_table = {1: 8, 2: 0, 3: 0, 4: 0, 5: 0, 6: 7}
+        SPR_of_table_not_including_me = {opp: SPR_of_table[opp] for opp in SPR_of_table if opp != my_position}
+        no_players_in_pot = 2
+        am_i_in_position_to_bettor = False
+
+        # AMHOF is added just as a filler so things don't break downstream
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[6, 'C'], [5, 'C'], [3, 'D']], [[14, 'H'], [13, 'S '], [9, 'S']],
+                               my_position, extra_information)
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list,
+                                                                                                        suit_list,
+                                                                                                        turn1,
+                                                                                                        turn2)
+
+        action_on_turn, check_raise_hand_condition = self.analyse_turn(guy_to_right_bet_size, pot_size, my_position,
+                                                                       num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary,
+                                                                       hand_ratings_board2_summary, AMHOT,
+                                                                       extra_information,
+                                                                       no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting,
+                                                                       has_it_been_three_bet, player_plaques,
+                                                                       SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets,
+                                                                       am_i_in_position_to_bettor, AMHOF,
+                                                                       SPR_of_table_not_including_me)
+        breakpoint()
+        assert action_on_turn == 'CALL'
+        assert not check_raise_hand_condition

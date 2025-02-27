@@ -188,9 +188,9 @@ class AnalyseFlopDecision:
                     return 'BET', False
             else:
                 if (AMHOF.flopped_underhouse_flop1 or AMHOF.flopped_trips_flop1 or AMHOF.flopped_house_with_overhouse_avail_flop1) and \
-                        (AMHOF.nothing_completed_flop2 or flopped_something_weak_flop2) or \
+                        (AMHOF.nothing_completed_flop2 or flopped_something_weak_flop2 or any([hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary])) or \
                    (AMHOF.flopped_underhouse_flop2 or AMHOF.flopped_trips_flop2 or AMHOF.flopped_house_with_overhouse_avail_flop2) and \
-                        (AMHOF.nothing_completed_flop1 or flopped_something_weak_flop1):
+                        (AMHOF.nothing_completed_flop1 or flopped_something_weak_flop1 or any([hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop1_summary])):
                     if not has_it_been_three_bet and (my_SPR_before_any_betting >= 4 or higest_SPR_of_other_players_in_pot <= 1.5):
                         # if SPR is between 1.5 and 4, I prefer to fold and save money for better spots, as my hand could be dominated.
                         return 'CALL', False
@@ -217,11 +217,14 @@ class AnalyseFlopDecision:
                         return 'CALL', False
                 # As per above, fold to 3-bet, someone likely has the dominating hand..
 
-        # bot_run12 - scenario4_trips_under_card_paired_with_three_or_more_overcards_nothing_complete_ob
+        # bot_run12 - scenario4_trips_under_card_paired_with_three_or_more_over-cards_nothing_complete_ob
+        # This was betting with 4 people ahead, and I didn't have much on ob, doesn't seem quite right
+        # bot_run28_scenario5 trips with 3 over-cards and nothing much on ob
         if (AMHOF.flopped_non_top_card_paired_trips_three_more_overcards_flop1 and flopped_something_weak_flop2) or \
                 (AMHOF.flopped_non_top_card_paired_trips_three_more_overcards_flop2 and flopped_something_weak_flop1):
-            if not guy_to_right_bet_size:
-                return 'BET', False
+            if no_players_to_act_ahead_of_me <= 1:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
             else:
                 # I think fold to a 3-bet, you are likely not good, or there are much better spots.
                 if not has_it_been_three_bet or my_SPR_before_any_betting <= 1:

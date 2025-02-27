@@ -139,26 +139,25 @@ class TestScenarios(TestFlopScenarios):
         num_list = [14, 13, 12, 9, 8, 4]
         suit_list = ['H', 'S', 'D', 'D', 'D', 'C']
         big_blind = 0.6
-        fold_tracker = {1: True, 2: False, 3: False, 4: True, 5: False, 6: False}
+        fold_tracker = {1: True, 2: False, 3: True, 4: False, 5: True, 6: True}
 
-        flop1, flop2 = [[9, 'C'], [4, 'H'], [3, 'H']], [[10, 'D'], [8, 'S'], [5, 'C']]
-        turn1, turn2 = [[11, 'S'], [9, 'C'], [4, 'H'], [3, 'H']], [[13, 'H'], [10, 'D'], [8, 'S'], [5, 'C']]
-        river1, river2 = [[11, 'H'], [9, 'H'], [8, 'S'], [7, 'C'], [4, 'C']], [[14, 'H'], [12, 'S'], [3, 'S'],
-                                                                               [3, 'D'], [2, 'S']]
+        flop1, flop2 = [[14, 'C'], [10, 'H'], [5, 'S']], [[9, 'C'], [6, 'C'], [5, 'D']]
+        turn1, turn2 = [[14, 'C'], [11, 'S'], [10, 'H'], [5, 'S']], [[9, 'C'], [8, 'C'], [6, 'C'], [5, 'D']]
+        river1, river2 = [[14, 'C'], [12, 'S'], [11, 'S'], [10, 'H'], [5, 'S']], [[9, 'C'], [8, 'C'], [8, 'H'], [6, 'C'], [5, 'D']]
         extra_information = {'checked_on_turn': True}
         no_players_to_act_ahead_of_me = 0
-        my_SPR = 25
-        my_SPR_before_any_betting = 25
+        my_SPR = 30
+        my_SPR_before_any_betting = 30
         has_it_been_three_bet = False
-        player_plaques = {1: None, 2: 'blue', 3: 'blue', 4: 'orange', 5: 'grey', 6: None}
-        SPR_of_table = {1: 0, 2: 25, 3: 25, 4: 0, 5: 25, 6: 25}
+        player_plaques = {1: 'grey', 2: 'grey', 3: 'orange', 4: 'grey', 5: 'grey', 6: 'grey'}
+        SPR_of_table = {1: 0, 2: 30, 3: 0, 4: 12, 5: 0, 6: 0}
         no_players_in_pot = 4
         SPR_of_table_not_including_me = {plyr: SPR_of_table[plyr] for plyr in SPR_of_table if plyr != my_position}
 
         hand_ratings_river1, hand_ratings_river2, hand_ratings_river1_summary, hand_ratings_river2_summary = self.set_up_fill_river_ratings(
             num_list, suit_list, river1, river2, my_position, extra_information)
 
-        action_on_flop, check_raise_hand_condition = self.analyse_river(guy_to_right_bet_size, pot_size,
+        action_on_river, check_raise_hand_condition = self.analyse_river(guy_to_right_bet_size, pot_size,
                                                                         my_position, num_list, suit_list, big_blind,
                                                                         hand_ratings_river1, hand_ratings_river2,
                                                                         hand_ratings_river1_summary,
@@ -172,6 +171,6 @@ class TestScenarios(TestFlopScenarios):
                                                                         river1, river2, fold_tracker,
                                                                         flop1, flop2, turn1, turn2,
                                                                         SPR_of_table_not_including_me)
-        # breakpoint()
-        assert action_on_flop == 'CALL'
-        assert check_raise_hand_condition
+        breakpoint()
+        assert action_on_river == 'CALL'
+        assert not check_raise_hand_condition

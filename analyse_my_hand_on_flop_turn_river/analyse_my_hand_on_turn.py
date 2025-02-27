@@ -113,6 +113,7 @@ class AnalyseTurnDecision:
 
 
         # bot_run28 scenario6 turned_trips on both turns, I was aggressor on flop
+        # bot_run28 scenario9, same as above
         if AMHOT.turned_trips_turn1 and AMHOT.turned_trips_turn2:
             if not guy_to_right_bet_size or higest_SPR_of_other_players_in_pot <= 1.5 or my_SPR_before_any_betting <= 1.5:
                 return 'BET', False
@@ -429,9 +430,6 @@ class AnalyseTurnDecision:
         straight_completed_on_flop2 = True if AMHOF.is_straight_completed_on_flop2 else False
         straight_completed_on_turn_not_flop1 = True if hand_ratings_turn1_summary.get('shared_nuts') and not straight_completed_on_flop1 else False
         straight_completed_on_turn_not_flop2 = True if hand_ratings_turn2_summary.get('shared_nuts') and not straight_completed_on_flop2 else False
-        # breakpoint()
-
-
 
         # See bot_run28 scenario5; and in general I had a look at stronger_draws I would get it in on turn
         # If I have stronger_draw on one turn and the nut straight on the other.
@@ -451,13 +449,21 @@ class AnalyseTurnDecision:
                 if not guy_to_right_bet_size:
                     return 'BET', True
                 else:
-                    # Leave both scenarios here, I bet in both but might want to add other considerations later.
-                    # Call even a 3-bet my hand is too strong to fold.
-                    return 'BET', True
+                    if my_SPR_before_any_betting <= 4 or higest_SPR_of_other_players_in_pot <= 4:
+                        return 'BET', False
+                    else:
+                        # Don't think I should get it in, other turn I could be dominated and getting rolled.
+                        return 'CALL', False
             else:
-                # Here my hand is very strong, I am planning to check raise get it in.
-                # Can change it later if this is too aggro, but I don't think so!
-                return 'BET', True
+                # Initially had this as get this in but nah, better
+                if not guy_to_right_bet_size:
+                    return 'BET', True
+                else:
+                    if my_SPR_before_any_betting <= 4 or higest_SPR_of_other_players_in_pot <= 4:
+                        return 'BET', False
+                    else:
+                        # Don't think I should get it in, other turn I could be dominated and getting rolled.
+                        return 'CALL', False
 
         # same as above nut straight MADE ON TURN, but with with weaker draw
         if (straight_completed_on_turn_not_flop1 and hand_ratings_turn2_summary.get('weaker_draw')) or \

@@ -146,6 +146,7 @@ class FillMyHandOnRiver:
         hand_ratings_river1['sth_strong_nothing_completed_on_river']['any_set_nothing_complete'] = True if self.did_i_river_set_nothing_complete_river1 else False
         hand_ratings_river1['sth_strong_nothing_completed_on_river']['top_two_pair_nothing_complete'] = self.did_i_river_top_two_pair_nothing_complete_river1
         hand_ratings_river1['sth_strong_completed_on_river']['trips'] = True if self.did_i_river_quads_or_house_on_river1 == 'trips' else False
+        hand_ratings_river1['sth_strong_completed_on_river']['nut_house_with_overhouse_avail'] = True if self.did_i_river_quads_or_house_on_river1 == 'nut_house_with_overhouse_avail' else False
         hand_ratings_river1['sth_strong_completed_on_river']['some_house'] = True if self.did_i_river_quads_or_house_on_river1 == 'some_house' else False
         hand_ratings_river1['sth_strong_completed_on_river']['some_flush_made_on_river'] = True if self.did_i_river_flush_on_river1 else False
         hand_ratings_river1['sth_strong_completed_on_river']['non_nut_straight_made_on_river_no_straights_avail_on_turn'] = True if self.did_i_river_straight_on_river1 == 'some_straight' else False
@@ -154,6 +155,7 @@ class FillMyHandOnRiver:
         hand_ratings_river2['sth_strong_nothing_completed_on_river']['any_set_nothing_complete'] = True if self.did_i_river_set_nothing_complete_river2 else False
         hand_ratings_river2['sth_strong_nothing_completed_on_river']['top_two_pair_nothing_complete'] = self.did_i_river_top_two_pair_nothing_complete_river2
         hand_ratings_river2['sth_strong_completed_on_river']['trips'] = True if self.did_i_river_quads_or_house_on_river2 == 'trips' else False
+        hand_ratings_river2['sth_strong_completed_on_river']['nut_house_with_overhouse_avail'] = True if self.did_i_river_quads_or_house_on_river2 == 'nut_house_with_overhouse_avail' else False
         hand_ratings_river2['sth_strong_completed_on_river']['some_house'] = True if self.did_i_river_quads_or_house_on_river2 == 'some_house' else False
         hand_ratings_river2['sth_strong_completed_on_river']['some_flush_made_on_river'] = True if self.did_i_river_flush_on_river2 else False
         hand_ratings_river2['sth_strong_completed_on_river']['non_nut_straight_made_on_river_no_straights_avail_on_turn'] = True if self.did_i_river_straight_on_river2 == 'some_straight' else False
@@ -529,7 +531,7 @@ class FillMyHandOnRiver:
         unpaired_cards_on_river2 = set(card for card in self.count_of_each_nums_on_river2 if self.count_of_each_nums_on_river2[card] == 1)
         paired_cards_on_river1_list = list(paired_cards_on_river1)  # need it in list form for indexing below
         paired_cards_on_river2_list = list(paired_cards_on_river2)  # need it in list form for indexing below
-
+        # breakpoint()
         if paired_cards_on_river1:
             # river 1:
             # check for quads
@@ -562,6 +564,7 @@ class FillMyHandOnRiver:
                         what_house_did_i_hit_river1 = 'over_house'
                     elif len(my_hand & paired_cards_on_river1) >= 1:
                         what_house_did_i_hit_river1 = 'some_house' if len(my_hand & paired_cards_on_river1) + len(my_hand & unpaired_cards_on_river1) >= 2 else None
+                        what_house_did_i_hit_river1 = 'nut_house_with_overhouse_avail' if what_house_did_i_hit_river1 == 'some_house' and max(unpaired_cards_on_river1) in self.num_list else what_house_did_i_hit_river1
                     elif self.river1_nums.count(self.river1_nums[1]) >= 2 and self.river2_nums.count(self.river1_nums[0]) >= 1:
                         # special case, e.g. 10 7 7 6 4, and I have 10, 7 in my hand and there is a 10 on other river
                         if self.num_list.count(self.river1_nums[0]) >= 1 and self.num_list.count(self.river1_nums[1]) >= 1:
@@ -609,6 +612,7 @@ class FillMyHandOnRiver:
                         what_house_did_i_hit_river2 = 'over_house'
                     elif len(my_hand & paired_cards_on_river2) >= 1:
                         what_house_did_i_hit_river2 = 'some_house' if len(my_hand & paired_cards_on_river2) + len(my_hand & unpaired_cards_on_river2) >= 2 else None
+                        what_house_did_i_hit_river2 = 'nut_house_with_overhouse_avail' if what_house_did_i_hit_river2 == 'some_house' and max(unpaired_cards_on_river2) in self.num_list else what_house_did_i_hit_river2
                     elif self.river2_nums.count(self.river2_nums[1]) >= 2 and self.river1_nums.count(self.river2_nums[0]) >= 1:
                         # special case, e.g. 10 7 7 6 4, and I have 10, 7 in my hand and there is a 10 on other river
                         if self.num_list.count(self.river2_nums[0]) >= 1 and self.num_list.count(self.river2_nums[1]) >= 1:

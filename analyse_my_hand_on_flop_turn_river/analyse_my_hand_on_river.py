@@ -190,6 +190,17 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     if not has_it_been_three_bet:
                         return 'CALL', False
 
+        # See bot_run28 scenario3 checked on turn and I hit nut house on river with overhouse avail, IP
+        if hand_ratings_river2['sth_strong_completed_on_river'].get('nut_house_with_overhouse_avail') or \
+                hand_ratings_river1['sth_strong_completed_on_river'].get('nut_house_with_overhouse_avail'):
+            if extra_information.get('checked_on_turn'):
+                if guy_to_right_bet_size:
+                    if not has_it_been_three_bet:
+                        return 'CALL', False
+                else:
+                    if no_players_to_act_ahead_of_me <= 1:
+                        return 'BET', False
+
         # TODO: one big consideration is if nuts change don the river and you are hu or even not and it is checked to you
         # this is a high risk pay but worth it in a lot of situations, just writing here as a reminder
 

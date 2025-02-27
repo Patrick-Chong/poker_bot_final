@@ -38,6 +38,12 @@ class FlopHelper:
         self.nut_flush_nums_flop2 = self.made_flush_on_flop_generator[4]
         self.nut_flush_suit_flop2 = self.made_flush_on_flop_generator[5]
 
+        self.second_nut_flush_check_on_flop_generator = self.made_second_nut_flush_on_flop()
+        self.second_nut_flush_nums_flop1 = self.second_nut_flush_check_on_flop_generator[0]
+        self.second_nut_flush_suit_flop1 = self.second_nut_flush_check_on_flop_generator[1]
+        self.second_nut_flush_nums_flop2 = self.second_nut_flush_check_on_flop_generator[2]
+        self.second_nut_flush_suit_flop2 = self.second_nut_flush_check_on_flop_generator[3]
+
         # Is there a made straight on either flops
         self.made_straight_on_flop_generator = self.made_straight_on_flop()
         self.is_straight_completed_on_flop1 = self.made_straight_on_flop_generator[0]
@@ -195,6 +201,33 @@ class FlopHelper:
         # N.B No need to nullify, if there is a flush on board it is impossible for the board to be paired!
         return is_flush_completed_flop1, is_flush_completed_flop2, nut_flush_nums_flop1,\
                nut_flush_suit_flop1, nut_flush_nums_flop2, nut_flush_suit_flop2
+
+    def made_second_nut_flush_on_flop(self):
+        """To work out second nut flush nums, start with nut flush nums
+        take one away from it, and check it is not on the flop;
+        if it is then tak another one away from it, and keep doing this
+        until it is not on the flop."""
+        second_nut_flush_nums_flop1, second_nut_flush_suit_flop1 = None, None
+        second_nut_flush_nums_flop2, second_nut_flush_suit_flop2 = None, None
+
+        if self.nut_flush_nums_flop1:
+            potential_sec_nut_flush_nums_flop1 = self.nut_flush_nums_flop1 - 1
+            while potential_sec_nut_flush_nums_flop1 >= 2:
+                if [potential_sec_nut_flush_nums_flop1, self.nut_flush_suit_flop1] in self.flop1:
+                    potential_sec_nut_flush_nums_flop1 -= 1
+                else:
+                    second_nut_flush_nums_flop1, second_nut_flush_suit_flop1 = potential_sec_nut_flush_nums_flop1, self.nut_flush_suit_flop1
+                    break
+        if self.nut_flush_nums_flop2:
+            potential_sec_nut_flush_nums_flop2 = self.nut_flush_nums_flop2 - 1
+            while potential_sec_nut_flush_nums_flop2 >= 2:
+                if [potential_sec_nut_flush_nums_flop2, self.nut_flush_suit_flop2] in self.flop2:
+                    potential_sec_nut_flush_nums_flop2 -= 1
+                else:
+                    second_nut_flush_nums_flop2, second_nut_flush_suit_flop2 = potential_sec_nut_flush_nums_flop2, self.nut_flush_suit_flop2
+                    break
+
+        return second_nut_flush_nums_flop1, second_nut_flush_suit_flop1, second_nut_flush_nums_flop2, second_nut_flush_suit_flop2
 
     def made_straight_on_flop(self):
         """
@@ -943,8 +976,11 @@ class FillHandOnFlop(FlopHelper):
         self.overhouse_on_flop2 = self.overhouse_check_on_flop_generator[1]
 
         self.nut_flush_check_on_flop_generator = self.nut_flush_check()
-        self.flopped_nut_flush_on_flop1 = self.nut_flush_check_on_flop_generator[0]
-        self.flopped_nut_flush_on_flop2 = self.nut_flush_check_on_flop_generator[1]
+        self.flopped_nut_flush_flop1 = self.nut_flush_check_on_flop_generator[0]
+        self.flopped_nut_flush_flop2 = self.nut_flush_check_on_flop_generator[1]
+        self.second_nut_flush_check_on_flop_generator = self.second_nut_flush_check()
+        self.flopped_second_nut_flush_flop1 = self.second_nut_flush_check_on_flop_generator[0]
+        self.flopped_second_nut_flush_flop2 = self.second_nut_flush_check_on_flop_generator[1]
 
         self.quads_check_generator = self.quads_checker()
         self.flopped_quads_flop1 = self.quads_check_generator[0]
@@ -1175,13 +1211,13 @@ class FillHandOnFlop(FlopHelper):
         # MADE HAND WON'T CHANGE
         # flop1
         hand_ratings_flop1_made['made_hand_wont_change']['overhouse_on_flop1'] = self.overhouse_on_flop1
-        hand_ratings_flop1_made['made_hand_wont_change']['flopped_nut_flush_on_flop1'] = self.flopped_nut_flush_on_flop1
+        hand_ratings_flop1_made['made_hand_wont_change']['flopped_nut_flush_flop1'] = self.flopped_nut_flush_flop1
         hand_ratings_flop1_made['made_hand_wont_change']['flopped_quads_flop1'] = self.flopped_quads_flop1
         hand_ratings_flop1_made['made_hand_wont_change']['flopped_straight_flush_on_either_flops'] = self.flopped_straight_flush_on_either_flops
         hand_ratings_flop1_made['made_hand_wont_change']['nut_house_not_shared_flop1'] = self.nut_house_not_shared_flop1
         # flop2
         hand_ratings_flop2_made['made_hand_wont_change']['overhouse_on_flop2'] = self.overhouse_on_flop2
-        hand_ratings_flop2_made['made_hand_wont_change']['flopped_nut_flush_on_flop2'] = self.flopped_nut_flush_on_flop2
+        hand_ratings_flop2_made['made_hand_wont_change']['flopped_nut_flush_flop2'] = self.flopped_nut_flush_flop2
         hand_ratings_flop2_made['made_hand_wont_change']['flopped_quads_flop2'] = self.flopped_quads_flop2
         hand_ratings_flop2_made['made_hand_wont_change']['nut_house_not_shared_flop2'] = self.nut_house_not_shared_flop2
         # MADE HAND UNLIKELY TO CHANGE
@@ -1240,11 +1276,11 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop1_made['made_hand_but_pot_dominated']['any_set_on_one_toned_flop1'] = self.any_set_on_one_toned_flop1
         hand_ratings_flop1_made['made_hand_but_pot_dominated']['flopped_any_straight_flop1'] = self.flopped_some_straight_flop1
         hand_ratings_flop1_made['made_hand_but_pot_dominated']['nut_flush_draw_any_set_flop1'] = self.nut_flush_draw_any_set_flop1
+        hand_ratings_flop1_made['made_hand_but_pot_dominated']['flopped_second_nut_flush_flop1'] = self.flopped_second_nut_flush_flop1
         # breakpoint()
         # flop2
-        hand_ratings_flop2_made['made_hand_but_pot_dominated']['nut_flush_draw_any_set_flop2'] = self.nut_flush_draw_any_set_flop2
-        hand_ratings_flop2_made['made_hand_but_pot_dominated']['flopped_non_top_set_nut_wrap_non_rainbow_board_flop2'] = self.flopped_non_top_set_nut_wrap_non_rainbow_board_flop2
         hand_ratings_flop2_made['made_hand_but_pot_dominated']['flopped_house_with_overhouse_avail_flop2'] = self.flopped_house_with_overhouse_avail_flop2
+        hand_ratings_flop2_made['made_hand_but_pot_dominated']['flopped_non_top_set_nut_wrap_non_rainbow_board_flop2'] = self.flopped_non_top_set_nut_wrap_non_rainbow_board_flop2
         hand_ratings_flop2_made['made_hand_but_pot_dominated']['flopped_any_set_nothing_completed_flop2'] = self.flopped_any_set_nothing_completed_flop2
         hand_ratings_flop2_made['made_hand_but_pot_dominated']['flopped_top_two_pair_with_nut_flush_draw_flop2'] = self.flopped_top_two_pair_with_nut_flush_draw_flop2
         hand_ratings_flop2_made['made_hand_but_pot_dominated']['two_pair_ace_king_no_three_bet_pre_flop2'] = self.two_pair_ace_king_no_three_bet_pre_flop2
@@ -1254,6 +1290,8 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop2_made['made_hand_but_pot_dominated']['any_set_on_dry_flop2'] = self.any_set_on_dry_flop2
         hand_ratings_flop2_made['made_hand_but_pot_dominated']['any_set_on_one_toned_flop2'] = self.any_set_on_one_toned_flop2
         hand_ratings_flop2_made['made_hand_but_pot_dominated']['flopped_any_straight_flop2'] = self.flopped_some_straight_flop2
+        hand_ratings_flop2_made['made_hand_but_pot_dominated']['nut_flush_draw_any_set_flop2'] = self.nut_flush_draw_any_set_flop2
+        hand_ratings_flop2_made['made_hand_but_pot_dominated']['flopped_second_nut_flush_flop2'] = self.flopped_second_nut_flush_flop2
 
         # breakpoint()
         # MONSTER DRAW
@@ -1855,30 +1893,16 @@ class FillHandOnFlop(FlopHelper):
     def nut_flush_check(self):
         """
         This function will check if I have the nut flush.
-        A bit awkward to check if I have nut flush; the way I do it is to check if in my hand I have the particular
-        number of the nut flush card, and keep track of all the INDEXES of the nums in my hand that matches this number.
-        Then need to look in my hand and check if for those INDEXES, the suit is the same as the nut flush suit.
         """
-        flop1_nut_flush = False
-        flop2_nut_flush = False
-        flop1_nut_flush_nums_index_tracker = []
-        flop2_nut_flush_nums_index_tracker = []
-        if self.is_flush_completed_on_flop1:
-            for pos,card in enumerate(self.num_list):
-                if card == self.nut_flush_nums_flop1:
-                    flop1_nut_flush_nums_index_tracker.append(pos)
-        for index in flop1_nut_flush_nums_index_tracker:
-            if self.suit_list[index] == self.nut_flush_suit_flop1:
-                flop1_nut_flush = True
-        if self.is_flush_completed_on_flop2:
-            for pos,card in enumerate(self.num_list):
-                if card == self.nut_flush_nums_flop2:
-                    flop2_nut_flush_nums_index_tracker.append(pos)
-        for index in flop2_nut_flush_nums_index_tracker:
-            if self.suit_list[index] == self.nut_flush_suit_flop2:
-                flop2_nut_flush = True
-
+        # N.B. zip() returns tupled items, so don't change the () below
+        flop1_nut_flush = True if (self.nut_flush_nums_flop1, self.nut_flush_suit_flop1) in list(zip(self.num_list,self.suit_list)) else False
+        flop2_nut_flush = True if (self.nut_flush_nums_flop2, self.nut_flush_suit_flop2) in list(zip(self.num_list,self.suit_list)) else False
         return flop1_nut_flush, flop2_nut_flush
+
+    def second_nut_flush_check(self):
+        flop1_second_nut_flush = True if any((self.second_nut_flush_nums_flop1, self.second_nut_flush_suit_flop1) == combi for combi in list(zip(self.num_list, self.suit_list))) else False
+        flop2_second_nut_flush = True if (self.second_nut_flush_nums_flop2, self.second_nut_flush_suit_flop2) in list(zip(self.num_list, self.suit_list)) else False
+        return flop1_second_nut_flush, flop2_second_nut_flush
 
     def top_set_no_made_flush_straight_checker(self):
         """

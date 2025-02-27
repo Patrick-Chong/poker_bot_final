@@ -424,12 +424,14 @@ class FillMyHandOnTurn:
         hand_ratings_turn1_made['made_hand_but_pot_dominated']['turned_underhouse_turn1'] = self.turned_underhouse_turn1
         hand_ratings_turn1_made['made_hand_but_pot_dominated']['turned_second_nut_house_turn1'] = self.turned_second_nut_house_turn1
         hand_ratings_turn1_made['made_hand_but_pot_dominated']['turned_weak_house_turn1'] = self.turned_weak_house_turn1
+        hand_ratings_turn1_made['made_hand_but_pot_dominated']['turned_second_nut_straight_turn1'] = self.turned_second_nut_straight_turn1
         # flop2
         hand_ratings_turn2_made['made_hand_but_pot_dominated']['turned_nut_house_with_overhouse_avail_turn2'] = self.turned_nut_house_with_overhouse_avail_turn2
         hand_ratings_turn2_made['made_hand_but_pot_dominated']['turned_underhouse_turn2'] = self.turned_underhouse_turn2
         hand_ratings_turn2_made['made_hand_but_pot_dominated']['turned_second_nut_house_turn2'] = self.turned_second_nut_house_turn2
         hand_ratings_turn2_made['made_hand_but_pot_dominated']['turned_weak_house_turn2'] = self.turned_weak_house_turn2
-
+        hand_ratings_turn2_made['made_hand_but_pot_dominated']['turned_second_nut_straight_turn1'] = self.turned_second_nut_straight_turn2
+        # breakpoint()
         did_I_hit_anything_on_turn = False
         # print and log what I hit on flop
         for made_hands in hand_ratings_turn1_made:

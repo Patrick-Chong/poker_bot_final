@@ -1220,7 +1220,7 @@ class TestFillHandOnFlop:
             amhof = FillHandOnFlop(num_list, suit_list, [[10, 'H'], [8, 'C'], [14, 'D']],
                                    [[10, 'H'], [8, 'C'], [12, 'D']], 6, {})
             amhof.overhouse_on_flop1 = overhouse_on_flop1
-            amhof.flopped_nut_flush_on_flop1 = flopped_nut_flush_on_flop1
+            amhof.flopped_nut_flush_flop1 = flopped_nut_flush_on_flop1
             amhof.flopped_quads_flop1 = flopped_quads_flop1
             amhof.flopped_straight_flush_on_either_flops = flopped_straight_flush_on_either_flops
             amhof.nut_house_not_shared_flop1 = nut_house_not_shared_flop1
@@ -1350,7 +1350,7 @@ class TestFillHandOnFlop:
             amhof = FillHandOnFlop(num_list, suit_list, [[10, 'H'], [8, 'C'], [14, 'D']],
                                    [[10, 'H'], [8, 'C'], [12, 'D']], 6, {})
             amhof.overhouse_on_flop2 = overhouse_on_flop2
-            amhof.flopped_nut_flush_on_flop2 = flopped_nut_flush_on_flop2
+            amhof.flopped_nut_flush_flop2 = flopped_nut_flush_on_flop2
             amhof.flopped_quads_flop2 = flopped_quads_flop2
             amhof.flopped_straight_flush_on_either_flops = flopped_straight_flush_on_either_flops
             amhof.nut_house_not_shared_flop2 = nut_house_not_shared_flop2
