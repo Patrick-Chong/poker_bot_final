@@ -25,7 +25,7 @@ def detect_colour_of_my_button(all_plaque_paths):
         pixels = list(ss.getdata())
         pixels_first_and_third_twice_as_big_as_middle = 0  # all_in (pink)
         pixels_second_always_twice_as_large_as_firs_and_third = 0  # call (green)
-        pixels_second_and_third_twice_as_big_as_first = 0  # check (blue)
+        pixels_third_bigger_than_first_and_second = 0  # check (blue)
         pixels_first_is_twice_as_big_as_second_and_third = 0  # bet/raise (orange)
         pixels_all_three_numbers_are_close_to_each_other = 0
 
@@ -36,15 +36,15 @@ def detect_colour_of_my_button(all_plaque_paths):
             if G > R*2 and G > B*2:
                 pixels_second_always_twice_as_large_as_firs_and_third += 1
             if G > R*2 and B > R*2:
-                pixels_second_and_third_twice_as_big_as_first += 1
-            if R > G and R > B:
+                pixels_third_bigger_than_first_and_second += 1
+            if R > G and R > B and abs(R-G) > 4 and abs(G-B) > 4:
                 pixels_first_is_twice_as_big_as_second_and_third += 1
             if abs(R-G) <= 20 and abs(G-B) <= 20:
                 pixels_all_three_numbers_are_close_to_each_other += 1
 
         allin_call_check_bet = [pixels_first_and_third_twice_as_big_as_middle,
                                 pixels_second_always_twice_as_large_as_firs_and_third,
-                                pixels_second_and_third_twice_as_big_as_first,
+                                pixels_third_bigger_than_first_and_second,
                                 pixels_first_is_twice_as_big_as_second_and_third]
 
         max_pixel_count = max(allin_call_check_bet)
