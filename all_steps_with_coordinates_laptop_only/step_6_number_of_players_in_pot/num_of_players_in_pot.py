@@ -67,7 +67,6 @@ class PlayersLeftInPot:
 		# image6.show()
 
 		# Add my position
-		fold_tracker[my_position] = True
 		images = [image2_path, image3_path, image4_path, image5_path, image6_path]
 		pointer = my_position + 1
 		pointer %= 7
