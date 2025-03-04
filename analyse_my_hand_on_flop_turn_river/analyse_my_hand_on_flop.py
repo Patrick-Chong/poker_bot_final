@@ -91,7 +91,7 @@ class AnalyseFlopDecision:
         if AMHOF.nut_house_not_shared_flop1 or AMHOF.nut_house_not_shared_flop2:
             # later can add more complex stuff if other board is completed etc, but for now bet/check-raise and get it in.
             return 'BET', True
-        
+        # breakpoint()
         # bot_run8 scenario2_trips_top_card_paired_fourth_card_on_other_flop
         # I am only losing if someone has the overhouse on the flop I have trips on
         if (AMHOF.trips_tcp_not_shared_flop1 and (AMHOF.nothing_completed_flop2 or AMHOF.is_straight_completed_on_flop2 or any([hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary]))) or \

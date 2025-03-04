@@ -298,6 +298,11 @@ class FillMyHandOnTurn:
         self.turned_trips_turn1 = self.turned_any_houses_on_turn_gen[6]
         self.turned_trips_turn2 = self.turned_any_houses_on_turn_gen[14]
 
+        # turned trips non-shared
+        self.turned_trips_non_shared_gen = self.turned_trips_non_shared()
+        self.turned_trips_non_shared_tcp_turn1 = self.turned_trips_non_shared_gen[0]
+        self.turned_trips_non_shared_tcp_turn2 = self.turned_trips_non_shared_gen[1]
+
         # MADE HAND POTENTIALLY DOMINATED
         # 1) house with overhouse avail
         # 2) underhouse
@@ -864,12 +869,24 @@ class FillMyHandOnTurn:
         # Work out if there is a straight completed on either turns - dw about board paired, I nullify below
         if (self.turn1_nums[0] - self.turn1_nums[2] <= 4) or (self.turn1_nums[1] - self.turn1_nums[3] <= 4):
             did_straight_complete_on_turn1 = True
+        if len(self.turn1_nums) == 5:  # if 14 on turn I add a 1 to turn_nums
+            if self.turn1_nums[2] - self.turn1_nums[4] <= 4:
+                did_straight_complete_on_turn1 = True
         if (self.turn2_nums[0] - self.turn2_nums[2] <= 4) or (self.turn2_nums[1] - self.turn2_nums[3] <= 4):
             did_straight_complete_on_turn2 = True
+        if len(self.turn2_nums) == 5:  # if 14 on turn I add a 1 to turn_nums
+            if self.turn2_nums[2] - self.turn2_nums[4] <= 4:
+                did_straight_complete_on_turn2 = True
 
         # Work out all the 2 card combis that complete the straight
         for turn_nums in [self.turn1_nums, self.turn2_nums]:
-            for num in range(2):
+            # Below rng calc is for when I add '1' to turn1_nums when there is a 14 on the turn!
+            rng = 2
+            if turn_nums == self.turn1_nums and len(self.turn1_nums) == 5:
+                rng = 3
+            if turn_nums == self.turn2_nums and len(self.turn2_nums) == 5:
+                rng = 3
+            for num in range(rng):
                 if turn_nums[num] - turn_nums[num+1] == 1 and turn_nums[num+1] - turn_nums[num+2] == 3:  # 10 9 6
                     two_card_straight_completing_combis_turn.append([turn_nums[num+1]-1, turn_nums[num+1]-2])
                 if turn_nums[num] - turn_nums[num+1] == 1 and turn_nums[num+1] - turn_nums[num+2] == 2:  # 10 9 7
@@ -884,9 +901,9 @@ class FillMyHandOnTurn:
                     two_card_straight_completing_combis_turn.append([turn_nums[num]-1, turn_nums[num+2]-1])
                 if turn_nums[num] - turn_nums[num+1] == 2 and turn_nums[num+1] - turn_nums[num+2] == 2:  # 10 8 6
                     two_card_straight_completing_combis_turn.append([turn_nums[num]-1, turn_nums[num+1]-1])
-
+                # breakpoint()
                 if turn_nums[num] - turn_nums[num+1] == 3 and turn_nums[num+1] - turn_nums[num+2] == 1:  # 10 7 6
-                    two_card_straight_completing_combis_turn.append([turn_nums[num+1]-1, turn_nums[num+1]-2])
+                    two_card_straight_completing_combis_turn.append([turn_nums[num]-1, turn_nums[num]-2])
 
             if turn_nums == self.turn1_nums:
                 two_card_straight_completing_combis_turn1 = two_card_straight_completing_combis_turn[:]
@@ -910,6 +927,7 @@ class FillMyHandOnTurn:
         two_card_straight_completing_combis_turn1 = sorted(two_card_straight_completing_combis_turn1, reverse=True)
         two_card_straight_completing_combis_turn2 = sorted(two_card_straight_completing_combis_turn2, reverse=True)
         # Nullification
+        # breakpoint()
         if self.did_board_pair_on_turn1 or self.did_flush_completed_on_turn1:
             did_straight_complete_on_turn1 = False
             two_card_straight_completing_combis_turn1 = []
@@ -1126,25 +1144,25 @@ class FillMyHandOnTurn:
 
         # Remove any numbers higher than 14;
         # I reference three_card_wrap_combi[0] in other functions
-        final_three_card_wrap_combis_on_flop1 = []
+        final_three_card_wrap_combis_on_turn1 = []
         for combi in three_card_wrap_combis_on_turn1:
             if all(num <= 14 for num in combi):
-                final_three_card_wrap_combis_on_flop1.append(combi)
-        final_three_card_wrap_combis_on_flop2 = []
+                final_three_card_wrap_combis_on_turn1.append(combi)
+        final_three_card_wrap_combis_on_turn2 = []
         for combi in three_card_wrap_combis_on_turn2:
             if all(num <= 14 for num in combi):
-                final_three_card_wrap_combis_on_flop2.append(combi)
-
+                final_three_card_wrap_combis_on_turn2.append(combi)
+        # breakpoint()
         # Nullify if board paired or flush completed
         if self.did_board_pair_on_turn1 or self.did_flush_completed_on_turn1:
-            three_card_wrap_combis_on_turn1 = []
+            final_three_card_wrap_combis_on_turn1 = []
         if self.did_board_pair_on_turn2 or self.did_flush_completed_on_turn2:
-            three_card_wrap_combis_on_turn2 = []
+            final_three_card_wrap_combis_on_turn2 = []
 
         is_there_wrap_on_turn1 = True if three_card_wrap_combis_on_turn1 else False
         is_there_wrap_on_turn2 = True if three_card_wrap_combis_on_turn2 else False
-        return (is_there_wrap_on_turn1, three_card_wrap_combis_on_turn1,
-                is_there_wrap_on_turn2, three_card_wrap_combis_on_turn2)
+        return (is_there_wrap_on_turn1, final_three_card_wrap_combis_on_turn1,
+                is_there_wrap_on_turn2, final_three_card_wrap_combis_on_turn2)
 
     #--------------------------------------------------------------------------------------------------
     """
@@ -1337,6 +1355,17 @@ class FillMyHandOnTurn:
                turned_quads_turn2, turned_nut_house_turn2, turned_overhouse_turn2, turned_nut_house_with_overhouse_avail_turn2, \
                turned_second_nut_house_turn2, turned_weak_house_turn2, turned_trips_turn2, turned_underhouse_turn2
 
+    def turned_trips_non_shared(self):
+        """This is if I have trips non-shared, i.e. the other trip card is on the other turn board"""
+        turned_trips_non_shared_top_card_paired_turn1 = False
+        turned_trips_non_shared_top_card_paired_turn2 = False
+        if self.turned_trips_turn1 and self.board_pair_top_card_turn1 and self.turn1_nums[0] in self.turn2_nums:
+            turned_trips_non_shared_top_card_paired_turn1 = True
+        if self.turned_trips_turn2 and self.board_pair_top_card_turn2 and self.turn2_nums[0] in self.turn1_nums:
+            turned_trips_non_shared_top_card_paired_turn2 = True
+        # breakpoint()
+        return turned_trips_non_shared_top_card_paired_turn1, turned_trips_non_shared_top_card_paired_turn2
+
     def did_i_turn_any_flush(self):
         """
         This function will:
@@ -1433,6 +1462,7 @@ class FillMyHandOnTurn:
                         for two_card_combi in self.two_card_combi_completing_straight_on_turn1[1:]:
                             if all(card in self.num_list for card in two_card_combi):
                                 turned_some_straight_turn1 = True
+        # breakpoint()
         # turn 2
         if self.did_straight_complete_on_turn2:
             # temporarily add a 1 to self.num_list if i have a 14 in my hand
@@ -1529,22 +1559,50 @@ class FillMyHandOnTurn:
         return AKQJ10_nut_straight_in_my_hand_turn1, AKQJ10_nut_straight_in_my_hand_turn2
 
     def nut_wrap_or_any_wrap_in_my_hand_turn(self):
-        """Returns if I have the nut wrap or any wrap on the turn"""
+        """Returns if I have the nut wrap or any wrap on the turn
+
+        One scenario I didn't initially consider is e.g. A K 6 5 on turn,
+        And I have 9 8 7, then I should mark that I have nut wrap on turn.
+        (see bot_run25_turn scenario4).
+
+        """
         nut_wrap_in_my_hand_turn1 = False
         any_wrap_in_my_hand_turn1 = False
         nut_wrap_in_my_hand_turn2 = False
         any_wrap_in_my_hand_turn2 = False
+        indx_of_last_3_card_combi_first_wrap_turn1 = None
+        indx_of_last_3_card_combi_first_wrap_turn2 = None
+
+        # See note in function description above, do some work here to determine if there are two 'separate' nut wraps
+        # I think simply by comparing 3-card wrap combis, and if the last num of one combi is BIGGER than the
+        # first card fo the next combi, then you know it is a different wrap we are considering!
+        if self.list_of_all_three_card_wrap_combi_turn1:
+            for indx in range(len(self.list_of_all_three_card_wrap_combi_turn1)-1):
+                if self.list_of_all_three_card_wrap_combi_turn1[indx][2] > self.list_of_all_three_card_wrap_combi_turn1[indx+1][0]:
+                    indx_of_last_3_card_combi_first_wrap_turn1 = indx
+                    break
+        if self.list_of_all_three_card_wrap_combi_turn2:
+            for indx in range(len(self.list_of_all_three_card_wrap_combi_turn2)-1):
+                if self.list_of_all_three_card_wrap_combi_turn2[indx][2] > self.list_of_all_three_card_wrap_combi_turn2[indx+1][0]:
+                    indx_of_last_3_card_combi_first_wrap_turn2 = indx
+                    break
 
         if self.list_of_all_three_card_wrap_combi_turn1:
             if all(card in self.num_list for card in self.list_of_all_three_card_wrap_combi_turn1[0]):
                 nut_wrap_in_my_hand_turn1 = True
                 any_wrap_in_my_hand_turn1 = True
+            if indx_of_last_3_card_combi_first_wrap_turn1 != None:
+                if all(card in self.num_list for card in self.list_of_all_three_card_wrap_combi_turn1[indx_of_last_3_card_combi_first_wrap_turn1 + 1]):
+                    nut_wrap_in_my_hand_turn1 = True
             elif any(all(card in self.num_list for card in wrap) for wrap in self.list_of_all_three_card_wrap_combi_turn1):
                 any_wrap_in_my_hand_turn1 = True
         if self.list_of_all_three_card_wrap_combi_turn2:
             if all(card in self.num_list for card in self.list_of_all_three_card_wrap_combi_turn2[0]):
                 nut_wrap_in_my_hand_turn2 = True
                 any_wrap_in_my_hand_turn2 = True
+            if indx_of_last_3_card_combi_first_wrap_turn2 != None:
+                if all(card in self.num_list for card in self.list_of_all_three_card_wrap_combi_turn2[indx_of_last_3_card_combi_first_wrap_turn2 + 1]):
+                    nut_wrap_in_my_hand_turn2 = True
             elif any(all(card in self.num_list for card in wrap) for wrap in self.list_of_all_three_card_wrap_combi_turn2):
                 any_wrap_in_my_hand_turn2 = True
         # breakpoint()
@@ -1555,7 +1613,8 @@ class FillMyHandOnTurn:
         nut_wrap_in_my_hand_turn2 = False if (self.did_board_pair_on_turn2 or self.did_flush_completed_on_turn2) else nut_wrap_in_my_hand_turn2
         any_wrap_in_my_hand_turn2 = False if (self.did_board_pair_on_turn1 or self.did_flush_completed_on_turn1) else any_wrap_in_my_hand_turn2
 
-        return nut_wrap_in_my_hand_turn1, nut_wrap_in_my_hand_turn2, any_wrap_in_my_hand_turn1, any_wrap_in_my_hand_turn2
+        return (nut_wrap_in_my_hand_turn1, nut_wrap_in_my_hand_turn2,
+                any_wrap_in_my_hand_turn1, any_wrap_in_my_hand_turn2)
 
     def set_on_turn(self):
         """
@@ -1564,28 +1623,36 @@ class FillMyHandOnTurn:
 
         N.B. If I have top set, I will set some set to True as well, because I use this in other functions.
         And I would want top set to mark some set as true in those cases.
+
+        Added as of bot_run25_turn_scenario2.
         """
         turned_some_set_turn1 = False
         turned_some_set_turn2 = False
         turned_top_set_turn1 = False
         turned_top_set_turn2 = False
-        turn1_unique_nums = sorted(list(set([card[0] for card in self.turn1])), reverse=True)
-        turn2_unique_nums = sorted(list(set([card[0] for card in self.turn2])), reverse=True)
 
         # if turn is paired then set is nullified
         if not self.did_board_pair_on_turn1:
-            turned_top_set_turn1 = True if self.num_list.count(turn1_unique_nums[0]) >= 2 else False
-            for num in turn1_unique_nums:
+            turned_top_set_turn1 = True if self.num_list.count(self.turn1_nums[0]) >= 2 else False
+            # If I have second set with top set blocker, then let's rate it top_set.
+            # See bot_run25_scenario2_on_turn
+            turned_top_set_turn1 = True if self.turn1_nums[0] in self.num_list and self.num_list.count(
+                self.turn1_nums[1]) >= 2 else turned_top_set_turn1
+            for num in self.turn1_nums:
                 if self.num_list.count(num) >= 2:
                     turned_some_set_turn1 = True
                     break
         if not self.did_board_pair_on_turn2:
-            turned_top_set_turn2 = True if self.num_list.count(turn2_unique_nums[0]) >= 2 else False
-            for num in turn2_unique_nums:
+            turned_top_set_turn2 = True if self.num_list.count(self.turn2_nums[0]) >= 2 else False
+            # If I have second set with top set blocker, then let's rate it top_set.
+            # See bot_run25_scenario2_on_turn
+            turned_top_set_turn2 = True if self.turn2_nums[0] in self.num_list and self.num_list.count(
+                self.turn2_nums[1]) >= 2 else turned_top_set_turn2
+            for num in self.turn2_nums:
                 if self.num_list.count(num) >= 2:
                     turned_some_set_turn2 = True
                     break
-
+        # breakpoint()
         return turned_top_set_turn1, turned_top_set_turn2, turned_some_set_turn1, turned_some_set_turn2
 
     def top_set_no_made_straight_or_flush_turn(self):
