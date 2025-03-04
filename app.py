@@ -147,16 +147,46 @@ def my_SPR_calculator(stack_tracker, has_it_been_three_bet,
     But be careful because I reference this as numbers so cannot be False/True.
     I think I can default SPR of those who have folded to 0-> just need to remember that I am doing this.
     Because the only reason for this now is to see the max SPR of others in pot to make decisions.
+
+    N.B. One thing I didn't initially consider, is that if an opponent 3-bets,
+    then it gets round to me, their SPR will almost always be super low- since I don't take into account what they have BET!
+    So I need to include their bet in their SPR calculation.
+    Because often in my analysis I will say something like if my_SPR_before_betting <= 1.5 or highest_SPR_of_opp <= 1.5
+    then just BET. But without considering their bet this calculation is massively flawed and the play is wrong.
+
+    So I'll calculate the above by calculating the total_bet_amount =  total_pot_including_bets - pot_size.
+    Then anyone with an orange or green plaque, I will allocate the above different equally to them.
+    If two orange detected, then I will allocate 75% of the above to both the oranges; not completely accurate but
+    will do the job/give a good idea of what I am facing.
     """
     # If not one bet, more reliable to use total_pot_including_bets because of others
     # go all in, the pot_size moves up a bit and there are like 3 numbers;
     # see bot_run22 the first scenario in the video.
     pot_size = total_pot_including_bets if not guy_to_right_bet_size else pot_size
 
+    # helper when someone bets/3-bts
+    total_bet_amount = total_pot_including_bets - pot_size
+
     SPR_of_table_not_including_me = dict()
-    for opp in stack_tracker:
-        if opp != my_position:  # don't include my stack in there
-            SPR_of_table_not_including_me[opp] = stack_tracker[opp] / pot_size
+    if player_plaques.sum(player_plaques[opp]=='orange' for opp in player_plaques) >= 2:
+        total_bet_amount_adjusted = total_bet_amount * 0.75
+        for opp in stack_tracker:
+            if opp != my_position:  # don't include my stack in there
+                if player_plaques[opp] == 'orange':
+                    SPR_of_table_not_including_me[opp] = (stack_tracker[opp] + total_bet_amount_adjusted) / pot_size
+                else:
+                    SPR_of_table_not_including_me[opp] = stack_tracker[opp] / pot_size
+            if player_plaques[opp] == 'grey':
+                SPR_of_table_not_including_me[opp] = 0
+    elif player_plaques.sum(player_plaques[opp]=='orange' for opp in player_plaques) >= 1:
+        no_players_bet_and_called_bet = sum(player_plaques[opp] in ('orange', 'green') for opp in player_plaques)
+        total_bet_amount_adjusted = total_bet_amount * no_players_bet_and_called_bet
+        for opp in stack_tracker:
+            if opp != my_position:  # don't include my stack in there
+                if player_plaques[opp] in ('orange', 'green'):
+                    SPR_of_table_not_including_me[opp] = (stack_tracker[opp] + total_bet_amount_adjusted) / pot_size
+                else:
+                    SPR_of_table_not_including_me[opp] = stack_tracker[opp] / pot_size
             if player_plaques[opp] == 'grey':
                 SPR_of_table_not_including_me[opp] = 0
 

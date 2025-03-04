@@ -825,6 +825,8 @@ class FillHandOnFlop(FlopHelper):
                 self.flopped_trips_tcp_three_more_overcards_flop1 or self.flopped_trips_tcp_less_than_three_more_overcards_flop1 or self.flopped_non_top_card_paired_trips_three_more_overcards_flop1 or self.flopped_non_top_card_paired_trips_less_than_three_overcards_flop1) else False
         self.flopped_trips_flop2 = True if (
                 self.flopped_trips_tcp_three_more_overcards_flop2 or self.flopped_trips_tcp_less_than_three_more_overcards_flop2 or self.flopped_non_top_card_paired_trips_three_more_overcards_flop2 or self.flopped_non_top_card_paired_trips_less_than_three_overcards_flop2) else False
+        self.flopped_trips_tcp_flop1 = True if self.flopped_trips_tcp_three_more_overcards_flop1 or self.flopped_trips_tcp_less_than_three_more_overcards_flop1 else False
+        self.flopped_trips_tcp_flop2 = True if self.flopped_trips_tcp_three_more_overcards_flop2 or self.flopped_trips_tcp_less_than_three_more_overcards_flop2 else False
 
         # Wrap draw helper (N.B. If I have nut wrap I nullify non-nut wrap below)
         self.flopped_nut_wrap_on_flop_generator = self.flopped_nut_wrap_on_rainbow_board()
@@ -857,8 +859,6 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_top_set_nut_flush_draw_flop2 = self.flopped_top_or_any_set_nut_flush_draw_generator[1]
         self.flopped_any_set_nut_flush_draw_flop1 = self.flopped_top_or_any_set_nut_flush_draw_generator[2]
         self.flopped_any_set_nut_flush_draw_flop2 = self.flopped_top_or_any_set_nut_flush_draw_generator[3]
-
-
 
         # underhouse helper
         self.flopped_underhouse_generator = self.flopped_under_house()
@@ -1404,16 +1404,25 @@ class FillHandOnFlop(FlopHelper):
         It will do this for both flops.
 
         Can assume that no card is paired otherwise it is already considered in the 'houses' - so no worries here.
+
+        Adding a bit later on - if I have middle set with a top set blocker in my hand.
+        I will rate my hand as top set. If someone has top set then it's just a cooler.
         """
         flopped_what_set_flop1 = None
         flopped_what_set_flop2 = None
         if self.num_list.count(self.flop1_nums[0]) >= 2:
+            flopped_what_set_flop1 = 'top'
+        # I have middle set with top set blocker -> rating my hand top set
+        elif self.num_list.count(self.flop1_nums[1]) >= 2 and self.flop1_nums[0] in self.num_list:
             flopped_what_set_flop1 = 'top'
         elif self.num_list.count(self.flop1_nums[1]) >= 2:
             flopped_what_set_flop1 = 'middle'
         elif self.num_list.count(self.flop1_nums[2]) >= 2:
             flopped_what_set_flop1 = 'bottom'
         if self.num_list.count(self.flop2_nums[0]) >= 2:
+            flopped_what_set_flop2 = 'top'
+        # I have middle set with top set blocker -> rating my hand top set
+        elif self.num_list.count(self.flop2_nums[1]) >= 2 and self.flop2_nums[0] in self.num_list:
             flopped_what_set_flop2 = 'top'
         elif self.num_list.count(self.flop2_nums[1]) >= 2:
             flopped_what_set_flop2 = 'middle'

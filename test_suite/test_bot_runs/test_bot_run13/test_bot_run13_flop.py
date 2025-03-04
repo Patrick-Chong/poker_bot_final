@@ -193,7 +193,7 @@ class TestScenarios(TestFlopScenarios):
         assert not check_raise_hand_condition
 
     # 11:10
-    # bot_run13 - top_set_noth_complete_and_weaker_draw_ob_both_flops_one_toned
+    # bot_run13_scenario5 - top_set_noth_complete_and_weaker_draw_ob_both_flops_one_toned
     def test_bot_run_scenario5(self):
         """
         Two things to do:
