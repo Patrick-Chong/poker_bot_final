@@ -269,6 +269,8 @@ def check_real_bet(player_plaques, pot_size, total_pot_including_bets):
     """This function will check if someone bet < 30% pot, as I will treat this as a check.
        It will account for the fact that if others called behind the bet.
     """
+    if pot_size == 0:
+        return False
     # not one bet
     if not any(colour in ('orange', 'pink') for colour in player_plaques.values()):
         return False
