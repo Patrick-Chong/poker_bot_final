@@ -111,14 +111,14 @@ class AnalyseTurnDecision:
         # THE EXCEPTION is if I hit trips and top card paired
         # Keep in mind, ***** this function is for any houses that is not the nuts and not strong *******
 
-
+        # breakpoint()
         # bot_run28 scenario6 turned_trips on both turns, I was aggressor on flop
         # bot_run28 scenario9, same as above
         if AMHOT.turned_trips_turn1 and AMHOT.turned_trips_turn2:
             if not guy_to_right_bet_size or higest_SPR_of_other_players_in_pot <= 1.5 or my_SPR_before_any_betting <= 1.5:
                 return 'BET', False
 
-        # Treat nut house separately (top card paired)
+        # Treat nut house separately (top card paired***)
         if AMHOT.turned_nut_house_turn1 or AMHOT.turned_nut_house_turn2:
             return self.turned_nut_house_on_a_turn(no_players_to_act_ahead_of_me, extra_information,
                                                    guy_to_right_bet_size, hand_ratings_turn1_summary,
@@ -269,6 +269,21 @@ class AnalyseTurnDecision:
                     if not has_it_been_three_bet and am_i_in_position_to_bettor:
                         # Careful, bluff catcher
                         return 'CALL', False
+
+        # bot_run23 scenario1 I have trips tcp on flop, and hit nut house with overhouse on turn.
+        # THIS IS THE NUTS, if I have anything on other board, or other board not completed-> BET get it in
+        # I think someone Betting on flop is important
+
+        # if (AMHOF.flopped_trips_tcp_flop1 and AMHOT.turned_nut_house_with_overhouse_avail_turn1):
+        #     if any([hand_ratings_turn2_summary[rated] for rated in hand_ratings_turn2_summary]):
+        #         if not guy_to_right_bet_size:
+        #             return 'BET', True
+        #         else:
+        #
+        #
+        #
+        #     (AMHOF.flopped_trips_tcp_flop2 and AMHOT.turned_nut_house_with_overhouse_avail_turn2 and any([hand_ratings_turn1_summary[rated] for rated in hand_ratings_turn1_summary])):
+
 
         # Check folding, my hand is not strong enough
         if not guy_to_right_bet_size:

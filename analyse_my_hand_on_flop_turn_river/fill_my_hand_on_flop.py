@@ -737,7 +737,15 @@ class FillHandOnFlop(FlopHelper):
 
 
 
+
+
+
         # Flopped Sets
+        # Overpair helper, check if I have an overpair to the board
+        self.overpair_on_flop_generator = self.overpair_on_flop()
+        self.overpair_on_flop1 = self.overpair_on_flop_generator[0]
+        self.overpair_on_flop2 = self.overpair_on_flop_generator[1]
+
         self.flopped_set_generator = self.helper_set_checker()
         self.flopped_what_set_flop1 = self.flopped_set_generator[0]
         self.flopped_what_set_flop2 = self.flopped_set_generator[1]
@@ -904,11 +912,6 @@ class FillHandOnFlop(FlopHelper):
 
 
         # Flopped Two Pairs
-        # Overpair helper, check if I have an overpair to the board
-        self.overpair_on_flop_generator = self.overpair_on_flop()
-        self.overpair_on_flop1 = self.overpair_on_flop_generator[0]
-        self.overpair_on_flop2 = self.overpair_on_flop_generator[1]
-
         self.over_pair_non_completed_flop_generator = self.over_pair_non_completed_flop()
         self.over_pair_non_completed_flop1 = self.over_pair_non_completed_flop_generator[0]
         self.over_pair_non_completed_flop2 = self.over_pair_non_completed_flop_generator[1]
