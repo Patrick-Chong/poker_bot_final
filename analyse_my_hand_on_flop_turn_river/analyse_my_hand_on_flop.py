@@ -268,6 +268,15 @@ class AnalyseFlopDecision:
                     return 'BET', False
             # FOLD to any raises, unless SPR is super low like < 1. Then I'm priced in.
 
+        # bot_run23_scenario3 trips btp one flop and top two pair noth complete ob, checked to me IP
+        # Look at how it ends! - someone has house.
+        # This is almost a semi-bluff, and only do it with <= 3 players in pot.
+        if (AMHOF.trips_bcp_flop1 and AMHOF.nothing_completed_flop2) or \
+            (AMHOF.trips_bcp_flop2 and AMHOF.nothing_completed_flop1):
+            if no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+
         # Check/Folding
         if guy_to_right_bet_size:
             return 'FOLD', False
@@ -726,7 +735,7 @@ class AnalyseFlopDecision:
         # I am in position if no_players_to_act_ahead_of_me <= 1, also if am_i_in_position_to_bettor = True
         # N.B. am_i_in_position_to_bettor if True only if someone has bet and I am in position to them; it is False if no one bet.
         am_i_in_position = True if no_players_to_act_ahead_of_me <= 1 or am_i_in_position_to_bettor else False
-
+        # breakpoint()
         # monster_draw + monster_draw
         if hand_ratings_flop1_summary.get('monster_draw') and hand_ratings_flop2_summary.get('monster_draw'):
             if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
@@ -749,6 +758,14 @@ class AnalyseFlopDecision:
                 # bot_run13 - scenario9_AKQJ10_wrap_both_flops_both_rainbow_flop
                 else:
                     return 'BET', False
+
+        # Special case, middle set one board, and open-ended straight draw + flush draw other flop
+        # Both top card on the flop are the same
+        # bot_run23_flop_scenario1
+        if AMHOF.flopped_middle_set_top_card_on_both_flops1 and any([hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary]) or \
+            AMHOF.flopped_middle_set_top_card_on_both_flops2 and any([hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop2_summary]):
+            # Cant consider 3-bets later? if I find I am dominated
+            return 'BET', True
 
         # monster_draw + strong_draw / monster_draw + made_hand_but_pot_dominated / strong_draw + strong_draw
         if (hand_ratings_flop1_summary.get('monster_draw') and (hand_ratings_flop2_summary.get('strong_draw') or hand_ratings_flop2_summary.get('made_hand_but_pot_dominated'))) or\
@@ -905,7 +922,7 @@ class AnalyseFlopDecision:
             if no_players_to_act_ahead_of_me <= 1:
                 if not guy_to_right_bet_size:
                     return 'BET', False
-
+        # breakpoint()
         # check folding, hand not strong enough
         if not guy_to_right_bet_size:
             print('everyone checked behind me, so I am checking')

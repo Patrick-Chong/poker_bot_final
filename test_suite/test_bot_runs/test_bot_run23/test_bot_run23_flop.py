@@ -29,12 +29,24 @@ class TestFlopScenarios:
 class TestScenarios(TestFlopScenarios):
 
     # 00:43
-    # bot_run22 - scenario1
+    # bot_run23 - scenario1
     def test_bot_run_scenario1(self):
         """
-        It is raising in game but here it is a call - I don't mind the raise in this
-        particular situation but it's not raising for the right reasons...
+        Interesting one - where I have middle set on one board.
+        And other board straight draw + flush draw.
 
+        The thing is that top card is on both flops!
+
+        So of course while it is possible you are dominated, chances are
+        that someone has just top pair on both boards.
+        But I think this is just a cooler!
+
+        CHANGING HERE: if top pair on both flops, and I have middle set on one of them,
+        I will mark it as top set on one.
+        ACTUALLY, no.
+        I will make this a special case.
+        Because this is not th same as having top set, sinc I won't continue
+        if this is the case and i have nothing on other flop.
         """
         guy_to_right_bet_size = 3.6
         pot_size = 3.6
@@ -63,14 +75,20 @@ class TestScenarios(TestFlopScenarios):
                                                                        my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
                                                                        no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor)
         breakpoint()
-        assert action_on_flop == 'CALL'
+        assert action_on_flop == 'BET'
         assert not check_raise_hand_condition
 
-    # 01:53
-    # bot_run22 - scenario2
+    # 02:03
+    # bot_run23 - scenario2
     def test_bot_run_scenario2(self):
         """
         Not sure why in game it is raising this hand, when I put it in here it just calls...
+
+        Latest it folds, which I am find with.
+        I AM DOMINATED BY TOP SET OR ANY SET ON BOARD I HAVE NOTHING ON, with a flush draw on the same
+        flop I have nut straight!
+
+        REMINDER: Anytime there is a good chance I am getting rolled, FOLD.
         """
         guy_to_right_bet_size = 3.6
         pot_size = 3.6
@@ -99,32 +117,85 @@ class TestScenarios(TestFlopScenarios):
                                                                        my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
                                                                        no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor)
         breakpoint()
+        assert action_on_flop == 'FOLD'
+        assert not check_raise_hand_condition
+
+    # 03:25
+    # bot_run23 - scenario3
+    def test_bot_run_scenario3(self):
+        """
+        Plays it right the bot - I initially thought BET, but look how it turns out, someone had nut house!
+        Not worth it.
+
+        I've added trips bcp and <= 3 players in pot and IP and checked to me -> BET.
+        """
+        guy_to_right_bet_size = 0
+        pot_size = 3.6
+        total_pot_including_bets = 3.6
+        my_position = 6
+        num_list = [14, 11, 9, 8, 7, 4]
+        suit_list = ['H', 'S', 'S', 'C', 'H', 'D']
+        big_blind = 0.6
+
+        flop1, flop2 = [[10, 'S'], [9, 'D'], [9, 'H']], [[8, 'D'], [4, 'H'], [2, 'S']]
+        extra_information = {}
+        no_players_to_act_ahead_of_me = 0
+        my_SPR = 14
+        my_SPR_before_any_betting = 14
+        has_it_been_three_bet = False
+        player_plaques = {1: 'blue', 2: 'blue', 3: 'blue', 4: 'blue', 5: 'blue', 6:None}
+        SPR_of_table = {1: 20, 2: 40, 3: 40, 4: 20, 5: 17, 6: 14}
+        no_players_in_pot = 6
+        am_i_in_position_to_bettor = False
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list,
+                                                                                                        suit_list,
+                                                                                                        flop1,
+                                                                                                        flop2,
+                                                                                                        my_position,
+                                                                                                        extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position,
+                                                                       num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary,
+                                                                       hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information,
+                                                                       no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting,
+                                                                       has_it_been_three_bet, player_plaques,
+                                                                       SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets,
+                                                                       am_i_in_position_to_bettor)
+        breakpoint()
         assert action_on_flop == 'CALL'
         assert not check_raise_hand_condition
 
-    # 0
-    # bot_run24 - scenario3 it is bot_run24 but I want to test something quitckly when my bot raised...
-    def test_bot_run_scenario3(self):
+    # 05:47
+    # bot_run23 - scenario4
+    def test_bot_run_scenario4(self):
         """
-        Not sure why in game it is raising this hand, when I put it in here it just calls...
+        Initially in the video I said it bets but some clicking issue, but after seeing more,
+        I don't think I was to raise the pot unless I have good equity on both boards,
+
+        Perhaps worth one bet in position? - YES. Fold to any resistance since I have nothing on other board.
         """
-        guy_to_right_bet_size = 1.2
-        pot_size = 1.2
-        total_pot_including_bets = 2.4
-        my_position = 6
-        num_list = [12, 11, 9, 4, 3, 2]
-        suit_list = ['S', 'H', 'D', 'S', 'H', 'C']
+        guy_to_right_bet_size = 0
+        pot_size = 3.6
+        total_pot_including_bets = 3.6
+        my_position = 5
+        num_list = [13, 12, 10, 7, 7, 6]
+        suit_list = ['D', 'C', 'D', 'C', 'D', 'C']
         big_blind = 0.6
 
-        flop1, flop2 = [[6, 'C'], [5, 'S'], [3, 'S']], [[14, 'C'], [8, 'S'], [7, 'S']]
+        flop1, flop2 = [[14, 'H'], [13, 'S'], [2, 'C']], [[11, 'S'], [9, 'H'], [8, 'C']]
         extra_information = {}
         no_players_to_act_ahead_of_me = 1
-        my_SPR = 40
-        my_SPR_before_any_betting = 40
+        my_SPR = 12
+        my_SPR_before_any_betting = 12
         has_it_been_three_bet = False
-        player_plaques = {1: None, 2: 'blue', 3: 'blue', 4: None, 5: 'orange', 6:None}
-        SPR_of_table = {1: 0, 2: 40, 3: 40, 4: 0, 5: 17, 6: 40}
-        no_players_in_pot = 4
+        player_plaques = {1: 'blue', 2: 'blue', 3: 'blue', 4: 'blue', 5: None, 6:None}
+        SPR_of_table = {1: 20, 2: 40, 3: 40, 4: 20, 5: 17, 6: 14}
+        no_players_in_pot = 6
         am_i_in_position_to_bettor = False
 
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list,
