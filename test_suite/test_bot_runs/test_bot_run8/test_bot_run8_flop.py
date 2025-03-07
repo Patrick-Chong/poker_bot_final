@@ -32,7 +32,7 @@ class TestScenarios(TestFlopScenarios):
     # 00:54 -> 1:19
     def test_bot_run_scenario1(self):
         """
-        I have top set of aces on flop1 and on the other flop straight is completed with but I don't havbe it.
+        I have top set of aces on flop1 and on the other flop straight is completed with but I don't have it.
         I do have inside straight draw with flush draw though on that flop.
 
         It was bet 1.5, my stack is 20 and others are too.
