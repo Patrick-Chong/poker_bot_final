@@ -1,3 +1,4 @@
+from poker_bot_final.all_steps_with_coordinates_laptop_only.step_1_my_button.my_button import MyPositionClass
 from poker_bot_final.all_steps_with_coordinates_laptop_only.step_2_my_hand.is_my_hand_folded import check_if_my_cards_are_live
 from poker_bot_final.all_steps_with_coordinates_laptop_only.step_2_my_hand.generate_num_and_suit_list import generate_num_list_from_my_hand
 from poker_bot_final.all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river import FlopTurnRiver
@@ -17,7 +18,6 @@ from poker_bot_final.analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_turn 
 from poker_bot_final.analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_river import AnalyseRiverDecision
 
 from poker_bot_final.CLICKING import click_fold_call_bet
-from poker_bot_final.get_static_info_pre_flop import MyPositionClass
 import os
 import sys
 import pyautogui
