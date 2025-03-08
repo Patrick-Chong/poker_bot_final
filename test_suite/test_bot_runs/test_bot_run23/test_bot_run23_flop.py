@@ -1,5 +1,5 @@
-from poker_bot_final.analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop import FillHandOnFlop
-from poker_bot_final.analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop import AnalyseFlopDecision
+from analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop import FillHandOnFlop
+from analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop import AnalyseFlopDecision
 
 
 class TestFlopScenarios:
@@ -248,6 +248,151 @@ class TestScenarios(TestFlopScenarios):
         player_plaques = {1: 'blue', 2: 'blue', 3: None, 4: None, 5: None, 6:None}
         SPR_of_table = {1: 20, 2: 40, 3: 40, 4: 20, 5: 17, 6: 14}
         no_players_in_pot = 6
+        am_i_in_position_to_bettor = False
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list,
+                                                                                                        suit_list,
+                                                                                                        flop1,
+                                                                                                        flop2,
+                                                                                                        my_position,
+                                                                                                        extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position,
+                                                                       num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary,
+                                                                       hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information,
+                                                                       no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting,
+                                                                       has_it_been_three_bet, player_plaques,
+                                                                       SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets,
+                                                                       am_i_in_position_to_bettor)
+        breakpoint()
+        assert action_on_flop == 'BET'
+        assert not check_raise_hand_condition
+
+    # 09:02
+    # bot_run23 - scenario6
+    def test_bot_run_scenario6(self):
+        """
+        It was raising when I had some non-nutted stuff and lots of players ahead of me.
+
+        With latest bot run it fold to bet and checks if not bet, which is what I want.
+        """
+        guy_to_right_bet_size = 0
+        pot_size = 3.6
+        total_pot_including_bets = 7.2
+        my_position = 2
+        num_list = [14, 9, 7, 6, 5, 5]
+        suit_list = ['S', 'D', 'C', 'H', 'H', 'C']
+        big_blind = 0.6
+
+        flop1, flop2 = [[14, 'C'], [13, 'H'], [9, 'H']], [[11, 'C'], [5, 'S'], [3, 'S']]
+        extra_information = {}
+        no_players_to_act_ahead_of_me = 4
+        my_SPR = 7
+        my_SPR_before_any_betting = 17
+        has_it_been_three_bet = False
+        player_plaques = {1: 'blue', 2: 'blue', 3: 'blue', 4: 'blue', 5: 'blue', 6:'blue'}
+        SPR_of_table = {1: 20, 2: 40, 3: 40, 4: 20, 5: 17, 6: 14}
+        no_players_in_pot = 6
+        am_i_in_position_to_bettor = False
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list,
+                                                                                                        suit_list,
+                                                                                                        flop1,
+                                                                                                        flop2,
+                                                                                                        my_position,
+                                                                                                        extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position,
+                                                                       num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary,
+                                                                       hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information,
+                                                                       no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting,
+                                                                       has_it_been_three_bet, player_plaques,
+                                                                       SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets,
+                                                                       am_i_in_position_to_bettor)
+        breakpoint()
+        assert action_on_flop == 'BET'
+        assert not check_raise_hand_condition
+
+    # 12:16
+    # bot_run23 - scenario7
+    def test_bot_run_scenario7(self):
+        """
+        It bet in the bot_run but now checking so that's good.
+        """
+        guy_to_right_bet_size = 0
+        pot_size = 3
+        total_pot_including_bets = 3
+        my_position = 1
+        num_list = [13, 10, 7, 7, 6, 2]
+        suit_list = ['D', 'S', 'C', 'D', 'S', 'H']
+        big_blind = 0.6
+
+        flop1, flop2 = [[14, 'S'], [14, 'H'], [5, 'D']], [[13, 'C'], [9, 'S'], [7, 'S']]
+        extra_information = {}
+        no_players_to_act_ahead_of_me = 5
+        my_SPR = 20
+        my_SPR_before_any_betting = 20
+        has_it_been_three_bet = False
+        player_plaques = {1: None, 2: None, 3: None, 4: None, 5: None, 6: None}
+        SPR_of_table = {1: 20, 2: 40, 3: 40, 4: 20, 5: 17, 6: 14}
+        no_players_in_pot = 6
+        am_i_in_position_to_bettor = False
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list,
+                                                                                                        suit_list,
+                                                                                                        flop1,
+                                                                                                        flop2,
+                                                                                                        my_position,
+                                                                                                        extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position,
+                                                                       num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary,
+                                                                       hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information,
+                                                                       no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting,
+                                                                       has_it_been_three_bet, player_plaques,
+                                                                       SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets,
+                                                                       am_i_in_position_to_bettor)
+        breakpoint()
+        assert action_on_flop == 'BET'
+        assert not check_raise_hand_condition
+
+    # 13:14
+    # bot_run23 - scenario8
+    def test_bot_run_scenario8(self):
+        """
+        In the bot run it raised??
+
+        But now it FOLDs, which is what is expected.
+        """
+        guy_to_right_bet_size = 0
+        pot_size = 4
+        total_pot_including_bets = 6
+        my_position = 5
+        num_list = [12, 12, 9, 6, 3, 2]
+        suit_list = ['H', 'D', 'H', 'C', 'H', 'H']
+        big_blind = 0.6
+
+        flop1, flop2 = [[5, 'H'], [4, 'C'], [3, 'C']], [[13, 'C'], [10, 'S'], [5, 'D']]
+        extra_information = {}
+        no_players_to_act_ahead_of_me = 0
+        my_SPR = 21
+        my_SPR_before_any_betting = 21
+        has_it_been_three_bet = False
+        player_plaques = {1: 'blue', 2: 'blue', 3: 'blue', 4: 'orange', 5: None, 6: 'grey'}
+        SPR_of_table = {1: 20, 2: 40, 3: 40, 4: 20, 5: 17, 6: 0}
+        no_players_in_pot = 5
         am_i_in_position_to_bettor = False
 
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list,

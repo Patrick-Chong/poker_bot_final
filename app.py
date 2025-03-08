@@ -1,23 +1,23 @@
-from poker_bot_final.all_steps_with_coordinates_laptop_only.step_1_my_button.my_button import MyPositionClass
-from poker_bot_final.all_steps_with_coordinates_laptop_only.step_2_my_hand.is_my_hand_folded import check_if_my_cards_are_live
-from poker_bot_final.all_steps_with_coordinates_laptop_only.step_2_my_hand.generate_num_and_suit_list import generate_num_list_from_my_hand
-from poker_bot_final.all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river import FlopTurnRiver
-from poker_bot_final.all_steps_with_coordinates_laptop_only.step_3_stack_sizes.my_stack import get_stack_sizes
-from poker_bot_final.all_steps_with_coordinates_laptop_only.step_5_how_muchbet_and_in_pot.pot_size_and_action_behind import PotSizeAndActionBehindMe
-from poker_bot_final.all_steps_with_coordinates_laptop_only.step_6_number_of_players_in_pot.num_of_players_in_pot import PlayersLeftInPot
-from poker_bot_final.all_steps_with_coordinates_laptop_only.step_7_detect_whos_turn_to_act.whos_turn_to_act import IsItMyTurnToAct
-from poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards import TheFlop, TheTurn, TheRiver
-from poker_bot_final.all_steps_with_coordinates_laptop_only.step_9_plaque_detection.plaque_detection import get_plaques
+from all_steps_with_coordinates_laptop_only.step_1_my_button.my_button import MyPositionClass
+from all_steps_with_coordinates_laptop_only.step_2_my_hand.is_my_hand_folded import check_if_my_cards_are_live
+from all_steps_with_coordinates_laptop_only.step_2_my_hand.generate_num_and_suit_list import generate_num_list_from_my_hand
+from all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river import FlopTurnRiver
+from all_steps_with_coordinates_laptop_only.step_3_stack_sizes.my_stack import get_stack_sizes
+from all_steps_with_coordinates_laptop_only.step_5_how_muchbet_and_in_pot.pot_size_and_action_behind import PotSizeAndActionBehindMe
+from all_steps_with_coordinates_laptop_only.step_6_number_of_players_in_pot.num_of_players_in_pot import PlayersLeftInPot
+from all_steps_with_coordinates_laptop_only.step_7_detect_whos_turn_to_act.whos_turn_to_act import IsItMyTurnToAct
+from all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards import TheFlop, TheTurn, TheRiver
+from all_steps_with_coordinates_laptop_only.step_9_plaque_detection.plaque_detection import get_plaques
 
-from poker_bot_final.analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop import FillHandOnFlop
-from poker_bot_final.analyse_my_hand_on_flop_turn_river.fill_my_hand_on_turn import FillMyHandOnTurn
-from poker_bot_final.analyse_my_hand_on_flop_turn_river.fill_my_hand_on_river import FillMyHandOnRiver
-from poker_bot_final.analyse_my_hand_on_flop_turn_river.analyse_my_hand_pre_flop import RunPreFlop, ShouldWePlayThisPreFlopHand
-from poker_bot_final.analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop import AnalyseFlopDecision
-from poker_bot_final.analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_turn import AnalyseTurnDecision
-from poker_bot_final.analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_river import AnalyseRiverDecision
+from analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop import FillHandOnFlop
+from analyse_my_hand_on_flop_turn_river.fill_my_hand_on_turn import FillMyHandOnTurn
+from analyse_my_hand_on_flop_turn_river.fill_my_hand_on_river import FillMyHandOnRiver
+from analyse_my_hand_on_flop_turn_river.analyse_my_hand_pre_flop import RunPreFlop, ShouldWePlayThisPreFlopHand
+from analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop import AnalyseFlopDecision
+from analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_turn import AnalyseTurnDecision
+from analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_river import AnalyseRiverDecision
 
-from poker_bot_final.CLICKING import click_fold_call_bet
+from CLICKING import click_fold_call_bet
 import os
 import sys
 import pyautogui
@@ -273,28 +273,21 @@ def check_real_bet(player_plaques, pot_size, total_pot_including_bets):
     """This function will check if someone bet < 30% pot, as I will treat this as a check.
        It will account for the fact that if others called behind the bet.
     """
-    # if pot_size == 0:
-    #     return False
-    # not one bet
-    if not any(colour in ('orange', 'pink') for colour in player_plaques.values()):
-        return False
+    sum_of_orange = sum(colour in ('orange', 'pink') for colour in player_plaques.values())
 
-    # it has been bet at least
-    sum_of_orange = sum(colour == 'orange' for colour in player_plaques.values())
-    if sum_of_orange >= 1:
-        print(f'number of orange plaques detected is {sum_of_orange}')
-        logger.info(f'number of orange plaques detected is {sum_of_orange}')
-        return True
-
-    # less than 30% has been bet
+    # Check if anyone bet, and if so if it is a real BET
     number_of_callers = sum(colour == 'green' for colour in player_plaques.values()) + 1
     total_bet_just_this_street = total_pot_including_bets - pot_size
     each_bet_amount = total_bet_just_this_street / number_of_callers
-    if sum(colour in ('orange', 'pink') for colour in player_plaques.values()) == 1:
+    if sum_of_orange >= 1:
         if each_bet_amount / pot_size <= 0.3:
             print('fake bet detected')
             logger.info('fake bet detected')
             return False
+        else:
+            print(f'number of orange plaques detected is {sum_of_orange}')
+            logger.info(f'number of orange plaques detected is {sum_of_orange}')
+            return True
     return False
 
 
@@ -306,9 +299,7 @@ def check_real_three_bet(player_plaques, pot_size, total_pot_including_bets):
     I don't detect bets, but this means that the total_pot_size should be at least
     4X the pot_size, PLUS 1X for every caller (green plaque)
     """
-    if sum(colour in ('orange', 'pink') for colour in player_plaques.values()) < 2:
-        return False
-    else:
+    if sum(colour in ('orange', 'pink') for colour in player_plaques.values()) >= 2:
         number_of_callers = sum(colour == 'green' for colour in player_plaques.values())
         if total_pot_including_bets >= pot_size * 3.5 + (number_of_callers * pot_size):
             # it should bet pot_size * 4, but someone people don't bet the pot, so account for that a bit
@@ -318,6 +309,7 @@ def check_real_three_bet(player_plaques, pot_size, total_pot_including_bets):
         else:
             print('fake 3-bet detected')
             logger.info('fake 3-bet detected')
+            return False
     return False
 
 
@@ -825,9 +817,15 @@ while True:
             print(f'station info generation raised an exception here is the error: {err}')
             logging.error(f'station info generation raised an exception here is the error: {err}')
             click_fold_call_bet('FOLD', 10)  # Folding current hand to move to next hand
-            os.system("echo 'PLEASE RE-START THE BOT, AN ERROR HAS BEEN HIT, CHECK IF PUZZLE ON SCREEN!!'")
-            os.system("say 'PLEASE RE-START THE BOT, AN ERROR HAS BEEN HIT, CHECK IF PUZZLE ON SCREEN!!'")
+            os.system("echo 'PLEASE RE-START THE BOT, AN ERROR HAS BEEN HIT IN THE CODE'")
+            os.system("say 'PLEASE RE-START THE BOT, AN ERROR HAS BEEN HIT IN THE CODE'")
             # breakpoint()
+
+        # Sometimes, if someone leaves seat button will misdetect
+        if my_position == 'error_detecting_button':
+            os.system("echo 'Button misdetected, folding hand and moving to next one'")
+            os.system("say 'Button misdetected, folding hand and moving to next one'")
+            click_fold_call_bet('FOLD', 10)
 
         if ftr.determine_on_what_street() in ('pre_flop_play', 'on_flop'):  # on_flop in case it is bomb pot
             # Below will keep the bot running even if an Exception is hit
@@ -842,7 +840,7 @@ while True:
 
             except Exception as err:
                 os.system("echo 'An error has been hit, folding hand and re-starting the bot!!'")
-                os.system("say 'n error has been hit, folding hand and re-starting the bot!!'")
+                os.system("say 'An error has been hit, folding hand and re-starting the bot!!'")
                 click_fold_call_bet('FOLD', 10)
                 logging.exception('Hit an Exception in code, see test2.txt for more details')
                 print(f'Exception in code hit, it looks like: {err}')

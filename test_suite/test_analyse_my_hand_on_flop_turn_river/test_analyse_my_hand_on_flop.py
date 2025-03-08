@@ -1,6 +1,6 @@
 import pytest
 import mock
-from poker_bot_final.analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop import AnalyseFlopDecision
+from analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop import AnalyseFlopDecision
 
 
 my_position = 6
@@ -62,7 +62,7 @@ class TestAnalyseFlopDecision:
         """
         N.B. I'll test each portion of the function according to the sections of the comments in the function.
         """
-        with ((((mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
+        with ((((mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
                             return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])))))):
             afd = AnalyseFlopDecision(guy_to_right_bet_size, pot_size,
                                       my_position, num_list, suit_list, big_blind)
@@ -122,7 +122,7 @@ class TestAnalyseFlopDecision:
                                   nothing_completed_flop1,nothing_completed_flop2,
                                   hit_anything_hand_ratings_flop1, hit_anything_hand_ratings_flop2,
                                   my_SPR, my_SPR_before_any_betting, has_it_been_three_bet, expected):
-        with ((((mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])))))):
+        with ((((mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])))))):
             afd = AnalyseFlopDecision(guy_to_right_bet_size, pot_size,
                                       my_position, num_list, suit_list, big_blind)
             AMHOF = mock.Mock()
@@ -175,7 +175,7 @@ class TestAnalyseFlopDecision:
                                      hand_ratings_flop1_summary,hand_ratings_flop2_summary,
                                      no_players_to_act_ahead_of_me,guy_to_right_bet_size,
                                      my_SPR,has_it_been_three_bet,expected):
-        with ((((mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
+        with ((((mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
                             return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])))))):
             afd = AnalyseFlopDecision(guy_to_right_bet_size, pot_size,
                                       my_position, num_list, suit_list, big_blind)
@@ -261,7 +261,7 @@ class TestAnalyseFlopDecision:
                                      hit_anything_hand_ratings_flop1,hit_anything_hand_ratings_flop2,
                                      no_players_to_act_ahead_of_me,guy_to_right_bet_size,
                                      my_SPR,expected):
-        with ((((mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
+        with ((((mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
                             return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])))))):
             afd = AnalyseFlopDecision(guy_to_right_bet_size, pot_size,
                                       my_position, num_list, suit_list, big_blind)
@@ -322,7 +322,7 @@ class TestAnalyseFlopDecision:
                                hit_anything_hand_ratings_flop1, hit_anything_hand_ratings_flop2,
                                no_players_to_act_ahead_of_me,guy_to_right_bet_size,
                                expected):
-        with ((((mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
+        with ((((mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
                             return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])))))):
             afd = AnalyseFlopDecision(guy_to_right_bet_size, pot_size,
                                       my_position, num_list, suit_list, big_blind)
@@ -370,7 +370,7 @@ class TestAnalyseFlopDecision:
     def test_analyse_action_on_flop_first_half(
             self, my_hand_rating_made_on_flop1,my_hand_rating_made_on_flop2, guy_to_right_bet_size, expected_res):
         """Testing everything up to and include # 1.5 + 1.5 in the comments of the function"""
-        with (((((mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
+        with (((((mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
                              return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']]))))))):
             afd = AnalyseFlopDecision(guy_to_right_bet_size, pot_size,
                                       my_position, num_list, suit_list, big_blind)
@@ -436,7 +436,7 @@ class TestAnalyseFlopDecision:
             self, my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2, has_it_been_three_bet,
             guy_to_right_bet_size, my_SPR, no_players_to_act_ahead_of_me, expected_res):
         """Testing everything below # 1.5 + 1.5 in the comments of the function"""
-        with (((((mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
+        with (((((mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
                              return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']]))))))):
             afd = AnalyseFlopDecision(guy_to_right_bet_size, pot_size,
                                       my_position, num_list, suit_list, big_blind)

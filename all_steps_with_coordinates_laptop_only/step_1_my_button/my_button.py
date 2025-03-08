@@ -78,12 +78,7 @@ class MyPositionClass:
         for pos in pos_path:
             if MyPositionClass.determine_white_pixels(pos):
                 button_with = pos
-        if not button_with:
-            os.system("echo 'Button was not detected please look'")
-            os.system("say 'Button was not detected please look'")
-            raise Exception('Button was not detected, it could be because someone left table - '
-                            'but button should only be misdetected one time in this case the '
-                            'very next hand')
+                break
         if button_with == pos1_path:
             return 6
         elif button_with == pos2_path:
@@ -96,6 +91,8 @@ class MyPositionClass:
             return 2
         elif button_with == pos6_path:
             return 1
+        else:
+            return 'error_detecting_button'
 
 
 # MPC = MyPositionClass()

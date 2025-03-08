@@ -1,6 +1,6 @@
 import pytest, unittest, mock
 from mock import patch
-from poker_bot_final.app import (are_check_raise_conditions_met, go_to_the_right_street, run_this_on_pre_flop_app_dot_py,
+from app import (are_check_raise_conditions_met, go_to_the_right_street, run_this_on_pre_flop_app_dot_py,
                                  fill_my_hand_rating_on_flop_turn_river, run_new_hand, analyse_current_street,
                                  calculate_no_players_to_act, am_i_in_position_to_bettor_calculator, my_SPR_calculator,
                                  check_real_bet)
@@ -117,7 +117,7 @@ def run_this_function_patch(something):
 class GoToRightStreetTest(unittest.TestCase):
 
     def test_go_to_the_right_street_pre_flop(self):
-        with patch('poker_bot_final.app.run_this_on_pre_flop_app_dot_py') as mocked_function:
+        with patch('app.run_this_on_pre_flop_app_dot_py') as mocked_function:
             mocked_function.side_effect = [run_this_function_patch('something')]
             street_we_are_on = 'pre_flop_play'
             go_to_the_right_street(action, street_we_are_on, extra_information,
@@ -129,7 +129,7 @@ class GoToRightStreetTest(unittest.TestCase):
             mocked_function.assert_called_once()
 
     def test_go_to_the_right_street_flop(self):
-        with patch('poker_bot_final.app.run_this_on_the_flop_app_dot_py') as mocked_function:
+        with patch('app.run_this_on_the_flop_app_dot_py') as mocked_function:
             mocked_function.side_effect = [run_this_function_patch('something')]
             street_we_are_on = 'on_flop'
             go_to_the_right_street(action, street_we_are_on, extra_information,
@@ -141,7 +141,7 @@ class GoToRightStreetTest(unittest.TestCase):
             mocked_function.assert_called_once()
 
     def test_go_to_the_right_street_turn(self):
-        with patch('poker_bot_final.app.run_this_on_the_turn_app_dot_py') as mocked_function:
+        with patch('app.run_this_on_the_turn_app_dot_py') as mocked_function:
             mocked_function.side_effect = [run_this_function_patch('something')]
             street_we_are_on = 'on_turn'
             go_to_the_right_street(action, street_we_are_on, extra_information,
@@ -166,14 +166,14 @@ class GoToRightStreetTest(unittest.TestCase):
                                                  None, None, 'pre_flop_play', {'pre_flop_play': True, 'on_flop': False, 'on_turn': False, 'on_river': False, 'first_run': True},
                                                  False, None, None, None)),
     ])
-@mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river.FlopTurnRiver.determine_on_what_street')
+@mock.patch('all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river.FlopTurnRiver.determine_on_what_street')
 def test_fill_my_hand_rating_pre_flop(mock_determine_on_what_street,
                                       street_we_are_on, extra_information, AMHOF, AMHOT, AMHOR,expected):
     """"
     Search for 'Mocking Classes' https://docs.python.org/3/library/unittest.mock-examples.html
     """
     mock_determine_on_what_street.return_value = street_we_are_on
-    with patch('poker_bot_final.app.ShouldWePlayThisPreFlopHand') as mock_SWPTHPF:
+    with patch('app.ShouldWePlayThisPreFlopHand') as mock_SWPTHPF:
         instance = mock_SWPTHPF.return_value
         instance.does_my_hand_meet_5k_strat.return_value=True
         instance.extra_pre_flop_hands_to_play.return_value = True
@@ -193,8 +193,8 @@ def test_fill_my_hand_rating_pre_flop(mock_determine_on_what_street,
                                                             [], [], 'on_flop', {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True},
                                                             False, 'to_be_replaced', None, None)),
     ])
-@mock.patch('poker_bot_final.app.TheFlop')
-@mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river.FlopTurnRiver.determine_on_what_street')
+@mock.patch('app.TheFlop')
+@mock.patch('all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river.FlopTurnRiver.determine_on_what_street')
 def test_fill_my_hand_rating_on_flop(mock_determine_on_what_street, mock_TheFlop,
                                      street_we_are_on, extra_information, AMHOF, AMHOT, AMHOR,
                                      organise_flop_return_val,expected):
@@ -205,7 +205,7 @@ def test_fill_my_hand_rating_on_flop(mock_determine_on_what_street, mock_TheFlop
     instance.organise_flop.return_value = organise_flop_return_val
     mock_determine_on_what_street.return_value = street_we_are_on
     streets_completed = {'pre_flop_play': False, 'on_flop': False, 'on_turn': False, 'on_river': False, 'first_run': True}
-    with patch('poker_bot_final.app.FillHandOnFlop') as mock_FillHandOnFlop:
+    with patch('app.FillHandOnFlop') as mock_FillHandOnFlop:
         instance = mock_FillHandOnFlop.return_value
         instance.my_hand_ratings_on_both_flops.return_value=(my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
                                                              my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
@@ -234,8 +234,8 @@ def test_fill_my_hand_rating_on_flop(mock_determine_on_what_street, mock_TheFlop
                                                         'on_river': False, 'first_run': True},
                                                        False, None, 'to_be_replaced', None)),
     ])
-@mock.patch('poker_bot_final.app.TheTurn')
-@mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river.FlopTurnRiver.determine_on_what_street')
+@mock.patch('app.TheTurn')
+@mock.patch('all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river.FlopTurnRiver.determine_on_what_street')
 def test_fill_my_hand_rating_on_turn(mock_determine_on_what_street, mock_TheTurn,
                                      street_we_are_on, extra_information, AMHOF, AMHOT, AMHOR,
                                      organise_turn_return_val,expected):
@@ -246,7 +246,7 @@ def test_fill_my_hand_rating_on_turn(mock_determine_on_what_street, mock_TheTurn
     instance.organise_turn.return_value = organise_turn_return_val
     mock_determine_on_what_street.return_value = street_we_are_on
     streets_completed = {'pre_flop_play': False, 'on_flop': False, 'on_turn': False, 'on_river': False, 'first_run': True}
-    with patch('poker_bot_final.app.FillMyHandOnTurn') as mock_FillMyHandOnTurn:
+    with patch('app.FillMyHandOnTurn') as mock_FillMyHandOnTurn:
         instance = mock_FillMyHandOnTurn.return_value
         instance.my_hand_ratings_on_both_turns.return_value=(my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
                                                              my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
@@ -276,8 +276,8 @@ def test_fill_my_hand_rating_on_turn(mock_determine_on_what_street, mock_TheTurn
                                                         'on_river': True, 'first_run': True},
                                                        False, None, None, 'to_be_replaced')),
     ])
-@mock.patch('poker_bot_final.app.TheRiver')
-@mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river.FlopTurnRiver.determine_on_what_street')
+@mock.patch('app.TheRiver')
+@mock.patch('all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river.FlopTurnRiver.determine_on_what_street')
 def test_fill_my_hand_rating_on_river(mock_determine_on_what_street, mock_TheRiver,
                                      street_we_are_on, extra_information, AMHOF, AMHOT, AMHOR,
                                      organise_river_return_val,expected):
@@ -288,7 +288,7 @@ def test_fill_my_hand_rating_on_river(mock_determine_on_what_street, mock_TheRiv
     instance.organise_river.return_value = organise_river_return_val
     mock_determine_on_what_street.return_value = street_we_are_on
     streets_completed = {'pre_flop_play': False, 'on_flop': False, 'on_turn': False, 'on_river': False, 'first_run': True}
-    with patch('poker_bot_final.app.FillMyHandOnRiver') as mock_FillMyHandOnRiver:
+    with patch('app.FillMyHandOnRiver') as mock_FillMyHandOnRiver:
         instance = mock_FillMyHandOnRiver.return_value
         instance.my_hand_ratings_on_both_rivers.return_value=({}, {}, {}, {})
         actual = fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information, AMHOF, AMHOT, AMHOR)
@@ -329,11 +329,11 @@ def test_fill_my_hand_rating_on_river(mock_determine_on_what_street, mock_TheRiv
          {'pre_flop_play': True, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}, True, False,
         ('CALL', {}), (None, {}, 'previous_street_detected')),
     ])
-@mock.patch('poker_bot_final.app.click_fold_call_bet')
-@mock.patch('poker_bot_final.app.go_to_the_right_street')
-@mock.patch('poker_bot_final.app.check_pre_flop_edge_case')
-@mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_7_detect_whos_turn_to_act.whos_turn_to_act.IsItMyTurnToAct.is_it_my_turn_to_act')
-@mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river.FlopTurnRiver.determine_on_what_street')
+@mock.patch('app.click_fold_call_bet')
+@mock.patch('app.go_to_the_right_street')
+@mock.patch('app.check_pre_flop_edge_case')
+@mock.patch('all_steps_with_coordinates_laptop_only.step_7_detect_whos_turn_to_act.whos_turn_to_act.IsItMyTurnToAct.is_it_my_turn_to_act')
+@mock.patch('all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river.FlopTurnRiver.determine_on_what_street')
 def test_analyse_current_street(mock_determine_on_what_street, mock_is_it_my_turn_to_act, mock_check_pre_flop_edge_case,
                                 mock_go_to_the_right_street, mock_click_fold_call_bet,
                                 streets_we_are_on, street_we_are_on, streets_completed, is_it_my_turn_to_act,
@@ -361,10 +361,10 @@ def test_analyse_current_street(mock_determine_on_what_street, mock_is_it_my_tur
          {'pre_flop_play': False, 'on_flop': False, 'on_turn': False, 'on_river': False, 'first_run': True}, False,
          'misdetected_hand_folding_and_moving_to_next_hand'),
     ])
-@mock.patch('poker_bot_final.app.click_fold_call_bet')
-@mock.patch('poker_bot_final.app.fill_my_hand_rating_on_flop_turn_river')
-@mock.patch('poker_bot_final.app.analyse_current_street')
-@mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river.FlopTurnRiver.determine_on_what_street')
+@mock.patch('app.click_fold_call_bet')
+@mock.patch('app.fill_my_hand_rating_on_flop_turn_river')
+@mock.patch('app.analyse_current_street')
+@mock.patch('all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river.FlopTurnRiver.determine_on_what_street')
 def test_run_new_hand_first_time_on_pre_flop_misdetected_hand(mock_determine_on_what_street, mock_analyse_current_street, mock_fill_pre_flop, mock_click_fold_call_bet,
                                              streets_we_are_on, streets_completed, pre_flop_edge_case, expected):
 
@@ -399,12 +399,12 @@ def test_run_new_hand_first_time_on_pre_flop_misdetected_hand(mock_determine_on_
          False, ('FOLD', {},False),'end_of_current_hand_we_folded_after_analyse_current_street'),
 
     ])
-@mock.patch('poker_bot_final.app.click_fold_call_bet')
-@mock.patch('poker_bot_final.app.fill_my_hand_rating_on_flop_turn_river')
-@mock.patch('poker_bot_final.app.analyse_current_street')
-@mock.patch('poker_bot_final.app.check_pre_flop_edge_case')
-@mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_7_detect_whos_turn_to_act.whos_turn_to_act.IsItMyTurnToAct.is_it_my_turn_to_act')
-@mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river.FlopTurnRiver.determine_on_what_street')
+@mock.patch('app.click_fold_call_bet')
+@mock.patch('app.fill_my_hand_rating_on_flop_turn_river')
+@mock.patch('app.analyse_current_street')
+@mock.patch('app.check_pre_flop_edge_case')
+@mock.patch('all_steps_with_coordinates_laptop_only.step_7_detect_whos_turn_to_act.whos_turn_to_act.IsItMyTurnToAct.is_it_my_turn_to_act')
+@mock.patch('all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river.FlopTurnRiver.determine_on_what_street')
 def test_run_new_hand_pre_flop_hands_filled(mock_determine_on_what_street, mock_is_it_my_turn_to_act,
                                             mock_check_pre_flop_edge_case, mock_analyse_current_street,
                                             mock_fill_my_hand_rating_on_flop_turn_river, mock_click_fold_call_bet,
@@ -426,11 +426,11 @@ def test_run_new_hand_pre_flop_hands_filled(mock_determine_on_what_street, mock_
          {'pre_flop_play': True, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}, True,
          'end_of_current_hand_previous_street_detected_so_new_hand'),
 ])
-@mock.patch('poker_bot_final.app.fill_my_hand_rating_on_flop_turn_river')
-@mock.patch('poker_bot_final.app.analyse_current_street')
-@mock.patch('poker_bot_final.app.check_pre_flop_edge_case')
-@mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_7_detect_whos_turn_to_act.whos_turn_to_act.IsItMyTurnToAct.is_it_my_turn_to_act')
-@mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river.FlopTurnRiver.determine_on_what_street')
+@mock.patch('app.fill_my_hand_rating_on_flop_turn_river')
+@mock.patch('app.analyse_current_street')
+@mock.patch('app.check_pre_flop_edge_case')
+@mock.patch('all_steps_with_coordinates_laptop_only.step_7_detect_whos_turn_to_act.whos_turn_to_act.IsItMyTurnToAct.is_it_my_turn_to_act')
+@mock.patch('all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river.FlopTurnRiver.determine_on_what_street')
 def test_run_new_hand_previous_street_detected(mock_determine_on_what_street, mock_is_it_my_turn_to_act,
                                                mock_check_pre_flop_edge_case, mock_analyse_current_street,
                                                mock_fill_my_hand_rating_on_flop_turn_river,
