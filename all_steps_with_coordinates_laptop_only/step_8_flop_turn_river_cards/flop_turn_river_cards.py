@@ -128,8 +128,8 @@ class TheFlop:
 		elif b_average > r_average and b_average > g_average:
 			return 'D'
 		else:
-			print(f'cropped image path is:{cropped_im_path}, r_average: {r_average}, g_average:{g_average}, b_average:{b_average}')
-			raise Exception('something wrong with suit detection')
+			print('misdetected hand')
+			logger.info('misdetected')
 
 	@staticmethod
 	def determine_black_spades(cropped_im_path):

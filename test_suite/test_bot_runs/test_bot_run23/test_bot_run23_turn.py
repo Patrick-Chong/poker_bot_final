@@ -36,10 +36,12 @@ class TestScenarios(TestTurnScenarios):
 
         Let's say I called on flop and we are on turn.
 
-        I fold to a three, bet which should not happen I should call it off/get it in myself.
+        I fold to a three, which is not right, I should call it off/get it in myself.
         The important point here is that on the flop it was top card pairs, and I made nut house with overhouse
         on turn, which is super strong, BASICALLY THE NUTS.
         So if I have anything on other board, even weak -> GET IT IN.
+
+        See board_paired, I have a good comment on top of where I added the code.
         """
         guy_to_right_bet_size = 10
         pot_size = 18
@@ -72,5 +74,5 @@ class TestScenarios(TestTurnScenarios):
                                                                        no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF,
                                                                        SPR_of_table_not_including_me)
         breakpoint()
-        assert action_on_turn == 'BET'
+        assert action_on_turn == 'CALL'
         assert not check_raise_hand_condition

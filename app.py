@@ -817,9 +817,15 @@ while True:
             print(f'station info generation raised an exception here is the error: {err}')
             logging.error(f'station info generation raised an exception here is the error: {err}')
             click_fold_call_bet('FOLD', 10)  # Folding current hand to move to next hand
-            os.system("echo 'PLEASE RE-START THE BOT, AN ERROR HAS BEEN HIT, CHECK IF PUZZLE ON SCREEN!!'")
-            os.system("say 'PLEASE RE-START THE BOT, AN ERROR HAS BEEN HIT, CHECK IF PUZZLE ON SCREEN!!'")
+            os.system("echo 'PLEASE RE-START THE BOT, AN ERROR HAS BEEN HIT IN THE CODE'")
+            os.system("say 'PLEASE RE-START THE BOT, AN ERROR HAS BEEN HIT IN THE CODE'")
             # breakpoint()
+
+        # Sometimes, if someone leaves seat button will misdetect
+        if my_position == 'error_detecting_button':
+            os.system("echo 'Button misdetected, folding hand and moving to next one'")
+            os.system("say 'Button misdetected, folding hand and moving to next one'")
+            click_fold_call_bet('FOLD', 10)
 
         if ftr.determine_on_what_street() in ('pre_flop_play', 'on_flop'):  # on_flop in case it is bomb pot
             # Below will keep the bot running even if an Exception is hit
@@ -834,7 +840,7 @@ while True:
 
             except Exception as err:
                 os.system("echo 'An error has been hit, folding hand and re-starting the bot!!'")
-                os.system("say 'n error has been hit, folding hand and re-starting the bot!!'")
+                os.system("say 'An error has been hit, folding hand and re-starting the bot!!'")
                 click_fold_call_bet('FOLD', 10)
                 logging.exception('Hit an Exception in code, see test2.txt for more details')
                 print(f'Exception in code hit, it looks like: {err}')
