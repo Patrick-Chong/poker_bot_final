@@ -1,6 +1,6 @@
 import pytest
 import mock
-from poker_bot_final.analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_river import AnalyseRiverDecision
+from analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_river import AnalyseRiverDecision
 
 # DEFAULT values when their values doesn't matter in the function but need to be passed as an argument
 stack_tracker = {1:500, 2:600, 3:100, 4:100, 5:300, 6:200}
@@ -89,7 +89,7 @@ class TestAnalyseTurnDecision:
                                            no_players_in_pot,
                                            extra_information,has_it_been_three_bet,
                                            expected):
-            with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
+            with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
                 ard = AnalyseRiverDecision(guy_to_right_bet_size, pot_size, num_list, suit_list, river1, river2)
 
                 AMHOT.turned_second_nut_flush_turn1 = turned_second_nut_flush_turn1
@@ -151,7 +151,7 @@ class TestAnalyseTurnDecision:
                                                      no_players_in_pot,
                                                      extra_information,has_it_been_three_bet,
                                                      expected):
-            with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
+            with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
                 ard = AnalyseRiverDecision(guy_to_right_bet_size, pot_size, num_list, suit_list, river1, river2)
 
                 AMHOT.turned_second_nut_flush_turn1 = turned_second_nut_flush_turn1
