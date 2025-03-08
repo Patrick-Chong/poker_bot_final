@@ -76,7 +76,7 @@ def click_fold_call_bet(action, my_SPR_before_any_betting,
         pyautogui.write('9')
         time.sleep(2)
         # Sometimes, we need to click an additional 'yes'/'confirm'
-        pyautogui.moveTo(555, 560)  # coordinates are not right change it here
+        pyautogui.moveTo(555, 587)  # coordinates are not right change it here
         time.sleep(1.3)
         pyautogui.write('9')
         # check for bot detection - previously it ALWAYS popped up after I clicked fold
@@ -109,7 +109,7 @@ def click_fold_call_bet(action, my_SPR_before_any_betting,
         print(f'the action is {action}; BET, CALL or FOLD was not detected for some reason')
         breakpoint()
 
-# click_fold_call_bet('BET', 10)
+click_fold_call_bet('FOLD', 10)
 
 # helpers:
 # print(pyautogui.position())

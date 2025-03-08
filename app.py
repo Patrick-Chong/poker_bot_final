@@ -178,7 +178,7 @@ def my_SPR_calculator(stack_tracker, has_it_been_three_bet,
                     SPR_of_table_not_including_me[opp] = stack_tracker[opp] / pot_size
             if player_plaques[opp] == 'grey':
                 SPR_of_table_not_including_me[opp] = 0
-    elif sum(player_plaques[opp] =='orange' for opp in player_plaques) >= 1:
+    elif sum(player_plaques[opp] == 'orange' for opp in player_plaques) >= 1:
         no_players_bet_and_called_bet = sum(player_plaques[opp] in ('orange', 'green') for opp in player_plaques)
         total_bet_amount_adjusted = total_bet_amount * no_players_bet_and_called_bet
         for opp in stack_tracker:
