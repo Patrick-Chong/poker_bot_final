@@ -273,28 +273,21 @@ def check_real_bet(player_plaques, pot_size, total_pot_including_bets):
     """This function will check if someone bet < 30% pot, as I will treat this as a check.
        It will account for the fact that if others called behind the bet.
     """
-    # if pot_size == 0:
-    #     return False
-    # not one bet
-    if not any(colour in ('orange', 'pink') for colour in player_plaques.values()):
-        return False
+    sum_of_orange = sum(colour in ('orange', 'pink') for colour in player_plaques.values())
 
-    # it has been bet at least
-    sum_of_orange = sum(colour == 'orange' for colour in player_plaques.values())
-    if sum_of_orange >= 1:
-        print(f'number of orange plaques detected is {sum_of_orange}')
-        logger.info(f'number of orange plaques detected is {sum_of_orange}')
-        return True
-
-    # less than 30% has been bet
+    # Check if anyone bet, and if so if it is a real BET
     number_of_callers = sum(colour == 'green' for colour in player_plaques.values()) + 1
     total_bet_just_this_street = total_pot_including_bets - pot_size
     each_bet_amount = total_bet_just_this_street / number_of_callers
-    if sum(colour in ('orange', 'pink') for colour in player_plaques.values()) == 1:
+    if sum_of_orange >= 1:
         if each_bet_amount / pot_size <= 0.3:
             print('fake bet detected')
             logger.info('fake bet detected')
             return False
+        else:
+            print(f'number of orange plaques detected is {sum_of_orange}')
+            logger.info(f'number of orange plaques detected is {sum_of_orange}')
+            return True
     return False
 
 
@@ -306,9 +299,7 @@ def check_real_three_bet(player_plaques, pot_size, total_pot_including_bets):
     I don't detect bets, but this means that the total_pot_size should be at least
     4X the pot_size, PLUS 1X for every caller (green plaque)
     """
-    if sum(colour in ('orange', 'pink') for colour in player_plaques.values()) < 2:
-        return False
-    else:
+    if sum(colour in ('orange', 'pink') for colour in player_plaques.values()) >= 2:
         number_of_callers = sum(colour == 'green' for colour in player_plaques.values())
         if total_pot_including_bets >= pot_size * 3.5 + (number_of_callers * pot_size):
             # it should bet pot_size * 4, but someone people don't bet the pot, so account for that a bit
@@ -318,6 +309,7 @@ def check_real_three_bet(player_plaques, pot_size, total_pot_including_bets):
         else:
             print('fake 3-bet detected')
             logger.info('fake 3-bet detected')
+            return False
     return False
 
 
