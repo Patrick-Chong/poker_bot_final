@@ -109,7 +109,7 @@ def click_fold_call_bet(action, my_SPR_before_any_betting,
         print(f'the action is {action}; BET, CALL or FOLD was not detected for some reason')
         breakpoint()
 
-click_fold_call_bet('FOLD', 10)
+# click_fold_call_bet('FOLD', 10)
 
 # helpers:
 # print(pyautogui.position())

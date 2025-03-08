@@ -273,27 +273,29 @@ def check_real_bet(player_plaques, pot_size, total_pot_including_bets):
     """This function will check if someone bet < 30% pot, as I will treat this as a check.
        It will account for the fact that if others called behind the bet.
     """
-    if pot_size == 0:
-        return False
+    # if pot_size == 0:
+    #     return False
     # not one bet
     if not any(colour in ('orange', 'pink') for colour in player_plaques.values()):
         return False
 
-    # it has been bet then raised: 3-bet
-    if sum(colour == 'orange' for colour in player_plaques.values()) >= 2:
+    # it has been bet at least
+    sum_of_orange = sum(colour == 'orange' for colour in player_plaques.values())
+    if sum_of_orange >= 1:
+        print(f'number of orange plaques detected is {sum_of_orange}')
+        logger.info(f'number of orange plaques detected is {sum_of_orange}')
         return True
 
+    # less than 30% has been bet
     number_of_callers = sum(colour == 'green' for colour in player_plaques.values()) + 1
     total_bet_just_this_street = total_pot_including_bets - pot_size
     each_bet_amount = total_bet_just_this_street / number_of_callers
-
-    # less than 30% has been bet
     if sum(colour in ('orange', 'pink') for colour in player_plaques.values()) == 1:
         if each_bet_amount / pot_size <= 0.3:
             print('fake bet detected')
             logger.info('fake bet detected')
             return False
-    return True
+    return False
 
 
 def check_real_three_bet(player_plaques, pot_size, total_pot_including_bets):
@@ -434,11 +436,11 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
                             guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
                             SPR_of_table_not_including_me=SPR_of_table_not_including_me)
     logger.info(f'pot_size ON FLOP looks like: {pot_size}')
+    logger.info(f'player_plaques ON FLOP looks like: {player_plaques}')
     logger.info(f'total_pot_including_bets ON FLOP looks like: {total_pot_including_bets}')
     logger.info(f'guy_to_right_bet_size ON FLOP looks like: {guy_to_right_bet_size}')
     logger.info(f'has_it_been_three_bet ON FLOP looks like: {has_it_been_three_bet}')
     logger.info(f'no_players_to_act_ahead_of_me ON FLOP looks like: {no_players_to_act_ahead_of_me}')
-    logger.info(f'player_plaques ON FLOP looks like: {player_plaques}')
     logger.info(f'SPR_of_table_not_including_me ON FLOP looks like: {SPR_of_table_not_including_me}')
     extra_information['my_on_flop_action'] = action_on_flop
     extra_information['i_bet_on_flop'] = True if action_on_flop == 'BET' else False
@@ -494,10 +496,10 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
                             SPR_of_table_not_including_me=SPR_of_table_not_including_me)
     # Running this after to not waste time, but I care if my bot detects a bet/3-bet so log and print it
     logger.info(f'pot_size ON TURN looks like: {pot_size}')
+    logger.info(f'player_plaques ON TURN looks like: {player_plaques}')
     logger.info(f'total_pot_including_bets ON TURN looks like: {total_pot_including_bets}')
     logger.info(f'guy_to_right_bet_size ON TURN looks like: {guy_to_right_bet_size}')
     logger.info(f'has_it_been_three_bet ON TURN looks like: {has_it_been_three_bet}')
-    logger.info(f'player_plaques ON TURN looks like: {player_plaques}')
     logger.info(f'no_players_to_act_ahead_of_me ON TURN looks like: {no_players_to_act_ahead_of_me}')
     logger.info(f'SPR_of_table_not_including_me ON TURN looks like: {SPR_of_table_not_including_me}')
     # higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
