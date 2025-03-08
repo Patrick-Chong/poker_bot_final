@@ -735,8 +735,19 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_any_wrap_on_rainbow_flop1 = self.flopped_nut_wrap_on_flop_generator[4]
         self.flopped_any_wrap_on_rainbow_flop2 = self.flopped_nut_wrap_on_flop_generator[5]
 
+        # Two pair helper
+        self.flopped_any_two_pair_generator = self.flopped_any_two_pair()
+        self.flopped_any_two_pair_flop1 = self.flopped_any_two_pair_generator[0]
+        self.flopped_any_two_pair_flop2 = self.flopped_any_two_pair_generator[1]
 
-
+        self.top_two_pair_generator = self.top_two_pair()
+        self.flopped_top_two_pair_on_flop1 = self.top_two_pair_generator[0]
+        self.flopped_top_two_pair_on_flop2 = self.top_two_pair_generator[1]
+        self.top_two_pair_cards_flop1 = self.top_two_pair_generator[2]
+        self.top_two_pair_cards_flop2 = self.top_two_pair_generator[3]
+        self.flopped_two_pair_with_top_pair_gen = self.flopped_two_pair_with_top_pair()
+        self.flopped_two_pair_with_top_pair_flop1 = self.flopped_two_pair_with_top_pair_gen[0]
+        self.flopped_two_pair_with_top_pair_flop2 = self.flopped_two_pair_with_top_pair_gen[1]
 
 
 
@@ -920,20 +931,6 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_pair_of_aces_one_toned_or_dry_flop_gen = self.flopped_pair_of_aces_one_toned_or_dry_flop()
         self.flopped_pair_of_aces_one_toned_or_dry_flop1 = self.flopped_pair_of_aces_one_toned_or_dry_flop_gen[0]
         self.flopped_pair_of_aces_one_toned_or_dry_flop2 = self.flopped_pair_of_aces_one_toned_or_dry_flop_gen[1]
-
-        self.flopped_any_two_pair_generator = self.flopped_any_two_pair()
-        self.flopped_any_two_pair_flop1 = self.flopped_any_two_pair_generator[0]
-        self.flopped_any_two_pair_flop2 = self.flopped_any_two_pair_generator[1]
-
-        # Two pair helper, don't move it further down
-        self.top_two_pair_generator = self.top_two_pair()
-        self.flopped_top_two_pair_on_flop1 = self.top_two_pair_generator[0]
-        self.flopped_top_two_pair_on_flop2 = self.top_two_pair_generator[1]
-        self.top_two_pair_cards_flop1 = self.top_two_pair_generator[2]
-        self.top_two_pair_cards_flop2 = self.top_two_pair_generator[3]
-        self.flopped_two_pair_with_top_pair_gen = self.flopped_two_pair_with_top_pair()
-        self.flopped_two_pair_with_top_pair_flop1 = self.flopped_two_pair_with_top_pair_gen[0]
-        self.flopped_two_pair_with_top_pair_flop2 = self.flopped_two_pair_with_top_pair_gen[1]
 
         # top two pair above 10 helper- it is used in two places below at least
         self.top_two_pair_above_ten_generator = self.top_two_pair_above_ten()
