@@ -168,7 +168,7 @@ def my_SPR_calculator(stack_tracker, has_it_been_three_bet,
     total_bet_amount = total_pot_including_bets - pot_size
 
     SPR_of_table_not_including_me = dict()
-    if player_plaques.sum(player_plaques[opp]=='orange' for opp in player_plaques) >= 2:
+    if sum(player_plaques[opp] =='orange' for opp in player_plaques) >= 2:
         total_bet_amount_adjusted = total_bet_amount * 0.75
         for opp in stack_tracker:
             if opp != my_position:  # don't include my stack in there
@@ -178,7 +178,7 @@ def my_SPR_calculator(stack_tracker, has_it_been_three_bet,
                     SPR_of_table_not_including_me[opp] = stack_tracker[opp] / pot_size
             if player_plaques[opp] == 'grey':
                 SPR_of_table_not_including_me[opp] = 0
-    elif player_plaques.sum(player_plaques[opp]=='orange' for opp in player_plaques) >= 1:
+    elif sum(player_plaques[opp] =='orange' for opp in player_plaques) >= 1:
         no_players_bet_and_called_bet = sum(player_plaques[opp] in ('orange', 'green') for opp in player_plaques)
         total_bet_amount_adjusted = total_bet_amount * no_players_bet_and_called_bet
         for opp in stack_tracker:
@@ -189,6 +189,10 @@ def my_SPR_calculator(stack_tracker, has_it_been_three_bet,
                     SPR_of_table_not_including_me[opp] = stack_tracker[opp] / pot_size
             if player_plaques[opp] == 'grey':
                 SPR_of_table_not_including_me[opp] = 0
+
+    else:
+        for opp in stack_tracker:
+            SPR_of_table_not_including_me[opp] = stack_tracker[opp] / pot_size
 
     if has_it_been_three_bet:
         return (stack_tracker[my_position] / (pot_size * 4)), (stack_tracker[my_position] / pot_size), SPR_of_table_not_including_me
