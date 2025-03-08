@@ -779,6 +779,8 @@ def run_new_hand(extra_information={},
             print(f'finished filling in my hand rating on street: {street_we_are_on}, waiting for my turn to act.')
             if misdetected_board:
                 print('####################  BOARD WAS MISDETECTED, FOLDING CURRENT HAND  ###########################')
+                os.system("echo 'BOARD WAS MISDETECTED, FOLDING CURRENT HAND and moving to next hand'")
+                os.system("say 'BOARD WAS MISDETECTED, FOLDING CURRENT HAND and moving to next hand'")
                 print(f'We are on street {ftr.determine_on_what_street()}')
                 return 'misdetected_hand_folding_and_moving_to_next_hand'
 
