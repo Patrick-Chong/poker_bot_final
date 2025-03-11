@@ -69,6 +69,8 @@ class AnalyseTurnDecision:
                 if not guy_to_right_bet_size:
                     return 'BET', False  # semi-bluff
                 else:
+                    # TODO: See how this plays but may want to change it such that if I have nothing on other board then fold
+                    # But even if something weak like ANY flush, then get it in or call.
                     return 'CALL', False  # call and see if I still have nuts on river
 
             if extra_information.get('checked_on_flop') or extra_information.get('i_bet_on_flop'):
@@ -76,16 +78,18 @@ class AnalyseTurnDecision:
                 if not guy_to_right_bet_size:
                     return 'BET', False
             if has_it_been_three_bet:
-                if my_SPR_before_any_betting <= 4:  # SPR is too shallow to fold.
+                if my_SPR_before_any_betting <= 2:  # SPR is too shallow to fold.
                     return 'CALL', False
 
         # See bot_run12_scenario1_turned_nut_house_on_turn; other turned paired/completed opp bet on flop and turn
-        # but nut house was not there on flop
-        if (AMHOT.turned_nut_house_turn1 and not AMHOF.nut_house_on_flop1) or (AMHOT.turned_nut_house_turn2 and not AMHOF.nut_house_on_flop2):
+        # I turned a nut house, which wasn't there on the flop
+        if ((AMHOT.turned_nut_house_turn1 and not AMHOF.nut_house_on_flop1) or
+                (AMHOT.turned_nut_house_turn2 and not AMHOF.nut_house_on_flop2)):
             if not guy_to_right_bet_size:
                 return 'BET', False
             else:
                 # even 3-bet I am calling
+                # TODO: If it has been three-bet and I have nothing on other board, fold?
                 return 'CALL', False
 
         # We are in this function because I have nut house on at least one board
@@ -139,6 +143,7 @@ class AnalyseTurnDecision:
         # I am IP
         if no_players_to_act_ahead_of_me <= 1:
             if extra_information.get('checked_on_flop') or extra_information.get('i_bet_on_flop'):
+                # Checked on the flop or I was aggressor
                 if not guy_to_right_bet_size:
                     # I am one of last to act checked to me and I have trips
                     if (AMHOT.turned_trips_turn1 or AMHOT.turned_underhouse_turn1 or AMHOT.turned_weak_house_turn1) and \
@@ -149,7 +154,7 @@ class AnalyseTurnDecision:
                         return 'BET', False
                 else:
                     # IF SOMEONE BETS AND ONE BOARD IS PAIRED YOU KNOW THEY LIKELY HAVE SOMETHING ON THAT BOARD.
-                    # SO BE CAREFUL, YOU ARE BLUFF CATCHING MOST OF THE TIME!
+                    # SO BE CAREFUL, YOU ARE BLUFF CATCHING 99% OF THE TIME!
                     # YOU WANT TO MOSTLY PLAY NUTTED HANDS THAT DOMINATES OPP WHEN BOARD PAIRED OR BE THE AGGRESSOR
                     # JUST BE CAREFUL AND PLAY STRONG HANDS IN THIS POSITION
                     # I removed 'stronger_draw' from below next 3 batches, remove it from my physical notes too
@@ -191,7 +196,7 @@ class AnalyseTurnDecision:
                         return 'BET', False
                 else:
                     # Someone bet, and I have weak house with something decent on other board
-                    # Folding to 3-bet, also can consider folding to bet, depending.
+                    # Folding to 3-bet, also can consider folding to bet even, depends.
                     if (AMHOT.turned_trips_turn1 or AMHOT.turned_underhouse_turn1 or AMHOT.turned_weak_house_turn1) and \
                             any([hand_ratings_turn2_summary.get('strong_backup_hand'),
                                  hand_ratings_turn2_summary.get('made_hand_but_pot_dominated'),
@@ -286,7 +291,7 @@ class AnalyseTurnDecision:
         """
         # breakpoint()
         # I am IP
-        # exploits
+        # SEMI-BLUFFING!!!
         if no_players_to_act_ahead_of_me <= 1:
             if extra_information.get('checked_on_flop') or extra_information.get('i_bet_on_flop'):
                 if not guy_to_right_bet_size:
@@ -304,12 +309,6 @@ class AnalyseTurnDecision:
                                 hand_ratings_board1_summary.get('shared_nuts')]):
                             if my_SPR_before_any_betting >= 4:
                                 return 'BET', False
-
-        # I am out of position
-        # TO DO (maybe add later, play straight forward nuts for now):
-        # need to add some code here as 'bluff' catcher, if last to act bets, and i have flush + 2/3 rating on other board
-        # ATM no way to tell who bets, will add later, so add this code then
-        # leave this for now, just play nutted hands.
 
         # I have second nut flush & something decent on other board
         if no_players_to_act_ahead_of_me <= 1:

@@ -128,5 +128,5 @@ class TestScenarios(TestTurnScenarios):
                                                                        SPR_of_table,
                                                                        no_players_in_pot, total_pot_including_bets,
                                                                        am_i_in_position_to_bettor, AMHOF, SPR_of_table_not_including_me)
-        assert action_on_turn == 'CALL'
-        assert not check_raise_hand_condition
+        assert action_on_turn == 'BET'
+        assert check_raise_hand_condition
