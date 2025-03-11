@@ -47,7 +47,7 @@ class PotSizeAndActionBehindMe:
 			if '.' not in pot_size:
 				final_pot_size = [char for char in pot_size if char.isdigit()]
 				final_pot_size = ''.join(final_pot_size)
-				if pot_size == '':
+				if final_pot_size == '':
 					return 3
 				return float(final_pot_size)
 			final_pot_size = ''

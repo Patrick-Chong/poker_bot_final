@@ -15,16 +15,15 @@ class TestTurnScenarios:
                      hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT,
                      extra_information, no_players_to_act_ahead_of_me, my_SPR,
                      my_SPR_before_any_betting, has_it_been_three_bet, player_plaques, SPR_of_table,
-                     no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF):
-        # I don't think any of the made or draw variables actually are used, so set them to empty dicts
-        hand_rating_on_turn1_made, hand_rating_on_turn1_draw = {}, {}
-        hand_rating_on_turn2_made, hand_rating_on_turn2_draw = {}, {}
+                     no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF,
+                     SPR_of_table_not_including_me):
+
 
         ATD = AnalyseTurnDecision(guy_to_right_bet_size,pot_size, my_position, num_list, suit_list, big_blind)
-        action_on_turn, check_raise_hand_condition = ATD.analyse_action_on_turn(hand_rating_on_turn1_made, hand_rating_on_turn2_made, hand_rating_on_turn1_draw,
-                                                                                hand_rating_on_turn2_draw, hand_ratings_turn1_summary, hand_ratings_turn2_summary, extra_information,
-                                                                                AMHOF, AMHOT, my_SPR, my_SPR_before_any_betting, no_players_to_act_ahead_of_me,
-                                                                                guy_to_right_bet_size, has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor)
+        action_on_turn, check_raise_hand_condition = ATD.analyse_action_on_turn(hand_ratings_turn1_summary, hand_ratings_turn2_summary, extra_information,
+                                                                               AMHOF, AMHOT, my_SPR, my_SPR_before_any_betting, no_players_to_act_ahead_of_me,
+                                                                               guy_to_right_bet_size, has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor,
+                                                                               SPR_of_table_not_including_me)
 
         return action_on_turn, check_raise_hand_condition
 
@@ -106,12 +105,12 @@ class TestScenarios(TestTurnScenarios):
         SPR_of_table = {1: 11, 2: 0, 3: 0, 4: 0, 5: 13.2, 6: 0}
         no_players_in_pot = 2
         am_i_in_position_to_bettor = True
+        SPR_of_table_not_including_me = {opp:SPR_of_table[opp] for opp in SPR_of_table if opp != my_position}
 
         # AMHOF is added just as a filler so things don't break downstream
         AMHOF = FillHandOnFlop(num_list, suit_list, [[9, 'D'], [8, 'D'], [7, 'H']], [[14, 'S'], [9, 'H'], [7, 'C']],
                                my_position, extra_information)
-        AMHOF.is_board_paired_on_flop1 = False
-        AMHOF.is_board_paired_on_flop2 = False
+        AMHOF.flopped_trips_tcp_flop2 = True
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list,
                                                                                                         suit_list,
                                                                                                         turn1,
@@ -127,8 +126,9 @@ class TestScenarios(TestTurnScenarios):
                                                                        has_it_been_three_bet, player_plaques,
                                                                        SPR_of_table,
                                                                        no_players_in_pot, total_pot_including_bets,
-                                                                       am_i_in_position_to_bettor, AMHOF)
-
+                                                                       am_i_in_position_to_bettor, AMHOF,
+                                                                       SPR_of_table_not_including_me)
+        breakpoint()
         assert action_on_turn == 'CALL'
         assert not check_raise_hand_condition
 

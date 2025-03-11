@@ -63,6 +63,13 @@ class AnalyseFlopDecision:
                         # Fold to three-bet, likelihood someone has same nut house, but with something on other board.
                         return 'CALL', False
 
+        # bot_run35_scenario1 nut house one flop other flop nothing but straight is completed
+        # Checked to me I am last to act, should bet as semi-bluff
+        if AMHOF.flopped_nut_house_on_flop1 or AMHOF.flopped_nut_house_on_flop2:
+            if not guy_to_right_bet_size:
+                if no_players_to_act_ahead_of_me <= 1:
+                    return 'BET', True
+
         # check/folding, hand not strong enough to continue
         if not guy_to_right_bet_size:
             return 'CALL', False
@@ -277,7 +284,7 @@ class AnalyseFlopDecision:
             if no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3:
                 if not guy_to_right_bet_size:
                     return 'BET', False
-
+        # breakpoint()
         # Check/Folding
         if guy_to_right_bet_size:
             return 'FOLD', False
@@ -479,7 +486,7 @@ class AnalyseFlopDecision:
                     return 'BET', False
             if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
                 return 'BET', False
-
+        breakpoint()
         # Check/Folding
         if guy_to_right_bet_size:
             return 'FOLD', False
@@ -926,6 +933,21 @@ class AnalyseFlopDecision:
             if no_players_to_act_ahead_of_me <= 1:
                 if not guy_to_right_bet_size:
                     return 'BET', False
+
+        # bot_run35_scenario2 nut wrap on rainbow flop and top pair on dry flop
+        if (hand_ratings_flop1_summary.get('monster_draw') and AMHOF.flopped_top_pair_on_dry_flop2) or \
+            (hand_ratings_flop2_summary.get('monster_draw') and AMHOF.flopped_top_pair_on_dry_flop1):
+            if no_players_to_act_ahead_of_me <= 1:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+
+        # bot_run35_scenario3 nut flush draw one flop other flop not completed at least one called to bet, high SPR
+        if (AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.nothing_completed_flop2) or \
+            (AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.nothing_completed_flop1):
+            if my_SPR_before_any_betting >= 9 and higest_SPR_of_other_players_in_pot >= 9:
+                if guy_to_right_bet_size and not has_it_been_three_bet:
+                    if total_pot_including_bets >= pot_size * 3:  # at least one called to the bet
+                        return 'CALL', False
 
         # breakpoint()
         # check folding, hand not strong enough

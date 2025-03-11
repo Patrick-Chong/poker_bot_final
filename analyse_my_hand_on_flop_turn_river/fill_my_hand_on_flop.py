@@ -109,6 +109,10 @@ class FlopHelper:
         self.dry_flop1 = self.dry_flop_generator[0]
         self.dry_flop2 = self.dry_flop_generator[1]
 
+        # flopped top pair on dry flop
+        self.flopped_top_pair_on_dry_flop1 = True if self.dry_flop1 and self.flop1_nums[0] in self.num_list else False
+        self.flopped_top_pair_on_dry_flop2 = True if self.dry_flop2 and self.flop2_nums[0] in self.num_list else False
+
         # one-toned flop check; either flush draw or straight draw on flop but not both
         self.one_toned_flop_generator = self.one_toned_flop()
         self.flop1_one_toned = self.one_toned_flop_generator[0]
@@ -716,7 +720,6 @@ class FillHandOnFlop(FlopHelper):
 
         # Paired nums in my hand
         self.list_of_nums_pairs_in_my_hand = self.paired_nums_in_my_hand()
-
 
         # HELPERS - Grouping things in flushes/straights/draws will have issues that
         # something referenced before assignment, so these helpers are to help with that

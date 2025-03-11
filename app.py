@@ -192,7 +192,13 @@ def my_SPR_calculator(stack_tracker, has_it_been_three_bet,
 
     else:
         for opp in stack_tracker:
-            SPR_of_table_not_including_me[opp] = stack_tracker[opp] / pot_size
+            try:
+                SPR_of_table_not_including_me[opp] = stack_tracker[opp] / pot_size
+            except:
+                os.system("echo 'hit a breakpoint'")
+                os.system("say 'hit a breakpoint'")
+
+                breakpoint()
 
     if has_it_been_three_bet:
         return (stack_tracker[my_position] / (pot_size * 4)), (stack_tracker[my_position] / pot_size), SPR_of_table_not_including_me
@@ -298,6 +304,9 @@ def check_real_three_bet(player_plaques, pot_size, total_pot_including_bets):
     So I want it such that the 3-bet amount is at least twice the bet amount.
     I don't detect bets, but this means that the total_pot_size should be at least
     4X the pot_size, PLUS 1X for every caller (green plaque)
+
+    NOTE!!!
+    Only realised this later 
     """
     if sum(colour in ('orange', 'pink') for colour in player_plaques.values()) >= 2:
         number_of_callers = sum(colour == 'green' for colour in player_plaques.values())
@@ -411,14 +420,13 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
                                                                             am_i_in_position_to_bettor)
     # Consider check-raise condition
     check_raise_conditions = are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
-                                   pot_size, my_SPR, my_SPR_before_any_betting, stack_tracker, guy_to_right_bet_size,
-                                   'flop', check_raise_hand_condition)
+                                                           pot_size, my_SPR, my_SPR_before_any_betting, stack_tracker, guy_to_right_bet_size,
+                                                           'flop', check_raise_hand_condition)
 
-    # Might be worth leavign the below in just to get my attention- but tell mum
+    # Say something if we are 3-betting!
     if action_on_flop == 'BET' and guy_to_right_bet_size:
         os.system("echo 'Raising a BET please look!'")
         os.system("say 'Raising a BET please look'")
-
 
     if action_on_flop == 'FOLD':
         pass
@@ -450,9 +458,6 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
     total_pot_including_bets = PSABM.total_bet_amount_under_pot()
     player_plaques = get_plaques(my_position)  # dictionary of player position to their color of plaque
     guy_to_right_bet_size = pot_size if check_real_bet(player_plaques, pot_size, total_pot_including_bets) else 0
-    if not guy_to_right_bet_size and not any(player_plaques[player]=='pink' for player in player_plaques):
-        # See bot_run22 17:26; until I figure out why BET not detected, leave this extra check here
-        guy_to_right_bet_size = pot_size if total_pot_including_bets != pot_size else 0
     has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets) else False
     am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques, my_position=my_position)
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
