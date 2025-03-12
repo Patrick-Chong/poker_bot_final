@@ -101,7 +101,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     else:
                         # it has been 3-bet
                         if hand_ratings_river2_summary.get('sth_strong_nothing_completed_on_river'):
-                            return 'CALL', False  # there's a good chance I am getting 3/4ed
+                            return 'CALL', False  # there's a chance I am getting 3/4ed
             # I am OOP
             else:
                 if not guy_to_right_bet_size:
@@ -113,7 +113,8 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     else:
                         # it has been 3-bet
                         if hand_ratings_river2_summary.get('sth_strong_nothing_completed_on_river'):
-                            return 'CALL', False  # there's a good chance I am getting 3/4ed, but off that opp would check on turn
+                            return 'CALL', False  # there's a good chance I am getting 3/4ed,
+                                                  # but off that opp would check on turn
                         else:
                             return 'FOLD', False
         # Exactly the same as above but with rivers swapped around
@@ -150,11 +151,13 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
 
         # Below are considerations where I HIT SOMETHING DECENT MADE ON TURN
         turned_something_made_turn1 = True if any([AMHOT.turned_second_nut_flush_turn1, (
-            AMHOT.turned_second_nut_house_turn1, AMHOT.turned_weak_house_turn1, AMHOT.turned_underhouse_turn1,
-            AMHOT.turned_trips_turn1), AMHOT.turned_some_straight_turn1]) else False
+                                                   AMHOT.turned_second_nut_house_turn1, AMHOT.turned_weak_house_turn1,
+                                                   AMHOT.turned_underhouse_turn1, AMHOT.turned_trips_turn1),
+                                                   AMHOT.turned_some_straight_turn1]) else False
         turned_something_made_turn2 = True if any([AMHOT.turned_second_nut_flush_turn2, (
-        AMHOT.turned_second_nut_house_turn2, AMHOT.turned_weak_house_turn2, AMHOT.turned_underhouse_turn2,
-        AMHOT.turned_trips_turn2), AMHOT.turned_some_straight_turn2]) else False
+                                                   AMHOT.turned_second_nut_house_turn2, AMHOT.turned_weak_house_turn2,
+                                                   AMHOT.turned_underhouse_turn2, AMHOT.turned_trips_turn2),
+                                                   AMHOT.turned_some_straight_turn2]) else False
 
         # I hit shared nuts on one river, and something made on turn
         if ((hand_ratings_river1_summary.get('shared_nuts') and turned_something_made_turn2) or
@@ -167,13 +170,14 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                 if not guy_to_right_bet_size:
                     return 'BET', False
                 else:
-                    if not has_it_been_three_bet:  # consider a call even if it has been 3-bet, but folding for now.
-                        return 'CALL', False
+                    if not has_it_been_three_bet:  # Consider folding but if I hit something made on turn
+                        return 'CALL', False       # and it was checked, then I am likely good.
+
 
             if guy_to_right_bet_size and not has_it_been_three_bet:  # Consider checking if I am IP to bettor, I don't want to
                 return 'CALL', False                                 # face a check-raise if someone behind me bet
 
-        # From running bot - if I hit any house/trips on both boards, at least call if not bet myself!
+        # From running bot - if I hit any house/trips on BOTH RIVERS, at least call if not bet myself!
         if any([hand_ratings_river1['sth_strong_nothing_completed_on_river']['any_set_nothing_complete'] or
                 hand_ratings_river1['sth_strong_nothing_completed_on_river']['top_two_pair_nothing_complete'] or
                 hand_ratings_river1['sth_strong_completed_on_river']['trips'] or
@@ -182,7 +186,8 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                 hand_ratings_river2['sth_strong_nothing_completed_on_river']['top_two_pair_nothing_complete'] or
                 hand_ratings_river2['sth_strong_completed_on_river']['trips'] or
                 hand_ratings_river2['sth_strong_completed_on_river']['some_house']]):
-            # TO CONSIDER LATER: add extra_information.get('i_bet_on_turn') or extra_information.get('checked_on_turn'):
+            # TO CONSIDER LATER: add extra_information.get('i_bet_on_turn') or extra_information.get('checked_on_turn')
+            # ADD too if more than one person called, then lean towards folding if I have trips
             if no_players_to_act_ahead_of_me <= 1:
                 if not guy_to_right_bet_size:
                     return 'BET', False
