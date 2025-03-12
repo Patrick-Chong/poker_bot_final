@@ -87,7 +87,7 @@ def get_stack_sizes(my_position, fold_tracker, pot_size):
 			# But when running real thing - we consider people who have folded and set their stack to 0.
 			print(f'something went wrong converting a stack: {hand} to float, it is positions {key} stack causing the issue')
 			print(f'So I am setting the stack size of position {key} to the same as my own stack size')
-			stack_tracker[key] = stack_tracker[my_position]
+			stack_tracker[key] = float(stack_tracker[my_position])
 
 	return stack_tracker
 

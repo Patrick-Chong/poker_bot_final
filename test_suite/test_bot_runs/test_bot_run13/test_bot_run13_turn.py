@@ -1,6 +1,6 @@
-from poker_bot_final.analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop import FillHandOnFlop
-from poker_bot_final.analyse_my_hand_on_flop_turn_river.fill_my_hand_on_turn import FillMyHandOnTurn
-from poker_bot_final.analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_turn import AnalyseTurnDecision
+from analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop import FillHandOnFlop
+from analyse_my_hand_on_flop_turn_river.fill_my_hand_on_turn import FillMyHandOnTurn
+from analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_turn import AnalyseTurnDecision
 
 class TestTurnScenarios:
 
@@ -15,17 +15,15 @@ class TestTurnScenarios:
                      hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT,
                      extra_information, no_players_to_act_ahead_of_me, my_SPR,
                      my_SPR_before_any_betting, has_it_been_three_bet, player_plaques, SPR_of_table,
-                     no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF):
-        # I don't think any of the made or draw variables actually are used, so set them to empty dicts
-        hand_rating_on_turn1_made, hand_rating_on_turn1_draw = {}, {}
-        hand_rating_on_turn2_made, hand_rating_on_turn2_draw = {}, {}
+                     no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF,
+                     SPR_of_table_not_including_me):
+
 
         ATD = AnalyseTurnDecision(guy_to_right_bet_size,pot_size, my_position, num_list, suit_list, big_blind)
-        action_on_turn, check_raise_hand_condition = ATD.analyse_action_on_turn(hand_rating_on_turn1_made, hand_rating_on_turn2_made, hand_rating_on_turn1_draw,
-                                                                                hand_rating_on_turn2_draw, hand_ratings_turn1_summary, hand_ratings_turn2_summary, extra_information,
-                                                                                AMHOF, AMHOT, my_SPR, my_SPR_before_any_betting, no_players_to_act_ahead_of_me,
-                                                                                guy_to_right_bet_size, has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor,
-                                                                                SPR_of_table)
+        action_on_turn, check_raise_hand_condition = ATD.analyse_action_on_turn(hand_ratings_turn1_summary, hand_ratings_turn2_summary, extra_information,
+                                                                               AMHOF, AMHOT, my_SPR, my_SPR_before_any_betting, no_players_to_act_ahead_of_me,
+                                                                               guy_to_right_bet_size, has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor,
+                                                                               SPR_of_table_not_including_me)
 
         return action_on_turn, check_raise_hand_condition
 
@@ -121,6 +119,7 @@ class TestScenarios(TestTurnScenarios):
         SPR_of_table = {1:17, 2: 6.5, 3: 5, 4: 2, 5:20, 6: 7}
         no_players_in_pot = 6
         am_i_in_position_to_bettor = True
+        SPR_of_table_not_including_me = {opp:SPR_of_table[opp] for opp in SPR_of_table if opp != my_position}
 
         # AMHOF is added just as a filler so things don't break downstream
         AMHOF = FillHandOnFlop(num_list, suit_list, [[14,'D'], [7,'C'], [4,'H']], [[12,'S'], [6,'H'], [2,'D']], my_position, extra_information)
@@ -130,7 +129,8 @@ class TestScenarios(TestTurnScenarios):
                                                                        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT,
                                                                        extra_information, no_players_to_act_ahead_of_me, my_SPR,
                                                                        my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
-                                                                       no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF)
+                                                                       no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF,
+                                                                       SPR_of_table_not_including_me)
 
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition

@@ -109,6 +109,10 @@ class FlopHelper:
         self.dry_flop1 = self.dry_flop_generator[0]
         self.dry_flop2 = self.dry_flop_generator[1]
 
+        # flopped top pair on dry flop
+        self.flopped_top_pair_on_dry_flop1 = True if self.dry_flop1 and self.flop1_nums[0] in self.num_list else False
+        self.flopped_top_pair_on_dry_flop2 = True if self.dry_flop2 and self.flop2_nums[0] in self.num_list else False
+
         # one-toned flop check; either flush draw or straight draw on flop but not both
         self.one_toned_flop_generator = self.one_toned_flop()
         self.flop1_one_toned = self.one_toned_flop_generator[0]
@@ -717,7 +721,6 @@ class FillHandOnFlop(FlopHelper):
         # Paired nums in my hand
         self.list_of_nums_pairs_in_my_hand = self.paired_nums_in_my_hand()
 
-
         # HELPERS - Grouping things in flushes/straights/draws will have issues that
         # something referenced before assignment, so these helpers are to help with that
 
@@ -735,9 +738,28 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_any_wrap_on_rainbow_flop1 = self.flopped_nut_wrap_on_flop_generator[4]
         self.flopped_any_wrap_on_rainbow_flop2 = self.flopped_nut_wrap_on_flop_generator[5]
 
+        # Two pair helper
+        self.flopped_any_two_pair_generator = self.flopped_any_two_pair()
+        self.flopped_any_two_pair_flop1 = self.flopped_any_two_pair_generator[0]
+        self.flopped_any_two_pair_flop2 = self.flopped_any_two_pair_generator[1]
+
+        self.top_two_pair_generator = self.top_two_pair()
+        self.flopped_top_two_pair_on_flop1 = self.top_two_pair_generator[0]
+        self.flopped_top_two_pair_on_flop2 = self.top_two_pair_generator[1]
+        self.top_two_pair_cards_flop1 = self.top_two_pair_generator[2]
+        self.top_two_pair_cards_flop2 = self.top_two_pair_generator[3]
+        self.flopped_two_pair_with_top_pair_gen = self.flopped_two_pair_with_top_pair()
+        self.flopped_two_pair_with_top_pair_flop1 = self.flopped_two_pair_with_top_pair_gen[0]
+        self.flopped_two_pair_with_top_pair_flop2 = self.flopped_two_pair_with_top_pair_gen[1]
+
 
 
         # Flopped Sets
+        # Overpair helper, check if I have an overpair to the board
+        self.overpair_on_flop_generator = self.overpair_on_flop()
+        self.overpair_on_flop1 = self.overpair_on_flop_generator[0]
+        self.overpair_on_flop2 = self.overpair_on_flop_generator[1]
+
         self.flopped_set_generator = self.helper_set_checker()
         self.flopped_what_set_flop1 = self.flopped_set_generator[0]
         self.flopped_what_set_flop2 = self.flopped_set_generator[1]
@@ -799,6 +821,11 @@ class FillHandOnFlop(FlopHelper):
             'middle', 'bottom') and self.flopped_nut_wrap_on_any_flop1 and self.is_flush_draw_on_flop1 else False
         self.flopped_non_top_set_nut_wrap_non_rainbow_board_flop2 = True if self.flopped_what_set_flop2 in (
             'middle', 'bottom') and self.flopped_nut_wrap_on_any_flop2 and self.is_flush_draw_on_flop2 else False
+
+        # Middle set but top card on flop is on other flops - I don't have this top card
+        self.flopped_middle_set_top_card_on_both_flops_gen = self.flopped_middle_set_top_card_on_both_flops()
+        self.flopped_middle_set_top_card_on_both_flops1 = self.flopped_middle_set_top_card_on_both_flops_gen[0]
+        self.flopped_middle_set_top_card_on_both_flops2 = self.flopped_middle_set_top_card_on_both_flops_gen[1]
 
 
         # Flopped Flush draws
@@ -899,11 +926,6 @@ class FillHandOnFlop(FlopHelper):
 
 
         # Flopped Two Pairs
-        # Overpair helper, check if I have an overpair to the board
-        self.overpair_on_flop_generator = self.overpair_on_flop()
-        self.overpair_on_flop1 = self.overpair_on_flop_generator[0]
-        self.overpair_on_flop2 = self.overpair_on_flop_generator[1]
-
         self.over_pair_non_completed_flop_generator = self.over_pair_non_completed_flop()
         self.over_pair_non_completed_flop1 = self.over_pair_non_completed_flop_generator[0]
         self.over_pair_non_completed_flop2 = self.over_pair_non_completed_flop_generator[1]
@@ -912,20 +934,6 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_pair_of_aces_one_toned_or_dry_flop_gen = self.flopped_pair_of_aces_one_toned_or_dry_flop()
         self.flopped_pair_of_aces_one_toned_or_dry_flop1 = self.flopped_pair_of_aces_one_toned_or_dry_flop_gen[0]
         self.flopped_pair_of_aces_one_toned_or_dry_flop2 = self.flopped_pair_of_aces_one_toned_or_dry_flop_gen[1]
-
-        self.flopped_any_two_pair_generator = self.flopped_any_two_pair()
-        self.flopped_any_two_pair_flop1 = self.flopped_any_two_pair_generator[0]
-        self.flopped_any_two_pair_flop2 = self.flopped_any_two_pair_generator[1]
-
-        # Two pair helper, don't move it further down
-        self.top_two_pair_generator = self.top_two_pair()
-        self.flopped_top_two_pair_on_flop1 = self.top_two_pair_generator[0]
-        self.flopped_top_two_pair_on_flop2 = self.top_two_pair_generator[1]
-        self.top_two_pair_cards_flop1 = self.top_two_pair_generator[2]
-        self.top_two_pair_cards_flop2 = self.top_two_pair_generator[3]
-        self.flopped_two_pair_with_top_pair_gen = self.flopped_two_pair_with_top_pair()
-        self.flopped_two_pair_with_top_pair_flop1 = self.flopped_two_pair_with_top_pair_gen[0]
-        self.flopped_two_pair_with_top_pair_flop2 = self.flopped_two_pair_with_top_pair_gen[1]
 
         # top two pair above 10 helper- it is used in two places below at least
         self.top_two_pair_above_ten_generator = self.top_two_pair_above_ten()
@@ -1045,6 +1053,12 @@ class FillHandOnFlop(FlopHelper):
         self.trips_bcp_not_shared_flop_generator = self.trips_bcp_not_shared_flop()
         self.trips_bcp_not_shared_flop1 = self.trips_bcp_not_shared_flop_generator[0]
         self.trips_bcp_not_shared_flop2 = self.trips_bcp_not_shared_flop_generator[1]
+
+        # trips bottom card paired
+        self.trips_bcp_generator = self.trips_bcp()
+        self.trips_bcp_flop1 = self.trips_bcp_generator[0]
+        self.trips_bcp_flop2 = self.trips_bcp_generator[1]
+
 
         # nut house with overhouse avail
         self.flopped_house_with_overhouse_avail_flop1 = self.flopped_house_with_overhouse_avail_generator[0]
@@ -1515,6 +1529,19 @@ class FillHandOnFlop(FlopHelper):
                 flopped_any_set_flop2_nothing_completed = True
         return flopped_any_set_flop1_nothing_completed, flopped_any_set_flop2_nothing_completed
 
+    def flopped_middle_set_top_card_on_both_flops(self):
+        """If I have middle set and top num on both flops"""
+        flopped_middle_set_top_card_on_both_flop1 = False
+        flopped_middle_set_top_card_on_both_flop2 = False
+        if self.flopped_what_set_flop1 == 'middle':
+            if self.flop1_nums[0] in self.flop2_nums:
+                flopped_middle_set_top_card_on_both_flop1 = True
+        if self.flopped_what_set_flop2 == 'middle':
+            if self.flop2_nums[0] in self.flop1_nums:
+                flopped_middle_set_top_card_on_both_flop2 = True
+        return flopped_middle_set_top_card_on_both_flop1, flopped_middle_set_top_card_on_both_flop2
+
+
     def flopped_top_two_pair_with_nut_flush_draw(self):
         flopped_top_two_pair_with_nut_flush_draw_flop1 = False
         flopped_top_two_pair_with_nut_flush_draw_flop2 = False
@@ -1801,6 +1828,12 @@ class FillHandOnFlop(FlopHelper):
             if self.flop2_nums[2] in self.flop1_nums:
                 trips_tcp_not_shared_flop2 = True
         return trips_tcp_not_shared_flop1, trips_tcp_not_shared_flop2
+
+    def trips_bcp(self):
+        """Simply returns if I have trips with bottom card paired."""
+        flopped_trips_bcp_flop1 = True if self.high_or_low_paired_board_flop1 == 'low' and self.flop1_nums[2] in self.num_list else False
+        flopped_trips_bcp_flop2 = True if self.high_or_low_paired_board_flop2 == 'low' and self.flop2_nums[2] in self.num_list else False
+        return flopped_trips_bcp_flop1, flopped_trips_bcp_flop2
 
     def trips_checker(self):
         """

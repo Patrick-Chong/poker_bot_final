@@ -1,6 +1,6 @@
 import pytest
 import mock
-from poker_bot_final.analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop import FlopHelper, FillHandOnFlop
+from analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop import FlopHelper, FillHandOnFlop
 
 
 
@@ -11,7 +11,7 @@ class TestFlopHelper:
         ([[14, 'S'], [14, 'S'], [5, 'C']], [True, 'high', 14, True, 'high', 14]),
         ([[14, 'S'], [13, 'S'], [5, 'C']], [False, None, None]),
     ])
-    @mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
+    @mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
     def test_is_any_board_paired_on_flop(self, mock_detect_turn_nums_and_suit, flop, expected_output):
         x = FlopHelper([10, 10, 10, 10, 10, 10], ['S', 'S', 'S', 'S', 'S', 'S'], flop, flop)
         actual_output = x.is_any_board_paired_on_flop()
@@ -32,7 +32,7 @@ class TestFlopHelper:
         # no flush
         ([[14, 'S'], [13, 'C'], [6, 'C']], [[14, 'S'], [13, 'C'], [6, 'C']], (False, False, None, None, None, None)),
     ])
-    @mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
+    @mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
     def test_made_flush_on_flop(self, mock_detect_turn_nums_and_suit, flop1, flop2, expected_output):
         x = FlopHelper([10, 10, 10, 10, 10, 10], ['S', 'S', 'S', 'S', 'S', 'S'], flop1, flop2)
         actual_output = x.made_flush_on_flop()
@@ -78,7 +78,7 @@ class TestFlopHelper:
         # Test if board is paired
         ([[14, 'S'], [13, 'S'], [13, 'C']], [[12, 'S'], [11, 'S'], [11, 'C']], False, True, (False, None, None, False, None, None)),
     ])
-    @mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
+    @mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
     def test_flush_draw_on_flop(self, mock_detect_turn_nums_and_suit, flop1, flop2, is_flush_completed_on_flop, is_board_paired_on_flop, expected_output):
         x = FlopHelper([10, 10, 10, 10, 10, 10], ['S', 'S', 'S', 'S', 'S', 'S'], flop1, flop2)
         x.is_flush_completed_on_flop1 = is_flush_completed_on_flop
@@ -126,14 +126,14 @@ class TestFlopHelper:
         ([[14, 'H'], [12, 'H'], [6, 'D']], [[14, 'H'], [12, 'H'], [6, 'D']], [False, False,  []]),  # from running bot; ALREADY COVERED IN AKJQ10_wrap detection
         ([[11, 'H'], [9, 'H'], [6, 'D']], [[11, 'H'], [9, 'H'], [6, 'D']], [True, True, [[13, 12, 10], [12, 10, 8], [10, 8, 7], [8, 7, 5]]]),  # from running bot
     ])
-    @mock.patch('poker_bot_final.analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop.FlopHelper.flush_draw_on_flop')
-    @mock.patch('poker_bot_final.analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop.FlopHelper.made_straight_on_flop')
-    @mock.patch('poker_bot_final.analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop.FlopHelper.made_flush_on_flop')
-    @mock.patch('poker_bot_final.analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop.FlopHelper.is_any_board_paired_on_flop')
-    @mock.patch('poker_bot_final.analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop.FlopHelper.second_and_third_nut_flush_draw', return_value=[None, None, None, None])
+    @mock.patch('analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop.FlopHelper.flush_draw_on_flop')
+    @mock.patch('analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop.FlopHelper.made_straight_on_flop')
+    @mock.patch('analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop.FlopHelper.made_flush_on_flop')
+    @mock.patch('analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop.FlopHelper.is_any_board_paired_on_flop')
+    @mock.patch('analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop.FlopHelper.second_and_third_nut_flush_draw', return_value=[None, None, None, None])
     def test_wrap_draw_on_flop(self, mock_second_nut_flush_draw, mock_is_any_board_paired_on_flop, mock_made_flush_on_flop, mock_made_straight_on_flop,
                                mock_flush_draw_on_flop, flop1, flop2, expected_output):
-        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
+        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
             x = FlopHelper([10, 10, 10, 10, 10, 10], ['S', 'S', 'S', 'S', 'S', 'S'], flop1, flop2)  # filling flop1 and flop2 with anything as we do not use these
             actual_output = x.wrap_draw_on_flop(flop1)
             for combi in expected_output[2]:
@@ -150,14 +150,14 @@ class TestFlopHelper:
         ([[14, 'H'], [12, 'H'], [6, 'D']], [[14, 'H'], [12, 'H'], [6, 'D']], ([], [])),  # from running bot
         ([[12, 'H'], [9, 'H'], [4, 'D']], [[12, 'H'], [9, 'H'], [4, 'D']], ([[11, 10]], [[11, 10]])),  # from running bot
     ])
-    @mock.patch('poker_bot_final.analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop.FlopHelper.flush_draw_on_flop')
-    @mock.patch('poker_bot_final.analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop.FlopHelper.made_straight_on_flop', return_value=[False,False, False, False,False, False])
-    @mock.patch('poker_bot_final.analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop.FlopHelper.made_flush_on_flop', return_value=[False,False, False, False,False, False])
-    @mock.patch('poker_bot_final.analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop.FlopHelper.is_any_board_paired_on_flop', return_value=[False,False, False, False,False, False])
-    @mock.patch('poker_bot_final.analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop.FlopHelper.second_and_third_nut_flush_draw', return_value=[None, None, None, None])
+    @mock.patch('analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop.FlopHelper.flush_draw_on_flop')
+    @mock.patch('analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop.FlopHelper.made_straight_on_flop', return_value=[False,False, False, False,False, False])
+    @mock.patch('analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop.FlopHelper.made_flush_on_flop', return_value=[False,False, False, False,False, False])
+    @mock.patch('analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop.FlopHelper.is_any_board_paired_on_flop', return_value=[False,False, False, False,False, False])
+    @mock.patch('analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop.FlopHelper.second_and_third_nut_flush_draw', return_value=[None, None, None, None])
     def test_straight_draw_on_flop(self, mock_second_nut_flush_draw, mock_is_any_board_paired_on_flop, mock_made_flush_on_flop, mock_made_straight_on_flop,
                                mock_flush_draw_on_flop, flop1, flop2, expected_output):
-        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
+        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
             x = FlopHelper([10, 10, 10, 10, 10, 10], ['S', 'S', 'S', 'S', 'S', 'S'], flop1, flop2)  # filling flop1 and flop2 with anything as we do not use these
             actual_output = x.straight_draw_on_flop()
             assert actual_output == expected_output
@@ -168,7 +168,7 @@ class TestFlopHelper:
         ([[9, 'S'], [6, 'S'], [5, 'D']], [[9, 'S'], [6, 'C'], [5, 'C']], (False, False)),  # neither flops are rainbow
     ])
     def test_is_flop_rainbow(self,flop1, flop2, expected_output):
-        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
+        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
             x = FlopHelper([10, 10, 10, 10, 10, 10], ['S', 'S', 'S', 'S', 'S', 'S'], flop1, flop2)
             actual_output = x.is_flop_rainbow()
             assert actual_output == expected_output
@@ -181,7 +181,7 @@ class TestFlopHelper:
     ])
     def test_two_card_straight_flush_combis_on_flop_generator(self, flop1, flop2, nut_flush_suit, is_flush_completed_on_flop, expected_output):
 
-        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
+        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
             x = FlopHelper([10, 10, 10, 10, 10, 10], ['S', 'S', 'S', 'S', 'S', 'S'], flop1, flop2)  # filling flop1 and flop2 with anything as we do not use these
             actual_output = x.two_card_straight_flush_combis_on_flop_generator()
             for combi in actual_output:
@@ -197,7 +197,7 @@ class TestFlopHelper:
     ])
     def test_dry_flop(self, flop1, flop2, two_card_straight_draw_combi_flop,is_flush_draw_on_flop,is_board_paired_on_flop, expected_output):
 
-        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
+        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
             x = FlopHelper([10, 10, 10, 10, 10, 10], ['S', 'S', 'S', 'S', 'S', 'S'], flop1, flop2)
             x.two_card_straight_draw_combi_flop1 = two_card_straight_draw_combi_flop
             x.two_card_straight_draw_combi_flop2 = two_card_straight_draw_combi_flop
@@ -215,7 +215,7 @@ class TestFlopHelper:
     ])
     def test_one_toned_flop(self, flop1, flop2, is_flush_draw_on_flop,two_card_straight_draw_combi_flop, expected_output):
 
-        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
+        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
             x = FlopHelper([10, 10, 10, 10, 10, 10], ['S', 'S', 'S', 'S', 'S', 'S'], flop1, flop2)
             x.is_flush_draw_on_flop1 = is_flush_draw_on_flop
             x.is_flush_draw_on_flop2 = is_flush_draw_on_flop
@@ -260,7 +260,7 @@ class TestFlopHelper:
     def test_wrap_condition_for_very_connected_board_gen(self, num_list,is_flush_completed_on_flop,is_board_paired_on_flop,is_straight_completed_on_flop,
                                                          three_card_wrap_combis_on_flop1,three_card_wrap_combis_on_flop2,
                                                          two_card_straight_draw_combi_flop1,two_card_straight_draw_combi_flop2,expected_output):
-        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[8, 'D'], [7, 'C'], [2, 'C']], [[8, 'D'], [7, 'C'], [2, 'C']],)):
+        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[8, 'D'], [7, 'C'], [2, 'C']], [[8, 'D'], [7, 'C'], [2, 'C']],)):
             x = FlopHelper(num_list, ['S', 'S', 'S', 'S', 'S', 'S'], [[8, 'D'], [7, 'C'], [2, 'C']], [[8, 'D'], [7, 'C'], [2, 'C']],)
             x.num_list = num_list
             x.is_flush_completed_on_flop1 = is_flush_completed_on_flop
@@ -368,7 +368,7 @@ class TestFillHandOnFlop:
         ([14, 13, 8, 8, 6, 5], [8]),
         ([14, 14, 14, 14, 6, 5], [14]),
         ])
-    @mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
+    @mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
     def test_paired_nums_in_my_hand(self, mock_detect_flop_nums_and_suit, num_list, expected):
         amhof = FillHandOnFlop(num_list, ['C', 'C', 'C', 'C', 'C', 'C'], [[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']], 6, {})
         amhof.num_list = num_list
@@ -380,9 +380,9 @@ class TestFillHandOnFlop:
         ([[10, 'S'], [9, 'D'], [2, 'C']], [[10, 'S'], [9, 'D'], [2, 'C']], [9, 9, 8, 7, 6, 2], (False, False)),  # I have pair but it is not overpair to the flop
         ([[10, 'S'], [9, 'D'], [2, 'C']], [[10, 'S'], [9, 'D'], [2, 'C']], [10, 10, 12, 11, 10, 9], (False, False)),  # I have pair that is same as top card (i.e. set)
     ])
-    @mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'S'], [10, 'D'], [2, 'C']], [[10, 'S'], [10, 'D'], [2, 'C']]))
+    @mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'S'], [10, 'D'], [2, 'C']], [[10, 'S'], [10, 'D'], [2, 'C']]))
     def test_overpair_on_flop(self, mock_detect_flop_nums_and_suit, flop1, flop2, num_list, expected_res):
-        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
+        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
             amhof = FillHandOnFlop(num_list, suit_list, flop1, flop2, 6, {})
             actual_res = amhof.overpair_on_flop()
             assert actual_res == expected_res
@@ -391,7 +391,7 @@ class TestFillHandOnFlop:
         ([9, 8, 7], [10, 6], True, (True, True)),
         ([12, 3, 2], [10, 6], True, (False, False)),
         ])
-    @mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
+    @mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
     def test_over_pair_non_completed_flop(self, mock_detect_flop_nums_and_suit, flop_nums,list_of_nums_pairs_in_my_hand,nothing_completed_flop,expected):
         amhof = FillHandOnFlop([10, 9, 8, 7, 6, 5], ['C', 'C', 'C', 'C', 'C', 'C'], [[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']], 6, {})
         amhof.flop1_nums = flop_nums
@@ -409,7 +409,7 @@ class TestFillHandOnFlop:
         (True, 14, 'S', 13, 'S', [13, 14, 13, 13, 12, 12], ['S', 'C', 'S', 'C', 'S', 'C'], (False, False, True, True)),  # there is no flush draw on board
         (True, 14, 'S', 13, 'S', [14, 10, 9, 3, 2, 2], ['S', 'C', 'D', 'C', 'D', 'C'], (False, False, False, False))  # there is no flush draw on board
                              ])
-    @mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
+    @mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
     def test_helper_flopped_nut_flush_draw(self, mock_detect_flop_nums_and_suit, is_flush_draw_on_flop, nut_flush_draw_nums_on_flop,
                                            nut_flush_draw_suit_on_flop, second_nut_flush_draw_nums_flop,second_nut_flush_draw_suit_flop,
                                            num_list,suit_list, expected_flopped_nut_flush_draw_flop1):
@@ -436,9 +436,9 @@ class TestFillHandOnFlop:
         ([[14, 'S'], [10, 'S'], [2, 'C']], [[14, 'S'], [10, 'S'], [2, 'C']], [9, 9, 8, 8, 3, 3], (None, None)),  # I have no set
         ([[14, 'S'], [13, 'S'], [11, 'C']], [[14, 'S'], [13, 'S'], [11, 'C']], [11, 11, 4, 3, 3, 2], ('bottom', 'bottom')),  # error from running bot
     ])
-    @mock.patch('poker_bot_final.analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop.FillHandOnFlop.nut_flush_draw')
+    @mock.patch('analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop.FillHandOnFlop.nut_flush_draw')
     def test_helper_set_checker(self, mock_nut_flush_draw, flop1, flop2, num_list, expected_res):
-        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
+        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
             amhof = FillHandOnFlop(num_list, suit_list, flop1, flop2, 6, {})
             actual_res = amhof.helper_set_checker()
             assert actual_res == expected_res
@@ -482,9 +482,9 @@ class TestFillHandOnFlop:
         ([[10, 'S'], [9, 'D'], [2, 'C']], [[10, 'S'], [9, 'D'], [2, 'C']], [14, 13, 12, 11, 10, 9], (True, True, [10, 9], [10, 9])),  # I have top two pair
         ([[10, 'S'], [9, 'D'], [2, 'C']], [[10, 'S'], [9, 'D'], [2, 'C']], [14, 13, 12, 11, 10, 2], (False, False, [], [])),  # I have two pair but not top two
     ])
-    @mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'S'], [10, 'D'], [2, 'C']], [[10, 'S'], [10, 'D'], [2, 'C']]))
+    @mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'S'], [10, 'D'], [2, 'C']], [[10, 'S'], [10, 'D'], [2, 'C']]))
     def test_top_two_pair(self, mock_detect_flop_nums_and_suit, flop1, flop2, num_list, expected_res):
-        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
+        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
             amhof = FillHandOnFlop(num_list, suit_list, flop1, flop2, 6, {})
             actual_res = amhof.top_two_pair()
             assert actual_res == expected_res
@@ -497,7 +497,7 @@ class TestFillHandOnFlop:
     ])
     def test_flopped_two_pair_with_top_pair(self, any_two_pair_flop1,flop1_nums,num_list,
                                             any_two_pair_flop2,flop2_nums,expected_res):
-        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
+        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
             amhof = FillHandOnFlop(num_list, suit_list, flop1, flop2, 6, {})
             amhof.num_list = num_list
             amhof.any_two_pair_flop1 = any_two_pair_flop1
@@ -566,10 +566,10 @@ class TestFillHandOnFlop:
         ([[14, 'S'], [13, 'D'], [12, 'C']], [[14, 'S'], [13, 'D'], [12, 'C']], [12, 11, 10, 7, 6, 5],
          ['C', 'C', 'C', 'C', 'C', 'C'], False, 'C', False, False, (False, False, False, False, False, False)),  # Straight completed on flop
     ])
-    @mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
+    @mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
     def test_AKQJ10_wrap(self, mock_detect_flop_nums_and_suit, flop1, flop2, num_list, suit_list, is_flush_draw_on_flop, nut_flush_draw_suit_on_flop,
                               is_flush_completed_on_flop, is_board_paired_on_flop, expected_res):
-        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
+        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
             amhof = FillHandOnFlop(num_list, suit_list, flop1, flop2, 6, {})
             amhof.is_flush_draw_on_flop1 = is_flush_draw_on_flop
             amhof.is_flush_draw_on_flop2 = is_flush_draw_on_flop
@@ -588,9 +588,9 @@ class TestFillHandOnFlop:
         ([[10, 'S'], [10, 'D'], [9, 'C']], [[10, 'S'], [10, 'D'], [9, 'C']], [11, 12, 12, 3, 3, 2], (False, False, False, False, False, False)),  # I have no trips
         ([[10, 'S'], [2, 'D'], [2, 'C']], [[10, 'S'], [2, 'D'], [2, 'C']], [9, 8, 7, 6, 5, 2], (False, False, False, False, True, True)),  # trips with overcard on board and I don't have the overcard
     ])
-    @mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'S'], [10, 'D'], [2, 'C']], [[10, 'S'], [10, 'D'], [2, 'C']]))
+    @mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'S'], [10, 'D'], [2, 'C']], [[10, 'S'], [10, 'D'], [2, 'C']]))
     def test_trips_checker(self, mock_detect_flop_nums_and_suit, flop1, flop2, num_list, expected_res):
-        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
+        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
             amhof = FillHandOnFlop(num_list, suit_list, flop1, flop2, 6, {})
             actual_res = amhof.trips_checker()
             assert actual_res == expected_res
@@ -600,11 +600,11 @@ class TestFillHandOnFlop:
         ([[13, 'S'], [11, 'S'], [11, 'C']], [[13, 'S'], [11, 'S'], [11, 'C']], [14, 13, 12, 9, 8, 6], [[10, 9, 8], [9, 8, 6], [8, 6, 5], [6, 5, 4]], True, (False, False, False, False, True, True)),  # I flopped wrap on a rainbow flop but non-nut wrap
         ([[13, 'S'], [11, 'S'], [11, 'C']], [[13, 'S'], [11, 'S'], [11, 'C']], [14, 13, 12, 10, 9, 8], [[10, 9, 8], [9, 8, 6], [8, 6, 5], [6, 5, 4]], False, (False, False, True, True, False, False)),  # I flopped nut wrap on a non-rainbow flop
         ])
-    @mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2))
-    @mock.patch('poker_bot_final.analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop.FillHandOnFlop.helper_flopped_nut_flush_draw')
+    @mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2))
+    @mock.patch('analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop.FillHandOnFlop.helper_flopped_nut_flush_draw')
     def test_flopped_nut_wrap_on_rainbow_board(self, mock_detect_flop_nums_and_suit, mock_helper_flopped_nut_flush_draw,
                                                 flop1,flop2,num_list,three_card_wrap_combis_on_flop,is_flop_rainbow,expected_res):
-        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
+        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
             amhof = FillHandOnFlop(num_list, suit_list, flop1, flop2, 6, {})
             amhof.flop1 = flop1
             amhof.flop2 = flop2
@@ -641,7 +641,7 @@ class TestFillHandOnFlop:
         ('top', True, False, (False, False)),  # I flopped top set but made flush
         ('top', False, True, (False, False)),  # I flopped top set but made straight
     ])
-    @mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
+    @mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
     def test_top_set_no_made_flush_straight_checker(self, mock_detect_flop_nums_and_suit, flopped_what_set_flop, made_flush_on_flop,
                                                     made_straight_on_flop, expected_res):
         amhof = FillHandOnFlop(num_list, suit_list, [[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']], 6, {})
@@ -659,10 +659,10 @@ class TestFillHandOnFlop:
         ([[14, 'S'], [14, 'S'], [9, 'C']], [[14, 'S'], [14, 'S'], [9, 'C']], [13, 13, 12, 12, 9, 9], 'high', (True, True)),  # I have underhouse
         ([[14, 'S'], [14, 'S'], [9, 'C']], [[14, 'S'], [14, 'S'], [9, 'C']], [14, 13, 12, 12, 9, 8], 'high', (False, False)),  # I do not have
                              ])
-    @mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']]))
-    @mock.patch('poker_bot_final.analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop.FillHandOnFlop.helper_flopped_nut_flush_draw')
+    @mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']]))
+    @mock.patch('analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop.FillHandOnFlop.helper_flopped_nut_flush_draw')
     def test_flopped_under_house(self, mock_detect_flop_nums_and_suit, mock_helper_flopped_nut_flush_draw, flop1, flop2, num_list, high_or_low_paired_board_flop, expected_res):
-        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
+        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
             amhof = FillHandOnFlop(num_list, suit_list, flop1, flop2, 6, {})
             amhof.high_or_low_paired_board_flop1 = high_or_low_paired_board_flop
             amhof.high_or_low_paired_board_flop2 = high_or_low_paired_board_flop
@@ -675,11 +675,11 @@ class TestFillHandOnFlop:
         ([[14, 'S'], [13, 'S'], [9, 'C']], [[14, 'S'], [13, 'S'], [9, 'C']], [14, 13, 13, 12, 12, 8], None, (False, False)),  # board is not paired
         ([[14, 'S'], [12, 'S'], [12, 'C']], [[14, 'S'], [12, 'S'], [12, 'C']], [13, 12, 11, 10, 9, 8], 'low', (False, False)),  # bot detected trips as nut house
                              ])
-    @mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']]))
-    @mock.patch('poker_bot_final.analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop.FillHandOnFlop.helper_flopped_nut_flush_draw')
-    @mock.patch('poker_bot_final.analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop.FillHandOnFlop.nut_flush_draw')
+    @mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']]))
+    @mock.patch('analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop.FillHandOnFlop.helper_flopped_nut_flush_draw')
+    @mock.patch('analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop.FillHandOnFlop.nut_flush_draw')
     def test_check_nut_house_on_flop(self, mock_nut_flush_draw, mock_detect_flop_nums_and_suit, mock_helper_flopped_nut_flush_draw, flop1, flop2, num_list, high_or_low_paired_board_flop, expected_res):
-        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
+        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
             amhof = FillHandOnFlop(num_list, suit_list, flop1, flop2, 6, {})
             amhof.high_or_low_paired_board_flop1 = high_or_low_paired_board_flop
             amhof.high_or_low_paired_board_flop2 = high_or_low_paired_board_flop
@@ -691,11 +691,11 @@ class TestFillHandOnFlop:
         ([[13, 'S'], [11, 'S'], [11, 'C']], [[13, 'S'], [11, 'S'], [11, 'C']], [14, 14, 12, 11, 10, 9], 'low', (False, False)),  # I have trips but not house
         ([[13, 'S'], [11, 'S'], [11, 'C']], [[13, 'S'], [11, 'S'], [11, 'C']], [14, 14, 13, 13, 10, 9], 'low', (False, False)),  # I have overhouse but not the house with overhouse avail
         ])
-    @mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2))
-    @mock.patch('poker_bot_final.analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop.FillHandOnFlop.helper_flopped_nut_flush_draw')
+    @mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2))
+    @mock.patch('analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop.FillHandOnFlop.helper_flopped_nut_flush_draw')
     def test_flopped_house_with_overhouse_avail(self, mock_detect_flop_nums_and_suit, mock_helper_flopped_nut_flush_draw,
                                                 flop1,flop2,num_list,high_or_low_paired_board_flop,expected_res):
-        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
+        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
             amhof = FillHandOnFlop(num_list, suit_list, flop1, flop2, 6, {})
             amhof.flop1 = flop1
             amhof.flop2 = flop2
@@ -711,9 +711,9 @@ class TestFillHandOnFlop:
         ([[10, 'S'], [9, 'S'], [9, 'C']], [[10, 'S'], [9, 'S'], [9, 'C']], [14, 14, 13, 13, 12, 12], 'low', (False, False)),  # I do not have over house
         ([[14, 'S'], [14, 'S'], [9, 'C']], [[14, 'S'], [14, 'S'], [9, 'C']], [14, 14, 13, 13, 12, 12], 'high', (False, False)),  # over house not possible
     ])
-    @mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']]))
+    @mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']]))
     def test_over_house_check(self, mock_detect_flop_nums_and_suit, flop1, flop2, num_list, high_or_low_paired_board_flop, expected_res):
-        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
+        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
             amhof = FillHandOnFlop(num_list, suit_list, flop1, flop2, 6, {})
 
             actual_res = amhof.over_house_check()
@@ -726,7 +726,7 @@ class TestFillHandOnFlop:
         ([14, 14, 13, 13, 12, 12], ['S', 'C', 'H', 'C', 'S', 'C'], True, 13, 'S', (False, False)),  # I do not have nut flush
         ([14, 14, 13, 13, 12, 12], ['S', 'C', 'H', 'C', 'S', 'C'], False, 14, 'S', (False, False)),  # No made flush on board
     ])
-    @mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
+    @mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
     def test_nut_flush_check(self, mock_detect_flop_nums_and_suit, num_list, suit_list, is_flush_completed_on_flop, nut_flush_nums_flop,
                              nut_flush_suit_flop, expected_res):
         amhof = FillHandOnFlop(num_list, suit_list, [[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']], 6, {})
@@ -748,9 +748,9 @@ class TestFillHandOnFlop:
         ([[14, 'S'], [14, 'S'], [9, 'C']], [[14, 'S'], [14, 'S'], [9, 'C']], [14, 14, 13, 13, 10, 9], 'high', (True, True)),  # I have quads
         ([[14, 'S'], [14, 'S'], [9, 'C']], [[14, 'S'], [14, 'S'], [9, 'C']], [13, 13, 12, 12, 10, 9], 'high', (False, False)),  # I do not have quads
     ])
-    @mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']]))
+    @mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']]))
     def test_quads_checker(self, mock_detect_flop_nums_and_suit, flop1, flop2, num_list, high_or_low_paired_board_flop, expected_res):
-        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
+        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
             amhof = FillHandOnFlop(num_list, suit_list, flop1, flop2, 6, {})
 
             actual_res = amhof.quads_checker()
@@ -792,7 +792,7 @@ class TestFillHandOnFlop:
         ([14, 14, 13, 9, 8, 7], ['S', 'C', 'H', 'C', 'S', 'C'], False, None,  [[9, 8], [8, 4], [4, 3]], None, (False, False)),  # nut straight + no set no flush draw
         ([14, 14, 13, 9, 7, 4], ['S', 'C', 'H', 'C', 'S', 'C'], True, 'S',  [[9, 8], [8, 4], [4, 3]], 'middle', (False, False)),  # got the non nut straight
     ])
-    @mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
+    @mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
     def test_flopped_nut_straight_with_house_or_flush_redraw(self, mock_detect_flop_nums_and_suit, num_list, suit_list, is_flush_draw_on_flop,
                                                              nut_flush_draw_suit_on_flop, two_card_combis_that_complete_the_straight_on_flop,
                                                              flopped_what_set_flop, expected_res):
@@ -849,13 +849,13 @@ class TestFillHandOnFlop:
         ([[14, 'S'], [13, 'S'], [12, 'C']], [[14, 'S'], [13, 'S'], [12, 'C']], [11, 10, 8, 7, 6, 5], (False, False, True, True)),  # I have AKQJ10 straight on non-rainbow board
         ([[13, 'H'], [11, 'S'], [10, 'C']], [[13, 'H'], [11, 'S'], [10, 'C']], [14, 5, 5, 3, 2, 2], (False, False, False, False)),  # Issue in function picked up during bot running this returned True for straight AKQJ10
     ])
-    @mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
+    @mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
     def test_nut_straight_with_AKQJ10(self, mock_detect_flop_nums_and_suit, flop1, flop2, num_list, expected_res):
         """
         N.B in case I forget, the case where I have nut flush draw with the nut straight is already considered in another function, no need to consider agian here.
         It's considered in nut straight with redraws function.
         """
-        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
+        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=(flop1, flop2)):
             amhof = FillHandOnFlop(num_list, suit_list, flop1, flop2, 6, {})
             actual_res = amhof.nut_straight_with_AKQJ10()
             assert actual_res == expected_res
@@ -865,9 +865,9 @@ class TestFillHandOnFlop:
         (True, None, (False, False, False, False)),  # I have nut flush draw but no set
         (False, 'middle', (False, False, False, False)),  # I have set but no nut flush draw
                              ])
-    @mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']]))
+    @mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']]))
     def test_nut_flush_draw_any_set(self, mock_nut_flush_draw, nut_flush_draw_flop,flopped_what_set_flop,expected_res):
-        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
+        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
             amhof = FillHandOnFlop(num_list, suit_list, [[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']], 6, {})
             amhof.nut_flush_draw_flop1 = nut_flush_draw_flop
             amhof.nut_flush_draw_flop2 = nut_flush_draw_flop
@@ -883,12 +883,12 @@ class TestFillHandOnFlop:
         (True, None, True, None, (False, False)),  # I have AKQJ10 straight with no set
         (False, 'bottom', False, 'bottom', (False, False)),  # I have set with no AKQJ10 straight
     ])
-    @mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
+    @mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
                 return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']]))
     def test_nut_straight_with_AKQJ10_non_rainbow_house_redraw(self, mock_nut_flush_draw,
                                                                nut_straight_with_AKQJ10_non_rainbow_flop1,flopped_what_set_flop1,
                                                                nut_straight_with_AKQJ10_non_rainbow_flop2,flopped_what_set_flop2,expected_res):
-        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
+        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
                         return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
             amhof = FillHandOnFlop(num_list, suit_list, [[10, 'H'], [8, 'C'], [14, 'D']],
                                    [[10, 'H'], [8, 'C'], [12, 'D']], 6, {})
@@ -996,9 +996,9 @@ class TestFillHandOnFlop:
         (False, False, False, False, (False, False)),  # I do not have set and nothing is completed
         (False, False, True, False, (False, False)),  # I have set and but something is completed
         ])
-    @mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']]))
+    @mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']]))
     def test_flopped_any_set_nothing_completed_flop(self, mock_detect_flop_nums_and_suit, flopped_what_set_flop, is_board_paired_on_flop,is_flush_completed_on_flop,is_straight_completed_on_flop,expected_res):
-        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
+        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
             amhof = FillHandOnFlop(num_list, suit_list, [[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']], 6, {})
             amhof.flopped_what_set_flop1 = flopped_what_set_flop
             amhof.flopped_what_set_flop2 = flopped_what_set_flop
@@ -1022,7 +1022,7 @@ class TestFillHandOnFlop:
         ])
     def test_flopped_top_two_pair_with_nut_flush_draw(self,flopped_top_two_pair_on_flop1,flopped_nut_flush_draw_flop1,
                                                       flopped_top_two_pair_on_flop2,flopped_nut_flush_draw_flop2,expected_res):
-        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
+        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
             amhof = FillHandOnFlop(num_list, suit_list, [[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']], 6, {})
             amhof.flopped_top_two_pair_on_flop1 = flopped_top_two_pair_on_flop1
             amhof.flopped_nut_flush_draw_flop1 = flopped_nut_flush_draw_flop1
@@ -1046,7 +1046,7 @@ class TestFillHandOnFlop:
              (False, False)),  # I have ace kings in my hand but no king on flop
         ])
     def test_two_pair_ace_king_no_three_bet_pre_flop(self, extra_information,num_list,flop1_nums,flop2_nums,expected_res):
-        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
+        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
             amhof = FillHandOnFlop(num_list, suit_list, [[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']], 6, {})
             amhof.num_list = num_list
             amhof.flop1_nums = flop1_nums
@@ -1088,7 +1088,7 @@ class TestFillHandOnFlop:
         ])
     def test_nut_flush_draw_any_wrap_or_straight(self, flopped_nut_flush_draw_flop1,any_straight_or_wrap_draw_flop1,
                                                  flopped_nut_flush_draw_flop2,any_straight_or_wrap_draw_flop2,expected_res):
-        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
+        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
                         return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
             amhof = FillHandOnFlop(num_list, suit_list, [[10, 'H'], [8, 'C'], [14, 'D']],
                                    [[10, 'H'], [8, 'C'], [12, 'D']], 6, {})
@@ -1108,7 +1108,7 @@ class TestFillHandOnFlop:
     ])
     def test_nut_flush_nut_wrap_draw(self, flopped_nut_wrap_on_any_flop1,nut_flush_draw_flop1,
                                      flopped_nut_wrap_on_any_flop2,nut_flush_draw_flop2,expected_res):
-        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
+        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
                         return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
             amhof = FillHandOnFlop(num_list, suit_list, [[10, 'H'], [8, 'C'], [14, 'D']],
                                    [[10, 'H'], [8, 'C'], [12, 'D']], 6, {})
@@ -1126,7 +1126,7 @@ class TestFillHandOnFlop:
         ([[10, 'S'], [9, 'S'], [2, 'C']], [[10, 'S'], [9, 'S'], [2, 'C']],[14, 11, 8, 8, 7, 4], ['S', 'C', 'C', 'C', 'C', 'C'], (False, False)),  # nut flush draw nums but no flush draw + straight open-ended
         ([[10, 'S'], [9, 'H'], [2, 'C']], [[10, 'S'], [9, 'H'], [2, 'C']],[14, 11, 8, 8, 7, 4], ['S', 'S', 'C', 'C', 'C', 'C'], (False, False)),  # no flush draw
     ])
-    @mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
+    @mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
     def test_nut_flush_draw_and_open_ended_straight(self, mock_detect_flop_nums_and_suit, flop1,flop2,num_list,suit_list,expected_res):
         amhof = FillHandOnFlop(num_list, suit_list, flop1, flop2, 6, {})
 
@@ -1155,7 +1155,7 @@ class TestFillHandOnFlop:
                                                    overhouse_on_flop1,flopped_top_set_dry_flop1,top_set_two_toned_flop1,
                                                    flopped_any_set_nothing_completed_flop1,flopped_nut_flush_draw_any_wrap_flop1,
                                                    expected_res):
-        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
+        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
                         return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
             amhof = FillHandOnFlop(num_list, suit_list, [[10, 'H'], [8, 'C'], [14, 'D']],
                                    [[10, 'H'], [8, 'C'], [12, 'D']], 6, {})
@@ -1215,7 +1215,7 @@ class TestFillHandOnFlop:
                                      flopped_top_two_pair_with_nut_flush_draw_flop1, two_pair_ace_king_no_three_bet_pre_flop1,
                                      AKQJ10_wrap_top_two_pair_or_two_pair_with_top_pair_flop1, expected_res
                                      ):
-        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
+        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
                         return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
             amhof = FillHandOnFlop(num_list, suit_list, [[10, 'H'], [8, 'C'], [14, 'D']],
                                    [[10, 'H'], [8, 'C'], [12, 'D']], 6, {})
@@ -1277,7 +1277,7 @@ class TestFillHandOnFlop:
                                      nut_flush_draw_and_open_ended_straight_flop1,AKQJ10_wrap_nut_flush_draw_flop1,
                                      expected_res
                                      ):
-        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
+        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
                         return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
             amhof = FillHandOnFlop(num_list, suit_list, [[10, 'H'], [8, 'C'], [14, 'D']],
                                    [[10, 'H'], [8, 'C'], [12, 'D']], 6, {})
@@ -1345,7 +1345,7 @@ class TestFillHandOnFlop:
                                      two_pair_ace_king_no_three_bet_pre_flop2,
                                      AKQJ10_wrap_top_two_pair_or_two_pair_with_top_pair_flop2, expected_res
                                      ):
-        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
+        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
                         return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
             amhof = FillHandOnFlop(num_list, suit_list, [[10, 'H'], [8, 'C'], [14, 'D']],
                                    [[10, 'H'], [8, 'C'], [12, 'D']], 6, {})
@@ -1408,7 +1408,7 @@ class TestFillHandOnFlop:
                                      nut_flush_draw_and_open_ended_straight_flop2,AKQJ10_wrap_nut_flush_draw_flop2,
                                      expected_res
                                      ):
-        with mock.patch('poker_bot_final.all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
+        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
                         return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
             amhof = FillHandOnFlop(num_list, suit_list, [[10, 'H'], [8, 'C'], [14, 'D']],
                                    [[10, 'H'], [8, 'C'], [12, 'D']], 6, {})

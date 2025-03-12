@@ -1,7 +1,7 @@
 import pytest
 import mock
 
-from poker_bot_final.analyse_my_hand_on_flop_turn_river.analyse_my_hand_pre_flop import ShouldWePlayThisPreFlopHand, RunPreFlop
+from analyse_my_hand_on_flop_turn_river.analyse_my_hand_pre_flop import ShouldWePlayThisPreFlopHand, RunPreFlop
 
 
 class TestShouldWePlayThisPreFlopHand:
@@ -192,8 +192,8 @@ class TestRunPreFlop:
             # no one bet and it is a FOLD from me because my hand doesn't meet anything, so CHECKING
             ('FOLD', False, 'limped', ('CALL', {'i_bet_pre_flop': False, 'opp_bet_pre_flop': False,'opp_three_bet_pre_flop': False})),
         ])
-    @mock.patch('poker_bot_final.analyse_my_hand_on_flop_turn_river.analyse_my_hand_pre_flop.RunPreFlop.limped_or_3_bet_to_me_pre_flop')
-    @mock.patch('poker_bot_final.analyse_my_hand_on_flop_turn_river.analyse_my_hand_pre_flop.RunPreFlop.action_pre_flop')
+    @mock.patch('analyse_my_hand_on_flop_turn_river.analyse_my_hand_pre_flop.RunPreFlop.limped_or_3_bet_to_me_pre_flop')
+    @mock.patch('analyse_my_hand_on_flop_turn_river.analyse_my_hand_pre_flop.RunPreFlop.action_pre_flop')
     def test_pre_flop_action(self, mock_action_pre_flop, mock_limped_or_3_bet_to_me_pre_flop,
                              action_pre_flop,guy_to_right_bet_size,limped_or_3_bet_to_me_pre_flop,expected_res):
         rpf = RunPreFlop(6, [7, 7, 7, 7, 7, 7], ['S', 'S', 'S', 'S', 'S', 'S'], 0.6,
