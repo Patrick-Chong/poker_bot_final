@@ -59,11 +59,11 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
 
         # Overhouse - don't go all in unless something strong on other river too OR I have nut overhouse, so only losing to quads.
         # N.B. Because there could be another overhouse bigger than mine!
-        # breakpoint()
         if AMHOR.did_i_river_quads_or_house_on_river1 == 'over_house':
             if any(hand_ratings_river2_summary.get(rating) for rating in hand_ratings_river2_summary):
                 return 'BET', True
             elif self.num_list.count(self.river1_nums[0]) >= 2:
+                # If I have the biggest overhouse in case more than one available
                 return 'BET', True
             else:
                 # bot_run28_scenario2_rivered_overhouse_checked_on_turn

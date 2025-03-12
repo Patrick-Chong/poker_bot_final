@@ -132,12 +132,14 @@ class FillMyHandOnRiver:
         hand_ratings_river1['non_shared_nuts']['straight_flush'] = True if self.did_i_river_straight_flush_river1 else False
         hand_ratings_river1['non_shared_nuts']['non_shared_house'] = True if self.rivered_nut_house_non_shared_river1 else False
         hand_ratings_river1['non_shared_nuts']['top_set_nothing_completed'] = True if self.did_i_river_top_set_nothing_complete_river1 else False
+        hand_ratings_river1['non_shared_nuts']['absolute_overhouse'] = True if self.did_i_river_quads_or_house_on_river1 == 'absolute_overhouse' else False
 
         hand_ratings_river2['non_shared_nuts']['nut_flush'] = True if self.did_i_river_flush_on_river2 == 'nut' else False
         hand_ratings_river2['non_shared_nuts']['quads'] = True if self.did_i_river_quads_or_house_on_river2 == 'quads' else False
         hand_ratings_river2['non_shared_nuts']['straight_flush'] = True if self.did_i_river_straight_flush_river2 else False
         hand_ratings_river2['non_shared_nuts']['non_shared_house'] = True if self.rivered_nut_house_non_shared_river2 else False
         hand_ratings_river2['non_shared_nuts']['top_set_nothing_completed'] = True if self.did_i_river_top_set_nothing_complete_river2 else False
+        hand_ratings_river2['non_shared_nuts']['absolute_overhouse'] = True if self.did_i_river_quads_or_house_on_river2 == 'absolute_overhouse' else False
 
         hand_ratings_river1['shared_nuts']['nut_straight'] = True if self.did_i_river_straight_on_river1 == 'nut_straight' else False
         hand_ratings_river1['shared_nuts']['nut_house'] = True if self.did_i_river_quads_or_house_on_river1 == 'nut_house' else False
@@ -509,7 +511,6 @@ class FillMyHandOnRiver:
         what_house_did_i_hit_river1 = None
         what_house_did_i_hit_river2 = None
         # Below I rely on these being descending order, i.e. the order of num_list, river1_nums and river2_nums not to be changed
-        paired_cards_in_my_hand = [num for num in self.num_list if self.num_list.count(num) >= 2]
         paired_cards_on_river1 = [num for num in self.river1_nums if self.river1_nums.count(num) >= 2]
         paired_cards_on_river2 = [num for num in self.river2_nums if self.river2_nums.count(num) >= 2]
         unpaired_cards_on_river1 = [num for num in self.river1_nums if self.river1_nums.count(num) == 1]
@@ -539,7 +540,11 @@ class FillMyHandOnRiver:
                         for num in unpaired_cards_on_river1:
                             if self.num_list.count(num) >= 2:
                                 if num > paired_cards_on_river1[0]:
-                                    what_house_did_i_hit_river1 = 'over_house'
+                                    if any(card in self.num_list for card in paired_cards_on_river1):
+                                        # e.g. 10 7 7 on river, and I have 10 10 and 7 in my hand
+                                        what_house_did_i_hit_river1 = 'absolute_overhouse'
+                                    else:
+                                        what_house_did_i_hit_river1 = 'overhouse'
                                     break
                                 else:
                                     what_house_did_i_hit_river1 = 'some_house'
@@ -588,7 +593,11 @@ class FillMyHandOnRiver:
                         for num in unpaired_cards_on_river2:
                             if self.num_list.count(num) >= 2:
                                 if num > paired_cards_on_river2[0]:
-                                    what_house_did_i_hit_river2 = 'over_house'
+                                    if any(card in self.num_list for card in paired_cards_on_river2):
+                                        # e.g. 10 7 7 on river, and I have 10 10 and 7 in my hand
+                                        what_house_did_i_hit_river2 = 'absolute_overhouse'
+                                    else:
+                                        what_house_did_i_hit_river2 = 'overhouse'
                                     break
                                 else:
                                     what_house_did_i_hit_river2 = 'some_house'
