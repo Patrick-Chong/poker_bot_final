@@ -28,16 +28,18 @@ class FillMyHandOnRiver:
         self.river2 = river2
         self.river1_nums = [card[0] for card in self.river1]
         self.river2_nums = [card[0] for card in self.river2]
+        self.river1_suit = [card[1] for card in self.river1]
+        self.river2_suit = [card[1] for card in self.river2]
 
         # Check what is available to hit on the river - copied the below straight from the turn
         # Did board pair
         self.did_board_pair_on_river_generator = self.did_board_pair_on_river()
         self.did_board_pair_on_river1 = self.did_board_pair_on_river_generator[0]
         self.board_pair_top_card_river1 = self.did_board_pair_on_river_generator[1]
-        self.count_of_each_nums_on_river1 = self.did_board_pair_on_river_generator[2]  # a dictionary Counter from collections
-        self.did_board_pair_on_river2 = self.did_board_pair_on_river_generator[3]
-        self.board_pair_top_card_river2 = self.did_board_pair_on_river_generator[4]
-        self.count_of_each_nums_on_river2 = self.did_board_pair_on_river_generator[5]
+        # self.count_of_each_nums_on_river1 = self.did_board_pair_on_river_generator[2]  # remove once I'm convinced it isn't reference anywhere anymore
+        self.did_board_pair_on_river2 = self.did_board_pair_on_river_generator[2]
+        self.board_pair_top_card_river2 = self.did_board_pair_on_river_generator[3]
+        # self.count_of_each_nums_on_river2 = self.did_board_pair_on_river_generator[5]
         # Did flush complete
         self.flush_complete_on_river = self.flush_completed_on_river()
         self.did_flush_completed_on_river1 = self.flush_complete_on_river[0]
@@ -189,23 +191,13 @@ class FillMyHandOnRiver:
         2) If the board paired the highest card.
         3) Count of each river nums using Counter from collections library
         """
-        board_paired_highest_card_river1 = False
-        board_paired_highest_card_river2 = False
+        board_paired_highest_card_river1 = True if self.river1_nums.count(self.river1_nums[0]) >= 2 else False
+        board_paired_highest_card_river2 = True if self.river2_nums.count(self.river2_nums[0]) >= 2 else False
+        board_paired_river1 = True if len(set(self.river1_nums)) < 5 else False
+        board_paired_river2 = True if len(set(self.river2_nums)) < 5 else False
 
-        count_of_each_nums_on_river1 = Counter(self.river1_nums)  # Counter(10: 2, 7: 1, 4: 1})
-        count_of_each_nums_on_river2 = Counter(self.river2_nums)
-        board_paired_river1 = True if any(count_of_each_nums_on_river1[num] >= 2 for num in count_of_each_nums_on_river1) else False
-        board_paired_river2 = True if any(count_of_each_nums_on_river2[num] >= 2 for num in count_of_each_nums_on_river2) else False
-
-        if len(set(self.river1_nums)) <= 4:
-            if count_of_each_nums_on_river1[self.river1[0][0]] >= 2:
-                board_paired_highest_card_river1 = True
-        if len(set(self.river2_nums)) <= 4:
-            if count_of_each_nums_on_river2[self.river2[0][0]] >= 2:
-                board_paired_highest_card_river2 = True
-
-        return (board_paired_river1, board_paired_highest_card_river1, count_of_each_nums_on_river1,
-            board_paired_river2, board_paired_highest_card_river2, count_of_each_nums_on_river2)
+        return (board_paired_river1, board_paired_highest_card_river1,
+                board_paired_river2, board_paired_highest_card_river2)
 
     def flush_completed_on_river(self):
         """
@@ -216,24 +208,20 @@ class FillMyHandOnRiver:
 
         Before, I did not check if the nut flush nums is on the other board, but now I do check in the logic below.
         """
-        river1_suit = [card[1] for card in self.river1]
-        river2_suit = [card[1] for card in self.river2]
 
-        suit_counter_river1 = Counter(river1_suit)  # Counter({'C': 2, 'S': 1, 'H': 2})
-        suit_counter_river2 = Counter(river2_suit)  # Counter({'C': 2, 'S': 1, 'H': 2})
-
-        is_flush_completed_river1 = True if any(suit_counter_river1[count] >= 3 for count in suit_counter_river1) else False
-        is_flush_completed_river2 = True if any(suit_counter_river2[count] >= 3 for count in suit_counter_river2) else False
+        is_flush_completed_river1 = True if len(set(self.river1_suit)) >= 3 else False
+        is_flush_completed_river2 = True if len(set(self.river2_suit)) >= 3 else False
         nut_flush_nums_river1 = None
         nut_flush_nums_river2 = None
         nut_flush_suit_river1 = None
         nut_flush_suit_river2 = None
 
         if is_flush_completed_river1:
-            for suit in suit_counter_river1:
-                if suit_counter_river1[suit] >= 3:
+            for suit in self.river1_suit:
+                if self.river1_suit.count(suit) >= 3:
                     nut_flush_suit_river1 = suit
-            # Look for the nut flush nums - check on other board too, as it could be there
+                    break  # only one flush suit ever possible
+            # Look for the nut flush nums - don't forget to check on other river too, as it could be there
             potential_nut_flush_nums_river1 = 14
             while potential_nut_flush_nums_river1 >= 2:
                 if [potential_nut_flush_nums_river1, nut_flush_suit_river1] not in self.river1 and \
@@ -244,14 +232,15 @@ class FillMyHandOnRiver:
                     potential_nut_flush_nums_river1 -= 1
 
         if is_flush_completed_river2:
-            for suit in suit_counter_river2:
-                if suit_counter_river2[suit] >= 3:
+            for suit in self.river2_suit:
+                if self.river2_suit.count(suit) >= 3:
                     nut_flush_suit_river2 = suit
-            # Look for the nut flush nums - check on other board too, as it could be there
+                    break  # only one flush suit ever possible
+            # Look for the nut flush nums - don't forget to check on other river too, as it could be there
             potential_nut_flush_nums_river2 = 14
             while potential_nut_flush_nums_river2 >= 2:
                 if [potential_nut_flush_nums_river2, nut_flush_suit_river2] not in self.river1 and \
-                   [potential_nut_flush_nums_river2, nut_flush_suit_river2] not in self.river2:
+                        [potential_nut_flush_nums_river2, nut_flush_suit_river2] not in self.river2:
                     nut_flush_nums_river2 = potential_nut_flush_nums_river2
                     break
                 else:
@@ -263,7 +252,8 @@ class FillMyHandOnRiver:
         if self.did_board_pair_on_river2:
             is_flush_completed_river2, nut_flush_nums_river2, nut_flush_suit_river2 = False, None, None
 
-        return is_flush_completed_river1, nut_flush_nums_river1, nut_flush_suit_river1, is_flush_completed_river2, nut_flush_nums_river2, nut_flush_suit_river2
+        return (is_flush_completed_river1, nut_flush_nums_river1, nut_flush_suit_river1,
+                is_flush_completed_river2, nut_flush_nums_river2, nut_flush_suit_river2)
 
     def any_straight_completed_on_river(self):
         """
@@ -284,64 +274,55 @@ class FillMyHandOnRiver:
         """
         two_card_completing_straights_river_1 = []
         two_card_completing_straights_river_2 = []
-        river1_numbers = [card[0] for card in self.river1]
-        river2_numbers = [card[0] for card in self.river2]
 
-        if river1_numbers[0] == 14:
-            river1_numbers += [1]
-        if river2_numbers[0] == 14:
-            river2_numbers += [1]
+        if self.river1_nums[0] == 14:
+            self.river1_nums += [1]
+        if self.river2_nums[0] == 14:
+            self.river2_nums += [1]
 
         # river 1
         # N.B. we don't care about edge case going over 14, because later on I will just never have it, so no issue here if I don't code
         # something separate for it.
-        for i in range(len(river1_numbers)-2):
-            curr_three = [river1_numbers[i], river1_numbers[i+1], river1_numbers[i+2]]
-            total_gap = (river1_numbers[i] - river1_numbers[i+1]) + (river1_numbers[i+1] - river1_numbers[i+2])
+        for i in range(len(self.river1_nums)-2):
+            curr_three = [self.river1_nums[i], self.river1_nums[i+1], self.river1_nums[i+2]]
+            total_gap = (self.river1_nums[i] - self.river1_nums[i+1]) + (self.river1_nums[i+1] - self.river1_nums[i+2])
             if total_gap == 4:  # 9 6 5
-                two_card_completing_straights_river_1.append(sorted([num for num in range(river1_numbers[i+2], river1_numbers[i]) if num not in curr_three], reverse=True))
+                two_card_completing_straights_river_1.append(sorted([num for num in range(self.river1_nums[i+2], self.river1_nums[i]) if num not in curr_three], reverse=True))
             if total_gap == 3:  # 9 7 6
-                if river1_numbers[i] - river1_numbers[i+1] == 2:  # 9 7 6
-                    two_card_completing_straights_river_1.append([river1_numbers[i]+1, river1_numbers[i]-1])
-                    two_card_completing_straights_river_1.append([river1_numbers[i]-1, river1_numbers[i+2]-1])
-                elif river1_numbers[i] - river1_numbers[i+1] == 1:  # 9 8 6
-                    two_card_completing_straights_river_1.append([river1_numbers[i]+1, river1_numbers[i+1]-1])
-                    two_card_completing_straights_river_1.append([river1_numbers[i+1]-1, river1_numbers[i+2]-1])
+                if self.river1_nums[i] - self.river1_nums[i+1] == 2:  # 9 7 6
+                    two_card_completing_straights_river_1.append([self.river1_nums[i]+1, self.river1_nums[i]-1])
+                    two_card_completing_straights_river_1.append([self.river1_nums[i]-1, self.river1_nums[i+2]-1])
+                elif self.river1_nums[i] - self.river1_nums[i+1] == 1:  # 9 8 6
+                    two_card_completing_straights_river_1.append([self.river1_nums[i]+1, self.river1_nums[i+1]-1])
+                    two_card_completing_straights_river_1.append([self.river1_nums[i+1]-1, self.river1_nums[i+2]-1])
             if total_gap == 2:  # 9 8 7
-                two_card_completing_straights_river_1.append([river1_numbers[i]+2, river1_numbers[i]+1])
-                two_card_completing_straights_river_1.append([river1_numbers[i]+1, river1_numbers[i+2]-1])
-                two_card_completing_straights_river_1.append([river1_numbers[i+2]-1, river1_numbers[i+2]-2])
+                two_card_completing_straights_river_1.append([self.river1_nums[i]+2, self.river1_nums[i]+1])
+                two_card_completing_straights_river_1.append([self.river1_nums[i]+1, self.river1_nums[i+2]-1])
+                two_card_completing_straights_river_1.append([self.river1_nums[i+2]-1, self.river1_nums[i+2]-2])
 
         # river 2
-        for i in range(len(river2_numbers)-2):
-            curr_three = [river2_numbers[i], river2_numbers[i+1], river2_numbers[i+2]]
-            total_gap = (river2_numbers[i] - river2_numbers[i+1]) + (river2_numbers[i+1] - river2_numbers[i+2])
+        for i in range(len(self.river2_nums)-2):
+            curr_three = [self.river2_nums[i], self.river2_nums[i+1], self.river2_nums[i+2]]
+            total_gap = (self.river2_nums[i] - self.river2_nums[i+1]) + (self.river2_nums[i+1] - self.river2_nums[i+2])
             if total_gap == 4:  # 9 6 5
-                two_card_completing_straights_river_2.append(sorted([num for num in range(river2_numbers[i+2], river2_numbers[i]) if num not in curr_three], reverse=True))
+                two_card_completing_straights_river_2.append(sorted([num for num in range(self.river2_nums[i+2], self.river2_nums[i]) if num not in curr_three], reverse=True))
             if total_gap == 3:  # 9 7 6
-                if river2_numbers[i] - river2_numbers[i+1] == 2:  # 9 7 6
-                    two_card_completing_straights_river_2.append([river2_numbers[i]+1, river2_numbers[i]-1])
-                    two_card_completing_straights_river_2.append([river2_numbers[i]-1, river2_numbers[i+2]-1])
-                elif river2_numbers[i] - river2_numbers[i+1] == 1:  # 9 8 6
-                    two_card_completing_straights_river_2.append([river2_numbers[i]+1, river2_numbers[i+1]-1])
-                    two_card_completing_straights_river_2.append([river2_numbers[i+1]-1, river2_numbers[i+2]-1])
+                if self.river2_nums[i] - self.river2_nums[i+1] == 2:  # 9 7 6
+                    two_card_completing_straights_river_2.append([self.river2_nums[i]+1, self.river2_nums[i]-1])
+                    two_card_completing_straights_river_2.append([self.river2_nums[i]-1, self.river2_nums[i+2]-1])
+                elif self.river2_nums[i] - self.river2_nums[i+1] == 1:  # 9 8 6
+                    two_card_completing_straights_river_2.append([self.river2_nums[i]+1, self.river2_nums[i+1]-1])
+                    two_card_completing_straights_river_2.append([self.river2_nums[i+1]-1, self.river2_nums[i+2]-1])
             if total_gap == 2:  # 9 8 7
-                two_card_completing_straights_river_2.append([river2_numbers[i]+2, river2_numbers[i]+1])
-                two_card_completing_straights_river_2.append([river2_numbers[i]+1, river2_numbers[i+2]-1])
-                two_card_completing_straights_river_2.append([river2_numbers[i+2]-1, river2_numbers[i+2]-2])
+                two_card_completing_straights_river_2.append([self.river2_nums[i]+2, self.river2_nums[i]+1])
+                two_card_completing_straights_river_2.append([self.river2_nums[i]+1, self.river2_nums[i+2]-1])
+                two_card_completing_straights_river_2.append([self.river2_nums[i+2]-1, self.river2_nums[i+2]-2])
+
+        # N.B. No need to nullify here, see did_i_river_straight_on_river() function, where I nullify any straights that I have
 
         # Sort the two_card_combis
         two_card_completing_straights_river_1 = sorted(two_card_completing_straights_river_1, reverse=True)
         two_card_completing_straights_river_2 = sorted(two_card_completing_straights_river_2, reverse=True)
-
-        # Nullification - if board paired of flush completed
-        if self.did_flush_completed_on_river1 or self.did_board_pair_on_river1:
-            two_card_completing_straights_river_1 = []
-        if self.did_flush_completed_on_river2 or self.did_board_pair_on_river2:
-            two_card_completing_straights_river_2 = []
-
-        straight_completed_on_river1 = True if two_card_completing_straights_river_1 else False
-        straight_completed_on_river2 = True if two_card_completing_straights_river_2 else False
 
         # Any not real combis in two_card_completing_straights_river_1, remove,
         # because I reference two_card_completing_straights_river_1[0] in other functions
@@ -359,6 +340,9 @@ class FillMyHandOnRiver:
                     pass
                 else:
                     final_two_card_completing_straights_river_2.append(combi)
+
+        straight_completed_on_river1 = True if two_card_completing_straights_river_1 else False
+        straight_completed_on_river2 = True if two_card_completing_straights_river_2 else False
 
         return (straight_completed_on_river1, final_two_card_completing_straights_river_1,
                 straight_completed_on_river2, final_two_card_completing_straights_river_2)
@@ -493,7 +477,7 @@ class FillMyHandOnRiver:
 
     def two_pair_on_river(self):
         top_two_pair_river1 = True if not self.did_board_pair_on_river1 and (self.river1_nums[0] in self.num_list and self.river1_nums[1] in self.num_list) else False
-        top_two_pair_river2 = True if not self.did_board_pair_on_river2 and (self.river1_nums[0] in self.num_list and self.river1_nums[1] in self.num_list) else False
+        top_two_pair_river2 = True if not self.did_board_pair_on_river2 and (self.river2_nums[0] in self.num_list and self.river2_nums[1] in self.num_list) else False
         two_pair_with_top_pair_river1 = False
         two_pair_with_top_pair_river2 = False
 
@@ -524,43 +508,35 @@ class FillMyHandOnRiver:
         """
         what_house_did_i_hit_river1 = None
         what_house_did_i_hit_river2 = None
-        paired_cards_in_my_hand = set(card for card in self.num_list if self.num_list.count(card) >= 2)
-        paired_cards_on_river1 = set(card for card in self.count_of_each_nums_on_river1 if self.count_of_each_nums_on_river1[card] >= 2)
-        paired_cards_on_river2 = set(card for card in self.count_of_each_nums_on_river2 if self.count_of_each_nums_on_river2[card] >= 2)
-        unpaired_cards_on_river1 = set(card for card in self.count_of_each_nums_on_river1 if self.count_of_each_nums_on_river1[card] == 1)
-        unpaired_cards_on_river2 = set(card for card in self.count_of_each_nums_on_river2 if self.count_of_each_nums_on_river2[card] == 1)
-        paired_cards_on_river1_list = list(paired_cards_on_river1)  # need it in list form for indexing below
-        paired_cards_on_river2_list = list(paired_cards_on_river2)  # need it in list form for indexing below
+        # Below I rely on these being descending order, i.e. the order of num_list, river1_nums and river2_nums not to be changed
+        paired_cards_in_my_hand = [num for num in self.num_list if self.num_list.count(num) >= 2]
+        paired_cards_on_river1 = [num for num in self.river1_nums if self.river1_nums.count(num) >= 2]
+        paired_cards_on_river2 = [num for num in self.river2_nums if self.river2_nums.count(num) >= 2]
+        unpaired_cards_on_river1 = [num for num in self.river1_nums if self.river1_nums.count(num) == 1]
+        unpaired_cards_on_river2 = [num for num in self.river2_nums if self.river2_nums.count(num) == 1]
         # breakpoint()
         if paired_cards_on_river1:
             # river 1:
             # check for quads
-            for card in self.count_of_each_nums_on_river1:
-                if self.count_of_each_nums_on_river1[card] == 2:
-                    if self.num_list.count(card) == 2:
-                        what_house_did_i_hit_river1 = 'quads'
-                elif self.count_of_each_nums_on_river1[card] == 3:
-                    if card in self.num_list:
-                        what_house_did_i_hit_river1 = 'quads'
-            # Consider the quads case where three of a nums is on the flop and the 4th is in my hand
-            if (self.river1_nums[0] == self.river1_nums[1] == self.river1_nums[2] and self.river1_nums[0] in self.num_list) \
-                or (self.river1_nums[1] == self.river1_nums[2] == self.river1_nums[3] and self.river1_nums[1] in self.num_list) \
-                    or (self.river1_nums[2] == self.river1_nums[3] == self.river1_nums[4] and self.river1_nums[2] in self.num_list):
-                what_house_did_i_hit_river1 = 'quads'
+            for card in self.river1_nums:
+                if self.num_list.count(card) == 2 and self.river1_nums.count(card) == 2:
+                    what_house_did_i_hit_river1 = 'quads'
+                elif self.river1_nums.count(card) == 3 and card in self.num_list:
+                    what_house_did_i_hit_river1 = 'quads'
 
+            # If I did not hit quads
             if not what_house_did_i_hit_river1:
                 # check for nut house / any house (top card paired)
                 if self.board_pair_top_card_river1:
-                    unpaired_cards_descending = [card[0] for card in self.river1 if card[0] != self.river1[0][0]]  # do not delete this, above unpaired card is not descending
-                    if paired_cards_on_river1_list[0] in self.num_list:
-                        if unpaired_cards_descending[0] in self.num_list:
+                    if paired_cards_on_river1[0] in self.num_list:
+                        if unpaired_cards_on_river1[0] in self.num_list:
                             what_house_did_i_hit_river1 = 'nut_house'
-                        elif any(card in self.num_list for card in unpaired_cards_descending):
+                        elif any(card in self.num_list for card in unpaired_cards_on_river1):
                             what_house_did_i_hit_river1 = 'some_house'
                 else:
                     # (non-top card paired): any house / overhouse
                     my_hand = set(self.num_list)
-                    if any([card in unpaired_cards_on_river1 for card in (paired_cards_in_my_hand & unpaired_cards_on_river1) if card > paired_cards_on_river1_list[0]]):
+                    if any([card in unpaired_cards_on_river1 for card in (paired_cards_in_my_hand & unpaired_cards_on_river1) if card > paired_cards_on_river1[0]]):
                         what_house_did_i_hit_river1 = 'over_house'
                     elif len(my_hand & paired_cards_on_river1) >= 1:
                         what_house_did_i_hit_river1 = 'some_house' if len(my_hand & paired_cards_on_river1) + len(my_hand & unpaired_cards_on_river1) >= 2 else None
@@ -577,7 +553,7 @@ class FillMyHandOnRiver:
                             what_house_did_i_hit_river1 = 'some_house'
             if not what_house_did_i_hit_river1:
                 # check for trips either paired card in my hand with a card on river or paired card on river matches any card in my hand
-                for card in paired_cards_on_river1_list:
+                for card in paired_cards_on_river1:
                     if card in self.num_list:
                         what_house_did_i_hit_river1 = 'trips'
 
@@ -600,7 +576,7 @@ class FillMyHandOnRiver:
                 # check for nut house / any house (top card paired)
                 if self.board_pair_top_card_river2:
                     unpaired_cards_descending = [card[0] for card in self.river2 if card[0] != self.river2[0][0]]  # do not delete this, above unpaired card is not descending
-                    if paired_cards_on_river2_list[0] in self.num_list:
+                    if paired_cards_on_river2[0] in self.num_list:
                         if unpaired_cards_descending[0] in self.num_list:
                             what_house_did_i_hit_river2 = 'nut_house'
                         elif any(card in self.num_list for card in unpaired_cards_descending):
@@ -608,7 +584,7 @@ class FillMyHandOnRiver:
                 # any house (non-top card paired) / overhouse
                 else:
                     my_hand = set(self.num_list)
-                    if any([card in unpaired_cards_on_river2 for card in (paired_cards_in_my_hand & unpaired_cards_on_river2) if card > paired_cards_on_river2_list[0]]):
+                    if any([card in unpaired_cards_on_river2 for card in (paired_cards_in_my_hand & unpaired_cards_on_river2) if card > paired_cards_on_river2[0]]):
                         what_house_did_i_hit_river2 = 'over_house'
                     elif len(my_hand & paired_cards_on_river2) >= 1:
                         what_house_did_i_hit_river2 = 'some_house' if len(my_hand & paired_cards_on_river2) + len(my_hand & unpaired_cards_on_river2) >= 2 else None
@@ -625,7 +601,7 @@ class FillMyHandOnRiver:
                             what_house_did_i_hit_river2 = 'some_house'
             if not what_house_did_i_hit_river2:
                 # check for trips either paired card in my hand with a card on river or paired card on river matches any card in my hand
-                for card in paired_cards_on_river2_list:
+                for card in paired_cards_on_river2:
                     if card in self.num_list:
                         what_house_did_i_hit_river2 = 'trips'
 
@@ -687,12 +663,11 @@ class FillMyHandOnRiver:
     def did_i_river_set_on_river(self):
         """
         The first card I'll consider top set, second card, middle set and anything else bottom set.
-        This applies to river_nums where I have removed any duplicate nums.
         """
         which_set_in_my_hand_river1 = None
         which_set_in_my_hand_river2 = None
-        river1_nums = sorted(list(set(card[0] for card in self.river1)), reverse=True)  # set to remove duplicates
-        river2_nums = sorted(list(set(card[0] for card in self.river2)), reverse=True)
+        river1_nums = sorted(list(self.river1_nums), reverse=True)  # remove duplicates
+        river2_nums = sorted(list(self.river2_nums), reverse=True)
         # river1
         if self.num_list.count(river1_nums[0]) >= 2:
             which_set_in_my_hand_river1 = 'top'
@@ -723,8 +698,8 @@ class FillMyHandOnRiver:
         """ Initially I wanted to set it so that if I have top set, then I do NOT have some set.
         But thinking about it when I reference it in other functions I am more likely to check some set,
         so leave it as True as well if we have top set."""
-        top_set_nothing_complete_river1 = True if self.did_i_river_set_on_river1 == 'top' else False
-        top_set_nothing_complete_river2 = True if self.did_i_river_set_on_river2 == 'top' else False
+        top_set_nothing_complete_river1 = True if self.did_i_river_set_on_river1 == 'top' and self.nothing_completed_river1 else False
+        top_set_nothing_complete_river2 = True if self.did_i_river_set_on_river2 == 'top' and self.nothing_completed_river2 else False
         some_set_nothing_complete_river1 = True if self.did_i_river_set_on_river1 and self.nothing_completed_river1 else False
         some_set_nothing_complete_river2 = True if self.did_i_river_set_on_river2 and self.nothing_completed_river2 else False
 
@@ -740,18 +715,16 @@ class FillMyHandOnRiver:
                 rivered_two_pair_with_top_pair_noth_complete_river1, rivered_two_pair_with_top_pair_noth_complete_river2)
 
     def rivered_nut_house_non_shared(self):
-        """Returns True if I top card is paired and I have a house with that top card.
-        So it is the nuts and not shared with anyone!"""
+        """Returns True if top card is paired and I have a house with that top card, and the last of the paired card
+        is on the other river! i.e. it is the absolute nuts and no one else has it."""
         nut_house_non_shared_river1 = False
         nut_house_non_shared_river2 = False
 
         # check top card paired, one of those cards is on other river_nums and other is in my hand and that I have house
-        if self.did_board_pair_on_river1 and (self.river1_nums[0] == self.river1_nums[1]) and (self.river1_nums[0] in self.river2_nums):
-            if self.river1_nums[0] in self.num_list:
-                if any(card in self.num_list for card in self.river1_nums[2:]):
-                    nut_house_non_shared_river1 = True
-        if self.did_board_pair_on_river2 and (self.river2_nums[0] == self.river2_nums[1]) and (self.river2_nums[0] in self.river1_nums):
-            if self.river2_nums[0] in self.num_list:
-                if any(card in self.num_list for card in self.river2_nums[2:]):
-                    nut_house_non_shared_river2 = True
+        if self.board_pair_top_card_river1 and self.river1_nums[0] in self.river2_nums and self.river1_nums[0] in self.num_list:
+            if any(card in self.num_list for card in self.river1_nums[2:]):
+                nut_house_non_shared_river1 = True
+        if self.board_pair_top_card_river2 and self.river2_nums[0] in self.river1_nums and self.river2_nums[0] in self.num_list:
+            if any(card in self.num_list for card in self.river2_nums[2:]):
+                nut_house_non_shared_river2 = True
         return nut_house_non_shared_river1, nut_house_non_shared_river2
