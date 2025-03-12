@@ -503,8 +503,8 @@ class FillMyHandOnRiver:
         - underhouse; 10 10 4 and I have 4 4
         - trips; 10 10 3 and I have 10 but no 3 (reminder - need to add trips to flop and turn consideration)
 
-        nuttish house with overhouse available I will consider just as house, not nut house.
-        e.g. 10 4 4 and I have 10 4 => 'some house'
+        Should add overhouse absolute nuts, where i have overhouse and one of the paired cards in my hand or it is on
+        the other board!
         """
         what_house_did_i_hit_river1 = None
         what_house_did_i_hit_river2 = None
@@ -534,25 +534,31 @@ class FillMyHandOnRiver:
                         elif any(card in self.num_list for card in unpaired_cards_on_river1):
                             what_house_did_i_hit_river1 = 'some_house'
                 else:
-                    # (non-top card paired): any house / overhouse
-                    my_hand = set(self.num_list)
-                    if any([card in unpaired_cards_on_river1 for card in (paired_cards_in_my_hand & unpaired_cards_on_river1) if card > paired_cards_on_river1[0]]):
-                        what_house_did_i_hit_river1 = 'over_house'
-                    elif len(my_hand & paired_cards_on_river1) >= 1:
-                        what_house_did_i_hit_river1 = 'some_house' if len(my_hand & paired_cards_on_river1) + len(my_hand & unpaired_cards_on_river1) >= 2 else None
-                        what_house_did_i_hit_river1 = 'nut_house_with_overhouse_avail' if what_house_did_i_hit_river1 == 'some_house' and max(unpaired_cards_on_river1) in self.num_list else what_house_did_i_hit_river1
-                    elif self.river1_nums.count(self.river1_nums[1]) >= 2 and self.river2_nums.count(self.river1_nums[0]) >= 1:
+                    # (non-top card board paired): any house / overhouse
+                    if self.did_board_pair_on_river1 and not self.board_pair_top_card_river1:
+                        for num in unpaired_cards_on_river1:
+                            if self.num_list.count(num) >= 2:
+                                if num > paired_cards_on_river1[0]:
+                                    what_house_did_i_hit_river1 = 'over_house'
+                                    break
+                                else:
+                                    what_house_did_i_hit_river1 = 'some_house'
+                        if paired_cards_on_river1[0] in self.num_list and unpaired_cards_on_river1[0] in self.num_list:
+                            what_house_did_i_hit_river1 = 'nut_house_with_overhouse_avail'
                         # special case, e.g. 10 7 7 6 4, and I have 10, 7 in my hand and there is a 10 on other river
-                        if self.num_list.count(self.river1_nums[0]) >= 1 and self.num_list.count(self.river1_nums[1]) >= 1:
-                            what_house_did_i_hit_river1 = 'nut_house'
+                        # Note this only is true if second num is paired and first is not
+                        elif self.river1_nums.count(self.river1_nums[1]) >= 2:
+                            if self.river1_nums[0] in self.river2_nums and self.river1_nums[0] in num_list and self.river1_nums[1] in self.num_list:
+                                what_house_did_i_hit_river1 = 'nut_house'
                 # underhouse
                 if not what_house_did_i_hit_river1:
                     for card in unpaired_cards_on_river1:
                         if self.num_list.count(card) >= 2:
                             # you know it is not overhouse here otherwise it would have fallen into above overhouse logic
-                            what_house_did_i_hit_river1 = 'some_house'
+                            what_house_did_i_hit_river1 = 'under_house'
             if not what_house_did_i_hit_river1:
-                # check for trips either paired card in my hand with a card on river or paired card on river matches any card in my hand
+                # check for trips either paired card in my hand with a card on river
+                # or paired card on river matches any card in my hand
                 for card in paired_cards_on_river1:
                     if card in self.num_list:
                         what_house_did_i_hit_river1 = 'trips'
@@ -560,47 +566,49 @@ class FillMyHandOnRiver:
         # river 2
         # check for quads
         if paired_cards_on_river2:
-            for card in self.count_of_each_nums_on_river2:
-                if self.count_of_each_nums_on_river2[card] == 2:
-                    if self.num_list.count(card) == 2:
-                        what_house_did_i_hit_river2 = 'quads'
-                elif self.count_of_each_nums_on_river2[card] == 3:
-                    if card in self.num_list:
-                        what_house_did_i_hit_river2 = 'quads'
-            # Consider the quads case where three of a nums is on the flop and the 4th is in my hand
-            if (self.river2_nums[0] == self.river2_nums[1] == self.river2_nums[2] and self.river2_nums[0] in self.num_list) \
-                or (self.river2_nums[1] == self.river2_nums[2] == self.river2_nums[3] and self.river2_nums[1] in self.num_list) \
-                    or (self.river2_nums[2] == self.river2_nums[3] == self.river2_nums[4] and self.river2_nums[2] in self.num_list):
-                what_house_did_i_hit_river2 = 'quads'
+            # check for quads
+            for card in self.river2_nums:
+                if self.num_list.count(card) == 2 and self.river2_nums.count(card) == 2:
+                    what_house_did_i_hit_river2 = 'quads'
+                elif self.river2_nums.count(card) == 3 and card in self.num_list:
+                    what_house_did_i_hit_river2 = 'quads'
+
+            # If I did not hit quads
             if not what_house_did_i_hit_river2:
                 # check for nut house / any house (top card paired)
                 if self.board_pair_top_card_river2:
-                    unpaired_cards_descending = [card[0] for card in self.river2 if card[0] != self.river2[0][0]]  # do not delete this, above unpaired card is not descending
                     if paired_cards_on_river2[0] in self.num_list:
-                        if unpaired_cards_descending[0] in self.num_list:
+                        if unpaired_cards_on_river2[0] in self.num_list:
                             what_house_did_i_hit_river2 = 'nut_house'
-                        elif any(card in self.num_list for card in unpaired_cards_descending):
+                        elif any(card in self.num_list for card in unpaired_cards_on_river2):
                             what_house_did_i_hit_river2 = 'some_house'
-                # any house (non-top card paired) / overhouse
                 else:
-                    my_hand = set(self.num_list)
-                    if any([card in unpaired_cards_on_river2 for card in (paired_cards_in_my_hand & unpaired_cards_on_river2) if card > paired_cards_on_river2[0]]):
-                        what_house_did_i_hit_river2 = 'over_house'
-                    elif len(my_hand & paired_cards_on_river2) >= 1:
-                        what_house_did_i_hit_river2 = 'some_house' if len(my_hand & paired_cards_on_river2) + len(my_hand & unpaired_cards_on_river2) >= 2 else None
-                        what_house_did_i_hit_river2 = 'nut_house_with_overhouse_avail' if what_house_did_i_hit_river2 == 'some_house' and max(unpaired_cards_on_river2) in self.num_list else what_house_did_i_hit_river2
-                    elif self.river2_nums.count(self.river2_nums[1]) >= 2 and self.river1_nums.count(self.river2_nums[0]) >= 1:
+                    # (non-top card board paired): any house / overhouse
+                    if self.did_board_pair_on_river2 and not self.board_pair_top_card_river2:
+                        for num in unpaired_cards_on_river2:
+                            if self.num_list.count(num) >= 2:
+                                if num > paired_cards_on_river2[0]:
+                                    what_house_did_i_hit_river2 = 'over_house'
+                                    break
+                                else:
+                                    what_house_did_i_hit_river2 = 'some_house'
+                        if paired_cards_on_river2[0] in self.num_list and unpaired_cards_on_river2[0] in self.num_list:
+                            what_house_did_i_hit_river2 = 'nut_house_with_overhouse_avail'
                         # special case, e.g. 10 7 7 6 4, and I have 10, 7 in my hand and there is a 10 on other river
-                        if self.num_list.count(self.river2_nums[0]) >= 1 and self.num_list.count(self.river2_nums[1]) >= 1:
-                            what_house_did_i_hit_river2 = 'nut_house'
+                        # Note this only is true if second num is paired and first is not
+                        elif self.river2_nums.count(self.river2_nums[1]) >= 2:
+                            if self.river2_nums[0] in self.river1_nums and self.river2_nums[0] in num_list and \
+                                    self.river2_nums[1] in self.num_list:
+                                what_house_did_i_hit_river2 = 'nut_house'
                 # underhouse
                 if not what_house_did_i_hit_river2:
                     for card in unpaired_cards_on_river2:
                         if self.num_list.count(card) >= 2:
                             # you know it is not overhouse here otherwise it would have fallen into above overhouse logic
-                            what_house_did_i_hit_river2 = 'some_house'
+                            what_house_did_i_hit_river2 = 'under_house'
             if not what_house_did_i_hit_river2:
-                # check for trips either paired card in my hand with a card on river or paired card on river matches any card in my hand
+                # check for trips either paired card in my hand with a card on river
+                # or paired card on river matches any card in my hand
                 for card in paired_cards_on_river2:
                     if card in self.num_list:
                         what_house_did_i_hit_river2 = 'trips'
