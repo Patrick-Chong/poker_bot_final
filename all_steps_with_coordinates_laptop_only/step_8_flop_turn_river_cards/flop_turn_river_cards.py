@@ -56,6 +56,9 @@ class TheFlop:
 						num_list_or_turn_or_river_num[pos] = corrector[i]
 					else:
 						if i not in valid_nums:
+							# ONLY MISDETECTED 7'S I BELIEVE, SO DEFAULT IT TO 7?
+							# N.B. THE NUMS ON THE FLOP ON SCREEN ARE NOTTTT SORTED
+							# SO YOU CAN'T CHECK TO THE LEFT AND RIGHT OF IT
 							misdetected_board = True
 							break
 		# turn and river card

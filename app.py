@@ -283,11 +283,14 @@ def check_real_bet(player_plaques, pot_size, total_pot_including_bets):
 
     # Check if anyone bet, and if so if it is a real BET
     total_bet_amount = total_pot_including_bets - pot_size
-    how_much_each_player_bet = total_bet_amount / number_of_bettors_and_callers
-    if how_much_each_player_bet > 0.3 * pot_size:
-        print('Real bet detected')
-        logger.info('Real bet detected')
-        return True
+    how_much_each_player_bet = 0
+    if number_of_bettors_and_callers:
+        how_much_each_player_bet = total_bet_amount / number_of_bettors_and_callers
+    if how_much_each_player_bet:
+        if how_much_each_player_bet > 0.3 * pot_size:
+            print('Real bet detected')
+            logger.info('Real bet detected')
+            return True
     return False
 
 

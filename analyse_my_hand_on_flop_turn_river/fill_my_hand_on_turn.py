@@ -20,8 +20,8 @@ class FillMyHandOnTurn:
         self.turn2 = turn2
         self.turn1_nums = [card[0] for card in turn1]
         self.turn2_nums = [card[0] for card in turn2]
-        self.turn1_suits = [card[1] for card in turn1]
-        self.turn2_suits = [card[1] for card in turn2]
+        self.turn1_suit = [card[1] for card in turn1]
+        self.turn2_suit = [card[1] for card in turn2]
 
         # Check what is available to hit on the turn
         # Did board pair
@@ -46,7 +46,6 @@ class FillMyHandOnTurn:
         self.any_straight_completed_on_turn_generator = self.any_straight_completed_on_turn()
         self.did_straight_complete_on_turn1 = self.any_straight_completed_on_turn_generator[0]
         self.two_card_combi_completing_straight_on_turn1 = self.any_straight_completed_on_turn_generator[1]
-        self.any_straight_completed_on_turn_generator = self.any_straight_completed_on_turn()
         self.did_straight_complete_on_turn2 = self.any_straight_completed_on_turn_generator[2]
         self.two_card_combi_completing_straight_on_turn2 = self.any_straight_completed_on_turn_generator[3]
 
@@ -55,7 +54,6 @@ class FillMyHandOnTurn:
         self.two_cards_completing_AKQJ10_straight_turn2 = self.two_cards_completing_AKQJ10_straight_turn_generator[1]
 
         # Is completed straight open or closed
-
 
         # Any flush draws on turn
         self.flush_draw_on_turn_generator = self.any_flush_draw_on_turn()
@@ -143,8 +141,8 @@ class FillMyHandOnTurn:
         self.turned_inside_straight_draw_turn2 = self.turned_inside_straight_draw_gen[1]
 
         # Rainbow turn helper
-        self.turn1_rainbow = True if len(set(self.turn1_suits)) == 4 else False
-        self.turn2_rainbow = True if len(set(self.turn2_suits)) == 4 else False
+        self.turn1_rainbow = True if len(set(self.turn1_suit)) == 4 else False
+        self.turn2_rainbow = True if len(set(self.turn2_suit)) == 4 else False
 
         # top set nothing completed
         self.top_set_no_made_straight_or_flush_turn_gen = self.top_set_no_made_straight_or_flush_turn()
@@ -500,18 +498,15 @@ class FillMyHandOnTurn:
     def did_board_pair_on_turn(self):
         is_turn1_paired, is_turn2_paired = False, False
         is_turn1_top_card_paired, is_turn2_top_card_paired = False, False
-        highest_num_on_turn1 = self.turn1_nums[0]
-        highest_num_on_turn2 = self.turn2_nums[0]
-
         if len(set(self.turn1_nums)) < 4:
             is_turn1_paired = True
         if is_turn1_paired:
-            if self.turn1_nums.count(highest_num_on_turn1) >= 2:
+            if self.turn1_nums.count(self.turn1_nums[0]) >= 2:
                 is_turn1_top_card_paired = True
         if len(set(self.turn2_nums)) < 4:
             is_turn2_paired = True
         if is_turn2_paired:
-            if self.turn2_nums.count(highest_num_on_turn2) >= 2:
+            if self.turn2_nums.count(self.turn2_nums[0]) >= 2:
                 is_turn2_top_card_paired = True
         return is_turn1_paired, is_turn1_top_card_paired, is_turn2_paired, is_turn2_top_card_paired
 
@@ -985,7 +980,6 @@ class FillMyHandOnTurn:
         return (did_straight_complete_on_turn1, two_card_straight_completing_combis_turn1,
                 did_straight_complete_on_turn2, two_card_straight_completing_combis_turn2)
 
-
     def two_cards_completing_AKQJ10_straight_turn(self):
         """Returns all two card combinations that make the nut straight AKQJ10.
 
@@ -1032,11 +1026,9 @@ class FillMyHandOnTurn:
 
         I did not consider if the nut flush nums is on the other board before, but now it is in the logic below.
         """
-        turn1_suit = [card[1] for card in self.turn1]
-        turn2_suit = [card[1] for card in self.turn2]
 
-        suit_counter_turn1 = Counter(turn1_suit)  # Counter({'C': 2, 'S': 1, 'H': 1})
-        suit_counter_turn2 = Counter(turn2_suit)  # Counter({'C': 2, 'S': 1, 'H': 1})
+        suit_counter_turn1 = Counter(self.turn1_suit)  # Counter({'C': 2, 'S': 1, 'H': 1})
+        suit_counter_turn2 = Counter(self.turn2_suit)  # Counter({'C': 2, 'S': 1, 'H': 1})
 
         is_any_flush_draw_on_turn1 = True if any(suit_counter_turn1[count] == 2 for count in suit_counter_turn1) else False
         is_any_flush_draw_on_turn2 = True if any(suit_counter_turn2[count] == 2 for count in suit_counter_turn2) else False
@@ -1047,7 +1039,7 @@ class FillMyHandOnTurn:
         # Collect all the flush draw suits (can be at most 2)
         list_of_flush_draw_suit_turn1 = []  # can be at most two items in this list
         for suit in suit_counter_turn1:
-            if suit_counter_turn1.get(suit) == 2:  # needs to have a count of 2 of a cetain suit to be a flush draw
+            if suit_counter_turn1.get(suit) == 2:
                 list_of_flush_draw_suit_turn1.append(suit)
         if list_of_flush_draw_suit_turn1:
             for suit in list_of_flush_draw_suit_turn1:
