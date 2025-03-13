@@ -38,11 +38,14 @@ class TheFlop:
 		return flop1, flop2, misdetected_flop_num
 
 	@staticmethod
-	def number_corrector(num_list_or_turn_or_river_num):
+	def number_corrector(num_list_or_turn_or_river_num, flop2_suit=None):
 		"""
 		Sometimes the number recogniser reads the number slightly wrong and takes it as a letter.
 		I'll map some of the common examples here so that we can correct it, and add to it as I run it on
-		many different scenarios. 
+		many different scenarios.
+
+		N.B. The 7 of Diamonds on the third card ALWAYS gets misdetected - it is the only card that I've
+		noticed gets misdetected in all the bot_runs, so just hard-code it, if it is the third card on flop2.
 		"""
 		misdetected_board = False
 		valid_nums = {'1', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'}
@@ -56,11 +59,13 @@ class TheFlop:
 						num_list_or_turn_or_river_num[pos] = corrector[i]
 					else:
 						if i not in valid_nums:
-							# ONLY MISDETECTED 7'S I BELIEVE, SO DEFAULT IT TO 7?
-							# N.B. THE NUMS ON THE FLOP ON SCREEN ARE NOTTTT SORTED
-							# SO YOU CAN'T CHECK TO THE LEFT AND RIGHT OF IT
-							misdetected_board = True
-							break
+							# edge case; third card on flop2 7 of Diamonds is always misdected, so hard-code it
+							if pos == 2 and flop2_suit:
+								if flop2_suit[2] == 'D':
+									num_list_or_turn_or_river_num[pos] = '7'
+							else:
+								misdetected_board = True
+								return num_list_or_turn_or_river_num, misdetected_board
 		# turn and river card
 		else:
 			if num_list_or_turn_or_river_num in corrector:
@@ -218,7 +223,7 @@ class TheFlop:
 				return 'flop1_num_misdetected', 'flop1_num_misdetected', True
 
 		flop2_num = [i[:len(i)-1] for i in flop2_num]  # screenshot has additional chars, so only choose the number
-		flop2_num, misdetected_flop = TheFlop.number_corrector(flop2_num)
+		flop2_num, misdetected_flop = TheFlop.number_corrector(flop2_num, flop2_suit)
 		if misdetected_flop:
 			return 'flop2_num_misdetected', flop2_num, True
 

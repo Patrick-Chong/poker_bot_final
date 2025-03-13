@@ -553,7 +553,7 @@ class FillMyHandOnRiver:
                         # special case, e.g. 10 7 7 6 4, and I have 10, 7 in my hand and there is a 10 on other river
                         # Note this only is true if second num is paired and first is not
                         elif self.river1_nums.count(self.river1_nums[1]) >= 2:
-                            if self.river1_nums[0] in self.river2_nums and self.river1_nums[0] in num_list and self.river1_nums[1] in self.num_list:
+                            if self.river1_nums[0] in self.river2_nums and self.river1_nums[0] in self.num_list and self.river1_nums[1] in self.num_list:
                                 what_house_did_i_hit_river1 = 'nut_house'
                 # underhouse
                 if not what_house_did_i_hit_river1:
@@ -606,7 +606,7 @@ class FillMyHandOnRiver:
                         # special case, e.g. 10 7 7 6 4, and I have 10, 7 in my hand and there is a 10 on other river
                         # Note this only is true if second num is paired and first is not
                         elif self.river2_nums.count(self.river2_nums[1]) >= 2:
-                            if self.river2_nums[0] in self.river1_nums and self.river2_nums[0] in num_list and \
+                            if self.river2_nums[0] in self.river1_nums and self.river2_nums[0] in self.num_list and \
                                     self.river2_nums[1] in self.num_list:
                                 what_house_did_i_hit_river2 = 'nut_house'
                 # underhouse
