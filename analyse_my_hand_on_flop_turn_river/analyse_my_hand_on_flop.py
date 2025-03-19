@@ -207,7 +207,7 @@ class AnalyseFlopDecision:
                         # if SPR is between 1.5 and 4, I prefer to fold and save money for better spots, as my hand could be dominated.
                         return 'CALL', False
                     if my_SPR_before_any_betting <= 1 or higest_SPR_of_other_players_in_pot <= 1:  # SPR too shallow to fold
-                        return 'BET', True
+                        return 'BET', False
                     # fold to 3-bet, unlikely someone 3-bets without having the nuts and you are being dominated...
 
         else:

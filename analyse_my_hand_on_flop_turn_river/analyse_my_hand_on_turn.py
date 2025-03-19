@@ -300,7 +300,6 @@ class AnalyseTurnDecision:
                             if not has_it_been_three_bet:
                                 return 'CALL', False
 
-
         # bot_run23 scenario1 I have trips tcp on flop, and hit nut house with over-house on turn.
         # THIS IS THE NUTS, if I have anything on other board, or other board not completed-> BET get it in
         # I think someone Betting on flop is important, because what I want to avoid is someone having

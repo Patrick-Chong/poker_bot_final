@@ -417,10 +417,8 @@ class FillMyHandOnTurn:
         hand_ratings_turn2_made['current_nuts']['turned_top_set_nothing_completed_turn2'] = self.turned_top_set_nothing_completed_turn2
 
 
-        # SHARED NUTS
-        # turn1
+        # SHARED NUTS - i.e. nut straight
         hand_ratings_turn1_made['shared_nuts']['turned_nut_straight_turn1'] = self.turned_nut_straight_turn1
-        # turn2
         hand_ratings_turn2_made['shared_nuts']['turned_nut_straight_turn2'] = self.turned_nut_straight_turn2
 
         # STRONG BACKUP HAND
