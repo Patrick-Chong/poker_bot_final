@@ -208,10 +208,10 @@ def my_SPR_calculator(stack_tracker, has_it_been_three_bet,
 
 def are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
                                    pot_size, my_SPR, my_SPR_before_any_betting, stack_tracker, guy_to_right_bet_size,
-                                   street_we_are_on, check_raise_hand_condition):
+                                   street_we_are_on, check_raise_hand_condition, SPR_of_table_not_including_me):
     """
     Calculations below on when to check-raise ON THE TURN;
-    (To guide this calculation, ON TURN I want to check-raise such that if opp calls,
+    (To guide this calculation, ON TURN I want to check-raise such that if opponent calls,
      on the next street they have <= 1 SPR on the river).
 
      And I should bet out if on the river <= SPR.
@@ -245,6 +245,8 @@ def are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
      say SPR more than 20 -> CHECK RAISE
      *****
     """
+    higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
+
     if not check_raise_hand_condition:
         # means my hand isn't strong enough or isn't a hand I want to check-raise get it in with.
         return False
@@ -256,18 +258,19 @@ def are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
         # so check raise does not apply here. Just 'BET' will raise it.
         return False
 
-    if street_we_are_on == 'flop' and my_SPR_before_any_betting >= 12:
+    if street_we_are_on == 'flop' and (my_SPR_before_any_betting >= 12 and higest_SPR_of_other_players_in_pot >= 12):
         print('##### CHECK RAISE CONDITIONS ARE MET ON FLOP######')
         logger.info('##### CHECK RAISE CONDITIONS ARE MET ON FLOP######')
         return True
 
-    if street_we_are_on == 'turn' and 4 < my_SPR_before_any_betting and my_SPR_before_any_betting < 13.5:
+    if (street_we_are_on == 'turn' and (4 < my_SPR_before_any_betting and my_SPR_before_any_betting < 13.5) and
+            (4 < higest_SPR_of_other_players_in_pot and higest_SPR_of_other_players_in_pot < 13.5)):
         print('##### CHECK RAISE CONDITIONS ARE MET ON TURN######')
         logger.info('##### CHECK RAISE CONDITIONS ARE MET ON TURN######')
         return True
 
     # I've made up 2 but can change it. I think it makes sense
-    if street_we_are_on == 'river' and my_SPR_before_any_betting >= 2:
+    if street_we_are_on == 'river' and (my_SPR_before_any_betting >= 2 and higest_SPR_of_other_players_in_pot >= 2):
         print('##### CHECK RAISE CONDITIONS ARE MET ON RIVER######')
         logger.info('##### CHECK RAISE CONDITIONS ARE MET ON RIVER######')
         return True
@@ -303,9 +306,17 @@ def check_real_three_bet(player_plaques, pot_size, total_pot_including_bets):
     By considering pink/orange plaques as bettors.
     """
     number_of_bettors_and_callers = sum(colour in ('green', 'orange', 'pink') for colour in player_plaques.values())
-    if total_pot_including_bets >= pot_size * 3 + (number_of_bettors_and_callers * pot_size):
+    if not number_of_bettors_and_callers:
+        return False
+    if total_pot_including_bets >= (pot_size * 3) + (number_of_bettors_and_callers * pot_size):
         print('real 3-bet detected')
+        print(f'number_of_bettors_and_callers is: {number_of_bettors_and_callers}')
+        print(f'total_pot_including_bets is: {total_pot_including_bets}')
+        print(f'pot_size is: {pot_size}')
         logger.info('real 3-bet detected')
+        logger.info(f'number_of_bettors_and_callers detected is: {number_of_bettors_and_callers}')
+        logger.info(f'total_pot_including_bets is: {total_pot_including_bets}')
+        logger.info(f'pot_size is: {pot_size}')
         return True
     return False
 
@@ -409,7 +420,7 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
     # Consider check-raise condition
     check_raise_conditions = are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
                                                            pot_size, my_SPR, my_SPR_before_any_betting, stack_tracker, guy_to_right_bet_size,
-                                                           'flop', check_raise_hand_condition)
+                                                           'flop', check_raise_hand_condition, SPR_of_table_not_including_me)
 
     # Say something if we are 3-betting!
     if action_on_flop == 'BET' and guy_to_right_bet_size:
@@ -469,7 +480,7 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
     # Add check raise check here
     check_raise_conditions = are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
                                    pot_size, my_SPR, my_SPR_before_any_betting, stack_tracker, guy_to_right_bet_size,
-                                   'turn', check_raise_hand_condition)
+                                   'turn', check_raise_hand_condition, SPR_of_table_not_including_me)
 
     # Might be worth leavign the below in just to get my attention- but tell mum
     if action_on_turn == 'BET' and guy_to_right_bet_size:
@@ -548,7 +559,7 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
     # Add check raise check here
     check_raise_conditions = are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
                                    pot_size, my_SPR, my_SPR_before_any_betting, stack_tracker, guy_to_right_bet_size,
-                                   'river', check_raise_hand_condition)
+                                   'river', check_raise_hand_condition, SPR_of_table_not_including_me)
     if action_on_river == 'FOLD':
         pass
     else:

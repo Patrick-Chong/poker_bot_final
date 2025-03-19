@@ -19,10 +19,10 @@ class AnalyseTurnDecision:
         self.suit_list = suit_list
         self.big_blind = big_blind
 
-    def turned_nut_house_on_a_turn(self, no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, hand_ratings_board1_summary, hand_ratings_board2_summary,
-                                   hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
-                                   my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet, higest_SPR_of_other_players_in_pot,
-                                   am_i_in_position_to_bettor):
+    def turned_nut_house_on_a_turn(self, no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, hand_ratings_board1_summary,
+                                   hand_ratings_board2_summary, hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT,
+                                   my_SPR, my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet,
+                                   higest_SPR_of_other_players_in_pot, am_i_in_position_to_bettor):
 
         # I have nut house one turn and something rated on other
         if (AMHOT.turned_nut_house_turn1 and any([hand_ratings_board2_summary.get('strong_backup_hand'),
@@ -33,6 +33,9 @@ class AnalyseTurnDecision:
                                                        hand_ratings_board1_summary.get('made_hand_but_pot_dominated'),
                                                        hand_ratings_board1_summary.get('stronger_draw'),
                                                        hand_ratings_board1_summary.get('shared_nuts')])):
+            # TODO: Not sure about stronger_draw - it is strong, but worth seeing river?
+            # Arguments for both as someone could not have the nut house and instead something on other turn,
+            # which I have a strong draw on.
             return 'BET', True  # bet get it in
 
         # I have nut house one turn and weak draw on other
@@ -49,7 +52,7 @@ class AnalyseTurnDecision:
                         return 'BET', False  # get it in
                     return 'FOLD', False
 
-        # I have nut house one board and other board is completed (but I don't have anything, or would be covered above)
+        # I have nut house one board and other board is NOT completed (but I don't have anything, or would be covered above)
         if (AMHOT.turned_nut_house_turn1 and AMHOT.nothing_completed_turn2) or \
                 (AMHOT.turned_nut_house_turn2 and AMHOT.nothing_completed_turn1):
             # Here be careful, I would fold to three-bet, what are ppl three-betting?? only the nuts + sth sth
@@ -62,7 +65,7 @@ class AnalyseTurnDecision:
                 return 'CALL', False
 
         # I have nut house one turn and other turn board is paired or flush completed or straight completed
-        # If I had something on other board and its completed, that would have been dealth with above
+        # If I had something on other turn and its completed, that would have been dealt with above
         if (AMHOT.turned_nut_house_turn1 and (AMHOT.did_flush_completed_on_turn2 or AMHOT.did_board_pair_on_turn2 or AMHOT.did_straight_complete_on_turn2)) or \
                 (AMHOT.turned_nut_house_turn2 and (AMHOT.did_flush_completed_on_turn1 or AMHOT.did_board_pair_on_turn1 or AMHOT.did_straight_complete_on_turn1)):
             if no_players_to_act_ahead_of_me <= 1:
