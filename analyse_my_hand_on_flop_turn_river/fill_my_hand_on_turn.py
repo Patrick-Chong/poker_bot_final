@@ -416,7 +416,6 @@ class FillMyHandOnTurn:
         # turn2
         hand_ratings_turn2_made['current_nuts']['turned_top_set_nothing_completed_turn2'] = self.turned_top_set_nothing_completed_turn2
 
-
         # SHARED NUTS - i.e. nut straight
         hand_ratings_turn1_made['shared_nuts']['turned_nut_straight_turn1'] = self.turned_nut_straight_turn1
         hand_ratings_turn2_made['shared_nuts']['turned_nut_straight_turn2'] = self.turned_nut_straight_turn2
@@ -446,25 +445,6 @@ class FillMyHandOnTurn:
         hand_ratings_turn2_made['made_hand_but_pot_dominated']['turned_weak_house_turn2'] = self.turned_weak_house_turn2
         hand_ratings_turn2_made['made_hand_but_pot_dominated']['turned_second_nut_straight_turn1'] = self.turned_second_nut_straight_turn2
         # breakpoint()
-        did_I_hit_anything_on_turn = False
-        # print and log what I hit on flop
-        for made_hands in hand_ratings_turn1_made:
-            for hand in hand_ratings_turn1_made[made_hands]:
-                if hand_ratings_turn1_made[made_hands][hand]:
-                    print(f'I hit the following on the TURN: {hand}')
-                    logger.info(f' I hit the following on the TURN: {hand}')
-                    did_I_hit_anything_on_turn = True
-
-        for made_hands in hand_ratings_turn1_draw:
-            for hand in hand_ratings_turn1_draw[made_hands]:
-                if hand_ratings_turn1_draw[made_hands][hand]:
-                    print(f'I hit the following on the TURN: {hand}')
-                    logger.info(f'I hit the following on the TURN: {hand}')
-                    did_I_hit_anything_on_turn = True
-        # add if I hit nothing then print log I hit nothing on the flop
-        if not did_I_hit_anything_on_turn:
-            print('I did not hit anything on TURN')
-            logger.info('I did not hit anything on TURN')
 
         # summary of what I hit on turn
         hand_ratings_turn1_summary = dict()
