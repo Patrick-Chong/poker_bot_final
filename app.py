@@ -93,7 +93,7 @@ def calculate_no_players_to_act(fold_tracker, my_position):
     return players_to_act_ahead_of_me
 
 
-def am_i_in_position_to_bettor_calculator(player_plaques, my_position=None):
+def am_i_in_position_to_bettor_calculator(player_plaques, no_players_in_pot, fold_tracker, my_position=None):
     """
     To calculate this, I need to check between me and the button, going backwards
     if there is an orange, if there is then I am IP to the person betting
@@ -115,6 +115,10 @@ def am_i_in_position_to_bettor_calculator(player_plaques, my_position=None):
     return False. FYI I use it like this:
 
     am_i_in_position = True if no_players_to_act_ahead_of_me <= 1 or am_i_in_position_to_bettor else False
+
+    EDGE CASE: This was added later, if I am heads up with someone, then if no_players_ahead_of_me == 1,
+    then I am OOP! - so worth adding this edge case for sure.
+
     """
     if my_position == 6:
         return True  # I am in position to everyone
@@ -124,6 +128,12 @@ def am_i_in_position_to_bettor_calculator(player_plaques, my_position=None):
             return False  # if last person who bet is between me and button going forward, then I am not in position to them.
     if not any(player_plaques[player] == 'orange' for player in player_plaques):
         return False  # If no one bet return False
+
+    # EDGE CASE described in the function doc string above
+    if no_players_in_pot == 2:
+        for player in players_from_me_to_button_going_forward:
+            if not fold_tracker[player]:
+                return False
     return True
 
 
@@ -397,7 +407,7 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
         # See bot_run22 17:26; until I figure out why BET not detected, leave this extra check here
         guy_to_right_bet_size = pot_size if total_pot_including_bets != pot_size else 0
     has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets) else False
-    am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques, my_position=my_position)
+    am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques, no_players_in_pot, fold_tracker, my_position=my_position)
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
     my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me = my_SPR_calculator(stack_tracker, has_it_been_three_bet,
                                                                                          pot_size, total_pot_including_bets,
@@ -462,9 +472,9 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
     player_plaques = get_plaques(my_position)  # dictionary of player position to their color of plaque
     guy_to_right_bet_size = pot_size if check_real_bet(player_plaques, pot_size, total_pot_including_bets) else 0
     has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets) else False
-    am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques, my_position=my_position)
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
+    am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques, no_players_in_pot, fold_tracker, my_position=my_position)
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
     my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me = my_SPR_calculator(stack_tracker, has_it_been_three_bet,
                                                                                          pot_size, total_pot_including_bets,
@@ -527,9 +537,9 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
         # See bot_run22 17:26; until I figure out why BET not detected, leave this extra check here
         guy_to_right_bet_size = pot_size if total_pot_including_bets != pot_size else 0
     has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets) else False
-    am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques, my_position=my_position)
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
+    am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques, no_players_in_pot, fold_tracker, my_position=my_position)
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
     my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me = my_SPR_calculator(stack_tracker, has_it_been_three_bet,
                                                                                          pot_size, total_pot_including_bets,
