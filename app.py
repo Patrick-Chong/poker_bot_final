@@ -433,13 +433,13 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
                                                            'flop', check_raise_hand_condition, SPR_of_table_not_including_me)
 
     # Say something if we are 3-betting!
-    if action_on_flop == 'BET' and guy_to_right_bet_size:
-        os.system("echo 'Raising a BET please look!'")
-        os.system("say 'Raising a BET please look'")
-
-    if action_on_flop == 'CALL' and has_it_been_three_bet:
-        os.system("echo 'Calling a three bet, please look'")
-        os.system("say 'Calling a three bet, please look'")
+    # if action_on_flop == 'BET' and guy_to_right_bet_size:
+    #     os.system("echo 'Raising a BET please look!'")
+    #     os.system("say 'Raising a BET please look'")
+    #
+    # if action_on_flop == 'CALL' and has_it_been_three_bet:
+    #     os.system("echo 'Calling a three bet, please look'")
+    #     os.system("say 'Calling a three bet, please look'")
 
     if action_on_flop == 'FOLD':
         pass
@@ -493,12 +493,12 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
                                    'turn', check_raise_hand_condition, SPR_of_table_not_including_me)
 
     # Might be worth leavign the below in just to get my attention- but tell mum
-    if action_on_turn == 'BET' and guy_to_right_bet_size:
-        os.system("echo 'Raising a BET please look!'")
-        os.system("say 'Raising a BET please look'")
-    if action_on_turn == 'CALL' and has_it_been_three_bet:
-        os.system("echo 'Calling a three bet, please look'")
-        os.system("say 'Calling a three bet, please look'")
+    # if action_on_turn == 'BET' and guy_to_right_bet_size:
+    #     os.system("echo 'Raising a BET please look!'")
+    #     os.system("say 'Raising a BET please look'")
+    # if action_on_turn == 'CALL' and has_it_been_three_bet:
+    #     os.system("echo 'Calling a three bet, please look'")
+    #     os.system("say 'Calling a three bet, please look'")
 
 
     if action_on_turn == 'FOLD':
@@ -559,12 +559,12 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
                                                         my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me)
 
     # Might be worth leavign the below in just to get my attention- but tell mum
-    if action_on_river == 'BET' and guy_to_right_bet_size:
-        os.system("echo 'Raising a BET please look!'")
-        os.system("say 'Raising a BET please look'")
-    if action_on_river == 'CALL' and has_it_been_three_bet:
-        os.system("echo 'Calling a three bet, please look'")
-        os.system("say 'Calling a three bet, please look'")
+    # if action_on_river == 'BET' and guy_to_right_bet_size:
+    #     os.system("echo 'Raising a BET please look!'")
+    #     os.system("say 'Raising a BET please look'")
+    # if action_on_river == 'CALL' and has_it_been_three_bet:
+    #     os.system("echo 'Calling a three bet, please look'")
+    #     os.system("say 'Calling a three bet, please look'")
 
     # Add check raise check here
     check_raise_conditions = are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
