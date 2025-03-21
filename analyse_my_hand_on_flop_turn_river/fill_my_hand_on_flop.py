@@ -1237,13 +1237,15 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop1_made['made_hand_wont_change']['overhouse_on_flop1'] = self.overhouse_on_flop1
         hand_ratings_flop1_made['made_hand_wont_change']['flopped_nut_flush_flop1'] = self.flopped_nut_flush_flop1
         hand_ratings_flop1_made['made_hand_wont_change']['flopped_quads_flop1'] = self.flopped_quads_flop1
-        hand_ratings_flop1_made['made_hand_wont_change']['flopped_straight_flush_on_either_flops'] = self.flopped_straight_flush_on_either_flops
         hand_ratings_flop1_made['made_hand_wont_change']['nut_house_not_shared_flop1'] = self.nut_house_not_shared_flop1
         # flop2
         hand_ratings_flop2_made['made_hand_wont_change']['overhouse_on_flop2'] = self.overhouse_on_flop2
         hand_ratings_flop2_made['made_hand_wont_change']['flopped_nut_flush_flop2'] = self.flopped_nut_flush_flop2
         hand_ratings_flop2_made['made_hand_wont_change']['flopped_quads_flop2'] = self.flopped_quads_flop2
         hand_ratings_flop2_made['made_hand_wont_change']['nut_house_not_shared_flop2'] = self.nut_house_not_shared_flop2
+        # flop1 or flop2 straight flush
+        hand_ratings_flop1_made['made_hand_wont_change']['flopped_straight_flush_on_either_flops'] = self.flopped_straight_flush_on_either_flops
+        # breakpoint()
         # MADE HAND UNLIKELY TO CHANGE
         # flop1
         hand_ratings_flop1_made['made_hand_unlikely_to_change']['flopped_top_set_dry_flop1'] = self.flopped_top_set_dry_flop1
@@ -2018,9 +2020,15 @@ class FillHandOnFlop(FlopHelper):
         """
         This function will check if I have the nut flush.
         """
+        # breakpoint()
         # N.B. zip() returns tupled items, so don't change the () below
         flop1_nut_flush = True if (self.nut_flush_nums_flop1, self.nut_flush_suit_flop1) in list(zip(self.num_list,self.suit_list)) else False
         flop2_nut_flush = True if (self.nut_flush_nums_flop2, self.nut_flush_suit_flop2) in list(zip(self.num_list,self.suit_list)) else False
+
+        # Check that I have the flush and not just the bare ace
+        flop1_nut_flush = True if self.suit_list.count(self.nut_flush_suit_flop1) >= 2 and flop1_nut_flush else False
+        flop2_nut_flush = True if self.suit_list.count(self.nut_flush_suit_flop2) >= 2 and flop2_nut_flush else False
+
         return flop1_nut_flush, flop2_nut_flush
 
     def second_nut_flush_check(self):

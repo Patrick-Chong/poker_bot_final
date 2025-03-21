@@ -301,6 +301,7 @@ class AnalyseFlopDecision:
             - flush completed
             - straight completed
         """
+        # breakpoint()
         # semi-bluff in position
         # I have something decent/strong on other flop
         if AMHOF.is_flush_completed_on_flop1 and any([hand_ratings_flop2_summary.get('made_hand_unlikely_to_change'),
@@ -622,7 +623,7 @@ class AnalyseFlopDecision:
         # That (I think) is considered is if I bet and someone raises all in
         # then I fold, but I have 3-bet detection that will just consider that a bet if the raise is not big enough!
         danger_zone_spr = True if (4 <= my_SPR_before_any_betting > 1.5) or (4 >= higest_SPR_of_other_players_in_pot > 1.5) else False
-
+        # breakpoint()
         # TO DO: If my SPR is <= 1 on the flop, if I hit anything except for weak draw on either hand
         # and SPR <= 1, I should auto go all in on flop for sure.
         # N.B. just to note that if it is multi-way it can easily be SPR <= 1, but I think still

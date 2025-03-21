@@ -81,6 +81,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         # non-shared nuts on one river
         if hand_ratings_river1_summary.get('non_shared_nuts') or hand_ratings_river2_summary.get('non_shared_nuts'):
             return 'BET', True
+        # breakpoint()
         # shared nuts on both rivers
         if hand_ratings_river1_summary.get('shared_nuts') and hand_ratings_river2_summary.get('shared_nuts'):
             return 'BET', True
