@@ -548,13 +548,15 @@ class FillMyHandOnRiver:
                                     break
                                 else:
                                     what_house_did_i_hit_river1 = 'some_house'
-                        if paired_cards_on_river1[0] in self.num_list and unpaired_cards_on_river1[0] in self.num_list:
-                            what_house_did_i_hit_river1 = 'nut_house_with_overhouse_avail'
-                        # special case, e.g. 10 7 7 6 4, and I have 10, 7 in my hand and there is a 10 on other river
-                        # Note this only is true if second num is paired and first is not
-                        elif self.river1_nums.count(self.river1_nums[1]) >= 2:
-                            if self.river1_nums[0] in self.river2_nums and self.river1_nums[0] in self.num_list and self.river1_nums[1] in self.num_list:
-                                what_house_did_i_hit_river1 = 'nut_house'
+                        if not what_house_did_i_hit_river1 or what_house_did_i_hit_river1 == 'some_house':
+                            if paired_cards_on_river1[0] in self.num_list and unpaired_cards_on_river1[0] in self.num_list:
+                                what_house_did_i_hit_river1 = 'nut_house_with_overhouse_avail'
+                            # special case, e.g. 10 7 7 6 4, and I have 10, 7 in my hand and there is a 10 on other river
+                            # Note this only is true if second num is paired and first is not
+                            elif self.river1_nums.count(self.river1_nums[1]) >= 2:
+                                if self.river1_nums[0] in self.river2_nums and self.river1_nums[0] in self.num_list and self.river1_nums[1] in self.num_list:
+                                    what_house_did_i_hit_river1 = 'nut_house'
+                # breakpoint()
                 # underhouse
                 if not what_house_did_i_hit_river1:
                     for card in unpaired_cards_on_river1:
@@ -567,7 +569,7 @@ class FillMyHandOnRiver:
                 for card in paired_cards_on_river1:
                     if card in self.num_list:
                         what_house_did_i_hit_river1 = 'trips'
-
+        # breakpoint()
         # river 2
         # check for quads
         if paired_cards_on_river2:
@@ -601,8 +603,9 @@ class FillMyHandOnRiver:
                                     break
                                 else:
                                     what_house_did_i_hit_river2 = 'some_house'
-                        if paired_cards_on_river2[0] in self.num_list and unpaired_cards_on_river2[0] in self.num_list:
-                            what_house_did_i_hit_river2 = 'nut_house_with_overhouse_avail'
+                        if not what_house_did_i_hit_river2 or what_house_did_i_hit_river2 == 'some_house':
+                            if paired_cards_on_river2[0] in self.num_list and unpaired_cards_on_river2[0] in self.num_list:
+                                what_house_did_i_hit_river2 = 'nut_house_with_overhouse_avail'
                         # special case, e.g. 10 7 7 6 4, and I have 10, 7 in my hand and there is a 10 on other river
                         # Note this only is true if second num is paired and first is not
                         elif self.river2_nums.count(self.river2_nums[1]) >= 2:
@@ -621,7 +624,7 @@ class FillMyHandOnRiver:
                 for card in paired_cards_on_river2:
                     if card in self.num_list:
                         what_house_did_i_hit_river2 = 'trips'
-
+        # breakpoint()
         return what_house_did_i_hit_river1, what_house_did_i_hit_river2
 
     def did_i_river_flush_on_river(self):

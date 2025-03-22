@@ -688,7 +688,7 @@ class AnalyseFlopDecision:
         and you miss on the next street, or you have something mediocre made,
         if OPP bets again, you are guessing. Whereas if you are in position you can check down easier. 
         """
-
+        # breakpoint()
         # made_hand_unlikely_to_change + anything (except weak_draw, then call a BET or BET if checked to me)-> BET GET IT IN.
         if hand_ratings_flop1_summary.get('made_hand_unlikely_to_change') and any([hand_ratings_flop2_summary.get('made_nuts_but_likely_to_change'),
                                                                                    hand_ratings_flop2_summary.get('made_hand_but_pot_dominated'),
@@ -785,6 +785,7 @@ class AnalyseFlopDecision:
                             # THIS WAS A FOLD BEFORE, BUT
                             # See dec_X10_scenario1.5 scenario1_5_nut_wrap_rainbow_board_top_two_pairs_ob
                             # hand too strong to fold, SPR was lower than 9
+                            # Another scenario - bot_run38_scenario5
                             return 'CALL', False
                     else:
                         # bot_run13 - scenario9_5_nut_wrap_both_flops_and_flush_draw_if_flush_draw_avail

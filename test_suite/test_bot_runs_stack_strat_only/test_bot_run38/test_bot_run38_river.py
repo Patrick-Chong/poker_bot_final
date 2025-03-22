@@ -45,6 +45,12 @@ class TestScenarios(TestFlopScenarios):
         Okay more recent code BETs as expected, so nothing to do.
 
         But against a bet is just calls - should be raising I have absolute nuts.
+
+        It just so happens in another scenario I was coding up 'absolute_ovehouse'
+        where e.g. board is 10 7 7 3 2 and I have 10 10 7 in my hand.
+
+        Okay, the logic was such that it was being overridden, but now it's fixed and it will bet and get it
+        in as expected!
         """
         guy_to_right_bet_size = 10
         pot_size = 9
@@ -79,3 +85,5 @@ class TestScenarios(TestFlopScenarios):
         breakpoint()
         assert action_on_river == 'BET'
         assert check_raise_hand_condition
+
+

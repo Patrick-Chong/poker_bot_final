@@ -419,6 +419,7 @@ class FillMyHandOnTurn:
         # SHARED NUTS - i.e. nut straight
         hand_ratings_turn1_made['shared_nuts']['turned_nut_straight_turn1'] = self.turned_nut_straight_turn1
         hand_ratings_turn2_made['shared_nuts']['turned_nut_straight_turn2'] = self.turned_nut_straight_turn2
+        # breakpoint()
 
         # STRONG BACKUP HAND
         # turn1
@@ -1490,6 +1491,24 @@ class FillMyHandOnTurn:
                         for two_card_combi in self.two_card_combi_completing_straight_on_turn2[1:]:
                             if all(card in self.num_list for card in two_card_combi):
                                 turned_some_straight_turn2 = True
+
+        # EDGE CASE: where 4/5 of A K Q J 10 are on the turn.
+        # Then the 5th missing card makes the nut straight with lots of combi's, which the above
+        # and specifically two_card_combi_completing... doesn't take into account
+        if not turned_nut_straight_turn1:
+            if len(self.turn1_nums) == 4 and all(num >= 10 for num in self.turn1_nums):
+                num_gap = [card for card in [14, 13, 12, 11, 10] if card not in self.turn1_nums]  # should only have one card in here
+                other_four_high_cards = [card for card in [14, 13, 12, 11, 10] if card not in num_gap]
+                if num_gap[0] in self.num_list and any(card in self.num_list for card in other_four_high_cards):
+                    turned_nut_straight_turn1 = True
+
+        if not turned_nut_straight_turn2:
+            if len(self.turn2_nums) == 4 and all(num >= 10 for num in self.turn2_nums):
+                num_gap = [card for card in [14, 13, 12, 11, 10] if card not in self.turn2_nums]  # should only have one card in here
+                other_four_high_cards = [card for card in [14, 13, 12, 11, 10] if card not in num_gap]
+                if num_gap[0] in self.num_list and any(card in self.num_list for card in other_four_high_cards):
+                    turned_nut_straight_turn2 = True
+
         # breakpoint()
         # NULLIFICATION: if board paired or flush completed , if so rate made straight as 0
         if self.did_board_pair_on_turn1 or self.did_flush_completed_on_turn1:

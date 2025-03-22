@@ -517,7 +517,7 @@ class AnalyseTurnDecision:
                                       hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
                                       my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet, am_i_in_position_to_bettor,
                                       higest_SPR_of_other_players_in_pot):
-        # breakpoint()
+
         # two helpers to be used further down below
         straight_completed_on_flop1 = True if AMHOF.is_straight_completed_on_flop1 else False
         straight_completed_on_flop2 = True if AMHOF.is_straight_completed_on_flop2 else False
@@ -561,8 +561,8 @@ class AnalyseTurnDecision:
         # same as above nut straight MADE ON TURN, but with with weaker draw
         if (straight_completed_on_turn_not_flop1 and hand_ratings_turn2_summary.get('weaker_draw')) or \
                 (straight_completed_on_turn_not_flop2 and hand_ratings_turn1_summary.get('weaker_draw')):
-            if higest_SPR_of_other_players_in_pot <= 2.5 or my_SPR_before_any_betting <= 2.5:
-                return 'BET', True
+            if higest_SPR_of_other_players_in_pot <= 1.5 or my_SPR_before_any_betting <= 1.5:
+                return 'BET', False
             if no_players_to_act_ahead_of_me <= 1:
                 # position is crucial, esp when my hand is more vulnerable.
                 if not guy_to_right_bet_size:
@@ -653,6 +653,7 @@ class AnalyseTurnDecision:
                         return 'CALL', False
 
         # dec_X10_2024 - scenario2_low_spr_turned_nut_straight_one_board
+        # bot_run38_scenario2
         if higest_SPR_of_other_players_in_pot <= 1.5 or my_SPR_before_any_betting <= 1.5:
             # N.B. Any higher SPR I would want something on other turned, as I could be getting rolled
             # and I have enough to get away from the hand.
