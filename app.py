@@ -176,19 +176,22 @@ def my_SPR_calculator(stack_tracker, has_it_been_three_bet,
 
     # helper when someone bets/3-bts
     total_bet_amount = total_pot_including_bets - pot_size
-
     SPR_of_table_not_including_me = dict()
-    if sum(player_plaques[opp] =='orange' for opp in player_plaques) >= 2:
+
+    # Calculate SPR of others not including me when there is a bet and raise
+    if sum(player_plaques[opp] in ('orange', 'pink') for opp in player_plaques) >= 2:
         total_bet_amount_adjusted = total_bet_amount * 0.75
         for opp in stack_tracker:
             if opp != my_position:  # don't include my stack in there
-                if player_plaques[opp] == 'orange':
+                if player_plaques[opp] in ('orange', 'pink'):
                     SPR_of_table_not_including_me[opp] = (stack_tracker[opp] + total_bet_amount_adjusted) / pot_size
                 else:
                     SPR_of_table_not_including_me[opp] = stack_tracker[opp] / pot_size
             if player_plaques[opp] == 'grey':
                 SPR_of_table_not_including_me[opp] = 0
-    elif sum(player_plaques[opp] == 'orange' for opp in player_plaques) >= 1:
+
+    # Calculate SPR of others not including me when there is just a bet
+    elif sum(player_plaques[opp] in ('orange', 'pink') for opp in player_plaques) >= 1:
         no_players_bet_and_called_bet = sum(player_plaques[opp] in ('orange', 'green') for opp in player_plaques)
         total_bet_amount_adjusted = total_bet_amount * no_players_bet_and_called_bet
         for opp in stack_tracker:
@@ -314,6 +317,11 @@ def check_real_three_bet(player_plaques, pot_size, total_pot_including_bets):
     But in fact we don't need a count of these, we can work out from pot_size and
     total_bets_incl_bets and number of callers/bettors whether it has been 3-bet.
     By considering pink/orange plaques as bettors.
+
+    Want to add a special case where if I bet and someone raises, all in for example,
+    And it isn't much more than mine, then it's not 3-bet.
+    And same thing if someone else bets and another raise all-in if amount is not big.
+    BUT I THINK BELOW CALCULATION ACCOUNTS FOR THIS!!!
     """
     number_of_bettors_and_callers = sum(colour in ('green', 'orange', 'pink') for colour in player_plaques.values())
     if not number_of_bettors_and_callers:

@@ -134,6 +134,7 @@ class FillMyHandOnTurn:
         self.turned_nut_flush_draw_on_turn2 = self.turned_flush_draw_on_turn_gen[1]
         self.turned_some_flush_draw_on_turn1 = self.turned_flush_draw_on_turn_gen[2]
         self.turned_some_flush_draw_on_turn2 = self.turned_flush_draw_on_turn_gen[3]
+        # breakpoint()
         
         # Inside straight draw helper 
         self.turned_inside_straight_draw_gen = self.turned_inside_straight_draw()

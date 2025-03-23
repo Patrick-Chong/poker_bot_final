@@ -766,8 +766,9 @@ class AnalyseTurnDecision:
 
         # test4 some set and nut flush draw on straight completed turn,
         # and other I have straight and flush draw, none is nutted necessarily
-        if (AMHOT.turned_nut_flush_draw_some_set_with_straight_compl_turn1 and AMHOT.turned_some_straight_and_flush_draw_turn2) or \
-           (AMHOT.turned_nut_flush_draw_some_set_with_straight_compl_turn2 and AMHOT.turned_some_straight_and_flush_draw_turn1):
+        # Bot_run41_scenario1; same nut flush draw both turns, set as well on one,and inside straight draw on the other turn.
+        if (AMHOT.turned_nut_flush_draw_some_set_with_straight_compl_turn1 and (AMHOT.turned_some_straight_and_flush_draw_turn2 or AMHOT.turned_nut_flush_draw_on_turn2)) or \
+           (AMHOT.turned_nut_flush_draw_some_set_with_straight_compl_turn2 and (AMHOT.turned_some_straight_and_flush_draw_turn1 or AMHOT.turned_nut_flush_draw_on_turn1)):
             if no_players_to_act_ahead_of_me <= 1:
                 if not guy_to_right_bet_size:
                     return True, 'BET', False
@@ -860,6 +861,13 @@ class AnalyseTurnDecision:
         if AMHOT.turned_nut_wrap_draw_turn1 and AMHOT.turned_nut_wrap_draw_turn2:
             if not has_it_been_three_bet and no_players_to_act_ahead_of_me == 0:
                 if my_SPR_before_any_betting >= 3.5 and higest_SPR_of_other_players_in_pot >= 3.5:
+                    return True, 'CALL', False
+
+        # Bot_run41_scenario1; same nut flush draw both turns, set as well on one,and inside straight draw on the other turn.
+        if (AMHOT.turned_nut_flush_draw_on_turn1 and AMHOT.turned_nut_flush_draw_on_turn2) and (
+                AMHOT.turned_some_set_turn1 or AMHOT.turned_some_set_turn2):
+            if guy_to_right_bet_size:
+                if not has_it_been_three_bet:
                     return True, 'CALL', False
 
         # breakpoint()

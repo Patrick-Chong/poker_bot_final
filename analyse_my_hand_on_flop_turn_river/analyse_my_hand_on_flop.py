@@ -239,6 +239,12 @@ class AnalyseFlopDecision:
             if no_players_to_act_ahead_of_me <= 1:
                 if not guy_to_right_bet_size:
                     return 'BET', False
+            else:
+                # bot_run41_scenario2 trips with 3 more overcards, open ended straight with overpair other flop
+                # quite hard for someone to raise, unless they have overhouse or nut house with overhouse avail - so FOLDING if any 3-bet.
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+
 
         # late_December_2024 Scenario2; trips one board and nut flush draw other
         if (AMHOF.flopped_trips_flop1 and AMHOF.nut_flush_draw_flop2) or \
@@ -284,6 +290,7 @@ class AnalyseFlopDecision:
             if no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3:
                 if not guy_to_right_bet_size:
                     return 'BET', False
+
         # breakpoint()
         # Check/Folding
         if guy_to_right_bet_size:
@@ -530,6 +537,35 @@ class AnalyseFlopDecision:
         else:
             return 'CALL', False
 
+    def flopped_nut_straight_on_flop(self, hand_ratings_flop1_summary, hand_ratings_flop2_summary,
+                                     AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
+                                     my_SPR, my_SPR_before_any_betting, has_it_been_three_bet,
+                                     flopped_something_weak_flop1, flopped_something_weak_flop2,
+                                     higest_SPR_of_other_players_in_pot):
+        """
+        This function will cover cases where I flopped nut straight and other board is not completed.
+        Because if it was completed, it would have been picked up in a function higher up than this.
+        """
+        # Bot_run41_scenario1 - nut straight one flop, and overpair with (two) inside straight draws on other flop; I am IP
+        if (AMHOF.flopped_nut_straight_flop1 and AMHOF.flopped_inside_straight_draw_on_flop2 and AMHOF.overpair_on_flop2) or \
+            (AMHOF.flopped_nut_straight_flop2 and AMHOF.flopped_inside_straight_draw_on_flop1 and AMHOF.overpair_on_flop1):
+            if no_players_to_act_ahead_of_me <= 1:
+                if not guy_to_right_bet_size:
+                    return True, 'BET', False
+                else:
+                    if not has_it_been_three_bet:
+                        return True, 'CALL', False
+            else:
+                # Don't bet out if OOP
+                if guy_to_right_bet_size:
+                    if not has_it_been_three_bet:
+                        return True, 'CALL', False
+        # There are draw combis that will be covered if I don't hit anything above
+        # Or SPR combis where if I have nut straight it gets it in
+        # Hence why I am returning the first argument in this function.
+        return False, 'blank', 'blank'
+
+
     def made_nuts_one_board_something_strong_ob_play(self, guy_to_right_bet_size, no_players_to_act_ahead_of_me, has_it_been_three_bet,
                                                      my_SPR_before_any_betting,higest_SPR_of_other_players_in_pot):
         if my_SPR_before_any_betting <= 1 or higest_SPR_of_other_players_in_pot <= 1:
@@ -643,6 +679,10 @@ class AnalyseFlopDecision:
         # Don't change the below order of function for complete boards; the more 'complete' stuff should come first.
         # Because it definitely matters more in some sense.
 
+        # Special case where I have nut flush one flop but other one is paired - it is not rated made_hand_wont_change
+        # if other board is non-paired then it is rated made_hand_wont_change
+
+
         # Treat board pairing separately
         if AMHOF.is_board_paired_on_flop1 or AMHOF.is_board_paired_on_flop2:
             return self.board_paired_on_flop(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
@@ -672,6 +712,17 @@ class AnalyseFlopDecision:
                                                             my_SPR, my_SPR_before_any_betting, has_it_been_three_bet,
                                                             flopped_something_weak_flop1, flopped_something_weak_flop2,
                                                             higest_SPR_of_other_players_in_pot)
+
+        # Treat nut straight separately
+        if AMHOF.flopped_nut_straight_flop1 or AMHOF.flopped_nut_straight_flop2:
+            combi_found, action_on_flop, three_bet = self.flopped_nut_straight_on_flop(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
+                                                                                       AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
+                                                                                       my_SPR, my_SPR_before_any_betting, has_it_been_three_bet,
+                                                                                       flopped_something_weak_flop1, flopped_something_weak_flop2,
+                                                                                       higest_SPR_of_other_players_in_pot)
+            if combi_found:
+                return action_on_flop, three_bet
+
         # breakpoint()
         ###############################
         # BELOW are all scenarios where nothing completed on BOTH flops
@@ -950,6 +1001,19 @@ class AnalyseFlopDecision:
                 if guy_to_right_bet_size and not has_it_been_three_bet:
                     if total_pot_including_bets >= pot_size * 3:  # at least one called to the bet
                         return 'CALL', False
+
+        # bot_run41_scenario4 AK top two pair with nut flush draw, I am OOP, but highest SPR <= 5
+        if SPR_of_table_not_including_me <= 5 or higest_SPR_of_other_players_in_pot <= 5:
+            if (AMHOF.flopped_nut_flush_draw_flop1 and (AMHOF.flopped_top_two_pair_AK_flop1 or AMHOF.flopped_top_two_pair_AQ_flop1) and \
+                    AMHOF.nothing_completed_flop2) or \
+                (AMHOF.flopped_nut_flush_draw_flop2 and (AMHOF.flopped_top_two_pair_AK_flop2 or AMHOF.flopped_top_two_pair_AQ_flop2) and \
+                 AMHOF.nothing_completed_flop1):
+                # FOLD to three-bet.
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+
+
+
 
         # breakpoint()
         # check folding, hand not strong enough
