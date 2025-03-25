@@ -874,6 +874,7 @@ while True:
             click_fold_call_bet('FOLD', 10)  # Folding current hand to move to next hand
             os.system("echo 'PLEASE RE-START THE BOT, AN ERROR HAS BEEN HIT IN THE CODE'")
             os.system("say 'PLEASE RE-START THE BOT, AN ERROR HAS BEEN HIT IN THE CODE'")
+            my_position = 'error_detecting_button'
             # breakpoint()
 
         # Sometimes, if someone leaves seat button will misdetect
