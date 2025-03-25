@@ -753,7 +753,6 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_two_pair_with_top_pair_flop2 = self.flopped_two_pair_with_top_pair_gen[1]
 
 
-
         # Flopped Sets
         # Overpair helper, check if I have an overpair to the board
         self.overpair_on_flop_generator = self.overpair_on_flop()
@@ -960,6 +959,14 @@ class FillHandOnFlop(FlopHelper):
         self.top_two_pair_on_dry_flop_gen = self.top_two_pair_on_dry_flop()
         self.top_two_pair_on_dry_flop1 = self.top_two_pair_on_dry_flop_gen[0]
         self.top_two_pair_on_dry_flop2 = self.top_two_pair_on_dry_flop_gen[1]
+
+        # top two pair AK or AQ
+        self.flopped_top_two_pair_AK_gen = self.flopped_top_two_pair_AK()
+        self.flopped_top_two_pair_AK_flop1 = self.flopped_top_two_pair_AK_gen[0]
+        self.flopped_top_two_pair_AK_flop2 = self.flopped_top_two_pair_AK_gen[1]
+        self.flopped_top_two_pair_AQ_gen = self.flopped_top_two_pair_AQ()
+        self.flopped_top_two_pair_AQ_flop1 = self.flopped_top_two_pair_AQ_gen[0]
+        self.flopped_top_two_pair_AQ_flop2 = self.flopped_top_two_pair_AQ_gen[1]
 
         self.top_two_pair_with_nut_flush_draw_on_straight_completed_flop_gen = self.top_two_pair_with_nut_flush_draw_on_straight_completed_flop()
         self.flopped_top_two_pair_with_nut_flush_draw_on_straight_completed_flop1 = self.top_two_pair_with_nut_flush_draw_on_straight_completed_flop_gen[0]
@@ -1235,15 +1242,17 @@ class FillHandOnFlop(FlopHelper):
         # MADE HAND WON'T CHANGE
         # flop1
         hand_ratings_flop1_made['made_hand_wont_change']['overhouse_on_flop1'] = self.overhouse_on_flop1
-        hand_ratings_flop1_made['made_hand_wont_change']['flopped_nut_flush_flop1'] = self.flopped_nut_flush_flop1
+        hand_ratings_flop1_made['made_hand_wont_change']['flopped_nut_flush_flop1'] = self.flopped_nut_flush_flop1 and not self.is_board_paired_on_flop2
         hand_ratings_flop1_made['made_hand_wont_change']['flopped_quads_flop1'] = self.flopped_quads_flop1
-        hand_ratings_flop1_made['made_hand_wont_change']['flopped_straight_flush_on_either_flops'] = self.flopped_straight_flush_on_either_flops
         hand_ratings_flop1_made['made_hand_wont_change']['nut_house_not_shared_flop1'] = self.nut_house_not_shared_flop1
         # flop2
         hand_ratings_flop2_made['made_hand_wont_change']['overhouse_on_flop2'] = self.overhouse_on_flop2
-        hand_ratings_flop2_made['made_hand_wont_change']['flopped_nut_flush_flop2'] = self.flopped_nut_flush_flop2
+        hand_ratings_flop2_made['made_hand_wont_change']['flopped_nut_flush_flop2'] = self.flopped_nut_flush_flop2 and not self.is_board_paired_on_flop1
         hand_ratings_flop2_made['made_hand_wont_change']['flopped_quads_flop2'] = self.flopped_quads_flop2
         hand_ratings_flop2_made['made_hand_wont_change']['nut_house_not_shared_flop2'] = self.nut_house_not_shared_flop2
+        # flop1 or flop2 straight flush
+        hand_ratings_flop1_made['made_hand_wont_change']['flopped_straight_flush_on_either_flops'] = self.flopped_straight_flush_on_either_flops
+        # breakpoint()
         # MADE HAND UNLIKELY TO CHANGE
         # flop1
         hand_ratings_flop1_made['made_hand_unlikely_to_change']['flopped_top_set_dry_flop1'] = self.flopped_top_set_dry_flop1
@@ -1988,6 +1997,12 @@ class FillHandOnFlop(FlopHelper):
         if top_two_pair_flop2:
             top_two_pair_cards_flop2 = [flop2_nums[0], flop2_nums[1]]
 
+        # Nullify - I believe I should
+        if self.flop1_straight_flush_board_paired_nullified:
+            top_two_pair_flop1, top_two_pair_cards_flop1 = False, None
+        if self.flop2_straight_flush_board_paired_nullified:
+            top_two_pair_flop2, top_two_pair_cards_flop2 = False, None
+
         return top_two_pair_flop1, top_two_pair_flop2, top_two_pair_cards_flop1, top_two_pair_cards_flop2
     
     def flopped_two_pair_with_top_pair(self):
@@ -2018,9 +2033,15 @@ class FillHandOnFlop(FlopHelper):
         """
         This function will check if I have the nut flush.
         """
+        # breakpoint()
         # N.B. zip() returns tupled items, so don't change the () below
         flop1_nut_flush = True if (self.nut_flush_nums_flop1, self.nut_flush_suit_flop1) in list(zip(self.num_list,self.suit_list)) else False
         flop2_nut_flush = True if (self.nut_flush_nums_flop2, self.nut_flush_suit_flop2) in list(zip(self.num_list,self.suit_list)) else False
+
+        # Check that I have the flush and not just the bare ace
+        flop1_nut_flush = True if self.suit_list.count(self.nut_flush_suit_flop1) >= 2 and flop1_nut_flush else False
+        flop2_nut_flush = True if self.suit_list.count(self.nut_flush_suit_flop2) >= 2 and flop2_nut_flush else False
+
         return flop1_nut_flush, flop2_nut_flush
 
     def second_nut_flush_check(self):
@@ -2252,6 +2273,16 @@ class FillHandOnFlop(FlopHelper):
         top_two_pair_dry_flop1 = True if self.flopped_top_two_pair_on_flop1 and self.dry_flop1 else False
         top_two_pair_dry_flop2 = True if self.flopped_top_two_pair_on_flop2 and self.dry_flop2 else False
         return top_two_pair_dry_flop1, top_two_pair_dry_flop2
+
+    def flopped_top_two_pair_AK(self):
+        flopped_top_two_pair_AK_flop1 = True if self.flopped_top_two_pair_on_flop1 and 14 in self.flop1_nums and 13 in self.flop1_nums else False
+        flopped_top_two_pair_AK_flop2 = True if self.flopped_top_two_pair_on_flop2 and 14 in self.flop2_nums and 13 in self.flop2_nums else False
+        return flopped_top_two_pair_AK_flop1, flopped_top_two_pair_AK_flop2
+
+    def flopped_top_two_pair_AQ(self):
+        flopped_top_two_pair_AQ_flop1 = True if self.flopped_top_two_pair_on_flop1 and 14 in self.flop1_nums and 12 in self.flop1_nums else False
+        flopped_top_two_pair_AQ_flop2 = True if self.flopped_top_two_pair_on_flop2 and 14 in self.flop2_nums and 12 in self.flop2_nums else False
+        return flopped_top_two_pair_AQ_flop1, flopped_top_two_pair_AQ_flop2
 
     def top_two_pair_with_ace_or_king_one_toned_flop(self):
         top_two_pair_with_ace_or_king_one_toned_flop1 = True if self.flopped_top_two_pair_on_flop1 and (self.flop1_nums[0] == 14 or self.flop1_nums[0] == 13) and self.flop1_one_toned else False

@@ -110,7 +110,7 @@ class FillMyHandOnRiver:
         EXTRA INFO:
         Absolute coconuts is like nut flush, NOT nut straight. Anything where pot cannot be split. (unless nut straight on both boards and nothing copleted on both)
         - did_i_river_flush_on_river: 'nut' / 'some'
-        - did_i_river_quads_or_house_on_river : 'trips' / 'some_house' / 'over_house' / 'under_house' / 'nut_house' / 'quads'
+        - did_i_river_quads_or_house_on_river : 'trips' / 'some_house' / 'overhouse' / 'under_house' / 'nut_house' / 'quads'
         - did_i_river_straight_on_river : 'nut_straight' / 'some_straight'
         - did_i_river_set_on_river : 'top' / 'middle' / 'bottom'
         """
@@ -133,7 +133,7 @@ class FillMyHandOnRiver:
         hand_ratings_river1['non_shared_nuts']['non_shared_house'] = True if self.rivered_nut_house_non_shared_river1 else False
         hand_ratings_river1['non_shared_nuts']['top_set_nothing_completed'] = True if self.did_i_river_top_set_nothing_complete_river1 else False
         hand_ratings_river1['non_shared_nuts']['absolute_overhouse'] = True if self.did_i_river_quads_or_house_on_river1 == 'absolute_overhouse' else False
-
+        # breakpoint()
         hand_ratings_river2['non_shared_nuts']['nut_flush'] = True if self.did_i_river_flush_on_river2 == 'nut' else False
         hand_ratings_river2['non_shared_nuts']['quads'] = True if self.did_i_river_quads_or_house_on_river2 == 'quads' else False
         hand_ratings_river2['non_shared_nuts']['straight_flush'] = True if self.did_i_river_straight_flush_river2 else False
@@ -535,26 +535,29 @@ class FillMyHandOnRiver:
                         elif any(card in self.num_list for card in unpaired_cards_on_river1):
                             what_house_did_i_hit_river1 = 'some_house'
                 else:
-                    # (non-top card board paired): any house / overhouse
+                    # (non-top card board paired): any house / overhouse / absolute_overhouse
                     if self.did_board_pair_on_river1 and not self.board_pair_top_card_river1:
                         for num in unpaired_cards_on_river1:
                             if self.num_list.count(num) >= 2:
                                 if num > paired_cards_on_river1[0]:
-                                    if any(card in self.num_list for card in paired_cards_on_river1):
+                                    if any(card in self.num_list for card in paired_cards_on_river1) and num == paired_cards_on_river1[0]:
                                         # e.g. 10 7 7 on river, and I have 10 10 and 7 in my hand
+                                        # Only absolute overhouse if I have the TOP set!
                                         what_house_did_i_hit_river1 = 'absolute_overhouse'
                                     else:
                                         what_house_did_i_hit_river1 = 'overhouse'
                                     break
                                 else:
                                     what_house_did_i_hit_river1 = 'some_house'
-                        if paired_cards_on_river1[0] in self.num_list and unpaired_cards_on_river1[0] in self.num_list:
-                            what_house_did_i_hit_river1 = 'nut_house_with_overhouse_avail'
-                        # special case, e.g. 10 7 7 6 4, and I have 10, 7 in my hand and there is a 10 on other river
-                        # Note this only is true if second num is paired and first is not
-                        elif self.river1_nums.count(self.river1_nums[1]) >= 2:
-                            if self.river1_nums[0] in self.river2_nums and self.river1_nums[0] in self.num_list and self.river1_nums[1] in self.num_list:
-                                what_house_did_i_hit_river1 = 'nut_house'
+                        if not what_house_did_i_hit_river1 or what_house_did_i_hit_river1 == 'some_house':
+                            if paired_cards_on_river1[0] in self.num_list and unpaired_cards_on_river1[0] in self.num_list:
+                                what_house_did_i_hit_river1 = 'nut_house_with_overhouse_avail'
+                            # special case, e.g. 10 7 7 6 4, and I have 10, 7 in my hand and there is a 10 on other river
+                            # Note this only is true if second num is paired and first is not
+                            elif self.river1_nums.count(self.river1_nums[1]) >= 2:
+                                if self.river1_nums[0] in self.river2_nums and self.river1_nums[0] in self.num_list and self.river1_nums[1] in self.num_list:
+                                    what_house_did_i_hit_river1 = 'nut_house'
+                # breakpoint()
                 # underhouse
                 if not what_house_did_i_hit_river1:
                     for card in unpaired_cards_on_river1:
@@ -567,7 +570,7 @@ class FillMyHandOnRiver:
                 for card in paired_cards_on_river1:
                     if card in self.num_list:
                         what_house_did_i_hit_river1 = 'trips'
-
+        # breakpoint()
         # river 2
         # check for quads
         if paired_cards_on_river2:
@@ -593,16 +596,18 @@ class FillMyHandOnRiver:
                         for num in unpaired_cards_on_river2:
                             if self.num_list.count(num) >= 2:
                                 if num > paired_cards_on_river2[0]:
-                                    if any(card in self.num_list for card in paired_cards_on_river2):
+                                    if any(card in self.num_list for card in paired_cards_on_river2) and num == paired_cards_on_river2[0]:
                                         # e.g. 10 7 7 on river, and I have 10 10 and 7 in my hand
+                                        # Only absolute overhouse if I have the TOP set!
                                         what_house_did_i_hit_river2 = 'absolute_overhouse'
                                     else:
                                         what_house_did_i_hit_river2 = 'overhouse'
                                     break
                                 else:
                                     what_house_did_i_hit_river2 = 'some_house'
-                        if paired_cards_on_river2[0] in self.num_list and unpaired_cards_on_river2[0] in self.num_list:
-                            what_house_did_i_hit_river2 = 'nut_house_with_overhouse_avail'
+                        if not what_house_did_i_hit_river2 or what_house_did_i_hit_river2 == 'some_house':
+                            if paired_cards_on_river2[0] in self.num_list and unpaired_cards_on_river2[0] in self.num_list:
+                                what_house_did_i_hit_river2 = 'nut_house_with_overhouse_avail'
                         # special case, e.g. 10 7 7 6 4, and I have 10, 7 in my hand and there is a 10 on other river
                         # Note this only is true if second num is paired and first is not
                         elif self.river2_nums.count(self.river2_nums[1]) >= 2:
@@ -621,7 +626,7 @@ class FillMyHandOnRiver:
                 for card in paired_cards_on_river2:
                     if card in self.num_list:
                         what_house_did_i_hit_river2 = 'trips'
-
+        # breakpoint()
         return what_house_did_i_hit_river1, what_house_did_i_hit_river2
 
     def did_i_river_flush_on_river(self):

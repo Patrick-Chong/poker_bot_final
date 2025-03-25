@@ -3,6 +3,8 @@ from analyse_my_hand_on_flop_turn_river.fill_my_hand_on_river import FillMyHandO
 from collections import Counter
 import logging
 
+from test_suite.test_analyse_my_hand_on_flop_turn_river.test_fill_my_hand_on_river import guy_to_right_bet_size
+
 logging.basicConfig(filename='test2.txt',
                     filemode='a',
                     format='%(asctime)s, %(message)s',
@@ -18,6 +20,69 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         self.num_list = num_list
         self.suit_list = suit_list
         self.pot_size = pot_size
+    def board_paired_on_river_play(self, AMHOR, AMHOT, hand_ratings_river1_summary, hand_ratings_river2_summary,
+                                   guy_to_right_bet_size, extra_information, has_it_been_three_bet, no_players_to_act_ahead_of_me):
+        # Overhouse - don't go all in unless something strong on other river too OR I have nut overhouse, so only losing to quads.
+        # N.B. Because there could be another overhouse bigger than mine!
+        # breakpoint()
+        if AMHOR.did_i_river_quads_or_house_on_river1 == 'overhouse' or AMHOR.did_i_river_quads_or_house_on_river2 == 'overhouse':
+            overhouse_scenario_hit, action_on_river, three_bet = self.overhouse_on_river_play(AMHOR, AMHOT,
+                                                                                              hand_ratings_river1_summary,
+                                                                                              hand_ratings_river2_summary,
+                                                                                              guy_to_right_bet_size,
+                                                                                              extra_information,
+                                                                                              has_it_been_three_bet)
+            return overhouse_scenario_hit, action_on_river, three_bet
+
+        # If I make some house on the river that was not there on turn, and I am IP, checked to me -> BET
+        if (AMHOR.did_i_river_quads_or_house_on_river1 and not AMHOT.did_board_pair_on_turn1) or \
+                (AMHOR.did_i_river_quads_or_house_on_river2 and not AMHOT.did_board_pair_on_turn2):
+            if no_players_to_act_ahead_of_me <= 1:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+            # else:
+                # Whether I call depends on what kind of house I have and what is on the other board!
+                # if not has_it_been_three_bet:
+                #     if AMHOR.did_i_river_quads_or_house_on_river1
+
+
+        return False, 'blank', 'blank'
+
+
+    def overhouse_on_river_play(self, AMHOR, AMHOT, hand_ratings_river1_summary, hand_ratings_river2_summary,
+                                guy_to_right_bet_size, extra_information, has_it_been_three_bet):
+        if AMHOR.did_i_river_quads_or_house_on_river1 == 'overhouse':
+            if any(hand_ratings_river2_summary.get(rating) for rating in hand_ratings_river2_summary):
+                return True, 'BET', True
+            elif self.num_list.count(self.river1_nums[0]) >= 2:
+                # If I have the biggest overhouse in case more than one available
+                return True, 'BET', True
+            else:
+                # bot_run41_scenario1
+                if not guy_to_right_bet_size:
+                    if extra_information.get('opp_bet_on_turn'):
+                        if not AMHOT.did_board_pair_on_turn1:
+                            return True, 'BET', False
+                # bot_run28_scenario2_rivered_overhouse_checked_on_turn
+                else:
+                    if not has_it_been_three_bet:
+                        return True, 'CALL', False
+        if AMHOR.did_i_river_quads_or_house_on_river2 == 'overhouse':
+            if any(hand_ratings_river1_summary.get(rating) for rating in hand_ratings_river1_summary):
+                return True, 'BET', True
+            elif self.num_list.count(self.river2_nums[0]) >= 2:
+                return True, 'BET', True
+            else:
+                if not guy_to_right_bet_size:
+                    if extra_information.get('opp_bet_on_turn'):
+                        if not AMHOT.did_board_pair_on_turn2:
+                            return True, 'BET', False
+                else:
+                    if not has_it_been_three_bet:
+                        return True, 'CALL', False
+
+        return False, 'blank', 'blank'
+
 
     def analyse_my_hand_against_river(self, fold_tracker, my_position, guy_to_right_bet_size, extra_information,
                                       AMHOF, AMHOT, AMHOR, no_players_to_act_ahead_of_me,
@@ -53,34 +118,24 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         like a straight completed or flush completed and I don't have the nut straight or nut flush but have
         some flush or straight and it was e.g. checked around on turn, then I know chances are my made hand is good.
         """
+        # breakpoint()
         # higest_SPR_of_other_players_in_pot use this and my_SPR_before_betting to make better decisions
         # As opp's SPR could be < 1, not just my SPR.
         higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
 
-        # Overhouse - don't go all in unless something strong on other river too OR I have nut overhouse, so only losing to quads.
-        # N.B. Because there could be another overhouse bigger than mine!
-        if AMHOR.did_i_river_quads_or_house_on_river1 == 'over_house':
-            if any(hand_ratings_river2_summary.get(rating) for rating in hand_ratings_river2_summary):
-                return 'BET', True
-            elif self.num_list.count(self.river1_nums[0]) >= 2:
-                # If I have the biggest overhouse in case more than one available
-                return 'BET', True
-            else:
-                # bot_run28_scenario2_rivered_overhouse_checked_on_turn
-                if not has_it_been_three_bet:
-                    return 'CALL', False
-        if AMHOR.did_i_river_quads_or_house_on_river2 == 'over_house':
-            if any(hand_ratings_river1_summary.get(rating) for rating in hand_ratings_river1_summary):
-                return 'BET', True
-            elif self.num_list.count(self.river2_nums[0]) >= 2:
-                return 'BET', True
-            else:
-                if not has_it_been_three_bet:
-                    return 'CALL', False
+        # bot_run41_scenario1 straight completed on turn, board paired on river and I hit some house
+        # was bet into me on turn, and checked to me on river
+        if AMHOR.did_board_pair_on_river1 or AMHOR.did_board_pair_on_river2:
+            board_paired_scenario_hit, action_on_river, three_bet = self.board_paired_on_river_play(AMHOR, AMHOT, hand_ratings_river1_summary, hand_ratings_river2_summary,
+                                                                                                    guy_to_right_bet_size, extra_information, has_it_been_three_bet,
+                                                                                                    no_players_to_act_ahead_of_me)
+            if board_paired_scenario_hit:
+                return action_on_river, three_bet
 
         # non-shared nuts on one river
         if hand_ratings_river1_summary.get('non_shared_nuts') or hand_ratings_river2_summary.get('non_shared_nuts'):
             return 'BET', True
+        # breakpoint()
         # shared nuts on both rivers
         if hand_ratings_river1_summary.get('shared_nuts') and hand_ratings_river2_summary.get('shared_nuts'):
             return 'BET', True

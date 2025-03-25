@@ -134,6 +134,7 @@ class FillMyHandOnTurn:
         self.turned_nut_flush_draw_on_turn2 = self.turned_flush_draw_on_turn_gen[1]
         self.turned_some_flush_draw_on_turn1 = self.turned_flush_draw_on_turn_gen[2]
         self.turned_some_flush_draw_on_turn2 = self.turned_flush_draw_on_turn_gen[3]
+        # breakpoint()
         
         # Inside straight draw helper 
         self.turned_inside_straight_draw_gen = self.turned_inside_straight_draw()
@@ -416,12 +417,10 @@ class FillMyHandOnTurn:
         # turn2
         hand_ratings_turn2_made['current_nuts']['turned_top_set_nothing_completed_turn2'] = self.turned_top_set_nothing_completed_turn2
 
-
-        # SHARED NUTS
-        # turn1
+        # SHARED NUTS - i.e. nut straight
         hand_ratings_turn1_made['shared_nuts']['turned_nut_straight_turn1'] = self.turned_nut_straight_turn1
-        # turn2
         hand_ratings_turn2_made['shared_nuts']['turned_nut_straight_turn2'] = self.turned_nut_straight_turn2
+        # breakpoint()
 
         # STRONG BACKUP HAND
         # turn1
@@ -448,25 +447,6 @@ class FillMyHandOnTurn:
         hand_ratings_turn2_made['made_hand_but_pot_dominated']['turned_weak_house_turn2'] = self.turned_weak_house_turn2
         hand_ratings_turn2_made['made_hand_but_pot_dominated']['turned_second_nut_straight_turn1'] = self.turned_second_nut_straight_turn2
         # breakpoint()
-        did_I_hit_anything_on_turn = False
-        # print and log what I hit on flop
-        for made_hands in hand_ratings_turn1_made:
-            for hand in hand_ratings_turn1_made[made_hands]:
-                if hand_ratings_turn1_made[made_hands][hand]:
-                    print(f'I hit the following on the TURN: {hand}')
-                    logger.info(f' I hit the following on the TURN: {hand}')
-                    did_I_hit_anything_on_turn = True
-
-        for made_hands in hand_ratings_turn1_draw:
-            for hand in hand_ratings_turn1_draw[made_hands]:
-                if hand_ratings_turn1_draw[made_hands][hand]:
-                    print(f'I hit the following on the TURN: {hand}')
-                    logger.info(f'I hit the following on the TURN: {hand}')
-                    did_I_hit_anything_on_turn = True
-        # add if I hit nothing then print log I hit nothing on the flop
-        if not did_I_hit_anything_on_turn:
-            print('I did not hit anything on TURN')
-            logger.info('I did not hit anything on TURN')
 
         # summary of what I hit on turn
         hand_ratings_turn1_summary = dict()
@@ -1512,6 +1492,24 @@ class FillMyHandOnTurn:
                         for two_card_combi in self.two_card_combi_completing_straight_on_turn2[1:]:
                             if all(card in self.num_list for card in two_card_combi):
                                 turned_some_straight_turn2 = True
+
+        # EDGE CASE: where 4/5 of A K Q J 10 are on the turn.
+        # Then the 5th missing card makes the nut straight with lots of combi's, which the above
+        # and specifically two_card_combi_completing... doesn't take into account
+        if not turned_nut_straight_turn1:
+            if len(self.turn1_nums) == 4 and all(num >= 10 for num in self.turn1_nums):
+                num_gap = [card for card in [14, 13, 12, 11, 10] if card not in self.turn1_nums]  # should only have one card in here
+                other_four_high_cards = [card for card in [14, 13, 12, 11, 10] if card not in num_gap]
+                if num_gap[0] in self.num_list and any(card in self.num_list for card in other_four_high_cards):
+                    turned_nut_straight_turn1 = True
+
+        if not turned_nut_straight_turn2:
+            if len(self.turn2_nums) == 4 and all(num >= 10 for num in self.turn2_nums):
+                num_gap = [card for card in [14, 13, 12, 11, 10] if card not in self.turn2_nums]  # should only have one card in here
+                other_four_high_cards = [card for card in [14, 13, 12, 11, 10] if card not in num_gap]
+                if num_gap[0] in self.num_list and any(card in self.num_list for card in other_four_high_cards):
+                    turned_nut_straight_turn2 = True
+
         # breakpoint()
         # NULLIFICATION: if board paired or flush completed , if so rate made straight as 0
         if self.did_board_pair_on_turn1 or self.did_flush_completed_on_turn1:
