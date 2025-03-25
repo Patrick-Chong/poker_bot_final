@@ -431,7 +431,7 @@ class AnalyseTurnDecision:
                                                    hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
                                                    my_SPR_before_any_betting, no_players_in_pot, SPR_of_table_not_including_me,
                                                    higest_SPR_of_other_players_in_pot, am_i_in_position_to_bettor):
-
+        # breakpoint()
         # if we are in here, it means I have top_set_nothing_complete on at least one turn
         # if SPR is low, then just get it in regardless of other turn as long as other
         # turn not complete- I don't want to get free-rolled, if it is complete!
@@ -453,6 +453,10 @@ class AnalyseTurnDecision:
         # top set one turn and something rated on other
         if (AMHOT.turned_top_set_nothing_completed_turn1 and hit_anything_hand_ratings_turn2) or \
                 (AMHOT.turned_top_set_nothing_completed_turn2 and hit_anything_hand_ratings_turn1):
+            # TODO: reconsider splitting this out into different things rated,
+            # e.g. if I have nut straight here vs. weak draw it is raising and getting it in here
+            # in both cases, but should not be doing that.
+            # See bot_run29_scenario2 on turn.
             return 'BET', True
 
         # top set one turn and nothing completed on other turn
