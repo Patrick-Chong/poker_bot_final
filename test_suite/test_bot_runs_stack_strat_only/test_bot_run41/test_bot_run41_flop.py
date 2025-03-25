@@ -216,3 +216,131 @@ class TestScenarios(TestFlopScenarios):
         breakpoint()
         assert action_on_flop == 'CALL'
         assert check_raise_hand_condition
+
+    # bot_run41, 4:14
+    def test_bot_run_scenario5(self):
+        """
+        I have nut flush. But other board paired.
+        Highest SPR of opp is <= 5.
+
+        One of them bet, the other raised; likely they both have a hand on the paired board!
+        So worth calling.
+
+        Important things that needs to be met for me to call:
+        - SPR <= 5 of myself or highest_SPR of others
+        - Needs to have been bet and raised/called, i.e. two people showing interest.
+        (Though the second condition idk, even if one person showing interest I think a call is worth it,
+        then if nothing changes on the turn, then go with it)
+        But if two people show interest, then raise and get it in.
+        """
+        guy_to_right_bet_size = 12
+        pot_size = 12
+        total_pot_including_bets = 57
+        my_position = 6
+        num_list = [13, 13, 12, 9, 7, 3]
+        suit_list = ['S', 'H', 'H', 'C', 'D', 'S']
+        big_blind = 0.4
+
+        flop1, flop2 = [[11,'S'], [9,'S'], [7,'S']], [[14,'S'], [14,'D'], [2,'S']]
+        extra_information = {}
+        no_players_to_act_ahead_of_me = 0
+        my_SPR = 1.8
+        my_SPR_before_any_betting = 7.5
+        has_it_been_three_bet = False
+        player_plaques = {1:'orange', 2: 'grey', 3: 'grey', 4: 'grey',  5:'pink', 6: None}
+        SPR_of_table = {1:1.1, 2:0, 3: 0, 4: 0, 5:0, 6: 7.5}
+        no_players_in_pot = 3
+        SPR_of_table_not_including_me = {plyr: SPR_of_table[plyr] for plyr in SPR_of_table if plyr != my_position}
+        am_i_in_position_to_bettor = False
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list, flop1, flop2, my_position, extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques, SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets, SPR_of_table_not_including_me,
+                                                                       am_i_in_position_to_bettor)
+        # breakpoint()
+        assert action_on_flop == 'BET'
+        assert not check_raise_hand_condition
+
+    # bot_run41, 5:40
+    def test_bot_run_scenario6(self):
+        """
+
+        """
+        guy_to_right_bet_size = 0
+        pot_size = 4.8
+        total_pot_including_bets = 4.8
+        my_position = 3
+        num_list = [11, 9, 8, 5, 4, 3]
+        suit_list = ['D', 'D', 'S', 'S', 'C', 'D']
+        big_blind = 0.4
+
+        flop1, flop2 = [[14,'S'], [8,'C'], [2,'D']], [[8,'D'], [8,'H'], [2,'C']]
+        extra_information = {}
+        no_players_to_act_ahead_of_me = 2
+        my_SPR = 22
+        my_SPR_before_any_betting = 22
+        has_it_been_three_bet = False
+        player_plaques = {1:None, 2: 'blue', 3: None, 4: None,  5:None, 6: None}
+        SPR_of_table = {1:0, 2:10, 3: 22, 4: 10, 5:0, 6: 18}
+        no_players_in_pot = 4
+        SPR_of_table_not_including_me = {plyr: SPR_of_table[plyr] for plyr in SPR_of_table if plyr != my_position}
+        am_i_in_position_to_bettor = False
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list, flop1, flop2, my_position, extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques, SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets, SPR_of_table_not_including_me,
+                                                                       am_i_in_position_to_bettor)
+        breakpoint()
+        # N.B. it says check raise, in the logic of analyse_flop, but in check_raise condition it won't check raise due to low SPR.
+        assert action_on_flop == 'BET'
+        assert check_raise_hand_condition
+
+    # bot_run41, 7:23
+    def test_bot_run_scenario7(self):
+        """
+        Both flops paired I have nut house on one flop.
+        I am last to act, should be betting.
+
+        Hmm strange, the bot does bet, but in game it doesn't.
+        I've changed a few things since then so maybe it does bet now.
+        """
+        guy_to_right_bet_size = 0
+        pot_size = 5.6
+        total_pot_including_bets = 5.6
+        my_position = 6
+        num_list = [9, 9, 5, 4, 3, 2]
+        suit_list = ['H', 'D', 'H', 'H', 'D', 'C']
+        big_blind = 0.4
+
+        flop1, flop2 = [[4,'C'], [2,'S'], [2,'H']], [[14,'S'], [12,'S'], [12,'D']]
+        extra_information = {}
+        no_players_to_act_ahead_of_me = 0
+        my_SPR = 20
+        my_SPR_before_any_betting = 20
+        has_it_been_three_bet = False
+        player_plaques = {1:'blue', 2: 'grey', 3: 'blue', 4: None,  5:'blue', 6: None}
+        SPR_of_table = {1:3, 2:0, 3: 20, 4: 0, 5:7, 6: 20}
+        no_players_in_pot = 4
+        SPR_of_table_not_including_me = {plyr: SPR_of_table[plyr] for plyr in SPR_of_table if plyr != my_position}
+        am_i_in_position_to_bettor = False
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list, flop1, flop2, my_position, extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques, SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets, SPR_of_table_not_including_me,
+                                                                       am_i_in_position_to_bettor)
+        breakpoint()
+        # N.B. it says check raise, in the logic of analyse_flop, but in check_raise condition it won't check raise due to low SPR.
+        assert action_on_flop == 'BET'
+        assert check_raise_hand_condition
