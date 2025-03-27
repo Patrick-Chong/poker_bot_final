@@ -31,8 +31,8 @@ class TheFlop:
 		"""
 		flop1, flop2, misdetected_flop_num = TheFlop.detect_flop_nums_and_suit()
 		if not misdetected_flop_num:
-			flop1 = sorted(flop1, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
-			flop2 = sorted(flop2, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
+			flop1 = list(map(list, sorted(flop1, key=lambda x: x[0], reverse=True)))  # Sorting from largest to smallest, hence reverse=True
+			flop2 = list(map(list,sorted(flop2, key=lambda x: x[0], reverse=True)))  # Sorting from largest to smallest, hence reverse=True
 		print(f'flop1 looks like: {flop1} and flop2 looks like: {flop2}')
 		logger.info(f'flop1 looks like: {flop1} and flop2 looks like: {flop2}')
 		return flop1, flop2, misdetected_flop_num

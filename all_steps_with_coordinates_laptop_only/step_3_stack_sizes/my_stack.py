@@ -78,7 +78,10 @@ def get_stack_sizes(my_position, fold_tracker, pot_size):
 					hand = hand + num
 				except:
 					pass
-		hand = hand[:len(hand)-2] + '.' + hand[len(hand)-2:]
+
+		# If no decimals detected in someone's stack then it is a whole number
+		hand = hand[:len(hand)-2] + '.' + hand[len(hand)-2:] if '.' in stack else hand
+
 		try:
 			stack_tracker[key] = float(hand)
 		except:

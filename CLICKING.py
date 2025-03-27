@@ -57,6 +57,14 @@ def click_fold_call_bet(action, my_SPR_before_any_betting,
     to False, because it means I will be raising their bet anyway.
     And whether someone bets behind me or in front of me, the computer treats it the same.
     """
+    if action == 'BET':
+        os.system("echo 'BETTING please look!'")
+        os.system("say 'BETTING please look'")
+    if guy_to_right_bet_size and action == 'CALL':
+        os.system("echo 'Calling a BET please look!'")
+        os.system("say 'Calling a BET please look'")
+
+
     # higest_SPR_of_other_players_in_pot use this and my_SPR_before_betting to make better decisions
     # As opp's SPR could be < 1, not just my SPR.
     if SPR_of_table_not_including_me:

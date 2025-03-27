@@ -158,50 +158,68 @@ def my_SPR_calculator(stack_tracker, has_it_been_three_bet,
     I think I can default SPR of those who have folded to 0-> just need to remember that I am doing this.
     Because the only reason for this now is to see the max SPR of others in pot to make decisions.
 
-    N.B. One thing I didn't initially consider, is that if an opponent 3-bets,
-    then it gets round to me, their SPR will almost always be super low- since I don't take into account what they have BET!
-    So I need to include their bet in their SPR calculation.
-    Because often in my analysis I will say something like if my_SPR_before_betting <= 1.5 or highest_SPR_of_opp <= 1.5
-    then just BET. But without considering their bet this calculation is massively flawed and the play is wrong.
+    (R)!!! / N.B. Consider the below carefully when calculating SPR of opponents;
+    What do I really want to know when I calculate SPR of opps when it has been 3-bet?
+    I want to know if everyone calls, what SPR will be left on the next street.
+    OR
+    I in some cases, in my code I have logic that is such that if highest_SPR_of_opp <= 1.5 -> BET get it in.
+    With this in mind it is DANGEROUS to make their SPR small when they have 3-bet but I haven't called the 3-bet!
+    Because I could be calling much lighter than expected.
+    So I think what I should do is ALWAYS CALCULATE their_stack/pot_size.
 
-    So I'll calculate the above by calculating the total_bet_amount =  total_pot_including_bets - pot_size.
-    Then anyone with an orange or green plaque, I will allocate the above different equally to them.
-    If two orange detected, then I will allocate 75% of the above to both the oranges; not completely accurate but
-    will do the job/give a good idea of what I am facing.
+    Moreover, if it has been three_bet, I am careful anyway in the logic of my code.
+    What I want to avoid is the situation where it detects that our SPR <= 1.5, when in
+    actual numbers stacks are larger.
+
+    So if it is BET or three_bet the SPR will be calculated as what the opp bet + their stack size
+    divided by the pot.
+
+    i.e. in all cases the SPR_of_opp is their overall stack (including any of their bets) / pot_size.
+
+    The issue is with 3-betting, hard to calculate correctly the stacks of the two oranges, because
+    one of them would have bet and the next would have raised.
+    So the bet_amount will point at larger amount.
+    (R)!!!
+    But this is very important because sometimes I bet with mediocre hand in position, and would fold to genuine three_bet.
+    So in fact assuming the bet amount is the larger amount inflates the SPR!
+    Which would make me only continu with stronger hands!
     """
     # If not one bet, more reliable to use total_pot_including_bets because of others
     # go all in, the pot_size moves up a bit and there are like 3 numbers;
     # see bot_run22 the first scenario in the video.
     pot_size = total_pot_including_bets if not guy_to_right_bet_size else pot_size
 
+    number_of_callers_in_pot = sum(player_plaques[pos] in ('green', 'pink', 'orange') for pos in player_plaques)
+    number_of_callers_in_pot = number_of_callers_in_pot - 1 if number_of_callers_in_pot >= 2 else number_of_callers_in_pot
+    # bet_amount calculates the amount people have bet; for 3-bet it is not accurate but it does the job well
+    # and inflates SPR's which is better than setting them lower as I'll play tighter.
+    bet_amount = (total_pot_including_bets - pot_size) - (number_of_callers_in_pot * pot_size)
+
     # helper when someone bets/3-bts
-    total_bet_amount = total_pot_including_bets - pot_size
     SPR_of_table_not_including_me = dict()
 
     # Calculate SPR of others not including me when there is a bet and raise
-    if sum(player_plaques[opp] in ('orange', 'pink') for opp in player_plaques) >= 2:
-        total_bet_amount_adjusted = total_bet_amount * 0.75
+    # N.B. if 3-bet SPR's will be shallow and I don't
+    if has_it_been_three_bet:
         for opp in stack_tracker:
-            if opp != my_position:  # don't include my stack in there
-                if player_plaques[opp] in ('orange', 'pink'):
-                    SPR_of_table_not_including_me[opp] = (stack_tracker[opp] + total_bet_amount_adjusted) / pot_size
+            if player_plaques[opp] in ('grey', 'pink'):
+                SPR_of_table_not_including_me[opp] = 0
+            elif opp != my_position:  # don't include my stack in there
+                if player_plaques[opp] in ('orange', 'green'):
+                    SPR_of_table_not_including_me[opp] = (stack_tracker[opp] + bet_amount) / pot_size
                 else:
                     SPR_of_table_not_including_me[opp] = stack_tracker[opp] / pot_size
-            if player_plaques[opp] == 'grey':
-                SPR_of_table_not_including_me[opp] = 0
 
     # Calculate SPR of others not including me when there is just a bet
-    elif sum(player_plaques[opp] in ('orange', 'pink') for opp in player_plaques) >= 1:
-        no_players_bet_and_called_bet = sum(player_plaques[opp] in ('orange', 'green') for opp in player_plaques)
-        total_bet_amount_adjusted = total_bet_amount * no_players_bet_and_called_bet
+    elif guy_to_right_bet_size and not has_it_been_three_bet:
         for opp in stack_tracker:
-            if opp != my_position:  # don't include my stack in there
+            if player_plaques[opp] in ('grey', 'pink'):
+                SPR_of_table_not_including_me[opp] = 0
+            elif opp != my_position:  # don't include my stack in there
                 if player_plaques[opp] in ('orange', 'green'):
-                    SPR_of_table_not_including_me[opp] = (stack_tracker[opp] + total_bet_amount_adjusted) / pot_size
+                    SPR_of_table_not_including_me[opp] = (stack_tracker[opp] + bet_amount) / pot_size
                 else:
                     SPR_of_table_not_including_me[opp] = stack_tracker[opp] / pot_size
-            if player_plaques[opp] == 'grey':
-                SPR_of_table_not_including_me[opp] = 0
 
     else:
         for opp in stack_tracker:
@@ -214,7 +232,7 @@ def my_SPR_calculator(stack_tracker, has_it_been_three_bet,
                 breakpoint()
 
     if has_it_been_three_bet:
-        return (stack_tracker[my_position] / (pot_size * 4)), (stack_tracker[my_position] / pot_size), SPR_of_table_not_including_me
+        return (stack_tracker[my_position] / pot_size), (stack_tracker[my_position] / pot_size), SPR_of_table_not_including_me
     else:
         return (stack_tracker[my_position] / pot_size), (stack_tracker[my_position] / pot_size), SPR_of_table_not_including_me
 
@@ -317,6 +335,8 @@ def check_real_bet(player_plaques, pot_size, total_pot_including_bets):
     if number_of_bettors_and_callers:
         how_much_each_player_bet = total_bet_amount / number_of_bettors_and_callers
     if how_much_each_player_bet:
+        print(f'how_much_each_player_bet is {how_much_each_player_bet}')
+        logger.info(f'how_much_each_player_bet is {how_much_each_player_bet}')
         if how_much_each_player_bet > 0.3 * pot_size:
             print('Real bet detected')
             logger.info('Real bet detected')
@@ -418,6 +438,59 @@ def run_this_on_pre_flop_app_dot_py(does_my_hand_meet_5k_strat, extra_pre_flop_h
     return action_pre_flop, extra_information
 
 
+def check_real_raise(my_position, player_plaques, total_pot_including_bets, pot_size):
+    """This function will cover the edgeish case where
+    if I bet 1 SPR on the flop, and someone has 1.8 SPR for example,
+    my bot will treat it as a real guy_to_right_bet_size, and my
+    action may be influenced/changed by this, i.e. I could be folding
+    when I definitely should not be.
+    OR
+    If someone bets 1SPR, and I call, and someone raises to 1.8 SPR
+    or something just more than 1 SPR, I may fold when I shouldn't and wouldn't in real life.
+
+    This function is to calculate and capture those moments, and to make sure that I CALL
+    those scenarios, where it is a 'fake bet' so to speak.
+
+    *****
+    I would say anything less than a 2 SPR raise I won't consider a raise and would call.
+    *****
+
+    e.g. pot is 7.2, I bet 7.2, opp raises all in with 10;
+    bet_amount is calculated to be 10, which is <= 2*pot_size
+    """
+    # if I bet 1 SPR and opp raises to 1.8SPR (they are all in for example or even if not)
+    number_of_callers_in_pot = sum(player_plaques[pos] in ('green', 'pink', 'orange') for pos in player_plaques)
+    number_of_callers_in_pot = number_of_callers_in_pot - 1 if number_of_callers_in_pot >= 2 else number_of_callers_in_pot
+
+    if not number_of_callers_in_pot:
+        if player_plaques[my_position] == 'orange':
+            number_of_callers_in_pot = 1
+
+    bet_amount = (total_pot_including_bets - pot_size) - (number_of_callers_in_pot * pot_size)
+    if bet_amount <= 2 * pot_size:
+        print(f'I called or bet, and a small raise was detected so I am treating it as a call'
+              f'and calling it myself, bet_amount calculated is {bet_amount}')
+        logger.info(f'I called or bet, and a small raise was detected so I am treating it as a call'
+                    f'and calling it myself, bet_amount calculated is {bet_amount}')
+        return False
+
+    return True
+
+
+def calling_tiny_raise(my_SPR_before_any_betting, guy_to_right_bet_size, street_we_are_on,
+                       SPR_of_table_not_including_me, player_plaques, extra_information):
+    click_fold_call_bet('CALL', my_SPR_before_any_betting, check_raise_conditions_met=False,
+                                guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
+                                SPR_of_table_not_including_me=SPR_of_table_not_including_me)
+    if player_plaques[my_position] == 'green':
+        extra_information['opp_bet_on_flop'] = True
+        return 'CALL', extra_information
+    elif player_plaques[my_position] == 'orange':
+        # Small raise is dangerous by opp, so set it so that they BET on flop
+        extra_information['opp_bet_on_flop'] = True
+        return 'BET', extra_information
+
+
 def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
                                     hand_ratings_board1_summary, hand_ratings_board2_summary,
                                     street_we_are_on):
@@ -429,15 +502,21 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     player_plaques = get_plaques(my_position)  # dictionary of player position to their color of plaque
     guy_to_right_bet_size = pot_size if check_real_bet(player_plaques, pot_size, total_pot_including_bets) else 0
-    if not guy_to_right_bet_size and not any(player_plaques[player]=='pink' for player in player_plaques):
-        # See bot_run22 17:26; until I figure out why BET not detected, leave this extra check here
-        guy_to_right_bet_size = pot_size if total_pot_including_bets != pot_size else 0
+    # if not guy_to_right_bet_size and not any(player_plaques[player]=='pink' for player in player_plaques):
+    #     # See bot_run22 17:26; until I figure out why BET not detected, leave this extra check here
+    #     guy_to_right_bet_size = pot_size if total_pot_including_bets != pot_size else 0
     has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets) else False
     am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques, no_players_in_pot, fold_tracker, my_position=my_position)
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
     my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me = my_SPR_calculator(stack_tracker, has_it_been_three_bet,
                                                                                          pot_size, total_pot_including_bets,
                                                                                          player_plaques, guy_to_right_bet_size, my_position=my_position)
+
+    if player_plaques[my_position] in ('green', 'orange'):
+        real_raise = check_real_raise(my_position, player_plaques, total_pot_including_bets, pot_size)
+        if not real_raise:
+            return calling_tiny_raise(my_SPR_before_any_betting, guy_to_right_bet_size, street_we_are_on,
+                                      SPR_of_table_not_including_me, player_plaques, extra_information)
 
     print(f'stack_tracker ON FLOP looks like: {stack_tracker}')
     logger.info(f'stack_tracker ON FLOP looks like: {stack_tracker}')
@@ -506,6 +585,12 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
     my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me = my_SPR_calculator(stack_tracker, has_it_been_three_bet,
                                                                                          pot_size, total_pot_including_bets,
                                                                                          player_plaques, guy_to_right_bet_size, my_position=my_position)
+    if player_plaques[my_position] in ('green', 'orange'):
+        real_raise = check_real_raise(my_position, player_plaques, total_pot_including_bets, pot_size)
+        if not real_raise:
+            return calling_tiny_raise(my_SPR_before_any_betting, guy_to_right_bet_size, street_we_are_on,
+                                      SPR_of_table_not_including_me, player_plaques, extra_information)
+
     no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position)
     ATD = AnalyseTurnDecision(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind)
     action_on_turn, check_raise_hand_condition = ATD.analyse_action_on_turn(hand_ratings_turn1_summary, hand_ratings_turn2_summary,
@@ -572,8 +657,14 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
     my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me = my_SPR_calculator(stack_tracker, has_it_been_three_bet,
                                                                                          pot_size, total_pot_including_bets,
                                                                                          player_plaques, guy_to_right_bet_size, my_position=my_position)
-    no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position)
 
+    if player_plaques[my_position] in ('green', 'orange'):
+        real_raise = check_real_raise(my_position, player_plaques, total_pot_including_bets, pot_size)
+        if not real_raise:
+            return calling_tiny_raise(my_SPR_before_any_betting, guy_to_right_bet_size, street_we_are_on,
+                                      SPR_of_table_not_including_me, player_plaques, extra_information)
+
+    no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position)
     ARD = AnalyseRiverDecision(guy_to_right_bet_size, pot_size, num_list, suit_list, river1, river2)
 
     # exploiting inside the analyse function because my hand rating is computed in there
@@ -804,10 +895,10 @@ def run_new_hand(extra_information={},
                     logger.info(f'end_of_current_hand_due_to_pre_flop_edge_case')
                     return 'end_of_current_hand_due_to_pre_flop_edge_case'
                 action, extra_information, end_hand_reason = analyse_current_street(streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
-                                                                   my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
-                                                                   hand_ratings_board1_summary, hand_ratings_board2_summary,
-                                                                   flop_turn_river_cards_board_1, flop_turn_river_cards_board_2, street_to_num_mapper,
-                                                                   AMHOF, AMHOT, AMHOR)
+                                                                                   my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
+                                                                                   hand_ratings_board1_summary, hand_ratings_board2_summary,
+                                                                                   flop_turn_river_cards_board_1, flop_turn_river_cards_board_2, street_to_num_mapper,
+                                                                                   AMHOF, AMHOT, AMHOR)
                 if end_hand_reason:
                     # If previous street detected, you don't want to fold ur current hand,
                     # you just want to re-run bot from start

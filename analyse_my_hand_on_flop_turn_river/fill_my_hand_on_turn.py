@@ -198,6 +198,9 @@ class FillMyHandOnTurn:
         self.turned_nut_flush_draw_inside_straight_draw_turn1 = self.turned_nut_flush_draw_inside_straight_draw_gen[0]
         self.turned_nut_flush_draw_inside_straight_draw_turn2 = self.turned_nut_flush_draw_inside_straight_draw_gen[1]
 
+        self.turned_inside_straight_draw_two_pair_second_nut_flush_draw_turn1 = True if self.turned_some_flush_draw_on_turn1 and self.any_two_pair_in_my_hand_turn1 and self.turned_inside_straight_draw_turn1 else False
+        self.turned_inside_straight_draw_two_pair_second_nut_flush_draw_turn2 = True if self.turned_some_flush_draw_on_turn2 and self.any_two_pair_in_my_hand_turn2 and self.turned_inside_straight_draw_turn2 else False
+
 
         # STRONGER DRAW (flush & straight draw)
         # 1) nut flush draw any set
@@ -390,7 +393,8 @@ class FillMyHandOnTurn:
         hand_ratings_turn1_draw['weaker_draw']['turned_some_set_with_something_completed_turn1'] = self.turned_some_set_with_something_completed_turn1
         hand_ratings_turn1_draw['weaker_draw']['turned_some_straight_and_flush_draw_turn1'] = self.turned_some_straight_and_flush_draw_turn1
         hand_ratings_turn1_draw['weaker_draw']['turned_nut_flush_draw_inside_straight_draw_turn1'] = self.turned_nut_flush_draw_inside_straight_draw_turn1
-
+        # bot_run42_scenario4
+        hand_ratings_turn1_draw['weaker_draw']['turned_inside_straight_draw_two_pair_second_nut_flush_draw_turn1'] = self.turned_inside_straight_draw_two_pair_second_nut_flush_draw_turn1
         # turn2
         hand_ratings_turn2_draw['weaker_draw']['turned_nut_wrap_draw_turn2'] = self.turned_nut_wrap_draw_turn2
         hand_ratings_turn2_draw['weaker_draw']['turned_some_wrap_draw_turn2'] = self.turned_some_wrap_draw_turn2
@@ -398,7 +402,8 @@ class FillMyHandOnTurn:
         hand_ratings_turn2_draw['weaker_draw']['turned_some_set_with_something_completed_turn2'] = self.turned_some_set_with_something_completed_turn2
         hand_ratings_turn2_draw['weaker_draw']['turned_some_straight_and_flush_draw_turn2'] = self.turned_some_straight_and_flush_draw_turn2
         hand_ratings_turn2_draw['weaker_draw']['turned_nut_flush_draw_inside_straight_draw_turn2'] = self.turned_nut_flush_draw_inside_straight_draw_turn2
-
+        hand_ratings_turn2_draw['weaker_draw']['turned_inside_straight_draw_two_pair_second_nut_flush_draw_turn2'] = self.turned_inside_straight_draw_two_pair_second_nut_flush_draw_turn2
+        # breakpoint()
         # ABSOLUTE NUTS
         # turn1
         hand_ratings_turn1_made['absolute_nuts']['turned_quads_turn1'] = self.turned_quads_turn1
@@ -827,6 +832,7 @@ class FillMyHandOnTurn:
                 if suit_counter_turn2[suit] >= 3:
                     nut_flush_suit_turn2 = suit
             # Look for the nut flush nums - check on other board, as it could be there
+            # breakpoint()
             potential_nut_flush_nums_turn2 = 14
             for _ in range(14):
                 if [potential_nut_flush_nums_turn2, nut_flush_suit_turn2] not in self.turn1 and \
@@ -1408,6 +1414,7 @@ class FillMyHandOnTurn:
                 turned_nut_flush_turn2 = True
             elif self.suit_list.count(self.nut_flush_suit_turn2) >= 2:
                 turned_some_flush_turn2 = True
+        # breakpoint()
 
         # Check if I have second nut flush
         if self.did_flush_completed_on_turn1:
@@ -1831,6 +1838,24 @@ class FillMyHandOnTurn:
                     if turn_nums[1] + 1 in self.num_list and turn_nums[2] + 1 in self.num_list:
                         turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
                         turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
+
+        # Special case for AKQJ10; if there are 3 of them on the turn, and I have one of these 3 cards, and one of
+        # the missing ones, then I have an inside straight draw to the nuts.
+        # See comments of function - check for edge case
+        top_five_cards = [14, 13, 12, 11, 10]
+        if not turn1_inside_straight_draw:
+            if sum(card in self.turn1_nums for card in top_five_cards) >= 3:
+                missing_top_five = [card for card in top_five_cards if card not in self.turn1_nums]
+                non_missing_top_five = [card for card in top_five_cards if card in self.turn1_nums]
+                if any(card in self.num_list for card in missing_top_five) and any(card in self.num_list for card in non_missing_top_five):
+                    turn1_inside_straight_draw = True
+        if not turn2_inside_straight_draw:
+            if all(card in top_five_cards for card in self.turn2_nums):
+                missing_top_five = [card for card in top_five_cards if card not in self.turn2_nums]
+                non_missing_top_five = [card for card in top_five_cards if card in self.turn2_nums]
+                if any(card in self.num_list for card in missing_top_five) and any(card in self.num_list for card in non_missing_top_five):
+                    turn2_inside_straight_draw = True
+
         # breakpoint()
         # Nullification board paired or flush complete
         if self.did_board_pair_on_turn1 or self.did_flush_completed_on_turn1:
