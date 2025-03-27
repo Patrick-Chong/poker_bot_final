@@ -182,7 +182,11 @@ def my_SPR_calculator(stack_tracker, has_it_been_three_bet,
     (R)!!!
     But this is very important because sometimes I bet with mediocre hand in position, and would fold to genuine three_bet.
     So in fact assuming the bet amount is the larger amount inflates the SPR!
-    Which would make me only continu with stronger hands!
+    Which would make me only continue with stronger hands!
+
+    N.B. If you are worried about not catching the situation where if you say bet 1SPR and opp raises to 1.5SPR and
+    they are all in, look at the function check_real_raise().
+    I do check if it is a 'legit' raise, if not I call it, and consider it as a call rather than raise.
     """
     # If not one bet, more reliable to use total_pot_including_bets because of others
     # go all in, the pot_size moves up a bit and there are like 3 numbers;
