@@ -1078,10 +1078,10 @@ class AnalyseTurnDecision:
                         # Even if 3-bet I would call 2 monster draws.
                         # Could change this later with one card to come, restrict this to certain SPR's
                         return 'CALL', False
-
+            # breakpoint()
             # SEMI BLUFF
             # bot_run42 scenario3
-            if not AMHOF.flopped_set_flop1_completing_closed_straight_flop2:
+            if AMHOF.flopped_set_flop1_completing_closed_straight_flop2:
                 if no_players_to_act_ahead_of_me <= 1:
                     if not guy_to_right_bet_size:
                         if AMHOT.nothing_completed_turn1 or (not AMHOT.did_flush_completed_on_turn2 and not AMHOT.did_board_pair_on_turn2):
@@ -1091,7 +1091,7 @@ class AnalyseTurnDecision:
                         if AMHOT.nothing_completed_turn1 and (not AMHOT.did_flush_completed_on_turn2 and not AMHOT.did_board_pair_on_turn2):
                             return 'BET', False
 
-            if not not AMHOF.flopped_set_flop2_completing_closed_straight_flop1:
+            if AMHOF.flopped_set_flop2_completing_closed_straight_flop1:
                 if no_players_to_act_ahead_of_me <= 1:
                     if not guy_to_right_bet_size:
                         if AMHOT.nothing_completed_turn2 or (not AMHOT.did_flush_completed_on_turn1 and not AMHOT.did_board_pair_on_turn1):

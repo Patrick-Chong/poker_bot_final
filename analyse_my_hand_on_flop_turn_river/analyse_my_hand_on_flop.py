@@ -507,6 +507,21 @@ class AnalyseFlopDecision:
                 if not has_it_been_three_bet:
                     return 'CALL', False
 
+        # bot_run43_scenario1 top set one-toned flop, other flop dry and I have top pair or overpair
+        # should BET out even OOP.
+        if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flop1_one_toned and AMHOF.dry_flop2 and ((AMHOF.flop2_nums[0] in self.num_list) or AMHOF.overpair_on_flop2)) or \
+                (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.flop2_one_toned and AMHOF.dry_flop1 and ((AMHOF.flop1_nums[0] in self.num_list) or AMHOF.overpair_on_flop1)):
+            if not guy_to_right_bet_size:
+                return 'BET', False
+            else:
+                if not has_it_been_three_bet:
+                    return 'CALL', False
+                else:
+                    # not sure about how to react to a 3-bet, my hand is strong, but I have nothing on the other board.
+                    # what I fear is someone having set on dry flop and some wrap on my flop where I have top set.
+                    # then again they could have a lower set on my flop? hmmm
+                    return 'CALL', False
+
         # From bot_run8 scenario3_top_set_with_second_nut_straight
         if AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flopped_second_nut_straight_flop2:
             if no_players_to_act_ahead_of_me <= 1:

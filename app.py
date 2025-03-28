@@ -334,7 +334,8 @@ def check_real_bet(player_plaques, pot_size, total_pot_including_bets):
     """This function will check if someone bet < 30% pot, as I will treat this as a check.
        It will account for the fact that if others called behind the bet.
     """
-    number_of_bettors_and_callers = sum(colour in ('orange', 'pink', 'green') for colour in player_plaques.values())
+    number_of_bettors_and_callers = sum(player_plaques[pos] in ('green', 'pink', 'orange') for pos in player_plaques)
+    number_of_bettors_and_callers = number_of_bettors_and_callers - 1 if number_of_bettors_and_callers >= 2 else number_of_bettors_and_callers
 
     # Check if anyone bet, and if so if it is a real BET
     total_bet_amount = total_pot_including_bets - pot_size
@@ -348,6 +349,9 @@ def check_real_bet(player_plaques, pot_size, total_pot_including_bets):
             print('Real bet detected')
             logger.info('Real bet detected')
             return True
+        else:
+            print('Fake bet detected')
+            logger.info('Fake bet detected')
     return False
 
 
@@ -364,7 +368,8 @@ def check_real_three_bet(player_plaques, pot_size, total_pot_including_bets):
     And same thing if someone else bets and another raise all-in if amount is not big.
     BUT I THINK BELOW CALCULATION ACCOUNTS FOR THIS!!!
     """
-    number_of_bettors_and_callers = sum(colour in ('green', 'orange', 'pink') for colour in player_plaques.values())
+    number_of_bettors_and_callers = sum(player_plaques[pos] in ('green', 'pink', 'orange') for pos in player_plaques)
+    number_of_bettors_and_callers = number_of_bettors_and_callers - 1 if number_of_bettors_and_callers >= 2 else number_of_bettors_and_callers
     if not number_of_bettors_and_callers:
         return False
     if total_pot_including_bets >= (pot_size * 3) + (number_of_bettors_and_callers * pot_size):
@@ -509,9 +514,6 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     player_plaques = get_plaques(my_position)  # dictionary of player position to their color of plaque
     guy_to_right_bet_size = pot_size if check_real_bet(player_plaques, pot_size, total_pot_including_bets) else 0
-    # if not guy_to_right_bet_size and not any(player_plaques[player]=='pink' for player in player_plaques):
-    #     # See bot_run22 17:26; until I figure out why BET not detected, leave this extra check here
-    #     guy_to_right_bet_size = pot_size if total_pot_including_bets != pot_size else 0
     has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets) else False
     am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques, no_players_in_pot, fold_tracker, my_position=my_position)
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
@@ -553,6 +555,12 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
     # if action_on_flop == 'CALL' and has_it_been_three_bet:
     #     os.system("echo 'Calling a three bet, please look'")
     #     os.system("say 'Calling a three bet, please look'")
+
+    if not pot_size:
+        # pot_size detected as 0 recently, which is an issue because guy_to_right_bet_size will be set to 0
+        os.system("echo 'Pot size detected as zero on flop, folding, please check'")
+        os.system("say 'Pot size detected as zero on flop, folding, please check'")
+        action_on_flop = 'FOLD'
 
     if action_on_flop == 'FOLD':
         pass
@@ -620,6 +628,11 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
     #     os.system("echo 'Calling a three bet, please look'")
     #     os.system("say 'Calling a three bet, please look'")
 
+    if not pot_size:
+        # pot_size detected as 0 recently, which is an issue because guy_to_right_bet_size will be set to 0
+        os.system("echo 'Pot size detected as zero on flop, folding, please check'")
+        os.system("say 'Pot size detected as zero on flop, folding, please check'")
+        action_on_turn = 'FOLD'
 
     if action_on_turn == 'FOLD':
         pass
@@ -653,9 +666,6 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
     total_pot_including_bets = PSABM.total_bet_amount_under_pot()
     player_plaques = get_plaques(my_position)  # dictionary of player position to their color of plaque
     guy_to_right_bet_size = pot_size if check_real_bet(player_plaques, pot_size, total_pot_including_bets) else 0
-    if not guy_to_right_bet_size and not any(player_plaques[player]=='pink' for player in player_plaques):
-        # See bot_run22 17:26; until I figure out why BET not detected, leave this extra check here
-        guy_to_right_bet_size = pot_size if total_pot_including_bets != pot_size else 0
     has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets) else False
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
@@ -697,6 +707,13 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
                                                             pot_size, my_SPR, my_SPR_before_any_betting, stack_tracker, guy_to_right_bet_size,
                                            'river', check_raise_hand_condition, SPR_of_table_not_including_me,
                                                             big_blind, no_players_in_pot)
+
+    if not pot_size:
+        # pot_size detected as 0 recently, which is an issue because guy_to_right_bet_size will be set to 0
+        os.system("echo 'Pot size detected as zero on flop, folding, please check'")
+        os.system("say 'Pot size detected as zero on flop, folding, please check'")
+        action_on_river = 'FOLD'
+
     if action_on_river == 'FOLD':
         pass
     else:

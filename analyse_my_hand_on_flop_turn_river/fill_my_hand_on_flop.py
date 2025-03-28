@@ -1978,7 +1978,7 @@ class FillHandOnFlop(FlopHelper):
     def flopped_set_completing_closed_straight_other_flop(self):
         flopped_set_flop1_completing_closed_straight_flop2 = False
         flopped_set_flop2_completing_closed_straight_flop1 = False
-
+        # breakpoint()
         if self.open_or_closed_straight_flop2 == 'C':
             nut_straight_num1 = self.two_card_combis_that_complete_the_straight_on_flop2[0][0]
             nut_straight_num2 = self.two_card_combis_that_complete_the_straight_on_flop2[0][1]
