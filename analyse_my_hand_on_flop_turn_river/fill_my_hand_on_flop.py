@@ -2472,6 +2472,7 @@ class FillHandOnFlop(FlopHelper):
     def flopped_inside_straight_draw_and_overpair_one_toned_flop(self):
         flopped_inside_straight_draw_and_overpair_one_toned_flop1 = True if self.flopped_inside_straight_draw_on_flop1 and self.flop1_one_toned and self.overpair_on_flop1 else False
         flopped_inside_straight_draw_and_overpair_one_toned_flop2 = True if self.flopped_inside_straight_draw_on_flop2 and self.flop2_one_toned and self.overpair_on_flop2 else False
+        # breakpoint()
         return flopped_inside_straight_draw_and_overpair_one_toned_flop1, flopped_inside_straight_draw_and_overpair_one_toned_flop2
 
     def flopped_flush_and_wrap_draws_above_ten(self):
