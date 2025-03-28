@@ -367,8 +367,8 @@ class AnalyseTurnDecision:
 
     def flush_completed_on_turn_play(self, no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size,
                                      hand_ratings_board1_summary, hand_ratings_board2_summary,
-                                     hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOT, my_SPR,
-                                     my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet):
+                                     hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
+                                     my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet, SPR_of_table_not_including_me):
         """
         In this function my best hand is mediocre/exploit, i.e. it won't be the nuts.
         Because nut flush and anything strong would have been dealt before this function.
@@ -423,6 +423,24 @@ class AnalyseTurnDecision:
                                 return 'CALL', False
                     else:
                         return 'BET', False
+        # breakpoint()
+        # EXPLOIT
+        # bot_run42_scenario6
+        # I have bare ace on flush completed turn.
+        # On other turn, it is either not completed, or straight completed and I have set on it
+        # It was checked all the way on flop, and checked to me on turn
+        # SPR of everyone is >= 2.5 -> BET
+        my_hand = list(map(list,zip(self.num_list, self.suit_list)))
+        if extra_information.get('checked_on_flop'):
+            if AMHOT.did_flush_completed_on_turn1 and [AMHOT.nut_flush_nums_turn1, AMHOT.nut_flush_suit_turn1] in my_hand:
+                if AMHOF.nothing_completed_flop2 or (AMHOF.nothing_completed_flop2 and AMHOT.did_straight_complete_on_turn2) or (AMHOF.is_straight_completed_on_flop2 and AMHOT.turned_some_set_turn2):
+                    if not guy_to_right_bet_size and all(SPR_of_table_not_including_me[spr] >= 2.5 for spr in SPR_of_table_not_including_me if SPR_of_table_not_including_me[spr]) and my_SPR_before_any_betting >= 2.5:
+                        return 'BET', False
+            if AMHOT.did_flush_completed_on_turn2 and [AMHOT.nut_flush_nums_turn2, AMHOT.nut_flush_suit_turn2] in my_hand:
+                if AMHOF.nothing_completed_flop1 or (AMHOF.nothing_completed_flop1 and AMHOT.did_straight_complete_on_turn1) or (AMHOF.is_straight_completed_on_flop1 and AMHOT.turned_some_set_turn1):
+                    if not guy_to_right_bet_size and all(SPR_of_table_not_including_me[spr] >= 2.5 for spr in SPR_of_table_not_including_me if SPR_of_table_not_including_me[spr]) and my_SPR_before_any_betting >= 2.5:
+                        return 'BET', False
+
         # check/folding
         if not guy_to_right_bet_size:
             return 'CALL', False
@@ -974,8 +992,8 @@ class AnalyseTurnDecision:
         if AMHOT.did_flush_completed_on_turn1 or AMHOT.did_flush_completed_on_turn2:
             return self.flush_completed_on_turn_play(no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size,
                                                      hand_ratings_turn1_summary, hand_ratings_turn2_summary,
-                                                     hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOT, my_SPR,
-                                                     my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet)
+                                                     hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
+                                                     my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet, SPR_of_table_not_including_me)
         # Treat top set nothing complete separately
         if AMHOT.turned_top_set_nothing_completed_turn1 or AMHOT.turned_top_set_nothing_completed_turn2:
             return self.turned_top_set_nothing_completed_on_a_turn(no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, hand_ratings_turn1_summary, hand_ratings_turn2_summary,

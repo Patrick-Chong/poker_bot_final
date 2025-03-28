@@ -918,10 +918,10 @@ class AnalyseFlopDecision:
         # strong + made_hand_but_pot_dominated
         if (hand_ratings_flop1_summary.get('weak_draw') and any([hand_ratings_flop2_summary.get('monster_draw'),
                                                                  hand_ratings_flop2_summary.get('strong_draw'),
-                                                                 hand_ratings_flop2_summary.get('made_hand_but_pot_dominated')])) or\
+                                                                 ])) or\
            (hand_ratings_flop2_summary.get('weak_draw') and any([hand_ratings_flop1_summary.get('monster_draw'),
                                                                  hand_ratings_flop1_summary.get('strong_draw'),
-                                                                 hand_ratings_flop1_summary.get('made_hand_but_pot_dominated')])) or\
+                                                                 ])) or\
            (hand_ratings_flop1_summary.get('made_hand_but_pot_dominated') and any([hand_ratings_flop2_summary.get('made_hand_but_pot_dominated'),
                                                                                    hand_ratings_flop2_summary.get('strong_draw')])) or\
            (hand_ratings_flop2_summary.get('made_hand_but_pot_dominated') and any([hand_ratings_flop1_summary.get('made_hand_but_pot_dominated'),
@@ -1064,6 +1064,16 @@ class AnalyseFlopDecision:
         if not guy_to_right_bet_size:
             if AMHOF.flopped_set_flop1_completing_closed_straight_flop2 or AMHOF.flopped_set_flop2_completing_closed_straight_flop1:
                 return 'BET', False
+
+        # bot_run42_scenario13_nut_flush_draw different suit on flops with an overpair of aces
+        if AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.nothing_completed_flop1 and AMHOF.nothing_completed_flop2:
+            if self.num_list.count(14) == 2:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    # I have 44% equity on both flops if I assume that my aces are good if I hit a set.
+                    # SO even if 3-bet I would call.
+                    return 'CALL', False
 
         # breakpoint()
         # check folding, hand not strong enough
