@@ -531,6 +531,19 @@ class AnalyseTurnDecision:
                 if guy_to_right_bet_size and (SPR_of_table_not_including_me >= 2 and my_SPR_before_any_betting >= 2):
                     return 'CALL', False
                 # If checked to me check and take free card - I think; could bet tbh
+        # breakpoint()
+        # This is an EXPLOIT/SEMI-BLUFF
+        # bot_run40_scenario1
+        if AMHOT.turned_top_set_nothing_completed_turn1 and (AMHOT.turn1_rainbow or AMHOT.turned_some_flush_draw_on_turn1):
+            # N.B. second condition below guarantees no higher straight was completed
+            if AMHOF.low_closed_straight_on_flop2 and (AMHOT.turn2_nums[0] - AMHOT.turn2_nums[1] >= 3):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+        if AMHOT.turned_top_set_nothing_completed_turn2 and (AMHOT.turn2_rainbow or AMHOT.turned_some_flush_draw_on_turn2):
+            # N.B. second condition below guarantees no higher straight was completed
+            if AMHOF.low_closed_straight_on_flop1 and (AMHOT.turn1_nums[0] - AMHOT.turn1_nums[1] >= 3):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
 
         if not guy_to_right_bet_size:
             return 'CALL', False
@@ -720,8 +733,8 @@ class AnalyseTurnDecision:
         which without this function I would just check fold, and this is NOT how I would play in real life."""
         # breakpoint()
         # bot_run25_scenario2_on_turn top_set_turn1 (special top set) nothing complete with flush and straight draw other turn
-        if (AMHOT.turned_top_set_nothing_completed_turn1 and AMHOT.turned_some_flush_draw_on_turn2 and AMHOT.turned_some_straight_draw_turn2) or \
-                (AMHOT.turned_top_set_nothing_completed_turn2 and AMHOT.turned_some_flush_draw_on_turn1 and AMHOT.turned_some_straight_draw_turn1):
+        if (AMHOT.turned_top_set_nothing_completed_turn1 and AMHOT.turned_some_flush_draw_on_turn2 and AMHOT.turned_any_straight_draw_turn2) or \
+                (AMHOT.turned_top_set_nothing_completed_turn2 and AMHOT.turned_some_flush_draw_on_turn1 and AMHOT.turned_any_straight_draw_turn1):
             return True, 'BET', True
         
         # some set on both turns and SPR < 2.5, other scenarios played correctly in main function, so just adding this one
@@ -944,7 +957,12 @@ class AnalyseTurnDecision:
         # higest_SPR_of_other_players_in_pot use this and my_SPR_before_betting to make better decisions
         # As opp's SPR could be < 1, not just my SPR.
         higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
-
+        # breakpoint()
+        # bot_run40_scenario4 I have good equity and it check folds on turn after I was aggressor on flop
+        if (any([hand for hand in (hand_ratings_turn1_summary[level] for level in hand_ratings_turn1_summary)]) or
+            any([hand for hand in (hand_ratings_turn2_summary[level] for level in hand_ratings_turn2_summary)])):
+            if my_SPR_before_any_betting <= 0.5 or higest_SPR_of_other_players_in_pot <= 0.5:
+                return 'BET', False
 
         # TO DO: add here if my_SPR <= 1 or even 2 on the turn and straight made on one of the turns then just get it in??
         # Regardless of other turn.

@@ -121,6 +121,11 @@ class FlopHelper:
         self.flop1_two_toned = self.flop_two_toned_generator[0]
         self.flop2_two_toned = self.flop_two_toned_generator[1]
 
+        # low closed straight completed helper
+        self.low_closed_straight_on_flop_gen = self.low_closed_straight_on_flop()
+        self.low_closed_straight_on_flop1 = self.low_closed_straight_on_flop_gen[0]
+        self.low_closed_straight_on_flop2 = self.low_closed_straight_on_flop_gen[1]
+
     def nullify_straight_flush_board_pair(self):
         flop1_straight_flush_bp_nullified = True if self.is_flush_completed_on_flop1 or self.is_board_paired_on_flop1 or self.is_straight_completed_on_flop1 else False
         flop2_straight_flush_bp_nullified = True if self.is_flush_completed_on_flop2 or self.is_board_paired_on_flop2 or self.is_straight_completed_on_flop2 else False
@@ -692,6 +697,19 @@ class FlopHelper:
         flop1_one_toned = False if self.flop1_straight_flush_board_paired_nullified else flop1_one_toned
         flop2_one_toned = False if self.flop2_straight_flush_board_paired_nullified else flop2_one_toned
         return flop1_one_toned, flop2_one_toned
+
+    def low_closed_straight_on_flop(self):
+        low_closed_straight_on_flop1 = False
+        low_closed_straight_on_flop2 = False
+
+        if self.is_straight_completed_on_flop1 and self.open_or_closed_straight_flop1 == 'C' and self.flop1_nums[0] <= 7:
+            low_closed_straight_on_flop1 = True
+        if self.is_straight_completed_on_flop2 and self.open_or_closed_straight_flop2 == 'C' and self.flop2_nums[0] <= 7:
+            low_closed_straight_on_flop2 = True
+        # Nullify
+        low_closed_straight_on_flop1 = False if self.is_board_paired_on_flop1 or self.is_flush_completed_on_flop1 else low_closed_straight_on_flop1
+        low_closed_straight_on_flop2 = False if self.is_board_paired_on_flop2 or self.is_flush_completed_on_flop2 else low_closed_straight_on_flop2
+        return low_closed_straight_on_flop1, low_closed_straight_on_flop2
 
     def two_toned_check(self):
         """Returns True if flop has both a flush and straight draw on board.

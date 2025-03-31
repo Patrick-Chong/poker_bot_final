@@ -200,9 +200,9 @@ class AnalyseFlopDecision:
                     # but then again would I not want to bet even moreso if I hit something decent after it was 3-bet preflop?
                     return 'BET', False
             else:
-                if (AMHOF.flopped_underhouse_flop1 or AMHOF.flopped_trips_tcp_flop1 or AMHOF.flopped_house_with_overhouse_avail_flop1) and \
+                if (AMHOF.flopped_trips_tcp_three_more_overcards_flop1 or AMHOF.flopped_house_with_overhouse_avail_flop1) and \
                         (AMHOF.nothing_completed_flop2 or flopped_something_weak_flop2 or any([hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary])) or \
-                   (AMHOF.flopped_underhouse_flop2 or AMHOF.flopped_trips_tcp_flop2 or AMHOF.flopped_house_with_overhouse_avail_flop2) and \
+                   (AMHOF.flopped_trips_tcp_three_more_overcards_flop2 or AMHOF.flopped_house_with_overhouse_avail_flop2) and \
                         (AMHOF.nothing_completed_flop1 or flopped_something_weak_flop1 or any([hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop1_summary])):
                     if not has_it_been_three_bet and (my_SPR_before_any_betting >= 4 or higest_SPR_of_other_players_in_pot <= 1.5):
                         # if SPR is between 1.5 and 4, I prefer to fold and save money for better spots, as my hand could be dominated.
@@ -691,7 +691,7 @@ class AnalyseFlopDecision:
         2) Both flops not completed, and I do not have nuts on either non-completed flops.
         These cover monster_draw, strong_draw, weak_draw, made_hand_but_pot_dominated.
         """
-
+        # breakpoint()
         # These are just to say that I have literally anything on one flop of the flops, which could turn
         # into something decent on turn; it is to help situation where I have monster on other board.
         # But if I have literally nothing on one flop, then even monster but non-nutted on other board worth folding

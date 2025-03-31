@@ -21,7 +21,8 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         self.suit_list = suit_list
         self.pot_size = pot_size
     def board_paired_on_river_play(self, AMHOR, AMHOT, hand_ratings_river1_summary, hand_ratings_river2_summary,
-                                   guy_to_right_bet_size, extra_information, has_it_been_three_bet, no_players_to_act_ahead_of_me):
+                                   guy_to_right_bet_size, extra_information, has_it_been_three_bet, no_players_to_act_ahead_of_me,
+                                   higest_SPR_of_other_players_in_pot, my_SPR_before_any_betting):
         # Overhouse - don't go all in unless something strong on other river too OR I have nut overhouse, so only losing to quads.
         # N.B. Because there could be another overhouse bigger than mine!
         # breakpoint()
@@ -31,7 +32,9 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                                                                                               hand_ratings_river2_summary,
                                                                                               guy_to_right_bet_size,
                                                                                               extra_information,
-                                                                                              has_it_been_three_bet)
+                                                                                              has_it_been_three_bet,
+                                                                                              higest_SPR_of_other_players_in_pot,
+                                                                                              my_SPR_before_any_betting)
             return overhouse_scenario_hit, action_on_river, three_bet
 
         # If I make some house on the river that was not there on turn, and I am IP, checked to me -> BET
@@ -50,7 +53,12 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
 
 
     def overhouse_on_river_play(self, AMHOR, AMHOT, hand_ratings_river1_summary, hand_ratings_river2_summary,
-                                guy_to_right_bet_size, extra_information, has_it_been_three_bet):
+                                guy_to_right_bet_size, extra_information, has_it_been_three_bet,
+                                higest_SPR_of_other_players_in_pot, my_SPR_before_any_betting):
+        # if we are in here, I have overhouse on at least one of the rivers
+        if higest_SPR_of_other_players_in_pot <= 1 or my_SPR_before_any_betting <= 1:
+            return 'BET', False
+
         if AMHOR.did_i_river_quads_or_house_on_river1 == 'overhouse':
             if any(hand_ratings_river2_summary.get(rating) for rating in hand_ratings_river2_summary):
                 return True, 'BET', True
@@ -128,7 +136,8 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         if AMHOR.did_board_pair_on_river1 or AMHOR.did_board_pair_on_river2:
             board_paired_scenario_hit, action_on_river, three_bet = self.board_paired_on_river_play(AMHOR, AMHOT, hand_ratings_river1_summary, hand_ratings_river2_summary,
                                                                                                     guy_to_right_bet_size, extra_information, has_it_been_three_bet,
-                                                                                                    no_players_to_act_ahead_of_me)
+                                                                                                    no_players_to_act_ahead_of_me, higest_SPR_of_other_players_in_pot,
+                                                                                                    my_SPR_before_any_betting)
             if board_paired_scenario_hit:
                 return action_on_river, three_bet
 
@@ -139,7 +148,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         # shared nuts on both rivers
         if hand_ratings_river1_summary.get('shared_nuts') and hand_ratings_river2_summary.get('shared_nuts'):
             return 'BET', True
-
+        # breakpoint()
         # I have shared nuts on one river and something decent on the other
         if hand_ratings_river1_summary.get('shared_nuts') and (
                 hand_ratings_river2_summary.get('sth_strong_nothing_completed_on_river') or
@@ -192,7 +201,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
             # I am OOP
             else:
                 if not guy_to_right_bet_size:
-                    if extra_information.get('checked_on_turn'):
+                    if extra_information.get('checked_on_turn') or extra_information.get('i_bet_on_turn'):
                         return 'BET', False
                 else:
                     if not has_it_been_three_bet:
@@ -205,15 +214,24 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                             return 'FOLD', False
 
         # Below are considerations where I HIT SOMETHING DECENT MADE ON TURN
-        turned_something_made_turn1 = True if any([AMHOT.turned_second_nut_flush_turn1, (
+        turned_something_made_turn1 = True if any([AMHOT.turned_second_nut_flush_turn1,
                                                    AMHOT.turned_second_nut_house_turn1, AMHOT.turned_weak_house_turn1,
-                                                   AMHOT.turned_underhouse_turn1, AMHOT.turned_trips_turn1),
+                                                   AMHOT.turned_underhouse_turn1, AMHOT.turned_trips_turn1,
                                                    AMHOT.turned_some_straight_turn1]) else False
-        turned_something_made_turn2 = True if any([AMHOT.turned_second_nut_flush_turn2, (
+        turned_something_made_turn2 = True if any([AMHOT.turned_second_nut_flush_turn2,
                                                    AMHOT.turned_second_nut_house_turn2, AMHOT.turned_weak_house_turn2,
-                                                   AMHOT.turned_underhouse_turn2, AMHOT.turned_trips_turn2),
+                                                   AMHOT.turned_underhouse_turn2, AMHOT.turned_trips_turn2,
                                                    AMHOT.turned_some_straight_turn2]) else False
 
+        # bot_run40 if I have set on a straight made board on turn, and it is checked all around
+        # Add this set to turned_something_made_turn above, as it is decent, and likely good
+        if extra_information.get('checked_on_turn'):
+            if AMHOT.turned_some_set_turn1 and AMHOT.did_straight_complete_on_turn1:
+                turned_something_made_turn1 = True
+            if AMHOT.turned_some_set_turn2 and AMHOT.did_straight_complete_on_turn2:
+                turned_something_made_turn2 = True
+
+        # breakpoint()
         # I hit shared nuts on one river, and something made on turn
         if ((hand_ratings_river1_summary.get('shared_nuts') and turned_something_made_turn2) or
                 (hand_ratings_river2_summary.get('shared_nuts') and turned_something_made_turn1)):
@@ -260,6 +278,19 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                 else:
                     if no_players_to_act_ahead_of_me <= 1:
                         return 'BET', False
+
+
+        # bot_run40, if I river straight on river that wasn't there on turn,
+        # TODO: should add that nothing changed on other board -> BET
+        if extra_information.get('checked_on_turn'):
+            if (not AMHOT.did_straight_complete_on_turn1 and hand_ratings_river1_summary.get('non_shared_nuts')) or \
+                    (not AMHOT.did_straight_complete_on_turn2 and hand_ratings_river2.summary.get('non_shared_nuts')):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    if not has_it_been_three_bet:
+                        return 'CALL', False
+
 
         # TODO: one big consideration is if nuts change don the river and you are hu or even not and it is checked to you
         # this is a high risk pay but worth it in a lot of situations, just writing here as a reminder

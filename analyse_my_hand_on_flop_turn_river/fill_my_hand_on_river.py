@@ -211,8 +211,9 @@ class FillMyHandOnRiver:
         Before, I did not check if the nut flush nums is on the other board, but now I do check in the logic below.
         """
 
-        is_flush_completed_river1 = True if len(set(self.river1_suit)) >= 3 else False
-        is_flush_completed_river2 = True if len(set(self.river2_suit)) >= 3 else False
+        is_flush_completed_river1 = True if any(self.river1_suit.count(suit) >= 3 for suit in self.river1_suit) else False
+        is_flush_completed_river2 = True if any(self.river2_suit.count(suit) >= 3 for suit in self.river2_suit) else False
+        # breakpoint()
         nut_flush_nums_river1 = None
         nut_flush_nums_river2 = None
         nut_flush_suit_river1 = None
@@ -662,6 +663,7 @@ class FillMyHandOnRiver:
         did_i_river_any_straight_on_river1 = None
         did_i_river_any_straight_on_river2 = None
         # if 14 is in my hand - add a 1 to self.num_list temporarily and remove at the end of function
+        # breakpoint()
         if self.num_list[0] == 14:
             self.num_list += [1]
         if self.two_card_combi_completing_straight_on_river1:
