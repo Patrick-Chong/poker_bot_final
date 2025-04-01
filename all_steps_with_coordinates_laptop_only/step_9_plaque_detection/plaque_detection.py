@@ -58,10 +58,10 @@ def detect_colour_of_my_button(all_plaque_paths):
             # from of the player.
             if pixels_second_always_twice_as_large_as_firs_and_third > 200 and \
                 pixels_first_is_twice_as_big_as_second_and_third > 200:
-                colour_of_plaques.append('no_plaque')
+                colour_of_plaques.append('grey')
                 continue
             if pixels_all_three_numbers_are_close_to_each_other >= 500:
-                colour_of_plaques.append('no_plaque')
+                colour_of_plaques.append('grey')
             else:
                 colour_of_plaques.append(index_to_colour[index_of_max_pixel])
 

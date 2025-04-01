@@ -917,9 +917,16 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_inside_straight_draw_on_flop2 = self.inside_straight_draw_on_flop_gen[1]
 
         # Special case - straight draw on straight completed flop
+        # e.g. 2 5 6, and i have 7 8
         self.flopped_any_straight_draw_on_straight_completed_flop_gen = self.flopped_any_straight_draw_on_straight_completed_flop()
         self.flopped_any_straight_draw_straight_completed_flop1 = self.flopped_any_straight_draw_on_straight_completed_flop_gen[0]
         self.flopped_any_straight_draw_straight_completed_flop2 = self.flopped_any_straight_draw_on_straight_completed_flop_gen[1]
+
+        # Special case - similar to above but NOT nutted straight draw
+        # e.g. 7 8 9, and I have 8 10 or 9 10.
+        self.flopped_non_nutted_straight_draw_on_straight_completed_flop_gen = self.flopped_non_nutted_straight_draw_on_straight_completed_flop_gen()
+        self.flopped_non_nutted_straight_draw_on_straight_completed_flop1 = self.flopped_non_nutted_straight_draw_on_straight_completed_flop_gen[0]
+        self.flopped_non_nutted_straight_draw_on_straight_completed_flop2 = self.flopped_non_nutted_straight_draw_on_straight_completed_flop_gen[1]
 
         self.open_ended_straight_flop1_non_rainbow = self.any_straight_or_wrap_draw_in_my_hand_generator[0]
         self.open_ended_straight_flop2_non_rainbow = self.any_straight_or_wrap_draw_in_my_hand_generator[1]
@@ -2501,6 +2508,19 @@ class FillHandOnFlop(FlopHelper):
         flopped_straight_draw_on_straight_completed_board_flop1 = True if self.flopped_any_straight_draw_flop1 and self.is_straight_completed_on_flop1 else False
         flopped_straight_draw_on_straight_completed_board_flop2 = True if self.flopped_any_straight_draw_flop2 and self.is_straight_completed_on_flop2 else False
         return flopped_straight_draw_on_straight_completed_board_flop1, flopped_straight_draw_on_straight_completed_board_flop2
+
+    def flopped_non_nutted_straight_draw_on_straight_completed_flop_gen(self):
+        """
+        This will cover cases like:
+        1) FLOP 10 9 8, and I have 11 + one of the three cards on the flop
+        2) FLOP 10 8 7, and I have 9 + one of the three cards on the flop
+        3) FLOP 10 9 7, and I have 8 + one of the three cards on the flop
+        """
+        flopped_non_nutted_straight_draw_on_straight_completed_flop1 = False
+        flopped_non_nutted_straight_draw_on_straight_completed_flop2 = False
+        return 'something', 'something for now'
+
+
 
     def flopped_inside_straight_draw_and_overpair_one_toned_flop(self):
         flopped_inside_straight_draw_and_overpair_one_toned_flop1 = True if self.flopped_inside_straight_draw_on_flop1 and self.flop1_one_toned and self.overpair_on_flop1 else False

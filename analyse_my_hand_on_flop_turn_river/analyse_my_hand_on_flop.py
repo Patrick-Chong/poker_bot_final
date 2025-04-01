@@ -631,6 +631,11 @@ class AnalyseFlopDecision:
             elif guy_to_right_bet_size and not has_it_been_three_bet:
                 return True, 'CALL', False
 
+        # bot_run46_scenario2 nut straight one flop, other board straight completed I don't have it but
+        # I have straight draw. See the whole scenario I would have scooped!
+        # (because of backdoor hearts)
+
+
         # There are draw combis that will be covered if I don't hit anything above
         # Or SPR combis where if I have nut straight it gets it in
         # Hence why I am returning the first argument in this function.
