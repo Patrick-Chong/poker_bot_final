@@ -20,7 +20,7 @@ class TestFlopScenarios:
                       flop1, flop2, turn1, turn2, SPR_of_table_not_including_me):
         # below are not relevant to what I am testing, so 'mock' them out
         AMHOF = FillHandOnFlop(num_list, suit_list, flop1, flop2, my_position, extra_information)
-        AMHOT = FillMyHandOnTurn(num_list, suit_list, turn1, turn2)
+        AMHOT = FillMyHandOnTurn(num_list, suit_list, turn1, turn2, extra_information)
         AMHOR = FillMyHandOnRiver(num_list, suit_list, river1, river2)
         AFD = AnalyseRiverDecision(guy_to_right_bet_size, pot_size, num_list, suit_list, river1, river2)
         action_on_flop, check_raise_hand_condition = AFD.analyse_my_hand_against_river(fold_tracker, my_position, guy_to_right_bet_size, extra_information,

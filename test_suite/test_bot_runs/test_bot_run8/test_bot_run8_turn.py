@@ -4,8 +4,8 @@ from analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_turn import AnalyseTu
 
 class TestTurnScenarios:
 
-    def set_up_fill_turn_ratings(self, num_list, suit_list, turn1, turn2):
-        AMHOT = FillMyHandOnTurn(num_list, suit_list, turn1, turn2)
+    def set_up_fill_turn_ratings(self, num_list, suit_list, turn1, turn2, extra_information):
+        AMHOT = FillMyHandOnTurn(num_list, suit_list, turn1, turn2, extra_information)
         my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, \
         my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,\
         hand_ratings_board1_summary, hand_ratings_board2_summary = AMHOT.my_hand_ratings_on_both_turns()
@@ -61,7 +61,7 @@ class TestScenarios(TestTurnScenarios):
         AMHOF.is_straight_completed_on_flop2 = False
         AMHOF.flopped_any_flush_flop1 = True  # THIS IS CRUCIAL I AM SETTING THIS DIRECTLY HERE.
 
-        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2)
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2, extra_information)
 
         action_on_turn, check_raise_hand_condition = self.analyse_turn(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
                                                                        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT,
@@ -115,7 +115,8 @@ class TestScenarios(TestTurnScenarios):
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list,
                                                                                                         suit_list,
                                                                                                         turn1,
-                                                                                                        turn2)
+                                                                                                        turn2,
+                                                                                                        extra_information)
 
         action_on_turn, check_raise_hand_condition = self.analyse_turn(guy_to_right_bet_size, pot_size, my_position,
                                                                        num_list, suit_list, big_blind,
