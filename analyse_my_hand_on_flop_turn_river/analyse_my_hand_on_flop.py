@@ -40,6 +40,7 @@ class AnalyseFlopDecision:
                          hand_ratings_flop1_summary.get('monster_draw')])):
             return 'BET', True  # bet get it in
 
+        # bot_run40_scenario5
         if (AMHOF.flopped_nut_house_on_flop1 and hand_ratings_flop2_summary.get('weak_draw')) or \
             (AMHOF.flopped_nut_house_on_flop2 and hand_ratings_flop1_summary.get('weak_draw')):
             # Opp may not have nut house - so check raise
@@ -606,6 +607,7 @@ class AnalyseFlopDecision:
         This function will cover cases where I flopped nut straight and other board is not completed.
         Because if it was completed, it would have been picked up in a function higher up than this.
         """
+        # breakpoint()
         # Bot_run41_scenario1 - nut straight one flop, and overpair with (two) inside straight draws on other flop; I am IP
         if (AMHOF.flopped_nut_straight_flop1 and AMHOF.flopped_inside_straight_draw_on_flop2 and AMHOF.overpair_on_flop2) or \
             (AMHOF.flopped_nut_straight_flop2 and AMHOF.flopped_inside_straight_draw_on_flop1 and AMHOF.overpair_on_flop1):
@@ -620,6 +622,15 @@ class AnalyseFlopDecision:
                 if guy_to_right_bet_size:
                     if not has_it_been_three_bet:
                         return True, 'CALL', False
+        # breakpoint()
+        # bot_run40_scenario4 nut straight one flop, two pair with top pair other board, quite dry, one-toned straight
+        if (AMHOF.flopped_nut_straight_flop1 and AMHOF.open_or_closed_straight_flop1=='C' and AMHOF.flop2_one_toned) or \
+                (AMHOF.flopped_nut_straight_flop2 and AMHOF.open_or_closed_straight_flop2 == 'C' and AMHOF.flop1_one_toned):
+            if not guy_to_right_bet_size and no_players_to_act_ahead_of_me <= 1:
+                return True, 'BET', False
+            elif guy_to_right_bet_size and not has_it_been_three_bet:
+                return True, 'CALL', False
+
         # There are draw combis that will be covered if I don't hit anything above
         # Or SPR combis where if I have nut straight it gets it in
         # Hence why I am returning the first argument in this function.

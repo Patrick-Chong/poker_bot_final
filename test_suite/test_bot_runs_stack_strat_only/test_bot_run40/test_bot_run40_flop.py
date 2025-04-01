@@ -167,6 +167,18 @@ class TestScenarios(TestFlopScenarios):
         but there isn't much to have on other, it is 7 3 2 rainbow.
 
         Someone bet and one call, and I fold, I think I should call once.
+
+        Yepp, on the other board, if it is one toned, I will call once and see what happens on turn.
+        Opp might slow down if nothing changes on board where I have nut straight, and they don't.
+
+        Ahh importantly the straight should be closed - if it is open you are inviting trouble.
+
+        ADDING:
+        N.B. In this scenario it is Q J 9 ; need to add CAVEAT to closed!
+        If three cards are close to AKQJ10, I think the lowest closed is
+        exactly 9 J Q; because there is no higher straight if someone has A K.
+
+        But 8 10 J, if someone has Q K, there is a highest straight draw.
         """
         guy_to_right_bet_size = 5
         pot_size = 5
@@ -176,15 +188,15 @@ class TestScenarios(TestFlopScenarios):
         suit_list = ['S', 'S', 'H', 'D', 'C', 'S']
         big_blind = 0.2
 
-        flop1, flop2 = [[7,'H'], [3,'S'], [2, 'D']], [[12,'C'], [11,'H'], [10,'S']]
+        flop1, flop2 = [[7,'H'], [3,'S'], [2, 'D']], [[12,'S'], [11,'D'], [9,'D']]
         extra_information = {}
-        no_players_to_act_ahead_of_me = 0
+        no_players_to_act_ahead_of_me = 1
         my_SPR = 22
         my_SPR_before_any_betting = 22
         has_it_been_three_bet = False
-        player_plaques = {1:'grey', 2: 'grey', 3: 'grey', 4: 'blue', 5:'orange', 6: 'grey'}
-        SPR_of_table = {1:0, 2: 0, 3: 0, 4: 2, 5:4, 6: 0}
-        no_players_in_pot = 2
+        player_plaques = {1:'green', 2: None, 3: 'blue', 4: 'orange', 5:'grey', 6: 'grey'}
+        SPR_of_table = {1:20, 2: 22, 3: 10, 4: 20, 5:0, 6: 0}
+        no_players_in_pot = 4
         SPR_of_table_not_including_me = {plyr: SPR_of_table[plyr] for plyr in SPR_of_table if plyr != my_position}
         am_i_in_position_to_bettor = False
 
@@ -199,3 +211,80 @@ class TestScenarios(TestFlopScenarios):
         breakpoint()
         assert action_on_flop == 'CALL'
         assert check_raise_hand_condition
+
+    # bot_run40
+    # 40:07
+    def test_bot_run_scenario5(self):
+        """
+
+        """
+        guy_to_right_bet_size = 10
+        pot_size = 6
+        total_pot_including_bets = 6
+        my_position = 4
+        num_list = [10, 9, 5, 3, 3, 2]
+        suit_list = ['H', 'D', 'D', 'C', 'D', 'S']
+        big_blind = 0.2
+
+        flop1, flop2 = [[12,'C'], [11,'S'], [5, 'H']], [[9,'C'], [9,'H'], [2,'D']]
+        extra_information = {}
+        no_players_to_act_ahead_of_me = 2
+        my_SPR = 17
+        my_SPR_before_any_betting = 17
+        has_it_been_three_bet = True
+        player_plaques = {1:'blue', 2: 'blue', 3: 'blue', 4: None, 5:None, 6: None}
+        SPR_of_table = {1:20, 2: 22, 3: 10, 4: 20, 5:0, 6: 20}
+        no_players_in_pot = 6
+        SPR_of_table_not_including_me = {plyr: SPR_of_table[plyr] for plyr in SPR_of_table if plyr != my_position}
+        am_i_in_position_to_bettor = False
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list, flop1, flop2, my_position, extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques, SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets, SPR_of_table_not_including_me,
+                                                                       am_i_in_position_to_bettor)
+        breakpoint()
+        assert action_on_flop == 'CALL'
+        assert check_raise_hand_condition
+
+    # bot_run40
+    # 53:19
+    def test_bot_run_scenario6(self):
+        """
+        Last to act, nut straight one flop, nothing on other but other is not completed.
+        SHOULD BET it wasn't betting in the vid, but it is with my currency code.
+        """
+        guy_to_right_bet_size = 0
+        pot_size = 0.8
+        total_pot_including_bets = 0.8
+        my_position = 6
+        num_list = [14, 14, 10, 8, 7, 2]
+        suit_list = ['H', 'D', 'D', 'S', 'H', 'S']
+        big_blind = 0.2
+
+        flop1, flop2 = [[11,'H'], [10,'S'], [5, 'D']], [[9,'C'], [7,'C'], [6,'H']]
+        extra_information = {}
+        no_players_to_act_ahead_of_me = 0
+        my_SPR = 100
+        my_SPR_before_any_betting = 100
+        has_it_been_three_bet = False
+        player_plaques = {1:'blue', 2: 'blue', 3: 'blue', 4: None, 5:'grey', 6: 'grey'}
+        SPR_of_table = {1:20, 2: 22, 3: 10, 4: 20, 5:0, 6: 0}
+        no_players_in_pot = 4
+        SPR_of_table_not_including_me = {plyr: SPR_of_table[plyr] for plyr in SPR_of_table if plyr != my_position}
+        am_i_in_position_to_bettor = False
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list, flop1, flop2, my_position, extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques, SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets, SPR_of_table_not_including_me,
+                                                                       am_i_in_position_to_bettor)
+        breakpoint()
+        assert action_on_flop == 'BET'
+        assert not check_raise_hand_condition

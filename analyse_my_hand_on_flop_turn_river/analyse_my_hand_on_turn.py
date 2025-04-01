@@ -567,6 +567,18 @@ class AnalyseTurnDecision:
             ((straight_completed_on_turn_not_flop2 or straight_completed_on_flop2) and hand_ratings_turn1_summary.get('stronger_draw')):
             return 'BET', True
 
+        # bot_run40_scenario6 nut straight with second set on one turn, other turn top two pair second nut flush draw; no straight was completed
+        # on this turn on the flop, and I was aggressor on flop, but me being aggressor isn't to main thing, just my hand is too strong -> GET IT IN
+        # If I have nut straight with decent redraw one turn, and other turn something decent like two pair with flush draw -> GET IT IN
+        if (AMHOT.turned_nut_straight_turn1 and (AMHOT.turned_nut_flush_draw_on_turn1 or AMHOT.turned_second_nut_flush_draw_turn1 or AMHOT.turned_some_set_turn1) and
+                (AMHOT.turned_nut_flush_draw_on_turn2 or AMHOT.turned_second_nut_flush_draw_turn2) and (AMHOT.turned_top_two_pair_regardless_of_straight_compl_turn2 or
+                    AMHOT.turned_two_pair_with_top_pair_regardless_of_straight_compl_turn2)) or \
+            (AMHOT.turned_nut_straight_turn2 and (AMHOT.turned_nut_flush_draw_on_turn2 or AMHOT.turned_second_nut_flush_draw_turn2 or AMHOT.turned_some_set_turn2) and
+                (AMHOT.turned_nut_flush_draw_on_turn1 or AMHOT.turned_second_nut_flush_draw_turn1) and (AMHOT.turned_top_two_pair_regardless_of_straight_compl_turn1 or
+                     AMHOT.turned_two_pair_with_top_pair_regardless_of_straight_compl_turn1)):
+            # GET IT IN
+            return 'BET', True
+
         # nut straight MADE ON TURN and NOT on flop
         if (straight_completed_on_turn_not_flop1 and
                 any([hand_ratings_turn2_summary.get('strong_backup_hand'),

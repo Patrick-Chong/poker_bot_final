@@ -126,11 +126,12 @@ class FillMyHandOnTurn:
         # top two pair or two pair with top pair on straight completed board
         # important to differentiate to the above, because in the above I've assumed
         # nothing is completed on the board!
+        # N.B. the below is still true if I have two pair and board DOES NOT have straight completed! - very helpful and useful
         self.top_two_pair_straight_compl_generator = self.top_two_pair_straight_compl()
-        self.turned_top_two_pair_straight_compl_turn1 = self.top_two_pair_straight_compl_generator[0]
-        self.turned_top_two_pair_straight_compl_turn2 = self.top_two_pair_straight_compl_generator[1]
-        self.turned_two_pair_with_top_pair_straight_compl_turn1 = self.top_two_pair_straight_compl_generator[2]
-        self.turned_two_pair_with_top_pair_straight_compl_turn2 = self.top_two_pair_straight_compl_generator[3]
+        self.turned_top_two_pair_regardless_of_straight_compl_turn1 = self.top_two_pair_straight_compl_generator[0]
+        self.turned_top_two_pair_regardless_of_straight_compl_turn2 = self.top_two_pair_straight_compl_generator[1]
+        self.turned_two_pair_with_top_pair_regardless_of_straight_compl_turn1 = self.top_two_pair_straight_compl_generator[2]
+        self.turned_two_pair_with_top_pair_regardless_of_straight_compl_turn2 = self.top_two_pair_straight_compl_generator[3]
 
         # Check if I have the nut AKQJ10 straight
         self.AKQJ10_nut_straight_in_my_hand_turn_generator = self.AKQJ10_nut_straight_in_my_hand_turn()
@@ -1711,7 +1712,8 @@ class FillMyHandOnTurn:
         if self.did_board_pair_on_turn2 or self.did_flush_completed_on_turn2:
             turn2_top_two_pair_in_my_hand = False
             turn2_top_pair_with_another_pair_in_my_hand = False
-        return turn1_top_two_pair_in_my_hand, turn2_top_two_pair_in_my_hand, turn1_top_pair_with_another_pair_in_my_hand, turn2_top_pair_with_another_pair_in_my_hand
+        return (turn1_top_two_pair_in_my_hand, turn2_top_two_pair_in_my_hand,
+                turn1_top_pair_with_another_pair_in_my_hand, turn2_top_pair_with_another_pair_in_my_hand)
 
 
     def any_two_pair_on_turn(self):
@@ -1924,7 +1926,7 @@ class FillMyHandOnTurn:
     def second_nut_flush_nums_and_suits(self):
         second_nut_flush_num_suit_turn1 = []
         second_nut_flush_num_suit_turn2 = []
-
+        # breakpoint()
         count = 1
         for combi in self.list_of_nut_flush_draw_num_suit_on_turn1:
             pot_second_nut_flush_num = combi[0]
@@ -1933,6 +1935,7 @@ class FillMyHandOnTurn:
                 pot_second_nut_flush_num = combi[0] - count
                 if [pot_second_nut_flush_num, pot_second_nut_flush_suit] not in self.turn1 and [pot_second_nut_flush_num, pot_second_nut_flush_suit] not in self.turn2:
                     second_nut_flush_num_suit_turn1.append([pot_second_nut_flush_num, pot_second_nut_flush_suit])
+                    count = 1
                     break
                 else:
                     count += 1
@@ -1945,6 +1948,7 @@ class FillMyHandOnTurn:
                 pot_second_nut_flush_num = combi[0] - count
                 if [pot_second_nut_flush_num, pot_second_nut_flush_suit] not in self.turn1 and [pot_second_nut_flush_num, pot_second_nut_flush_suit] not in self.turn2:
                     second_nut_flush_num_suit_turn2.append([pot_second_nut_flush_num, pot_second_nut_flush_suit])
+                    count = 1
                     break
                 else:
                     count += 1
@@ -2116,9 +2120,9 @@ class FillMyHandOnTurn:
     def turned_straight_draw_two_pair_with_top_pair_open_straight_complete_checked_on_flop(self):
         turned_straight_draw_two_pair_with_top_pair_open_straight_complete_checked_on_flop_turn1 = False
         turned_straight_draw_two_pair_with_top_pair_open_straight_complete_checked_on_flop_turn2 = False
-        if self.turned_any_straight_draw_turn1 and self.turned_two_pair_with_top_pair_straight_compl_turn1 and self.did_straight_complete_on_turn1 and self.extra_information.get('checked_on_flop'):
+        if self.turned_any_straight_draw_turn1 and self.turned_two_pair_with_top_pair_regardless_of_straight_compl_turn1 and self.did_straight_complete_on_turn1 and self.extra_information.get('checked_on_flop'):
             turned_straight_draw_two_pair_with_top_pair_open_straight_complete_checked_on_flop_turn1 = True
-        if self.turned_any_straight_draw_turn2 and self.turned_two_pair_with_top_pair_straight_compl_turn2 and self.did_straight_complete_on_turn2 and self.extra_information.get('checked_on_flop'):
+        if self.turned_any_straight_draw_turn2 and self.turned_two_pair_with_top_pair_regardless_of_straight_compl_turn2 and self.did_straight_complete_on_turn2 and self.extra_information.get('checked_on_flop'):
             turned_straight_draw_two_pair_with_top_pair_open_straight_complete_checked_on_flop_turn2 = True
         # breakpoint()
         return turned_straight_draw_two_pair_with_top_pair_open_straight_complete_checked_on_flop_turn1, turned_straight_draw_two_pair_with_top_pair_open_straight_complete_checked_on_flop_turn2

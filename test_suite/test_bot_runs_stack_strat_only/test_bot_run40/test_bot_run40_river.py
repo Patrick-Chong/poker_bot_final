@@ -20,7 +20,7 @@ class TestFlopScenarios:
                       flop1, flop2, turn1, turn2, SPR_of_table_not_including_me):
         # below are not relevant to what I am testing, so 'mock' them out
         AMHOF = FillHandOnFlop(num_list, suit_list, flop1, flop2, my_position, extra_information)
-        AMHOT = FillMyHandOnTurn(num_list, suit_list, turn1, turn2)
+        AMHOT = FillMyHandOnTurn(num_list, suit_list, turn1, turn2, extra_information)
         AMHOR = FillMyHandOnRiver(num_list, suit_list, river1, river2)
         AFD = AnalyseRiverDecision(guy_to_right_bet_size, pot_size, num_list, suit_list, river1, river2)
         action_on_flop, check_raise_hand_condition = AFD.analyse_my_hand_against_river(fold_tracker, my_position, guy_to_right_bet_size, extra_information,
@@ -195,3 +195,64 @@ class TestScenarios(TestFlopScenarios):
         breakpoint()
         assert action_on_river == 'BET'
         assert check_raise_hand_condition
+
+    # bot_run40
+    # 39:33
+    def test_bot_run_scenario4(self):
+        """
+        I have second nut straight that I hit on the river, when on the turn the straight was already completed
+        and it was checked through.
+        If there is a bet on the river, I should call - NOT if it's been 3-bet.
+
+        If I am in position I should BET if checked to me.
+
+        N.B. one scenario that is not ideal is if it is like A 3 4 K on the turn, then Q hits on the river;
+        need to make sure that the same straight that completed on the turn is the one on the river that I hit.
+
+        To avoid this scenario let's just say if 14, i.e. the Ace is not on flop, then won't ever have this double
+        straight completing scenario.
+        """
+        guy_to_right_bet_size = 2
+        pot_size = 3
+        total_pot_including_bets = 3
+        my_position = 5
+        num_list = [13, 11, 8, 7, 3, 3]
+        suit_list = ['H', 'D', 'S', 'C', 'H', 'D']
+        big_blind = 0.2
+        fold_tracker = {1: True, 2: True, 3: True, 4: True, 5: False, 6: False}
+
+        flop1, flop2 = [[12, 'C'], [9, 'D'], [3, 'C']], [[14, 'H'], [12, 'D'], [7, 'S']]
+        turn1, turn2 = [[13, 'S'], [12, 'C'], [9, 'D'], [3, 'C']], [[14, 'H'], [12, 'D'], [8, 'D'], [7, 'S']]
+        river1, river2 = [[13, 'S'], [12, 'C'], [10, 'H'], [9, 'D'], [3, 'C']], [[14, 'H'], [12, 'D'], [12, 'H'], [8, 'D'], [7, 'S']]
+        extra_information = {'checked_on_turn': True}
+        no_players_to_act_ahead_of_me = 0
+        my_SPR = 21
+        my_SPR_before_any_betting = 30
+        has_it_been_three_bet = False
+        player_plaques = {1: 'grey', 2: 'grey', 3: 'grey', 4: 'grey', 5: None, 6: None}
+        SPR_of_table = {1: 0, 2: 0, 3: 0, 4: 0, 5: 21, 6: 10}
+        no_players_in_pot = 2
+        SPR_of_table_not_including_me = {plyr: SPR_of_table[plyr] for plyr in SPR_of_table if plyr != my_position}
+
+        hand_ratings_river1, hand_ratings_river2, hand_ratings_river1_summary, hand_ratings_river2_summary = self.set_up_fill_river_ratings(
+            num_list, suit_list, river1, river2, my_position, extra_information)
+
+        action_on_river, check_raise_hand_condition = self.analyse_river(guy_to_right_bet_size, pot_size,
+                                                                         my_position, num_list, suit_list,
+                                                                         big_blind,
+                                                                         hand_ratings_river1, hand_ratings_river2,
+                                                                         hand_ratings_river1_summary,
+                                                                         hand_ratings_river2_summary,
+                                                                         extra_information,
+                                                                         no_players_to_act_ahead_of_me, my_SPR,
+                                                                         my_SPR_before_any_betting,
+                                                                         has_it_been_three_bet, player_plaques,
+                                                                         SPR_of_table,
+                                                                         no_players_in_pot,
+                                                                         total_pot_including_bets, river1, river2,
+                                                                         fold_tracker,
+                                                                         flop1, flop2, turn1, turn2,
+                                                                         SPR_of_table_not_including_me)
+        breakpoint()
+        assert action_on_river == 'CALL'
+        assert not check_raise_hand_condition

@@ -284,13 +284,24 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         # TODO: should add that nothing changed on other board -> BET
         if extra_information.get('checked_on_turn'):
             if (not AMHOT.did_straight_complete_on_turn1 and hand_ratings_river1_summary.get('non_shared_nuts')) or \
-                    (not AMHOT.did_straight_complete_on_turn2 and hand_ratings_river2.summary.get('non_shared_nuts')):
+                    (not AMHOT.did_straight_complete_on_turn2 and hand_ratings_river2_summary.get('non_shared_nuts')):
                 if not guy_to_right_bet_size:
                     return 'BET', False
                 else:
                     if not has_it_been_three_bet:
                         return 'CALL', False
 
+
+        # bot_run40_scenario4 straight completed on river checked through, nothing changed on that straight board, and was BET
+        # See bot_run test function description, but we won't call if there is an Ace on the river
+        if (AMHOT.did_straight_complete_on_turn1 and AMHOR.did_straight_complete_on_river1 and AMHOR.did_i_river_straight_on_river1 and 14 not in AMHOR.river1_nums) or \
+                (AMHOT.did_straight_complete_on_turn2 and AMHOR.did_straight_complete_on_river2 and AMHOR.did_i_river_straight_on_river2 and 14 not in AMHOR.river2_nums):
+            if not guy_to_right_bet_size:
+                if no_players_to_act_ahead_of_me <= 1:
+                    return 'BET', False
+            else:
+                if not has_it_been_three_bet:
+                    return 'CALL', False
 
         # TODO: one big consideration is if nuts change don the river and you are hu or even not and it is checked to you
         # this is a high risk pay but worth it in a lot of situations, just writing here as a reminder

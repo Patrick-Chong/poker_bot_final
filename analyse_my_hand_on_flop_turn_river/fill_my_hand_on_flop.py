@@ -261,6 +261,16 @@ class FlopHelper:
         Edge case: I'll make another category for 2,4,5 for example, and called it open closed, i.e. 'OC'.
         Other examples are 4,6,7. The gap is between the first and second or second and third card.
         I am adding this as it helps with evaluation on the flop.
+
+        CAVEAT to open/closed straight (from bot_run40 scenario4);
+        N.B. In this scenario it is Q J 9 ; need to add CAVEAT to closed!
+        If three cards are close to AKQJ10, I think the lowest closed is
+        exactly 9 J Q; because there is no higher straight if someone has A K.
+
+        But 8 10 J, if someone has Q K, there is a highest straight draw.
+
+        CODEWISE, it is easiest way is to say that if on the flop there is a straight
+        and 9 is the smallest num on the flop, then it is automatically a closed straight.
         """
         all_two_card_straight_completing_combi_on_flop1 = []
         all_two_card_straight_completing_combi_on_flop2 = []
@@ -335,6 +345,15 @@ class FlopHelper:
                 all_two_card_straight_completing_combi_on_flop2 = all_two_card_straight_completing_combi_on_flop
                 open_or_closed_straight_flop2 = open_or_closed_straight
 
+        is_straight_completed_on_flop1 = True if all_two_card_straight_completing_combi_on_flop1 else False
+        is_straight_completed_on_flop2 = True if all_two_card_straight_completing_combi_on_flop2 else False
+
+        # CAVEAT to open or closed; see function comments
+        if is_straight_completed_on_flop1 and self.flop1_nums[0] >= 9:
+            open_or_closed_straight_flop1 = 'C'
+        if is_straight_completed_on_flop2 and self.flop2_nums[0] >= 9:
+            open_or_closed_straight_flop2 = 'C'
+
         # Nullification, if flush on board (board can't be paired if straight is possible)
         if self.is_flush_completed_on_flop1:
             # all_two_card_straight_completing_combi_on_flop1 = []  using this in straight_flush so don't set it to []
@@ -342,9 +361,6 @@ class FlopHelper:
         if self.is_flush_completed_on_flop2:
             # all_two_card_straight_completing_combi_on_flop2 = []
             open_or_closed_straight_flop2 = None
-
-        is_straight_completed_on_flop1 = True if all_two_card_straight_completing_combi_on_flop1 else False
-        is_straight_completed_on_flop2 = True if all_two_card_straight_completing_combi_on_flop2 else False
 
         return is_straight_completed_on_flop1, all_two_card_straight_completing_combi_on_flop1,\
                open_or_closed_straight_flop1, is_straight_completed_on_flop2,\
@@ -1021,7 +1037,6 @@ class FillHandOnFlop(FlopHelper):
 
         self.nut_flush_draw_two_pair_with_top_pair_flop1 = True if self.flopped_two_pair_with_top_pair_flop1 and self.nut_flush_draw_flop1 else False
         self.nut_flush_draw_two_pair_with_top_pair_flop2 = True if self.flopped_two_pair_with_top_pair_flop2 and self.nut_flush_draw_flop2 else False
-
 
 
         # Flopped made flushes
