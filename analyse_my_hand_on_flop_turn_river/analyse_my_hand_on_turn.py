@@ -613,6 +613,13 @@ class AnalyseTurnDecision:
             (AMHOT.turned_nut_straight_turn2 and AMHOT.turned_some_set_turn1 and AMHOT.turned_inside_straight_draw_turn1):
             return 'BET', True
 
+        # Nut wrap on rainbow board is rated weaker_draw, which is right
+        # but if I have nut straight one turn and nut wrap other, I think it's worth a raise!
+        # bot_run47_scenario1, especially if nut straight was not there on flop OR flop was checked
+        if (AMHOT.turned_nut_straight_turn1 and AMHOT.turned_nut_wrap_draw_turn2 and AMHOT.turn2_rainbow and (extra_information.get('checked_on_flop') or not AMHOF.is_straight_completed_on_flop1)) or \
+            (AMHOT.turned_nut_straight_turn2 and AMHOT.turned_nut_wrap_draw_turn1 and AMHOT.turn1_rainbow and (extra_information.get('checked_on_flop') or not AMHOF.is_straight_completed_on_flop2)):
+            return 'BET', True
+
         # same as above nut straight MADE ON TURN, but with with weaker draw
         if (straight_completed_on_turn_not_flop1 and hand_ratings_turn2_summary.get('weaker_draw')) or \
                 (straight_completed_on_turn_not_flop2 and hand_ratings_turn1_summary.get('weaker_draw')):

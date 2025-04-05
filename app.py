@@ -450,7 +450,8 @@ def run_this_on_pre_flop_app_dot_py(does_my_hand_meet_5k_strat, extra_pre_flop_h
     return action_pre_flop, extra_information
 
 
-def check_real_raise(my_position, player_plaques, total_pot_including_bets, pot_size):
+def check_real_raise(my_position, player_plaques, total_pot_including_bets, pot_size,
+                     guy_to_right_bet_size):
     """This function will cover the edgeish case where
     if I bet 1 SPR on the flop, and someone has 1.8 SPR for example,
     my bot will treat it as a real guy_to_right_bet_size, and my
@@ -469,7 +470,19 @@ def check_real_raise(my_position, player_plaques, total_pot_including_bets, pot_
 
     e.g. pot is 7.2, I bet 7.2, opp raises all in with 10;
     bet_amount is calculated to be 10, which is <= 2*pot_size
+
+
+    Bot_run issues:
+    on river, first to act bets 1.2 into pot of 9, I call because it is a fake bet.
+    It is a three way pot and alst to act raises to 14.
+    Because of the calculation below it thinks it is a 'min raise', and so calls it off.
+
+    SOLUTION: Only call it off if guy_to_right_bet_size or if my_plaque is orange!
     """
+    if not guy_to_right_bet_size or player_plaques[my_position] == 'orange':
+        # this can happen if a fake bet is detected, and I call! And someone behind me raises!
+        return True
+
     # if I bet 1 SPR and opp raises to 1.8SPR (they are all in for example or even if not)
     number_of_callers_in_pot = sum(player_plaques[pos] in ('green', 'pink', 'orange') for pos in player_plaques)
     number_of_callers_in_pot = number_of_callers_in_pot - 1 if number_of_callers_in_pot >= 2 else number_of_callers_in_pot
@@ -522,7 +535,8 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
                                                                                          player_plaques, guy_to_right_bet_size, my_position=my_position)
 
     if player_plaques[my_position] in ('green', 'orange'):
-        real_raise = check_real_raise(my_position, player_plaques, total_pot_including_bets, pot_size)
+        real_raise = check_real_raise(my_position, player_plaques, total_pot_including_bets, pot_size,
+                                      guy_to_right_bet_size)
         if not real_raise:
             return calling_tiny_raise(my_SPR_before_any_betting, guy_to_right_bet_size, street_we_are_on,
                                       SPR_of_table_not_including_me, player_plaques, extra_information)
@@ -601,7 +615,8 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
                                                                                          pot_size, total_pot_including_bets,
                                                                                          player_plaques, guy_to_right_bet_size, my_position=my_position)
     if player_plaques[my_position] in ('green', 'orange'):
-        real_raise = check_real_raise(my_position, player_plaques, total_pot_including_bets, pot_size)
+        real_raise = check_real_raise(my_position, player_plaques, total_pot_including_bets, pot_size,
+                                      guy_to_right_bet_size)
         if not real_raise:
             return calling_tiny_raise(my_SPR_before_any_betting, guy_to_right_bet_size, street_we_are_on,
                                       SPR_of_table_not_including_me, player_plaques, extra_information)
@@ -676,7 +691,8 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
                                                                                          player_plaques, guy_to_right_bet_size, my_position=my_position)
 
     if player_plaques[my_position] in ('green', 'orange'):
-        real_raise = check_real_raise(my_position, player_plaques, total_pot_including_bets, pot_size)
+        real_raise = check_real_raise(my_position, player_plaques, total_pot_including_bets, pot_size,
+                                      guy_to_right_bet_size)
         if not real_raise:
             return calling_tiny_raise(my_SPR_before_any_betting, guy_to_right_bet_size, street_we_are_on,
                                       SPR_of_table_not_including_me, player_plaques, extra_information)
