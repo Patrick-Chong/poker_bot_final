@@ -124,3 +124,172 @@ class TestScenarios(TestTurnScenarios):
         breakpoint()
         assert action_on_turn == 'CALL'
         assert not check_raise_hand_condition
+
+    # bot_run47, 09:58
+    def test_bot_run_scenario3(self):
+        """
+        I had top set on the flop one board - quite dry.
+
+        Nothing on the other flop - my hands are all low cards and on other flop cards are high.
+        So I literally have nothing.
+
+        On the turn, nothing completes on board where I had top set, except a higher card 10
+        is now on the turn, but there is a 10 on the other turn too, so I have 'top' set
+        I'm quite sure according to my rankings.
+
+        However, on other board a straight has completed, and I do not have the straight, but
+        I have a flush draw! - albeit a weak one.
+
+        I am in position, and it is heads up - I should 100% bet.
+        If he raises I know he has the straight, but even then I'm okay, because I have
+        flush outs!
+
+        My hand looks weak but the way it is played, my hand is NOT weak, and given I am in
+        position I should 100% bet.
+
+        Our SPR is 5 and 6.
+
+        I initially thought I was semi-bluffing, which in a way I am, but also I am betting
+        to win the pot here and now, as I am unlikely to be good on the other board where
+        straight completed.
+
+        ADDING:
+        Ahh, the thing is that it wasn't detecting top set, because before I only considered the
+        if the top card blocker was in my hand! - but now I am adding that if it is on the other turn,
+        then I will consider myself having top set too!
+
+        Then the bot bets in this scenario.
+        """
+        guy_to_right_bet_size = 0
+        pot_size = 9
+        total_pot_including_bets = 9
+        my_position = 6
+        num_list = [9, 9, 7, 6, 6, 4]
+        suit_list = ['S', 'C', 'S', 'C', 'D', 'D']
+        big_blind = 0.6
+
+        turn1, turn2 = [[10,'D'], [9, 'H'], [5,'S'], [3, 'C']], [[12,'C'], [11,'C'], [10, 'S'], [3,'D']]
+        extra_information = {'i_bet_on_flop':True}
+        no_players_to_act_ahead_of_me = 0
+        my_SPR = 5
+        my_SPR_before_any_betting = 5
+        has_it_been_three_bet = False
+        player_plaques = {1:'grey', 2: 'blue', 3: 'grey', 4: 'grey', 5:'grey', 6: None}
+        SPR_of_table = {1:0, 2: 6, 3:0, 4: 0, 5:0, 6: 5}
+        no_players_in_pot = 2
+        am_i_in_position_to_bettor = False
+        SPR_of_table_not_including_me = {plyr: SPR_of_table[plyr] for plyr in SPR_of_table if plyr != my_position}
+
+        # AMHOF is added just as a filler so things don't break downstream
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[9, 'H'], [5,'S'], [3, 'C']], [[12,'C'], [10, 'S'], [3,'D']], my_position, extra_information)
+
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2, extra_information)
+
+        action_on_turn, check_raise_hand_condition = self.analyse_turn(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF,
+                                                                       SPR_of_table_not_including_me)
+        breakpoint()
+        assert action_on_turn == 'CALL'
+        assert not check_raise_hand_condition
+
+    # bot_run47, 11:15
+    def test_bot_run_scenario4(self):
+        """
+        Was checked on flop and I have second nut flush on both boards.
+        Someone bet, I should call on turn and river if there is just a bet.
+        But if any raises then fold.
+        Need to add scenario to river too, if second nut flush hit after checking on flop and calling bet
+        on turn. Then call bet on river, as long as it hasn't been 3-bet.
+        """
+        guy_to_right_bet_size = 3
+        pot_size = 3
+        total_pot_including_bets = 6
+        my_position = 3
+        num_list = [14, 13, 12, 10, 6, 3]
+        suit_list = ['S', 'D', 'H', 'H', 'D', 'D']
+        big_blind = 0.6
+
+        turn1, turn2 = [[13,'H'], [11, 'H'], [6,'H'], [4, 'S']], [[12,'D'], [11,'D'], [7, 'C'], [2,'D']]
+        extra_information = {'checked_on_flop':True}
+        no_players_to_act_ahead_of_me = 2
+        my_SPR = 18
+        my_SPR_before_any_betting = 18
+        has_it_been_three_bet = False
+        player_plaques = {1:'orange', 2: 'grey', 3: 'grey', 4: None, 5:None, 6: None}
+        SPR_of_table = {1:10, 2: 0, 3:0, 4: 10, 5:20, 6: 5}
+        no_players_in_pot = 4
+        am_i_in_position_to_bettor = False
+        SPR_of_table_not_including_me = {plyr: SPR_of_table[plyr] for plyr in SPR_of_table if plyr != my_position}
+
+        # AMHOF is added just as a filler so things don't break downstream
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[13,'H'], [11, 'H'], [4, 'S']], [[11,'D'], [7, 'C'], [2,'D']], my_position, extra_information)
+
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2, extra_information)
+
+        action_on_turn, check_raise_hand_condition = self.analyse_turn(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF,
+                                                                       SPR_of_table_not_including_me)
+        breakpoint()
+        assert action_on_turn == 'CALL'
+        assert not check_raise_hand_condition
+
+    # bot_run47, 15:15
+    def test_bot_run_scenario5(self):
+        """
+        I had nut straight on the flop, and bet and was called by two players - I am most OOP.
+        There are three of us in the pot.
+        on the turn, I turned nut house; I should BET again but bot checks!
+
+        ADDING:
+        - If I was aggressor on flop, or even if I wasn't, and no nut house on the flop but nut house
+        on the turn -> BET!!!
+        Actually, if I wasn't aggressor on the flop, if I am OOP then check call.
+        But if SPR <= 4 then just BET on turn and get it in on the river.
+
+        Weird it does BET.
+
+        Actually damn, yes in the video I said I intervened only on the river and on the turn the bot was BETTING.
+        """
+        guy_to_right_bet_size = 0
+        pot_size = 14.4
+        total_pot_including_bets = 14.4
+        my_position = 3
+        num_list = [12, 11, 10, 9, 5, 2]
+        suit_list = ['S', 'C', 'D', 'S', 'S', 'S']
+        big_blind = 0.6
+
+        turn1, turn2 = [[13,'H'], [7, 'H'], [6,'S'], [4, 'S']], [[12,'C'], [12,'D'], [10, 'S'], [8,'H']]
+        extra_information = {'i_bet_on_flop':True}
+        no_players_to_act_ahead_of_me = 2
+        my_SPR = 3.33
+        my_SPR_before_any_betting = 3.33
+        has_it_been_three_bet = False
+        player_plaques = {1:'grey', 2: 'grey', 3: None, 4: 'grey', 5:None, 6: None}
+        SPR_of_table = {1:0, 2: 0, 3:3.33, 4: 0, 5:5, 6: 1.3}
+        no_players_in_pot = 3
+        am_i_in_position_to_bettor = False
+        SPR_of_table_not_including_me = {plyr: SPR_of_table[plyr] for plyr in SPR_of_table if plyr != my_position}
+
+        # AMHOF is added just as a filler so things don't break downstream
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[13,'H'], [6,'S'], [4, 'S']], [[12,'C'], [10, 'S'], [8,'H']], my_position, extra_information)
+
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2, extra_information)
+
+        action_on_turn, check_raise_hand_condition = self.analyse_turn(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF,
+                                                                       SPR_of_table_not_including_me)
+        breakpoint()
+        assert action_on_turn == 'CALL'
+        assert not check_raise_hand_condition

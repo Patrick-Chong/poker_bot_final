@@ -68,3 +68,148 @@ class TestScenarios(TestFlopScenarios):
         breakpoint()
         assert action_on_flop == 'BET'
         assert not check_raise_hand_condition
+
+    # bot_run47 10:39
+    def test_bot_run_scenario2(self):
+        """
+        I have a lot of equity but the bot is checking.
+
+        I have nut wrap AKQJ10 on one flop with second nut flush draw.
+
+        Other board is one-toned flush draw and I have second nut flush draw on that board.
+        AND I have backdoor nut wrap.
+
+        ADDING potentially:
+        - Backdoor nut wrap with AKQJ10.
+        Quite easy to add if I have any 3 of AKQJ10, and there is a 4th on the flop, then I have the backdoor.
+
+        Add code around the board where I have nut wrap and second nut flush draw, then on other board,
+        try different combi's.
+
+        I should BET if no one BET, and call even if three bet or more.
+        Call if it is just BET. Don't like raising two draws, where one is not nutted.
+
+        ADDING:
+        - One toned flush draw flop, I have second nut flush draw and backdoor wrap => weak_draw
+        """
+        guy_to_right_bet_size = 0
+        pot_size = 3
+        total_pot_including_bets = 3
+        my_position = 4
+        num_list = [14, 13, 12, 10, 6, 3]
+        suit_list = ['S', 'D', 'H', 'H', 'D', 'D']
+        big_blind = 0.6
+
+        flop1, flop2 = [[13,'H'], [11,'H'], [4,'S']], [[11,'D'], [7,'C'], [2,'D']]
+        extra_information = {}
+        no_players_to_act_ahead_of_me = 2
+        my_SPR = 18
+        my_SPR_before_any_betting = 18
+        has_it_been_three_bet = False
+        player_plaques = {1:'blue', 2: 'blue', 3: 'grey', 4: None, 5:None, 6: None}
+        SPR_of_table = {1:20, 2: 20, 3: 0, 4: 31, 5:10, 6: 20}
+        no_players_in_pot = 5
+        SPR_of_table_not_including_me = {plyr: SPR_of_table[plyr] for plyr in SPR_of_table if plyr != my_position}
+        am_i_in_position_to_bettor = False
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list, flop1, flop2, my_position, extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques, SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets, SPR_of_table_not_including_me,
+                                                                       am_i_in_position_to_bettor)
+        breakpoint()
+        assert action_on_flop == 'BET'
+        assert not check_raise_hand_condition
+
+    # bot_run47 13:47
+    def test_bot_run_scenario3(self):
+        """
+        I have monster draw on second flop, which looks good.
+
+        On first flop, I have top two pair on one-toned flush draw board, I think I should rate it as weak_draw.
+
+        Nahh it's too weak, only 4 cards on the turn would make me feel good.
+
+        Rather, ADDING:
+        - if I am in position and have MONSTER_draw, and ANYTHING weak on other flop - then call a BET.
+        Fold to 3-bet.
+        """
+        guy_to_right_bet_size = 3.6
+        pot_size = 3.6
+        total_pot_including_bets = 7.2
+        my_position = 6
+        num_list = [14, 11, 10, 7, 6, 3]
+        suit_list = ['S', 'S', 'C', 'S', 'C', 'S']
+        big_blind = 0.6
+
+        flop1, flop2 = [[10,'D'], [7,'D'], [4,'C']], [[12,'D'], [9,'S'], [2,'S']]
+        extra_information = {}
+        no_players_to_act_ahead_of_me = 4
+        my_SPR = 18
+        my_SPR_before_any_betting = 18
+        has_it_been_three_bet = False
+        player_plaques = {1:'blue', 2: 'blue', 3: 'blue', 4: 'blue', 5:'orange', 6: None}
+        SPR_of_table = {1:20, 2: 20, 3: 20, 4: 31, 5:10, 6: 20}
+        no_players_in_pot = 6
+        SPR_of_table_not_including_me = {plyr: SPR_of_table[plyr] for plyr in SPR_of_table if plyr != my_position}
+        am_i_in_position_to_bettor = False
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list, flop1, flop2, my_position, extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques, SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets, SPR_of_table_not_including_me,
+                                                                       am_i_in_position_to_bettor)
+        breakpoint()
+        assert action_on_flop == 'CALL'
+        assert not check_raise_hand_condition
+
+    # bot_run47 42:37
+    def test_bot_run_scenario4(self):
+        """
+        I am folding when I have nut flush on one flop1?
+
+        The other board is paired, but when I look at the logs,
+        hand_ratings_flop1_summary looks like: {'made_hand_wont_change': False,
+        'made_hand_unlikely_to_change': False, 'made_nuts_but_likely_to_change': False,
+        'made_hand_but_pot_dominated': False, 'monster_draw': False, 'weak_draw': False,
+        'strong_draw': False}
+
+        It's not detecting that I have nut flush.
+        """
+        guy_to_right_bet_size = 3.6
+        pot_size = 3.6
+        total_pot_including_bets = 7.2
+        my_position = 6
+        num_list = [14, 11, 10, 7, 6, 3]
+        suit_list = ['S', 'S', 'C', 'S', 'C', 'S']
+        big_blind = 0.6
+
+        flop1, flop2 = [[10,'D'], [7,'D'], [4,'C']], [[12,'D'], [9,'S'], [2,'S']]
+        extra_information = {}
+        no_players_to_act_ahead_of_me = 4
+        my_SPR = 18
+        my_SPR_before_any_betting = 18
+        has_it_been_three_bet = False
+        player_plaques = {1:'blue', 2: 'blue', 3: 'blue', 4: 'blue', 5:'orange', 6: None}
+        SPR_of_table = {1:20, 2: 20, 3: 20, 4: 31, 5:10, 6: 20}
+        no_players_in_pot = 6
+        SPR_of_table_not_including_me = {plyr: SPR_of_table[plyr] for plyr in SPR_of_table if plyr != my_position}
+        am_i_in_position_to_bettor = False
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list, flop1, flop2, my_position, extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques, SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets, SPR_of_table_not_including_me,
+                                                                       am_i_in_position_to_bettor)
+        breakpoint()
+        assert action_on_flop == 'CALL'
+        assert not check_raise_hand_condition

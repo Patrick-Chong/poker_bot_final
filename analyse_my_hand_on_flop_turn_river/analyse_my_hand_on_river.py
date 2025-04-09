@@ -147,7 +147,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
 
         # shared nuts on one board and SPR <= 1 on river
         if hand_ratings_river1_summary.get('shared_nuts') or hand_ratings_river2_summary.get('shared_nuts'):
-            if my_SPR_before_any_betting <= 1 or higest_SPR_of_other_players_in_pot <= 1:
+            if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
                 # SPR too shallow to do anything but get it in
                 return 'BET', False
 
@@ -324,6 +324,20 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                             return 'CALL', False
                 # given low SPR, I would call as long as my straight is still there on the turn where I turned a non-nutted straight,
                 return 'CALL', False
+
+        # bot_run47_scenario2 nut straight on turn became some straight on the river, I am in position or low SPR -> BET
+        # if I have something decent on other board then BET even if SPR is not low
+        # breakpoint()
+        if (AMHOT.turned_nut_straight_turn1 and AMHOR.did_i_river_straight_on_river1 == 'some_straight' and (AMHOR.did_i_river_straight_on_river2 == 'some_straight' or AMHOR.did_i_river_set_on_river2)) or \
+                (AMHOT.turned_nut_straight_turn2 and AMHOR.did_i_river_straight_on_river2 == 'some_straight' and (AMHOR.did_i_river_straight_on_river1 == 'some_straight' or AMHOR.did_i_river_set_on_river1)):
+            if my_SPR_before_any_betting <= 1 or higest_SPR_of_other_players_in_pot <= 1:
+                return 'BET', False
+            if not guy_to_right_bet_size:
+                if no_players_to_act_ahead_of_me == 0:
+                    return 'BET', False
+            else:
+                if not has_it_been_three_bet:
+                    return 'CALL', False
 
 
         # TODO: one big consideration is if nuts change don the river and you are hu or even not and it is checked to you

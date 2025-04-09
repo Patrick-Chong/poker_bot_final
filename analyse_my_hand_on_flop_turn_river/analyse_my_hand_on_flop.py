@@ -941,6 +941,20 @@ class AnalyseFlopDecision:
                     'monster_draw') and AMHOF.flopped_nut_straight_draw_flop1 and AMHOF.flopped_two_overpairs_on_flop1):
             return 'BET', True
 
+        # bot_run47_scenario2 AKQJ10 nut wrap with second nut flush draw + something rated other flop
+        # should bet in any position if not bet, and call BET or even 3-bet, but call any resistance don't get it in
+        if (AMHOF.flopped_nut_wrap_on_any_flop1 and AMHOF.flopped_second_nut_flush_draw_flop1 and any(hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary)) or \
+                (AMHOF.flopped_nut_wrap_on_any_flop2 and AMHOF.flopped_second_nut_flush_draw_flop2 and any(hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop1_summary)):
+            if not guy_to_right_bet_size:
+                return 'BET', False
+            else:
+                # Consider folding to 3-bet? Someone with nut flush draw on first flop is crushing you
+                if has_it_been_three_bet:
+                    if my_SPR_before_any_betting >= 10 and higest_SPR_of_other_players_in_pot >= 10:
+                        return 'CALL', False
+                else:
+                    return 'CALL', False
+
         # monster_draw + low_SPR
         # dec_X10_scenario1.5 scenario1_5_nut_wrap_rainbow_board_top_two_pairs_ob
         # bot_run7 scenario3_nut_flush_draw_some_wrap_noth_completed_ob
@@ -968,7 +982,7 @@ class AnalyseFlopDecision:
                                                                  hand_ratings_flop1_summary.get('strong_draw'),
                                                                  ])) or\
            (hand_ratings_flop1_summary.get('made_hand_but_pot_dominated') and any([hand_ratings_flop2_summary.get('made_hand_but_pot_dominated'),
-                                                                                   hand_ratings_flop2_summary.get('strong_draw')])) or\
+                                                                                   hand_ratings_flop2_summary.get('strong_draw')])) or \
            (hand_ratings_flop2_summary.get('made_hand_but_pot_dominated') and any([hand_ratings_flop1_summary.get('made_hand_but_pot_dominated'),
                                                                                    hand_ratings_flop1_summary.get('strong_draw')])):
             # FOLDING TO ANY 3-BETS, my hadn is NOT nutted.
@@ -990,6 +1004,13 @@ class AnalyseFlopDecision:
                     # otherwise you are in the dark!
                     if hand_ratings_flop2_summary.get('monster_draw') or hand_ratings_flop1_summary.get('monster_draw'):
                         return 'CALL', False
+
+        # monster + anything weak other flop, I am in position and it has just been bet; fold to a 3-bet
+        # bot_run47_scenario3
+        if (hand_ratings_flop2_summary.get('monster_draw') and flopped_something_weak_flop1) or \
+                (hand_ratings_flop1_summary.get('monster_draw') and flopped_something_weak_flop2):
+            if guy_to_right_bet_size and not has_it_been_three_bet:
+                return 'CALL', False
 
         # Below are specific cases I encountered when running bot or played myself that
         # aren't covered in above categorization.
