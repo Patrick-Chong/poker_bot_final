@@ -934,6 +934,13 @@ class AnalyseFlopDecision:
                             # Not sure about this one if I am OOP
                             return 'CALL', False
 
+        # bot_run47_scenario1, monster draw one flop, other flop open-ended straight with two over pairs on non-rainbow flop I don't have flush draw
+        if (hand_ratings_flop1_summary.get(
+                'monster_draw') and AMHOF.flopped_nut_straight_draw_flop2 and AMHOF.flopped_two_overpairs_on_flop2) or \
+                (hand_ratings_flop2_summary.get(
+                    'monster_draw') and AMHOF.flopped_nut_straight_draw_flop1 and AMHOF.flopped_two_overpairs_on_flop1):
+            return 'BET', True
+
         # monster_draw + low_SPR
         # dec_X10_scenario1.5 scenario1_5_nut_wrap_rainbow_board_top_two_pairs_ob
         # bot_run7 scenario3_nut_flush_draw_some_wrap_noth_completed_ob
@@ -1004,6 +1011,7 @@ class AnalyseFlopDecision:
 
         # SPECIAL CASE - same nut flush draw on both boards;
         # bot_run7 scenario1_nut_flush_both_boards_nut_wrap_one_and_top_pair_ob
+        # TODO: Check either SPR very low or high enough? >= 4 should be for both myself and opp
         if AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_nut_flush_draw_flop2 and \
                 AMHOF.nut_flush_draw_suit_on_flop1 == AMHOF.nut_flush_draw_suit_on_flop2:
             if not guy_to_right_bet_size:

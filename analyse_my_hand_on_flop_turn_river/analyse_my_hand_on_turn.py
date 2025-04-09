@@ -1054,6 +1054,12 @@ class AnalyseTurnDecision:
                     if higest_SPR_of_other_players_in_pot >= 3 and my_SPR_before_any_betting >= 3:
                         return 'Call', False
 
+        # bot_run47_scenario2 nut flush draw both turns, and it was just bet, and SPR >= 4 for me and Opponents
+        if AMHOT.turned_nut_flush_draw_on_turn1 and AMHOT.turned_nut_flush_draw_on_turn2:
+            if my_SPR_before_any_betting >= 4 and higest_SPR_of_other_players_in_pot >= 4:
+                if guy_to_right_bet_size and not has_it_been_three_bet:
+                    return 'CALL', False
+
         # breakpoint()
         ##########################
         # BELOW are all hands where both turns are **NOT** completed, or they would be covered above
@@ -1137,7 +1143,7 @@ class AnalyseTurnDecision:
                     if not guy_to_right_bet_size:
                         if AMHOT.nothing_completed_turn2 and (not AMHOT.did_flush_completed_on_turn1 and not AMHOT.did_board_pair_on_turn1):
                             return 'BET', False
-
+        # breakpoint()
         # I hit nothing strong enough, check/fold
         if not guy_to_right_bet_size:
             return 'CALL', False

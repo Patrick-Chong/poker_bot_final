@@ -815,6 +815,8 @@ class FillHandOnFlop(FlopHelper):
         self.overpair_on_flop_generator = self.overpair_on_flop()
         self.overpair_on_flop1 = self.overpair_on_flop_generator[0]
         self.overpair_on_flop2 = self.overpair_on_flop_generator[1]
+        self.flopped_two_overpairs_on_flop1 = self.overpair_on_flop_generator[2]
+        self.flopped_two_overpairs_on_flop2 = self.overpair_on_flop_generator[3]
 
         self.flopped_set_generator = self.helper_set_checker()
         self.flopped_what_set_flop1 = self.flopped_set_generator[0]
@@ -1301,7 +1303,7 @@ class FillHandOnFlop(FlopHelper):
         # bot_run46 scenario5
         hand_ratings_flop1_draw['weak_draw']['flopped_non_nut_straight_draw_on_straight_complete_flop_with_flush_draw_above_ten_flop1'] = self.flopped_non_nut_straight_draw_on_straight_complete_flop_with_flush_draw_above_ten_flop1
 
-        breakpoint()
+        # breakpoint()
         # flop2
         hand_ratings_flop2_draw['weak_draw']['flopped_nut_wrap_on_non_rainbow_board_flop2'] = self.flopped_nut_wrap_on_non_rainbow_board_flop2
         hand_ratings_flop2_draw['weak_draw']['flopped_any_straight_draw_flop2'] = self.flopped_any_straight_draw_flop2
@@ -2145,20 +2147,20 @@ class FillHandOnFlop(FlopHelper):
         """
         Returns True if I have an overpair to the flop.
         """
-        flop1_nums = [card[0] for card in self.flop1]
-        flop2_nums = [card[0] for card in self.flop2]
-        overpair_to_flop1 = False
-        overpair_to_flop2 = False
         count_of_each_nums_in_num_list = Counter(self.num_list)  # Counter(10: 2, 7: 1, 4: 1})
         pairs_in_my_hand = [card for card in count_of_each_nums_in_num_list if count_of_each_nums_in_num_list[card] >= 2]
 
+        no_of_overpair_to_flop1 = 0
+        no_of_overpair_to_flop2 = 0
         for num in pairs_in_my_hand:
-            if num > flop1_nums[0]:
-                overpair_to_flop1 = True
-            if num > flop2_nums[0]:
-                overpair_to_flop2 = True
+            if num > self.flop1_nums[0]:
+                no_of_overpair_to_flop1 += 1
+            if num > self.flop2_nums[0]:
+                no_of_overpair_to_flop2 += 1
 
-        return overpair_to_flop1, overpair_to_flop2
+        return (no_of_overpair_to_flop1 >= 1, no_of_overpair_to_flop2 >= 1,
+                no_of_overpair_to_flop1 >= 2, no_of_overpair_to_flop2 >= 2)
+
 
     def nut_flush_check(self):
         """

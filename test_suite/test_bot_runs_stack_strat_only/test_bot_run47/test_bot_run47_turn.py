@@ -80,39 +80,37 @@ class TestScenarios(TestTurnScenarios):
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition
 
-# bot_run47, 01:13
-    def test_bot_run_scenario1(self):
+    # bot_run47, 05:35
+    def test_bot_run_scenario2(self):
         """
-        I have nut flush draw on both boards - same one on the turn.
+        I have nut flush same one on both turns, and SPR of myself and opps is >= 4.
+        Should all at least.
+        In this case I also have two pair on straight completed turn - on one of the turns.
 
-        Someone bet and one caller - I should call for sure too, as long as SPR >= 4 on turn,
-        I have massive implied odds.
-        I actually had two pair as well with top pair, which makes it even stronger.
-
-        I would fold to 3-bet but just bet, for sure call.
+        N.B. By making it such that SPR of myself and Opp is >=4, ir guarantees that the pot is not huge.
         """
-        guy_to_right_bet_size = 2.1
-        pot_size = 2.1
-        total_pot_including_bets = 9.9
-        my_position = 4
-        num_list = [14, 11, 10, 8, 7, 4]
-        suit_list = ['H', 'H', 'D', 'D', 'C', 'H']
+        guy_to_right_bet_size = 3.6
+        pot_size = 3.6
+        total_pot_including_bets = 10.8
+        my_position = 5
+        num_list = [14, 13, 8, 5, 5, 3]
+        suit_list = ['D', 'S', 'C', 'S', 'H', 'H']
         big_blind = 0.6
 
-        turn1, turn2 = [[13,'C'], [6, 'S'], [5,'H'], [3, 'S']], [[13,'H'], [12,'C'], [4, 'D'], [2,'S']]
+        turn1, turn2 = [[14,'S'], [9, 'H'], [8,'D'], [7, 'S']], [[10,'C'], [9,'S'], [8, 'S'], [7,'D']]
         extra_information = {'checked_on_flop':True}
         no_players_to_act_ahead_of_me = 2
-        my_SPR = 7
+        my_SPR = 5
         my_SPR_before_any_betting = 18
         has_it_been_three_bet = False
-        player_plaques = {1:'orange', 2: 'blue', 3: 'blue', 4: None, 5:None, 6: None}
-        SPR_of_table = {1:20, 2: 10, 3:17, 4: 17, 5:10, 6: 12}
-        no_players_in_pot = 6
+        player_plaques = {1:'blue', 2: 'orange', 3: 'grey', 4: 'green', 5:None, 6: None}
+        SPR_of_table = {1:20, 2: 10, 3:0, 4: 17, 5:10, 6: 12}
+        no_players_in_pot = 5
         am_i_in_position_to_bettor = False
         SPR_of_table_not_including_me = {plyr: SPR_of_table[plyr] for plyr in SPR_of_table if plyr != my_position}
 
         # AMHOF is added just as a filler so things don't break downstream
-        AMHOF = FillHandOnFlop(num_list, suit_list, [[13,'C'], [6, 'S'], [5,'H'], [3, 'S']], [[13,'H'], [12,'C'], [4, 'D'], [2,'S']], my_position, extra_information)
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[14,'S'], [9, 'H'], [8,'D']], [[9,'S'], [8, 'S'], [7,'D']], my_position, extra_information)
 
 
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2, extra_information)
@@ -124,5 +122,5 @@ class TestScenarios(TestTurnScenarios):
                                                                        no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF,
                                                                        SPR_of_table_not_including_me)
         breakpoint()
-        assert action_on_turn == 'BET'
+        assert action_on_turn == 'CALL'
         assert not check_raise_hand_condition
