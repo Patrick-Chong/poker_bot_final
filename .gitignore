@@ -1,1 +1,5 @@
-*.pyc 
+*.pyc
+*.iml
+*.png
+*.xml
+
