@@ -317,6 +317,7 @@ class AnalyseFlopDecision:
                         return 'CALL', False
                     # I think fold to a three-bet? But maybe not since only way we are here is if I bet and someone raised!
                     # Call it off if SPR <= 5?
+                    # As long as it wasn't me that bet or 3-bet I would call a 3-bet? Because it means more than one person interested in pot.
                     return 'CALL', False
 
         # Semi bluff

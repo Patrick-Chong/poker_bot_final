@@ -137,3 +137,44 @@ class TestScenarios(TestFlopScenarios):
         breakpoint()
         assert action_on_river == 'CALL'
         assert not check_raise_hand_condition
+
+    # bot_run42 43:25
+    def test_bot_run_scenario3(self):
+        """
+        Just sense checking that I BET and get it in on the river if I have nut flush.
+
+        Yes it recognises nut flush and BETs.
+        """
+        guy_to_right_bet_size = 29.4
+        pot_size = 29.4
+        total_pot_including_bets = 58.8
+        my_position = 2
+        num_list = [14, 12, 11, 9, 6, 2]
+        suit_list = ['D', 'H', 'C', 'D', 'D', 'C']
+        big_blind = 0.6
+        fold_tracker = {1:False, 2: False, 3: True, 4: True, 5:True, 6: True}
+
+        flop1, flop2 = [[13, 'D'], [12, 'D'], [2, 'D']], [[11, 'S'], [7, 'S'], [7, 'C']]
+        turn1, turn2 = [[14, 'H'], [13, 'D'], [12, 'D'], [2, 'D']], [[13, 'S'], [11, 'S'], [7, 'S'], [7, 'C']]
+        river1, river2 = [[14, 'H'], [13, 'D'], [12, 'D'], [10, 'H'],  [2, 'D']], [[13, 'S'], [11, 'S'], [7, 'S'], [7, 'C'], [3, 'C']]
+        extra_information = {'opp_bet_on_turn':True}
+        no_players_to_act_ahead_of_me = 0
+        my_SPR = 0.9
+        my_SPR_before_any_betting = 1.3
+        has_it_been_three_bet = False
+        player_plaques = {1:'orange', 2: None, 3: 'grey', 4: 'grey', 5:'grey', 6: 'grey'}
+        SPR_of_table = {1:2, 2: 1.3, 3: 0, 4: 0, 5:0, 6: 0}
+        no_players_in_pot = 2
+        SPR_of_table_not_including_me = {plyr: SPR_of_table[plyr] for plyr in SPR_of_table if plyr != my_position}
+
+        hand_ratings_river1, hand_ratings_river2, hand_ratings_river1_summary, hand_ratings_river2_summary = self.set_up_fill_river_ratings(num_list, suit_list, river1, river2, my_position, extra_information)
+
+        action_on_river, check_raise_hand_condition = self.analyse_river(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                         hand_ratings_river1, hand_ratings_river2, hand_ratings_river1_summary, hand_ratings_river2_summary,
+                                                                         extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                         my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
+                                                                         no_players_in_pot, total_pot_including_bets, river1, river2, fold_tracker,
+                                                                         flop1, flop2, turn1, turn2, SPR_of_table_not_including_me)
+        breakpoint()
+        assert action_on_river == 'CALL'
+        assert not check_raise_hand_condition

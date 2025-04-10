@@ -181,22 +181,93 @@ class TestScenarios(TestFlopScenarios):
         'strong_draw': False}
 
         It's not detecting that I have nut flush.
+
+
+        Ahh reminder: I treat nut flush separately if other board is paired - i.e. it is not
+        rated as made_hand_wont_to_change.
+
+        So it gets handled in board_Paired_on_flop
         """
         guy_to_right_bet_size = 3.6
         pot_size = 3.6
-        total_pot_including_bets = 7.2
-        my_position = 6
-        num_list = [14, 11, 10, 7, 6, 3]
-        suit_list = ['S', 'S', 'C', 'S', 'C', 'S']
+        total_pot_including_bets = 9.6
+        my_position = 4
+        num_list = [14, 12, 11, 9, 6, 2]
+        suit_list = ['D', 'H', 'C', 'D', 'D', 'C']
         big_blind = 0.6
 
-        flop1, flop2 = [[10,'D'], [7,'D'], [4,'C']], [[12,'D'], [9,'S'], [2,'S']]
+        flop1, flop2 = [[13, 'D'], [12, 'D'], [2, 'D']], [[11, 'S'], [7, 'S'], [7, 'C']]
         extra_information = {}
-        no_players_to_act_ahead_of_me = 4
+        no_players_to_act_ahead_of_me = 2
+        my_SPR = 18
+        my_SPR_before_any_betting = 5
+        has_it_been_three_bet = False
+        player_plaques = {1:'blue', 2: 'blue', 3: 'orange', 4: 'green', 5:None, 6: None}
+        SPR_of_table = {1:20, 2: 20, 3: 20, 4: 31, 5:10, 6: 20}
+        no_players_in_pot = 6
+        SPR_of_table_not_including_me = {plyr: SPR_of_table[plyr] for plyr in SPR_of_table if plyr != my_position}
+        am_i_in_position_to_bettor = False
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list, flop1, flop2, my_position, extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques, SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets, SPR_of_table_not_including_me,
+                                                                       am_i_in_position_to_bettor)
+        breakpoint()
+        assert action_on_flop == 'CALL'
+        assert not check_raise_hand_condition
+
+    # bot_run47 44:00
+    def test_bot_run_scenario5(self):
+        """
+        In this hand I have nut straight with 11 10 9 on the flop, I have 12 13 14 with the nut
+        flush draw.
+        And on other flop I have second nut flush draw on a straight completed board.
+
+        I want to get it ALL in on the flop.
+
+        How to code:
+        - If I have nut straight with nut wrap on one flop with nut flush draw or ANY set.
+        (The nut straight with nu wrap is important)
+        - On other board, if I have any draw or anything decent -> BET and get it in.
+
+        As things stand now, I think the first flop would be considered monster draw?
+        Or not sure actually because I have something made made.
+
+        (R)/ N.B!!!
+        AHH I GOT IT!!!
+        CAN CODE COMBINATION OF made_hand_unlikely_to_change + monster_draw ;
+        this encapsulates perfectly what i have!
+
+
+        ADDING:
+        - If I have flush draw higher than 10 on a straight completed board -> rate weak_draw
+
+        - If monster_draw + made_hand_unlikely_to_change ;
+        if anything rated on the other board, or anything weak on other board -> BET and get it in.
+
+        N.B. code this in straight completed function, because that is where this will go,
+        since the only way to have both monster draw and made hand unlikely to change is
+        via a flopped nut straight.
+        """
+        guy_to_right_bet_size = 10
+        pot_size = 3.6
+        total_pot_including_bets = 3.6
+        my_position = 3
+        num_list = [14, 13, 13, 12, 8, 4]
+        suit_list = ['C', 'S', 'C', 'H', 'D', 'S']
+        big_blind = 0.6
+
+        flop1, flop2 = [[6, 'S'], [4, 'D'], [2, 'S']], [[11, 'D'], [10, 'C'], [9, 'C']]
+        extra_information = {}
+        no_players_to_act_ahead_of_me = 3
         my_SPR = 18
         my_SPR_before_any_betting = 18
         has_it_been_three_bet = False
-        player_plaques = {1:'blue', 2: 'blue', 3: 'blue', 4: 'blue', 5:'orange', 6: None}
+        player_plaques = {1:'blue', 2: 'blue', 3: None, 4: None, 5:None, 6: None}
         SPR_of_table = {1:20, 2: 20, 3: 20, 4: 31, 5:10, 6: 20}
         no_players_in_pot = 6
         SPR_of_table_not_including_me = {plyr: SPR_of_table[plyr] for plyr in SPR_of_table if plyr != my_position}
