@@ -951,7 +951,6 @@ class FillMyHandOnTurn:
                 if suit_counter_turn2[suit] >= 3:
                     nut_flush_suit_turn2 = suit
             # Look for the nut flush nums - check on other board, as it could be there
-            # breakpoint()
             potential_nut_flush_nums_turn2 = 14
             for _ in range(14):
                 if [potential_nut_flush_nums_turn2, nut_flush_suit_turn2] not in self.turn1 and \
@@ -960,12 +959,13 @@ class FillMyHandOnTurn:
                     break
                 else:
                     potential_nut_flush_nums_turn2 -= 1
+
             # look for second nut flush nums
             if potential_nut_flush_nums_turn2:
                 potential_second_nut_flush_nums_turn2 = potential_nut_flush_nums_turn2 - 1
                 for _ in range(14):
-                    if [potential_second_nut_flush_nums_turn2, nut_flush_suit_turn1] not in self.turn1 and \
-                       [potential_second_nut_flush_nums_turn2, nut_flush_suit_turn1] not in self.turn2:
+                    if [potential_second_nut_flush_nums_turn2, nut_flush_suit_turn2] not in self.turn1 and \
+                       [potential_second_nut_flush_nums_turn2, nut_flush_suit_turn2] not in self.turn2:
                         second_nut_flush_nums_turn2 = potential_second_nut_flush_nums_turn2
                         break
                     else:
@@ -1831,6 +1831,11 @@ class FillMyHandOnTurn:
             # See bot_run25_scenario2_on_turn
             turned_top_set_turn1 = True if self.turn1_nums[0] in self.num_list and self.num_list.count(
                 self.turn1_nums[1]) >= 2 else turned_top_set_turn1
+
+            # Very similar to above but rather than top card blocker in my hand, it is on other board!
+            # bot_run47_scenario3
+            turned_top_set_turn1 = True if self.turn1_nums[0] in self.turn2_nums and self.num_list.count(
+                self.turn1_nums[1]) >= 2 else turned_top_set_turn1
             for num in self.turn1_nums:
                 if self.num_list.count(num) >= 2:
                     turned_some_set_turn1 = True
@@ -1840,6 +1845,11 @@ class FillMyHandOnTurn:
             # If I have second set with top set blocker, then let's rate it top_set.
             # See bot_run25_scenario2_on_turn
             turned_top_set_turn2 = True if self.turn2_nums[0] in self.num_list and self.num_list.count(
+                self.turn2_nums[1]) >= 2 else turned_top_set_turn2
+
+            # Very similar to above but rather than top card blocker in my hand, it is on other board!
+            # bot_run47_scenario3
+            turned_top_set_turn2 = True if self.turn2_nums[0] in self.turn1_nums and self.num_list.count(
                 self.turn2_nums[1]) >= 2 else turned_top_set_turn2
             for num in self.turn2_nums:
                 if self.num_list.count(num) >= 2:
@@ -1853,7 +1863,7 @@ class FillMyHandOnTurn:
         turned_some_set_no_made_straight_or_flush_turn1 = False
         turned_top_set_no_made_straight_or_flush_turn2 = False
         turned_some_set_no_made_straight_or_flush_turn2 = False
-
+        # breakpoint()
         if self.turned_top_set_turn1 and not self.did_flush_completed_on_turn1 and not self.did_straight_complete_on_turn1:
             turned_top_set_no_made_straight_or_flush_turn1 = True
         if self.turned_top_set_turn2 and not self.did_flush_completed_on_turn2 and not self.did_straight_complete_on_turn2:

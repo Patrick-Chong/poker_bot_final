@@ -335,7 +335,7 @@ def check_real_bet(player_plaques, pot_size, total_pot_including_bets):
        It will account for the fact that if others called behind the bet.
     """
     number_of_bettors_and_callers = sum(player_plaques[pos] in ('green', 'pink', 'orange') for pos in player_plaques)
-    number_of_bettors_and_callers = number_of_bettors_and_callers - 1 if number_of_bettors_and_callers >= 2 else number_of_bettors_and_callers
+    number_of_bettors_and_callers = number_of_bettors_and_callers - 1 if number_of_bettors_and_callers > 2 else number_of_bettors_and_callers
 
     # Check if anyone bet, and if so if it is a real BET
     total_bet_amount = total_pot_including_bets - pot_size

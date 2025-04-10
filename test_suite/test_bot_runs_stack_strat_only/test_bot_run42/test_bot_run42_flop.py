@@ -208,7 +208,22 @@ class TestScenarios(TestFlopScenarios):
     # bot_run42 13:33
     def test_bot_run_scenario5(self):
         """
-        COME BACK TO ADD, NOT CRUCIAL BUT NICE TO HAVE
+
+        Adding:
+        - Backdoor nut flush draw; on flop2.
+        - Backdoor wrap draw; on flop1. (TO DO, not so sure about this one, but I think it is worth adding)
+        - Can add to special case; where if I have backdoor nut flush draw/backdoor second nut flush draw
+        and nut wrap on one flop and something drawing to the nuts on the second (wrap or straight draw OR
+        backdoor wrap draw), then call a BET- fold to 3-bet.
+
+        Let's start it off in position, OOP fold it. It is still a draw at the end of the day,
+        and while the backdoors are nice, there is still a flush draw on both boards that you don't have!!!
+        So play tighter.
+        Then again, you could check-raise if you are OOP. Often happens where I hit nuts and check raise and get stacks in on the turn.
+
+        I think another requirement is that BOTH my_SPR_Before_betting and OPP, should be >= 10
+        10 (or rather 13 but leave some room) because I want to be able to BET full or almost full
+        pot on turn and river if I hit!
         """
         guy_to_right_bet_size = 6
         pot_size = 6
@@ -220,7 +235,7 @@ class TestScenarios(TestFlopScenarios):
 
         flop1, flop2 = [[9,'S'], [5,'S'], [3,'H']], [[12,'H'], [10,'H'], [3,'D']]
         extra_information = {}
-        no_players_to_act_ahead_of_me = 6
+        no_players_to_act_ahead_of_me = 0
         my_SPR = 7
         my_SPR_before_any_betting = 14
         has_it_been_three_bet = False

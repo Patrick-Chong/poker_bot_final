@@ -317,6 +317,7 @@ class AnalyseFlopDecision:
                         return 'CALL', False
                     # I think fold to a three-bet? But maybe not since only way we are here is if I bet and someone raised!
                     # Call it off if SPR <= 5?
+                    # As long as it wasn't me that bet or 3-bet I would call a 3-bet? Because it means more than one person interested in pot.
                     return 'CALL', False
 
         # Semi bluff
@@ -631,10 +632,17 @@ class AnalyseFlopDecision:
             elif guy_to_right_bet_size and not has_it_been_three_bet:
                 return True, 'CALL', False
 
-        # bot_run46_scenario2 nut straight one flop, other board straight completed I don't have it but
+        # bot_run46_scenario3 nut straight one flop, other board straight completed I don't have it but
         # I have straight draw. See the whole scenario I would have scooped!
         # (because of backdoor hearts)
-
+        # breakpoint()
+        if (AMHOF.flopped_nut_straight_flop1 and AMHOF.open_or_closed_straight_flop1 == 'C' and AMHOF.is_flop1_rainbow and
+            AMHOF.flopped_non_nutted_straight_draw_on_straight_completed_flop2 and (AMHOF.flopped_any_flush_draw_flop2 or AMHOF.flopped_backdoor_some_flush_draw_flop2)) or \
+           (AMHOF.flopped_nut_straight_flop2 and AMHOF.open_or_closed_straight_flop2 == 'C' and AMHOF.is_flop2_rainbow and
+            AMHOF.flopped_non_nutted_straight_draw_on_straight_completed_flop1 and (AMHOF.flopped_any_flush_draw_flop1 or AMHOF.flopped_backdoor_some_flush_draw_flop1)):
+            if guy_to_right_bet_size:
+                if not has_it_been_three_bet:
+                    return True, 'CALL', False
 
         # There are draw combis that will be covered if I don't hit anything above
         # Or SPR combis where if I have nut straight it gets it in
@@ -927,6 +935,27 @@ class AnalyseFlopDecision:
                             # Not sure about this one if I am OOP
                             return 'CALL', False
 
+        # bot_run47_scenario1, monster draw one flop, other flop open-ended straight with two over pairs on non-rainbow flop I don't have flush draw
+        if (hand_ratings_flop1_summary.get(
+                'monster_draw') and AMHOF.flopped_nut_straight_draw_flop2 and AMHOF.flopped_two_overpairs_on_flop2) or \
+                (hand_ratings_flop2_summary.get(
+                    'monster_draw') and AMHOF.flopped_nut_straight_draw_flop1 and AMHOF.flopped_two_overpairs_on_flop1):
+            return 'BET', True
+
+        # bot_run47_scenario2 AKQJ10 nut wrap with second nut flush draw + something rated other flop
+        # should bet in any position if not bet, and call BET or even 3-bet, but call any resistance don't get it in
+        if (AMHOF.flopped_nut_wrap_on_any_flop1 and AMHOF.flopped_second_nut_flush_draw_flop1 and any(hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary)) or \
+                (AMHOF.flopped_nut_wrap_on_any_flop2 and AMHOF.flopped_second_nut_flush_draw_flop2 and any(hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop1_summary)):
+            if not guy_to_right_bet_size:
+                return 'BET', False
+            else:
+                # Consider folding to 3-bet? Someone with nut flush draw on first flop is crushing you
+                if has_it_been_three_bet:
+                    if my_SPR_before_any_betting >= 10 and higest_SPR_of_other_players_in_pot >= 10:
+                        return 'CALL', False
+                else:
+                    return 'CALL', False
+
         # monster_draw + low_SPR
         # dec_X10_scenario1.5 scenario1_5_nut_wrap_rainbow_board_top_two_pairs_ob
         # bot_run7 scenario3_nut_flush_draw_some_wrap_noth_completed_ob
@@ -954,7 +983,7 @@ class AnalyseFlopDecision:
                                                                  hand_ratings_flop1_summary.get('strong_draw'),
                                                                  ])) or\
            (hand_ratings_flop1_summary.get('made_hand_but_pot_dominated') and any([hand_ratings_flop2_summary.get('made_hand_but_pot_dominated'),
-                                                                                   hand_ratings_flop2_summary.get('strong_draw')])) or\
+                                                                                   hand_ratings_flop2_summary.get('strong_draw')])) or \
            (hand_ratings_flop2_summary.get('made_hand_but_pot_dominated') and any([hand_ratings_flop1_summary.get('made_hand_but_pot_dominated'),
                                                                                    hand_ratings_flop1_summary.get('strong_draw')])):
             # FOLDING TO ANY 3-BETS, my hadn is NOT nutted.
@@ -977,6 +1006,13 @@ class AnalyseFlopDecision:
                     if hand_ratings_flop2_summary.get('monster_draw') or hand_ratings_flop1_summary.get('monster_draw'):
                         return 'CALL', False
 
+        # monster + anything weak other flop, I am in position and it has just been bet; fold to a 3-bet
+        # bot_run47_scenario3
+        if (hand_ratings_flop2_summary.get('monster_draw') and flopped_something_weak_flop1) or \
+                (hand_ratings_flop1_summary.get('monster_draw') and flopped_something_weak_flop2):
+            if guy_to_right_bet_size and not has_it_been_three_bet:
+                return 'CALL', False
+
         # Below are specific cases I encountered when running bot or played myself that
         # aren't covered in above categorization.
 
@@ -997,6 +1033,7 @@ class AnalyseFlopDecision:
 
         # SPECIAL CASE - same nut flush draw on both boards;
         # bot_run7 scenario1_nut_flush_both_boards_nut_wrap_one_and_top_pair_ob
+        # TODO: Check either SPR very low or high enough? >= 4 should be for both myself and opp
         if AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_nut_flush_draw_flop2 and \
                 AMHOF.nut_flush_draw_suit_on_flop1 == AMHOF.nut_flush_draw_suit_on_flop2:
             if not guy_to_right_bet_size:
@@ -1046,6 +1083,12 @@ class AnalyseFlopDecision:
                         # semi-bluffing, get ready to fold to any raises.
                         return 'BET', False
 
+        # bot_run46 scenario4
+        if (AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_backdoor_wrap_on_flop1 and any(hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary)) or \
+                (AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.flopped_backdoor_wrap_on_flop2 and any(hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop1_summary)):
+            if guy_to_right_bet_size and not has_it_been_three_bet:
+                return 'CALL', False
+
         # SEMI-BLUFF
         # if I have monster draw one board and other board flush completed, checked to me in IP -> BET
         # One thing, I wouldn't want to do this if SPR was too low! (I think)
@@ -1081,9 +1124,9 @@ class AnalyseFlopDecision:
 
         # bot_run41_scenario4 AK top two pair with nut flush draw, I am OOP, but highest SPR <= 5
         if my_SPR_before_any_betting <= 5 or higest_SPR_of_other_players_in_pot <= 5:
-            if (AMHOF.flopped_nut_flush_draw_flop1 and (AMHOF.flopped_top_two_pair_AK_flop1 or AMHOF.flopped_top_two_pair_AQ_flop1) and \
+            if (AMHOF.flopped_nut_flush_draw_flop1 and (AMHOF.flopped_top_two_pair_AK_flop1 or AMHOF.flopped_top_two_pair_AQ_flop1) and
                     AMHOF.nothing_completed_flop2) or \
-                (AMHOF.flopped_nut_flush_draw_flop2 and (AMHOF.flopped_top_two_pair_AK_flop2 or AMHOF.flopped_top_two_pair_AQ_flop2) and \
+                (AMHOF.flopped_nut_flush_draw_flop2 and (AMHOF.flopped_top_two_pair_AK_flop2 or AMHOF.flopped_top_two_pair_AQ_flop2) and
                  AMHOF.nothing_completed_flop1):
                 # FOLD to three-bet.
                 if not guy_to_right_bet_size:
@@ -1105,6 +1148,29 @@ class AnalyseFlopDecision:
                     # I have 44% equity on both flops if I assume that my aces are good if I hit a set.
                     # SO even if 3-bet I would call.
                     return 'CALL', False
+        # breakpoint()
+        # bot_run42_scenario5 nut wrap draw with backdoor nut flush draw one flop, other flop anything
+        if (AMHOF.flopped_nut_wrap_on_any_flop1 and AMHOF.flopped_backdoor_nut_flush_draw_flop1 and any([hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary])) or \
+                (AMHOF.flopped_nut_wrap_on_any_flop2 and AMHOF.flopped_backdoor_nut_flush_draw_flop2 and any([hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop1_summary])):
+            if guy_to_right_bet_size and not has_it_been_three_bet:
+                if my_SPR_before_any_betting >= 10 and higest_SPR_of_other_players_in_pot >= 10:
+                    return 'CALL', False
+
+        # bot_run46 nut wrap any flop one flop, top two pair (or set) with nut_straight draw and flush draw
+        if (AMHOF.flopped_nut_wrap_on_any_flop1 and (AMHOF.flopped_top_two_pair_on_flop2 or AMHOF.flopped_what_set_flop2) and AMHOF.flopped_nut_straight_draw_flop2 and AMHOF.flopped_any_flush_draw_flop2) or \
+                (AMHOF.flopped_nut_wrap_on_any_flop2 and (AMHOF.flopped_top_two_pair_on_flop1 or AMHOF.flopped_what_set_flop1) and AMHOF.flopped_nut_straight_draw_flop1 and AMHOF.flopped_any_flush_draw_flop1):
+            if guy_to_right_bet_size and not has_it_been_three_bet:
+                return 'CALL', False
+            if not guy_to_right_bet_size:
+                return 'BET', False
+
+        # bot_run46 scenario5
+        if (AMHOF.flopped_nut_straight_flop1 and AMHOF.open_or_closed_straight_flop1=='C' and AMHOF.flopped_nut_flush_draw_above_ten_flop1 and any([hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary])) or \
+                (AMHOF.flopped_nut_straight_flop2 and AMHOF.open_or_closed_straight_flop2 == 'C' and AMHOF.flopped_nut_flush_draw_above_ten_flop2 and any([hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop1_summary])):
+            if not guy_to_right_bet_size:
+                return 'BET', False
+            else:
+                return 'CALL', False
 
         # breakpoint()
         # check folding, hand not strong enough
