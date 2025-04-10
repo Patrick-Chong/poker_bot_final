@@ -2898,6 +2898,15 @@ class FillHandOnFlop(FlopHelper):
         This edge case if is there are 3 cards in [14, 13, 12, 11, 10] on the flop.
         And I have One of the missing cards, and one of the cards already on the flop; this is a nutted inside straight draw.
 
+        IMPORTANT:
+        - Nullify if straight is completed for now.
+        See bot_run47_scenario6 - it gets quite complicated if straight is completed.
+        Because it can be drawing to non-nut straight on a straight completed flop, and mark
+        inside_straight draw as True, and this may seem like no harm, but I use inside straight
+        draw to rate monster_draw if it is paired with nut flush draw, so IT NEEDS TO BE DRAWING TO THE NUTS.
+
+        I am aware that this rules out cases where I could be drawing to the nuts with the inside straight draw,
+        but too many issues where it is not drawing to the nuts but marking it as True.
         """
         if 14 in self.num_list:
             self.num_list.append(1)
@@ -2979,9 +2988,9 @@ class FillHandOnFlop(FlopHelper):
                     flop2_inside_straight_draw = True
 
         # Nullification board paired or flush complete
-        if self.is_board_paired_on_flop1 or self.is_flush_completed_on_flop1:
+        if self.is_board_paired_on_flop1 or self.is_flush_completed_on_flop1 or self.is_straight_completed_on_flop1:
             flop1_inside_straight_draw = False
-        if self.is_board_paired_on_flop2 or self.is_flush_completed_on_flop2:
+        if self.is_board_paired_on_flop2 or self.is_flush_completed_on_flop2 or self.is_straight_completed_on_flop2:
             flop2_inside_straight_draw = False
 
         if 1 in self.num_list:

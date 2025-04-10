@@ -644,6 +644,13 @@ class AnalyseFlopDecision:
                 if not has_it_been_three_bet:
                     return True, 'CALL', False
 
+        # bot_run47_scenario5, I have nut straight with nut wrap with nut flush draw one flop and anything rated or weak on other flop
+        if hand_ratings_flop1_summary.get('monster_draw') and hand_ratings_flop1_summary.get('made_hand_unlikely_to_change') and \
+            (any(hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary) or flopped_something_weak_flop2) or \
+           hand_ratings_flop2_summary.get('monster_draw') and hand_ratings_flop2_summary.get('made_hand_unlikely_to_change') and \
+            (any(hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop1_summary) or flopped_something_weak_flop1):
+            return True, 'BET', False
+
         # There are draw combis that will be covered if I don't hit anything above
         # Or SPR combis where if I have nut straight it gets it in
         # Hence why I am returning the first argument in this function.
@@ -1171,6 +1178,11 @@ class AnalyseFlopDecision:
                 return 'BET', False
             else:
                 return 'CALL', False
+
+        # bot_run47_scenario6 flopped some straight with nut flush draw, I have two blockers to nut straight and one on the other flop
+        # On other flop I have top set on straight completed board.
+        # on other flop could also add
+        if AMHOF.flopped_any_straight_draw_flop1 and AMHOF.open_or_closed_straight_flop1=='C' and
 
         # breakpoint()
         # check folding, hand not strong enough

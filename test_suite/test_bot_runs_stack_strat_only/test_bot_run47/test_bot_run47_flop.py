@@ -266,7 +266,7 @@ class TestScenarios(TestFlopScenarios):
         no_players_to_act_ahead_of_me = 3
         my_SPR = 18
         my_SPR_before_any_betting = 18
-        has_it_been_three_bet = False
+        has_it_been_three_bet = True
         player_plaques = {1:'blue', 2: 'blue', 3: None, 4: None, 5:None, 6: None}
         SPR_of_table = {1:20, 2: 20, 3: 20, 4: 31, 5:10, 6: 20}
         no_players_in_pot = 6
@@ -282,5 +282,70 @@ class TestScenarios(TestFlopScenarios):
                                                                        no_players_in_pot, total_pot_including_bets, SPR_of_table_not_including_me,
                                                                        am_i_in_position_to_bettor)
         breakpoint()
-        assert action_on_flop == 'CALL'
+        assert action_on_flop == 'BET'
+        assert not check_raise_hand_condition
+
+    # bot_run47 45:25
+    def test_bot_run_scenario6(self):
+        """
+        Interesting one;
+
+        - One flop I have some straight with nut flush draw.
+        Importantly on this straight I have two of the nut straight blockers and other one is
+        on the other flop.
+        - Other flop I have top set on a straight completed flop.
+
+        Way to code it:
+        - I can code it such that if there is a CLOSED made straight, then check that i have two of the
+        nut straight cards in my hand from the first item in two_card_straight_completing combis.
+        Then the rest should be easy to code according to the above.
+
+        WHY THIS HAND IS VERY STRONG;
+        - Because I am drawing to the nuts on both flops.
+        I have something made on both flops!!! That could likely be good!
+
+        ADDING:
+        - Note that 5 4 3, if I have 3 7 and it considers this an inside striaght draw
+        but it is not, it's dominated. So change it and remove this combi!
+        I already rate this somewhere else non_nutted_straight_draw_on_straight_ccompleted
+
+        At the moment it rates flop1 as monster, but it is not monster...
+        Monster should draw to the NUTS two ways.
+
+        I have simply nullified it if straight is completed;
+        I am aware this rules out some combis where it is drawing to the nuts, but
+        too often it will mark it wrongly if straight is completed.
+
+        - Adding the above scenario as a special case to get it in!!!
+        """
+        guy_to_right_bet_size = 3.6
+        pot_size = 3.6
+        total_pot_including_bets = 7.2
+        my_position = 2
+        num_list = [14, 14, 7, 7, 3, 2]
+        suit_list = ['S', 'H', 'S', 'H', 'D', 'D']
+        big_blind = 0.6
+
+        flop1, flop2 = [[5, 'H'], [4, 'H'], [3, 'C']], [[7, 'C'], [6, 'D'], [4, 'S']]
+        extra_information = {}
+        no_players_to_act_ahead_of_me = 4
+        my_SPR = 18
+        my_SPR_before_any_betting = 9
+        has_it_been_three_bet = False
+        player_plaques = {1:'orange', 2: None, 3: None, 4: None, 5:None, 6: None}
+        SPR_of_table = {1:20, 2: 20, 3: 20, 4: 31, 5:10, 6: 20}
+        no_players_in_pot = 6
+        SPR_of_table_not_including_me = {plyr: SPR_of_table[plyr] for plyr in SPR_of_table if plyr != my_position}
+        am_i_in_position_to_bettor = False
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list, flop1, flop2, my_position, extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques, SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets, SPR_of_table_not_including_me,
+                                                                       am_i_in_position_to_bettor)
+        breakpoint()
+        assert action_on_flop == 'BET'
         assert not check_raise_hand_condition
