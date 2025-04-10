@@ -57,7 +57,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                                 higest_SPR_of_other_players_in_pot, my_SPR_before_any_betting):
         # if we are in here, I have overhouse on at least one of the rivers
         if higest_SPR_of_other_players_in_pot <= 1 or my_SPR_before_any_betting <= 1:
-            return 'BET', False
+            return True, 'BET', False
 
         if AMHOR.did_i_river_quads_or_house_on_river1 == 'overhouse':
             if any(hand_ratings_river2_summary.get(rating) for rating in hand_ratings_river2_summary):
