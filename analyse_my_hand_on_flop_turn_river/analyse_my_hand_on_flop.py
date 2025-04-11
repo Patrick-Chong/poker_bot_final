@@ -1182,7 +1182,17 @@ class AnalyseFlopDecision:
         # bot_run47_scenario6 flopped some straight with nut flush draw, I have two blockers to nut straight and one on the other flop
         # On other flop I have top set on straight completed board.
         # on other flop could also add
-        if AMHOF.flopped_any_straight_draw_flop1 and AMHOF.open_or_closed_straight_flop1=='C' and
+        if (AMHOF.flopped_set_flop1_completing_closed_straight_flop2 and AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.flopped_some_straight_flop2) or \
+                (AMHOF.flopped_set_flop2_completing_closed_straight_flop1 and AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_some_straight_flop1):
+            return 'BET', True
+
+        # Inspo from bot_run47 scenario 6; if I have top set one flop and nut flush draw other flop and straight completed
+        # on both flops, I should call a BET, but FOLD to 3-bet.
+        # In fact can generalise to any flop; not just ones where straight completed.
+        if (AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_what_set_flop2 =='top') or \
+                (AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.flopped_what_set_flop1 == 'top'):
+            if guy_to_right_bet_size and not has_it_been_three_bet:
+                return 'CALL', False
 
         # breakpoint()
         # check folding, hand not strong enough

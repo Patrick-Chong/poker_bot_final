@@ -317,6 +317,14 @@ class TestScenarios(TestFlopScenarios):
         too often it will mark it wrongly if straight is completed.
 
         - Adding the above scenario as a special case to get it in!!!
+
+
+        SEPARATELY:If I have nut flush draw one flop and top set other flop and both flops board completed.
+        if it's been BET but not 3-bet, I should defo call!
+        Heads up my odds aren't super great, but if more than one person in pot then odds are VERY good.
+        Value in seeing turn is there, but NOT getting it in.
+
+        Believe at the moment it will fold to a bet because it will be rated weak_draw for both flops.
         """
         guy_to_right_bet_size = 3.6
         pot_size = 3.6
@@ -348,4 +356,100 @@ class TestScenarios(TestFlopScenarios):
                                                                        am_i_in_position_to_bettor)
         breakpoint()
         assert action_on_flop == 'BET'
-        assert not check_raise_hand_condition
+        assert check_raise_hand_condition
+
+
+    # bot_run47 48:00
+    def test_bot_run_scenario7(self):
+        """
+        I have nut wrap on both flops, one flop is rainbow other is not. I am IN POSITION, which is crucial.
+        Checked to me, I should defo BET.
+
+        Right it actually does BET two wrap draws one on rainbow other non-rainbow.
+
+        THe issue is that it wasn't detecting it as nut wrap on flop1, because I added a check that
+        said if the distance between first two cards is >=5 only then does it qualify as a nut wrap draw.
+        But I changed it so that if distance is >= 4 then only it is. Like in this case.
+        """
+        guy_to_right_bet_size = 0
+        pot_size = 3.6
+        total_pot_including_bets = 3.6
+        my_position = 5
+        num_list = [14, 13, 8, 7, 5, 3]
+        suit_list = ['H', 'C', 'H', 'D', 'C', 'C']
+        big_blind = 0.6
+
+        flop1, flop2 = [[10, 'S'], [6, 'D'], [4, 'C']], [[13, 'D'], [6, 'H'], [4, 'D']]
+        extra_information = {}
+        no_players_to_act_ahead_of_me = 1
+        my_SPR = 18
+        my_SPR_before_any_betting = 18
+        has_it_been_three_bet = False
+        player_plaques = {1:'blue', 2: 'blue', 3: 'blue', 4: 'blue', 5:None, 6: None}
+        SPR_of_table = {1:20, 2: 20, 3: 20, 4: 31, 5:10, 6: 20}
+        no_players_in_pot = 6
+        SPR_of_table_not_including_me = {plyr: SPR_of_table[plyr] for plyr in SPR_of_table if plyr != my_position}
+        am_i_in_position_to_bettor = False
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list, flop1, flop2, my_position, extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques, SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets, SPR_of_table_not_including_me,
+                                                                       am_i_in_position_to_bettor)
+        breakpoint()
+        assert action_on_flop == 'BET'
+        assert check_raise_hand_condition
+
+
+    # bot_run47 53:23
+    def test_bot_run_scenario8(self):
+        """
+        I have nut straight on closed board and second nut fush draw one board.
+
+        Other board I have two pair on dry-ish flop, where only connection is straight draw two-gapper.
+
+        ADDING:
+        - If top two pair where top card is on the other board as well -> made_hand_but_pot_dominated rate it.
+
+        Note in this case at the end of the hand it is this that won me the other half of the board!
+
+        REMINDER:
+        - You want to avoid any situation where you are dominated if you are getting money in.
+        One hand that dominated you is nut flush draw on the board I have straight on and if someone has set on other board.
+
+        So better to CALL rather than raise and get it in.
+        """
+        guy_to_right_bet_size = 10
+        pot_size = 2.4
+        total_pot_including_bets = 2.4
+        my_position = 1
+        num_list = [13, 12, 11, 9, 8, 5]
+        suit_list = ['H', 'D', 'D', 'C', 'H', 'D']
+        big_blind = 0.6
+
+        flop1, flop2 = [[11, 'H'], [10, 'H'], [9, 'S']], [[11, 'C'], [5, 'H'], [2, 'S']]
+        extra_information = {}
+        no_players_to_act_ahead_of_me = 3
+        my_SPR = 20
+        my_SPR_before_any_betting = 20
+        has_it_been_three_bet = False
+        player_plaques = {1:None, 2: 'grey', 3: 'grey', 4: None, 5:None, 6: None}
+        SPR_of_table = {1:20, 2: 0, 3: 0, 4: 31, 5:10, 6: 20}
+        no_players_in_pot = 4
+        SPR_of_table_not_including_me = {plyr: SPR_of_table[plyr] for plyr in SPR_of_table if plyr != my_position}
+        am_i_in_position_to_bettor = False
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list, flop1, flop2, my_position, extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques, SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets, SPR_of_table_not_including_me,
+                                                                       am_i_in_position_to_bettor)
+        breakpoint()
+        assert action_on_flop == 'BET'
+        assert check_raise_hand_condition

@@ -293,3 +293,173 @@ class TestScenarios(TestTurnScenarios):
         breakpoint()
         assert action_on_turn == 'CALL'
         assert not check_raise_hand_condition
+
+    # bot_run47, 46:09
+    def test_bot_run_scenario6(self):
+        """
+        Follow on scenrio from the flop, where I was aggressor.
+
+        Hard one to code as a lot going on, so I'll just code the scenario exactly as it is,
+        hard to generalise is what I mean.
+
+        On turn1, on flop1 I had nut flush draw some straight on turn.
+        On turn2, on flop2 I had top set on straight made board.
+
+        Left unchanged, it was check folding, which is not good, especially given SPR!
+
+        ADDING:
+        - I would call ANY BET.
+        - If SPR <= 1 between me and opp and I was aggressor on turn, I would GET IT IN!
+
+        If I have top set on one turn, and other turn some straight with nut flush draw.
+        And I was aggressor on flop, crucially.
+        """
+        guy_to_right_bet_size = 0
+        pot_size = 46.8
+        total_pot_including_bets = 87.09
+        my_position = 2
+        num_list = [14, 14, 7, 7, 3, 2]
+        suit_list = ['S', 'H', 'S', 'H', 'D', 'D']
+        big_blind = 0.6
+
+        turn1, turn2 = [[12, 'C'], [5, 'H'], [4, 'H'], [3, 'C']], [[14, 'D'], [7, 'C'], [6, 'D'], [4, 'S']]
+        extra_information = {'i_bet_on_flop':True}
+        no_players_to_act_ahead_of_me = 3
+        my_SPR = 0.5
+        my_SPR_before_any_betting = 0.9
+        has_it_been_three_bet = False
+        player_plaques = {1:'blue', 2: None, 3: 'grey', 4: 'grey', 5:None, 6: 'grey'}
+        SPR_of_table = {1:1.01, 2: 0.9, 3:0, 4: 0, 5:0.2, 6: 0}
+        no_players_in_pot = 3
+        am_i_in_position_to_bettor = False
+        SPR_of_table_not_including_me = {plyr: SPR_of_table[plyr] for plyr in SPR_of_table if plyr != my_position}
+
+        # AMHOF is added just as a filler so things don't break downstream
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[5, 'H'], [4, 'H'], [3, 'C']], [[7, 'C'], [6, 'D'], [4, 'S']], my_position, extra_information)
+
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2, extra_information)
+
+        action_on_turn, check_raise_hand_condition = self.analyse_turn(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF,
+                                                                       SPR_of_table_not_including_me)
+        breakpoint()
+        assert action_on_turn == 'BET'
+        assert not check_raise_hand_condition
+
+
+    # bot_run47, 49:03
+    def test_bot_run_scenario7(self):
+        """
+        Follow on scenrio from the flop.
+
+        I hit the nut straight on one board, but it is an open straight.
+
+        Other board I have nut flush drawm nothing is completed, but I also have a wrap.
+        N.B. second turn is K Q 6 4; and I have 8 7 5; it is definitely a nut wrap draw.
+
+        But I think in my calculation it is not because there is a 14, 11, 10 that makes the nut wrap.
+        But I WILL ADD THAT IF THE SECOND AND THIRD CARDS are far enough, then the other wrap is also nut wrap!
+
+        I think that's why it isn't raising in this scenairo, when I expect it to.
+
+        Ohh bot alreay calculates other nut wrap!!! Nice
+
+        ADDING:
+        - Actually it detects nut wrap and nut flush draw, I just didn't rate this!
+        Yepp after adding the above to stronger_draw, it gets it in as expected!
+        """
+        guy_to_right_bet_size = 0
+        pot_size = 3.6
+        total_pot_including_bets = 3.6
+        my_position = 5
+        num_list = [14, 13, 8, 7, 5, 3]
+        suit_list = ['H', 'C', 'H', 'D', 'C', 'C']
+        big_blind = 0.6
+
+        turn1, turn2 = [[10, 'S'],[9, 'H'], [6, 'D'], [4, 'C']], [[13, 'D'], [12, 'H'], [6, 'H'], [4, 'D']]
+        extra_information = {'checked_on_flop':True}
+        no_players_to_act_ahead_of_me = 4
+        my_SPR = 18
+        my_SPR_before_any_betting = 18
+        has_it_been_three_bet = False
+        player_plaques = {1:'blue', 2: 'blue', 3: 'grey', 4: 'orange', 5:None, 6: None}
+        SPR_of_table = {1:20, 2: 20, 3:20, 4: 0, 5:20, 6: 20}
+        no_players_in_pot = 6
+        am_i_in_position_to_bettor = False
+        SPR_of_table_not_including_me = {plyr: SPR_of_table[plyr] for plyr in SPR_of_table if plyr != my_position}
+
+        # AMHOF is added just as a filler so things don't break downstream
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[10, 'S'], [6, 'D'], [4, 'C']], [[13, 'D'], [6, 'H'], [4, 'D']], my_position, extra_information)
+
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2, extra_information)
+
+        action_on_turn, check_raise_hand_condition = self.analyse_turn(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF,
+                                                                       SPR_of_table_not_including_me)
+        breakpoint()
+        assert action_on_turn == 'BET'
+        assert not check_raise_hand_condition
+
+    # bot_run47, 1:00:56
+    def test_bot_run_scenario8(self):
+        """
+        Here I had nut straight closed flop1 with some flush re-draw (J flush draw).
+        And open ended straight draw on flop2.
+        I bet and two callers.
+
+        On turn1 the flush came in.
+        And on turn2 I hit nut straight closed.
+
+        I BET and everyone folded - but need to make sure that th ebot is betting too.
+
+        It is calling at the moment, but adding BET.
+
+        Way to code it is if I am bettor on the flop, and on the turn.
+        If I have 10 higher or higher flush made and made straight closed on other board -> BET.
+        (Unsure if I should add if I am in position, because someone could have nut flush).
+        I think BETTING is fine, and call off a 3-bet? - since I have nut straight on other turn,
+        and could be beating a similar straight without the flush draw on other turn!
+        """
+        guy_to_right_bet_size = 0
+        pot_size = 14.4
+        total_pot_including_bets = 14.4
+        my_position = 4
+        num_list = [11, 8, 8, 5, 4, 3]
+        suit_list = ['D', 'S', 'D', 'S', 'D', 'C']
+        big_blind = 0.6
+
+        turn1, turn2 = [[14, 'D'],[9, 'D'],  [5, 'D'], [2, 'H']], [[13, 'C'],[6, 'H'],  [3, 'S'], [2, 'D']]
+        extra_information = {'i_bet_on_flop':True}
+        no_players_to_act_ahead_of_me = 1
+        my_SPR = 3.5
+        my_SPR_before_any_betting = 3.5
+        has_it_been_three_bet = False
+        player_plaques = {1:'grey', 2: 'grey', 3: 'blue', 4: 'grey', 5:None, 6: 'grey'}
+        SPR_of_table = {1:0, 2: 0, 3:20, 4: 0, 5:20, 6: 0}
+        no_players_in_pot = 3
+        am_i_in_position_to_bettor = False
+        SPR_of_table_not_including_me = {plyr: SPR_of_table[plyr] for plyr in SPR_of_table if plyr != my_position}
+
+        # AMHOF is added just as a filler so things don't break downstream
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[14, 'D'], [5, 'D'], [2, 'H']], [[13, 'C'], [3, 'S'], [2, 'D']], my_position, extra_information)
+
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2, extra_information)
+
+        action_on_turn, check_raise_hand_condition = self.analyse_turn(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF,
+                                                                       SPR_of_table_not_including_me)
+        breakpoint()
+        assert action_on_turn == 'BET'
+        assert not check_raise_hand_condition
