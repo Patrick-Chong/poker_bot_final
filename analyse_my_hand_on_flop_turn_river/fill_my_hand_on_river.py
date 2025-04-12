@@ -48,6 +48,12 @@ class FillMyHandOnRiver:
         self.did_flush_completed_on_river2 = self.flush_complete_on_river[3]
         self.nut_flush_nums_river2 = self.flush_complete_on_river[4]
         self.nut_flush_suit_river2 = self.flush_complete_on_river[5]
+
+        # ten high flush at least
+        self.rivered_flush_draw_above_ten = self.rivered_flush_draw_above_ten_river()
+        self.rivered_flush_draw_above_ten_turn1 = self.rivered_flush_draw_above_ten[0]
+        self.rivered_flush_draw_above_ten_turn2 = self.rivered_flush_draw_above_ten[1]
+
         # Did straight complete
         self.any_straight_completed_on_river_generator = self.any_straight_completed_on_river()
         self.did_straight_complete_on_river1 = self.any_straight_completed_on_river_generator[0]
@@ -257,6 +263,23 @@ class FillMyHandOnRiver:
 
         return (is_flush_completed_river1, nut_flush_nums_river1, nut_flush_suit_river1,
                 is_flush_completed_river2, nut_flush_nums_river2, nut_flush_suit_river2)
+
+    def rivered_flush_draw_above_ten_river(self):
+        rivered_flush_draw_above_ten_turn1 = False
+        rivered_flush_draw_above_ten_turn2 = False
+        num_of_my_flush_river1 = 0
+        num_of_my_flush_river2 = 0
+        if self.did_flush_completed_on_river1:
+            num_of_my_flush_river1 = self.num_list[self.suit_list.index(self.nut_flush_suit_river1)]
+        if self.did_flush_completed_on_river2:
+            num_of_my_flush_river2 = self.num_list[self.suit_list.index(self.nut_flush_suit_river2)]
+        if num_of_my_flush_river1 >= 10:
+            rivered_flush_draw_above_ten_turn1 = True
+        if num_of_my_flush_river2 >= 10:
+            rivered_flush_draw_above_ten_turn2 = True
+
+        return rivered_flush_draw_above_ten_turn1, rivered_flush_draw_above_ten_turn2
+
 
     def any_straight_completed_on_river(self):
         """

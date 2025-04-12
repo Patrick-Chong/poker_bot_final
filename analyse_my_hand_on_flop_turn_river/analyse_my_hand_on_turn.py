@@ -466,6 +466,17 @@ class AnalyseTurnDecision:
                         # not quite sure, call for now but see what happens in future
                         return 'CALL', False
 
+        # bot_run47 scenario10 I was aggressor on flop, flush completed (which I don't have)
+        # on other turn I have either two flush draws or one nut flush draw
+        # and say I am IP (this is crucial)
+        if extra_information.get('i_bet_on_flop'):
+            if (AMHOT.did_flush_completed_on_turn1 and (AMHOT.turned_nut_flush_draw_turn2 or AMHOT.turned_double_flush_draw_turn2)) or \
+                    (AMHOT.did_flush_completed_on_turn2 and (AMHOT.turned_nut_flush_draw_turn1 or AMHOT.turned_double_flush_draw_turn1)):
+                if no_players_to_act_ahead_of_me == 0:
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+
+
         # check/folding
         if not guy_to_right_bet_size:
             return 'CALL', False
@@ -569,6 +580,12 @@ class AnalyseTurnDecision:
             if AMHOF.low_closed_straight_on_flop1 and (AMHOT.turn1_nums[0] - AMHOT.turn1_nums[1] >= 3):
                 if not guy_to_right_bet_size:
                     return 'BET', False
+
+        # bot_run47_scenario12 I have top set nothing completed and no flush draw on this turn
+        # other turn I have top pair with other pair and nothing completed and no flush draw, and I CHECK?
+        if (AMHOT.turned_top_set_nothing_completed_turn1 and AMHOT.turn1_rainbow and (AMHOT.nothing_completed_turn2 or AMHOT.turned_two_pair_with_top_pair_turn2)) or \
+                (AMHOT.turned_top_set_nothing_completed_turn2 and AMHOT.turn2_rainbow and (AMHOT.nothing_completed_turn1 or AMHOT.turned_two_pair_with_top_pair_turn1)):
+                return 'BET', False
 
         if not guy_to_right_bet_size:
             return 'CALL', False
@@ -766,6 +783,26 @@ class AnalyseTurnDecision:
         if not guy_to_right_bet_size:
             return 'CALL', False
         return 'FOLD', False
+
+    def straight_completed_on_turn_analysis(self, no_players_to_act_ahead_of_me, extra_information,
+                                            guy_to_right_bet_size, hand_ratings_turn1_summary,
+                                            hand_ratings_turn2_summary, hit_anything_hand_ratings_turn1,
+                                            hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
+                                            my_SPR_before_any_betting, no_players_in_pot,
+                                            has_it_been_three_bet, am_i_in_position_to_bettor,
+                                            higest_SPR_of_other_players_in_pot):
+
+        # bot_run47_scenario9 SPR <= 2.5 btw myself or opp ; I was aggressor on flop
+        # One turn I have set with some flush draw (non-obv str8 completed), other turn I turned some straight nut flush draw
+        if extra_information.get('i_bet_on_flop'):
+            if (AMHOT.not_obvious_straight_completed_on_turn1 and AMHOT.turned_some_set_turn1 and AMHOT.turned_some_flush_draw_on_turn1 and
+                AMHOT.turned_some_straight_turn2 and AMHOT.turned_nut_flush_draw_turn2 or AMHOT.turned_second_nut_flush_draw_turn2) or \
+                (AMHOT.not_obvious_straight_completed_on_turn2 and AMHOT.turned_some_set_turn2 and AMHOT.turned_some_flush_draw_on_turn2 and
+                 AMHOT.turned_some_straight_turn1 and AMHOT.turned_nut_flush_draw_turn1 or AMHOT.turned_second_nut_flush_draw_turn1):
+                return True, 'BET', False
+
+        return False, 'filler', 'filler'
+
 
     def stack_strat_on_turn(self, AMHOF, AMHOT, guy_to_right_bet_size, has_it_been_three_bet, extra_information,
                             SPR_of_table_not_including_me, my_SPR_before_any_betting, no_players_to_act_ahead_of_me,
@@ -1068,6 +1105,18 @@ class AnalyseTurnDecision:
                                                       hand_ratings_turn2_summary, hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
                                                       my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet, am_i_in_position_to_bettor,
                                                       higest_SPR_of_other_players_in_pot)
+
+        # Treat straight completing on turn separately (I may not have straight)
+        if AMHOT.did_straight_complete_on_turn1 or AMHOT.did_straight_complete_on_turn2:
+            straight_cond_met, action_on_turn, check_raise = self.straight_completed_on_turn_analysis(no_players_to_act_ahead_of_me, extra_information,
+                                                            guy_to_right_bet_size, hand_ratings_turn1_summary,
+                                                            hand_ratings_turn2_summary, hit_anything_hand_ratings_turn1,
+                                                            hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
+                                                            my_SPR_before_any_betting, no_players_in_pot,
+                                                            has_it_been_three_bet, am_i_in_position_to_bettor,
+                                                            higest_SPR_of_other_players_in_pot)
+            if straight_cond_met:
+                return action_on_turn, check_raise
 
         # breakpoint()
         # Special cases

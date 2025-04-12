@@ -644,6 +644,14 @@ class AnalyseFlopDecision:
                 if not has_it_been_three_bet:
                     return True, 'CALL', False
 
+        # bot_run47_scenario9, Same as scenario below, but this time I have monsters on both flops; prefer to go for check raise
+        if hand_ratings_flop1_summary.get('monster_draw') and hand_ratings_flop1_summary.get('made_hand_unlikely_to_change') and \
+                (hand_ratings_flop2_summary.get('monster_draw') or hand_ratings_flop2_summary.get('stronger_draw')) or \
+            hand_ratings_flop2_summary.get('monster_draw') and hand_ratings_flop2_summary.get('made_hand_unlikely_to_change') and \
+                (hand_ratings_flop1_summary.get('monster_draw') or hand_ratings_flop1_summary.get('stronger_draw')):
+            return True, 'BET', True
+
+        breakpoint()
         # bot_run47_scenario5, I have nut straight with nut wrap with nut flush draw one flop and anything rated or weak on other flop
         if hand_ratings_flop1_summary.get('monster_draw') and hand_ratings_flop1_summary.get('made_hand_unlikely_to_change') and \
             (any(hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary) or flopped_something_weak_flop2) or \

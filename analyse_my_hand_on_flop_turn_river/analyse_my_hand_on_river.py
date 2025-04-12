@@ -15,11 +15,94 @@ logger = logging.getLogger('amhof')
 
 class AnalyseRiverDecision(FillMyHandOnRiver):
 
-    def __init__(self, guy_to_right_bet_size, pot_size, num_list, suit_list, river1, river2):
+    def __init__(self, guy_to_right_bet_size, pot_size, num_list, suit_list, river1, river2, AMHOF, AMHOT, AMHOR):
         FillMyHandOnRiver.__init__(self, num_list, suit_list, river1, river2)
         self.num_list = num_list
         self.suit_list = suit_list
         self.pot_size = pot_size
+
+        # Non-obvious straight completed
+        self.not_obvious_straight_completed_on_river_gen = self.not_obvious_straight_completed_on_river(AMHOF, AMHOT, AMHOR)
+        self.not_obvious_straight_completed_on_river1 = self.not_obvious_straight_completed_on_river_gen[0]
+        self.not_obvious_straight_completed_on_river2 = self.not_obvious_straight_completed_on_river_gen[1]
+
+    def not_obvious_straight_completed_on_river(self, AMHOF, AMHOT, AMHOR):
+        """
+        To decide if a non-obvious straight completed, we need to look at what straight draws there were on the turn.
+        (SCENARIO 1)
+        One example was 14 9 8 3 on turn and 2 completed straight on river. Defo non-obvious one.
+
+        (SCENARIO 2 )
+        Other was 13 11 8 6 on turn, and 7 completed straight on river. Again not obvious one.
+        This is where there were two straight draws on the turn, and the
+        NOT SURE ABOUT THIS ONE - BECAUSE IF THE STRAIGHT DRAW WAS THERE ON THE TURN, MORE LIKELY THIS IS WHAT THEY ARE GOING FOR??
+
+        Anyway, let's say two straight draws on turn, and the lower one has a one gapper, e.g. 8 6.
+        And the 7 comes in; then this is non-obvious straight completing.
+
+        (SCENARIO 3)
+        On the turn it was 13 12 6 5, and 3 hit on the river.
+        Crucially there should be two straight draws, and on the lower one, the card two below the lowest card hit on the river.
+
+        # TODO: DEFINITELY WORTH CHECKING THAT THE STRAIGHTS ON THE RIVER ARE NOTTTT THE SAME BECAUSE IT COULD BE DISASTER THEN.
+
+        Should we consider the flop too though? Nah for not just turn.
+        Or count how many straights missed?
+        """
+        not_obvious_straight_completed_on_river1 = False
+        not_obvious_straight_completed_on_river2 = False
+        # SCENARIO 1 when there is A and another low card, and two other cards that make the straight draw like 8 10
+        # and a low card hits on the river to complete the straight.
+        # river1
+        if not AMHOT.did_straight_complete_on_turn1 and not AMHOR.did_board_pair_on_river1:
+            # checking river card completed the A 5 4 3 2 straight
+            if sum(num in AMHOT.turn1_nums for num in [14, 5, 4, 3, 2]) == 2 and sum(num in AMHOR.river1_nums for num in [14, 5, 4, 3, 2]) == 3:
+                if AMHOT.turn1_nums[1] - AMHOT.turn1_nums[2] in (1, 2, 3):  # checks there was another straight draw avail on turn
+                    if AMHOR.river1_nums[2] - AMHOR.river1_nums[3] > 3:  # Guarantees that the river card did not complete another straight other than A 5 4 3 2
+                        not_obvious_straight_completed_on_river1 = True
+        # river2
+        if not AMHOT.did_straight_complete_on_turn2 and not AMHOR.did_board_pair_on_river2:
+            # checking river card completed the A 5 4 3 2 straight
+            if sum(num in AMHOT.turn2_nums for num in [14, 5, 4, 3, 2]) == 2 and sum(num in AMHOR.river2_nums for num in [14, 5, 4, 3, 2]) == 3:
+                if AMHOT.turn2_nums[1] - AMHOT.turn2_nums[2] in (1, 2, 3):  # checks there was another straight draw avail on turn
+                    if AMHOR.river2_nums[2] - AMHOR.river2_nums[3] > 3:  # Guarantees that the river card did not complete another straight other than A 5 4 3 2
+                        not_obvious_straight_completed_on_river2 = True
+
+        # SCENARIO 2 there are two straight draws on the turn, and the second one has a one gapper like 8 6
+        # and the 7 comes in on the river to complete the straight.
+        # river 1
+        if not AMHOT.did_straight_complete_on_turn1 and not AMHOR.did_board_pair_on_river1:
+            if AMHOT.turn1_nums[0] - AMHOT.turn1_nums[1] in (1, 2, 3) and AMHOT.turn1_nums[2] - AMHOT.turn1_nums[3] == 2:
+                # Check the river card did not complete two straights
+                if AMHOR.river1_nums[0] - AMHOR.river1_nums[2] > 4:
+                    # check the river card completed straight on second straight draw and is the middle card
+                    if AMHOR.river1_nums[3] == AMHOR.river1_nums[2] -1:
+                        not_obvious_straight_completed_on_river1 = True
+        # river 2
+        if not AMHOT.did_straight_complete_on_turn1 and not AMHOR.did_board_pair_on_river1:
+            if AMHOT.turn2_nums[0] - AMHOT.turn2_nums[1] in (1, 2, 3) and AMHOT.turn2_nums[2] - AMHOT.turn2_nums[3] == 2:
+                # Check the river card did not complete two straights
+                if AMHOR.river2_nums[0] - AMHOR.river2_nums[2] > 4:
+                    # check the river card completed straight on second straight draw and is the middle card
+                    if AMHOR.river2_nums[3] == AMHOR.river2_nums[2] - 1:
+                        not_obvious_straight_completed_on_river2 = True
+
+        # SCENARIO 3
+        # river 1
+        if not AMHOT.did_straight_complete_on_turn1 and not AMHOR.did_board_pair_on_river1:
+            if AMHOT.turn1_nums[0] - AMHOT.turn1_nums[1] in (1, 2, 3) and AMHOT.turn1_nums[2] - AMHOT.turn1_nums[3] == 1:
+                if AMHOR.river1_nums[4] == AMHOR.river1_nums[3] - 2:
+                    not_obvious_straight_completed_on_river1 = True
+        # river 2
+        if not AMHOT.did_straight_complete_on_turn2 and not AMHOR.did_board_pair_on_river2:
+            if AMHOT.turn2_nums[0] - AMHOT.turn2_nums[1] in (1, 2, 3) and AMHOT.turn2_nums[2] - \
+                    AMHOT.turn2_nums[3] == 1:
+                if AMHOR.river2_nums[4] == AMHOR.river2_nums[3] - 2:
+                    not_obvious_straight_completed_on_river2 = True
+
+        return not_obvious_straight_completed_on_river1, not_obvious_straight_completed_on_river2
+
+
     def board_paired_on_river_play(self, AMHOR, AMHOT, hand_ratings_river1_summary, hand_ratings_river2_summary,
                                    guy_to_right_bet_size, extra_information, has_it_been_three_bet, no_players_to_act_ahead_of_me,
                                    higest_SPR_of_other_players_in_pot, my_SPR_before_any_betting):
@@ -48,6 +131,29 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                 # if not has_it_been_three_bet:
                 #     if AMHOR.did_i_river_quads_or_house_on_river1
 
+        # bot_run47_scenario7
+        # If one turn flush completed and nothing completed on other board and opp bets
+        # on river board pairs on flush completed board and opp bets again and I hit some house -> CALL!
+        # his line doesn't make a lot of sense
+        if (AMHOT.did_flush_completed_on_turn1 and AMHOT.nothing_completed_turn2 and AMHOR.did_i_river_quads_or_house_on_river1) or \
+                (AMHOT.did_flush_completed_on_turn2 and AMHOT.nothing_completed_turn1 and AMHOR.did_i_river_quads_or_house_on_river2):
+            if no_players_to_act_ahead_of_me <= 1:
+                if guy_to_right_bet_size and not has_it_been_three_bet:
+                    return True, 'CALL', False
+
+        # bot_run47_scenario7 bottom half of test - read it
+        # Scenario like directly above this but any house I hit on river that wasn't there on turn.
+        # and on other river I have anything decent.
+        # This is dangerous because other guy could have been betting with top set that paired on the river
+        # so I want to have backup on the other river to be able to call down
+        if (not AMHOT.did_board_pair_on_turn1 and AMHOR.did_i_river_quads_or_house_on_river1 and
+            (AMHOR.did_i_river_set_on_river2 and (AMHOR.not_obvious_straight_completed_on_river2 or AMHOR.nothing_completed_river2) or
+            AMHOR.did_i_river_straight_on_river2 or AMHOR.did_i_river_top_two_pair_nothing_complete_river2)) or \
+            (not AMHOT.did_board_pair_on_turn2 and AMHOR.did_i_river_quads_or_house_on_river2 and
+             (AMHOR.did_i_river_set_on_river1 and (AMHOR.not_obvious_straight_completed_on_river1 or AMHOR.nothing_completed_river1) or
+              AMHOR.did_i_river_straight_on_river1 or AMHOR.did_i_river_top_two_pair_nothing_complete_river1)):
+            if higest_SPR_of_other_players_in_pot <= 1 or my_SPR_before_any_betting <= 1:
+                return 'BET', False
 
         return False, 'blank', 'blank'
 
@@ -297,7 +403,6 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     if not has_it_been_three_bet:
                         return 'CALL', False
 
-
         # bot_run40_scenario4 straight completed on river checked through, nothing changed on that straight board, and was BET
         # See bot_run test function description, but we won't call if there is an Ace on the river
         if (AMHOT.did_straight_complete_on_turn1 and AMHOR.did_straight_complete_on_river1 and AMHOR.did_i_river_straight_on_river1 and 14 not in AMHOR.river1_nums) or \
@@ -340,9 +445,78 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     return 'CALL', False
 
 
+        # bot_run47 scenario2 both boards non-obvious straight completed;
+        # I was aggressor on turn with top set one turn with nut flush draw, and not much on other; but on river I river a set on other.
+        if extra_information.get('i_bet_on_turn') or extra_information.get('checked__on_turn'):
+            if AMHOT.turned_top_set_nothing_completed_turn1 and self.not_obvious_straight_completed_on_river1:
+                if any(hand_ratings_river2[rated] for rated in hand_ratings_river2) or (AMHOR.nothing_completed_river2 and AMHOR.did_i_river_set_on_river2) or \
+                        (AMHOR.not_obvious_straight_completed_on_river2 and AMHOR.did_i_river_set_on_river2):
+                    if higest_SPR_of_other_players_in_pot <= 1.3 or my_SPR_before_any_betting <= 1.3:
+                        return 'BET', False
+                    if not guy_to_right_bet_size and no_players_to_act_ahead_of_me == 0:
+                        return 'BET', False
+            # same as above but flipped river1 and 2
+            if AMHOT.turned_top_set_nothing_completed_turn2 and self.not_obvious_straight_completed_on_river2:
+                if any(hand_ratings_river1[rated] for rated in hand_ratings_river1) or (AMHOR.nothing_completed_river1 and AMHOR.did_i_river_set_on_river1) or \
+                        (AMHOR.not_obvious_straight_completed_on_river1 and AMHOR.did_i_river_set_on_river1):
+                    if higest_SPR_of_other_players_in_pot <= 1.3 or my_SPR_before_any_betting <= 1.3:
+                        return 'BET', False
+                    if not guy_to_right_bet_size and no_players_to_act_ahead_of_me == 0:
+                        return 'BET', False
+        # breakpoint()
+
+        # bot_run47 scenrio5 SEMI bluffing; checked on turn where flush completed and I have higher than 10 high flush
+        # on other river either non-obv straight completed on river, nothing completed on river or straight completed on turn and nothing changed on river
+        # Further down I deal with scenario where non-obv straight completed on the river, because I want to consider both
+        # if I hit some straight vs. if I did not.
+        if no_players_in_pot <= 3:
+            if extra_information.get('checked_on_turn'):
+                if (AMHOT.did_flush_completed_on_turn1 and AMHOR.did_flush_completed_on_river1 and AMHOR.rivered_flush_draw_above_ten_turn1 and
+                    AMHOR.nothing_completed_river2) or \
+                    (AMHOT.did_flush_completed_on_turn2 and AMHOR.did_flush_completed_on_river2 and AMHOR.rivered_flush_draw_above_ten_turn2 and
+                     AMHOR.nothing_completed_river1):
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+
+        # Continuation from above scenario, where on the other river where straight completed,
+        # I hit some straight, and on the other river I still have some flush above ten just like above
+        if no_players_in_pot <= 3:
+            if extra_information.get('checked_on_turn'):
+                # river 1
+                if (AMHOT.did_flush_completed_on_turn1 and AMHOR.did_flush_completed_on_river1 and AMHOR.rivered_flush_draw_above_ten_turn1 and
+                        (self.not_obvious_straight_completed_on_river2 or AMHOT.did_straight_complete_on_turn2)):
+                    if guy_to_right_bet_size:
+                        if no_players_to_act_ahead_of_me <= 1 and not has_it_been_three_bet:
+                            if AMHOR.did_i_river_straight_on_river2=='some_straight':
+                                return 'CALL', False
+                    else:
+                        return 'BET', False
+                # river2
+                if (AMHOT.did_flush_completed_on_turn2 and AMHOR.did_flush_completed_on_river2 and AMHOR.rivered_flush_draw_above_ten_turn2 and
+                        (self.not_obvious_straight_completed_on_river1 or AMHOT.did_straight_complete_on_turn1)):
+                    if guy_to_right_bet_size:
+                        if no_players_to_act_ahead_of_me <= 1 and not has_it_been_three_bet:
+                            if AMHOR.did_i_river_straight_on_river1=='some_straight':
+                                return 'CALL', False
+                    else:
+                        return 'BET', False
+
+        # bot_run_47_scenario6 I have nut straight on turn and was aggressor in position, checked to me on river and I still
+        # have nut straight -> BET
+        if extra_information.get('i_bet_on_turn'):
+            if (AMHOT.turned_nut_straight_turn1 and AMHOR.did_i_river_straight_on_river1=='nut_straight') or \
+                (AMHOT.turned_nut_straight_turn2 and AMHOR.did_i_river_straight_on_river2 == 'nut_straight'):
+                if not guy_to_right_bet_size:
+                    if no_players_to_act_ahead_of_me <= 1:
+                        return 'BET', False
+                else:
+                    if not has_it_been_three_bet:
+                        return 'CALL', False
+
+
         # TODO: one big consideration is if nuts change don the river and you are hu or even not and it is checked to you
         # this is a high risk pay but worth it in a lot of situations, just writing here as a reminder
-
+        # breakpoint()
         # check/fold - I don't have a strong enough hand
         if not guy_to_right_bet_size:
             return 'CALL', False

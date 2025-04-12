@@ -453,3 +453,40 @@ class TestScenarios(TestFlopScenarios):
         breakpoint()
         assert action_on_flop == 'BET'
         assert check_raise_hand_condition
+
+    # bot_run47 1:02:44
+    def test_bot_run_scenario9(self):
+        """
+
+        """
+        guy_to_right_bet_size = 0
+        pot_size = 3.6
+        total_pot_including_bets = 3.6
+        my_position = 1
+        num_list = [14, 13, 11, 9, 8, 8]
+        suit_list = ['C', 'D', 'D', 'S', 'C', 'D']
+        big_blind = 0.6
+
+        flop1, flop2 = [[10, 'D'], [9, 'C'], [7, 'C']], [[14, 'D'], [13, 'H'], [6, 'D']]
+        extra_information = {}
+        no_players_to_act_ahead_of_me = 5
+        my_SPR = 25
+        my_SPR_before_any_betting = 25
+        has_it_been_three_bet = False
+        player_plaques = {1:None, 2: None, 3: None, 4: None, 5:None, 6: None}
+        SPR_of_table = {1:20, 2: 20, 3: 20, 4: 31, 5:10, 6: 20}
+        no_players_in_pot = 6
+        SPR_of_table_not_including_me = {plyr: SPR_of_table[plyr] for plyr in SPR_of_table if plyr != my_position}
+        am_i_in_position_to_bettor = False
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list, flop1, flop2, my_position, extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques, SPR_of_table,
+                                                                       no_players_in_pot, total_pot_including_bets, SPR_of_table_not_including_me,
+                                                                       am_i_in_position_to_bettor)
+        breakpoint()
+        assert action_on_flop == 'BET'
+        assert check_raise_hand_condition

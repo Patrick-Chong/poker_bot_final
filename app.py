@@ -716,7 +716,8 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
                                       SPR_of_table_not_including_me, player_plaques, extra_information)
 
     no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position)
-    ARD = AnalyseRiverDecision(guy_to_right_bet_size, pot_size, num_list, suit_list, river1, river2)
+    ARD = AnalyseRiverDecision(guy_to_right_bet_size, pot_size, num_list, suit_list, river1, river2,
+                               AMHOF, AMHOT, AMHOR)
 
     # exploiting inside the analyse function because my hand rating is computed in there
     action_on_river, check_raise_hand_condition = ARD.analyse_my_hand_against_river(fold_tracker, my_position,
@@ -805,7 +806,7 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information,
         TT = TheTurn()
         turn1, turn2, misdetected_board = TT.organise_turn()
         if not misdetected_board:
-            AMHOT = FillMyHandOnTurn(num_list, suit_list, turn1, turn2, extra_information)
+            AMHOT = FillMyHandOnTurn(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
             my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2, \
             hand_ratings_board1_summary, hand_ratings_board2_summary = AMHOT.my_hand_ratings_on_both_turns()
             flop_turn_river_cards_board_1, flop_turn_river_cards_board_2 = turn1, turn2
