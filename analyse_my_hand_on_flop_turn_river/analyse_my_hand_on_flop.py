@@ -1058,7 +1058,7 @@ class AnalyseFlopDecision:
 
         # late_December_2024 video Scenario1; top two with ace on both boards; both boards one-toned - checked
         # TODO: Consider change below such that the top card is on both flops and in my hand, then can be more aggro.
-        if AMHOF.flopped_top_two_pair_on_flop1 and AMHOF.flopped_top_two_pair_on_flop2:
+        if AMHOF.flopped_top_two_pair_flop1 and AMHOF.flopped_top_two_pair_flop2:
             if AMHOF.flop1_one_toned and AMHOF.flop2_one_toned:
                 if am_i_in_position:
                     if not guy_to_right_bet_size:
@@ -1073,10 +1073,10 @@ class AnalyseFlopDecision:
         if (AMHOF.dry_flop1 or AMHOF.flop1_one_toned) and (AMHOF.dry_flop2 or AMHOF.flop2_one_toned):
             # Top two pair one flop and other flop pair of ace
             # Or top two pair with an ace and any two pair ob
-            if ((AMHOF.flopped_top_two_pair_on_flop1 or AMHOF.flopped_top_two_pair_on_flop2) and
+            if ((AMHOF.flopped_top_two_pair_flop1 or AMHOF.flopped_top_two_pair_flop2) and
                 ((14 in AMHOF.flop1_nums and 14 in self.num_list) or (14 in AMHOF.flop2_nums and 14 in self.num_list))) or \
-            (((AMHOF.flopped_top_two_pair_on_flop1 and 14 in AMHOF.flop1_nums) and AMHOF.flopped_any_two_pair_flop2) or
-                    (AMHOF.flopped_top_two_pair_on_flop2 and 14 in AMHOF.flop2_nums and AMHOF.flopped_any_two_pair_flop1)):
+            (((AMHOF.flopped_top_two_pair_flop1 and 14 in AMHOF.flop1_nums) and AMHOF.flopped_any_two_pair_flop2) or
+                    (AMHOF.flopped_top_two_pair_flop2 and 14 in AMHOF.flop2_nums and AMHOF.flopped_any_two_pair_flop1)):
                 if am_i_in_position:
                     if not guy_to_right_bet_size:
                         return 'BET', False
@@ -1172,8 +1172,8 @@ class AnalyseFlopDecision:
                     return 'CALL', False
 
         # bot_run46 nut wrap any flop one flop, top two pair (or set) with nut_straight draw and flush draw
-        if (AMHOF.flopped_nut_wrap_on_any_flop1 and (AMHOF.flopped_top_two_pair_on_flop2 or AMHOF.flopped_what_set_flop2) and AMHOF.flopped_nut_straight_draw_flop2 and AMHOF.flopped_any_flush_draw_flop2) or \
-                (AMHOF.flopped_nut_wrap_on_any_flop2 and (AMHOF.flopped_top_two_pair_on_flop1 or AMHOF.flopped_what_set_flop1) and AMHOF.flopped_nut_straight_draw_flop1 and AMHOF.flopped_any_flush_draw_flop1):
+        if (AMHOF.flopped_nut_wrap_on_any_flop1 and (AMHOF.flopped_top_two_pair_flop2 or AMHOF.flopped_what_set_flop2) and AMHOF.flopped_nut_straight_draw_flop2 and AMHOF.flopped_any_flush_draw_flop2) or \
+                (AMHOF.flopped_nut_wrap_on_any_flop2 and (AMHOF.flopped_top_two_pair_flop1 or AMHOF.flopped_what_set_flop1) and AMHOF.flopped_nut_straight_draw_flop1 and AMHOF.flopped_any_flush_draw_flop1):
             if guy_to_right_bet_size and not has_it_been_three_bet:
                 return 'CALL', False
             if not guy_to_right_bet_size:
