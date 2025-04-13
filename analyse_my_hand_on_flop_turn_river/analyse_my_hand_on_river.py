@@ -125,7 +125,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                 (AMHOR.did_i_river_quads_or_house_on_river2 and not AMHOT.did_board_pair_on_turn2):
             if no_players_to_act_ahead_of_me <= 1:
                 if not guy_to_right_bet_size:
-                    return 'BET', False
+                    return True, 'BET', False
             # else:
                 # Whether I call depends on what kind of house I have and what is on the other board!
                 # if not has_it_been_three_bet:
