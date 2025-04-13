@@ -343,15 +343,15 @@ def check_real_bet(player_plaques, pot_size, total_pot_including_bets):
     if number_of_bettors_and_callers:
         how_much_each_player_bet = total_bet_amount / number_of_bettors_and_callers
     if how_much_each_player_bet:
-        print(f'how_much_each_player_bet is {how_much_each_player_bet}')
-        logger.info(f'how_much_each_player_bet is {how_much_each_player_bet}')
+        print(f'# how_much_each_player_bet is {how_much_each_player_bet}')
+        logger.info(f'# how_much_each_player_bet is {how_much_each_player_bet}')
         if how_much_each_player_bet > 0.3 * pot_size:
-            print('Real bet detected')
-            logger.info('Real bet detected')
+            print('# Real bet detected')
+            logger.info('# Real bet detected')
             return True
         else:
-            print('Fake bet detected')
-            logger.info('Fake bet detected')
+            print('# Fake bet detected')
+            logger.info('# Fake bet detected')
     return False
 
 
@@ -374,13 +374,8 @@ def check_real_three_bet(player_plaques, pot_size, total_pot_including_bets):
         return False
     if total_pot_including_bets >= (pot_size * 3) + (number_of_bettors_and_callers * pot_size):
         if total_pot_including_bets == 10000:
-            print('total_pot_including_bets was misdetected so setting it to 10000, it will be treated as 3-bet detected')
             logger.info('total_pot_including_bets was misdetected so setting it to 10000, it will be treated as 3-bet detected')
         else:
-            print('real 3-bet detected')
-            print(f'number_of_bettors_and_callers is: {number_of_bettors_and_callers}')
-            print(f'total_pot_including_bets is: {total_pot_including_bets}')
-            print(f'pot_size is: {pot_size}')
             logger.info('real 3-bet detected')
             logger.info(f'number_of_bettors_and_callers detected is: {number_of_bettors_and_callers}')
             logger.info(f'total_pot_including_bets is: {total_pot_including_bets}')
@@ -559,10 +554,6 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
             return calling_tiny_raise(my_SPR_before_any_betting, guy_to_right_bet_size, street_we_are_on,
                                       SPR_of_table_not_including_me, player_plaques, extra_information)
 
-    print(f'stack_tracker ON FLOP looks like: {stack_tracker}')
-    logger.info(f'stack_tracker ON FLOP looks like: {stack_tracker}')
-    logger.info(f'my_SPR ON FLOP looks like: {my_SPR}')
-    logger.info(f'my_SPR_before_any_betting ON FLOP looks like: {my_SPR_before_any_betting}')
     no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position)
 
     AFD = AnalyseFlopDecision(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind)
@@ -601,17 +592,24 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
         click_fold_call_bet(action_on_flop, my_SPR_before_any_betting, check_raise_conditions_met=check_raise_conditions,
                             guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
                             SPR_of_table_not_including_me=SPR_of_table_not_including_me)
-    logger.info(f'pot_size ON FLOP looks like: {pot_size}')
-    logger.info(f'player_plaques ON FLOP looks like: {player_plaques}')
-    logger.info(f'total_pot_including_bets ON FLOP looks like: {total_pot_including_bets}')
-    logger.info(f'guy_to_right_bet_size ON FLOP looks like: {guy_to_right_bet_size}')
-    logger.info(f'has_it_been_three_bet ON FLOP looks like: {has_it_been_three_bet}')
-    logger.info(f'no_players_to_act_ahead_of_me ON FLOP looks like: {no_players_to_act_ahead_of_me}')
-    logger.info(f'SPR_of_table_not_including_me ON FLOP looks like: {SPR_of_table_not_including_me}')
     extra_information['my_on_flop_action'] = action_on_flop
     extra_information['i_bet_on_flop'] = True if action_on_flop == 'BET' else False
     extra_information['opp_bet_on_flop'] = True if (guy_to_right_bet_size and action_on_flop == 'CALL') else False
     extra_information['checked_on_flop'] = True if (not guy_to_right_bet_size and action_on_flop == 'CALL') else False
+    logger.info(f'pot_size = {pot_size} '
+                f'\ntotal_pot_including_bets = {total_pot_including_bets} '
+                f'\nguy_to_right_bet_size = {guy_to_right_bet_size} '
+                f'\nhas_it_been_three_bet = {has_it_been_three_bet} '
+                f'\nplayer_plaques = {player_plaques} '
+                f'\nno_players_to_act_ahead_of_me = {no_players_to_act_ahead_of_me} '
+                f'\nno_players_in_pot = {no_players_in_pot} '
+                f'\nmy_SPR = {my_SPR} '
+                f'\nmy_SPR_before_any_betting = {my_SPR_before_any_betting} '
+                f'\nSPR_of_table_not_including_me ={SPR_of_table_not_including_me} '
+                f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
+                f'\nextra_information = {extra_information}'
+                f'\n # action_on_flop = {action_on_flop} '
+                f'######   ON FLOP   ######')
     return action_on_flop, extra_information
 
 
@@ -673,19 +671,23 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
         click_fold_call_bet(action_on_turn, my_SPR_before_any_betting, check_raise_conditions_met=check_raise_conditions,
                             guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
                             SPR_of_table_not_including_me=SPR_of_table_not_including_me)
-    # Running this after to not waste time, but I care if my bot detects a bet/3-bet so log and print it
-    logger.info(f'pot_size ON TURN looks like: {pot_size}')
-    logger.info(f'player_plaques ON TURN looks like: {player_plaques}')
-    logger.info(f'total_pot_including_bets ON TURN looks like: {total_pot_including_bets}')
-    logger.info(f'guy_to_right_bet_size ON TURN looks like: {guy_to_right_bet_size}')
-    logger.info(f'has_it_been_three_bet ON TURN looks like: {has_it_been_three_bet}')
-    logger.info(f'no_players_to_act_ahead_of_me ON TURN looks like: {no_players_to_act_ahead_of_me}')
-    logger.info(f'SPR_of_table_not_including_me ON TURN looks like: {SPR_of_table_not_including_me}')
-    # higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
-    logger.info(f'action_on_turn is: {action_on_turn}')
     extra_information['i_bet_on_turn'] = True if action_on_turn == 'BET' else False
     extra_information['opp_bet_on_turn'] = True if guy_to_right_bet_size else False
     extra_information['checked_on_turn'] = True if not guy_to_right_bet_size and action_on_turn == 'CALL' else False
+    logger.info(f'pot_size = {pot_size} '
+                f'\ntotal_pot_including_bets = {total_pot_including_bets} '
+                f'\nguy_to_right_bet_size = {guy_to_right_bet_size} '
+                f'\nhas_it_been_three_bet = {has_it_been_three_bet} '
+                f'\nplayer_plaques = {player_plaques} '
+                f'\nno_players_to_act_ahead_of_me = {no_players_to_act_ahead_of_me} '
+                f'\nno_players_in_pot = {no_players_in_pot} '
+                f'\nmy_SPR = {my_SPR} '
+                f'\nmy_SPR_before_any_betting = {my_SPR_before_any_betting} '
+                f'\nSPR_of_table_not_including_me ={SPR_of_table_not_including_me} '
+                f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
+                f'\nextra_information = {extra_information}'
+                f'\n # action_on_turn = {action_on_turn} '
+                f'######   ON TURN   ######')
     return action_on_turn, extra_information
 
 
@@ -755,17 +757,21 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
         click_fold_call_bet(action_on_river, my_SPR_before_any_betting, check_raise_conditions_met=check_raise_conditions,
                             guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
                             SPR_of_table_not_including_me=SPR_of_table_not_including_me)
-    logger.info(f'pot_size ON RIVER looks like: {pot_size}')
-    logger.info(f'total_pot_including_bets ON RIVER looks like: {total_pot_including_bets}')
-    logger.info(f'guy_to_right_bet_size ON RIVER looks like: {guy_to_right_bet_size}')
-    logger.info(f'has_it_been_three_bet ON RIVER looks like: {has_it_been_three_bet}')
-    logger.info(f'player_plaques ON RIVER looks like: {player_plaques}')
-    logger.info(f'no_players_to_act_ahead_of_me ON RIVER looks like: {no_players_to_act_ahead_of_me}')
-    logger.info(f'SPR_of_table_not_including_me ON RIVER looks like: {SPR_of_table_not_including_me}')
-    # higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
-    logger.info(f'action_on_river is: {action_on_river}')
     extra_information['my_on_river_action'] = action_on_river
-
+    logger.info(f'pot_size = {pot_size} '
+                f'\ntotal_pot_including_bets = {total_pot_including_bets} '
+                f'\nguy_to_right_bet_size = {guy_to_right_bet_size} '
+                f'\nhas_it_been_three_bet = {has_it_been_three_bet} '
+                f'\nplayer_plaques = {player_plaques} '
+                f'\nno_players_to_act_ahead_of_me = {no_players_to_act_ahead_of_me} '
+                f'\nno_players_in_pot = {no_players_in_pot} '
+                f'\nmy_SPR = {my_SPR} '
+                f'\nmy_SPR_before_any_betting = {my_SPR_before_any_betting} '
+                f'\nSPR_of_table_not_including_me ={SPR_of_table_not_including_me} '
+                f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
+                f'\nextra_information = {extra_information}'
+                f'\n # action_on_river = {action_on_river} '
+                f'######   ON RIVER   ######')
     return action_on_river, extra_information
 
 
@@ -783,8 +789,8 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information,
     """
     street_we_are_on = ftr.determine_on_what_street()
     streets_completed[street_we_are_on] = True
-    print(f'Filling hand_rating on street {street_we_are_on}')
-    logger.info(f'Filling hand_rating on street {street_we_are_on}')
+    print(f'# Filling hand_rating on street {street_we_are_on}')
+    logger.info(f'# Filling hand_rating on street {street_we_are_on}')
     if street_we_are_on == 'pre_flop_play':
         SWPTPFH = ShouldWePlayThisPreFlopHand(my_position, num_list, suit_list)
         my_hand_rating_made_on_board1 = SWPTPFH.does_my_hand_meet_5k_strat()
@@ -795,6 +801,7 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information,
     elif street_we_are_on == 'on_flop':
         TF = TheFlop()
         flop1, flop2, misdetected_board = TF.organise_flop()
+        logger.info(f'flop1 = {flop1}, flop2 = {flop2}')
         if not misdetected_board:
             AMHOF = FillHandOnFlop(num_list, suit_list, flop1, flop2, my_position, extra_information)
             my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, \
@@ -805,6 +812,7 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information,
     elif street_we_are_on == 'on_turn':
         TT = TheTurn()
         turn1, turn2, misdetected_board = TT.organise_turn()
+        logger.info(f'turn1 = {turn1}, turn2 = {turn2}')
         if not misdetected_board:
             AMHOT = FillMyHandOnTurn(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
             my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2, \
@@ -991,16 +999,14 @@ def run_new_hand(extra_information={},
 def generate_print_and_log_static_info():
     # generate static information
     my_position = rfot.take_ss_and_determine_position()
-    print(f'my_position:{my_position}')
     num_suit_list_generator = generate_num_list_from_my_hand()
     num_list = num_suit_list_generator[0]
     suit_list = num_suit_list_generator[1]
-    print(f'num_list:{num_list}')
-    print(f'suit_list:{suit_list}')
 
-    logger.info(f"my_position is: {my_position}")
-    logger.info(f"num_list is: {num_list}")
-    logger.info(f"suit_list is: {suit_list}")
+    logger.info(f"my_position = {my_position}")
+    logger.info(f"num_list = {num_list}")
+    logger.info(f"suit_list = {suit_list}")
+    logger.info(f"big_blind = {big_blind}")
     my_pos_in_current_hand = my_position
 
     return my_position, num_list, suit_list, my_pos_in_current_hand

@@ -350,12 +350,12 @@ class TestScenarios(TestFlopScenarios):
         turn; or a set on a non-obv straight completing river, or a set on non-completed board, or top two pairs nothing completed.
         Then CALL the BET or BET out myself if SPR btw myself and opp <= 1.
         """
-        guy_to_right_bet_size = 12.37
-        pot_size = 16.2
-        total_pot_including_bets = 28.57
         my_position = 5
         num_list = [13, 11, 10, 8, 8, 2]
         suit_list = ['D', 'C', 'C', 'H', 'C', 'D']
+        guy_to_right_bet_size = 12.37
+        pot_size = 16.2
+        total_pot_including_bets = 28.57
         big_blind = 0.6
         fold_tracker = {1:True, 2: True, 3: False, 4: True, 5:False, 6: True}
 

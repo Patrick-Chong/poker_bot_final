@@ -1205,12 +1205,12 @@ class AnalyseFlopDecision:
         # breakpoint()
         # check folding, hand not strong enough
         if not guy_to_right_bet_size:
-            print('everyone checked behind me, so I am checking')
-            logger.info('everyone checked behind me, so I am checking')
+            print('# everyone checked behind me, so I am checking')
+            logger.info('# everyone checked behind me, so I am checking')
             return 'CALL', False
         else:
-            print('someone bet, my hand is not strong enough to continue')
-            logger.info('someone bet, my hand is not strong enough to continue')
+            print('# someone bet, my hand is not strong enough to continue')
+            logger.info('# someone bet, my hand is not strong enough to continue')
             print(f'player_plaques looks like {player_plaques}')
             return 'FOLD', False
 

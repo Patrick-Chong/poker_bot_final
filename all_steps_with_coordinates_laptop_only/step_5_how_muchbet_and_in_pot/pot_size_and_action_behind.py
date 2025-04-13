@@ -56,16 +56,15 @@ class PotSizeAndActionBehindMe:
 					final_pot_size += char
 			try:
 				final_pot_size = float(final_pot_size)
-				if final_pot_size >= big_blind * 18:
-					print('###############BIG POT ALERT!!###################')
-					logger.info('###############BIG POT ALERT!!###################')
-					print(f'pot size is: {final_pot_size}')
-					logger.info(f'pot size is: {final_pot_size}')
+				# if final_pot_size >= big_blind * 18:
+					# print('###############BIG POT ALERT!!###################')
+					# logger.info('###############BIG POT ALERT!!###################')
+					# print(f'pot_size = {final_pot_size}')
+					# logger.info(f'pot_size = {final_pot_size}')
 				return final_pot_size
 			except:
 				total_bet_amount_under_pot = self.total_bet_amount_under_pot()
-				print(f'Issue detecting pot_size so returning total_bet_amount_under_pot, which is {total_bet_amount_under_pot}')
-				logger.info(f'Issue detecting pot_size so returning total_bet_amount_under_pot, which is {total_bet_amount_under_pot}')
+				logger.info(f'# Issue detecting pot_size so returning total_bet_amount_under_pot, which is {total_bet_amount_under_pot}')
 				return total_bet_amount_under_pot
 
 	def total_bet_amount_under_pot(self):
