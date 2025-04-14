@@ -1016,9 +1016,9 @@ class FillMyHandOnTurn:
         turned_nut_flush_above_ten_turn2 = False
         num_of_my_flush_turn1 = 0
         num_of_my_flush_turn2 = 0
-        if self.did_flush_completed_on_turn1:
+        if self.did_flush_completed_on_turn1 and self.nut_flush_suit_turn1 in self.suit_list:
             num_of_my_flush_turn1 = self.num_list[self.suit_list.index(self.nut_flush_suit_turn1)]
-        if self.did_flush_completed_on_turn2:
+        if self.did_flush_completed_on_turn2 and self.nut_flush_suit_turn2 in self.suit_list:
             num_of_my_flush_turn2 = self.num_list[self.suit_list.index(self.nut_flush_suit_turn2)]
         if num_of_my_flush_turn1 >= 10:
             turned_nut_flush_above_ten_turn1 = True
