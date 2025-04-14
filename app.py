@@ -391,19 +391,19 @@ def go_to_the_right_street(action, street_we_are_on, extra_information,
                            AMHOF, AMHOT, AMHOR):
 
     if street_we_are_on == 'pre_flop_play':
-        print('Running analysis pre_flop to see what action to take')
-        logger.info('Running analysis pre_flop to see what action to take')
+        # print('Running analysis pre_flop to see what action to take')
+        # logger.info('Running analysis pre_flop to see what action to take')
         action, extra_information = run_this_on_pre_flop_app_dot_py(my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, street_we_are_on)
 
     elif street_we_are_on == 'on_flop':
-        print('Running analysis on_flop to see what action to take')
-        logger.info('Running analysis on_flop to see what action to take')
+        # print('Running analysis on_flop to see what action to take')
+        # logger.info('Running analysis on_flop to see what action to take')
         action, extra_information = run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
                                                                     hand_ratings_board1_summary, hand_ratings_board2_summary,
                                                                     street_we_are_on)
     elif street_we_are_on == 'on_turn':
-        print('Running analysis on_turn to see what action to take')
-        logger.info('Running analysis on_turn to see what action to take')
+        # print('Running analysis on_turn to see what action to take')
+        # logger.info('Running analysis on_turn to see what action to take')
         if not AMHOT:
             print('broke in app.py like 100 running turn analysis without filling in my turn hand ratings??? ')
         action, extra_information = run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
@@ -595,7 +595,7 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
     extra_information['i_bet_on_flop'] = True if action_on_flop == 'BET' else False
     extra_information['opp_bet_on_flop'] = True if (guy_to_right_bet_size and action_on_flop == 'CALL') else False
     extra_information['checked_on_flop'] = True if (not guy_to_right_bet_size and action_on_flop == 'CALL') else False
-    logger.info(f'pot_size = {pot_size} '
+    logger.info(f'\npot_size = {pot_size} '
                 f'\ntotal_pot_including_bets = {total_pot_including_bets} '
                 f'\nguy_to_right_bet_size = {guy_to_right_bet_size} '
                 f'\nhas_it_been_three_bet = {has_it_been_three_bet} '
@@ -672,7 +672,7 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
     extra_information['i_bet_on_turn'] = True if action_on_turn == 'BET' else False
     extra_information['opp_bet_on_turn'] = True if guy_to_right_bet_size else False
     extra_information['checked_on_turn'] = True if not guy_to_right_bet_size and action_on_turn == 'CALL' else False
-    logger.info(f'pot_size = {pot_size} '
+    logger.info(f'\npot_size = {pot_size} '
                 f'\ntotal_pot_including_bets = {total_pot_including_bets} '
                 f'\nguy_to_right_bet_size = {guy_to_right_bet_size} '
                 f'\nhas_it_been_three_bet = {has_it_been_three_bet} '
@@ -755,7 +755,7 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
                             guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
                             SPR_of_table_not_including_me=SPR_of_table_not_including_me)
     extra_information['my_on_river_action'] = action_on_river
-    logger.info(f'pot_size = {pot_size} '
+    logger.info(f'\npot_size = {pot_size} '
                 f'\ntotal_pot_including_bets = {total_pot_including_bets} '
                 f'\nguy_to_right_bet_size = {guy_to_right_bet_size} '
                 f'\nhas_it_been_three_bet = {has_it_been_three_bet} '
@@ -785,8 +785,7 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information,
     """
     street_we_are_on = ftr.determine_on_what_street()
     streets_completed[street_we_are_on] = True
-    print(f'# Filling hand_rating on street {street_we_are_on}')
-    logger.info(f'# Filling hand_rating on street {street_we_are_on}')
+    # logger.info(f'# Filling hand_rating on street {street_we_are_on}')
     if street_we_are_on == 'pre_flop_play':
         SWPTPFH = ShouldWePlayThisPreFlopHand(my_position, num_list, suit_list)
         my_hand_rating_made_on_board1 = SWPTPFH.does_my_hand_meet_5k_strat()
@@ -999,7 +998,7 @@ def generate_print_and_log_static_info():
     num_list = num_suit_list_generator[0]
     suit_list = num_suit_list_generator[1]
 
-    logger.info(f"my_position = {my_position}"
+    logger.info(f"\nmy_position = {my_position}"
                 f"\nnum_list = {num_list}"
                 f"\nsuit_list = {suit_list}"
                 f"\nbig_blind = {big_blind}")

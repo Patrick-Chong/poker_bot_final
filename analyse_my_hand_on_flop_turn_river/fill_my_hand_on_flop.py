@@ -1504,10 +1504,10 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop2_summary['weak_draw'] = True if any([card for card in hand_ratings_flop2_draw['weak_draw'].values()]) else False
         hand_ratings_flop2_summary['strong_draw'] = True if any([card for card in hand_ratings_flop2_draw['strong_draw'].values()]) else False
 
-        print(f'hand_ratings_flop1_summary looks like: {hand_ratings_flop1_summary}')
-        logger.info(f'hand_ratings_flop1_summary looks like: {hand_ratings_flop1_summary}')
-        print(f'hand_ratings_flop2_summary looks like: {hand_ratings_flop2_summary}')
-        logger.info(f'hand_ratings_flop2_summary looks like: {hand_ratings_flop2_summary}')
+        # print(f'hand_ratings_flop1_summary looks like: {hand_ratings_flop1_summary}')
+        # logger.info(f'hand_ratings_flop1_summary looks like: {hand_ratings_flop1_summary}')
+        # print(f'hand_ratings_flop2_summary looks like: {hand_ratings_flop2_summary}')
+        # logger.info(f'hand_ratings_flop2_summary looks like: {hand_ratings_flop2_summary}')
 
         return (hand_ratings_flop1_made, hand_ratings_flop1_draw, hand_ratings_flop2_made,
                 hand_ratings_flop2_draw, hand_ratings_flop1_summary, hand_ratings_flop2_summary)
