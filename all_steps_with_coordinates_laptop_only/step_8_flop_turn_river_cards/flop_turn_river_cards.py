@@ -449,8 +449,7 @@ class TheRiver(TheTurn):
 		# Sort the turn cards with flop so everything is in descending order
 		river1 = sorted(river1, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
 		river2 = sorted(river2, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
-		print(f'river1 = {river1}, river2 = {river2}')
-		logger.info(f'river1 = {river1}, river2 = {river2}')
+		logger.info(f'river1, river2 = {river1}, {river2}')
 		return river1, river2, misdetected_river_num
 
 

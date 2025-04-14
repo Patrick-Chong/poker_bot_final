@@ -110,9 +110,9 @@ class FillMyHandOnTurn:
         self.turned_second_nut_flush_turn2 = self.did_i_turn_any_flush_gen[5]
 
         # turned any flush above 10
-        self.turned_nut_flush_draw_above_ten = self.turned_nut_flush_draw_above_ten_turn()
-        self.turned_nut_flush_draw_above_ten_turn1 = self.turned_nut_flush_draw_above_ten[0]
-        self.turned_nut_flush_draw_above_ten_turn2 = self.turned_nut_flush_draw_above_ten[1]
+        self.turned_nut_flush_above_ten = self.turned_nut_flush_above_ten_turn()
+        self.turned_nut_flush_above_ten_turn1 = self.turned_nut_flush_above_ten[0]
+        self.turned_nut_flush_above_ten_turn2 = self.turned_nut_flush_above_ten[1]
 
         # turned double flush draw
         self.turned_double_flush_draw = self.turned_double_flush_draw_on_turn()
@@ -1011,21 +1011,21 @@ class FillMyHandOnTurn:
         return is_flush_completed_turn1, nut_flush_nums_turn1, nut_flush_suit_turn1, is_flush_completed_turn2, \
                nut_flush_nums_turn2, nut_flush_suit_turn2, second_nut_flush_nums_turn1, second_nut_flush_nums_turn2
 
-    def turned_nut_flush_draw_above_ten_turn(self):
-        turned_nut_flush_draw_above_ten_turn1 = False
-        turned_nut_flush_draw_above_ten_turn2 = False
+    def turned_nut_flush_above_ten_turn(self):
+        turned_nut_flush_above_ten_turn1 = False
+        turned_nut_flush_above_ten_turn2 = False
         num_of_my_flush_turn1 = 0
         num_of_my_flush_turn2 = 0
-        if self.turned_some_flush_turn1:
+        if self.did_flush_completed_on_turn1:
             num_of_my_flush_turn1 = self.num_list[self.suit_list.index(self.nut_flush_suit_turn1)]
-        if self.turned_some_flush_turn2:
+        if self.did_flush_completed_on_turn2:
             num_of_my_flush_turn2 = self.num_list[self.suit_list.index(self.nut_flush_suit_turn2)]
         if num_of_my_flush_turn1 >= 10:
-            turned_nut_flush_draw_above_ten_turn1 = True
+            turned_nut_flush_above_ten_turn1 = True
         if num_of_my_flush_turn2 >= 10:
-            turned_nut_flush_draw_above_ten_turn2 = True
+            turned_nut_flush_above_ten_turn2 = True
 
-        return turned_nut_flush_draw_above_ten_turn1, turned_nut_flush_draw_above_ten_turn2
+        return turned_nut_flush_above_ten_turn1, turned_nut_flush_above_ten_turn2
 
     def turned_double_flush_draw_on_turn(self):
         turned_double_flush_draw_turn1 = False

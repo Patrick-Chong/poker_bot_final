@@ -659,6 +659,13 @@ class AnalyseFlopDecision:
             (any(hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop1_summary) or flopped_something_weak_flop1):
             return True, 'BET', False
 
+        # bot_run60_scenario1 nut straight (OPEN), and middle set on other flop -> GET IT IN.
+        # If this is too aggro change it later, but I don't think it is...
+        # (I was tempted to only get it in if on the boaord I have middle set it was one-toned, but not adding that for now)
+        if (AMHOF.flopped_nut_straight_flop1 and AMHOF.flopped_what_set_flop2=='middle') or \
+            (AMHOF.flopped_nut_straight_flop2 and AMHOF.flopped_what_set_flop1=='middle'):
+            return True, 'BET', True
+
         # There are draw combis that will be covered if I don't hit anything above
         # Or SPR combis where if I have nut straight it gets it in
         # Hence why I am returning the first argument in this function.

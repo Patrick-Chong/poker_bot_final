@@ -469,12 +469,22 @@ class AnalyseTurnDecision:
         # bot_run47 scenario10 I was aggressor on flop, flush completed (which I don't have)
         # on other turn I have either two flush draws or one nut flush draw
         # and say I am IP (this is crucial)
+        # This is a semi-bluff and we are folding to any resistance.
         if extra_information.get('i_bet_on_flop'):
             if (AMHOT.did_flush_completed_on_turn1 and (AMHOT.turned_nut_flush_draw_turn2 or AMHOT.turned_double_flush_draw_turn2)) or \
                     (AMHOT.did_flush_completed_on_turn2 and (AMHOT.turned_nut_flush_draw_turn1 or AMHOT.turned_double_flush_draw_turn1)):
                 if no_players_to_act_ahead_of_me == 0:
                     if not guy_to_right_bet_size:
                         return 'BET', False
+
+        # bot_run60_scenario1 I am in position flush completed on turn, checked to me and I have greater than 10 high flush
+        # Other board, in game straight completed; but I think I would just BET as semi-bluff here, and fold to any resistance.
+        # being in position if any callers I can check down on river and realise my equity
+        if no_players_to_act_ahead_of_me <= 1:
+            if (not AMHOF.is_flush_completed_on_flop1 and AMHOT.turned_nut_flush_above_ten_turn1) or \
+                (not AMHOF.is_flush_completed_on_flop2 and AMHOT.turned_nut_flush_above_ten_turn2):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
 
 
         # check/folding

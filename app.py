@@ -588,7 +588,6 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
     if action_on_flop == 'FOLD':
         pass
     else:
-        logger.info(f'action_on_flop looks like: {action_on_flop}')
         click_fold_call_bet(action_on_flop, my_SPR_before_any_betting, check_raise_conditions_met=check_raise_conditions,
                             guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
                             SPR_of_table_not_including_me=SPR_of_table_not_including_me)
@@ -608,8 +607,7 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
                 f'\nSPR_of_table_not_including_me ={SPR_of_table_not_including_me} '
                 f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
                 f'\nextra_information = {extra_information}'
-                f'\n # action_on_flop = {action_on_flop} '
-                f'######   ON FLOP   ######')
+                f'\n # action_on_flop = {action_on_flop}')
     return action_on_flop, extra_information
 
 
@@ -686,8 +684,7 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
                 f'\nSPR_of_table_not_including_me ={SPR_of_table_not_including_me} '
                 f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
                 f'\nextra_information = {extra_information}'
-                f'\n # action_on_turn = {action_on_turn} '
-                f'######   ON TURN   ######')
+                f'\n # action_on_turn = {action_on_turn}')
     return action_on_turn, extra_information
 
 
@@ -770,8 +767,7 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
                 f'\nSPR_of_table_not_including_me ={SPR_of_table_not_including_me} '
                 f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
                 f'\nextra_information = {extra_information}'
-                f'\n # action_on_river = {action_on_river} '
-                f'######   ON RIVER   ######')
+                f'\n # action_on_river = {action_on_river}')
     return action_on_river, extra_information
 
 
@@ -801,7 +797,7 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information,
     elif street_we_are_on == 'on_flop':
         TF = TheFlop()
         flop1, flop2, misdetected_board = TF.organise_flop()
-        logger.info(f'flop1 = {flop1}, flop2 = {flop2}')
+        logger.info(f'flop1, flop2 = {flop1}, {flop2}')
         if not misdetected_board:
             AMHOF = FillHandOnFlop(num_list, suit_list, flop1, flop2, my_position, extra_information)
             my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, \
@@ -812,7 +808,7 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information,
     elif street_we_are_on == 'on_turn':
         TT = TheTurn()
         turn1, turn2, misdetected_board = TT.organise_turn()
-        logger.info(f'turn1 = {turn1}, turn2 = {turn2}')
+        logger.info(f'turn1, turn2 = {turn1}, {turn2}')
         if not misdetected_board:
             AMHOT = FillMyHandOnTurn(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
             my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2, \
@@ -1003,10 +999,10 @@ def generate_print_and_log_static_info():
     num_list = num_suit_list_generator[0]
     suit_list = num_suit_list_generator[1]
 
-    logger.info(f"my_position = {my_position}")
-    logger.info(f"num_list = {num_list}")
-    logger.info(f"suit_list = {suit_list}")
-    logger.info(f"big_blind = {big_blind}")
+    logger.info(f"my_position = {my_position}"
+                f"\nnum_list = {num_list}"
+                f"\nsuit_list = {suit_list}"
+                f"\nbig_blind = {big_blind}")
     my_pos_in_current_hand = my_position
 
     return my_position, num_list, suit_list, my_pos_in_current_hand
