@@ -1,5 +1,5 @@
 
-import math
+import os
 import logging
 logging.getLogger('PIL').setLevel(logging.ERROR)
 import sys
@@ -63,6 +63,7 @@ class PotSizeAndActionBehindMe:
 					# logger.info(f'pot_size = {final_pot_size}')
 				return final_pot_size
 			except:
+				# Could not detect pot_size image, so look if can detect total_bet_amount_under_pot
 				total_bet_amount_under_pot = self.total_bet_amount_under_pot()
 				logger.info(f'# Issue detecting pot_size so returning total_bet_amount_under_pot, which is {total_bet_amount_under_pot}')
 				return total_bet_amount_under_pot
@@ -94,10 +95,9 @@ class PotSizeAndActionBehindMe:
 				for digit in digits_in_bet_amount:
 					if digit != '0':
 						return float(digit)
-			print(f'total_bet_amount_under_pot misdetected, the misdetect looks like: {digits_in_bet_amount} so setting it to 10000')
-			logger.info(f'total_bet_amount_under_pot misdetected, the misdetect looks like: {digits_in_bet_amount} so setting it to 10000')
-			return float(10000)  # if I return an extremely high pot amount I will fold most likely unless I have a monster.
-								# what ends up happening is that it detects a 3-bet automatically which initially confused me but with logging and print above makes more sense
+			os.system("echo 'BOTH pot_size and total_pot_size misdetected please look'")
+			os.system("say 'BOTH pot_size and total_pot_size misdetected please look'")
+			raise Exception
 
 
 # x = PotSizeAndActionBehindMe(1)
