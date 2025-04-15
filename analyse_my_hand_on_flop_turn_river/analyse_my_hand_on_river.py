@@ -418,7 +418,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         # I hit some straight on the turn IP, Opp check called, nothing changed on this board, but on other one something complete
         # Opp checked to me again -> BET
         if AMHOT.did_straight_complete_on_turn1 and AMHOT.turned_some_straight_turn1 and not AMHOR.did_board_pair_on_river1 and not AMHOR.did_i_river_flush_on_river1 and (AMHOT.nothing_completed_turn2 or AMHOT.did_straight_complete_on_turn2) or \
-                AMHOT.did_straight_complete_on_turn2 and AMHOT.turned_some_straight_turn2 and not AMHOR.did_board_pair_on_river2 and not AMHOR.did_i_river_flush_on_river2 (AMHOT.nothing_completed_turn1 or AMHOT.did_straight_complete_on_turn1):
+                AMHOT.did_straight_complete_on_turn2 and AMHOT.turned_some_straight_turn2 and not AMHOR.did_board_pair_on_river2 and not AMHOR.did_i_river_flush_on_river2 and (AMHOT.nothing_completed_turn1 or AMHOT.did_straight_complete_on_turn1):
             if no_players_in_pot <= 3:
                 if no_players_to_act_ahead_of_me == 0:
                     if extra_information.get('i_bet_on_turn') or extra_information.get('checked_on_turn'):

@@ -400,18 +400,18 @@ def go_to_the_right_street(action, street_we_are_on, extra_information,
                            AMHOF, AMHOT, AMHOR):
 
     if street_we_are_on == 'pre_flop_play':
-        # print('Running analysis pre_flop to see what action to take')
+        print('Running analysis pre_flop to see what action to take')
         # logger.info('Running analysis pre_flop to see what action to take')
         action, extra_information = run_this_on_pre_flop_app_dot_py(my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, street_we_are_on)
 
     elif street_we_are_on == 'on_flop':
-        # print('Running analysis on_flop to see what action to take')
+        print('Running analysis on_flop to see what action to take')
         # logger.info('Running analysis on_flop to see what action to take')
         action, extra_information = run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
                                                                     hand_ratings_board1_summary, hand_ratings_board2_summary,
                                                                     street_we_are_on)
     elif street_we_are_on == 'on_turn':
-        # print('Running analysis on_turn to see what action to take')
+        print('Running analysis on_turn to see what action to take')
         # logger.info('Running analysis on_turn to see what action to take')
         if not AMHOT:
             print('broke in app.py like 100 running turn analysis without filling in my turn hand ratings??? ')
@@ -420,7 +420,7 @@ def go_to_the_right_street(action, street_we_are_on, extra_information,
                                                                     street_we_are_on)
     elif street_we_are_on == 'on_river':
         print('Running analysis on_river to see what action to take')
-        logger.info('Running analysis on_river to see what action to take')
+        # logger.info('Running analysis on_river to see what action to take')
         # Note signature of run_this_on_the_river_app_dot_py is different from flop and turn, don't go change it.
         action, extra_information = run_this_on_the_river_app_dot_py(extra_information, flop_turn_river_cards_board_1, flop_turn_river_cards_board_2,
                                                                      AMHOF, AMHOT, AMHOR, my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
