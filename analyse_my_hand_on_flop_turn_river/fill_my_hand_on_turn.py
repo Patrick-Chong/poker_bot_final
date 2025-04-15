@@ -801,12 +801,16 @@ class FillMyHandOnTurn:
         This is if I have a normal straight draw on a striaght completed turn.
 
         e.g. turn is 6 5 3 and i have 4 3 in my hand.
-        This will be somethign 'weak'.
+        This will be something 'weak'.
         Not even enough to be marked as weak draw I think, but it is useful and comes up.
         It came from bot_run23 scenario1 on turn.
 
         N.B. This can only happen if there is ONE gap between any three straight completing cards!
         So let's consider first three cards and second three cards.
+
+        LATER ON ADDING:
+        e.g. K J 9, and I have two of those and one of the gappers, e.g. J 10 9.
+        Worth adding, I have hit this scenario a few times now.
         """
         turned_non_nut_straight_draw_on_straight_completed_turn1 = False
         turned_non_nut_straight_draw_on_straight_completed_turn2 = False
@@ -815,6 +819,7 @@ class FillMyHandOnTurn:
         first_three_turn2 = self.turn2_nums[:3]
         second_three_turn2 = self.turn2_nums[:3]
 
+        # one gapper
         if self.turn1_nums[2] - self.turn1_nums[0] == 3:  # 6 5 3
             if sum(card in self.num_list for card in first_three_turn1) >= 2:
                 turned_non_nut_straight_draw_on_straight_completed_turn1 = True
@@ -828,6 +833,29 @@ class FillMyHandOnTurn:
         if self.turn2_nums[3] - self.turn2_nums[1] == 3:  # 6 5 3
             if sum(card in self.num_list for card in second_three_turn2) >= 2:
                 turned_non_nut_straight_draw_on_straight_completed_turn2 = True
+        # breakpoint()
+        # two gapper (btw first three turn cards)
+        if self.turn1_nums[0] - self.turn1_nums[1] == 2 and self.turn1_nums[1] - self.turn1_nums[2] == 2:  # K J 9
+            if any(card in self.num_list for card in first_three_turn1):
+                if self.turn1_nums[0] - 1 in self.num_list  or self.turn1_nums[1] - 1 in self.num_list:
+                    turned_non_nut_straight_draw_on_straight_completed_turn1 = True
+        if self.turn2_nums[0] - self.turn2_nums[1] == 2 and self.turn2_nums[1] - self.turn2_nums[2] == 2:  # K J 9
+            if any(card in self.num_list for card in first_three_turn2):
+                if self.turn2_nums[0] - 1 in self.num_list  or self.turn2_nums[1] - 1 in self.num_list:
+                    turned_non_nut_straight_draw_on_straight_completed_turn2 = True
+
+        # two gapper (btw second three turn cards);
+        # Need to check first and second turn cards are far away enough so no higher straights are made
+        # Let's say they need to be at least 3 away from each other
+        if self.turn1_nums[0] - self.turn1_nums[1] >= 3 and self.turn1_nums[1] - self.turn1_nums[2] == 2 and self.turn1_nums[2] - self.turn1_nums[3] == 2:  # 7 5 3
+            if any(card in self.num_list for card in second_three_turn1):
+                if self.turn1_nums[1] - 1 in self.num_list or self.turn1_nums[2] - 1 in self.num_list:
+                    turned_non_nut_straight_draw_on_straight_completed_turn1 = True
+        if self.turn2_nums[0] - self.turn2_nums[1] >= 3 and self.turn2_nums[1] - self.turn2_nums[2] == 2 and self.turn2_nums[2] - self.turn2_nums[3] == 2:  # 7 5 3
+            if any(card in self.num_list for card in second_three_turn2):
+                if self.turn2_nums[1] - 1 in self.num_list or self.turn2_nums[2] - 1 in self.num_list:
+                    turned_non_nut_straight_draw_on_straight_completed_turn2 = True
+
         # Nullify
         turned_non_nut_straight_draw_on_straight_completed_turn1 = False if self.did_board_pair_on_turn1 or self.did_flush_completed_on_turn1 else turned_non_nut_straight_draw_on_straight_completed_turn1
         turned_non_nut_straight_draw_on_straight_completed_turn2 = False if self.did_board_pair_on_turn2 or self.did_flush_completed_on_turn2 else turned_non_nut_straight_draw_on_straight_completed_turn2

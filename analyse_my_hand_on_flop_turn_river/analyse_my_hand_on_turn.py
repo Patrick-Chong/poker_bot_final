@@ -765,6 +765,28 @@ class AnalyseTurnDecision:
                 else:
                     if not has_it_been_three_bet:
                         return 'CALL', False
+
+        # bot_run63_scenario1 I have nut straight on flop and turn was checked on flop
+        # on other turn I have straight_draw_to_non_nut_straight straight completed and a flush draw.
+        # Someone bet, I should call at the very least.
+        # TODO: check that both straights aren't similar or I could be getting rolled!
+        if extra_information.get('i_bet_on_flop') or extra_information.get('checked_on_flop'):
+            if AMHOF.flopped_nut_straight_flop1 and AMHOT.turned_nut_straight_turn1:
+                if (AMHOT.turned_non_nut_straight_draw_on_straight_completed_turn2 and AMHOT.turned_some_flush_draw_on_turn2) or (
+                        AMHOT.turned_non_nut_straight_draw_on_straight_completed_turn2 and AMHOT.turned_some_set_turn2):
+                    return 'BET', True
+                if AMHOT.turned_non_nut_straight_draw_on_straight_completed_turn2 or AMHOT.turned_some_flush_draw_on_turn2 or AMHOT.turned_some_set_turn2:
+                    if guy_to_right_bet_size and not has_it_been_three_bet:
+                        return 'CALL', False
+            # same as above but with turns switched around
+            if AMHOF.flopped_nut_straight_flop2 and AMHOT.turned_nut_straight_turn2:
+                if (AMHOT.turned_non_nut_straight_draw_on_straight_completed_turn1 and AMHOT.turned_some_flush_draw_on_turn1) or (
+                        AMHOT.turned_non_nut_straight_draw_on_straight_completed_turn1 and AMHOT.turned_some_set_turn1):
+                    return 'BET', True
+                if AMHOT.turned_non_nut_straight_draw_on_straight_completed_turn1 or AMHOT.turned_some_flush_draw_on_turn1 or AMHOT.turned_some_set_turn1:
+                    if guy_to_right_bet_size and not has_it_been_three_bet:
+                        return 'CALL', False
+
         # breakpoint()
         # dec_X10_2024 - scenario2_low_spr_turned_nut_straight_one_board
         # bot_run38_scenario2
@@ -801,7 +823,7 @@ class AnalyseTurnDecision:
                                             my_SPR_before_any_betting, no_players_in_pot,
                                             has_it_been_three_bet, am_i_in_position_to_bettor,
                                             higest_SPR_of_other_players_in_pot):
-
+        # breakpoint()
         # bot_run47_scenario9 SPR <= 2.5 btw myself or opp ; I was aggressor on flop
         # One turn I have set with some flush draw (non-obv str8 completed), other turn I turned some straight nut flush draw
         if extra_information.get('i_bet_on_flop'):
@@ -1116,7 +1138,7 @@ class AnalyseTurnDecision:
                                                       my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet, am_i_in_position_to_bettor,
                                                       higest_SPR_of_other_players_in_pot)
 
-        # Treat straight completing on turn separately (I may not have straight)
+        # Treat straight completing on turn separately (I may not have NUT straight, if I did it would go into function above)
         if AMHOT.did_straight_complete_on_turn1 or AMHOT.did_straight_complete_on_turn2:
             straight_cond_met, action_on_turn, check_raise = self.straight_completed_on_turn_analysis(no_players_to_act_ahead_of_me, extra_information,
                                                             guy_to_right_bet_size, hand_ratings_turn1_summary,

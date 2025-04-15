@@ -14,7 +14,7 @@ class TestTurnScenarios:
     def analyse_turn(self, guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
                      hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT,
                      extra_information, no_players_to_act_ahead_of_me, my_SPR,
-                     my_SPR_before_any_betting, has_it_been_three_bet, player_plaques, SPR_of_table,
+                     my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,
                      no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF, SPR_of_table_not_including_me):
 
         ATD = AnalyseTurnDecision(guy_to_right_bet_size,pot_size, my_position, num_list, suit_list, big_blind)
@@ -61,7 +61,7 @@ class TestScenarios(TestTurnScenarios):
         action_on_turn, check_raise_hand_condition = self.analyse_turn(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
                                                                        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT,
                                                                        extra_information, no_players_to_act_ahead_of_me, my_SPR,
-                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,
                                                                        no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF,
                                                                        SPR_of_table_not_including_me)
         breakpoint()
