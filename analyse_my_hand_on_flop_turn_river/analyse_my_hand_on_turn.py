@@ -118,7 +118,7 @@ class AnalyseTurnDecision:
         # THE EXCEPTION is if I hit trips and top card paired
         # Keep in mind, ***** this function is for any houses that is not the nuts and not strong *******
 
-        # breakpoint()
+        breakpoint()
         # bot_run28 scenario6 turned_trips on both turns, I was aggressor on flop
         # bot_run28 scenario9, same as above
         if AMHOT.turned_trips_turn1 and AMHOT.turned_trips_turn2:
@@ -134,7 +134,7 @@ class AnalyseTurnDecision:
                                                    AMHOF, AMHOT, my_SPR, my_SPR_before_any_betting, no_players_in_pot,
                                                    has_it_been_three_bet, higest_SPR_of_other_players_in_pot,
                                                    am_i_in_position_to_bettor)
-
+        breakpoint()
         # bot_run25_scenario5_trips_non_shared
         if (AMHOT.turned_trips_non_shared_tcp_turn1 and (any([hand_ratings_turn2_summary[rated] for rated in hand_ratings_turn2_summary]) or turned_something_weak_turn2 or
                                                                my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5)) or \
@@ -455,8 +455,8 @@ class AnalyseTurnDecision:
         # BET from any position, although I am losing to nut flush, I am beating any non-flushes,
         # and 3/4ing someone with same straight on other board without the nut flush
         if extra_information.get('i_bet_on_flop'):
-            if (AMHOT.turned_nut_flush_draw_above_ten_turn1 and AMHOF.is_straight_completed_on_flop1 and AMHOT.turned_nut_straight_turn2 and AMHOT.open_or_closed_straight_turn2=='C') or \
-                    (AMHOT.turned_nut_flush_draw_above_ten_turn2 and AMHOF.is_straight_completed_on_flop2 and AMHOT.turned_nut_straight_turn1 and AMHOT.open_or_closed_straight_turn1 == 'C'):
+            if (AMHOT.turned_nut_flush_above_ten_turn1 and AMHOF.is_straight_completed_on_flop1 and AMHOT.turned_nut_straight_turn2 and AMHOT.open_or_closed_straight_turn2=='C') or \
+                    (AMHOT.turned_nut_flush_above_ten_turn2 and AMHOF.is_straight_completed_on_flop2 and AMHOT.turned_nut_straight_turn1 and AMHOT.open_or_closed_straight_turn1 == 'C'):
                 if not guy_to_right_bet_size:
                     return 'BET', False
                 else:
@@ -877,16 +877,15 @@ class AnalyseTurnDecision:
                 return True, 'BET', True
 
         # some set one turn, flush + straight draw other turn
-        if (AMHOT.turned_some_set_nothing_completed_turn1 and AMHOT.turned_some_straight_and_flush_draw_turn2) or \
-            (AMHOT.turned_some_set_nothing_completed_turn2 and AMHOT.turned_some_straight_and_flush_draw_turn1):
-            if no_players_to_act_ahead_of_me <= 1:
-                if not guy_to_right_bet_size:
-                    return True, 'BET', False
-                else:
-                    return True, 'CALL', False
-            if extra_information.get('i_bet_on_flop') or extra_information.get('checked_on_flop'):
-                if guy_to_right_bet_size and not has_it_been_three_bet:
-                    return True, 'CALL', False
+        if extra_information.get('i_bet_on_flop') or extra_information.get('checked_on_flop'):
+            if (AMHOT.turned_some_set_nothing_completed_turn1 and AMHOT.turned_some_straight_and_flush_draw_turn2) or \
+                (AMHOT.turned_some_set_nothing_completed_turn2 and AMHOT.turned_some_straight_and_flush_draw_turn1):
+                if no_players_to_act_ahead_of_me <= 1:
+                    if not guy_to_right_bet_size:
+                        return True, 'BET', False
+                    else:
+                        if not has_it_been_three_bet:
+                            return True, 'CALL', False
 
         # some set one turn, also set on other turn but straight completed
         # Betting if I am second last or last to act as semi-bluff
@@ -1076,6 +1075,12 @@ class AnalyseTurnDecision:
             any([hand for hand in (hand_ratings_turn2_summary[level] for level in hand_ratings_turn2_summary)])):
             if my_SPR_before_any_betting <= 0.5 or higest_SPR_of_other_players_in_pot <= 0.5:
                 return 'BET', False
+
+        # bot_run63_scenario4, nut straight one turn and flush completed on other, if my_SPR <= 1 or opp's SPR <= 1
+        # I should definitely get it in
+        if hand_ratings_turn1_summary.get('shared_nuts') or hand_ratings_turn2_summary.get('shared_nuts'):
+            if my_SPR_before_any_betting <= 1 or higest_SPR_of_other_players_in_pot <= 1:
+                return 'BET', True
 
         # TO DO: add here if my_SPR <= 1 or even 2 on the turn and straight made on one of the turns then just get it in??
         # Regardless of other turn.

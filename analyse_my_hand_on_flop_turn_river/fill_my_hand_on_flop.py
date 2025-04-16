@@ -1155,6 +1155,11 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_nut_house_on_flop1 = (self.nut_house_on_flop_generator[0] or self.flopped_nut_house_lower_card_paired_flop1)
         self.flopped_nut_house_on_flop2 = (self.nut_house_on_flop_generator[1] or self.flopped_nut_house_lower_card_paired_flop2)
 
+        # nut house LOCKED - where paired card is 10 or higher, and non-paired card is 9 or higher
+        self.flopped_locked_nut_house_on_flop = self.flopped_locked_house()
+        self.flopped_locked_nut_house_on_flop1 = self.flopped_locked_nut_house_on_flop[0]
+        self.flopped_locked_nut_house_on_flop2 = self.flopped_locked_nut_house_on_flop[1]
+
         # trips top card paired non-shared
         self.trips_tcp_not_shared_flop_generator = self.trips_tcp_not_shared_flop()
         self.trips_tcp_not_shared_flop1 = self.trips_tcp_not_shared_flop_generator[0]
@@ -1634,6 +1639,14 @@ class FillHandOnFlop(FlopHelper):
                 if self.flop2_nums[1] in self.flop1_nums:
                     flopped_nut_house_on_flop2 = True
         return flopped_nut_house_on_flop1, flopped_nut_house_on_flop2
+
+    def flopped_locked_house(self):
+        """
+        # nut house LOCKED - where paired card is 10 or higher, and non-paired card is 9 or higher
+        """
+        flopped_locked_nut_house_flop1 = True if self.is_board_paired_on_flop1 and self.flopped_nut_house_on_flop1 and self.flop1_nums[0] >= 10 and self.flop1_nums[2] >= 9 else False
+        flopped_locked_nut_house_flop2 = True if self.is_board_paired_on_flop2 and self.flopped_nut_house_on_flop2 and self.flop2_nums[0] >= 10 and self.flop2_nums[2] >= 9 else False
+        return flopped_locked_nut_house_flop1, flopped_locked_nut_house_flop2
 
     def nut_flush_draw_any_set(self):
         nut_flush_draw_top_set_flop1 = True if self.nut_flush_draw_flop1 and self.flopped_what_set_flop1 == 'top' else False

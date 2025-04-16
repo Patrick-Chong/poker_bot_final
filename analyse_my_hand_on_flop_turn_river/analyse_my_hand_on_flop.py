@@ -70,6 +70,14 @@ class AnalyseFlopDecision:
             if not guy_to_right_bet_size:
                 if no_players_to_act_ahead_of_me <= 1:
                     return 'BET', True
+        # breakpoint()
+
+        # bot_run63_scenario2 flopped nut 'locked' house on one of the flops
+        # TODO: later consider if it has been raised, and add continuation on turn if someone calls! And if nut locked house changes or does not;
+        # I may already have a continuation on the turn if nut house doesn't change and I am aggressor on flop.
+        if AMHOF.flopped_locked_nut_house_on_flop1 or AMHOF.flopped_locked_nut_house_on_flop2:
+            if not guy_to_right_bet_size:
+                return 'BET', False
 
         # check/folding, hand not strong enough to continue
         if not guy_to_right_bet_size:
@@ -170,7 +178,7 @@ class AnalyseFlopDecision:
                                 return 'FOLD', False
                             else:
                                 return 'CALL', False
-
+        # breakpoint()
         # bot_run7 scenario5 trips on both boards, one top card paired and other non-top card paired
         # To generalise, let's say if trips both boards, then bet if not bet.
         # If bet, call. If three bet, only call if you have top card paired trips with 3 or more overs on one of the flops.
@@ -290,10 +298,14 @@ class AnalyseFlopDecision:
         # SEMI-BLUFF, if I have monster draw one board and other board paired, checked to me in IP -> BET
         # One thing, I wouldn't want to do this if SPR was too low! (I think)
         # Just bet for now and see what happens, worst thing I have monster draw on OB
-        if (hand_ratings_flop1_summary.get('monster_draw') and AMHOF.is_board_paired_on_flop2) or \
-                (hand_ratings_flop2_summary.get('monster_draw') and AMHOF.is_board_paired_on_flop1):
+        # Similar but separate to above, bot_run63_scenario3 with made_nuts_but_likely_to_change (I had 'top' set on other board)
+        # breakpoint()
+        if ((hand_ratings_flop1_summary.get('monster_draw') or hand_ratings_flop1_summary.get('made_nuts_but_likely_to_change')) and AMHOF.is_board_paired_on_flop2) or \
+                ((hand_ratings_flop2_summary.get('monster_draw') or hand_ratings_flop2_summary.get('made_nuts_but_likely_to_change')) and AMHOF.is_board_paired_on_flop1):
             # CONSIDER changing this to take a free card? If too much resistance, but I do like this semi-bluff
-            if no_players_to_act_ahead_of_me <= 1 and my_SPR_before_any_betting >= 9 and higest_SPR_of_other_players_in_pot >= 9:
+            # I think can make the below SPR 3 instead of 5. It is a one and done bluff, but if I improve on turn I will go all in.
+            # Otherwise since I am in position I will take free card!
+            if no_players_to_act_ahead_of_me <= 1 and my_SPR_before_any_betting >= 5 and higest_SPR_of_other_players_in_pot >= 5:
                 if not guy_to_right_bet_size:
                     return 'BET', False
             # FOLD to any raises, unless SPR is super low like < 1. Then I'm priced in.
@@ -414,6 +426,15 @@ class AnalyseFlopDecision:
                 if not guy_to_right_bet_size:
                     return 'BET', False
             # FOLD to any raises, unless SPR is super low like < 1. Then I'm priced in.
+
+
+        # bot_run63_scenario6 I have second nut flush and straight complete on other board
+        # I am last to act. Should BET as SEMI-bluff/for value
+        if (AMHOF.flopped_second_nut_flush_flop1 and (AMHOF.nothing_completed_flop2 or AMHOF.is_straight_completed_on_flop2)) or \
+            (AMHOF.flopped_second_nut_flush_flop2 and (AMHOF.nothing_completed_flop1 or AMHOF.is_straight_completed_on_flop1)):
+            if no_players_to_act_ahead_of_me <= 1:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
 
         # Check/Folding
         if guy_to_right_bet_size:
@@ -1141,7 +1162,16 @@ class AnalyseFlopDecision:
             (AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.nothing_completed_flop1):
             if my_SPR_before_any_betting >= 9 and higest_SPR_of_other_players_in_pot >= 9:
                 if guy_to_right_bet_size and not has_it_been_three_bet:
-                    if total_pot_including_bets >= pot_size * 3:  # at least one called to the bet
+                    if (total_pot_including_bets >= pot_size * 3) or no_players_to_act_ahead_of_me >= 3:  # at least one called to the bet
+                        return 'CALL', False
+        # bot_run63_scenario4 similar to above but someone bet, it is my turn to act and lots of players behind me who checked or are yet to act
+        # IDENTICAL TO THE ABOVE bot_run35, but here I also have top two pair, and so I am lowering threshold of SPR to >= 4,
+        # since I have more outs!
+        if (AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_top_two_pair_flop1 and AMHOF.nothing_completed_flop2) or \
+            (AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.flopped_top_two_pair_flop2 and AMHOF.nothing_completed_flop1):
+            if my_SPR_before_any_betting >= 4 and higest_SPR_of_other_players_in_pot >= 4:
+                if guy_to_right_bet_size and not has_it_been_three_bet:
+                    if (total_pot_including_bets >= pot_size * 3) or no_players_to_act_ahead_of_me >= 3:  # at least one called to the bet
                         return 'CALL', False
 
         # bot_run41_scenario4 AK top two pair with nut flush draw, I am OOP, but highest SPR <= 5

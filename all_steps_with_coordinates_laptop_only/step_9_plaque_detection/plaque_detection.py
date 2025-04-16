@@ -1,6 +1,7 @@
 import logging
 logging.getLogger('PIL').setLevel(logging.ERROR)
 import sys
+import os
 from PIL import Image
 import pytesseract
 import pyautogui
@@ -68,10 +69,14 @@ def detect_colour_of_my_button(all_plaque_paths):
     return colour_of_plaques
 
 
-def get_plaques(my_position):
+def get_plaques(my_position, chips_detection):
     """
     crop_rectangle tuple represents
     (LEFT, UPPER, RIGHT, LOWER).
+
+    LATER ADDING chips_detection:
+    - This will be set any 'orange' player plaques to blue if no chips detected in fron tof them.
+    Because there are times when avatars have orange on them and this gets detected as an orange plaque, incorrectly.
     """
     stack_tracker = dict()
     # App coordinates
@@ -129,6 +134,12 @@ def get_plaques(my_position):
     # guy to my left, then two to my left, and so on going round clockwise
     for colour in colour_of_plaques[1:]:
         player_plaques[pointer] = colour
+        # if player_plaque is orange, but no chips in front of them, set it to blue, and SAY SOMETHING OUT LOUD
+        if colour == 'orange' and not chips_detection.get(pointer):
+            player_plaques[pointer] = 'blue'
+            os.system("echo 'AN orange player plaque was detected without chips in front of player'")
+            os.system("say 'AN orange player plaque was detected without chips in front of player'")
+
         pointer += 1
         pointer %= 7
         if pointer == 0:

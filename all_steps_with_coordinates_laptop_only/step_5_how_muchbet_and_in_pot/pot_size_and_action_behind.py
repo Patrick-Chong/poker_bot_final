@@ -31,6 +31,13 @@ class PotSizeAndActionBehindMe:
 		N.B. The pot size is the number that's higher up; it won't change as people bet on the current street.
 		Whereas the number that's just below it is the 'total current bet' and includes the bets/calls currently
 		out there.
+
+		N.B. / (R) CORRECTING POT_SIZE
+		See bot_run64_flop scenario5, pot_size was detected as 210 instead of 2.10.
+		Big_blind was 0.2.
+		Max buy in is 20.
+
+		if pot_size >= 6 X big_blinds X100 (120 in this case) -> divide pot_size by 100.
 		"""
 		if pre_flop:  # not needed pre_flop, we compare amount on our button to blinds
 			return False
@@ -56,22 +63,29 @@ class PotSizeAndActionBehindMe:
 					final_pot_size += char
 			try:
 				final_pot_size = float(final_pot_size)
-				# if final_pot_size >= big_blind * 18:
-					# print('###############BIG POT ALERT!!###################')
-					# logger.info('###############BIG POT ALERT!!###################')
-					# print(f'pot_size = {final_pot_size}')
-					# logger.info(f'pot_size = {final_pot_size}')
+
+				# See bottom of function comments; correct decimal detection
+				if final_pot_size >= big_blind * 100 * 6:
+					final_pot_size = final_pot_size / 100
 				return final_pot_size
 			except:
 				# Could not detect pot_size image, so look if can detect total_bet_amount_under_pot
-				total_bet_amount_under_pot = self.total_bet_amount_under_pot()
+				total_bet_amount_under_pot = self.total_bet_amount_under_pot(big_blind)
 				logger.info(f'# Issue detecting pot_size so returning total_bet_amount_under_pot, which is {total_bet_amount_under_pot}')
 				return total_bet_amount_under_pot
 
-	def total_bet_amount_under_pot(self):
+	def total_bet_amount_under_pot(self, big_blind):
 		"""
 		This function will scan the number below the pot number, and return it.
 		(LEFT, UPPER, RIGHT, LOWER)
+
+		N.B. / (R) CORRECTING POT_SIZE - not that below scenario was pot_size being misdetected as way too big but could happen
+										 to total_pot_size_incl_bet all the same
+		See bot_run64_flop scenario5, pot_size was detected as 210 instead of 2.10.
+		Big_blind was 0.2.
+		Max buy in is 20.
+
+		if pot_size >= 6 X big_blinds X100 (120 in this case) -> divide pot_size by 100.
 		"""
 		total_bet_amount_under_pot_ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pot_size.png", region=(
 			878, 653, 64, 24))
@@ -88,6 +102,8 @@ class PotSizeAndActionBehindMe:
 		# misdetected '7.00' with '7A00\n' before
 		try:
 			total_bet_amount_under_pot =float(total_bet_amount_under_pot)
+			if total_bet_amount_under_pot >= big_blind * 100 * 6:
+				total_bet_amount_under_pot = total_bet_amount_under_pot / 100
 			return total_bet_amount_under_pot
 		except:
 			digits_in_bet_amount = [dig for dig in total_bet_amount_under_pot if dig.isdigit()]
