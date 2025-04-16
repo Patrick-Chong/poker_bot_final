@@ -243,6 +243,14 @@ class TestScenarios(TestTurnScenarios):
         So I'm sure the stacks were misdetected and set as the same as each other.
 
         ADDING - stack_tracker to logging.
+
+        STACKS ARE BEIN GMISDETECTED BIG TIME!!!!
+        fROM THE FLOP ONWARDS; THE STACK IS BEING SET TO MY OWN.
+        AND MY SPR DOESN'T LOOK LIKE IT'S BEING DETECTED COIRRECTLY EITHER.
+
+        CHECK!!!
+
+        CAN'T REALLY CHECK WITHOUT KNOWING STACK_TRACKER - ADDED IT TO LOGGING.
         """
         my_position = 6
         num_list = [13, 11, 9, 8, 3, 2]
@@ -268,6 +276,59 @@ class TestScenarios(TestTurnScenarios):
 
         # action_on_flop = CALLd just as a filler so things don't break downstream
         AMHOF = FillHandOnFlop(num_list, suit_list, [[14, 'H'], [13, 'C'], [10, 'H']], [[14, 'C'], [11, 'S'], [9, 'D']], my_position, extra_information)
+
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
+
+        action_on_turn, check_raise_hand_condition = self.analyse_turn(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table_not_including_me,
+                                                                       no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF,
+                                                                       SPR_of_table_not_including_me)
+        breakpoint()
+        assert action_on_turn == 'BET'
+        assert not check_raise_hand_condition
+
+    # bot_run63 28:22
+    def test_bot_run_scenario6(self):
+        """
+        Not sure why I am calling on the turn - I have nothing, literally.
+
+        Pot_size is misdetected but I am using total_pot_including_bets to calculate SPR, so that is calculated correctly.
+
+        AHH, guy_to_right_bet_size=0! So it is thinking that it is checking...
+
+        Ahh got it - guy_to_right_bet_size = 0, because pot_size is misdetected and I set guy_to_right_bet_size = 0
+        based on comparing pot_size and total_pot_size!!!!
+
+        ADDING:
+        - raising Exception if pot_size misdetected, it won't break the bot, it will just say something and fold the
+        current hand and move to the next street.
+        """
+        my_position = 3
+        num_list = [14, 11, 11, 8, 6, 4]
+        suit_list = ['S', 'S', 'D', 'C', 'D', 'S']
+        big_blind = 0.2
+
+        turn1, turn2 = [[13, 'D'], [10, 'S'], [9, 'D'], [5, 'C']], [[14, 'D'], [9, 'H'], [7, 'C'], [6, 'C']]
+        pot_size = 710.0
+        total_pot_including_bets = 14.2
+        guy_to_right_bet_size = 0
+        has_it_been_three_bet = False
+        player_plaques = {3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey', 1: 'orange', 2: 'grey'}
+        no_players_to_act_ahead_of_me = 0
+        no_players_in_pot = 2
+        my_SPR = 2.7105633802816906
+        my_SPR_before_any_betting = 2.7105633802816906
+        SPR_of_table_not_including_me = {3: 2.7105633802816906, 4: 0.0, 5: 0.0, 6: 0.0, 1: 2.71830985915493, 2: 0.0}
+        am_i_in_position_to_bettor = True
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
+                             'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': False,
+                             'checked_on_turn': True, 'my_on_river_action': 'BET'}
+
+        # action_on_flop = CALLd just as a filler so things don't break downstream
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[13, 'D'], [9, 'D'], [5, 'C']], [[14, 'D'], [7, 'C'], [6, 'C']], my_position, extra_information)
 
 
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2, extra_information, AMHOF)

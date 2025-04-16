@@ -69,10 +69,12 @@ class PotSizeAndActionBehindMe:
 					final_pot_size = final_pot_size / 100
 				return final_pot_size
 			except:
+				# WARNING!!!!!
+				# You cannot set pot_size to total_bet_amount_under_pot;
+				# Because I calculate guy_to_right_bet_size = 0 based on comparing pot_size and total_pot_size_incl_bets
+
 				# Could not detect pot_size image, so look if can detect total_bet_amount_under_pot
-				total_bet_amount_under_pot = self.total_bet_amount_under_pot(big_blind)
-				logger.info(f'# Issue detecting pot_size so returning total_bet_amount_under_pot, which is {total_bet_amount_under_pot}')
-				return total_bet_amount_under_pot
+				return 0
 
 	def total_bet_amount_under_pot(self, big_blind):
 		"""

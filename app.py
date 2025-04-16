@@ -439,7 +439,7 @@ def go_to_the_right_street(action, street_we_are_on, extra_information,
         action, extra_information = run_this_on_the_river_app_dot_py(extra_information, flop_turn_river_cards_board_1, flop_turn_river_cards_board_2,
                                                                      AMHOF, AMHOT, AMHOR, my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
                                                                      hand_ratings_board1_summary, hand_ratings_board2_summary, street_we_are_on)
-    print(f'my action on {street_we_are_on} is {action}')
+    # print(f'my action on {street_we_are_on} is {action}')
     return action, extra_information
 
 
@@ -448,6 +448,12 @@ def run_this_on_pre_flop_app_dot_py(does_my_hand_meet_5k_strat, extra_pre_flop_h
     chips_detection = cc.detect_chips_in_front_of_players(my_position)
     # N.B. pre_flop there is no pot size, only the total pot amount including bets, just take it as pot size
     pot_size = PSABM.total_bet_amount_under_pot(big_blind)
+    if pot_size == 0:
+        # MUST GET pot_size right; a lot of things like guy_to_right_bet_size is based on it!!!
+        os.system("echo 'pot size could not be detected, folding please look'")
+        os.system("say 'pot size could not be detected, folding please look'")
+        logger.error(f'#########  WARNING:  pot_size detected as 0 ##########################')
+        raise Exception
     total_pot_including_bets = pot_size if not any(chips_detection[plyr_chips] for plyr_chips in chips_detection) else PSABM.total_bet_amount_under_pot(big_blind)
 
     player_plaques = get_plaques(my_position, chips_detection)  # dictionary of player position to their color of plaque
@@ -562,6 +568,12 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
     PSABM = PotSizeAndActionBehindMe(my_position)
     chips_detection = cc.detect_chips_in_front_of_players(my_position)
     pot_size = PSABM.pot_size(big_blind)
+    if pot_size == 0:
+        # MUST GET pot_size right; a lot of things like guy_to_right_bet_size is based on it!!!
+        os.system("echo 'pot size could not be detected, folding please look'")
+        os.system("say 'pot size could not be detected, folding please look'")
+        logger.error(f'#########  WARNING:  pot_size detected as 0 ##########################')
+        raise Exception
     total_pot_including_bets = pot_size if not any(chips_detection[plyr_chips] for plyr_chips in chips_detection) else PSABM.total_bet_amount_under_pot(big_blind)
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
@@ -606,12 +618,6 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
     #     os.system("echo 'Calling a three bet, please look'")
     #     os.system("say 'Calling a three bet, please look'")
 
-    if not pot_size:
-        # pot_size detected as 0 recently, which is an issue because guy_to_right_bet_size will be set to 0
-        os.system("echo 'Pot size detected as zero on flop, folding, please check'")
-        os.system("say 'Pot size detected as zero on flop, folding, please check'")
-        action_on_flop = 'FOLD'
-
     if action_on_flop == 'FOLD':
         pass
     else:
@@ -647,6 +653,12 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
     PSABM = PotSizeAndActionBehindMe(my_position)
     chips_detection = cc.detect_chips_in_front_of_players(my_position)
     pot_size = PSABM.pot_size(big_blind)
+    if pot_size == 0:
+        # MUST GET pot_size right; a lot of things like guy_to_right_bet_size is based on it!!!
+        os.system("echo 'pot size could not be detected, folding please look'")
+        os.system("say 'pot size could not be detected, folding please look'")
+        logger.error(f'#########  WARNING:  pot_size detected as 0 ##########################')
+        raise Exception
     total_pot_including_bets = pot_size if not any(chips_detection[plyr_chips] for plyr_chips in chips_detection) else PSABM.total_bet_amount_under_pot(big_blind)
     player_plaques = get_plaques(my_position, chips_detection)  # dictionary of player position to their color of plaque
     has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets) else False
@@ -687,12 +699,6 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
     #     os.system("echo 'Calling a three bet, please look'")
     #     os.system("say 'Calling a three bet, please look'")
 
-    if not pot_size:
-        # pot_size detected as 0 recently, which is an issue because guy_to_right_bet_size will be set to 0
-        os.system("echo 'Pot size detected as zero on flop, folding, please check'")
-        os.system("say 'Pot size detected as zero on flop, folding, please check'")
-        action_on_turn = 'FOLD'
-
     if action_on_turn == 'FOLD':
         pass
     else:
@@ -727,6 +733,12 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
     PSABM = PotSizeAndActionBehindMe(my_position)
     chips_detection = cc.detect_chips_in_front_of_players(my_position)
     pot_size = PSABM.pot_size(big_blind)
+    if pot_size == 0:
+        # MUST GET pot_size right; a lot of things like guy_to_right_bet_size is based on it!!!
+        os.system("echo 'pot size could not be detected, folding please look'")
+        os.system("say 'pot size could not be detected, folding please look'")
+        logger.error(f'#########  WARNING:  pot_size detected as 0 ##########################')
+        raise Exception
     total_pot_including_bets = pot_size if not any(chips_detection[plyr_chips] for plyr_chips in chips_detection) else PSABM.total_bet_amount_under_pot(big_blind)
     player_plaques = get_plaques(my_position, chips_detection)  # dictionary of player position to their color of plaque
     has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets) else False
@@ -773,12 +785,6 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
                                                             pot_size, my_SPR, my_SPR_before_any_betting, stack_tracker, guy_to_right_bet_size,
                                            'river', check_raise_hand_condition, SPR_of_table_not_including_me,
                                                             big_blind, no_players_in_pot)
-
-    if not pot_size:
-        # pot_size detected as 0 recently, which is an issue because guy_to_right_bet_size will be set to 0
-        os.system("echo 'Pot size detected as zero on flop, folding, please check'")
-        os.system("say 'Pot size detected as zero on flop, folding, please check'")
-        action_on_river = 'FOLD'
 
     if action_on_river == 'FOLD':
         pass

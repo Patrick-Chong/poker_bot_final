@@ -339,6 +339,14 @@ class AnalyseFlopDecision:
             if not guy_to_right_bet_size:
                 return 'BET', False
 
+        # bot_run63_scenario7 I am in position nut flush one board and other is paired
+        if AMHOF.flopped_nut_flush_flop1 or AMHOF.flopped_nut_flush_flop2:
+            if not guy_to_right_bet_size:
+                return 'BET', False
+            else:
+                # TODO: add further scenarios here if one board is paired and I have no part of it
+                return 'CALL', False
+
         # breakpoint()
         # Check/Folding
         if guy_to_right_bet_size:

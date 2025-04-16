@@ -16,6 +16,9 @@ def get_stack_sizes(my_position, fold_tracker, pot_size):
 	"""
 	crop_rectangle tuple represents
 	(LEFT, UPPER, RIGHT, LOWER).
+
+	Adding later if misdetected stack of anyone, then set it to the highest one!
+	This is the safest thing to do.
 	"""
 	stack_tracker = dict()
 	# App coordinates
