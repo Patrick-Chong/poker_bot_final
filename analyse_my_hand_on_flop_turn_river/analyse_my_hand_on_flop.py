@@ -279,15 +279,13 @@ class AnalyseFlopDecision:
                 else:
                     if not has_it_been_three_bet:
                         return 'CALL', False
-
+        # breakpoint()
         # semi -bluffs
         # bot_run13 - scenario8_second_set_kings_noth_complete_one_flop_board_paired_low_ob
         if (any([hand_ratings_flop1_summary.get('made_hand_unlikely_to_change'),
-                hand_ratings_flop1_summary.get('made_hand_but_pot_dominated'),
                 hand_ratings_flop1_summary.get('strong_draw'),
                 hand_ratings_flop1_summary.get('monster_draw')]) and AMHOF.high_or_low_paired_board_flop2 == 'low') or \
             (any([hand_ratings_flop2_summary.get('made_hand_unlikely_to_change'),
-                  hand_ratings_flop2_summary.get('made_hand_but_pot_dominated'),
                   hand_ratings_flop2_summary.get('strong_draw'),
                   hand_ratings_flop2_summary.get('monster_draw')]) and AMHOF.high_or_low_paired_board_flop1 == 'low'):
             # ANY 3-bets -> FOLD, my hand is not-nutted. But could be on the turn! So continue if just singular bet.
@@ -487,7 +485,7 @@ class AnalyseFlopDecision:
                 # TODO: add more details later, if my top set is on one toned flop, and if I have any chance of hitting nuts on other board
                 if guy_to_right_bet_size and not has_it_been_three_bet:
                     return 'CALL', False
-
+        # breakpoint()
         # top set and nut wrap + weak_draw other flop
         # bot_run42_scenario9
         if (AMHOF.flopped_top_set_nut_wrap_flop1 and (hand_ratings_flop2_summary.get('weak_draw') or hand_ratings_flop2_summary.get('strong_draw') or hand_ratings_flop2_summary.get('monster_draw')) or
@@ -1246,6 +1244,14 @@ class AnalyseFlopDecision:
                 (AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.flopped_what_set_flop1 == 'top'):
             if guy_to_right_bet_size and not has_it_been_three_bet:
                 return 'CALL', False
+
+        # bot_run63_scenario8 nut flush draw on straight completed (or nothing completed) flop.
+        # Other flop I have top two pair one-toned flop. Checked to me in position -> BET
+        if (AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_top_two_pair_flop2 and not AMHOF.flop2_two_toned) or \
+                (AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.flopped_top_two_pair_flop1 and not AMHOF.flop1_two_toned):
+            if not guy_to_right_bet_size:
+                if no_players_to_act_ahead_of_me <= 1:
+                    return 'BET', False
 
         # breakpoint()
         # check folding, hand not strong enough
