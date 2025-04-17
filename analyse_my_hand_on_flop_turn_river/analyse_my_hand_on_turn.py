@@ -571,12 +571,29 @@ class AnalyseTurnDecision:
         # fold on river too.
         # Actually I think only call if SPR >= 3. You have to have implied odds for river
         # Because the straight is unlikely to change. In video it is 2-3 so let's say 2 for now.
-        if (AMHOT.turned_top_set_nothing_completed_turn1 and AMHOT.did_straight_complete_on_turn2 and any([AMHOT.turned_some_set_turn2 or AMHOT.is_flush_draw_on_turn2 or AMHOT.turned_nut_straight_draw_turn2])) or (
-                AMHOT.turned_top_set_nothing_completed_turn2 and AMHOT.did_straight_complete_on_turn1 and any([AMHOT.turned_some_set_turn1 or AMHOT.is_flush_draw_on_turn1 or AMHOT.turned_nut_straight_draw_turn1])):
+        if (AMHOT.turned_top_set_nothing_completed_turn1 and AMHOT.did_straight_complete_on_turn2 and AMHOT.turned_nut_straight_draw_turn2) or (
+                AMHOT.turned_top_set_nothing_completed_turn2 and AMHOT.did_straight_complete_on_turn1 and  AMHOT.turned_nut_straight_draw_turn1):
             if am_i_in_position_to_bettor or no_players_to_act_ahead_of_me == 0:
                 if guy_to_right_bet_size and (higest_SPR_of_other_players_in_pot >= 2 and my_SPR_before_any_betting >= 2):
                     return 'CALL', False
                 # If checked to me check and take free card - I think; could bet tbh
+
+        # Similar to above scenario; I have nut flush draw on straight completed turn
+        # CRUCIALLY SPR is around 3-5 here, which is a VERY AWKWARD SPR on the river if I BET OOP and someone calls.
+        # Because most river cards will complete the board in some way.
+        # So with this SPR (say between 3-5), better to CHECK RAISE.
+        # We don't mind taking a free card, but if OPP BETS I don't mind getting it in.
+        # bot_run60_scenario2
+        if (AMHOT.turned_top_set_nothing_completed_turn1 and AMHOT.did_straight_complete_on_turn2 and (AMHOT.turned_nut_flush_draw_turn2 or AMHOT.turned_some_flush_draw_on_turn2 or AMHOT.turned_some_set_turn2)) or \
+                (AMHOT.turned_top_set_nothing_completed_turn2 and AMHOT.did_straight_complete_on_turn1 and (AMHOT.turned_nut_flush_draw_turn1 or AMHOT.turned_some_flush_draw_on_turn1 or AMHOT.turned_some_set_turn1)):
+            if 2.5 <= higest_SPR_of_other_players_in_pot <= 6 and 2.5 <= my_SPR_before_any_betting <= 6:
+                return 'BET', True
+            if no_players_to_act_ahead_of_me == 0:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    return 'CALL', False
+
         # breakpoint()
         # This is an EXPLOIT/SEMI-BLUFF
         # bot_run40_scenario1
@@ -596,7 +613,7 @@ class AnalyseTurnDecision:
         if (AMHOT.turned_top_set_nothing_completed_turn1 and AMHOT.turn1_rainbow and (AMHOT.nothing_completed_turn2 or AMHOT.turned_two_pair_with_top_pair_turn2)) or \
                 (AMHOT.turned_top_set_nothing_completed_turn2 and AMHOT.turn2_rainbow and (AMHOT.nothing_completed_turn1 or AMHOT.turned_two_pair_with_top_pair_turn1)):
                 return 'BET', False
-
+        # breakpoint()
         if not guy_to_right_bet_size:
             return 'CALL', False
         return 'FOLD', False
@@ -832,6 +849,21 @@ class AnalyseTurnDecision:
                 (AMHOT.not_obvious_straight_completed_on_turn2 and AMHOT.turned_some_set_turn2 and AMHOT.turned_some_flush_draw_on_turn2 and
                  AMHOT.turned_some_straight_turn1 and AMHOT.turned_nut_flush_draw_turn1 or AMHOT.turned_second_nut_flush_draw_turn1):
                 return True, 'BET', False
+
+        # bot_run60_scenario3 - very important to read function description;
+        # if I have nut CLOSED straight on flop, and then some straight on turn, the straight
+        # is still likely good, because a very weird straight makes the nuts now, unlikely opp
+        # has nut straight.
+        # Other turn I have two inside straight draws to the nuts and some flush draw above 10.
+        if (AMHOF.flopped_nut_straight_flop1 and AMHOF.open_or_closed_straight_flop1=='C' and AMHOT.turned_some_straight_turn1 and
+            ((AMHOT.turned_flush_draw_above_ten_turn2 and AMHOT.turned_inside_straight_draw_turn2) or any([hand for hand in (hand_ratings_turn2_summary[rated] for rated in hand_ratings_turn2_summary)]))) or \
+            (AMHOF.flopped_nut_straight_flop2 and AMHOF.open_or_closed_straight_flop2 == 'C' and AMHOT.turned_some_straight_turn2 and
+             ((AMHOT.turned_flush_draw_above_ten_turn1 and AMHOT.turned_inside_straight_draw_turn1) or any([hand for hand in (hand_ratings_turn1_summary[rated] for rated in hand_ratings_turn1_summary)]))):
+            if guy_to_right_bet_size and not has_it_been_three_bet:
+                return True, 'CALL', False
+            if no_players_to_act_ahead_of_me == 0:
+                if not guy_to_right_bet_size:
+                    return True, 'BET', False
 
         return False, 'filler', 'filler'
 

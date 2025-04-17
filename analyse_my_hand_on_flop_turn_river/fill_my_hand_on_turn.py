@@ -109,10 +109,31 @@ class FillMyHandOnTurn:
         self.turned_second_nut_flush_turn1 = self.did_i_turn_any_flush_gen[4]
         self.turned_second_nut_flush_turn2 = self.did_i_turn_any_flush_gen[5]
 
+        # helpers for DRAWS
+        # flush draw
+        self.turned_flush_draw_on_turn_gen = self.turned_flush_draw_on_turn()
+        self.turned_nut_flush_draw_turn1 = self.turned_flush_draw_on_turn_gen[0]
+        self.turned_nut_flush_draw_turn2 = self.turned_flush_draw_on_turn_gen[1]
+        self.turned_some_flush_draw_on_turn1 = self.turned_flush_draw_on_turn_gen[2]
+        self.turned_some_flush_draw_on_turn2 = self.turned_flush_draw_on_turn_gen[3]
+
+        self.second_nut_flush_nums_and_suits_gen = self.second_nut_flush_nums_and_suits()
+        self.second_nut_flush_nums_and_suits_turn1 = self.second_nut_flush_nums_and_suits_gen[0]
+        self.second_nut_flush_nums_and_suits_turn2 = self.second_nut_flush_nums_and_suits_gen[1]
+        # breakpoint()
+        self.turned_second_nut_flush_draw_turn_gen = self.turned_second_nut_flush_draw_turn()
+        self.turned_second_nut_flush_draw_turn1 = self.turned_second_nut_flush_draw_turn_gen[0]
+        self.turned_second_nut_flush_draw_turn2 = self.turned_second_nut_flush_draw_turn_gen[1]
+
         # turned any flush above 10
         self.turned_nut_flush_above_ten = self.turned_nut_flush_above_ten_turn()
         self.turned_nut_flush_above_ten_turn1 = self.turned_nut_flush_above_ten[0]
         self.turned_nut_flush_above_ten_turn2 = self.turned_nut_flush_above_ten[1]
+
+        # turned any flush DRAW above 10
+        self.turned_flush_draw_above_ten = self.turned_flush_draw_above_ten_turn()
+        self.turned_flush_draw_above_ten_turn1 = self.turned_flush_draw_above_ten[0]
+        self.turned_flush_draw_above_ten_turn2 = self.turned_flush_draw_above_ten[1]
 
         # turned double flush draw
         self.turned_double_flush_draw = self.turned_double_flush_draw_on_turn()
@@ -156,22 +177,6 @@ class FillMyHandOnTurn:
         self.AKQJ10_nut_straight_in_my_hand_turn1 = self.AKQJ10_nut_straight_in_my_hand_turn_generator[0]
         self.AKQJ10_nut_straight_in_my_hand_turn2 = self.AKQJ10_nut_straight_in_my_hand_turn_generator[1]
 
-        # helpers for DRAWS
-        # flush draw
-        self.turned_flush_draw_on_turn_gen = self.turned_flush_draw_on_turn()
-        self.turned_nut_flush_draw_turn1 = self.turned_flush_draw_on_turn_gen[0]
-        self.turned_nut_flush_draw_turn2 = self.turned_flush_draw_on_turn_gen[1]
-        self.turned_some_flush_draw_on_turn1 = self.turned_flush_draw_on_turn_gen[2]
-        self.turned_some_flush_draw_on_turn2 = self.turned_flush_draw_on_turn_gen[3]
-
-        self.second_nut_flush_nums_and_suits_gen = self.second_nut_flush_nums_and_suits()
-        self.second_nut_flush_nums_and_suits_turn1 = self.second_nut_flush_nums_and_suits_gen[0]
-        self.second_nut_flush_nums_and_suits_turn2 = self.second_nut_flush_nums_and_suits_gen[1]
-        # breakpoint()
-        self.turned_second_nut_flush_draw_turn_gen = self.turned_second_nut_flush_draw_turn()
-        self.turned_second_nut_flush_draw_turn1 = self.turned_second_nut_flush_draw_turn_gen[0]
-        self.turned_second_nut_flush_draw_turn2 = self.turned_second_nut_flush_draw_turn_gen[1]
-        # breakpoint()
         
         # Inside straight draw helper 
         self.turned_inside_straight_draw_gen = self.turned_inside_straight_draw()
@@ -1066,10 +1071,31 @@ class FillMyHandOnTurn:
         if all(suit_count == 2 for suit_count in suit_counter_turn2.values()):
             if all(self.num_list.count(suit_count) >= 2 for suit_count in suit_counter_turn2):
                 turned_double_flush_draw_turn2 = True
-
         return turned_double_flush_draw_turn1, turned_double_flush_draw_turn2
 
-
+    def turned_flush_draw_above_ten_turn(self):
+        """
+        list_of_nut_flush_draw_num_suit_on_turn1 = [[14, 'S'], [13, 'C']]
+        """
+        turned_nut_flush_above_ten_turn1 = False
+        turned_nut_flush_above_ten_turn2 = False
+        # turn1
+        if self.turned_some_flush_draw_on_turn1:
+            if len(self.list_of_nut_flush_draw_num_suit_on_turn1) == 1:
+                if self.num_list[self.suit_list.index(self.list_of_nut_flush_draw_num_suit_on_turn1[0][1])] >= 10:
+                    turned_nut_flush_above_ten_turn1 = True
+            if len(self.list_of_nut_flush_draw_num_suit_on_turn1) == 2:
+                if self.num_list[self.suit_list.index(self.list_of_nut_flush_draw_num_suit_on_turn1[1][1])] >= 10:
+                    turned_nut_flush_above_ten_turn1 = True
+        # turn2
+        if self.turned_some_flush_draw_on_turn2:
+            if len(self.list_of_nut_flush_draw_num_suit_on_turn2) == 1:
+                if self.num_list[self.suit_list.index(self.list_of_nut_flush_draw_num_suit_on_turn2[0][1])] >= 10:
+                    turned_nut_flush_above_ten_turn2 = True
+            if len(self.list_of_nut_flush_draw_num_suit_on_turn2) == 2:
+                if self.num_list[self.suit_list.index(self.list_of_nut_flush_draw_num_suit_on_turn2[1][1])] >= 10:
+                    turned_nut_flush_above_ten_turn2 = True
+        return turned_nut_flush_above_ten_turn1, turned_nut_flush_above_ten_turn2
 
     def any_straight_completed_on_turn(self):
         """
@@ -1143,6 +1169,25 @@ class FillMyHandOnTurn:
                 two_card_straight_completing_combis_turn = []
             else:
                 two_card_straight_completing_combis_turn2 = two_card_straight_completing_combis_turn
+
+        # bot_run60_scenario3
+        # if there are 4 cards with one gap between them, then any card with the gap card makes a straight
+        # e.g. if 8 6 5 4 on turn and I have any of 8 7, 7 6, 7 5, 7 4
+        if len(set(self.turn1_nums)) == 4 and self.turn1_nums[0] - self.turn1_nums[3] == 4:
+            gap_card_turn1 = [num for num in range(self.turn1_nums[3], self.turn1_nums[0] + 1) if
+                              num not in self.turn1_nums][0]
+            two_card_straight_completing_combis_turn1.append([self.turn1_nums[0], gap_card_turn1])
+            two_card_straight_completing_combis_turn1.append([self.turn1_nums[1], gap_card_turn1])
+            two_card_straight_completing_combis_turn1.append([self.turn1_nums[2], gap_card_turn1])
+            two_card_straight_completing_combis_turn1.append([self.turn1_nums[3], gap_card_turn1])
+        # same as above but for turn2
+        if len(set(self.turn2_nums)) == 4 and self.turn2_nums[0] - self.turn2_nums[3] == 4:
+            gap_card_turn1 = [num for num in range(self.turn2_nums[3], self.turn2_nums[0] + 1) if
+                              num not in self.turn2_nums][0]
+            two_card_straight_completing_combis_turn2.append([self.turn2_nums[0], gap_card_turn1])
+            two_card_straight_completing_combis_turn2.append([self.turn2_nums[1], gap_card_turn1])
+            two_card_straight_completing_combis_turn2.append([self.turn2_nums[2], gap_card_turn1])
+            two_card_straight_completing_combis_turn2.append([self.turn2_nums[3], gap_card_turn1])
 
         # I reference two_card_straight_completing_combis_turn1[0] in some places, so remove anything that is higher than 14
         final_two_card_straight_completing_combis_turn1 = [combi for combi in two_card_straight_completing_combis_turn1 if not any(card > 14 for card in combi)]
@@ -1784,7 +1829,6 @@ class FillMyHandOnTurn:
                         for two_card_combi in self.two_card_combi_completing_straight_on_turn1[1:]:
                             if all(card in self.num_list for card in two_card_combi):
                                 turned_some_straight_turn1 = True
-        # breakpoint()
         # turn 2
         if self.did_straight_complete_on_turn2:
             # temporarily add a 1 to self.num_list if i have a 14 in my hand
@@ -2242,6 +2286,20 @@ class FillMyHandOnTurn:
                 if any(card in self.num_list for card in missing_top_five) and any(card in self.num_list for card in non_missing_top_five):
                     turn2_inside_straight_draw = True
 
+        # Similar to above bot_run60_scenario3
+        # e.g. A K on board and I have any two of 10 11 12
+        top_five_cards = [14, 13, 12, 11, 10]
+        if not turn1_inside_straight_draw:
+            if sum(num in top_five_cards for num in self.turn1_nums) == 2:
+                top_five_cards_not_on_turn = [num >= 10 for num in top_five_cards if num not in self.turn1_nums]
+                if sum(num in self.num_list for num in top_five_cards_not_on_turn) >= 2:
+                    turn1_inside_straight_draw = True
+        if not turn2_inside_straight_draw:
+            if sum(num in top_five_cards for num in self.turn2_nums) == 2:
+                top_five_cards_not_on_turn = [num >= 10 for num in top_five_cards if num not in self.turn2_nums]
+                if sum(num in self.num_list for num in top_five_cards_not_on_turn) >= 2:
+                    turn2_inside_straight_draw = True
+
         # breakpoint()
         # Nullification board paired or flush complete
         if self.did_board_pair_on_turn1 or self.did_flush_completed_on_turn1:
@@ -2251,7 +2309,7 @@ class FillMyHandOnTurn:
 
         if 1 in self.num_list:
             self.num_list.remove(1)
-        
+        # breakpoint()
         return turn1_inside_straight_draw, turn2_inside_straight_draw
 
     def is_straight_flush_on_turn(self):
