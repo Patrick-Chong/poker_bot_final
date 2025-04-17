@@ -269,9 +269,9 @@ class FillMyHandOnRiver:
         rivered_flush_draw_above_ten_turn2 = False
         num_of_my_flush_river1 = 0
         num_of_my_flush_river2 = 0
-        if self.did_flush_completed_on_river1:
+        if self.did_flush_completed_on_river1 and self.nut_flush_suit_river1 in self.suit_list:
             num_of_my_flush_river1 = self.num_list[self.suit_list.index(self.nut_flush_suit_river1)]
-        if self.did_flush_completed_on_river2:
+        if self.did_flush_completed_on_river2 and self.nut_flush_suit_river2 in self.suit_list:
             num_of_my_flush_river2 = self.num_list[self.suit_list.index(self.nut_flush_suit_river2)]
         if num_of_my_flush_river1 >= 10:
             rivered_flush_draw_above_ten_turn1 = True

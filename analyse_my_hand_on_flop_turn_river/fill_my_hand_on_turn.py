@@ -1081,18 +1081,18 @@ class FillMyHandOnTurn:
         turned_nut_flush_above_ten_turn2 = False
         # turn1
         if self.turned_some_flush_draw_on_turn1:
-            if len(self.list_of_nut_flush_draw_num_suit_on_turn1) == 1:
+            if len(self.list_of_nut_flush_draw_num_suit_on_turn1) == 1 and self.list_of_nut_flush_draw_num_suit_on_turn1[0][1] in self.suit_list:
                 if self.num_list[self.suit_list.index(self.list_of_nut_flush_draw_num_suit_on_turn1[0][1])] >= 10:
                     turned_nut_flush_above_ten_turn1 = True
-            if len(self.list_of_nut_flush_draw_num_suit_on_turn1) == 2:
+            if len(self.list_of_nut_flush_draw_num_suit_on_turn1) == 2 and self.list_of_nut_flush_draw_num_suit_on_turn1[1][1] in self.suit_list:
                 if self.num_list[self.suit_list.index(self.list_of_nut_flush_draw_num_suit_on_turn1[1][1])] >= 10:
                     turned_nut_flush_above_ten_turn1 = True
         # turn2
         if self.turned_some_flush_draw_on_turn2:
-            if len(self.list_of_nut_flush_draw_num_suit_on_turn2) == 1:
+            if len(self.list_of_nut_flush_draw_num_suit_on_turn2) == 1 and self.list_of_nut_flush_draw_num_suit_on_turn2[0][1] in self.suit_list:
                 if self.num_list[self.suit_list.index(self.list_of_nut_flush_draw_num_suit_on_turn2[0][1])] >= 10:
                     turned_nut_flush_above_ten_turn2 = True
-            if len(self.list_of_nut_flush_draw_num_suit_on_turn2) == 2:
+            if len(self.list_of_nut_flush_draw_num_suit_on_turn2) == 2 and self.list_of_nut_flush_draw_num_suit_on_turn2[1][1] in self.suit_list:
                 if self.num_list[self.suit_list.index(self.list_of_nut_flush_draw_num_suit_on_turn2[1][1])] >= 10:
                     turned_nut_flush_above_ten_turn2 = True
         return turned_nut_flush_above_ten_turn1, turned_nut_flush_above_ten_turn2
