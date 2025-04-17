@@ -118,7 +118,7 @@ class AnalyseTurnDecision:
         # THE EXCEPTION is if I hit trips and top card paired
         # Keep in mind, ***** this function is for any houses that is not the nuts and not strong *******
 
-        breakpoint()
+        # breakpoint()
         # bot_run28 scenario6 turned_trips on both turns, I was aggressor on flop
         # bot_run28 scenario9, same as above
         if AMHOT.turned_trips_turn1 and AMHOT.turned_trips_turn2:
@@ -134,7 +134,7 @@ class AnalyseTurnDecision:
                                                    AMHOF, AMHOT, my_SPR, my_SPR_before_any_betting, no_players_in_pot,
                                                    has_it_been_three_bet, higest_SPR_of_other_players_in_pot,
                                                    am_i_in_position_to_bettor)
-        breakpoint()
+        # breakpoint()
         # bot_run25_scenario5_trips_non_shared
         if (AMHOT.turned_trips_non_shared_tcp_turn1 and (any([hand_ratings_turn2_summary[rated] for rated in hand_ratings_turn2_summary]) or turned_something_weak_turn2 or
                                                                my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5)) or \

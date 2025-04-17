@@ -514,6 +514,8 @@ def check_real_raise(my_position, player_plaques, total_pot_including_bets, pot_
         # in has_it_been_three_bet calculation I do check pot sizes to make sure it is a real 3-bet!
         return True
     number_of_bettors = sum(player_plaques[pos] == 'orange' for pos in player_plaques)
+    if number_of_bettors >= 2:
+        return True
     # if I bet 1 SPR and opp raises to 1.8SPR (they are all in for example or even if not)
     number_of_callers_in_pot = sum(player_plaques[pos] in ('green', 'pink', 'orange') for pos in player_plaques)
     number_of_callers_in_pot = number_of_callers_in_pot - 1 if number_of_callers_in_pot >= 2 else number_of_callers_in_pot
