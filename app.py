@@ -156,6 +156,7 @@ def am_i_in_position_to_bettor_calculator(player_plaques, no_players_in_pot, fol
 def my_SPR_calculator(stack_tracker, has_it_been_three_bet,
                       pot_size, total_pot_including_bets,
                       player_plaques, guy_to_right_bet_size,
+                      fold_tracker,
                       my_position=None):
     """
     V IMPORTANT TO NOTE:
@@ -217,14 +218,16 @@ def my_SPR_calculator(stack_tracker, has_it_been_three_bet,
 
     # helper when someone bets/3-bts
     SPR_of_table_not_including_me = dict()
+    # REMINDER: DO NOT INCLUDE MY SPR!!! V IMPORTANT
+    # because I use this to calculate higest_SPR_of_other_players_in_pot, and this should NOTTTT include me.
 
     # Calculate SPR of others not including me when there is a bet and raise
     # N.B. if 3-bet SPR's will be shallow and I don't
     if has_it_been_three_bet:
         for opp in stack_tracker:
-            if player_plaques[opp] in ('grey', 'pink'):
+            if fold_tracker[opp] or stack_tracker[opp] == 0:
                 SPR_of_table_not_including_me[opp] = 0
-            elif opp != my_position:  # don't include my stack in there
+            elif opp != my_position:  # don't include my stack in there VERY IMPORTANT NOT TO INCLUDE MINE
                 if player_plaques[opp] in ('orange', 'green'):
                     SPR_of_table_not_including_me[opp] = (stack_tracker[opp] + bet_amount) / pot_size
                 else:
@@ -233,7 +236,7 @@ def my_SPR_calculator(stack_tracker, has_it_been_three_bet,
     # Calculate SPR of others not including me when there is just a bet
     elif guy_to_right_bet_size and not has_it_been_three_bet:
         for opp in stack_tracker:
-            if player_plaques[opp] in ('grey', 'pink'):
+            if fold_tracker[opp] or stack_tracker[opp] == 0:
                 SPR_of_table_not_including_me[opp] = 0
             elif opp != my_position:  # don't include my stack in there
                 if player_plaques[opp] in ('orange', 'green'):
@@ -244,12 +247,18 @@ def my_SPR_calculator(stack_tracker, has_it_been_three_bet,
     else:
         for opp in stack_tracker:
             try:
-                SPR_of_table_not_including_me[opp] = stack_tracker[opp] / pot_size
+                # N.B. Edge case, if no one bet pot_size and total_pot_including_bets should be the same
+                # HOWEVER, if someone is all in pot_size moves positions!!! - so use total_pot_including_bets
+                SPR_of_table_not_including_me[opp] = stack_tracker[opp] / total_pot_including_bets
             except:
                 os.system("echo 'hit a breakpoint'")
                 os.system("say 'hit a breakpoint'")
 
                 breakpoint()
+
+    # V IMP, set my SPR to 0 in SPR_of_table_not_including_me, because I use this to
+    # calculate higest_SPR_of_other_players_in_pot
+    SPR_of_table_not_including_me[my_position] = 0
 
     if has_it_been_three_bet:
         return (stack_tracker[my_position] / pot_size), (stack_tracker[my_position] / pot_size), SPR_of_table_not_including_me
@@ -362,6 +371,11 @@ def check_real_bet(player_plaques, pot_size, total_pot_including_bets, chips_det
         return False
     number_of_bettors_and_callers = sum(player_plaques[pos] in ('green', 'pink', 'orange') for pos in player_plaques)
     number_of_bettors_and_callers = number_of_bettors_and_callers - 1 if number_of_bettors_and_callers > 2 else number_of_bettors_and_callers
+
+    # issue sometimes when pot_size misdetected as 210.0 and total_pot_size as 4.2
+    # total_pot_inc_bets should never be less than pot_size
+    if total_pot_including_bets < pot_size:
+        return True
 
     # Check if anyone bet, and if so if it is a real BET
     total_bet_amount = total_pot_including_bets - pot_size
@@ -524,6 +538,11 @@ def check_real_raise(my_position, player_plaques, total_pot_including_bets, pot_
         if player_plaques[my_position] == 'orange':
             number_of_callers_in_pot = 1
 
+    # EDGE CASE! - if it is back to me to act and I was one of the callers;
+    # remove me as a caller to calculate real/correct bet_amount - this is defo correct, don't change it.
+    if player_plaques[my_position] == 'green':
+        number_of_callers_in_pot -= 1
+
     bet_amount = (total_pot_including_bets - pot_size) - (number_of_callers_in_pot * pot_size)
 
     if number_of_bettors >= 2:
@@ -635,6 +654,7 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
                 f'\nguy_to_right_bet_size = {guy_to_right_bet_size} '
                 f'\nhas_it_been_three_bet = {has_it_been_three_bet} '
                 f'\nplayer_plaques = {player_plaques} '
+                f'\nfold_tracker = {fold_tracker} '
                 f'\nchips_detection = {chips_detection} '
                 f'\nno_players_to_act_ahead_of_me = {no_players_to_act_ahead_of_me} '
                 f'\nno_players_in_pot = {no_players_in_pot} '
@@ -715,6 +735,7 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
                 f'\nguy_to_right_bet_size = {guy_to_right_bet_size} '
                 f'\nhas_it_been_three_bet = {has_it_been_three_bet} '
                 f'\nplayer_plaques = {player_plaques} '
+                f'\nfold_tracker = {fold_tracker} '
                 f'\nno_players_to_act_ahead_of_me = {no_players_to_act_ahead_of_me} '
                 f'\nno_players_in_pot = {no_players_in_pot} '
                 f'\nmy_SPR = {my_SPR} '
@@ -800,6 +821,7 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
                 f'\nguy_to_right_bet_size = {guy_to_right_bet_size} '
                 f'\nhas_it_been_three_bet = {has_it_been_three_bet} '
                 f'\nplayer_plaques = {player_plaques} '
+                f'\nfold_tracker = {fold_tracker} '
                 f'\nno_players_to_act_ahead_of_me = {no_players_to_act_ahead_of_me} '
                 f'\nno_players_in_pot = {no_players_in_pot} '
                 f'\nmy_SPR = {my_SPR} '

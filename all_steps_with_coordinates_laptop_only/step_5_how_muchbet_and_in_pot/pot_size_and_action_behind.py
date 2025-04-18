@@ -66,6 +66,7 @@ class PotSizeAndActionBehindMe:
 
 				# See bottom of function comments; correct decimal detection
 				if final_pot_size >= big_blind * 100 * 6:
+					logger.info(f'dividing final_pot_size {final_pot_size} by 100')
 					final_pot_size = final_pot_size / 100
 				return final_pot_size
 			except:
@@ -105,6 +106,7 @@ class PotSizeAndActionBehindMe:
 		try:
 			total_bet_amount_under_pot =float(total_bet_amount_under_pot)
 			if total_bet_amount_under_pot >= big_blind * 100 * 6:
+				logger.info(f'dividing total_bet_amount_under_pot {total_bet_amount_under_pot} by 100')
 				total_bet_amount_under_pot = total_bet_amount_under_pot / 100
 			return total_bet_amount_under_pot
 		except:

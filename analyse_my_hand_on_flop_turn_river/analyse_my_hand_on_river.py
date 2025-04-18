@@ -105,7 +105,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
 
     def board_paired_on_river_play(self, AMHOR, AMHOT, hand_ratings_river1_summary, hand_ratings_river2_summary,
                                    guy_to_right_bet_size, extra_information, has_it_been_three_bet, no_players_to_act_ahead_of_me,
-                                   higest_SPR_of_other_players_in_pot, my_SPR_before_any_betting):
+                                   highest_SPR_of_other_players_in_pot, my_SPR_before_any_betting):
         # Overhouse - don't go all in unless something strong on other river too OR I have nut overhouse, so only losing to quads.
         # N.B. Because there could be another overhouse bigger than mine!
         # breakpoint()
@@ -116,7 +116,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                                                                                               guy_to_right_bet_size,
                                                                                               extra_information,
                                                                                               has_it_been_three_bet,
-                                                                                              higest_SPR_of_other_players_in_pot,
+                                                                                              highest_SPR_of_other_players_in_pot,
                                                                                               my_SPR_before_any_betting)
             return overhouse_scenario_hit, action_on_river, three_bet
 
@@ -152,8 +152,16 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
             (not AMHOT.did_board_pair_on_turn2 and AMHOR.did_i_river_quads_or_house_on_river2 and
              (AMHOR.did_i_river_set_on_river1 and (AMHOR.not_obvious_straight_completed_on_river1 or AMHOR.nothing_completed_river1) or
               AMHOR.did_i_river_straight_on_river1 or AMHOR.did_i_river_top_two_pair_nothing_complete_river1)):
-            if higest_SPR_of_other_players_in_pot <= 1 or my_SPR_before_any_betting <= 1:
+            if highest_SPR_of_other_players_in_pot <= 1 or my_SPR_before_any_betting <= 1:
                 return 'BET', False
+
+        # bot_run70 scenario1 if I was aggressor on turn (had nut house with overhouse avail)
+        # and have nut house with overhouse avail still on river
+        # and highest SPR between opp and myself is <= 1 then -> BET
+        if extra_information.get('i_bet_on_turn'):
+            if my_SPR_before_any_betting <= 1 or highest_SPR_of_other_players_in_pot <= 1:
+                if AMHOR.did_i_river_quads_or_house_on_river1 == 'nut_house_with_overhouse_avail' or AMHOR.did_i_river_quads_or_house_on_river2 == 'nut_house_with_overhouse_avail':
+                    return True, 'BET', False
 
         return False, 'blank', 'blank'
 
@@ -236,6 +244,15 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         # higest_SPR_of_other_players_in_pot use this and my_SPR_before_betting to make better decisions
         # As opp's SPR could be < 1, not just my SPR.
         higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
+
+        # bot_run70_scenario2 it was checked on flop and turn. I hit nut straight one river, which wasn't there on the turn
+        # other river is paired.
+        # There is a BET but not 3-bet, I should call.
+        if (AMHOR.did_i_river_straight_on_river1=='nut_straight' and (not AMHOT.did_straight_complete_on_turn1 or AMHOT.turned_nut_straight_turn1)) or \
+            (AMHOR.did_i_river_straight_on_river2 == 'nut_straight' and not AMHOT.did_straight_complete_on_turn2 or AMHOT.turned_nut_straight_turn2):
+            if guy_to_right_bet_size and not has_it_been_three_bet:
+                return 'CALL', False
+
 
         # bot_run41_scenario1 straight completed on turn, board paired on river and I hit some house
         # was bet into me on turn, and checked to me on river
