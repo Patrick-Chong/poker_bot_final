@@ -363,6 +363,11 @@ class AnalyseFlopDecision:
                 # TODO: add further scenarios here if one board is paired and I have no part of it
                 return 'CALL', False
 
+        # SEMI Bluff
+        # bot_run70_scenario3 I have flush above 10, and nothing on paired board
+        # I am in position and checked to me -> BET
+        # if AMHOF.flopped_nut_flush_draw_above_ten_flop1???
+
         # breakpoint()
         # Check/Folding
         if guy_to_right_bet_size:
@@ -495,7 +500,18 @@ class AnalyseFlopDecision:
                                                                          hand_ratings_flop1_summary.get('strong_draw')])):
             # I have nut nut basically so get as much money in as possible
             return 'BET', True
+        # breakpoint()
 
+        # bot_run70_scenario1
+        if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flop1_one_toned and AMHOF.flopped_any_straight_draw_flop2 and AMHOF.flopped_any_flush_draw_flop2) or \
+            (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.flop2_one_toned and AMHOF.flopped_any_straight_draw_flop1 and AMHOF.flopped_any_flush_draw_flop1):
+            return 'BET', True
+        # bot_run70_scenario1 bot this and the above scenarios are from this bot_run, this one is real above is
+        # similar scenario, see comments of the test function
+        if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flop1_one_toned and AMHOF.flopped_top_two_pair_flop2 and (AMHOF.flopped_any_flush_draw_flop2 or AMHOF.flopped_any_straight_draw_flop2)) or \
+            (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.flop2_one_toned and AMHOF.flopped_top_two_pair_flop1 and (AMHOF.flopped_any_flush_draw_flop1 or AMHOF.flopped_any_straight_draw_flop1)):
+            return 'BET', True
+        # breakpoint()
         # top set + made_but_potential_dominated_hand
         # See bot_run8 scenario3 (I had this as directly above - but with made_but_potential_dominated_hand I don't want to get stacks in)
         # I want to see the turn cheaply or be the aggro until I know I have the best hand based on play or based on the turn card**
@@ -523,7 +539,7 @@ class AnalyseFlopDecision:
             """
             return 'BET', False
 
-
+        # breakpoint()
         # top set + weak_draw
         # bot_run13_scenario5 - top_set_noth_complete_and_weaker_draw_ob_both_flops_one_toned
         if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flop1_one_toned and hand_ratings_flop2_summary.get('weak_draw') and (AMHOF.flop1_one_toned or AMHOF.dry_flop1)) or \
@@ -699,6 +715,13 @@ class AnalyseFlopDecision:
                 return True, 'BET', False
             elif guy_to_right_bet_size and not has_it_been_three_bet:
                 return True, 'CALL', False
+
+        # bot_run70 scenario2 nut straight on rainbow flop with wrap redraw on
+        # other flop straight completed but I have top two pair and flush draw (weak)
+        # breakpoint()
+        if (AMHOF.flopped_nut_straight_with_nut_wrap_redraw_rainbow_flop1 and AMHOF.flopped_top_two_pair_on_straight_completed_flop2 and AMHOF.flopped_any_flush_draw_flop2 and AMHOF.is_straight_completed_on_flop2) or \
+                (AMHOF.flopped_nut_straight_with_nut_wrap_redraw_rainbow_flop2 and AMHOF.flopped_top_two_pair_on_straight_completed_flop1 and AMHOF.flopped_any_flush_draw_flop1 and AMHOF.is_straight_completed_on_flop1):
+            return True, 'BET', False
 
         # bot_run46_scenario3 nut straight one flop, other board straight completed I don't have it but
         # I have straight draw. See the whole scenario I would have scooped!

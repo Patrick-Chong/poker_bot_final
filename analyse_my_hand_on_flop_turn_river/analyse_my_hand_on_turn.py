@@ -1110,8 +1110,9 @@ class AnalyseTurnDecision:
 
         # bot_run63_scenario4, nut straight one turn and flush completed on other, if my_SPR <= 1 or opp's SPR <= 1
         # I should definitely get it in
+        # bot_run70 scenario2 - why I am making SPR 1.1 instead of 1
         if hand_ratings_turn1_summary.get('shared_nuts') or hand_ratings_turn2_summary.get('shared_nuts'):
-            if my_SPR_before_any_betting <= 1 or higest_SPR_of_other_players_in_pot <= 1:
+            if my_SPR_before_any_betting <= 1.1 or higest_SPR_of_other_players_in_pot <= 1.1:
                 return 'BET', True
 
         # TO DO: add here if my_SPR <= 1 or even 2 on the turn and straight made on one of the turns then just get it in??

@@ -809,6 +809,10 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_two_pair_with_top_pair_flop1 = self.flopped_two_pair_with_top_pair_gen[0]
         self.flopped_two_pair_with_top_pair_flop2 = self.flopped_two_pair_with_top_pair_gen[1]
 
+        # top two pair on straight completed board
+        self.top_two_pair_on_straight_completed_flop = self.flopped_top_two_pair_on_straight_completed_flop()
+        self.flopped_top_two_pair_on_straight_completed_flop1 = self.top_two_pair_on_straight_completed_flop[0]
+        self.flopped_top_two_pair_on_straight_completed_flop2 = self.top_two_pair_on_straight_completed_flop[1]
 
         # Flopped Sets
         # Overpair helper, check if I have an overpair to the board
@@ -1704,9 +1708,9 @@ class FillHandOnFlop(FlopHelper):
     def flopped_top_two_pair_with_nut_flush_draw(self):
         flopped_top_two_pair_with_nut_flush_draw_flop1 = False
         flopped_top_two_pair_with_nut_flush_draw_flop2 = False
-        if self.flopped_top_two_pair_flop1 and self.flopped_nut_flush_draw_flop1:
+        if self.flopped_top_two_pair_on_straight_completed_flop1 and self.flopped_nut_flush_draw_flop1:
             flopped_top_two_pair_with_nut_flush_draw_flop1 = True
-        if self.flopped_top_two_pair_flop2 and self.flopped_nut_flush_draw_flop2:
+        if self.flopped_top_two_pair_on_straight_completed_flop2 and self.flopped_nut_flush_draw_flop2:
             flopped_top_two_pair_with_nut_flush_draw_flop2 = True
         return flopped_top_two_pair_with_nut_flush_draw_flop1, flopped_top_two_pair_with_nut_flush_draw_flop2
 
@@ -2189,6 +2193,11 @@ class FillHandOnFlop(FlopHelper):
         flopped_two_pair_with_top_pair_flop1 = True if self.flopped_any_two_pair_flop1 and self.flop1_nums[0] in self.num_list else False
         flopped_two_pair_with_top_pair_flop2 = True if self.flopped_any_two_pair_flop2 and self.flop2_nums[0] in self.num_list else False
         return flopped_two_pair_with_top_pair_flop1, flopped_two_pair_with_top_pair_flop2
+
+    def flopped_top_two_pair_on_straight_completed_flop(self):
+        flopped_top_two_pair_on_straight_completed_flop1 = True if self.flop1_nums[0] in self.num_list and self.flop1_nums[1] in self.num_list and self.is_straight_completed_on_flop1 else False
+        flopped_top_two_pair_on_straight_completed_flop2 = True if self.flop2_nums[0] in self.num_list and self.flop2_nums[1] in self.num_list and self.is_straight_completed_on_flop2 else False
+        return flopped_top_two_pair_on_straight_completed_flop1, flopped_top_two_pair_on_straight_completed_flop2
 
     def overpair_on_flop(self):
         """

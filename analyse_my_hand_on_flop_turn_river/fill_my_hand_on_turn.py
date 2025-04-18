@@ -1558,6 +1558,27 @@ class FillMyHandOnTurn:
 
         # Analyse whether each turn is paired and if we have anything
         # turn 1
+        # check if I hit quads
+        # 7 7 4 3, and I have 7 7 in my hand
+        if turn1_nums.count(turn1_nums[0]) == 2:  # Check if I have quads, i.e. 7 7 in this case
+            if self.num_list.count(turn1_nums[0]) == 2:
+                turned_quads_turn1 = True
+        # 7 6 3 3 , and I have 3 3 in my hand
+        if turn1_nums.count(turn1_nums[2]) == 2:
+            if self.num_list.count(turn1_nums[2]) == 2:
+                turned_quads_turn1 = True
+        # 7 7 7 3, and I have a 7
+        if turn1_nums[0] == turn1_nums[1] == turn1_nums[2] and turn1_nums[0] in self.num_list:
+            turned_quads_turn1 = True
+        if turn1_nums[1] == turn1_nums[2] == turn1_nums[3] and turn1_nums[1] in self.num_list:
+            turned_quads_turn1 = True
+
+        # 7 7 4 4, and I have 7 4 in my hand
+        if turn1_nums.count(turn1_nums[0]) == 2 and turn1_nums.count(turn1_nums[2]) == 2 and turn1_nums[0] != \
+                turn1_nums[2]:
+            if self.num_list.count(turn1_nums[0]) >= 1 and self.num_list.count(turn1_nums[2]) >= 1:
+                turned_nut_house_turn1 = True
+        # board paired top card
         if self.board_pair_top_card_turn1:
             # top card paired 10 10 7 5
             if turn1_nums[1] in self.num_list and turn1_nums[2] in self.num_list:  # 10 7 in my hand
@@ -1567,25 +1588,6 @@ class FillMyHandOnTurn:
                     turned_second_nut_house_turn1 = True
                 else:
                     turned_nut_house_turn1 = True  # nut house, 10 7 (board is 10 10 7 7 in this case)
-
-            # 7 7 4 3, and I have 7 7 in my hand
-            if turn1_nums.count(turn1_nums[0]) == 2:  # Check if I have quads, i.e. 7 7 in this case
-                if self.num_list.count(turn1_nums[0]) == 2:
-                    turned_quads_turn1 = True
-            # 7 6 3 3 , and I have 3 3 in my hand
-            if turn1_nums.count(turn1_nums[2]) == 2:
-                if self.num_list.count(turn1_nums[2]) == 2:
-                    turned_quads_turn1 = True
-            # 7 7 7 3, and I have a 7
-            if turn1_nums[0] == turn1_nums[1] == turn1_nums[2] and turn1_nums[0] in self.num_list:
-                turned_quads_turn1 = True
-            if turn1_nums[1] == turn1_nums[2] == turn1_nums[3] and turn1_nums[1] in self.num_list:
-                turned_quads_turn1 = True
-
-            # 7 7 4 4, and I have 7 4 in my hand
-            if turn1_nums.count(turn1_nums[0]) == 2 and turn1_nums.count(turn1_nums[2]) == 2 and turn1_nums[0] != turn1_nums[2]:
-                if self.num_list.count(turn1_nums[0]) >= 1 and self.num_list.count(turn1_nums[2]) >= 1:
-                    turned_nut_house_turn1 = True
 
             # trips
             if turn1_nums[1] in self.num_list:
@@ -1627,6 +1629,26 @@ class FillMyHandOnTurn:
                 elif turn1_nums[2] in self.num_list:
                     turned_trips_turn1 = True  # trips
         # turn 2
+        # check if I hit quads
+        # 7 7 4 3, and I have 7 7 in my hand
+        if turn2_nums.count(turn2_nums[0]) == 2:
+            if self.num_list.count(turn2_nums[0]) == 2:
+                turned_quads_turn2 = True
+        # 7 6 4 4, and I have 4 4 in my hand
+        if turn2_nums.count(turn2_nums[2]) == 2:
+            if self.num_list.count(turn2_nums[2]) == 2:
+                turned_quads_turn2 = True
+        # 7 7 7 3, and I have a 7
+        if turn2_nums[0] == turn2_nums[1] == turn2_nums[2] and turn2_nums[0] in self.num_list:
+            turned_quads_turn2 = True
+        if turn2_nums[1] == turn2_nums[2] == turn2_nums[3] and turn2_nums[1] in self.num_list:
+            turned_quads_turn2 = True
+        # 7 7 4 4, and I have 7 4 in my hand
+        if turn2_nums.count(turn2_nums[0]) == 2 and turn2_nums.count(turn2_nums[2]) == 2 and turn2_nums[
+            0] != turn2_nums[2]:
+            if self.num_list.count(turn2_nums[0]) >= 1 and self.num_list.count(turn2_nums[2]) >= 1:
+                turned_nut_house_turn2 = True
+        # board paired top card
         if self.board_pair_top_card_turn2:
             # top card paired 10 10 7 5
             if turn2_nums[1] in self.num_list and turn2_nums[2] in self.num_list:  # 10 7 in my hand
@@ -1636,24 +1658,6 @@ class FillMyHandOnTurn:
                     turned_second_nut_house_turn2 = True
                 else:
                     turned_nut_house_turn2 = True  # nut house, 10 7 (board is 10 10 7 7 in this case)
-
-            # 7 7 4 3, and I have 7 7 in my hand
-            if turn2_nums.count(turn2_nums[0]) == 2:
-                if self.num_list.count(turn2_nums[0]) == 2:
-                    turned_quads_turn2 = True
-            # 7 6 4 4, and I have 4 4 in my hand
-            if turn2_nums.count(turn2_nums[2]) == 2:
-                if self.num_list.count(turn2_nums[2]) == 2:
-                    turned_quads_turn2 = True
-            # 7 7 7 3, and I have a 7
-            if turn2_nums[0] == turn2_nums[1] == turn2_nums[2] and turn2_nums[0] in self.num_list:
-                turned_quads_turn2 = True
-            if turn2_nums[1] == turn2_nums[2] == turn2_nums[3] and turn2_nums[1] in self.num_list:
-                turned_quads_turn2 = True
-            # 7 7 4 4, and I have 7 4 in my hand
-            if turn2_nums.count(turn2_nums[0]) == 2 and turn2_nums.count(turn2_nums[2]) == 2 and turn2_nums[0] != turn2_nums[2]:
-                if self.num_list.count(turn2_nums[0]) >= 1 and self.num_list.count(turn2_nums[2]) >= 1:
-                    turned_nut_house_turn2 = True
 
             # trips
             if turn2_nums[1] in self.num_list:
