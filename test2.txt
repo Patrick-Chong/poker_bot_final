@@ -2147,3 +2147,30 @@ am_i_in_position_to_bettor =True
 extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': True, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'BET'}
  # action_on_turn = BET
 2025-04-18,17:45:39, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': True, 'on_river': False, 'first_run': True}
+2025-04-18,17:48:06, 
+my_position = 6
+num_list = [13, 12, 8, 6, 5, 4]
+suit_list = ['C', 'D', 'C', 'H', 'C', 'C']
+big_blind = 0.2
+2025-04-18,17:48:09, flop1, flop2 = [[10, 'S'], [5, 'H'], [3, 'H']], [[9, 'C'], [2, 'S'], [2, 'H']]
+2025-04-18,17:49:27, 
+my_position = 5
+num_list = [12, 11, 4, 4, 4, 3]
+suit_list = ['D', 'H', 'S', 'C', 'D', 'D']
+big_blind = 0.2
+2025-04-18,17:49:30, flop1, flop2 = [[8, 'S'], [6, 'C'], [4, 'H']], [[8, 'C'], [8, 'D'], [6, 'S']]
+2025-04-18,17:50:04, # how_much_each_player_bet is 2.4
+2025-04-18,17:50:04, # Real bet detected
+2025-04-18,17:50:15, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 1103, in <module>
+    return_sth_to_help_unit_testing = run_new_hand(num_list=num_list,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 1022, in run_new_hand
+    action, extra_information, end_hand_reason = analyse_current_street(streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 945, in analyse_current_street
+    action, extra_information = go_to_the_right_street(action, street_we_are_on, extra_information,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 438, in go_to_the_right_street
+    action, extra_information = run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 606, in run_this_on_the_flop_app_dot_py
+    my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me = my_SPR_calculator(stack_tracker, has_it_been_three_bet,
+TypeError: my_SPR_calculator() missing 1 required positional argument: 'fold_tracker'

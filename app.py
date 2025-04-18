@@ -605,7 +605,8 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
     my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me = my_SPR_calculator(stack_tracker, has_it_been_three_bet,
                                                                                          pot_size, total_pot_including_bets,
-                                                                                         player_plaques, guy_to_right_bet_size, my_position=my_position)
+                                                                                         player_plaques, guy_to_right_bet_size, fold_tracker,
+                                                                                         my_position=my_position)
 
     if player_plaques[my_position] in ('green', 'orange'):
         real_raise = check_real_raise(my_position, player_plaques, total_pot_including_bets, pot_size,
@@ -691,7 +692,8 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
     my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me = my_SPR_calculator(stack_tracker, has_it_been_three_bet,
                                                                                          pot_size, total_pot_including_bets,
-                                                                                         player_plaques, guy_to_right_bet_size, my_position=my_position)
+                                                                                         player_plaques, guy_to_right_bet_size, fold_tracker,
+                                                                                         my_position=my_position)
     if player_plaques[my_position] in ('green', 'orange'):
         real_raise = check_real_raise(my_position, player_plaques, total_pot_including_bets, pot_size,
                                       guy_to_right_bet_size, has_it_been_three_bet)
@@ -772,7 +774,8 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
     my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me = my_SPR_calculator(stack_tracker, has_it_been_three_bet,
                                                                                          pot_size, total_pot_including_bets,
-                                                                                         player_plaques, guy_to_right_bet_size, my_position=my_position)
+                                                                                         player_plaques, guy_to_right_bet_size, fold_tracker,
+                                                                                         my_position=my_position)
 
     if player_plaques[my_position] in ('green', 'orange'):
         real_raise = check_real_raise(my_position, player_plaques, total_pot_including_bets, pot_size,
