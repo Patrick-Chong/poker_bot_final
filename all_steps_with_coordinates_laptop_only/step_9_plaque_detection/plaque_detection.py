@@ -137,8 +137,8 @@ def get_plaques(my_position, chips_detection):
         # if player_plaque is orange, but no chips in front of them, set it to blue, and SAY SOMETHING OUT LOUD
         if colour == 'orange' and not chips_detection.get(pointer):
             player_plaques[pointer] = 'blue'
-            os.system("echo 'AN orange player plaque was detected without chips in front of player'")
-            os.system("say 'AN orange player plaque was detected without chips in front of player'")
+            # os.system("echo 'AN orange player plaque was detected without chips in front of player'")
+            # os.system("say 'AN orange player plaque was detected without chips in front of player'")
 
         pointer += 1
         pointer %= 7

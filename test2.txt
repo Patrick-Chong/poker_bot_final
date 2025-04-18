@@ -1,0 +1,2149 @@
+2025-04-18,16:37:57, 
+my_position = 5
+num_list = [11, 10, 10, 8, 5, 2]
+suit_list = ['C', 'H', 'D', 'H', 'C', 'S']
+big_blind = 0.2
+2025-04-18,16:38:00, flop1, flop2 = [[11, 'S'], [9, 'H'], [9, 'D']], [[13, 'S'], [10, 'S'], [8, 'C']]
+2025-04-18,16:38:23, 
+pot_size = 3.6 
+total_pot_including_bets = 3.6 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {5: 'grey', 6: 'grey', 1: 'blue', 2: 'blue', 3: 'grey', 4: 'grey'} 
+chips_detection = {5: False, 6: False, 1: False, 2: False, 3: False, 4: False} 
+no_players_to_act_ahead_of_me = 1 
+no_players_in_pot = 6 
+my_SPR = 10.944444444444445 
+my_SPR_before_any_betting = 10.944444444444445 
+stack_tracker = {5: 39.4, 6: 13.68, 1: 35.87, 2: 5.9, 3: 29.4, 4: 8.99} 
+SPR_of_table_not_including_me ={5: 10.944444444444445, 6: 3.8, 1: 9.963888888888889, 2: 1.6388888888888888, 3: 8.166666666666666, 4: 2.4972222222222222} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True}
+ # action_on_flop = CALL
+2025-04-18,16:38:48, # how_much_each_player_bet is 3.6
+2025-04-18,16:38:48, # Real bet detected
+2025-04-18,16:38:50, 
+pot_size = 3.6 
+total_pot_including_bets = 7.2 
+guy_to_right_bet_size = 3.6 
+has_it_been_three_bet = False 
+player_plaques = {5: 'grey', 6: 'orange', 1: 'grey', 2: 'grey', 3: 'grey', 4: 'grey'} 
+chips_detection = {5: False, 6: True, 1: False, 2: False, 3: False, 4: False} 
+no_players_to_act_ahead_of_me = 1 
+no_players_in_pot = 2 
+my_SPR = 10.944444444444445 
+my_SPR_before_any_betting = 10.944444444444445 
+stack_tracker = {5: 39.4, 6: 10.08, 1: 0, 2: 0, 3: 0, 4: 0} 
+SPR_of_table_not_including_me ={5: 0, 6: 2.8, 1: 0, 2: 0, 3: 0, 4: 0} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False}
+ # action_on_flop = FOLD
+2025-04-18,16:38:50, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-04-18,16:39:05, 
+my_position = 4
+num_list = [13, 11, 10, 9, 8, 4]
+suit_list = ['D', 'S', 'H', 'C', 'S', 'D']
+big_blind = 0.2
+2025-04-18,16:39:08, flop1, flop2 = [[13, 'H'], [7, 'S'], [5, 'C']], [[12, 'S'], [9, 'D'], [3, 'H']]
+2025-04-18,16:39:27, # everyone checked behind me, so I am checking
+2025-04-18,16:39:29, 
+pot_size = 2.4 
+total_pot_including_bets = 2.4 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {4: 'grey', 5: 'grey', 6: 'grey', 1: 'blue', 2: 'grey', 3: 'grey'} 
+chips_detection = {4: False, 5: False, 6: False, 1: False, 2: False, 3: False} 
+no_players_to_act_ahead_of_me = 2 
+no_players_in_pot = 6 
+my_SPR = 16.5 
+my_SPR_before_any_betting = 16.5 
+stack_tracker = {4: 39.6, 5: 16.66, 6: 35.47, 1: 5.5, 2: 29.6, 3: 8.59} 
+SPR_of_table_not_including_me ={4: 16.5, 5: 6.941666666666667, 6: 14.779166666666667, 1: 2.291666666666667, 2: 12.333333333333334, 3: 3.5791666666666666} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True}
+ # action_on_flop = CALL
+2025-04-18,16:40:06, # how_much_each_player_bet is 2.4000000000000004
+2025-04-18,16:40:06, # Real bet detected
+2025-04-18,16:40:08, # someone bet, my hand is not strong enough to continue
+2025-04-18,16:40:08, 
+pot_size = 2.4 
+total_pot_including_bets = 7.2 
+guy_to_right_bet_size = 2.4 
+has_it_been_three_bet = False 
+player_plaques = {4: 'grey', 5: 'orange', 6: 'green', 1: 'grey', 2: 'grey', 3: 'grey'} 
+chips_detection = {4: False, 5: True, 6: True, 1: False, 2: False, 3: False} 
+no_players_to_act_ahead_of_me = 2 
+no_players_in_pot = 3 
+my_SPR = 16.5 
+my_SPR_before_any_betting = 16.5 
+stack_tracker = {4: 39.6, 5: 14.26, 6: 33.07, 1: 0, 2: 0, 3: 0} 
+SPR_of_table_not_including_me ={4: 0, 5: 6.941666666666667, 6: 14.779166666666667, 1: 0, 2: 0, 3: 0} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False}
+ # action_on_flop = FOLD
+2025-04-18,16:40:08, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-04-18,16:40:37, 
+my_position = 3
+num_list = [8, 7, 6, 5, 5, 5]
+suit_list = ['C', 'C', 'S', 'S', 'H', 'C']
+big_blind = 0.2
+2025-04-18,16:40:39, flop1, flop2 = [[12, 'D'], [5, 'D'], [4, 'S']], [[14, 'D'], [7, 'S'], [4, 'D']]
+2025-04-18,16:41:04, # how_much_each_player_bet is 6.0
+2025-04-18,16:41:04, # Real bet detected
+2025-04-18,16:41:06, my_SPR_before_any_betting inside function looks like 6.5
+2025-04-18,16:41:06, higest_SPR_of_other_players_in_pot inside function looks like 0.265
+2025-04-18,16:41:10, 
+pot_size = 6.0 
+total_pot_including_bets = 12.0 
+guy_to_right_bet_size = 6.0 
+has_it_been_three_bet = False 
+player_plaques = {3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey', 1: 'grey', 2: 'orange'} 
+chips_detection = {3: False, 4: False, 5: False, 6: False, 1: False, 2: True} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 6 
+my_SPR = 6.5 
+my_SPR_before_any_betting = 6.5 
+stack_tracker = {3: 39.0, 4: 26.36, 5: 24.87, 6: 4.5, 1: 39.0, 2: 1.59} 
+SPR_of_table_not_including_me ={3: 0, 4: 0, 5: 0, 6: 0, 1: 0, 2: 0.265} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'BET', 'i_bet_on_flop': True, 'opp_bet_on_flop': False, 'checked_on_flop': False}
+ # action_on_flop = BET
+2025-04-18,16:41:18, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2025-04-18,16:41:21, turn1, turn2 = [[12, 'D'], [7, 'H'], [5, 'D'], [4, 'S']], [[14, 'D'], [7, 'S'], [6, 'H'], [4, 'D']]
+2025-04-18,16:41:21, hand_ratings_turn1_summary looks like: {'absolute_nuts': False, 'shared_nuts': True, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': True}
+2025-04-18,16:41:21, hand_ratings_turn2_summary looks like: {'absolute_nuts': False, 'shared_nuts': True, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
+2025-04-18,16:41:35, 
+pot_size = 24.0 
+total_pot_including_bets = 24.0 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {3: 'grey', 4: 'grey', 5: 'grey', 6: 'pink', 1: 'grey', 2: 'pink'} 
+no_players_to_act_ahead_of_me = 2 
+no_players_in_pot = 4 
+my_SPR = 0.625 
+my_SPR_before_any_betting = 0.625 
+stack_tracker = {3: 15.0, 4: 2.36, 5: 0, 6: 0.0, 1: 0, 2: 0.0} 
+SPR_of_table_not_including_me ={3: 0.625, 4: 0.09833333333333333, 5: 0.0, 6: 0.0, 1: 0.0, 2: 0.0} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'BET', 'i_bet_on_flop': True, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': True, 'opp_bet_on_turn': False, 'checked_on_turn': False}
+ # action_on_turn = BET
+2025-04-18,16:41:39, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': True, 'on_river': False, 'first_run': True}
+2025-04-18,16:41:42, river1, river2 = [[12, 'D'], [12, 'S'], [7, 'H'], [5, 'D'], [4, 'S']], [[14, 'D'], [11, 'D'], [7, 'S'], [6, 'H'], [4, 'D']]
+2025-04-18,16:41:42, hand_ratings_river1 looks like: {'non_shared_nuts': {'nut_flush': False, 'quads': False, 'straight_flush': False, 'non_shared_house': False, 'top_set_nothing_completed': False, 'absolute_overhouse': False}, 'shared_nuts': {'nut_straight': False, 'nut_house': False}, 'sth_strong_nothing_completed_on_river': {'any_set_nothing_complete': False, 'top_two_pair_nothing_complete': False}, 'sth_strong_completed_on_river': {'trips': False, 'nut_house_with_overhouse_avail': False, 'some_house': False, 'some_flush_made_on_river': False, 'non_nut_straight_made_on_river_no_straights_avail_on_turn': False}}
+2025-04-18,16:41:42, hand_ratings_river2 looks like: {'non_shared_nuts': {'nut_flush': False, 'quads': False, 'straight_flush': False, 'non_shared_house': False, 'top_set_nothing_completed': False, 'absolute_overhouse': False}, 'shared_nuts': {'nut_house': False, 'nut_straight': False}, 'sth_strong_nothing_completed_on_river': {'any_set_nothing_complete': False, 'top_two_pair_nothing_complete': False}, 'sth_strong_completed_on_river': {'trips': False, 'nut_house_with_overhouse_avail': False, 'some_house': False, 'some_flush_made_on_river': False, 'non_nut_straight_made_on_river_no_straights_avail_on_turn': False}}
+2025-04-18,16:41:53, 
+pot_size = 24.0 
+total_pot_including_bets = 24.0 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {3: 'grey', 4: 'grey', 5: 'grey', 6: 'pink', 1: 'grey', 2: 'pink'} 
+no_players_to_act_ahead_of_me = 2 
+no_players_in_pot = 4 
+my_SPR = 0.6166666666666667 
+my_SPR_before_any_betting = 0.6166666666666667 
+stack_tracker = {3: 14.8, 4: 2.16, 5: 0, 6: 0.0, 1: 0, 2: 0.0} 
+SPR_of_table_not_including_me ={3: 0.6166666666666667, 4: 0.09000000000000001, 5: 0.0, 6: 0.0, 1: 0.0, 2: 0.0} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'BET', 'i_bet_on_flop': True, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': True, 'opp_bet_on_turn': False, 'checked_on_turn': False, 'my_on_river_action': 'CALL'}
+ # action_on_river = CALL
+2025-04-18,16:42:05, # how_much_each_player_bet is 22.325000000000003
+2025-04-18,16:42:05, # Real bet detected
+2025-04-18,16:42:09, 
+pot_size = 24.0 
+total_pot_including_bets = 68.65 
+guy_to_right_bet_size = 24.0 
+has_it_been_three_bet = False 
+player_plaques = {3: 'grey', 4: 'pink', 5: 'grey', 6: 'pink', 1: 'grey', 2: 'pink'} 
+no_players_to_act_ahead_of_me = 2 
+no_players_in_pot = 4 
+my_SPR = 0.6166666666666667 
+my_SPR_before_any_betting = 0.6166666666666667 
+stack_tracker = {3: 14.8, 4: 0.0, 5: 0, 6: 0.0, 1: 0, 2: 0.0} 
+SPR_of_table_not_including_me ={3: 0, 4: 0, 5: 0, 6: 0, 1: 0, 2: 0} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'BET', 'i_bet_on_flop': True, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': True, 'opp_bet_on_turn': False, 'checked_on_turn': False, 'my_on_river_action': 'FOLD'}
+ # action_on_river = FOLD
+2025-04-18,16:42:09, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-04-18,16:42:30, 
+my_position = 2
+num_list = [14, 10, 10, 7, 5, 3]
+suit_list = ['C', 'S', 'H', 'C', 'C', 'D']
+big_blind = 0.2
+2025-04-18,16:42:33, flop1, flop2 = [[13, 'S'], [12, 'S'], [9, 'D']], [[14, 'S'], [11, 'S'], [6, 'S']]
+2025-04-18,16:42:45, 
+pot_size = 4.8 
+total_pot_including_bets = 4.8 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {2: 'grey', 3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey', 1: 'grey'} 
+chips_detection = {2: False, 3: False, 4: False, 5: False, 6: False, 1: False} 
+no_players_to_act_ahead_of_me = 4 
+no_players_in_pot = 6 
+my_SPR = 8.166666666666668 
+my_SPR_before_any_betting = 8.166666666666668 
+stack_tracker = {2: 39.2, 3: 50.41, 4: 24.07, 5: 10.48, 6: 39.2, 1: 3.76} 
+SPR_of_table_not_including_me ={2: 8.166666666666668, 3: 10.502083333333333, 4: 5.014583333333333, 5: 2.1833333333333336, 6: 8.166666666666668, 1: 0.7833333333333333} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': True, 'opp_bet_on_turn': False, 'checked_on_turn': False, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = CALL
+2025-04-18,16:43:18, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2025-04-18,16:43:21, turn1, turn2 = [[13, 'S'], [12, 'S'], [9, 'D'], [3, 'H']], [[14, 'S'], [13, 'D'], [11, 'S'], [6, 'S']]
+2025-04-18,16:43:21, hand_ratings_turn1_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
+2025-04-18,16:43:21, hand_ratings_turn2_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
+2025-04-18,16:43:28, # how_much_each_player_bet is 3.7600000000000007
+2025-04-18,16:43:28, # Real bet detected
+2025-04-18,16:43:32, 
+pot_size = 4.8 
+total_pot_including_bets = 8.56 
+guy_to_right_bet_size = 4.8 
+has_it_been_three_bet = False 
+player_plaques = {2: 'grey', 3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey', 1: 'pink'} 
+no_players_to_act_ahead_of_me = 4 
+no_players_in_pot = 6 
+my_SPR = 8.166666666666668 
+my_SPR_before_any_betting = 8.166666666666668 
+stack_tracker = {2: 39.2, 3: 50.41, 4: 24.07, 5: 10.48, 6: 39.2, 1: 0.0} 
+SPR_of_table_not_including_me ={2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 1: 0} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'FOLD'}
+ # action_on_turn = FOLD
+2025-04-18,16:43:32, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-04-18,16:43:53, 
+my_position = 1
+num_list = [14, 12, 10, 8, 3, 2]
+suit_list = ['S', 'S', 'C', 'C', 'D', 'D']
+big_blind = 0.2
+2025-04-18,16:43:56, flop1, flop2 = [[13, 'D'], [12, 'H'], [8, 'H']], [[11, 'C'], [5, 'D'], [4, 'H']]
+2025-04-18,16:44:06, # everyone checked behind me, so I am checking
+2025-04-18,16:44:08, 
+pot_size = 5.4 
+total_pot_including_bets = 5.4 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {1: 'grey', 2: 'grey', 3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey'} 
+chips_detection = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False} 
+no_players_to_act_ahead_of_me = 5 
+no_players_in_pot = 6 
+my_SPR = 7.2407407407407405 
+my_SPR_before_any_betting = 7.2407407407407405 
+stack_tracker = {1: 39.1, 2: 49.51, 3: 23.17, 4: 9.58, 5: 29.1, 6: 7.37} 
+SPR_of_table_not_including_me ={1: 7.2407407407407405, 2: 9.168518518518518, 3: 4.290740740740741, 4: 1.774074074074074, 5: 5.388888888888888, 6: 1.3648148148148147} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = CALL
+2025-04-18,16:44:35, # how_much_each_player_bet is 5.4
+2025-04-18,16:44:35, # Real bet detected
+2025-04-18,16:44:37, # someone bet, my hand is not strong enough to continue
+2025-04-18,16:44:37, 
+pot_size = 5.4 
+total_pot_including_bets = 10.8 
+guy_to_right_bet_size = 5.4 
+has_it_been_three_bet = False 
+player_plaques = {1: 'grey', 2: 'grey', 3: 'blue', 4: 'orange', 5: 'grey', 6: 'grey'} 
+chips_detection = {1: False, 2: False, 3: False, 4: True, 5: False, 6: False} 
+no_players_to_act_ahead_of_me = 4 
+no_players_in_pot = 4 
+my_SPR = 7.2407407407407405 
+my_SPR_before_any_betting = 7.2407407407407405 
+stack_tracker = {1: 39.1, 2: 49.51, 3: 23.17, 4: 418.0, 5: 0, 6: 0} 
+SPR_of_table_not_including_me ={1: 0, 2: 0, 3: 4.290740740740741, 4: 77.4074074074074, 5: 0, 6: 0} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = FOLD
+2025-04-18,16:44:37, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-04-18,16:45:06, 
+my_position = 6
+num_list = [14, 13, 10, 8, 2, 2]
+suit_list = ['S', 'S', 'S', 'C', 'H', 'C']
+big_blind = 0.2
+2025-04-18,16:45:09, flop1, flop2 = [[13, 'C'], [5, 'C'], [3, 'S']], [[14, 'D'], [11, 'S'], [8, 'S']]
+2025-04-18,16:45:34, # everyone checked behind me, so I am checking
+2025-04-18,16:45:36, 
+pot_size = 2.4 
+total_pot_including_bets = 2.4 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {6: 'grey', 1: 'grey', 2: 'blue', 3: 'blue', 4: 'grey', 5: 'grey'} 
+chips_detection = {6: False, 1: False, 2: False, 3: False, 4: False, 5: False} 
+no_players_to_act_ahead_of_me = 0 
+no_players_in_pot = 6 
+my_SPR = 16.5 
+my_SPR_before_any_betting = 16.5 
+stack_tracker = {6: 39.6, 1: 49.11, 2: 13.19, 3: 22.68, 4: 29.6, 5: 6.97} 
+SPR_of_table_not_including_me ={6: 16.5, 1: 20.462500000000002, 2: 5.495833333333334, 3: 9.450000000000001, 4: 12.333333333333334, 5: 2.904166666666667} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = CALL
+2025-04-18,16:45:37, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2025-04-18,16:45:40, turn1, turn2 = [[13, 'C'], [5, 'C'], [3, 'S'], [2, 'S']], [[14, 'D'], [11, 'S'], [8, 'S'], [4, 'H']]
+2025-04-18,16:45:40, hand_ratings_turn1_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': True, 'weaker_draw': True}
+2025-04-18,16:45:40, hand_ratings_turn2_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': True, 'made_hand_but_pot_dominated': False, 'stronger_draw': True, 'weaker_draw': True}
+2025-04-18,16:46:17, # how_much_each_player_bet is 2.4
+2025-04-18,16:46:17, # Real bet detected
+2025-04-18,16:46:23, 
+pot_size = 2.4 
+total_pot_including_bets = 4.8 
+guy_to_right_bet_size = 2.4 
+has_it_been_three_bet = False 
+player_plaques = {6: 'grey', 1: 'grey', 2: 'blue', 3: 'orange', 4: 'grey', 5: 'grey'} 
+no_players_to_act_ahead_of_me = 0 
+no_players_in_pot = 4 
+my_SPR = 16.5 
+my_SPR_before_any_betting = 16.5 
+stack_tracker = {6: 39.6, 1: 49.11, 2: 13.19, 3: 20.28, 4: 0, 5: 0} 
+SPR_of_table_not_including_me ={6: 0, 1: 0, 2: 5.495833333333334, 3: 8.450000000000001, 4: 0, 5: 0} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'FOLD'}
+ # action_on_turn = CALL
+2025-04-18,16:46:26, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': True, 'on_river': False, 'first_run': True}
+2025-04-18,16:46:29, river1, river2 = [[13, 'C'], [11, 'C'], [5, 'C'], [3, 'S'], [2, 'S']], [[14, 'D'], [11, 'S'], [9, 'D'], [8, 'S'], [4, 'H']]
+2025-04-18,16:46:29, hand_ratings_river1 looks like: {'non_shared_nuts': {'nut_flush': False, 'quads': False, 'straight_flush': False, 'non_shared_house': False, 'top_set_nothing_completed': False, 'absolute_overhouse': False}, 'shared_nuts': {'nut_straight': False, 'nut_house': False}, 'sth_strong_nothing_completed_on_river': {'any_set_nothing_complete': False, 'top_two_pair_nothing_complete': False}, 'sth_strong_completed_on_river': {'trips': False, 'nut_house_with_overhouse_avail': False, 'some_house': False, 'some_flush_made_on_river': True, 'non_nut_straight_made_on_river_no_straights_avail_on_turn': False}}
+2025-04-18,16:46:29, hand_ratings_river2 looks like: {'non_shared_nuts': {'nut_flush': False, 'quads': False, 'straight_flush': False, 'non_shared_house': False, 'top_set_nothing_completed': False, 'absolute_overhouse': False}, 'shared_nuts': {'nut_house': False, 'nut_straight': False}, 'sth_strong_nothing_completed_on_river': {'any_set_nothing_complete': False, 'top_two_pair_nothing_complete': False}, 'sth_strong_completed_on_river': {'trips': False, 'nut_house_with_overhouse_avail': False, 'some_house': False, 'some_flush_made_on_river': False, 'non_nut_straight_made_on_river_no_straights_avail_on_turn': False}}
+2025-04-18,16:46:49, 
+pot_size = 9.6 
+total_pot_including_bets = 9.6 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {6: 'grey', 1: 'grey', 2: 'blue', 3: 'blue', 4: 'grey', 5: 'grey'} 
+no_players_to_act_ahead_of_me = 0 
+no_players_in_pot = 3 
+my_SPR = 3.8750000000000004 
+my_SPR_before_any_betting = 3.8750000000000004 
+stack_tracker = {6: 37.2, 1: 0, 2: 10.79, 3: 20.28, 4: 0, 5: 0} 
+SPR_of_table_not_including_me ={6: 3.8750000000000004, 1: 0.0, 2: 1.1239583333333334, 3: 2.1125000000000003, 4: 0.0, 5: 0.0} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'CALL'}
+ # action_on_river = CALL
+2025-04-18,16:46:53, previous_street_detected
+2025-04-18,16:46:53, ending current hand because: previous_street_detected
+2025-04-18,16:47:03, 
+my_position = 5
+num_list = [12, 10, 8, 7, 6, 6]
+suit_list = ['H', 'D', 'C', 'D', 'C', 'D']
+big_blind = 0.2
+2025-04-18,16:47:06, flop1, flop2 = [[11, 'D'], [10, 'S'], [7, 'H']], [[9, 'C'], [8, 'H'], [3, 'S']]
+2025-04-18,16:47:30, # everyone checked behind me, so I am checking
+2025-04-18,16:47:33, 
+pot_size = 4.8 
+total_pot_including_bets = 4.8 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {5: 'grey', 6: 'grey', 1: 'blue', 2: 'blue', 3: 'grey', 4: 'grey'} 
+chips_detection = {5: False, 6: False, 1: False, 2: False, 3: False, 4: False} 
+no_players_to_act_ahead_of_me = 1 
+no_players_in_pot = 6 
+my_SPR = 8.522916666666667 
+my_SPR_before_any_betting = 8.522916666666667 
+stack_tracker = {5: 40.91, 6: 48.31, 1: 28.5, 2: 19.48, 3: 40.91, 4: 6.17} 
+SPR_of_table_not_including_me ={5: 8.522916666666667, 6: 10.064583333333335, 1: 5.9375, 2: 4.058333333333334, 3: 8.522916666666667, 4: 1.2854166666666667} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'CALL'}
+ # action_on_flop = CALL
+2025-04-18,16:47:50, 
+# real 3-bet detected
+2025-04-18,16:47:50, 
+# number_of_bettors_and_callers detected is: 1
+2025-04-18,16:47:50, 
+# total_pot_including_bets is: 19.2
+2025-04-18,16:47:50, 
+# pot_size is: 4.8
+2025-04-18,16:47:50, # how_much_each_player_bet is 7.199999999999999
+2025-04-18,16:47:50, # Real bet detected
+2025-04-18,16:47:52, # someone bet, my hand is not strong enough to continue
+2025-04-18,16:47:52, 
+pot_size = 4.8 
+total_pot_including_bets = 19.2 
+guy_to_right_bet_size = 4.8 
+has_it_been_three_bet = True 
+player_plaques = {5: 'grey', 6: 'orange', 1: 'orange', 2: 'grey', 3: 'grey', 4: 'grey'} 
+chips_detection = {5: False, 6: True, 1: True, 2: False, 3: False, 4: False} 
+no_players_to_act_ahead_of_me = 1 
+no_players_in_pot = 3 
+my_SPR = 8.522916666666667 
+my_SPR_before_any_betting = 8.522916666666667 
+stack_tracker = {5: 40.91, 6: 45.91, 1: 16.5, 2: 0, 3: 0, 4: 0} 
+SPR_of_table_not_including_me ={5: 0, 6: 11.564583333333331, 1: 5.4375, 2: 0, 3: 0, 4: 0} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'CALL'}
+ # action_on_flop = FOLD
+2025-04-18,16:47:52, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-04-18,16:48:06, 
+my_position = 4
+num_list = [13, 12, 9, 9, 9, 2]
+suit_list = ['C', 'C', 'S', 'C', 'D', 'D']
+big_blind = 0.2
+2025-04-18,16:48:09, flop1, flop2 = [[6, 'H'], [4, 'S'], [3, 'D']], [[10, 'C'], [6, 'S'], [6, 'D']]
+2025-04-18,16:48:29, 
+# real 3-bet detected
+2025-04-18,16:48:29, 
+# number_of_bettors_and_callers detected is: 1
+2025-04-18,16:48:29, 
+# total_pot_including_bets is: 9.77
+2025-04-18,16:48:29, 
+# pot_size is: 2.4
+2025-04-18,16:48:29, # how_much_each_player_bet is 3.6849999999999996
+2025-04-18,16:48:29, # Real bet detected
+2025-04-18,16:48:31, 
+pot_size = 2.4 
+total_pot_including_bets = 9.77 
+guy_to_right_bet_size = 2.4 
+has_it_been_three_bet = True 
+player_plaques = {4: 'grey', 5: 'grey', 6: 'grey', 1: 'blue', 2: 'orange', 3: 'pink'} 
+chips_detection = {4: False, 5: False, 6: False, 1: False, 2: True, 3: True} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 6 
+my_SPR = 16.879166666666666 
+my_SPR_before_any_betting = 16.879166666666666 
+stack_tracker = {4: 40.51, 5: 45.51, 6: 34.72, 1: 19.08, 2: 28.0, 3: 0.0} 
+SPR_of_table_not_including_me ={4: 0, 5: 0, 6: 0, 1: 7.949999999999999, 2: 13.7375, 3: 0} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'CALL'}
+ # action_on_flop = FOLD
+2025-04-18,16:48:31, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-04-18,16:48:53, 
+my_position = 3
+num_list = [14, 12, 7, 5, 3, 3]
+suit_list = ['C', 'H', 'C', 'D', 'C', 'D']
+big_blind = 0.2
+2025-04-18,16:48:56, flop1, flop2 = [[6, 'C'], [5, 'C'], [2, 'H']], [[13, 'H'], [13, 'S'], [7, 'H']]
+2025-04-18,16:49:05, # how_much_each_player_bet is 1.8
+2025-04-18,16:49:05, # Real bet detected
+2025-04-18,16:49:07, 
+pot_size = 1.8 
+total_pot_including_bets = 3.6 
+guy_to_right_bet_size = 1.8 
+has_it_been_three_bet = False 
+player_plaques = {3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey', 1: 'grey', 2: 'orange'} 
+chips_detection = {3: False, 4: False, 5: False, 6: False, 1: False, 2: True} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 6 
+my_SPR = 22.33888888888889 
+my_SPR_before_any_betting = 22.33888888888889 
+stack_tracker = {3: 40.21, 4: 45.21, 5: 34.42, 6: 18.78, 1: 30.08, 2: 445.0} 
+SPR_of_table_not_including_me ={3: 0, 4: 0, 5: 0, 6: 0, 1: 0, 2: 247.22222222222223} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'CALL'}
+ # action_on_flop = FOLD
+2025-04-18,16:49:07, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-04-18,16:49:43, 
+my_position = 2
+num_list = [13, 6, 4, 3, 3, 2]
+suit_list = ['S', 'H', 'H', 'H', 'D', 'D']
+big_blind = 0.2
+2025-04-18,16:49:46, flop1, flop2 = [[13, 'C'], [8, 'C'], [6, 'C']], [[11, 'C'], [11, 'H'], [2, 'S']]
+2025-04-18,16:49:58, 
+pot_size = 2.4 
+total_pot_including_bets = 2.4 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {2: 'grey', 3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey', 1: 'grey'} 
+chips_detection = {2: False, 3: False, 4: False, 5: False, 6: False, 1: False} 
+no_players_to_act_ahead_of_me = 4 
+no_players_in_pot = 6 
+my_SPR = 16.587500000000002 
+my_SPR_before_any_betting = 16.587500000000002 
+stack_tracker = {2: 39.81, 3: 44.81, 4: 34.02, 5: 18.85, 6: 29.68, 1: 6.32} 
+SPR_of_table_not_including_me ={2: 16.587500000000002, 3: 18.670833333333334, 4: 14.175000000000002, 5: 7.854166666666668, 6: 12.366666666666667, 1: 2.6333333333333337} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'CALL'}
+ # action_on_flop = CALL
+2025-04-18,16:50:14, turn1, turn2 = [[13, 'C'], [12, 'D'], [8, 'C'], [6, 'C']], [[11, 'C'], [11, 'H'], [11, 'D'], [2, 'S']]
+2025-04-18,16:50:14, hand_ratings_turn1_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
+2025-04-18,16:50:14, hand_ratings_turn2_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
+2025-04-18,16:50:21, # how_much_each_player_bet is 2.4
+2025-04-18,16:50:21, # Real bet detected
+2025-04-18,16:50:25, 
+pot_size = 2.4 
+total_pot_including_bets = 4.8 
+guy_to_right_bet_size = 2.4 
+has_it_been_three_bet = False 
+player_plaques = {2: 'grey', 3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey', 1: 'orange'} 
+no_players_to_act_ahead_of_me = 4 
+no_players_in_pot = 6 
+my_SPR = 16.587500000000002 
+my_SPR_before_any_betting = 16.587500000000002 
+stack_tracker = {2: 39.81, 3: 44.81, 4: 34.02, 5: 18.85, 6: 29.68, 1: 3.92} 
+SPR_of_table_not_including_me ={2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 1: 1.6333333333333333} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'CALL'}
+ # action_on_turn = FOLD
+2025-04-18,16:50:25, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-04-18,16:50:58, 
+my_position = 1
+num_list = [11, 5, 5, 5, 2, 2]
+suit_list = ['C', 'S', 'H', 'D', 'H', 'C']
+big_blind = 0.2
+2025-04-18,16:51:01, flop1, flop2 = [[8, 'C'], [6, 'H'], [3, 'D']], [[12, 'H'], [10, 'D'], [7, 'C']]
+2025-04-18,16:51:11, # everyone checked behind me, so I am checking
+2025-04-18,16:51:13, 
+pot_size = 2.1 
+total_pot_including_bets = 2.1 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {1: 'grey', 2: 'grey', 3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey'} 
+chips_detection = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False} 
+no_players_to_act_ahead_of_me = 5 
+no_players_in_pot = 6 
+my_SPR = 18.88095238095238 
+my_SPR_before_any_betting = 18.88095238095238 
+stack_tracker = {1: 39.65, 2: 44.46, 3: 27.35, 4: 18.5, 5: 29.65, 6: 13.78} 
+SPR_of_table_not_including_me ={1: 18.88095238095238, 2: 21.17142857142857, 3: 13.023809523809524, 4: 8.809523809523808, 5: 14.119047619047619, 6: 6.561904761904762} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'CALL'}
+ # action_on_flop = CALL
+2025-04-18,16:51:35, # how_much_each_player_bet is 2.0999999999999996
+2025-04-18,16:51:35, # Real bet detected
+2025-04-18,16:51:37, # someone bet, my hand is not strong enough to continue
+2025-04-18,16:51:37, 
+pot_size = 2.1 
+total_pot_including_bets = 6.3 
+guy_to_right_bet_size = 2.1 
+has_it_been_three_bet = False 
+player_plaques = {1: 'grey', 2: 'grey', 3: 'orange', 4: 'grey', 5: 'grey', 6: 'green'} 
+chips_detection = {1: False, 2: False, 3: True, 4: False, 5: False, 6: True} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 4 
+my_SPR = 18.88095238095238 
+my_SPR_before_any_betting = 18.88095238095238 
+stack_tracker = {1: 39.65, 2: 44.46, 3: 25.25, 4: 0, 5: 0, 6: 11.68} 
+SPR_of_table_not_including_me ={1: 0, 2: 0, 3: 13.023809523809522, 4: 0, 5: 0, 6: 6.561904761904762} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'CALL'}
+ # action_on_flop = FOLD
+2025-04-18,16:51:37, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-04-18,16:52:13, 
+my_position = 6
+num_list = [14, 14, 11, 10, 7, 7]
+suit_list = ['S', 'H', 'C', 'D', 'S', 'S']
+big_blind = 0.2
+2025-04-18,16:52:16, flop1, flop2 = [[4, 'C'], [4, 'D'], [2, 'H']], [[8, 'S'], [4, 'S'], [3, 'C']]
+2025-04-18,16:52:35, 
+pot_size = 4.2 
+total_pot_including_bets = 4.2 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {6: 'grey', 1: 'grey', 2: 'blue', 3: 'blue', 4: 'grey', 5: 'grey'} 
+chips_detection = {6: False, 1: False, 2: False, 3: False, 4: False, 5: False} 
+no_players_to_act_ahead_of_me = 0 
+no_players_in_pot = 6 
+my_SPR = 9.357142857142856 
+my_SPR_before_any_betting = 9.357142857142856 
+stack_tracker = {6: 39.3, 1: 41.66, 2: 27.95, 3: 17.8, 4: 29.3, 5: 14.38} 
+SPR_of_table_not_including_me ={6: 9.357142857142856, 1: 9.919047619047618, 2: 6.654761904761904, 3: 4.238095238095238, 4: 6.976190476190476, 5: 3.4238095238095236} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'CALL'}
+ # action_on_flop = CALL
+2025-04-18,16:52:36, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2025-04-18,16:52:39, turn1, turn2 = [[12, 'S'], [4, 'C'], [4, 'D'], [2, 'H']], [[8, 'S'], [6, 'D'], [4, 'S'], [3, 'C']]
+2025-04-18,16:52:39, hand_ratings_turn1_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
+2025-04-18,16:52:39, hand_ratings_turn2_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': True}
+2025-04-18,16:53:01, 
+pot_size = 4.2 
+total_pot_including_bets = 4.2 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {6: 'grey', 1: 'grey', 2: 'blue', 3: 'blue', 4: 'grey', 5: 'grey'} 
+no_players_to_act_ahead_of_me = 0 
+no_players_in_pot = 6 
+my_SPR = 9.357142857142856 
+my_SPR_before_any_betting = 9.357142857142856 
+stack_tracker = {6: 39.3, 1: 41.66, 2: 27.95, 3: 17.8, 4: 29.3, 5: 14.38} 
+SPR_of_table_not_including_me ={6: 9.357142857142856, 1: 9.919047619047618, 2: 6.654761904761904, 3: 4.238095238095238, 4: 6.976190476190476, 5: 3.4238095238095236} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': True, 'opp_bet_on_turn': False, 'checked_on_turn': False, 'my_on_river_action': 'CALL'}
+ # action_on_turn = BET
+2025-04-18,16:53:25, river1, river2 = [[12, 'S'], [12, 'D'], [4, 'C'], [4, 'D'], [2, 'H']], [[8, 'S'], [6, 'D'], [6, 'C'], [4, 'S'], [3, 'C']]
+2025-04-18,16:53:25, hand_ratings_river1 looks like: {'non_shared_nuts': {'nut_flush': False, 'quads': False, 'straight_flush': False, 'non_shared_house': False, 'top_set_nothing_completed': False, 'absolute_overhouse': False}, 'shared_nuts': {'nut_straight': False, 'nut_house': False}, 'sth_strong_nothing_completed_on_river': {'any_set_nothing_complete': False, 'top_two_pair_nothing_complete': False}, 'sth_strong_completed_on_river': {'trips': False, 'nut_house_with_overhouse_avail': False, 'some_house': False, 'some_flush_made_on_river': False, 'non_nut_straight_made_on_river_no_straights_avail_on_turn': False}}
+2025-04-18,16:53:25, hand_ratings_river2 looks like: {'non_shared_nuts': {'nut_flush': False, 'quads': False, 'straight_flush': False, 'non_shared_house': False, 'top_set_nothing_completed': False, 'absolute_overhouse': False}, 'shared_nuts': {'nut_house': False, 'nut_straight': False}, 'sth_strong_nothing_completed_on_river': {'any_set_nothing_complete': False, 'top_two_pair_nothing_complete': False}, 'sth_strong_completed_on_river': {'trips': False, 'nut_house_with_overhouse_avail': False, 'some_house': False, 'some_flush_made_on_river': False, 'non_nut_straight_made_on_river_no_straights_avail_on_turn': False}}
+2025-04-18,16:53:37, 
+pot_size = 12.6 
+total_pot_including_bets = 12.6 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {6: 'grey', 1: 'grey', 2: 'grey', 3: 'blue', 4: 'grey', 5: 'grey'} 
+no_players_to_act_ahead_of_me = 0 
+no_players_in_pot = 2 
+my_SPR = 2.785714285714286 
+my_SPR_before_any_betting = 2.785714285714286 
+stack_tracker = {6: 35.1, 1: 0, 2: 0, 3: 13.6, 4: 0, 5: 0} 
+SPR_of_table_not_including_me ={6: 2.785714285714286, 1: 0.0, 2: 0.0, 3: 1.0793650793650793, 4: 0.0, 5: 0.0} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': True, 'opp_bet_on_turn': False, 'checked_on_turn': False, 'my_on_river_action': 'CALL'}
+ # action_on_river = CALL
+2025-04-18,16:53:46, previous_street_detected
+2025-04-18,16:53:46, ending current hand because: previous_street_detected
+2025-04-18,16:53:55, 
+my_position = 5
+num_list = [13, 11, 7, 6, 5, 4]
+suit_list = ['D', 'H', 'H', 'C', 'S', 'S']
+big_blind = 0.2
+2025-04-18,16:53:58, flop1, flop2 = [[13, 'H'], [8, 'S'], [8, 'C']], [[4, 'D'], [2, 'H'], [2, 'C']]
+2025-04-18,16:54:09, # how_much_each_player_bet is 3.0
+2025-04-18,16:54:09, # Real bet detected
+2025-04-18,16:54:11, 
+pot_size = 3.0 
+total_pot_including_bets = 6.0 
+guy_to_right_bet_size = 3.0 
+has_it_been_three_bet = False 
+player_plaques = {5: 'grey', 6: 'grey', 1: 'blue', 2: 'blue', 3: 'grey', 4: 'orange'} 
+chips_detection = {5: False, 6: False, 1: False, 2: False, 3: False, 4: True} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 6 
+my_SPR = 13.506666666666668 
+my_SPR_before_any_betting = 13.506666666666668 
+stack_tracker = {5: 40.52, 6: 41.16, 1: 27.45, 2: 19.02, 3: 29.5, 4: 14.5} 
+SPR_of_table_not_including_me ={5: 0, 6: 0, 1: 9.15, 2: 6.34, 3: 0, 4: 4.833333333333333} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': True, 'opp_bet_on_turn': False, 'checked_on_turn': False, 'my_on_river_action': 'CALL'}
+ # action_on_flop = FOLD
+2025-04-18,16:54:11, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-04-18,16:54:33, 
+my_position = 4
+num_list = [14, 10, 10, 9, 8, 6]
+suit_list = ['C', 'H', 'C', 'S', 'D', 'D']
+big_blind = 0.2
+2025-04-18,16:54:36, flop1, flop2 = [[7, 'S'], [5, 'C'], [3, 'S']], [[14, 'D'], [11, 'H'], [9, 'H']]
+2025-04-18,16:54:45, # everyone checked behind me, so I am checking
+2025-04-18,16:54:48, 
+pot_size = 1.2 
+total_pot_including_bets = 1.2 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {4: 'grey', 5: 'grey', 6: 'grey', 1: 'blue', 2: 'grey', 3: 'grey'} 
+chips_detection = {4: False, 5: False, 6: False, 1: False, 2: False, 3: False} 
+no_players_to_act_ahead_of_me = 2 
+no_players_in_pot = 6 
+my_SPR = 33.6 
+my_SPR_before_any_betting = 33.6 
+stack_tracker = {4: 40.32, 5: 40.96, 6: 27.25, 1: 18.82, 2: 29.8, 3: 20.12} 
+SPR_of_table_not_including_me ={4: 33.6, 5: 34.13333333333333, 6: 22.708333333333336, 1: 15.683333333333334, 2: 24.833333333333336, 3: 16.76666666666667} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': True, 'opp_bet_on_turn': False, 'checked_on_turn': False, 'my_on_river_action': 'CALL'}
+ # action_on_flop = CALL
+2025-04-18,16:55:09, # how_much_each_player_bet is 1.2000000000000002
+2025-04-18,16:55:09, # Real bet detected
+2025-04-18,16:55:14, 
+pot_size = 1.2 
+total_pot_including_bets = 3.6 
+guy_to_right_bet_size = 1.2 
+has_it_been_three_bet = False 
+player_plaques = {4: 'grey', 5: 'orange', 6: 'grey', 1: 'grey', 2: 'grey', 3: 'green'} 
+chips_detection = {4: False, 5: True, 6: False, 1: False, 2: False, 3: True} 
+no_players_to_act_ahead_of_me = 1 
+no_players_in_pot = 3 
+my_SPR = 33.6 
+my_SPR_before_any_betting = 33.6 
+stack_tracker = {4: 40.32, 5: 39.76, 6: 0, 1: 0, 2: 0, 3: 18.92} 
+SPR_of_table_not_including_me ={4: 0, 5: 34.13333333333333, 6: 0, 1: 0, 2: 0, 3: 16.76666666666667} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': True, 'checked_on_flop': False, 'i_bet_on_turn': True, 'opp_bet_on_turn': False, 'checked_on_turn': False, 'my_on_river_action': 'CALL'}
+ # action_on_flop = CALL
+2025-04-18,16:55:15, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2025-04-18,16:55:19, turn1, turn2 = [[14, 'H'], [7, 'S'], [5, 'C'], [3, 'S']], [[14, 'D'], [12, 'D'], [11, 'H'], [9, 'H']]
+2025-04-18,16:55:19, hand_ratings_turn1_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
+2025-04-18,16:55:19, hand_ratings_turn2_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': True, 'stronger_draw': False, 'weaker_draw': False}
+2025-04-18,16:55:32, 
+pot_size = 4.8 
+total_pot_including_bets = 4.8 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {4: 'grey', 5: 'grey', 6: 'grey', 1: 'grey', 2: 'grey', 3: 'grey'} 
+no_players_to_act_ahead_of_me = 1 
+no_players_in_pot = 3 
+my_SPR = 8.15 
+my_SPR_before_any_betting = 8.15 
+stack_tracker = {4: 39.12, 5: 39.76, 6: 0, 1: 0, 2: 0, 3: 18.92} 
+SPR_of_table_not_including_me ={4: 8.15, 5: 8.283333333333333, 6: 0.0, 1: 0.0, 2: 0.0, 3: 3.9416666666666673} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': True, 'checked_on_flop': False, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'my_on_river_action': 'CALL'}
+ # action_on_turn = CALL
+2025-04-18,16:55:35, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': True, 'on_river': False, 'first_run': True}
+2025-04-18,16:55:38, river1, river2 = [[14, 'H'], [7, 'S'], [5, 'C'], [3, 'S'], [3, 'D']], [[14, 'D'], [12, 'D'], [11, 'H'], [9, 'H'], [6, 'H']]
+2025-04-18,16:55:38, hand_ratings_river1 looks like: {'non_shared_nuts': {'nut_flush': False, 'quads': False, 'straight_flush': False, 'non_shared_house': False, 'top_set_nothing_completed': False, 'absolute_overhouse': False}, 'shared_nuts': {'nut_straight': False, 'nut_house': False}, 'sth_strong_nothing_completed_on_river': {'any_set_nothing_complete': False, 'top_two_pair_nothing_complete': False}, 'sth_strong_completed_on_river': {'trips': False, 'nut_house_with_overhouse_avail': False, 'some_house': False, 'some_flush_made_on_river': False, 'non_nut_straight_made_on_river_no_straights_avail_on_turn': False}}
+2025-04-18,16:55:38, hand_ratings_river2 looks like: {'non_shared_nuts': {'nut_flush': False, 'quads': False, 'straight_flush': False, 'non_shared_house': False, 'top_set_nothing_completed': False, 'absolute_overhouse': False}, 'shared_nuts': {'nut_house': False, 'nut_straight': False}, 'sth_strong_nothing_completed_on_river': {'any_set_nothing_complete': False, 'top_two_pair_nothing_complete': False}, 'sth_strong_completed_on_river': {'trips': False, 'nut_house_with_overhouse_avail': False, 'some_house': False, 'some_flush_made_on_river': False, 'non_nut_straight_made_on_river_no_straights_avail_on_turn': False}}
+2025-04-18,16:55:51, 
+pot_size = 4.8 
+total_pot_including_bets = 4.8 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {4: 'grey', 5: 'grey', 6: 'grey', 1: 'grey', 2: 'grey', 3: 'grey'} 
+no_players_to_act_ahead_of_me = 1 
+no_players_in_pot = 3 
+my_SPR = 8.15 
+my_SPR_before_any_betting = 8.15 
+stack_tracker = {4: 39.12, 5: 39.76, 6: 0, 1: 0, 2: 0, 3: 18.92} 
+SPR_of_table_not_including_me ={4: 8.15, 5: 8.283333333333333, 6: 0.0, 1: 0.0, 2: 0.0, 3: 3.9416666666666673} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': True, 'checked_on_flop': False, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'my_on_river_action': 'CALL'}
+ # action_on_river = CALL
+2025-04-18,16:56:03, # how_much_each_player_bet is 4.8
+2025-04-18,16:56:03, # Real bet detected
+2025-04-18,16:56:09, 
+pot_size = 4.8 
+total_pot_including_bets = 9.6 
+guy_to_right_bet_size = 4.8 
+has_it_been_three_bet = False 
+player_plaques = {4: 'grey', 5: 'orange', 6: 'grey', 1: 'grey', 2: 'grey', 3: 'grey'} 
+no_players_to_act_ahead_of_me = 1 
+no_players_in_pot = 2 
+my_SPR = 8.15 
+my_SPR_before_any_betting = 8.15 
+stack_tracker = {4: 39.12, 5: 34.96, 6: 0, 1: 0, 2: 0, 3: 0} 
+SPR_of_table_not_including_me ={4: 0, 5: 7.283333333333334, 6: 0, 1: 0, 2: 0, 3: 0} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': True, 'checked_on_flop': False, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'my_on_river_action': 'CALL'}
+ # action_on_river = CALL
+2025-04-18,16:56:18, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': True, 'on_river': True, 'first_run': True}
+2025-04-18,16:56:18, previous_street_detected
+2025-04-18,16:56:18, end_of_current_hand_previous_street_detected_so_new_hand
+2025-04-18,16:56:18, latest_street is: 3, street_to_num_mapper[street_we_are_on] is: 0,street_to_num_mapper looks like: {'first_run': -1, 'pre_flop_play': 0, 'on_flop': 1, 'on_turn': 2, 'on_river': 3}, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': True, 'on_river': True, 'first_run': True}
+2025-04-18,16:56:26, 
+my_position = 3
+num_list = [13, 9, 9, 7, 7, 3]
+suit_list = ['H', 'S', 'H', 'S', 'C', 'C']
+big_blind = 0.2
+2025-04-18,16:56:29, flop1, flop2 = [[10, 'C'], [6, 'C'], [2, 'C']], [[6, 'D'], [4, 'S'], [3, 'H']]
+2025-04-18,16:56:41, # how_much_each_player_bet is 4.8
+2025-04-18,16:56:41, # Real bet detected
+2025-04-18,16:56:43, 
+pot_size = 4.8 
+total_pot_including_bets = 9.6 
+guy_to_right_bet_size = 4.8 
+has_it_been_three_bet = False 
+player_plaques = {3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey', 1: 'orange', 2: 'grey'} 
+chips_detection = {3: False, 4: False, 5: False, 6: False, 1: True, 2: False} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 5 
+my_SPR = 8.391666666666667 
+my_SPR_before_any_betting = 8.391666666666667 
+stack_tracker = {3: 40.28, 4: 40.93, 5: 26.45, 6: 18.02, 1: 24.4, 2: 0} 
+SPR_of_table_not_including_me ={3: 0, 4: 0, 5: 0, 6: 0, 1: 5.083333333333333, 2: 0} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'my_on_river_action': 'CALL'}
+ # action_on_flop = FOLD
+2025-04-18,16:56:43, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-04-18,16:57:31, 
+my_position = 2
+num_list = [14, 6, 6, 3, 3, 3]
+suit_list = ['S', 'S', 'D', 'H', 'C', 'D']
+big_blind = 0.2
+2025-04-18,16:57:34, flop1, flop2 = [[14, 'D'], [10, 'D'], [6, 'H']], [[11, 'S'], [4, 'D'], [3, 'S']]
+2025-04-18,16:57:45, # how_much_each_player_bet is 3.6
+2025-04-18,16:57:45, # Real bet detected
+2025-04-18,16:57:52, 
+pot_size = 3.6 
+total_pot_including_bets = 7.2 
+guy_to_right_bet_size = 3.6 
+has_it_been_three_bet = False 
+player_plaques = {2: 'grey', 3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey', 1: 'orange'} 
+chips_detection = {2: False, 3: False, 4: False, 5: False, 6: False, 1: True} 
+no_players_to_act_ahead_of_me = 4 
+no_players_in_pot = 6 
+my_SPR = 11.022222222222222 
+my_SPR_before_any_betting = 11.022222222222222 
+stack_tracker = {2: 39.68, 3: 35.53, 4: 25.85, 5: 21.42, 6: 32.6, 1: 13.92} 
+SPR_of_table_not_including_me ={2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 1: 3.8666666666666667} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'BET', 'i_bet_on_flop': True, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'my_on_river_action': 'CALL'}
+ # action_on_flop = BET
+2025-04-18,16:58:13, 
+# real 3-bet detected
+2025-04-18,16:58:13, 
+# number_of_bettors_and_callers detected is: 2
+2025-04-18,16:58:13, 
+# total_pot_including_bets is: 71.05
+2025-04-18,16:58:13, 
+# pot_size is: 3.6
+2025-04-18,16:58:13, # how_much_each_player_bet is 33.725
+2025-04-18,16:58:13, # Real bet detected
+2025-04-18,16:58:16, my_SPR_before_any_betting inside function looks like 7.022222222222222
+2025-04-18,16:58:16, higest_SPR_of_other_players_in_pot inside function looks like 0
+2025-04-18,16:58:20, 
+pot_size = 3.6 
+total_pot_including_bets = 71.05 
+guy_to_right_bet_size = 3.6 
+has_it_been_three_bet = True 
+player_plaques = {2: 'orange', 3: 'pink', 4: 'grey', 5: 'grey', 6: 'grey', 1: 'pink'} 
+chips_detection = {2: True, 3: True, 4: False, 5: False, 6: False, 1: True} 
+no_players_to_act_ahead_of_me = 1 
+no_players_in_pot = 3 
+my_SPR = 7.022222222222222 
+my_SPR_before_any_betting = 7.022222222222222 
+stack_tracker = {2: 25.28, 3: 0.0, 4: 0, 5: 0, 6: 0, 1: 0.0} 
+SPR_of_table_not_including_me ={3: 0, 4: 0, 5: 0, 6: 0, 1: 0} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'BET', 'i_bet_on_flop': True, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'my_on_river_action': 'CALL'}
+ # action_on_flop = BET
+2025-04-18,16:58:21, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2025-04-18,16:58:24, turn1, turn2 = [[14, 'D'], [10, 'D'], [6, 'H'], [5, 'H']], [[11, 'S'], [10, 'C'], [4, 'D'], [3, 'S']]
+2025-04-18,16:58:24, hand_ratings_turn1_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': True, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
+2025-04-18,16:58:24, hand_ratings_turn2_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': True, 'made_hand_but_pot_dominated': False, 'stronger_draw': True, 'weaker_draw': True}
+2025-04-18,16:58:40, 
+my_position = 1
+num_list = [14, 13, 12, 11, 9, 5]
+suit_list = ['H', 'C', 'D', 'D', 'H', 'C']
+big_blind = 0.2
+2025-04-18,16:58:43, flop1, flop2 = [[9, 'C'], [6, 'C'], [2, 'D']], [[14, 'D'], [5, 'S'], [2, 'C']]
+2025-04-18,17:00:35, 
+my_position = 6
+num_list = [11, 11, 10, 6, 6, 2]
+suit_list = ['S', 'H', 'C', 'C', 'D', 'H']
+big_blind = 0.2
+2025-04-18,17:00:38, flop1, flop2 = [[13, 'D'], [2, 'C'], [2, 'D']], [[12, 'H'], [9, 'D'], [8, 'S']]
+2025-04-18,17:00:51, ######## Misdetected a card pre_flop, folding hand #########
+2025-04-18,17:00:51, station info generation raised an exception here is the error: invalid literal for int() with base 10: 'a'
+2025-04-18,17:01:15, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 1081, in <module>
+    return_sth_to_help_unit_testing = run_new_hand(num_list=num_list,
+NameError: name 'num_list' is not defined
+2025-04-18,17:01:54, 
+my_position = 4
+num_list = [13, 10, 8, 6, 4, 3]
+suit_list = ['C', 'H', 'S', 'D', 'H', 'D']
+big_blind = 0.2
+2025-04-18,17:01:57, flop1, flop2 = [[13, 'D'], [11, 'H'], [7, 'H']], [[14, 'H'], [7, 'C'], [2, 'C']]
+2025-04-18,17:02:11, # how_much_each_player_bet is 3.6
+2025-04-18,17:02:11, # Real bet detected
+2025-04-18,17:02:13, # someone bet, my hand is not strong enough to continue
+2025-04-18,17:02:13, 
+pot_size = 3.6 
+total_pot_including_bets = 7.2 
+guy_to_right_bet_size = 3.6 
+has_it_been_three_bet = False 
+player_plaques = {4: 'grey', 5: 'grey', 6: 'grey', 1: 'blue', 2: 'grey', 3: 'orange'} 
+chips_detection = {4: False, 5: False, 6: False, 1: False, 2: False, 3: True} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 6 
+my_SPR = 11.722222222222223 
+my_SPR_before_any_betting = 11.722222222222223 
+stack_tracker = {4: 42.2, 5: 67.51, 6: 47.5, 1: 19.22, 2: 30.4, 3: 12.2} 
+SPR_of_table_not_including_me ={4: 0, 5: 0, 6: 0, 1: 5.338888888888889, 2: 0, 3: 3.3888888888888884} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False}
+ # action_on_flop = FOLD
+2025-04-18,17:02:13, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-04-18,17:03:03, 
+my_position = 3
+num_list = [14, 10, 9, 8, 8, 4]
+suit_list = ['H', 'D', 'D', 'H', 'C', 'C']
+big_blind = 0.2
+2025-04-18,17:03:06, flop1, flop2 = [[9, 'H'], [7, 'S'], [2, 'D']], [[11, 'H'], [11, 'S'], [6, 'S']]
+2025-04-18,17:03:20, 
+pot_size = 4.8 
+total_pot_including_bets = 4.8 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey', 1: 'grey', 2: 'grey'} 
+chips_detection = {3: False, 4: False, 5: False, 6: False, 1: False, 2: False} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 6 
+my_SPR = 8.625 
+my_SPR_before_any_betting = 8.625 
+stack_tracker = {3: 41.4, 4: 50.91, 5: 46.7, 6: 18.42, 1: 29.6, 2: 0.0} 
+SPR_of_table_not_including_me ={3: 8.625, 4: 10.60625, 5: 9.729166666666668, 6: 3.8375000000000004, 1: 6.166666666666667, 2: 0.0} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True}
+ # action_on_flop = CALL
+2025-04-18,17:03:24, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2025-04-18,17:03:27, turn1, turn2 = [[9, 'H'], [7, 'S'], [7, 'D'], [2, 'D']], [[11, 'H'], [11, 'S'], [6, 'S'], [4, 'D']]
+2025-04-18,17:03:27, hand_ratings_turn1_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
+2025-04-18,17:03:27, hand_ratings_turn2_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
+2025-04-18,17:03:40, 
+pot_size = 4.8 
+total_pot_including_bets = 4.8 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey', 1: 'grey', 2: 'grey'} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 6 
+my_SPR = 8.625 
+my_SPR_before_any_betting = 8.625 
+stack_tracker = {3: 41.4, 4: 50.91, 5: 46.7, 6: 18.42, 1: 29.6, 2: 0.0} 
+SPR_of_table_not_including_me ={3: 8.625, 4: 10.60625, 5: 9.729166666666668, 6: 3.8375000000000004, 1: 6.166666666666667, 2: 0.0} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True}
+ # action_on_turn = CALL
+2025-04-18,17:04:18, # how_much_each_player_bet is 7.199999999999999
+2025-04-18,17:04:18, # Real bet detected
+2025-04-18,17:04:22, 
+pot_size = 4.8 
+total_pot_including_bets = 19.2 
+guy_to_right_bet_size = 4.8 
+has_it_been_three_bet = False 
+player_plaques = {3: 'grey', 4: 'grey', 5: 'blue', 6: 'orange', 1: 'green', 2: 'green'} 
+no_players_to_act_ahead_of_me = 4 
+no_players_in_pot = 6 
+my_SPR = 8.625 
+my_SPR_before_any_betting = 8.625 
+stack_tracker = {3: 41.4, 4: 50.91, 5: 46.7, 6: 13.62, 1: 24.8, 2: 28.0} 
+SPR_of_table_not_including_me ={3: 0, 4: 0, 5: 9.729166666666668, 6: 3.8375, 1: 6.166666666666667, 2: 6.833333333333333} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False}
+ # action_on_turn = FOLD
+2025-04-18,17:04:22, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-04-18,17:05:17, 
+my_position = 2
+num_list = [13, 10, 9, 8, 6, 2]
+suit_list = ['S', 'C', 'C', 'C', 'D', 'C']
+big_blind = 0.2
+2025-04-18,17:05:20, flop1, flop2 = [[14, 'D'], [10, 'D'], [2, 'D']], [[9, 'H'], [7, 'H'], [6, 'S']]
+2025-04-18,17:05:32, 
+pot_size = 4.2 
+total_pot_including_bets = 4.2 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {2: 'grey', 3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey', 1: 'grey'} 
+chips_detection = {2: False, 3: False, 4: False, 5: False, 6: False, 1: False} 
+no_players_to_act_ahead_of_me = 4 
+no_players_in_pot = 6 
+my_SPR = 9.690476190476192 
+my_SPR_before_any_betting = 9.690476190476192 
+stack_tracker = {2: 40.7, 3: 50.21, 4: 46.0, 5: 14.3, 6: 39.71, 1: 42.91} 
+SPR_of_table_not_including_me ={2: 9.690476190476192, 3: 11.954761904761904, 4: 10.952380952380953, 5: 3.4047619047619047, 6: 9.454761904761904, 1: 10.216666666666665} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False}
+ # action_on_flop = CALL
+2025-04-18,17:05:53, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2025-04-18,17:05:56, turn1, turn2 = [[14, 'D'], [10, 'D'], [4, 'S'], [2, 'D']], [[9, 'H'], [9, 'S'], [7, 'H'], [6, 'S']]
+2025-04-18,17:05:56, hand_ratings_turn1_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
+2025-04-18,17:05:56, hand_ratings_turn2_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': True, 'stronger_draw': False, 'weaker_draw': False}
+2025-04-18,17:06:14, 
+pot_size = 4.2 
+total_pot_including_bets = 4.2 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {2: 'grey', 3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey', 1: 'grey'} 
+no_players_to_act_ahead_of_me = 4 
+no_players_in_pot = 6 
+my_SPR = 9.690476190476192 
+my_SPR_before_any_betting = 9.690476190476192 
+stack_tracker = {2: 40.7, 3: 50.21, 4: 46.0, 5: 14.3, 6: 39.71, 1: 42.91} 
+SPR_of_table_not_including_me ={2: 9.690476190476192, 3: 11.954761904761904, 4: 10.952380952380953, 5: 3.4047619047619047, 6: 9.454761904761904, 1: 10.216666666666665} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True}
+ # action_on_turn = CALL
+2025-04-18,17:06:25, river1, river2 = [[14, 'D'], [10, 'D'], [9, 'D'], [4, 'S'], [2, 'D']], [[9, 'H'], [9, 'S'], [7, 'H'], [6, 'S'], [5, 'D']]
+2025-04-18,17:06:25, hand_ratings_river1 looks like: {'non_shared_nuts': {'nut_flush': False, 'quads': False, 'straight_flush': False, 'non_shared_house': False, 'top_set_nothing_completed': False, 'absolute_overhouse': False}, 'shared_nuts': {'nut_straight': False, 'nut_house': False}, 'sth_strong_nothing_completed_on_river': {'any_set_nothing_complete': False, 'top_two_pair_nothing_complete': False}, 'sth_strong_completed_on_river': {'trips': False, 'nut_house_with_overhouse_avail': False, 'some_house': False, 'some_flush_made_on_river': False, 'non_nut_straight_made_on_river_no_straights_avail_on_turn': False}}
+2025-04-18,17:06:25, hand_ratings_river2 looks like: {'non_shared_nuts': {'nut_flush': False, 'quads': False, 'straight_flush': False, 'non_shared_house': True, 'top_set_nothing_completed': False, 'absolute_overhouse': False}, 'shared_nuts': {'nut_house': False, 'nut_straight': False}, 'sth_strong_nothing_completed_on_river': {'any_set_nothing_complete': False, 'top_two_pair_nothing_complete': False}, 'sth_strong_completed_on_river': {'trips': False, 'nut_house_with_overhouse_avail': False, 'some_house': True, 'some_flush_made_on_river': False, 'non_nut_straight_made_on_river_no_straights_avail_on_turn': False}}
+2025-04-18,17:06:39, # how_much_each_player_bet is 2.0999999999999996
+2025-04-18,17:06:39, # Real bet detected
+2025-04-18,17:06:47, 
+pot_size = 4.2 
+total_pot_including_bets = 6.3 
+guy_to_right_bet_size = 4.2 
+has_it_been_three_bet = False 
+player_plaques = {2: 'grey', 3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey', 1: 'orange'} 
+no_players_to_act_ahead_of_me = 4 
+no_players_in_pot = 6 
+my_SPR = 9.690476190476192 
+my_SPR_before_any_betting = 9.690476190476192 
+stack_tracker = {2: 40.7, 3: 50.21, 4: 46.0, 5: 14.3, 6: 39.71, 1: 40.81} 
+SPR_of_table_not_including_me ={2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 1: 9.216666666666667} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'my_on_river_action': 'BET'}
+ # action_on_river = BET
+2025-04-18,17:07:01, previous_street_detected
+2025-04-18,17:07:01, ending current hand because: previous_street_detected
+2025-04-18,17:07:13, 
+my_position = 1
+num_list = [13, 10, 8, 5, 3, 2]
+suit_list = ['C', 'C', 'H', 'C', 'C', 'H']
+big_blind = 0.2
+2025-04-18,17:07:16, flop1, flop2 = [[14, 'S'], [9, 'C'], [3, 'H']], [[14, 'D'], [12, 'S'], [7, 'C']]
+2025-04-18,17:07:25, # everyone checked behind me, so I am checking
+2025-04-18,17:07:28, 
+pot_size = 3.0 
+total_pot_including_bets = 3.0 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {1: 'grey', 2: 'grey', 3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey'} 
+chips_detection = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False} 
+no_players_to_act_ahead_of_me = 5 
+no_players_in_pot = 6 
+my_SPR = 13.846666666666666 
+my_SPR_before_any_betting = 13.846666666666666 
+stack_tracker = {1: 41.54, 2: 4971.0, 3: 45.5, 4: 13.8, 5: 3921.0, 6: 43.75} 
+SPR_of_table_not_including_me ={1: 13.846666666666666, 2: 1657.0, 3: 15.166666666666666, 4: 4.6000000000000005, 5: 1307.0, 6: 14.583333333333334} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'my_on_river_action': 'BET'}
+ # action_on_flop = CALL
+2025-04-18,17:07:48, # how_much_each_player_bet is 3.0
+2025-04-18,17:07:48, # Real bet detected
+2025-04-18,17:07:50, # someone bet, my hand is not strong enough to continue
+2025-04-18,17:07:50, 
+pot_size = 3.0 
+total_pot_including_bets = 6.0 
+guy_to_right_bet_size = 3.0 
+has_it_been_three_bet = False 
+player_plaques = {1: 'grey', 2: 'grey', 3: 'blue', 4: 'orange', 5: 'grey', 6: 'grey'} 
+chips_detection = {1: False, 2: False, 3: False, 4: True, 5: False, 6: False} 
+no_players_to_act_ahead_of_me = 4 
+no_players_in_pot = 4 
+my_SPR = 13.846666666666666 
+my_SPR_before_any_betting = 13.846666666666666 
+stack_tracker = {1: 41.54, 2: 4971.0, 3: 45.5, 4: 10.8, 5: 0, 6: 0} 
+SPR_of_table_not_including_me ={1: 0, 2: 0, 3: 15.166666666666666, 4: 3.6, 5: 0, 6: 0} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'my_on_river_action': 'BET'}
+ # action_on_flop = FOLD
+2025-04-18,17:07:50, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-04-18,17:08:07, 
+my_position = 6
+num_list = [14, 14, 13, 12, 9, 6]
+suit_list = ['S', 'H', 'S', 'C', 'H', 'H']
+big_blind = 0.2
+2025-04-18,17:08:09, flop1, flop2 = [[12, 'S'], [7, 'C'], [7, 'D']], [[3, 'S'], [3, 'D'], [2, 'S']]
+2025-04-18,17:08:45, 
+pot_size = 2.5 
+total_pot_including_bets = 2.5 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {6: 'grey', 1: 'grey', 2: 'blue', 3: 'blue', 4: 'grey', 5: 'grey'} 
+chips_detection = {6: False, 1: False, 2: False, 3: False, 4: False, 5: False} 
+no_players_to_act_ahead_of_me = 0 
+no_players_in_pot = 5 
+my_SPR = 16.416 
+my_SPR_before_any_betting = 16.416 
+stack_tracker = {6: 41.04, 1: 0, 2: 45.0, 3: 16.12, 4: 38.71, 5: 11.5} 
+SPR_of_table_not_including_me ={6: 16.416, 1: 0.0, 2: 18.0, 3: 6.448, 4: 15.484, 5: 4.6} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'my_on_river_action': 'BET'}
+ # action_on_flop = CALL
+2025-04-18,17:08:46, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2025-04-18,17:08:49, turn1, turn2 = [[12, 'S'], [11, 'C'], [7, 'C'], [7, 'D']], [[3, 'S'], [3, 'D'], [2, 'S'], [2, 'D']]
+2025-04-18,17:08:49, hand_ratings_turn1_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
+2025-04-18,17:08:49, hand_ratings_turn2_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
+2025-04-18,17:09:09, # how_much_each_player_bet is 1.85
+2025-04-18,17:09:09, # Real bet detected
+2025-04-18,17:09:12, 
+pot_size = 2.5 
+total_pot_including_bets = 6.2 
+guy_to_right_bet_size = 2.5 
+has_it_been_three_bet = False 
+player_plaques = {6: 'grey', 1: 'grey', 2: 'blue', 3: 'orange', 4: 'green', 5: 'orange'} 
+no_players_to_act_ahead_of_me = 0 
+no_players_in_pot = 5 
+my_SPR = 16.416 
+my_SPR_before_any_betting = 16.416 
+stack_tracker = {6: 41.04, 1: 0, 2: 45.0, 3: 15.92, 4: 38.51, 5: 8.2} 
+SPR_of_table_not_including_me ={6: 0, 1: 0, 2: 18.0, 3: 5.848000000000001, 4: 14.884, 5: 2.76} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'BET'}
+ # action_on_turn = FOLD
+2025-04-18,17:09:12, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-04-18,17:09:27, 
+my_position = 5
+num_list = [14, 13, 9, 8, 4, 2]
+suit_list = ['H', 'C', 'H', 'H', 'H', 'H']
+big_blind = 0.2
+2025-04-18,17:09:30, flop1, flop2 = [[12, 'H'], [11, 'S'], [5, 'H']], [[10, 'H'], [6, 'S'], [4, 'C']]
+2025-04-18,17:09:47, # everyone checked behind me, so I am checking
+2025-04-18,17:09:50, 
+pot_size = 3.0 
+total_pot_including_bets = 3.0 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {5: 'grey', 6: 'grey', 1: 'blue', 2: 'blue', 3: 'grey', 4: 'grey'} 
+chips_detection = {5: False, 6: False, 1: False, 2: False, 3: False, 4: False} 
+no_players_to_act_ahead_of_me = 0 
+no_players_in_pot = 5 
+my_SPR = 13.479999999999999 
+my_SPR_before_any_betting = 13.479999999999999 
+stack_tracker = {5: 40.44, 6: 0, 1: 44.4, 2: 15.32, 3: 37.91, 4: 13.61} 
+SPR_of_table_not_including_me ={5: 13.479999999999999, 6: 0.0, 1: 14.799999999999999, 2: 5.1066666666666665, 3: 12.636666666666665, 4: 4.536666666666666} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'BET'}
+ # action_on_flop = CALL
+2025-04-18,17:09:50, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2025-04-18,17:09:53, turn1, turn2 = [[12, 'H'], [11, 'S'], [5, 'H'], [2, 'C']], [[10, 'H'], [10, 'D'], [6, 'S'], [4, 'C']]
+2025-04-18,17:09:53, hand_ratings_turn1_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': True}
+2025-04-18,17:09:53, hand_ratings_turn2_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
+2025-04-18,17:10:09, # how_much_each_player_bet is 3.0
+2025-04-18,17:10:09, # Real bet detected
+2025-04-18,17:10:13, 
+pot_size = 3.0 
+total_pot_including_bets = 6.0 
+guy_to_right_bet_size = 3.0 
+has_it_been_three_bet = False 
+player_plaques = {5: 'grey', 6: 'grey', 1: 'blue', 2: 'orange', 3: 'grey', 4: 'grey'} 
+no_players_to_act_ahead_of_me = 1 
+no_players_in_pot = 3 
+my_SPR = 13.479999999999999 
+my_SPR_before_any_betting = 13.479999999999999 
+stack_tracker = {5: 40.44, 6: 0, 1: 44.4, 2: 12.32, 3: 0, 4: 0} 
+SPR_of_table_not_including_me ={5: 0, 6: 0, 1: 14.799999999999999, 2: 4.1066666666666665, 3: 0, 4: 0} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'BET'}
+ # action_on_turn = FOLD
+2025-04-18,17:10:13, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-04-18,17:10:32, 
+my_position = 4
+num_list = [11, 10, 6, 4, 4, 3]
+suit_list = ['S', 'C', 'S', 'C', 'D', 'S']
+big_blind = 0.2
+2025-04-18,17:10:35, flop1, flop2 = [[12, 'C'], [10, 'S'], [8, 'H']], [[12, 'H'], [5, 'D'], [5, 'S']]
+2025-04-18,17:10:52, # how_much_each_player_bet is 2.4
+2025-04-18,17:10:52, # Real bet detected
+2025-04-18,17:10:55, 
+pot_size = 2.4 
+total_pot_including_bets = 4.8 
+guy_to_right_bet_size = 2.4 
+has_it_been_three_bet = False 
+player_plaques = {4: 'grey', 5: 'grey', 6: 'grey', 1: 'orange', 2: 'grey', 3: 'grey'} 
+chips_detection = {4: False, 5: False, 6: False, 1: True, 2: False, 3: False} 
+no_players_to_act_ahead_of_me = 2 
+no_players_in_pot = 4 
+my_SPR = 16.683333333333334 
+my_SPR_before_any_betting = 16.683333333333334 
+stack_tracker = {4: 40.04, 5: 23.6, 6: 41.0, 1: 17.98, 2: 0, 3: 0} 
+SPR_of_table_not_including_me ={4: 0, 5: 0, 6: 0, 1: 7.491666666666667, 2: 0, 3: 0} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'BET'}
+ # action_on_flop = FOLD
+2025-04-18,17:10:55, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-04-18,17:11:09, 
+my_position = 3
+num_list = [13, 13, 9, 8, 7, 5]
+suit_list = ['S', 'C', 'D', 'D', 'S', 'H']
+big_blind = 0.2
+2025-04-18,17:11:12, flop1, flop2 = [[14, 'S'], [10, 'S'], [9, 'H']], [[11, 'C'], [11, 'D'], [2, 'S']]
+2025-04-18,17:11:26, # how_much_each_player_bet is 1.8000000000000003
+2025-04-18,17:11:26, # Real bet detected
+2025-04-18,17:11:29, 
+pot_size = 3.6 
+total_pot_including_bets = 5.4 
+guy_to_right_bet_size = 3.6 
+has_it_been_three_bet = False 
+player_plaques = {3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey', 1: 'grey', 2: 'orange'} 
+chips_detection = {3: False, 4: False, 5: False, 6: False, 1: False, 2: True} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 6 
+my_SPR = 10.955555555555554 
+my_SPR_before_any_betting = 10.955555555555554 
+stack_tracker = {3: 39.44, 4: 23.0, 5: 40.4, 6: 22.03, 1: 36.91, 2: 10.81} 
+SPR_of_table_not_including_me ={3: 0, 4: 0, 5: 0, 6: 0, 1: 0, 2: 2.502777777777778} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'BET'}
+ # action_on_flop = FOLD
+2025-04-18,17:11:29, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-04-18,17:12:12, 
+my_position = 2
+num_list = [14, 9, 7, 6, 2, 2]
+suit_list = ['C', 'S', 'C', 'C', 'H', 'C']
+big_blind = 0.2
+2025-04-18,17:12:15, flop1, flop2 = [[12, 'H'], [11, 'S'], [2, 'D']], [[11, 'H'], [6, 'D'], [4, 'H']]
+2025-04-18,17:12:25, # everyone checked behind me, so I am checking
+2025-04-18,17:12:27, 
+pot_size = 3.6 
+total_pot_including_bets = 3.6 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {2: 'grey', 3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey', 1: 'grey'} 
+chips_detection = {2: False, 3: False, 4: False, 5: False, 6: False, 1: False} 
+no_players_to_act_ahead_of_me = 4 
+no_players_in_pot = 6 
+my_SPR = 10.944444444444445 
+my_SPR_before_any_betting = 10.944444444444445 
+stack_tracker = {2: 39.4, 3: 22.4, 4: 39.8, 5: 8.82, 6: 36.31, 1: 26.62} 
+SPR_of_table_not_including_me ={2: 10.944444444444445, 3: 6.222222222222221, 4: 11.055555555555555, 5: 2.45, 6: 10.086111111111112, 1: 7.394444444444445} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'BET'}
+ # action_on_flop = CALL
+2025-04-18,17:13:20, # how_much_each_player_bet is 2.6666666666666665
+2025-04-18,17:13:20, # Real bet detected
+2025-04-18,17:13:22, # someone bet, my hand is not strong enough to continue
+2025-04-18,17:13:22, 
+pot_size = 3.6 
+total_pot_including_bets = 11.6 
+guy_to_right_bet_size = 3.6 
+has_it_been_three_bet = False 
+player_plaques = {2: 'grey', 3: 'orange', 4: 'green', 5: 'green', 6: 'green', 1: 'grey'} 
+chips_detection = {2: False, 3: True, 4: True, 5: True, 6: True, 1: False} 
+no_players_to_act_ahead_of_me = 4 
+no_players_in_pot = 5 
+my_SPR = 10.944444444444445 
+my_SPR_before_any_betting = 10.944444444444445 
+stack_tracker = {2: 39.4, 3: 20.4, 4: 37.8, 5: 6.82, 6: 34.31, 1: 0} 
+SPR_of_table_not_including_me ={2: 0, 3: 4.888888888888888, 4: 9.722222222222221, 5: 1.1166666666666665, 6: 8.752777777777778, 1: 0} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'BET'}
+ # action_on_flop = FOLD
+2025-04-18,17:13:22, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-04-18,17:14:48, 
+my_position = 1
+num_list = [14, 14, 6, 5, 5, 2]
+suit_list = ['S', 'C', 'D', 'S', 'D', 'S']
+big_blind = 0.2
+2025-04-18,17:14:51, flop1, flop2 = [[10, 'S'], [8, 'S'], [5, 'C']], [[13, 'H'], [11, 'D'], [6, 'S']]
+2025-04-18,17:15:05, 
+pot_size = 4.2 
+total_pot_including_bets = 4.2 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {1: 'grey', 2: 'grey', 3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey'} 
+chips_detection = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False} 
+no_players_to_act_ahead_of_me = 5 
+no_players_in_pot = 6 
+my_SPR = 9.357142857142856 
+my_SPR_before_any_betting = 9.357142857142856 
+stack_tracker = {1: 39.3, 2: 24.7, 3: 37.1, 4: 6.12, 5: 38.61, 6: 25.92} 
+SPR_of_table_not_including_me ={1: 9.357142857142856, 2: 5.8809523809523805, 3: 8.833333333333334, 4: 1.457142857142857, 5: 9.192857142857143, 6: 6.171428571428572} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'BET', 'i_bet_on_flop': True, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'BET'}
+ # action_on_flop = BET
+2025-04-18,17:15:33, turn1, turn2 = [[11, 'H'], [10, 'S'], [8, 'S'], [5, 'C']], [[13, 'H'], [11, 'D'], [10, 'H'], [6, 'S']]
+2025-04-18,17:15:33, hand_ratings_turn1_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': True, 'weaker_draw': True}
+2025-04-18,17:15:33, hand_ratings_turn2_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
+2025-04-18,17:15:45, 
+pot_size = 12.6 
+total_pot_including_bets = 12.6 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {1: 'grey', 2: 'grey', 3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey'} 
+no_players_to_act_ahead_of_me = 1 
+no_players_in_pot = 2 
+my_SPR = 2.785714285714286 
+my_SPR_before_any_betting = 2.785714285714286 
+stack_tracker = {1: 35.1, 2: 0, 3: 32.9, 4: 0, 5: 0, 6: 0} 
+SPR_of_table_not_including_me ={1: 2.785714285714286, 2: 0.0, 3: 2.611111111111111, 4: 0.0, 5: 0.0, 6: 0.0} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'BET', 'i_bet_on_flop': True, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'my_on_river_action': 'BET'}
+ # action_on_turn = CALL
+2025-04-18,17:15:46, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': True, 'on_river': False, 'first_run': True}
+2025-04-18,17:15:49, river1, river2 = [[11, 'H'], [10, 'S'], [9, 'C'], [8, 'S'], [5, 'C']], [[13, 'H'], [11, 'D'], [10, 'H'], [6, 'S'], [4, 'C']]
+2025-04-18,17:15:49, hand_ratings_river1 looks like: {'non_shared_nuts': {'nut_flush': False, 'quads': False, 'straight_flush': False, 'non_shared_house': False, 'top_set_nothing_completed': False, 'absolute_overhouse': False}, 'shared_nuts': {'nut_straight': False, 'nut_house': False}, 'sth_strong_nothing_completed_on_river': {'any_set_nothing_complete': False, 'top_two_pair_nothing_complete': False}, 'sth_strong_completed_on_river': {'trips': False, 'nut_house_with_overhouse_avail': False, 'some_house': False, 'some_flush_made_on_river': False, 'non_nut_straight_made_on_river_no_straights_avail_on_turn': False}}
+2025-04-18,17:15:49, hand_ratings_river2 looks like: {'non_shared_nuts': {'nut_flush': False, 'quads': False, 'straight_flush': False, 'non_shared_house': False, 'top_set_nothing_completed': False, 'absolute_overhouse': False}, 'shared_nuts': {'nut_house': False, 'nut_straight': False}, 'sth_strong_nothing_completed_on_river': {'any_set_nothing_complete': False, 'top_two_pair_nothing_complete': False}, 'sth_strong_completed_on_river': {'trips': False, 'nut_house_with_overhouse_avail': False, 'some_house': False, 'some_flush_made_on_river': False, 'non_nut_straight_made_on_river_no_straights_avail_on_turn': False}}
+2025-04-18,17:16:01, 
+pot_size = 12.6 
+total_pot_including_bets = 12.6 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {1: 'grey', 2: 'grey', 3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey'} 
+no_players_to_act_ahead_of_me = 1 
+no_players_in_pot = 2 
+my_SPR = 2.785714285714286 
+my_SPR_before_any_betting = 2.785714285714286 
+stack_tracker = {1: 35.1, 2: 0, 3: 32.9, 4: 0, 5: 0, 6: 0} 
+SPR_of_table_not_including_me ={1: 2.785714285714286, 2: 0.0, 3: 2.611111111111111, 4: 0.0, 5: 0.0, 6: 0.0} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'BET', 'i_bet_on_flop': True, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'my_on_river_action': 'CALL'}
+ # action_on_river = CALL
+2025-04-18,17:16:07, # how_much_each_player_bet is 12.6
+2025-04-18,17:16:07, # Real bet detected
+2025-04-18,17:16:11, 
+pot_size = 12.6 
+total_pot_including_bets = 25.2 
+guy_to_right_bet_size = 12.6 
+has_it_been_three_bet = False 
+player_plaques = {1: 'grey', 2: 'grey', 3: 'orange', 4: 'grey', 5: 'grey', 6: 'grey'} 
+no_players_to_act_ahead_of_me = 1 
+no_players_in_pot = 2 
+my_SPR = 2.785714285714286 
+my_SPR_before_any_betting = 2.785714285714286 
+stack_tracker = {1: 35.1, 2: 0, 3: 20.3, 4: 0, 5: 0, 6: 0} 
+SPR_of_table_not_including_me ={1: 0, 2: 0, 3: 1.6111111111111112, 4: 0, 5: 0, 6: 0} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'BET', 'i_bet_on_flop': True, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'my_on_river_action': 'FOLD'}
+ # action_on_river = FOLD
+2025-04-18,17:16:11, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-04-18,17:16:23, 
+my_position = 6
+num_list = [13, 12, 10, 9, 6, 2]
+suit_list = ['S', 'S', 'D', 'D', 'S', 'H']
+big_blind = 0.2
+2025-04-18,17:16:26, flop1, flop2 = [[14, 'C'], [4, 'C'], [2, 'C']], [[12, 'C'], [9, 'H'], [6, 'D']]
+2025-04-18,17:16:45, # how_much_each_player_bet is 2.1
+2025-04-18,17:16:45, # Real bet detected
+2025-04-18,17:16:48, 
+pot_size = 2.1 
+total_pot_including_bets = 4.2 
+guy_to_right_bet_size = 2.1 
+has_it_been_three_bet = False 
+player_plaques = {6: 'grey', 1: 'orange', 2: 'grey', 3: 'grey', 4: 'grey', 5: 'grey'} 
+chips_detection = {6: False, 1: True, 2: False, 3: False, 4: False, 5: False} 
+no_players_to_act_ahead_of_me = 0 
+no_players_in_pot = 2 
+my_SPR = 18.88095238095238 
+my_SPR_before_any_betting = 18.88095238095238 
+stack_tracker = {6: 39.65, 1: 22.25, 2: 0, 3: 0, 4: 0, 5: 0} 
+SPR_of_table_not_including_me ={6: 0, 1: 10.595238095238095, 2: 0, 3: 0, 4: 0, 5: 0} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = FOLD
+2025-04-18,17:16:48, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-04-18,17:17:02, 
+my_position = 5
+num_list = [13, 13, 12, 9, 4, 3]
+suit_list = ['H', 'C', 'C', 'H', 'H', 'C']
+big_blind = 0.2
+2025-04-18,17:17:05, flop1, flop2 = [[12, 'H'], [11, 'H'], [7, 'D']], [[10, 'H'], [8, 'C'], [7, 'S']]
+2025-04-18,17:17:16, # how_much_each_player_bet is 3.6
+2025-04-18,17:17:16, # Real bet detected
+2025-04-18,17:17:19, # someone bet, my hand is not strong enough to continue
+2025-04-18,17:17:19, 
+pot_size = 3.6 
+total_pot_including_bets = 7.2 
+guy_to_right_bet_size = 3.6 
+has_it_been_three_bet = False 
+player_plaques = {5: 'grey', 6: 'grey', 1: 'blue', 2: 'blue', 3: 'grey', 4: 'orange'} 
+chips_detection = {5: False, 6: False, 1: False, 2: False, 3: False, 4: True} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 6 
+my_SPR = 10.944444444444445 
+my_SPR_before_any_betting = 10.944444444444445 
+stack_tracker = {5: 39.4, 6: 25.72, 1: 43.79, 2: 39.4, 3: 25.4, 4: 21.37} 
+SPR_of_table_not_including_me ={5: 0, 6: 0, 1: 12.163888888888888, 2: 10.944444444444445, 3: 0, 4: 5.936111111111111} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = FOLD
+2025-04-18,17:17:19, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-04-18,17:17:47, 
+my_position = 4
+num_list = [14, 14, 11, 8, 8, 2]
+suit_list = ['C', 'D', 'H', 'S', 'H', 'H']
+big_blind = 0.2
+2025-04-18,17:17:50, flop1, flop2 = [[11, 'S'], [10, 'C'], [2, 'D']], [[11, 'D'], [4, 'H'], [3, 'D']]
+2025-04-18,17:18:15, # everyone checked behind me, so I am checking
+2025-04-18,17:18:17, 
+pot_size = 2.4 
+total_pot_including_bets = 2.4 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {4: 'grey', 5: 'grey', 6: 'grey', 1: 'blue', 2: 'grey', 3: 'grey'} 
+chips_detection = {4: False, 5: False, 6: False, 1: False, 2: False, 3: False} 
+no_players_to_act_ahead_of_me = 2 
+no_players_in_pot = 6 
+my_SPR = 16.5 
+my_SPR_before_any_betting = 16.5 
+stack_tracker = {4: 39.6, 5: 31.87, 6: 43.39, 1: 14.77, 2: 25.0, 3: 20.97} 
+SPR_of_table_not_including_me ={4: 16.5, 5: 13.279166666666667, 6: 18.07916666666667, 1: 6.154166666666667, 2: 10.416666666666668, 3: 8.7375} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = CALL
+2025-04-18,17:18:39, # how_much_each_player_bet is 3.1999999999999997
+2025-04-18,17:18:39, # Real bet detected
+2025-04-18,17:18:42, # someone bet, my hand is not strong enough to continue
+2025-04-18,17:18:42, 
+pot_size = 2.4 
+total_pot_including_bets = 12.0 
+guy_to_right_bet_size = 2.4 
+has_it_been_three_bet = False 
+player_plaques = {4: 'grey', 5: 'orange', 6: 'green', 1: 'green', 2: 'grey', 3: 'green'} 
+chips_detection = {4: False, 5: True, 6: True, 1: True, 2: False, 3: True} 
+no_players_to_act_ahead_of_me = 2 
+no_players_in_pot = 5 
+my_SPR = 16.5 
+my_SPR_before_any_betting = 16.5 
+stack_tracker = {4: 39.6, 5: 29.47, 6: 40.99, 1: 237.0, 2: 0, 3: 18.57} 
+SPR_of_table_not_including_me ={4: 0, 5: 13.279166666666667, 6: 18.07916666666667, 1: 99.75, 2: 0, 3: 8.7375} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = FOLD
+2025-04-18,17:18:42, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-04-18,17:19:22, 
+my_position = 3
+num_list = [14, 12, 11, 11, 10, 7]
+suit_list = ['C', 'C', 'C', 'D', 'S', 'S']
+big_blind = 0.2
+2025-04-18,17:19:25, flop1, flop2 = [[13, 'S'], [7, 'H'], [5, 'H']], [[8, 'C'], [6, 'H'], [5, 'S']]
+2025-04-18,17:19:37, # everyone checked behind me, so I am checking
+2025-04-18,17:19:39, 
+pot_size = 1.2 
+total_pot_including_bets = 1.2 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey', 1: 'grey', 2: 'grey'} 
+chips_detection = {3: False, 4: False, 5: False, 6: False, 1: False, 2: False} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 6 
+my_SPR = 33.166666666666664 
+my_SPR_before_any_betting = 33.166666666666664 
+stack_tracker = {3: 39.8, 4: 34.47, 5: 45.99, 6: 12.17, 1: 24.8, 2: 18.37} 
+SPR_of_table_not_including_me ={3: 33.166666666666664, 4: 28.725, 5: 38.325, 6: 10.141666666666667, 1: 20.666666666666668, 2: 15.308333333333335} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = CALL
+2025-04-18,17:19:59, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2025-04-18,17:20:02, turn1, turn2 = [[14, 'S'], [13, 'S'], [7, 'H'], [5, 'H']], [[10, 'C'], [8, 'C'], [6, 'H'], [5, 'S']]
+2025-04-18,17:20:02, hand_ratings_turn1_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': True, 'made_hand_but_pot_dominated': False, 'stronger_draw': True, 'weaker_draw': True}
+2025-04-18,17:20:02, hand_ratings_turn2_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
+2025-04-18,17:20:15, 
+pot_size = 1.2 
+total_pot_including_bets = 1.2 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey', 1: 'grey', 2: 'grey'} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 6 
+my_SPR = 33.166666666666664 
+my_SPR_before_any_betting = 33.166666666666664 
+stack_tracker = {3: 39.8, 4: 34.47, 5: 45.99, 6: 12.17, 1: 24.8, 2: 18.37} 
+SPR_of_table_not_including_me ={3: 33.166666666666664, 4: 28.725, 5: 38.325, 6: 10.141666666666667, 1: 20.666666666666668, 2: 15.308333333333335} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'my_on_river_action': 'FOLD'}
+ # action_on_turn = CALL
+2025-04-18,17:20:45, # how_much_each_player_bet is 0.8000000000000002
+2025-04-18,17:20:45, # Real bet detected
+2025-04-18,17:20:49, 
+pot_size = 1.2 
+total_pot_including_bets = 3.6 
+guy_to_right_bet_size = 1.2 
+has_it_been_three_bet = False 
+player_plaques = {3: 'grey', 4: 'orange', 5: 'green', 6: 'green', 1: 'grey', 2: 'green'} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 5 
+my_SPR = 33.166666666666664 
+my_SPR_before_any_betting = 33.166666666666664 
+stack_tracker = {3: 39.8, 4: 33.87, 5: 45.39, 6: 39.8, 1: 0, 2: 1777.0} 
+SPR_of_table_not_including_me ={3: 0, 4: 27.225, 5: 36.825, 6: 32.166666666666664, 1: 0, 2: 1479.8333333333333} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'FOLD'}
+ # action_on_turn = FOLD
+2025-04-18,17:20:49, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-04-18,17:21:48, 
+my_position = 2
+num_list = [14, 12, 12, 8, 7, 3]
+suit_list = ['S', 'S', 'D', 'H', 'S', 'D']
+big_blind = 0.2
+2025-04-18,17:21:51, flop1, flop2 = [[14, 'D'], [13, 'D'], [7, 'D']], [[6, 'C'], [6, 'S'], [3, 'H']]
+2025-04-18,17:22:05, 
+pot_size = 4.2 
+total_pot_including_bets = 4.2 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {2: 'grey', 3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey', 1: 'grey'} 
+chips_detection = {2: False, 3: False, 4: False, 5: False, 6: False, 1: False} 
+no_players_to_act_ahead_of_me = 4 
+no_players_in_pot = 6 
+my_SPR = 9.357142857142856 
+my_SPR_before_any_betting = 9.357142857142856 
+stack_tracker = {2: 39.3, 3: 34.72, 4: 44.69, 5: 12.41, 6: 24.1, 1: 17.07} 
+SPR_of_table_not_including_me ={2: 9.357142857142856, 3: 8.266666666666666, 4: 10.640476190476189, 5: 2.9547619047619045, 6: 5.738095238095238, 1: 4.064285714285714} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'BET', 'i_bet_on_flop': True, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = BET
+2025-04-18,17:22:15, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2025-04-18,17:22:18, turn1, turn2 = [[14, 'D'], [13, 'D'], [7, 'D'], [6, 'H']], [[9, 'H'], [6, 'C'], [6, 'S'], [3, 'H']]
+2025-04-18,17:22:18, hand_ratings_turn1_summary looks like: {'absolute_nuts': True, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
+2025-04-18,17:22:18, hand_ratings_turn2_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
+2025-04-18,17:22:32, 
+pot_size = 12.6 
+total_pot_including_bets = 12.6 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {2: 'grey', 3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey', 1: 'grey'} 
+no_players_to_act_ahead_of_me = 1 
+no_players_in_pot = 2 
+my_SPR = 2.785714285714286 
+my_SPR_before_any_betting = 2.785714285714286 
+stack_tracker = {2: 35.1, 3: 0, 4: 40.49, 5: 0, 6: 0, 1: 0} 
+SPR_of_table_not_including_me ={2: 2.785714285714286, 3: 0.0, 4: 3.2134920634920636, 5: 0.0, 6: 0.0, 1: 0.0} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'BET', 'i_bet_on_flop': True, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': True, 'opp_bet_on_turn': False, 'checked_on_turn': False, 'my_on_river_action': 'FOLD'}
+ # action_on_turn = BET
+2025-04-18,17:22:40, 
+# real 3-bet detected
+2025-04-18,17:22:40, 
+# number_of_bettors_and_callers detected is: 1
+2025-04-18,17:22:40, 
+# total_pot_including_bets is: 65.69
+2025-04-18,17:22:40, 
+# pot_size is: 12.6
+2025-04-18,17:22:40, # how_much_each_player_bet is 26.544999999999998
+2025-04-18,17:22:40, # Real bet detected
+2025-04-18,17:22:48, 
+pot_size = 12.6 
+total_pot_including_bets = 65.69 
+guy_to_right_bet_size = 12.6 
+has_it_been_three_bet = True 
+player_plaques = {2: 'orange', 3: 'grey', 4: 'pink', 5: 'grey', 6: 'grey', 1: 'grey'} 
+no_players_to_act_ahead_of_me = 1 
+no_players_in_pot = 2 
+my_SPR = 1.7857142857142858 
+my_SPR_before_any_betting = 1.7857142857142858 
+stack_tracker = {2: 22.5, 3: 0, 4: 0.0, 5: 0, 6: 0, 1: 0} 
+SPR_of_table_not_including_me ={3: 0, 4: 0, 5: 0, 6: 0, 1: 0} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'BET', 'i_bet_on_flop': True, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': True, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'FOLD'}
+ # action_on_turn = BET
+2025-04-18,17:22:49, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': True, 'on_river': False, 'first_run': True}
+2025-04-18,17:23:05, 
+my_position = 1
+num_list = [10, 9, 8, 7, 7, 2]
+suit_list = ['D', 'D', 'D', 'C', 'D', 'D']
+big_blind = 0.2
+2025-04-18,17:23:08, flop1, flop2 = [[9, 'S'], [8, 'C'], [5, 'S']], [[13, 'S'], [11, 'D'], [3, 'D']]
+2025-04-18,17:23:18, # everyone checked behind me, so I am checking
+2025-04-18,17:23:20, 
+pot_size = 1.5 
+total_pot_including_bets = 1.5 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {1: 'grey', 2: 'grey', 3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey'} 
+chips_detection = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False} 
+no_players_to_act_ahead_of_me = 5 
+no_players_in_pot = 6 
+my_SPR = 26.900000000000002 
+my_SPR_before_any_betting = 26.900000000000002 
+stack_tracker = {1: 40.35, 2: 34.47, 3: 45.74, 4: 16.16, 5: 23.85, 6: 16.82} 
+SPR_of_table_not_including_me ={1: 26.900000000000002, 2: 22.98, 3: 30.493333333333336, 4: 10.773333333333333, 5: 15.9, 6: 11.213333333333333} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': True, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = CALL
+2025-04-18,17:24:21, turn1, turn2 = [[9, 'S'], [8, 'C'], [5, 'S'], [4, 'H']], [[13, 'S'], [11, 'D'], [6, 'C'], [3, 'D']]
+2025-04-18,17:24:21, hand_ratings_turn1_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': True}
+2025-04-18,17:24:21, hand_ratings_turn2_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
+2025-04-18,17:24:33, 
+pot_size = 1.5 
+total_pot_including_bets = 1.5 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {1: 'grey', 2: 'grey', 3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey'} 
+no_players_to_act_ahead_of_me = 5 
+no_players_in_pot = 6 
+my_SPR = 26.900000000000002 
+my_SPR_before_any_betting = 26.900000000000002 
+stack_tracker = {1: 40.35, 2: 34.47, 3: 45.74, 4: 16.16, 5: 23.85, 6: 16.82} 
+SPR_of_table_not_including_me ={1: 26.900000000000002, 2: 22.98, 3: 30.493333333333336, 4: 10.773333333333333, 5: 15.9, 6: 11.213333333333333} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'my_on_river_action': 'FOLD'}
+ # action_on_turn = CALL
+2025-04-18,17:25:00, # how_much_each_player_bet is 1.5
+2025-04-18,17:25:00, # Real bet detected
+2025-04-18,17:25:03, 
+pot_size = 1.5 
+total_pot_including_bets = 3.0 
+guy_to_right_bet_size = 1.5 
+has_it_been_three_bet = False 
+player_plaques = {1: 'grey', 2: 'grey', 3: 'blue', 4: 'blue', 5: 'grey', 6: 'orange'} 
+no_players_to_act_ahead_of_me = 7 
+no_players_in_pot = 6 
+my_SPR = 26.900000000000002 
+my_SPR_before_any_betting = 26.900000000000002 
+stack_tracker = {1: 40.35, 2: 34.47, 3: 45.74, 4: 16.16, 5: 23.85, 6: 15.32} 
+SPR_of_table_not_including_me ={1: 0, 2: 0, 3: 30.493333333333336, 4: 10.773333333333333, 5: 0, 6: 10.213333333333333} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'FOLD'}
+ # action_on_turn = FOLD
+2025-04-18,17:25:03, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-04-18,17:25:51, 
+my_position = 6
+num_list = [12, 11, 9, 8, 5, 4]
+suit_list = ['H', 'C', 'C', 'H', 'S', 'S']
+big_blind = 0.2
+2025-04-18,17:25:54, flop1, flop2 = [[14, 'D'], [13, 'C'], [13, 'S']], [[10, 'H'], [7, 'D'], [6, 'S']]
+2025-04-18,17:26:39, # how_much_each_player_bet is 0.29999999999999993
+2025-04-18,17:26:39, # Fake bet detected
+2025-04-18,17:26:46, 
+pot_size = 1.8 
+total_pot_including_bets = 2.4 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {6: 'grey', 1: 'grey', 2: 'blue', 3: 'orange', 4: 'green', 5: 'grey'} 
+chips_detection = {6: False, 1: False, 2: False, 3: True, 4: True, 5: False} 
+no_players_to_act_ahead_of_me = 0 
+no_players_in_pot = 5 
+my_SPR = 16.6875 
+my_SPR_before_any_betting = 16.6875 
+stack_tracker = {6: 40.05, 1: 34.17, 2: 45.44, 3: 14.06, 4: 23.25, 5: 0} 
+SPR_of_table_not_including_me ={6: 16.6875, 1: 14.2375, 2: 18.933333333333334, 3: 5.858333333333333, 4: 9.6875, 5: 0.0} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'BET', 'i_bet_on_flop': True, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = BET
+2025-04-18,17:27:24, turn1, turn2 = [[14, 'D'], [13, 'C'], [13, 'S'], [9, 'H']], [[10, 'H'], [7, 'D'], [6, 'S'], [5, 'H']]
+2025-04-18,17:27:24, hand_ratings_turn1_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
+2025-04-18,17:27:24, hand_ratings_turn2_summary looks like: {'absolute_nuts': False, 'shared_nuts': True, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': True, 'stronger_draw': False, 'weaker_draw': False}
+2025-04-18,17:27:37, 
+pot_size = 8.1 
+total_pot_including_bets = 8.1 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {6: 'grey', 1: 'grey', 2: 'grey', 3: 'blue', 4: 'grey', 5: 'grey'} 
+no_players_to_act_ahead_of_me = 0 
+no_players_in_pot = 2 
+my_SPR = 4.5740740740740735 
+my_SPR_before_any_betting = 4.5740740740740735 
+stack_tracker = {6: 37.05, 1: 0, 2: 0, 3: 11.36, 4: 0, 5: 0} 
+SPR_of_table_not_including_me ={6: 4.5740740740740735, 1: 0.0, 2: 0.0, 3: 1.4024691358024692, 4: 0.0, 5: 0.0} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'BET', 'i_bet_on_flop': True, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': True, 'opp_bet_on_turn': False, 'checked_on_turn': False, 'my_on_river_action': 'FOLD'}
+ # action_on_turn = BET
+2025-04-18,17:27:43, # how_much_each_player_bet is 9.73
+2025-04-18,17:27:43, # Real bet detected
+2025-04-18,17:27:47, I called or bet, and a small raise was detected so I am treating it as a calland calling it myself, bet_amount calculated is 11.360000000000001
+2025-04-18,17:27:52, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': True, 'on_river': False, 'first_run': True}
+2025-04-18,17:28:07, 
+my_position = 5
+num_list = [13, 10, 6, 6, 4, 3]
+suit_list = ['H', 'D', 'H', 'C', 'D', 'D']
+big_blind = 0.2
+2025-04-18,17:28:10, flop1, flop2 = [[10, 'C'], [8, 'D'], [3, 'S']], [[8, 'C'], [7, 'H'], [7, 'C']]
+2025-04-18,17:29:02, # how_much_each_player_bet is 4.199999999999999
+2025-04-18,17:29:02, # Real bet detected
+2025-04-18,17:29:04, 
+pot_size = 4.2 
+total_pot_including_bets = 12.6 
+guy_to_right_bet_size = 4.2 
+has_it_been_three_bet = False 
+player_plaques = {5: 'grey', 6: 'grey', 1: 'blue', 2: 'blue', 3: 'orange', 4: 'green'} 
+chips_detection = {5: False, 6: False, 1: False, 2: False, 3: True, 4: True} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 6 
+my_SPR = 11.166666666666666 
+my_SPR_before_any_betting = 11.166666666666666 
+stack_tracker = {5: 46.9, 6: 33.47, 1: 44.74, 2: 6.61, 3: 18.35, 4: 14.35} 
+SPR_of_table_not_including_me ={5: 0, 6: 0, 1: 10.652380952380952, 2: 1.5738095238095238, 3: 5.369047619047619, 4: 4.416666666666666} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': True, 'opp_bet_on_turn': False, 'checked_on_turn': False, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = FOLD
+2025-04-18,17:29:04, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-04-18,17:29:52, 
+my_position = 4
+num_list = [10, 8, 7, 5, 4, 2]
+suit_list = ['S', 'D', 'H', 'H', 'D', 'D']
+big_blind = 0.2
+2025-04-18,17:29:54, flop1, flop2 = [[11, 'H'], [5, 'S'], [3, 'H']], [[10, 'H'], [7, 'D'], [6, 'H']]
+2025-04-18,17:30:15, # how_much_each_player_bet is 0.30000000000000027
+2025-04-18,17:30:15, # Fake bet detected
+2025-04-18,17:30:17, # everyone checked behind me, so I am checking
+2025-04-18,17:30:20, 
+pot_size = 4.8 
+total_pot_including_bets = 5.4 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {4: 'grey', 5: 'grey', 6: 'grey', 1: 'orange', 2: 'green', 3: 'green'} 
+chips_detection = {4: False, 5: False, 6: False, 1: True, 2: True, 3: True} 
+no_players_to_act_ahead_of_me = 2 
+no_players_in_pot = 6 
+my_SPR = 8.537037037037036 
+my_SPR_before_any_betting = 8.537037037037036 
+stack_tracker = {4: 46.1, 5: 32.67, 6: 43.94, 1: 15.61, 2: 22.85, 3: 18.85} 
+SPR_of_table_not_including_me ={4: 8.537037037037036, 5: 6.05, 6: 8.137037037037036, 1: 2.8907407407407404, 2: 4.231481481481482, 3: 3.490740740740741} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': True, 'opp_bet_on_turn': False, 'checked_on_turn': False, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = CALL
+2025-04-18,17:30:28, turn1, turn2 = [[11, 'H'], [9, 'S'], [5, 'S'], [3, 'H']], [[14, 'D'], [10, 'H'], [7, 'D'], [6, 'H']]
+2025-04-18,17:30:28, hand_ratings_turn1_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': True, 'weaker_draw': True}
+2025-04-18,17:30:28, hand_ratings_turn2_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
+2025-04-18,17:30:55, # how_much_each_player_bet is 5.6000000000000005
+2025-04-18,17:30:55, # Real bet detected
+2025-04-18,17:30:58, 
+pot_size = 5.6 
+total_pot_including_bets = 16.8 
+guy_to_right_bet_size = 5.6 
+has_it_been_three_bet = False 
+player_plaques = {4: 'grey', 5: 'grey', 6: 'grey', 1: 'blue', 2: 'orange', 3: 'green'} 
+no_players_to_act_ahead_of_me = 1 
+no_players_in_pot = 4 
+my_SPR = 8.196428571428571 
+my_SPR_before_any_betting = 8.196428571428571 
+stack_tracker = {4: 45.9, 5: 0, 6: 0, 1: 15.61, 2: 17.25, 3: 13.25} 
+SPR_of_table_not_including_me ={4: 0, 5: 0, 6: 0, 1: 2.7875, 2: 4.080357142857143, 3: 3.366071428571429} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'FOLD'}
+ # action_on_turn = FOLD
+2025-04-18,17:30:58, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-04-18,17:31:36, 
+my_position = 3
+num_list = [13, 11, 10, 10, 5, 5]
+suit_list = ['H', 'S', 'C', 'D', 'H', 'D']
+big_blind = 0.2
+2025-04-18,17:31:39, flop1, flop2 = [[14, 'D'], [3, 'D'], [2, 'C']], [[11, 'C'], [4, 'H'], [2, 'D']]
+2025-04-18,17:31:51, # everyone checked behind me, so I am checking
+2025-04-18,17:31:53, 
+pot_size = 4.8 
+total_pot_including_bets = 4.8 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey', 1: 'grey', 2: 'grey'} 
+chips_detection = {3: False, 4: False, 5: False, 6: False, 1: False, 2: False} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 6 
+my_SPR = 9.395833333333334 
+my_SPR_before_any_betting = 9.395833333333334 
+stack_tracker = {3: 45.1, 4: 31.87, 5: 43.14, 6: 14.81, 1: 24.35, 2: 20.34} 
+SPR_of_table_not_including_me ={3: 9.395833333333334, 4: 6.639583333333333, 5: 8.9875, 6: 3.0854166666666667, 1: 5.072916666666667, 2: 4.2375} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = CALL
+2025-04-18,17:32:24, # how_much_each_player_bet is 2.4000000000000004
+2025-04-18,17:32:24, # Real bet detected
+2025-04-18,17:32:26, # someone bet, my hand is not strong enough to continue
+2025-04-18,17:32:26, 
+pot_size = 4.8 
+total_pot_including_bets = 7.2 
+guy_to_right_bet_size = 4.8 
+has_it_been_three_bet = False 
+player_plaques = {3: 'grey', 4: 'orange', 5: 'grey', 6: 'grey', 1: 'grey', 2: 'grey'} 
+chips_detection = {3: False, 4: True, 5: False, 6: False, 1: False, 2: False} 
+no_players_to_act_ahead_of_me = 1 
+no_players_in_pot = 2 
+my_SPR = 9.395833333333334 
+my_SPR_before_any_betting = 9.395833333333334 
+stack_tracker = {3: 45.1, 4: 29.47, 5: 0, 6: 0, 1: 0, 2: 0} 
+SPR_of_table_not_including_me ={3: 0, 4: 5.639583333333333, 5: 0, 6: 0, 1: 0, 2: 0} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = FOLD
+2025-04-18,17:32:26, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-04-18,17:32:38, 
+my_position = 2
+num_list = [12, 11, 10, 7, 6, 2]
+suit_list = ['S', 'C', 'C', 'C', 'C', 'D']
+big_blind = 0.2
+2025-04-18,17:32:41, flop1, flop2 = [[13, 'S'], [12, 'D'], [3, 'H']], [[10, 'H'], [5, 'S'], [4, 'H']]
+2025-04-18,17:32:51, # everyone checked behind me, so I am checking
+2025-04-18,17:32:53, 
+pot_size = 4.8 
+total_pot_including_bets = 4.8 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {2: 'grey', 3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey', 1: 'grey'} 
+chips_detection = {2: False, 3: False, 4: False, 5: False, 6: False, 1: False} 
+no_players_to_act_ahead_of_me = 4 
+no_players_in_pot = 6 
+my_SPR = 9.229166666666666 
+my_SPR_before_any_betting = 9.229166666666666 
+stack_tracker = {2: 44.3, 3: 35.58, 4: 42.34, 5: 14.01, 6: 23.55, 1: 43.75} 
+SPR_of_table_not_including_me ={2: 9.229166666666666, 3: 7.4125, 4: 8.820833333333335, 5: 2.91875, 6: 4.90625, 1: 9.114583333333334} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = CALL
+2025-04-18,17:33:19, # how_much_each_player_bet is 4.8
+2025-04-18,17:33:19, # Real bet detected
+2025-04-18,17:33:21, # someone bet, my hand is not strong enough to continue
+2025-04-18,17:33:21, 
+pot_size = 4.8 
+total_pot_including_bets = 9.6 
+guy_to_right_bet_size = 4.8 
+has_it_been_three_bet = False 
+player_plaques = {2: 'grey', 3: 'orange', 4: 'grey', 5: 'grey', 6: 'grey', 1: 'grey'} 
+chips_detection = {2: False, 3: True, 4: False, 5: False, 6: False, 1: False} 
+no_players_to_act_ahead_of_me = 1 
+no_players_in_pot = 2 
+my_SPR = 9.229166666666666 
+my_SPR_before_any_betting = 9.229166666666666 
+stack_tracker = {2: 44.3, 3: 30.78, 4: 0, 5: 0, 6: 0, 1: 0} 
+SPR_of_table_not_including_me ={2: 0, 3: 6.4125000000000005, 4: 0, 5: 0, 6: 0, 1: 0} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = FOLD
+2025-04-18,17:33:21, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-04-18,17:33:30, 
+my_position = 1
+num_list = [14, 13, 5, 4, 3, 2]
+suit_list = ['S', 'S', 'S', 'H', 'H', 'C']
+big_blind = 0.2
+2025-04-18,17:33:33, flop1, flop2 = [[8, 'C'], [2, 'H'], [2, 'S']], [[13, 'C'], [10, 'S'], [4, 'D']]
+2025-04-18,17:33:45, 
+pot_size = 2.0 
+total_pot_including_bets = 2.0 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {1: 'grey', 2: 'grey', 3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey'} 
+chips_detection = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False} 
+no_players_to_act_ahead_of_me = 4 
+no_players_in_pot = 5 
+my_SPR = 21.95 
+my_SPR_before_any_betting = 21.95 
+stack_tracker = {1: 43.9, 2: 39.69, 3: 41.94, 4: 13.61, 5: 23.15, 6: 0} 
+SPR_of_table_not_including_me ={1: 21.95, 2: 19.845, 3: 20.97, 4: 6.805, 5: 11.575, 6: 0.0} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = CALL
+2025-04-18,17:34:18, # how_much_each_player_bet is 2.0
+2025-04-18,17:34:18, # Real bet detected
+2025-04-18,17:34:20, 
+pot_size = 2.0 
+total_pot_including_bets = 4.0 
+guy_to_right_bet_size = 2.0 
+has_it_been_three_bet = False 
+player_plaques = {1: 'grey', 2: 'grey', 3: 'orange', 4: 'grey', 5: 'grey', 6: 'grey'} 
+chips_detection = {1: False, 2: False, 3: True, 4: False, 5: False, 6: False} 
+no_players_to_act_ahead_of_me = 2 
+no_players_in_pot = 3 
+my_SPR = 21.95 
+my_SPR_before_any_betting = 21.95 
+stack_tracker = {1: 43.9, 2: 39.69, 3: 39.94, 4: 0, 5: 0, 6: 0} 
+SPR_of_table_not_including_me ={1: 0, 2: 0, 3: 19.97, 4: 0, 5: 0, 6: 0} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = FOLD
+2025-04-18,17:34:20, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-04-18,17:34:35, 
+my_position = 6
+num_list = [13, 12, 9, 8, 6, 4]
+suit_list = ['S', 'D', 'C', 'S', 'C', 'D']
+big_blind = 0.2
+2025-04-18,17:34:38, flop1, flop2 = [[9, 'S'], [5, 'H'], [3, 'C']], [[10, 'C'], [10, 'D'], [5, 'D']]
+2025-04-18,17:34:55, # how_much_each_player_bet is 3.0
+2025-04-18,17:34:55, # Real bet detected
+2025-04-18,17:34:58, 
+pot_size = 3.0 
+total_pot_including_bets = 6.0 
+guy_to_right_bet_size = 3.0 
+has_it_been_three_bet = False 
+player_plaques = {6: 'grey', 1: 'grey', 2: 'blue', 3: 'blue', 4: 'grey', 5: 'orange'} 
+chips_detection = {6: False, 1: False, 2: False, 3: False, 4: False, 5: True} 
+no_players_to_act_ahead_of_me = 0 
+no_players_in_pot = 6 
+my_SPR = 14.466666666666667 
+my_SPR_before_any_betting = 14.466666666666667 
+stack_tracker = {6: 43.4, 1: 39.19, 2: 43.32, 3: 13.11, 4: 22.65, 5: 40.25} 
+SPR_of_table_not_including_me ={6: 0, 1: 0, 2: 14.44, 3: 4.37, 4: 0, 5: 13.416666666666666} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = FOLD
+2025-04-18,17:34:58, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-04-18,17:35:22, 
+my_position = 5
+num_list = [13, 12, 11, 6, 2, 2]
+suit_list = ['C', 'S', 'D', 'S', 'C', 'D']
+big_blind = 0.2
+2025-04-18,17:35:24, flop1, flop2 = [[12, 'H'], [9, 'H'], [3, 'S']], [[14, 'D'], [11, 'S'], [5, 'D']]
+2025-04-18,17:35:45, # how_much_each_player_bet is 1.5
+2025-04-18,17:35:45, # Real bet detected
+2025-04-18,17:35:47, # someone bet, my hand is not strong enough to continue
+2025-04-18,17:35:47, 
+pot_size = 1.5 
+total_pot_including_bets = 4.5 
+guy_to_right_bet_size = 1.5 
+has_it_been_three_bet = False 
+player_plaques = {5: 'grey', 6: 'grey', 1: 'blue', 2: 'blue', 3: 'orange', 4: 'green'} 
+chips_detection = {5: False, 6: False, 1: False, 2: False, 3: True, 4: True} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 6 
+my_SPR = 28.766666666666666 
+my_SPR_before_any_betting = 28.766666666666666 
+stack_tracker = {5: 43.15, 6: 38.94, 1: 43.07, 2: 12.86, 3: 20.9, 4: 4432.0} 
+SPR_of_table_not_including_me ={5: 0, 6: 0, 1: 28.713333333333335, 2: 8.573333333333332, 3: 14.933333333333332, 4: 2955.6666666666665} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = FOLD
+2025-04-18,17:35:47, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-04-18,17:36:54, 
+my_position = 4
+num_list = [12, 10, 7, 6, 2, 2]
+suit_list = ['S', 'S', 'C', 'S', 'C', 'D']
+big_blind = 0.2
+2025-04-18,17:36:57, flop1, flop2 = [[12, 'C'], [10, 'D'], [9, 'S']], [[12, 'H'], [6, 'D'], [2, 'S']]
+2025-04-18,17:37:23, 
+# real 3-bet detected
+2025-04-18,17:37:23, 
+# number_of_bettors_and_callers detected is: 1
+2025-04-18,17:37:23, 
+# total_pot_including_bets is: 24.8
+2025-04-18,17:37:23, 
+# pot_size is: 5.4
+2025-04-18,17:37:23, # how_much_each_player_bet is 9.7
+2025-04-18,17:37:23, # Real bet detected
+2025-04-18,17:37:25, # someone bet, my hand is not strong enough to continue
+2025-04-18,17:37:25, 
+pot_size = 5.4 
+total_pot_including_bets = 24.8 
+guy_to_right_bet_size = 5.4 
+has_it_been_three_bet = True 
+player_plaques = {4: 'grey', 5: 'grey', 6: 'grey', 1: 'orange', 2: 'pink', 3: 'grey'} 
+chips_detection = {4: False, 5: False, 6: False, 1: True, 2: True, 3: False} 
+no_players_to_act_ahead_of_me = 2 
+no_players_in_pot = 5 
+my_SPR = 7.8240740740740735 
+my_SPR_before_any_betting = 7.8240740740740735 
+stack_tracker = {4: 42.25, 5: 41.74, 6: 42.17, 1: 6.56, 2: 0.0, 3: 0} 
+SPR_of_table_not_including_me ={4: 0, 5: 0, 6: 0, 1: 3.807407407407407, 2: 0, 3: 0} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = FOLD
+2025-04-18,17:37:25, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-04-18,17:38:08, 
+my_position = 3
+num_list = [14, 12, 12, 11, 8, 4]
+suit_list = ['S', 'S', 'H', 'S', 'H', 'H']
+big_blind = 0.2
+2025-04-18,17:38:11, flop1, flop2 = [[12, 'D'], [9, 'S'], [8, 'S']], [[11, 'D'], [9, 'H'], [4, 'S']]
+2025-04-18,17:38:22, # how_much_each_player_bet is 1.2
+2025-04-18,17:38:22, # Real bet detected
+2025-04-18,17:38:28, 
+pot_size = 1.2 
+total_pot_including_bets = 2.4 
+guy_to_right_bet_size = 1.2 
+has_it_been_three_bet = False 
+player_plaques = {3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey', 1: 'grey', 2: 'orange'} 
+chips_detection = {3: False, 4: False, 5: False, 6: False, 1: False, 2: True} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 6 
+my_SPR = 35.041666666666664 
+my_SPR_before_any_betting = 35.041666666666664 
+stack_tracker = {3: 42.05, 4: 41.54, 5: 57.48, 6: 6.42, 1: 743.0, 2: 47.22} 
+SPR_of_table_not_including_me ={3: 0, 4: 0, 5: 0, 6: 0, 1: 0, 2: 39.35} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'BET', 'i_bet_on_flop': True, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = BET
+2025-04-18,17:38:47, 
+# real 3-bet detected
+2025-04-18,17:38:47, 
+# number_of_bettors_and_callers detected is: 1
+2025-04-18,17:38:47, 
+# total_pot_including_bets is: 21.6
+2025-04-18,17:38:47, 
+# pot_size is: 1.2
+2025-04-18,17:38:47, # how_much_each_player_bet is 10.200000000000001
+2025-04-18,17:38:47, # Real bet detected
+2025-04-18,17:38:53, 
+pot_size = 1.2 
+total_pot_including_bets = 21.6 
+guy_to_right_bet_size = 1.2 
+has_it_been_three_bet = True 
+player_plaques = {3: 'orange', 4: 'grey', 5: 'grey', 6: 'grey', 1: 'grey', 2: 'orange'} 
+chips_detection = {3: True, 4: False, 5: False, 6: False, 1: False, 2: True} 
+no_players_to_act_ahead_of_me = 0 
+no_players_in_pot = 2 
+my_SPR = 31.041666666666668 
+my_SPR_before_any_betting = 31.041666666666668 
+stack_tracker = {3: 37.25, 4: 0, 5: 0, 6: 0, 1: 0, 2: 32.82} 
+SPR_of_table_not_including_me ={4: 0, 5: 0, 6: 0, 1: 0, 2: 43.35} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'BET', 'i_bet_on_flop': True, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = BET
+2025-04-18,17:39:03, 
+# real 3-bet detected
+2025-04-18,17:39:03, 
+# number_of_bettors_and_callers detected is: 1
+2025-04-18,17:39:03, 
+# total_pot_including_bets is: 76.02
+2025-04-18,17:39:03, 
+# pot_size is: 1.2
+2025-04-18,17:39:03, # how_much_each_player_bet is 37.41
+2025-04-18,17:39:03, # Real bet detected
+2025-04-18,17:39:05, my_SPR_before_any_betting inside function looks like 13.041666666666668
+2025-04-18,17:39:05, higest_SPR_of_other_players_in_pot inside function looks like 0
+2025-04-18,17:39:09, 
+pot_size = 1.2 
+total_pot_including_bets = 76.02 
+guy_to_right_bet_size = 1.2 
+has_it_been_three_bet = True 
+player_plaques = {3: 'orange', 4: 'grey', 5: 'grey', 6: 'grey', 1: 'grey', 2: 'pink'} 
+chips_detection = {3: True, 4: False, 5: False, 6: False, 1: False, 2: True} 
+no_players_to_act_ahead_of_me = 0 
+no_players_in_pot = 2 
+my_SPR = 13.041666666666668 
+my_SPR_before_any_betting = 13.041666666666668 
+stack_tracker = {3: 15.65, 4: 0, 5: 0, 6: 0, 1: 0, 2: 0.0} 
+SPR_of_table_not_including_me ={4: 0, 5: 0, 6: 0, 1: 0, 2: 0} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'BET', 'i_bet_on_flop': True, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = BET
+2025-04-18,17:39:10, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2025-04-18,17:39:14, turn1, turn2 = misdetected_turn_num, misdetected_turn_num
+2025-04-18,17:39:26, 
+my_position = 2
+num_list = [14, 14, 10, 8, 5, 4]
+suit_list = ['S', 'C', 'D', 'C', 'C', 'H']
+big_blind = 0.2
+2025-04-18,17:39:29, flop1, flop2 = [[11, 'S'], [8, 'H'], [5, 'H']], [[13, 'D'], [10, 'H'], [6, 'S']]
+2025-04-18,17:39:41, # everyone checked behind me, so I am checking
+2025-04-18,17:39:44, 
+pot_size = 2.4 
+total_pot_including_bets = 2.4 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {2: 'grey', 3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey', 1: 'grey'} 
+chips_detection = {2: False, 3: False, 4: False, 5: False, 6: False, 1: False} 
+no_players_to_act_ahead_of_me = 4 
+no_players_in_pot = 6 
+my_SPR = 17.270833333333336 
+my_SPR_before_any_betting = 17.270833333333336 
+stack_tracker = {2: 41.45, 3: 41.14, 4: 57.08, 5: 12.02, 6: 7.03, 1: 47.82} 
+SPR_of_table_not_including_me ={2: 17.270833333333336, 3: 17.14166666666667, 4: 23.783333333333335, 5: 5.008333333333334, 6: 2.9291666666666667, 1: 19.925} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = CALL
+2025-04-18,17:40:07, # how_much_each_player_bet is 2.4
+2025-04-18,17:40:07, # Real bet detected
+2025-04-18,17:40:09, # someone bet, my hand is not strong enough to continue
+2025-04-18,17:40:09, 
+pot_size = 2.4 
+total_pot_including_bets = 4.8 
+guy_to_right_bet_size = 2.4 
+has_it_been_three_bet = False 
+player_plaques = {2: 'grey', 3: 'grey', 4: 'blue', 5: 'blue', 6: 'orange', 1: 'grey'} 
+chips_detection = {2: False, 3: False, 4: False, 5: False, 6: True, 1: False} 
+no_players_to_act_ahead_of_me = 6 
+no_players_in_pot = 5 
+my_SPR = 17.270833333333336 
+my_SPR_before_any_betting = 17.270833333333336 
+stack_tracker = {2: 41.45, 3: 41.14, 4: 57.08, 5: 12.02, 6: 463.0, 1: 0} 
+SPR_of_table_not_including_me ={2: 0, 3: 0, 4: 23.783333333333335, 5: 5.008333333333334, 6: 192.91666666666669, 1: 0} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = FOLD
+2025-04-18,17:40:09, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-04-18,17:40:59, 
+my_position = 1
+num_list = [14, 9, 6, 5, 3, 3]
+suit_list = ['S', 'S', 'H', 'S', 'S', 'D']
+big_blind = 0.2
+2025-04-18,17:41:02, flop1, flop2 = [[9, 'H'], [5, 'D'], [2, 'D']], [[7, 'S'], [6, 'S'], [5, 'C']]
+2025-04-18,17:41:11, # everyone checked behind me, so I am checking
+2025-04-18,17:41:14, 
+pot_size = 6.0 
+total_pot_including_bets = 6.0 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {1: 'grey', 2: 'grey', 3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey'} 
+chips_detection = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False} 
+no_players_to_act_ahead_of_me = 5 
+no_players_in_pot = 6 
+my_SPR = 6.741666666666667 
+my_SPR_before_any_betting = 6.741666666666667 
+stack_tracker = {1: 40.45, 2: 40.14, 3: 56.08, 4: 11.02, 5: 8.28, 6: 46.82} 
+SPR_of_table_not_including_me ={1: 6.741666666666667, 2: 6.69, 3: 9.346666666666666, 4: 1.8366666666666667, 5: 1.38, 6: 7.803333333333334} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = CALL
+2025-04-18,17:41:36, turn1, turn2 = [[12, 'H'], [9, 'H'], [5, 'D'], [2, 'D']], [[12, 'D'], [7, 'S'], [6, 'S'], [5, 'C']]
+2025-04-18,17:41:36, hand_ratings_turn1_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
+2025-04-18,17:41:36, hand_ratings_turn2_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
+2025-04-18,17:41:48, 
+pot_size = 6.0 
+total_pot_including_bets = 6.0 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {1: 'grey', 2: 'grey', 3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey'} 
+no_players_to_act_ahead_of_me = 5 
+no_players_in_pot = 6 
+my_SPR = 6.741666666666667 
+my_SPR_before_any_betting = 6.741666666666667 
+stack_tracker = {1: 40.45, 2: 40.14, 3: 56.08, 4: 11.02, 5: 8.28, 6: 46.82} 
+SPR_of_table_not_including_me ={1: 6.741666666666667, 2: 6.69, 3: 9.346666666666666, 4: 1.8366666666666667, 5: 1.38, 6: 7.803333333333334} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'my_on_river_action': 'FOLD'}
+ # action_on_turn = CALL
+2025-04-18,17:42:10, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': True, 'on_river': False, 'first_run': True}
+2025-04-18,17:42:13, river1, river2 = [[12, 'H'], [10, 'H'], [9, 'H'], [5, 'D'], [2, 'D']], [[12, 'D'], [7, 'S'], [6, 'S'], [5, 'C'], [4, 'S']]
+2025-04-18,17:42:13, hand_ratings_river1 looks like: {'non_shared_nuts': {'nut_flush': False, 'quads': False, 'straight_flush': True, 'non_shared_house': False, 'top_set_nothing_completed': False, 'absolute_overhouse': False}, 'shared_nuts': {'nut_straight': False, 'nut_house': False}, 'sth_strong_nothing_completed_on_river': {'any_set_nothing_complete': False, 'top_two_pair_nothing_complete': False}, 'sth_strong_completed_on_river': {'trips': False, 'nut_house_with_overhouse_avail': False, 'some_house': False, 'some_flush_made_on_river': False, 'non_nut_straight_made_on_river_no_straights_avail_on_turn': False}}
+2025-04-18,17:42:13, hand_ratings_river2 looks like: {'non_shared_nuts': {'nut_flush': True, 'quads': False, 'straight_flush': True, 'non_shared_house': False, 'top_set_nothing_completed': False, 'absolute_overhouse': False}, 'shared_nuts': {'nut_house': False, 'nut_straight': False}, 'sth_strong_nothing_completed_on_river': {'any_set_nothing_complete': False, 'top_two_pair_nothing_complete': False}, 'sth_strong_completed_on_river': {'trips': False, 'nut_house_with_overhouse_avail': False, 'some_house': False, 'some_flush_made_on_river': True, 'non_nut_straight_made_on_river_no_straights_avail_on_turn': False}}
+2025-04-18,17:42:27, 
+pot_size = 6.0 
+total_pot_including_bets = 6.0 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {1: 'grey', 2: 'grey', 3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey'} 
+no_players_to_act_ahead_of_me = 5 
+no_players_in_pot = 6 
+my_SPR = 6.741666666666667 
+my_SPR_before_any_betting = 6.741666666666667 
+stack_tracker = {1: 40.45, 2: 40.14, 3: 56.08, 4: 11.02, 5: 8.28, 6: 46.82} 
+SPR_of_table_not_including_me ={1: 6.741666666666667, 2: 6.69, 3: 9.346666666666666, 4: 1.8366666666666667, 5: 1.38, 6: 7.803333333333334} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'my_on_river_action': 'BET'}
+ # action_on_river = BET
+2025-04-18,17:42:47, 
+# real 3-bet detected
+2025-04-18,17:42:47, 
+# number_of_bettors_and_callers detected is: 2
+2025-04-18,17:42:47, 
+# total_pot_including_bets is: 60.0
+2025-04-18,17:42:47, 
+# pot_size is: 6.0
+2025-04-18,17:42:47, # how_much_each_player_bet is 27.0
+2025-04-18,17:42:47, # Real bet detected
+2025-04-18,17:42:55, 
+pot_size = 6.0 
+total_pot_including_bets = 60.0 
+guy_to_right_bet_size = 6.0 
+has_it_been_three_bet = True 
+player_plaques = {1: 'orange', 2: 'orange', 3: 'grey', 4: 'grey', 5: 'grey', 6: 'green'} 
+no_players_to_act_ahead_of_me = 2 
+no_players_in_pot = 3 
+my_SPR = 5.741666666666667 
+my_SPR_before_any_betting = 5.741666666666667 
+stack_tracker = {1: 34.45, 2: 16.14, 3: 0, 4: 0, 5: 0, 6: 22.82} 
+SPR_of_table_not_including_me ={2: 9.69, 3: 0, 4: 0, 5: 0, 6: 10.803333333333333} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'my_on_river_action': 'BET'}
+ # action_on_river = BET
+2025-04-18,17:43:16, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': True, 'on_river': True, 'first_run': True}
+2025-04-18,17:43:16, previous_street_detected
+2025-04-18,17:43:16, end_of_current_hand_previous_street_detected_so_new_hand
+2025-04-18,17:43:16, latest_street is: 3, street_to_num_mapper[street_we_are_on] is: 0,street_to_num_mapper looks like: {'first_run': -1, 'pre_flop_play': 0, 'on_flop': 1, 'on_turn': 2, 'on_river': 3}, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': True, 'on_river': True, 'first_run': True}
+2025-04-18,17:43:23, 
+my_position = 6
+num_list = [11, 8, 8, 6, 6, 4]
+suit_list = ['S', 'S', 'D', 'S', 'D', 'S']
+big_blind = 0.2
+2025-04-18,17:43:26, flop1, flop2 = [[13, 'C'], [10, 'H'], [7, 'D']], [[14, 'C'], [13, 'D'], [4, 'H']]
+2025-04-18,17:43:54, # how_much_each_player_bet is 1.5
+2025-04-18,17:43:54, # Real bet detected
+2025-04-18,17:43:56, # someone bet, my hand is not strong enough to continue
+2025-04-18,17:43:56, 
+pot_size = 1.5 
+total_pot_including_bets = 3.0 
+guy_to_right_bet_size = 1.5 
+has_it_been_three_bet = False 
+player_plaques = {6: 'grey', 1: 'grey', 2: 'blue', 3: 'blue', 4: 'grey', 5: 'orange'} 
+chips_detection = {6: False, 1: False, 2: False, 3: False, 4: False, 5: True} 
+no_players_to_act_ahead_of_me = 0 
+no_players_in_pot = 6 
+my_SPR = 41.64666666666667 
+my_SPR_before_any_betting = 41.64666666666667 
+stack_tracker = {6: 62.47, 1: 62.16, 2: 55.83, 3: 10.77, 4: 8.03, 5: 493.0} 
+SPR_of_table_not_including_me ={6: 0, 1: 0, 2: 37.22, 3: 7.18, 4: 0, 5: 328.6666666666667} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'my_on_river_action': 'BET'}
+ # action_on_flop = FOLD
+2025-04-18,17:43:56, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-04-18,17:44:37, 
+my_position = 5
+num_list = [14, 12, 12, 8, 7, 3]
+suit_list = ['D', 'S', 'D', 'C', 'S', 'H']
+big_blind = 0.2
+2025-04-18,17:44:40, flop1, flop2 = [[12, 'C'], [10, 'D'], [8, 'S']], [[14, 'H'], [13, 'C'], [4, 'S']]
+2025-04-18,17:44:54, # everyone checked behind me, so I am checking
+2025-04-18,17:44:56, 
+pot_size = 3.6 
+total_pot_including_bets = 3.6 
+guy_to_right_bet_size = 0 
+has_it_been_three_bet = False 
+player_plaques = {5: 'grey', 6: 'grey', 1: 'grey', 2: 'blue', 3: 'grey', 4: 'grey'} 
+chips_detection = {5: False, 6: False, 1: False, 2: False, 3: False, 4: False} 
+no_players_to_act_ahead_of_me = 1 
+no_players_in_pot = 5 
+my_SPR = 17.18611111111111 
+my_SPR_before_any_betting = 17.18611111111111 
+stack_tracker = {5: 61.87, 6: 61.56, 1: 0, 2: 10.17, 3: 743.0, 4: 12.89} 
+SPR_of_table_not_including_me ={5: 17.18611111111111, 6: 17.1, 1: 0.0, 2: 2.8249999999999997, 3: 206.38888888888889, 4: 3.5805555555555557} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'my_on_river_action': 'BET'}
+ # action_on_flop = CALL
+2025-04-18,17:45:01, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2025-04-18,17:45:04, turn1, turn2 = [[12, 'C'], [10, 'D'], [8, 'S'], [8, 'H']], [[14, 'H'], [13, 'C'], [13, 'S'], [4, 'S']]
+2025-04-18,17:45:04, hand_ratings_turn1_summary looks like: {'absolute_nuts': True, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
+2025-04-18,17:45:04, hand_ratings_turn2_summary looks like: {'absolute_nuts': False, 'shared_nuts': False, 'strong_backup_hand': False, 'made_hand_but_pot_dominated': False, 'stronger_draw': False, 'weaker_draw': False}
+2025-04-18,17:45:28, 
+# real 3-bet detected
+2025-04-18,17:45:28, 
+# number_of_bettors_and_callers detected is: 1
+2025-04-18,17:45:28, 
+# total_pot_including_bets is: 20.09
+2025-04-18,17:45:28, 
+# pot_size is: 3.6
+2025-04-18,17:45:28, # how_much_each_player_bet is 8.245
+2025-04-18,17:45:28, # Real bet detected
+2025-04-18,17:45:36, 
+pot_size = 3.6 
+total_pot_including_bets = 20.09 
+guy_to_right_bet_size = 3.6 
+has_it_been_three_bet = True 
+player_plaques = {5: 'grey', 6: 'grey', 1: 'grey', 2: 'blue', 3: 'orange', 4: 'pink'} 
+no_players_to_act_ahead_of_me = 2 
+no_players_in_pot = 5 
+my_SPR = 17.18611111111111 
+my_SPR_before_any_betting = 17.18611111111111 
+stack_tracker = {5: 61.87, 6: 61.56, 1: 0, 2: 10.17, 3: 3.83, 4: 0.0} 
+SPR_of_table_not_including_me ={5: 0, 6: 0, 1: 0, 2: 2.8249999999999997, 3: 4.644444444444444, 4: 0} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': True, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'my_on_river_action': 'BET'}
+ # action_on_turn = BET
+2025-04-18,17:45:39, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': True, 'on_river': False, 'first_run': True}
