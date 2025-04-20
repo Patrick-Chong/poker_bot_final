@@ -44,8 +44,8 @@ def bot_detection(top_left_image_path, top_right_image_path):
 
 def click_fold_call_bet(action, my_SPR_before_any_betting,
                         check_raise_conditions_met=False, guy_to_right_bet_size=0,
-                        expected_street=None, SPR_of_table_not_including_me={},
-                        stack_tracker={}, my_position=0, pot_size=0):
+                        expected_street=None, SPR_of_table_not_including_me={}
+                        ):
     """
     'action' argument will be one of three input strings: 'CALL', "FOLD", 'BET'.
     Note that Call/check and bet/raise are the same button, so just use the same name.
@@ -107,24 +107,14 @@ def click_fold_call_bet(action, my_SPR_before_any_betting,
         pyautogui.write('9')
 
     elif action == 'BET':
-        if stack_tracker.get(my_position) <= pot_size:
-            pyautogui.moveTo(610, 775)
-            pyautogui.write('9')
-            time.sleep(1.2)
-            pyautogui.moveTo(480, 775)  # TODO: CHANGE COORDINATES TO FAR LEFT ALL IN BUTTON
-            time.sleep(1.2)
-            pyautogui.moveTo(610, 775)
-            time.sleep(1.2)
-            pyautogui.write('9')
-        else:
-            pyautogui.moveTo(610, 775)
-            pyautogui.write('9')
-            time.sleep(1.2)
-            pyautogui.moveTo(480, 775)  # move to the POT button
-            time.sleep(1.2)
-            pyautogui.moveTo(610, 775)
-            time.sleep(1.2)
-            pyautogui.write('9')
+        pyautogui.moveTo(610, 775)
+        pyautogui.write('9')
+        time.sleep(1.2)
+        pyautogui.moveTo(600, 465)  # move to the POT button
+        time.sleep(2)
+        pyautogui.moveTo(610, 775)
+        time.sleep(1.2)
+        pyautogui.write('9')
 
     else:
         print(f'# The action is {action}; BET, CALL or FOLD was not detected for some reason')
@@ -134,4 +124,4 @@ def click_fold_call_bet(action, my_SPR_before_any_betting,
 
 # helpers:
 # print(pyautogui.position())
-# pyautogui.moveTo(555, 560)
+# pyautogui.moveTo(607, 460)
