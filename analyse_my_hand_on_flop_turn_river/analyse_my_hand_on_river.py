@@ -530,6 +530,17 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     if not has_it_been_three_bet:
                         return 'CALL', False
 
+        # DECIDED NOT TO ADD THE BELOW FOR NOW - COME BACK ATER
+        # bot_run74_scenario1 I have top two pair both turns and aggressor.
+        # on river two weird straights complete, I check opp bets and I fold.
+        # we are heads up from flop.
+        # Generally, if I have something made on BOTH turns and weird straights complete on both.
+        # check call bet on river.
+        # if extra_information.get('i_bet_on_turn') and no_players_in_pot == 2:
+        #     if (AMHOT.turned_top_two_pair_turn1 or AMHOT.turned_some_set_turn1) and (AMHOT.turned_top_two_pair_turn2 or AMHOT.turned_some_set_turn2):
+        #         if self.not_obvious_straight_completed_on_river1 and self.not_obvious_straight_completed_on_river2:
+        #             if guy_to_right_bet_size and not has_it_been_three_bet:
+        #                 return 'CALL', False
 
         # TODO: one big consideration is if nuts change don the river and you are hu or even not and it is checked to you
         # this is a high risk pay but worth it in a lot of situations, just writing here as a reminder

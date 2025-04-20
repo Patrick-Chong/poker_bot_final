@@ -545,18 +545,28 @@ class AnalyseFlopDecision:
         if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flop1_one_toned and hand_ratings_flop2_summary.get('weak_draw') and (AMHOF.flop1_one_toned or AMHOF.dry_flop1)) or \
                 (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.flop2_one_toned and hand_ratings_flop1_summary.get('weak_draw') and (AMHOF.flop2_one_toned or AMHOF.dry_flop2)):
             return 'BET', True
+
+        # bot_run74_scenario1; this was running through the below code before, but I think
+        # getting it in is not a bad idea. I have top set on two-toned flop
+        # other flop I have second nut flush draw and overpair (or can be top two pair or flush and striaght draw)
+        if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flop1_two_toned and
+            ((AMHOF.flopped_second_nut_flush_draw_flop2 and AMHOF.overpair_on_flop2) or (AMHOF.flopped_any_flush_draw_flop2 and AMHOF.flopped_any_straight_draw_flop2) or AMHOF.flopped_what_set_flop2)) or \
+           (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.flop2_two_toned and
+             ((AMHOF.flopped_second_nut_flush_draw_flop1 and AMHOF.overpair_on_flop1) or (AMHOF.flopped_any_flush_draw_flop1 and AMHOF.flopped_any_straight_draw_flop1) or AMHOF.flopped_what_set_flop1)):
+           return 'BET', True
+
         if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and hand_ratings_flop2_summary.get('weak_draw') and AMHOF.flop1_two_toned) or \
-                (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and hand_ratings_flop1_summary.get('weak_draw') and AMHOF.flop2_two_toned):
-            # the weaker my hand the more I want to play in position.
-            # unless I am in position I don't think it's a good idea to bloat the pot.
-            if no_players_to_act_ahead_of_me <= 1:
-                if not guy_to_right_bet_size:
-                    return 'BET', False
-            if guy_to_right_bet_size and not has_it_been_three_bet:
-                # my top set is vulnerable, idea is to check/raise or raise the turn when
-                # board pairs or nothing completes where I have top set
-                return 'CALL', False
-            return 'CALL', False  # I have enough equity to continue I believe, even if 3-bet.
+            (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and hand_ratings_flop1_summary.get('weak_draw') and AMHOF.flop2_two_toned):
+                # the weaker my hand the more I want to play in position.
+                # unless I am in position I don't think it's a good idea to bloat the pot.
+                if no_players_to_act_ahead_of_me <= 1:
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+                if guy_to_right_bet_size and not has_it_been_three_bet:
+                    # my top set is vulnerable, idea is to check/raise or raise the turn when
+                    # board pairs or nothing completes where I have top set
+                    return 'CALL', False
+                return 'CALL', False  # I have enough equity to continue I believe, even if 3-bet.
 
 
         # Exactly as per scenario directly below this, but I have top two pair with ace on non-complete board
