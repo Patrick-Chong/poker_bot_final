@@ -103,7 +103,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         return not_obvious_straight_completed_on_river1, not_obvious_straight_completed_on_river2
 
 
-    def board_paired_on_river_play(self, AMHOR, AMHOT, hand_ratings_river1_summary, hand_ratings_river2_summary,
+    def board_paired_on_river_play(self, AMHOF, AMHOR, AMHOT, hand_ratings_river1_summary, hand_ratings_river2_summary,
                                    guy_to_right_bet_size, extra_information, has_it_been_three_bet, no_players_to_act_ahead_of_me,
                                    highest_SPR_of_other_players_in_pot, my_SPR_before_any_betting):
         # Overhouse - don't go all in unless something strong on other river too OR I have nut overhouse, so only losing to quads.
@@ -162,6 +162,28 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
             if my_SPR_before_any_betting <= 1 or highest_SPR_of_other_players_in_pot <= 1:
                 if AMHOR.did_i_river_quads_or_house_on_river1 == 'nut_house_with_overhouse_avail' or AMHOR.did_i_river_quads_or_house_on_river2 == 'nut_house_with_overhouse_avail':
                     return True, 'BET', False
+
+        # bot_run75_scenario1
+        # I was aggressor on turn with second nut house, which wasn't there on the flop.
+        # other river weird straight completed on the river and I have second nut straight
+        # even if other river nothing completed or anything completed, I would BET, and CALL any raise.
+        # The way it's played my second nut house is most likely good, enough to BET for sure
+        if extra_information.get('i_bet_on_turn'):
+            if not AMHOF.is_board_paired_on_flop1 and AMHOT.turned_second_nut_house_with_one_overhouse_avail_turn1 and (AMHOR.nothing_completed_river2 or AMHOR.did_i_river_straight_on_river2):
+                if not guy_to_right_bet_size:
+                    return True, 'BET', False
+            if no_players_to_act_ahead_of_me == 0 and not guy_to_right_bet_size:
+                # Difference between this and above is that on river2 flush could have completed or board could have paired!
+                if not AMHOF.did_board_pair_on_flop1 and AMHOT.turned_second_nut_house_with_one_overhouse_avail_turn2:
+                    return True, 'BET', False
+            # river2
+            if not AMHOF.is_board_paired_on_flop2 and AMHOT.turned_second_nut_house_with_overhouse_avail_turn2 and (AMHOR.nothing_completed_river1 or AMHOR.did_i_river_straight_on_river1):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+            if no_players_to_act_ahead_of_me == 0 and not guy_to_right_bet_size:
+                # Difference between this and above is that on river2 flush could have completed or board could have paired!
+                if not AMHOF.did_board_pair_on_flop2 and AMHOT.turned_second_nut_house_with_overhouse_avail_turn2:
+                    return 'BET', False
 
         return False, 'blank', 'blank'
 
@@ -257,7 +279,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         # bot_run41_scenario1 straight completed on turn, board paired on river and I hit some house
         # was bet into me on turn, and checked to me on river
         if AMHOR.did_board_pair_on_river1 or AMHOR.did_board_pair_on_river2:
-            board_paired_scenario_hit, action_on_river, three_bet = self.board_paired_on_river_play(AMHOR, AMHOT, hand_ratings_river1_summary, hand_ratings_river2_summary,
+            board_paired_scenario_hit, action_on_river, three_bet = self.board_paired_on_river_play(AMHOF, AMHOR, AMHOT, hand_ratings_river1_summary, hand_ratings_river2_summary,
                                                                                                     guy_to_right_bet_size, extra_information, has_it_been_three_bet,
                                                                                                     no_players_to_act_ahead_of_me, higest_SPR_of_other_players_in_pot,
                                                                                                     my_SPR_before_any_betting)

@@ -327,6 +327,11 @@ class FillMyHandOnTurn:
         self.turned_nut_house_turn1 = self.turned_any_houses_on_turn_gen[1]
         self.turned_nut_house_turn2 = self.turned_any_houses_on_turn_gen[9]
 
+        # bot_run75 scenario1 second nut house with overhouse avail
+        self.turned_second_nut_house_with_one_overhouse_avail = self.turned_second_nut_house_with_one_overhouse_avail_turn()
+        self.turned_second_nut_house_with_one_overhouse_avail_turn1 = self.turned_second_nut_house_with_one_overhouse_avail[0]
+        self.turned_second_nut_house_with_one_overhouse_avail_turn2 = self.turned_second_nut_house_with_one_overhouse_avail[1]
+
         self.turned_nut_flush_turn1 = self.did_i_turn_any_flush_gen[0]
         self.turned_nut_flush_turn2 = self.did_i_turn_any_flush_gen[2]
 
@@ -1724,6 +1729,21 @@ class FillMyHandOnTurn:
                turned_second_nut_house_turn1, turned_weak_house_turn1, turned_trips_turn1, turned_underhouse_turn1, \
                turned_quads_turn2, turned_nut_house_turn2, turned_overhouse_turn2, turned_nut_house_with_overhouse_avail_turn2, \
                turned_second_nut_house_turn2, turned_weak_house_turn2, turned_trips_turn2, turned_underhouse_turn2
+
+    def turned_second_nut_house_with_one_overhouse_avail_turn(self):
+        """
+        N.B. THere is only ONE possible combination of second nut house with overhouse available on the turn.
+        e.g. 9 7 7 5, then 7 5 would be second nut house with overhouse avail.
+        """
+        turned_second_nut_house_with_one_overhouse_avail_turn1 = False
+        turned_second_nut_house_with_one_overhouse_avail_turn2 = False
+        if len(set(self.turn1_nums)) == 3 and self.turn1_nums[1] == self.turn1_nums[2]:
+            if self.turn1_nums[2] in self.num_list and self.turn1_nums[3] in self.num_list:
+                turned_second_nut_house_with_one_overhouse_avail_turn1 = True
+        if len(set(self.turn2_nums)) == 3 and self.turn2_nums[1] == self.turn2_nums[2]:
+            if self.turn2_nums[2] in self.num_list and self.turn2_nums[3] in self.num_list:
+                turned_second_nut_house_with_one_overhouse_avail_turn2 = True
+        return turned_second_nut_house_with_one_overhouse_avail_turn1, turned_second_nut_house_with_one_overhouse_avail_turn2
 
     def turned_trips_non_shared(self):
         """This is if I have trips non-shared, i.e. the other trip card is on the other turn board"""
