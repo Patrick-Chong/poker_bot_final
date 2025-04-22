@@ -48,7 +48,8 @@ class TestScenarios(TestFlopScenarios):
         and weird straights complete on both flops.
 
         I THINK WHAT TO ADD IS IF BOTH STRAIGHTS COMPLETE ON THE RIVER, AND AT LEAST ONE OF THEM
-        IS NON-OBVIOUS, THEN CALL. 
+        IS NON-OBVIOUS, THEN CALL.
+        YEPP that's what Im adding.
         """
         my_position = 3
         num_list = [13, 12, 10, 6, 5, 5]

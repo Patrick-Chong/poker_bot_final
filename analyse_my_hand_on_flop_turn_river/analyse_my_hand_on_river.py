@@ -44,6 +44,11 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         On the turn it was 13 12 6 5, and 3 hit on the river.
         Crucially there should be two straight draws, and on the lower one, the card two below the lowest card hit on the river.
 
+        (SCENARIO 4)
+        On the turn there is a two gapper as the two bigger cards, e.g. 13, 10, 7, 3.
+        And on the river either 11 or 12 hit.
+        The obvious straight draws are 12 11 so 14 or 9 complete them.
+
         # TODO: DEFINITELY WORTH CHECKING THAT THE STRAIGHTS ON THE RIVER ARE NOTTTT THE SAME BECAUSE IT COULD BE DISASTER THEN.
 
         Should we consider the flop too though? Nah for not just turn.
@@ -99,6 +104,18 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     AMHOT.turn2_nums[3] == 1:
                 if AMHOR.river2_nums[4] == AMHOR.river2_nums[3] - 2:
                     not_obvious_straight_completed_on_river2 = True
+
+        # SCENARIO 4
+        # river1
+        if not AMHOT.did_straight_complete_on_turn1 and not AMHOR.did_board_pair_on_river1:
+            if AMHOT.turn1_nums[0] - AMHOT.turn1_nums[1] == 3 and AMHOT.turn1_nums[2] - AMHOT.turn1_nums[3] >= 3:
+                if AMHOR.river1_nums[1] in (AMHOT.turn1_nums[0]-1, AMHOT.turn1_nums[0]-2):
+                    not_obvious_straight_completed_on_river1 = True
+        # river2
+        if not AMHOT.did_straight_complete_on_turn2 and not AMHOR.did_board_pair_on_river2:
+            if AMHOT.turn2_nums[0] - AMHOT.turn2_nums[1] == 3 and AMHOT.turn2_nums[2] - AMHOT.turn2_nums[3] >= 3:
+                if AMHOR.turn2_nums[1] in (AMHOT.turn2_nums[0]-1, AMHOT.turn2_nums[0]-2):
+                    not_obvious_straight_completed_on_river1 = True
 
         return not_obvious_straight_completed_on_river1, not_obvious_straight_completed_on_river2
 
@@ -485,7 +502,6 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                 if not has_it_been_three_bet:
                     return 'CALL', False
 
-
         # bot_run47 scenario2 both boards non-obvious straight completed;
         # I was aggressor on turn with top set one turn with nut flush draw, and not much on other; but on river I river a set on other.
         if extra_information.get('i_bet_on_turn') or extra_information.get('checked__on_turn'):
@@ -554,17 +570,18 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     if not has_it_been_three_bet:
                         return 'CALL', False
 
-        # DECIDED NOT TO ADD THE BELOW FOR NOW - COME BACK ATER
         # bot_run74_scenario1 I have top two pair both turns and aggressor.
         # on river two weird straights complete, I check opp bets and I fold.
         # we are heads up from flop.
         # Generally, if I have something made on BOTH turns and weird straights complete on both.
         # check call bet on river.
-        # if extra_information.get('i_bet_on_turn') and no_players_in_pot == 2:
-        #     if (AMHOT.turned_top_two_pair_turn1 or AMHOT.turned_some_set_turn1) and (AMHOT.turned_top_two_pair_turn2 or AMHOT.turned_some_set_turn2):
-        #         if self.not_obvious_straight_completed_on_river1 and self.not_obvious_straight_completed_on_river2:
-        #             if guy_to_right_bet_size and not has_it_been_three_bet:
-        #                 return 'CALL', False
+        if extra_information.get('i_bet_on_turn') and no_players_in_pot == 2:
+            if (AMHOT.turned_top_two_pair_turn1 or AMHOT.turned_some_set_turn1) and (AMHOT.turned_top_two_pair_turn2 or AMHOT.turned_some_set_turn2):
+                if self.not_obvious_straight_completed_on_river1 or self.not_obvious_straight_completed_on_river2 and self.did_straight_complete_on_river1 and self.did_i_river_straight_on_river2:
+                    # I am tempted to lead out if SPR <= 1.2ish like in the scenario, but check calling is better I reckon.
+                    # Let's him bluff.
+                    if guy_to_right_bet_size and not has_it_been_three_bet:
+                        return 'CALL', False
 
         # TODO: one big consideration is if nuts change don the river and you are hu or even not and it is checked to you
         # this is a high risk pay but worth it in a lot of situations, just writing here as a reminder
