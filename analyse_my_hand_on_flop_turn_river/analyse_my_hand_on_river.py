@@ -169,7 +169,8 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         # even if other river nothing completed or anything completed, I would BET, and CALL any raise.
         # The way it's played my second nut house is most likely good, enough to BET for sure
         if extra_information.get('i_bet_on_turn'):
-            if not AMHOF.is_board_paired_on_flop1 and AMHOT.turned_second_nut_house_with_one_overhouse_avail_turn1 and (AMHOR.nothing_completed_river2 or AMHOR.did_i_river_straight_on_river2):
+            if not AMHOF.is_board_paired_on_flop1 and AMHOT.turned_second_nut_house_with_one_overhouse_avail_turn1 and AMHOR.rivered_second_nut_house_with_one_overhouse_avail_river1 and \
+                    (AMHOR.nothing_completed_river2 or AMHOR.did_i_river_straight_on_river2):
                 if not guy_to_right_bet_size:
                     return True, 'BET', False
             if no_players_to_act_ahead_of_me == 0 and not guy_to_right_bet_size:
@@ -177,7 +178,8 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                 if not AMHOF.did_board_pair_on_flop1 and AMHOT.turned_second_nut_house_with_one_overhouse_avail_turn2:
                     return True, 'BET', False
             # river2
-            if not AMHOF.is_board_paired_on_flop2 and AMHOT.turned_second_nut_house_with_overhouse_avail_turn2 and (AMHOR.nothing_completed_river1 or AMHOR.did_i_river_straight_on_river1):
+            if not AMHOF.is_board_paired_on_flop2 and AMHOT.turned_second_nut_house_with_one_overhouse_avail_turn2 and AMHOR.rivered_second_nut_house_with_one_overhouse_avail_river2 and \
+                    (AMHOR.nothing_completed_river1 or AMHOR.did_i_river_straight_on_river1):
                 if not guy_to_right_bet_size:
                     return 'BET', False
             if no_players_to_act_ahead_of_me == 0 and not guy_to_right_bet_size:
@@ -544,7 +546,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         # have nut straight -> BET
         if extra_information.get('i_bet_on_turn'):
             if (AMHOT.turned_nut_straight_turn1 and AMHOR.did_i_river_straight_on_river1=='nut_straight') or \
-                (AMHOT.turned_nut_straight_turn2 and AMHOR.did_i_river_straight_on_river2 == 'nut_straight'):
+                    (AMHOT.turned_nut_straight_turn2 and AMHOR.did_i_river_straight_on_river2 == 'nut_straight'):
                 if not guy_to_right_bet_size:
                     if no_players_to_act_ahead_of_me <= 1:
                         return 'BET', False

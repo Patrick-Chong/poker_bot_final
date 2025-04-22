@@ -45,7 +45,13 @@ class TestScenarios(TestFlopScenarios):
 
         On the river I still have second nut house, other river straight completed weird one and I have second nut straight.
 
-        TO THE BELOW I NEED TO ADD CHECK THAT I STILL HAVE SECOND NUT HOUSE WITH OVERHOUSE AVAIL.
+        ADDING:
+        - rivered_second_nut_house_with_one_overhouse_avail_river1
+        - turned_second_nut_house_with_one_overhouse_avail_turn1
+
+        Also ADDING:
+        - If I am bettor on river, and it is raised, then CALL it, IF THERE IS NO ONE ELSE RAISING!
+        AND IF IT IS LESS THAN a 2X raise -> CALL!
         """
         my_position = 5
         num_list = [13, 10, 9, 7, 7, 5]
@@ -72,7 +78,104 @@ class TestScenarios(TestFlopScenarios):
 
         flop1, flop2 = [[14, 'C'], [13, 'C'], [9, 'S']], [[11, 'S'], [10, 'D'], [5, 'S']]
         turn1, turn2 = [[14, 'C'], [13, 'C'], [13, 'D'], [9, 'S']], [[11, 'S'], [10, 'D'], [5, 'S'], [3, 'H']]
-        river1, river2 =  [[14, 'C'], [13, 'C'], [13, 'D'], [9, 'S'], [4, 'D']], [[11, 'S'], [10, 'D'],[8, 'H'],  [5, 'S'], [3, 'H']]
+        river1, river2 = [[14, 'C'], [13, 'C'], [13, 'D'], [9, 'S'], [4, 'D']], [[11, 'S'], [10, 'D'],[8, 'H'],  [5, 'S'], [3, 'H']]
+
+
+        hand_ratings_river1, hand_ratings_river2, hand_ratings_river1_summary, hand_ratings_river2_summary = self.set_up_fill_river_ratings(num_list, suit_list, river1, river2, my_position, extra_information)
+
+        action_on_river, check_raise_hand_condition = self.analyse_river(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                         hand_ratings_river1, hand_ratings_river2, hand_ratings_river1_summary, hand_ratings_river2_summary,
+                                                                         extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                         my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,
+                                                                         no_players_in_pot, total_pot_including_bets, river1, river2, fold_tracker,
+                                                                         flop1, flop2, turn1, turn2, SPR_of_table_not_including_me)
+        breakpoint()
+        assert action_on_river == 'BET'
+        assert not check_raise_hand_condition
+
+    # 2:47
+    # bot_run74 scenario2
+    def test_bot_run_scenario2(self):
+        """
+        I turned nut straight and nut wrap on a rainbow turn.
+
+        On river I still have nut straight on one river, but other turn weird straight completed and I have NOTHING on that river.
+        """
+        my_position = 3
+        num_list = [7, 7, 6, 5, 4, 3]
+        suit_list = ['H', 'C', 'H', 'S', 'D', 'C']
+        big_blind = 0.6
+
+        pot_size = 28.8
+        total_pot_including_bets = 28.8
+        guy_to_right_bet_size = 0
+        has_it_been_three_bet = False
+        player_plaques = {6: None, 1: 'blue', 2: None, 3: 'grey', 4: 'grey', 5: 'grey'}
+        fold_tracker = {1: False, 2: False, 3: False, 4: True, 5: True, 6: True}
+        chips_detection = {6: False, 1: False, 2: False, 3: False, 4: False, 5: False}
+        no_players_to_act_ahead_of_me = 1
+        no_players_in_pot = 2
+        my_SPR = 1.4
+        my_SPR_before_any_betting = 1.4
+        stack_tracker = {6: 0.3, 1: 0, 2: 0, 3: 1.4, 4: 0, 5: 0}
+        SPR_of_table_not_including_me ={6: 0, 1: 3.1277777777777778, 2: 0.0, 3: 12.538888888888888, 4: 0.0, 5: 0.0}
+        am_i_in_position_to_bettor =True
+        extra_information = {'my_on_flop_action': 'BET', 'i_bet_on_flop': True, 'opp_bet_on_flop': False, 'checked_on_flop': False,
+                             'i_bet_on_turn':True}
+
+
+        flop1, flop2 = [[12, 'H'], [5, 'C'], [4, 'H']], [[11, 'C'], [6, 'S'], [3, 'H']]
+        turn1, turn2 = [[12, 'H'], [8, 'D'], [5, 'C'], [4, 'H']], [[14, 'D'], [11, 'C'], [6, 'S'], [3, 'H']]
+        river1, river2 = [[13, 'S'], [12, 'H'], [8, 'D'], [5, 'C'], [4, 'H']], [[14, 'D'], [11, 'C'], [10, 'C'], [6, 'S'], [3, 'H']]
+
+
+        hand_ratings_river1, hand_ratings_river2, hand_ratings_river1_summary, hand_ratings_river2_summary = self.set_up_fill_river_ratings(num_list, suit_list, river1, river2, my_position, extra_information)
+
+        action_on_river, check_raise_hand_condition = self.analyse_river(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                         hand_ratings_river1, hand_ratings_river2, hand_ratings_river1_summary, hand_ratings_river2_summary,
+                                                                         extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                         my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,
+                                                                         no_players_in_pot, total_pot_including_bets, river1, river2, fold_tracker,
+                                                                         flop1, flop2, turn1, turn2, SPR_of_table_not_including_me)
+        breakpoint()
+        assert action_on_river == 'BET'
+        assert not check_raise_hand_condition
+
+     # 6:40
+    # bot_run74 scenario3
+    def test_bot_run_scenario3(self):
+        """
+        I turned nut straight one turn and other board was paired from flop.
+        I bet on turn and two callers.
+
+        On river I still have nut straight one river, and other river it's still paired.
+        I should defo bet, I believe the bot did.
+        """
+        my_position = 6
+        num_list = [14, 11, 11, 7, 6, 2]
+        suit_list = ['H', 'S', 'C', 'D', 'S', 'S']
+        big_blind = 0.6
+
+        pot_size = 2.4
+        total_pot_including_bets = 2.4
+        guy_to_right_bet_size = 0
+        has_it_been_three_bet = False
+        player_plaques = {6: 'grey', 1: 'grey', 2: 'blue', 3: 'blue', 4: 'grey', 5: 'grey'}
+        fold_tracker = {1: True, 2: False, 3: False, 4: True, 5: False, 6: False}
+        chips_detection = {6: False, 1: False, 2: False, 3: False, 4: False, 5: False}
+        no_players_to_act_ahead_of_me = 0
+        no_players_in_pot = 4
+        my_SPR = 28.937500000000004
+        my_SPR_before_any_betting = 28.937500000000004
+        stack_tracker = {6: 69.45, 1: 0, 2: 16.25, 3: 17.14, 4: 0, 5: 22.5}
+        SPR_of_table_not_including_me ={6: 0, 1: 0.0, 2: 6.770833333333334, 3: 7.1416666666666675, 4: 0.0, 5: 9.375}
+        am_i_in_position_to_bettor =True
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'my_on_river_action': 'CALL'}
+
+
+        flop1, flop2 = [[5, 'H'], [4, 'D'], [2, 'C']], [[8, 'S'], [3, 'C'], [3, 'H']]
+        turn1, turn2 = [[8, 'C'], [5, 'H'], [4, 'D'], [2, 'C']], [[10, 'C'], [8, 'S'], [3, 'C'], [3, 'H']]
+        river1, river2 = [[8, 'C'], [5, 'H'], [4, 'D'], [3, 'S'], [2, 'C']], [[10, 'C'], [8, 'S'], [6, 'C'], [3, 'C'], [3, 'H']]
 
 
         hand_ratings_river1, hand_ratings_river2, hand_ratings_river1_summary, hand_ratings_river2_summary = self.set_up_fill_river_ratings(num_list, suit_list, river1, river2, my_position, extra_information)

@@ -81,3 +81,54 @@ class TestScenarios(TestTurnScenarios):
         breakpoint()
         assert action_on_turn == 'CALL'
         assert not check_raise_hand_condition
+
+# bot_run75 02:32
+    def test_bot_run_scenario2(self):
+        """
+        I was aggressor on flop, I hit nut straight on turn CLOSED.
+        And other turn I have nut wrap on rainbow non-completed turn.
+
+        Should BET, and CALL a 3-bet.
+        Don't think I want to get it in, since chances are raisor has straight too!
+
+        Bot is raising a 3-bet, which I am fine with can change later if it is too agro,
+        argument is that maybe opp doesn't have nut straight.
+        """
+        my_position = 3
+        num_list = [7, 7, 6, 5, 4, 3]
+        suit_list = ['H', 'C', 'H', 'S', 'D', 'C']
+        big_blind = 0.6
+
+        pot_size = 9.6
+        total_pot_including_bets = 9.6
+        guy_to_right_bet_size = 0
+        has_it_been_three_bet = False
+        player_plaques = {6: None, 1: 'blue', 2: None, 3: 'grey', 4: 'grey', 5: 'grey'}
+        fold_tracker = {1: False, 2: False, 3: False, 4: True, 5: True, 6: True}
+        chips_detection = {6: False, 1: False, 2: False, 3: False, 4: False, 5: False}
+        no_players_to_act_ahead_of_me = 1
+        no_players_in_pot = 3
+        my_SPR = 4.5
+        my_SPR_before_any_betting = 4.5
+        stack_tracker = {6: 2, 1: 0, 2: 2.2, 3: 4.5, 4: 0, 5: 0}
+        SPR_of_table_not_including_me ={6: 0, 1: 3.1277777777777778, 2: 0.0, 3: 12.538888888888888, 4: 0.0, 5: 0.0}
+        am_i_in_position_to_bettor =True
+        extra_information = {'my_on_flop_action': 'BET', 'i_bet_on_flop': True, 'opp_bet_on_flop': False, 'checked_on_flop': False}
+
+
+        turn1, turn2 = [[12, 'H'], [8, 'D'], [5, 'C'], [4, 'H']], [[14, 'D'], [11, 'C'], [6, 'S'], [3, 'H']]
+
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[12, 'H'], [5, 'C'], [4, 'H']], [[11, 'C'], [6, 'S'], [3, 'H']], my_position, extra_information)
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
+
+        action_on_turn, check_raise_hand_condition = self.analyse_turn(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table_not_including_me,
+                                                                       no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF,
+                                                                       SPR_of_table_not_including_me)
+
+        breakpoint()
+        assert action_on_turn == 'CALL'
+        assert not check_raise_hand_condition

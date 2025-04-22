@@ -75,7 +75,7 @@ class FillMyHandOnRiver:
         self.two_pair_with_top_pair_river1 = self.two_pair_on_river_generator[2]
         self.two_pair_with_top_pair_river2 = self.two_pair_on_river_generator[3]
 
-        # What did I hit
+        # Rivered any houses
         self.did_i_river_quads_or_house_on_river1, self.did_i_river_quads_or_house_on_river2 = self.did_i_river_quads_or_house_on_river()
         self.did_i_river_flush_on_river1, self.did_i_river_flush_on_river2 = self.did_i_river_flush_on_river()
         self.did_i_river_straight_on_river1, self.did_i_river_straight_on_river2 = self.did_i_river_straight_on_river()
@@ -83,6 +83,11 @@ class FillMyHandOnRiver:
         # Nullify set if we hit any sort of house
         self.did_i_river_set_on_river1 = False if self.did_i_river_quads_or_house_on_river1 else self.did_i_river_set_on_river1
         self.did_i_river_set_on_river2 = False if self.did_i_river_quads_or_house_on_river2 else self.did_i_river_set_on_river2
+
+        # bot_run75_scenario1
+        self.rivered_second_nut_house_with_one_overhouse_avail = self.rivered_second_nut_house_with_one_overhouse_avail_river()
+        self.rivered_second_nut_house_with_one_overhouse_avail_river1 = self.rivered_second_nut_house_with_one_overhouse_avail[0]
+        self.rivered_second_nut_house_with_one_overhouse_avail_river2 = self.rivered_second_nut_house_with_one_overhouse_avail[1]
 
         self.did_i_river_straight_flush_river1, self.did_i_river_straight_flush_river2 = self.did_i_river_straight_flush_on_river()
 
@@ -434,6 +439,11 @@ class FillMyHandOnRiver:
         straight_completed_on_river1 = True if two_card_completing_straights_river_1 else False
         straight_completed_on_river2 = True if two_card_completing_straights_river_2 else False
 
+        if 1 in self.river1_nums:
+            self.river1_nums.remove(1)
+        if 1 in self.river2_nums:
+            self.river2_nums.remove(1)
+
         return (straight_completed_on_river1, final_two_card_completing_straights_river_1,
                 straight_completed_on_river2, final_two_card_completing_straights_river_2)
 
@@ -716,6 +726,25 @@ class FillMyHandOnRiver:
                         what_house_did_i_hit_river2 = 'trips'
         # breakpoint()
         return what_house_did_i_hit_river1, what_house_did_i_hit_river2
+    
+    def rivered_second_nut_house_with_one_overhouse_avail_river(self):
+        """
+        e.g. 10 7 7 6 3 2
+        And I have 7 6. 
+        There should only be one overhouse, which is 10 10.
+        """
+        rivered_second_nut_house_with_one_overhouse_avail_river1 = False
+        rivered_second_nut_house_with_one_overhouse_avail_river2 = False
+        
+        if len(set(self.river1_nums)) == 4 and self.river1_nums[1] == self.river1_nums[2]:
+            if self.river1_nums[2] in self.num_list and self.river1_nums[3] in self.num_list:
+                rivered_second_nut_house_with_one_overhouse_avail_river1 = True
+        if len(set(self.river2_nums)) == 4 and self.river2_nums[1] == self.river2_nums[2]:
+            if self.river2_nums[2] in self.num_list and self.river2_nums[3] in self.num_list:
+                rivered_second_nut_house_with_one_overhouse_avail_river2 = True
+
+        return rivered_second_nut_house_with_one_overhouse_avail_river1, rivered_second_nut_house_with_one_overhouse_avail_river2
+        
 
     def did_i_river_flush_on_river(self):
         """
@@ -764,7 +793,7 @@ class FillMyHandOnRiver:
                 did_i_river_any_straight_on_river2 = 'nut_straight'
             elif any(all(card in self.num_list for card in combi) for combi in self.two_card_combi_completing_straight_on_river2):
                 did_i_river_any_straight_on_river2 = 'some_straight'
-        if 1 in self.num_list:
+        if 14 in self.num_list:
             self.num_list.remove(1)
         # Nullification
         did_i_river_any_straight_on_river1 = False if self.did_flush_completed_on_river1 or self.did_board_pair_on_river1 else did_i_river_any_straight_on_river1
