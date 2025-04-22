@@ -723,6 +723,15 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
     #     os.system("echo 'Calling a three bet, please look'")
     #     os.system("say 'Calling a three bet, please look'")
 
+    # bot_run75_scenario1 - read the function comments
+    # If I was aggressor on previous street and SPR on this stree is <= 1
+    # And I have ANYTHING rated -> BET
+    higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
+    if extra_information.get('i_bet_on_flop'):
+        if my_SPR_before_any_betting <= 1 or higest_SPR_of_other_players_in_pot <= 1:
+            if any(hand_ratings_turn1_summary[rated] for rated in hand_ratings_turn1_summary) or any(hand_ratings_turn2_summary[rated] for rated in hand_ratings_turn2_summary):
+                action_on_turn = 'BET'
+
     if action_on_turn == 'FOLD':
         pass
     else:

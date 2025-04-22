@@ -117,7 +117,6 @@ class AnalyseTurnDecision:
         # other turn and the opp bet on the flop. I could be dead.
         # THE EXCEPTION is if I hit trips and top card paired
         # Keep in mind, ***** this function is for any houses that is not the nuts and not strong *******
-
         # breakpoint()
         # bot_run28 scenario6 turned_trips on both turns, I was aggressor on flop
         # bot_run28 scenario9, same as above
@@ -247,7 +246,7 @@ class AnalyseTurnDecision:
                     if not guy_to_right_bet_size:
                         if my_SPR_before_any_betting >= 4 and higest_SPR_of_other_players_in_pot >= 4:
                             return 'BET', False
-        # breakpoint()
+        breakpoint()
         # bot_run13_scenario3_turned_nut_house_overhouse_avail_checked_on_flop
         if AMHOT.turned_nut_house_with_overhouse_avail_turn1 or AMHOT.turned_nut_house_with_overhouse_avail_turn2:
             if extra_information.get('checked_on_flop') or extra_information.get('i_bet_on_flop'):
