@@ -177,12 +177,7 @@ def my_SPR_calculator(stack_tracker, has_it_been_three_bet,
 
     (R)!!! / N.B. Consider the below carefully when calculating SPR of opponents;
     What do I really want to know when I calculate SPR of opps when it has been 3-bet?
-    I want to know if everyone calls, what SPR will be left on the next street.
-    OR
-    I in some cases, in my code I have logic that is such that if highest_SPR_of_opp <= 1.5 -> BET get it in.
-    With this in mind it is DANGEROUS to make their SPR small when they have 3-bet but I haven't called the 3-bet!
-    Because I could be calling much lighter than expected.
-    So I think what I should do is ALWAYS CALCULATE their_stack/pot_size.
+    I want to know what opponent SPR is before any betting in ALL CASES, I believe.
 
     Moreover, if it has been three_bet, I am careful anyway in the logic of my code.
     What I want to avoid is the situation where it detects that our SPR <= 1.5, when in
@@ -204,6 +199,9 @@ def my_SPR_calculator(stack_tracker, has_it_been_three_bet,
     N.B. If you are worried about not catching the situation where if you say bet 1SPR and opp raises to 1.5SPR and
     they are all in, look at the function check_real_raise().
     I do check if it is a 'legit' raise, if not I call it, and consider it as a call rather than raise.
+
+    Added later, NOTE: if someone is all-in their stack is 0, so if you do any calculation with it -> SPR=0.
+    So adjusting this if someone is all in, so that it doesn't end up as SPR=0.
     """
     # If not one bet, more reliable to use total_pot_including_bets because of others
     # go all in, the pot_size moves up a bit and there are like 3 numbers;
@@ -225,10 +223,10 @@ def my_SPR_calculator(stack_tracker, has_it_been_three_bet,
     # N.B. if 3-bet SPR's will be shallow and I don't
     if has_it_been_three_bet:
         for opp in stack_tracker:
-            if fold_tracker[opp] or stack_tracker[opp] == 0:
+            if fold_tracker[opp] or (stack_tracker[opp] == 0 and not player_plaques[opp] == 'pink'):  # if opp is ALL-IN don't set their SPR to 0
                 SPR_of_table_not_including_me[opp] = 0
             elif opp != my_position:  # don't include my stack in there VERY IMPORTANT NOT TO INCLUDE MINE
-                if player_plaques[opp] in ('orange', 'green'):
+                if player_plaques[opp] in ('orange', 'green', 'pink'):
                     SPR_of_table_not_including_me[opp] = (stack_tracker[opp] + bet_amount) / pot_size
                 else:
                     SPR_of_table_not_including_me[opp] = stack_tracker[opp] / pot_size
@@ -236,11 +234,11 @@ def my_SPR_calculator(stack_tracker, has_it_been_three_bet,
     # Calculate SPR of others not including me when there is just a bet
     elif guy_to_right_bet_size and not has_it_been_three_bet:
         for opp in stack_tracker:
-            if fold_tracker[opp] or stack_tracker[opp] == 0:
+            if fold_tracker[opp] or (stack_tracker[opp] == 0 and not player_plaques[opp] == 'pink'):
                 SPR_of_table_not_including_me[opp] = 0
             elif opp != my_position:  # don't include my stack in there
-                if player_plaques[opp] in ('orange', 'green'):
-                    SPR_of_table_not_including_me[opp] = (stack_tracker[opp] + bet_amount) / pot_size
+                if player_plaques[opp] in ('orange', 'green', 'pink'):
+                    SPR_of_table_not_including_me[opp] = (stack_tracker[opp] + bet_amount) / pot_size if stack_tracker[opp] != 0 else bet_amount / pot_size
                 else:
                     SPR_of_table_not_including_me[opp] = stack_tracker[opp] / pot_size
 
@@ -253,7 +251,6 @@ def my_SPR_calculator(stack_tracker, has_it_been_three_bet,
             except:
                 os.system("echo 'hit a breakpoint'")
                 os.system("say 'hit a breakpoint'")
-
                 breakpoint()
 
     # V IMP, set my SPR to 0 in SPR_of_table_not_including_me, because I use this to
@@ -355,7 +352,7 @@ def are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
     return False
 
 
-def check_real_bet(player_plaques, pot_size, total_pot_including_bets, chips_detection):
+def check_real_bet(player_plaques, pot_size, total_pot_including_bets, chips_detection, stack_tracker):
     """This function will check if someone bet < 30% pot, as I will treat this as a check.
        It will account for the fact that if others called behind the bet.
 
@@ -377,13 +374,22 @@ def check_real_bet(player_plaques, pot_size, total_pot_including_bets, chips_det
     if total_pot_including_bets < pot_size:
         return True
 
+    # bot_run73 1:26; opponent is all-in for 2.16 and total_pot_inc_bet is 68.65
+    # but since others already all in it could not read pot_size amount, but total_pot_size_inc_bet
+    # is still in same position - ALWAYS, so use this.
+    # NAHHH can't do it with the above
+    # HOWEVER, I can do it with my stack!!!! if my_stack is say 10 or 20% of total_pot_incl_bets, then just get it in?
+    # Can change later but I'm coding this for now.
+    if stack_tracker.get(my_position) <= 0.20 * total_pot_including_bets:
+        logger.info(f' Detected my stack is less than 20% on the river, calling ANY BETS.')
+        return False  # by treating it as a Fake bet it will call if someone bets
+
     # Check if anyone bet, and if so if it is a real BET
     total_bet_amount = total_pot_including_bets - pot_size
     how_much_each_player_bet = 0
     if number_of_bettors_and_callers:
         how_much_each_player_bet = total_bet_amount / number_of_bettors_and_callers
     if how_much_each_player_bet:
-        print(f'# how_much_each_player_bet is {how_much_each_player_bet}')
         logger.info(f'# how_much_each_player_bet is {how_much_each_player_bet}')
         if how_much_each_player_bet > 0.3 * pot_size:
             print('# Real bet detected')
@@ -470,8 +476,10 @@ def run_this_on_pre_flop_app_dot_py(does_my_hand_meet_5k_strat, extra_pre_flop_h
         raise Exception
     total_pot_including_bets = pot_size if not any(chips_detection[plyr_chips] for plyr_chips in chips_detection) else PSABM.total_bet_amount_under_pot(big_blind)
 
+    fold_tracker = plip.detect_if_cards_in_hand(my_position)
+    stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
     player_plaques = get_plaques(my_position, chips_detection)  # dictionary of player position to their color of plaque
-    guy_to_right_bet_size = pot_size if check_real_bet(player_plaques, pot_size, total_pot_including_bets, chips_detection) else 0
+    guy_to_right_bet_size = pot_size if check_real_bet(player_plaques, pot_size, total_pot_including_bets, chips_detection, stack_tracker) else 0
     has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets) else False
     RPF = RunPreFlop(my_position, num_list, suit_list, big_blind, pot_size, guy_to_right_bet_size, has_it_been_three_bet)
     action_pre_flop, extra_information = RPF.pre_flop_action(does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play)
@@ -600,9 +608,9 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     player_plaques = get_plaques(my_position, chips_detection)  # dictionary of player position to their color of plaque
     has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets) else False
-    guy_to_right_bet_size = pot_size if check_real_bet(player_plaques, pot_size, total_pot_including_bets,chips_detection) or has_it_been_three_bet else 0
-    am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques, no_players_in_pot, fold_tracker, my_position=my_position)
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
+    guy_to_right_bet_size = pot_size if check_real_bet(player_plaques, pot_size, total_pot_including_bets,chips_detection, stack_tracker) or has_it_been_three_bet else 0
+    am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques, no_players_in_pot, fold_tracker, my_position=my_position)
     my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me = my_SPR_calculator(stack_tracker, has_it_been_three_bet,
                                                                                          pot_size, total_pot_including_bets,
                                                                                          player_plaques, guy_to_right_bet_size, fold_tracker,
@@ -685,11 +693,11 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
     total_pot_including_bets = pot_size if not any(chips_detection[plyr_chips] for plyr_chips in chips_detection) else PSABM.total_bet_amount_under_pot(big_blind)
     player_plaques = get_plaques(my_position, chips_detection)  # dictionary of player position to their color of plaque
     has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets) else False
-    guy_to_right_bet_size = pot_size if check_real_bet(player_plaques, pot_size, total_pot_including_bets,chips_detection) or has_it_been_three_bet else 0
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
+    stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
+    guy_to_right_bet_size = pot_size if check_real_bet(player_plaques, pot_size, total_pot_including_bets,chips_detection, stack_tracker) or has_it_been_three_bet else 0
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques, no_players_in_pot, fold_tracker, my_position=my_position)
-    stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
     my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me = my_SPR_calculator(stack_tracker, has_it_been_three_bet,
                                                                                          pot_size, total_pot_including_bets,
                                                                                          player_plaques, guy_to_right_bet_size, fold_tracker,
@@ -776,11 +784,11 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
     total_pot_including_bets = pot_size if not any(chips_detection[plyr_chips] for plyr_chips in chips_detection) else PSABM.total_bet_amount_under_pot(big_blind)
     player_plaques = get_plaques(my_position, chips_detection)  # dictionary of player position to their color of plaque
     has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets) else False
-    guy_to_right_bet_size = pot_size if check_real_bet(player_plaques, pot_size, total_pot_including_bets,chips_detection) or has_it_been_three_bet else 0
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
+    stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
+    guy_to_right_bet_size = pot_size if check_real_bet(player_plaques, pot_size, total_pot_including_bets,chips_detection, stack_tracker) or has_it_been_three_bet else 0
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques, no_players_in_pot, fold_tracker, my_position=my_position)
-    stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
     my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me = my_SPR_calculator(stack_tracker, has_it_been_three_bet,
                                                                                          pot_size, total_pot_including_bets,
                                                                                          player_plaques, guy_to_right_bet_size, fold_tracker,

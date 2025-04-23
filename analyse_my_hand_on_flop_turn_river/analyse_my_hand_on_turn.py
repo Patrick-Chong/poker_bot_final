@@ -246,7 +246,7 @@ class AnalyseTurnDecision:
                     if not guy_to_right_bet_size:
                         if my_SPR_before_any_betting >= 4 and higest_SPR_of_other_players_in_pot >= 4:
                             return 'BET', False
-        breakpoint()
+        # breakpoint()
         # bot_run13_scenario3_turned_nut_house_overhouse_avail_checked_on_flop
         if AMHOT.turned_nut_house_with_overhouse_avail_turn1 or AMHOT.turned_nut_house_with_overhouse_avail_turn2:
             if extra_information.get('checked_on_flop') or extra_information.get('i_bet_on_flop'):
@@ -358,6 +358,14 @@ class AnalyseTurnDecision:
                     if no_players_to_act_ahead_of_me <= 1 and not guy_to_right_bet_size:
                         return 'BET', False
 
+        # bot_run73 hit second nut house (tcp), other turn was completed from flop (flush completed)
+        # checked on flop. I am OOP. I should BET and fold to any raise.
+        # And check call a BET on the river
+        if extra_information.get('checked_on_flop'):
+            if (AMHOF.is_flush_completed_on_flop1 and not AMHOF.is_board_paired_on_flop2 and AMHOT.turned_second_nut_house_turn2) or \
+                    (AMHOF.is_flush_completed_on_flop2 and not AMHOF.is_board_paired_on_flop1 and AMHOT.turned_second_nut_house_turn1):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
 
         # Check folding, my hand is not strong enough
         if not guy_to_right_bet_size:

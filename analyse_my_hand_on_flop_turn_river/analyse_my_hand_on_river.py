@@ -293,7 +293,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
             (AMHOR.did_i_river_straight_on_river2 == 'nut_straight' and not AMHOT.did_straight_complete_on_turn2 or AMHOT.turned_nut_straight_turn2):
             if guy_to_right_bet_size and not has_it_been_three_bet:
                 return 'CALL', False
-
+        # breakpoint()
 
         # bot_run41_scenario1 straight completed on turn, board paired on river and I hit some house
         # was bet into me on turn, and checked to me on river
@@ -473,10 +473,11 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     return 'CALL', False
 
         # bot_run42_scenario2
-        # I hit some straight on the turn IP, Opp check called, nothing changed on this board, but on other one something complete
+        # I hit some straight on the turn IP, Opp check called, nothing changed on this board on river, but on other one something complete
         # Opp checked to me again -> BET
-        if AMHOT.did_straight_complete_on_turn1 and AMHOT.turned_some_straight_turn1 and not AMHOR.did_board_pair_on_river1 and not AMHOR.did_i_river_flush_on_river1 and (AMHOT.nothing_completed_turn2 or AMHOT.did_straight_complete_on_turn2) or \
-                AMHOT.did_straight_complete_on_turn2 and AMHOT.turned_some_straight_turn2 and not AMHOR.did_board_pair_on_river2 and not AMHOR.did_i_river_flush_on_river2 and (AMHOT.nothing_completed_turn1 or AMHOT.did_straight_complete_on_turn1):
+        # breakpoint()
+        if AMHOT.did_straight_complete_on_turn1 and AMHOT.turned_some_straight_turn1 and not AMHOR.did_board_pair_on_river1 and not AMHOR.did_flush_completed_on_river1 and (AMHOT.nothing_completed_turn2 or AMHOT.did_straight_complete_on_turn2) or \
+                AMHOT.did_straight_complete_on_turn2 and AMHOT.turned_some_straight_turn2 and not AMHOR.did_board_pair_on_river2 and not AMHOR.did_flush_completed_on_river2 and (AMHOT.nothing_completed_turn1 or AMHOT.did_straight_complete_on_turn1):
             if no_players_in_pot <= 3:
                 if no_players_to_act_ahead_of_me == 0:
                     if extra_information.get('i_bet_on_turn') or extra_information.get('checked_on_turn'):
