@@ -114,7 +114,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         # river2
         if not AMHOT.did_straight_complete_on_turn2 and not AMHOR.did_board_pair_on_river2:
             if AMHOT.turn2_nums[0] - AMHOT.turn2_nums[1] == 3 and AMHOT.turn2_nums[2] - AMHOT.turn2_nums[3] >= 3:
-                if AMHOR.turn2_nums[1] in (AMHOT.turn2_nums[0]-1, AMHOT.turn2_nums[0]-2):
+                if AMHOT.turn2_nums[1] in (AMHOT.turn2_nums[0]-1, AMHOT.turn2_nums[0]-2):
                     not_obvious_straight_completed_on_river1 = True
 
         return not_obvious_straight_completed_on_river1, not_obvious_straight_completed_on_river2
