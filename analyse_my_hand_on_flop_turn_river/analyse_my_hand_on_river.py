@@ -114,11 +114,9 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         # river2
         if not AMHOT.did_straight_complete_on_turn2 and not AMHOR.did_board_pair_on_river2:
             if AMHOT.turn2_nums[0] - AMHOT.turn2_nums[1] == 3 and AMHOT.turn2_nums[2] - AMHOT.turn2_nums[3] >= 3:
-                if AMHOT.turn2_nums[1] in (AMHOT.turn2_nums[0]-1, AMHOT.turn2_nums[0]-2):
+                if AMHOR.river2_nums[1] in (AMHOT.turn2_nums[0]-1, AMHOT.turn2_nums[0]-2):
                     not_obvious_straight_completed_on_river1 = True
-
         return not_obvious_straight_completed_on_river1, not_obvious_straight_completed_on_river2
-
 
     def board_paired_on_river_play(self, AMHOF, AMHOR, AMHOT, hand_ratings_river1_summary, hand_ratings_river2_summary,
                                    guy_to_right_bet_size, extra_information, has_it_been_three_bet, no_players_to_act_ahead_of_me,
@@ -192,7 +190,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     return True, 'BET', False
             if no_players_to_act_ahead_of_me == 0 and not guy_to_right_bet_size:
                 # Difference between this and above is that on river2 flush could have completed or board could have paired!
-                if not AMHOF.did_board_pair_on_flop1 and AMHOT.turned_second_nut_house_with_one_overhouse_avail_turn2:
+                if not AMHOF.is_board_paired_on_flop1 and AMHOT.turned_second_nut_house_with_one_overhouse_avail_turn2:
                     return True, 'BET', False
             # river2
             if not AMHOF.is_board_paired_on_flop2 and AMHOT.turned_second_nut_house_with_one_overhouse_avail_turn2 and AMHOR.rivered_second_nut_house_with_one_overhouse_avail_river2 and \
@@ -201,7 +199,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     return 'BET', False
             if no_players_to_act_ahead_of_me == 0 and not guy_to_right_bet_size:
                 # Difference between this and above is that on river2 flush could have completed or board could have paired!
-                if not AMHOF.did_board_pair_on_flop2 and AMHOT.turned_second_nut_house_with_overhouse_avail_turn2:
+                if not AMHOF.is_board_paired_on_flop2 and AMHOT.turned_second_nut_house_with_overhouse_avail_turn2:
                     return 'BET', False
 
         return False, 'blank', 'blank'
