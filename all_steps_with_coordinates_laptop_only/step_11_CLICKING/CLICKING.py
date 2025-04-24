@@ -42,7 +42,7 @@ def bot_detection(top_left_image_path, top_right_image_path):
         raise Exception('Bot detection has been hit in flop_turn_river.py')
 
 
-def click_fold_call_bet(action, my_SPR_before_any_betting,
+def click_fold_call_bet(action, my_SPR_before_any_betting, player_plaques={},
                         check_raise_conditions_met=False, guy_to_right_bet_size=0,
                         expected_street=None, SPR_of_table_not_including_me={}
                         ):
@@ -64,7 +64,6 @@ def click_fold_call_bet(action, my_SPR_before_any_betting,
     # if guy_to_right_bet_size and action == 'CALL':
     #     os.system("echo 'Calling a BET please look!'")
     #     os.system("say 'Calling a BET please look'")
-
 
     # higest_SPR_of_other_players_in_pot use this and my_SPR_before_betting to make better decisions
     # As opp's SPR could be < 1, not just my SPR.
@@ -115,6 +114,11 @@ def click_fold_call_bet(action, my_SPR_before_any_betting,
         pyautogui.moveTo(610, 775)
         time.sleep(1.2)
         pyautogui.write('9')
+        # If someone is all-in for less than pot and it is just me and that player
+        # Then only a 'call' button is present! And if code says BET it doesn't hit that call button
+        # so adding this to click on that 'call' button
+        if any(player_plaques[plaque]=='pink' for plaque in player_plaques):
+
 
     else:
         print(f'# The action is {action}; BET, CALL or FOLD was not detected for some reason')

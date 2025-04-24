@@ -596,6 +596,7 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
 
     PSABM = PotSizeAndActionBehindMe(my_position)
     chips_detection = cc.detect_chips_in_front_of_players(my_position)
+    player_plaques = get_plaques(my_position, chips_detection)  # dictionary of player position to their color of plaque
     pot_size = PSABM.pot_size(big_blind)
     if pot_size == 0:
         # MUST GET pot_size right; a lot of things like guy_to_right_bet_size is based on it!!!
@@ -606,7 +607,6 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
     total_pot_including_bets = pot_size if not any(chips_detection[plyr_chips] for plyr_chips in chips_detection) else PSABM.total_bet_amount_under_pot(big_blind)
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
-    player_plaques = get_plaques(my_position, chips_detection)  # dictionary of player position to their color of plaque
     has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets) else False
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
     guy_to_right_bet_size = pot_size if check_real_bet(player_plaques, pot_size, total_pot_including_bets,chips_detection, stack_tracker) or has_it_been_three_bet else 0
@@ -653,7 +653,7 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
     else:
         click_fold_call_bet(action_on_flop, my_SPR_before_any_betting, check_raise_conditions_met=check_raise_conditions,
                             guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
-                            SPR_of_table_not_including_me=SPR_of_table_not_including_me)
+                            SPR_of_table_not_including_me=SPR_of_table_not_including_me, player_plaques=player_plaques)
     extra_information['my_on_flop_action'] = action_on_flop
     extra_information['i_bet_on_flop'] = True if action_on_flop == 'BET' else False
     extra_information['opp_bet_on_flop'] = True if (guy_to_right_bet_size and action_on_flop == 'CALL') else False
@@ -683,6 +683,7 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
 
     PSABM = PotSizeAndActionBehindMe(my_position)
     chips_detection = cc.detect_chips_in_front_of_players(my_position)
+    player_plaques = get_plaques(my_position, chips_detection)  # dictionary of player position to their color of plaque
     pot_size = PSABM.pot_size(big_blind)
     if pot_size == 0:
         # MUST GET pot_size right; a lot of things like guy_to_right_bet_size is based on it!!!
@@ -691,7 +692,6 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
         logger.error(f'#########  WARNING:  pot_size detected as 0 ##########################')
         raise Exception
     total_pot_including_bets = pot_size if not any(chips_detection[plyr_chips] for plyr_chips in chips_detection) else PSABM.total_bet_amount_under_pot(big_blind)
-    player_plaques = get_plaques(my_position, chips_detection)  # dictionary of player position to their color of plaque
     has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets) else False
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
@@ -745,7 +745,7 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
     else:
         click_fold_call_bet(action_on_turn, my_SPR_before_any_betting, check_raise_conditions_met=check_raise_conditions,
                             guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
-                            SPR_of_table_not_including_me=SPR_of_table_not_including_me)
+                            SPR_of_table_not_including_me=SPR_of_table_not_including_me, player_plaques=player_plaques)
     extra_information['i_bet_on_turn'] = True if action_on_turn == 'BET' else False
     extra_information['opp_bet_on_turn'] = True if guy_to_right_bet_size else False
     extra_information['checked_on_turn'] = True if not guy_to_right_bet_size and action_on_turn == 'CALL' else False
@@ -774,6 +774,7 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
 
     PSABM = PotSizeAndActionBehindMe(my_position)
     chips_detection = cc.detect_chips_in_front_of_players(my_position)
+    player_plaques = get_plaques(my_position, chips_detection)  # dictionary of player position to their color of plaque
     pot_size = PSABM.pot_size(big_blind)
     if pot_size == 0:
         # MUST GET pot_size right; a lot of things like guy_to_right_bet_size is based on it!!!
@@ -782,7 +783,6 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
         logger.error(f'#########  WARNING:  pot_size detected as 0 ##########################')
         raise Exception
     total_pot_including_bets = pot_size if not any(chips_detection[plyr_chips] for plyr_chips in chips_detection) else PSABM.total_bet_amount_under_pot(big_blind)
-    player_plaques = get_plaques(my_position, chips_detection)  # dictionary of player position to their color of plaque
     has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets) else False
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
@@ -834,7 +834,7 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
     else:
         click_fold_call_bet(action_on_river, my_SPR_before_any_betting, check_raise_conditions_met=check_raise_conditions,
                             guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
-                            SPR_of_table_not_including_me=SPR_of_table_not_including_me)
+                            SPR_of_table_not_including_me=SPR_of_table_not_including_me, player_plaques=player_plaques)
     extra_information['my_on_river_action'] = action_on_river
     logger.info(f'\npot_size = {pot_size} '
                 f'\ntotal_pot_including_bets = {total_pot_including_bets} '

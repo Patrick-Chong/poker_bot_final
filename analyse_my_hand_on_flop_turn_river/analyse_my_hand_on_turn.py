@@ -831,8 +831,14 @@ class AnalyseTurnDecision:
                     return 'BET', False
 
         # FOLD reminder - bot_run25_scenario2_turn
-        # I have nut straight on one turn nothign on other, but the turn I have nut straight on is draw heavy.
+        # I have nut straight on one turn nothing on other, but the turn I have nut straight on is draw heavy.
         # SPR's are NOT shallow. Folding is the right thing.
+
+        # bot_run83_scanerio1 nut straight AKQJ10 one turn, other I have set on a weird straight completed on turn
+        # there was no straight on either flops. I should defo get it in.
+        if (AMHOT.turned_nut_straight_turn1 and AMHOT.open_or_closed_straight_turn1=='C' and AMHOT.not_obvious_straight_completed_on_turn2 and AMHOT.turned_some_set_turn2) or \
+            (AMHOT.turned_nut_straight_turn2 and AMHOT.open_or_closed_straight_turn2=='C' and AMHOT.not_obvious_straight_completed_on_turn1 and AMHOT.turned_some_set_turn1):
+            return 'BET', False
 
         # breakpoint()
         # SHOULDN't be many cases here, as other board is not complete...

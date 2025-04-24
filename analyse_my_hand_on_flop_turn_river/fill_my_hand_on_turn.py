@@ -1335,6 +1335,9 @@ class FillMyHandOnTurn:
         (SCENARIO 1)
         If 9 7 4 on flop, and 8 on turn; it does complete the nut wrap, but the obvious straight 8 10 and 8 6 missed.
 
+        (SCENARIO 2) - bot_run83 scenario1
+        13 5 3 on the flop, and 6 hit on the turn
+
         # TODO: DEFINITELY WORTH CHECKING THAT THE STRAIGHTS ON THE RIVER ARE NOTTTT THE SAME BECAUSE IT COULD BE DISASTER THEN.
 
         """
@@ -1345,10 +1348,19 @@ class FillMyHandOnTurn:
         if AMHOF.flop1_nums[0] - AMHOF.flop1_nums[1] == 2 and AMHOF.flop1_nums[1] - AMHOF.flop1_nums[2] >= 3:
             if self.turn1_nums[1] == AMHOF.flop1_nums[0] - 1:
                 not_obvious_straight_completed_on_turn1 = True
-
         # river2
         if AMHOF.flop2_nums[0] - AMHOF.flop2_nums[1] == 2 and AMHOF.flop2_nums[1] - AMHOF.flop2_nums[2] >= 3:
             if self.turn2_nums[1] == AMHOF.flop2_nums[0] - 1:
+                not_obvious_straight_completed_on_turn2 = True
+
+        # SCENARIO 2
+        # river1
+        if AMHOF.flop1_nums[0] - AMHOF.flop1_nums[1] >= 3 and AMHOF.flop1_nums[1] - AMHOF.flop1_nums[2] == 2:
+            if self.turn1_nums[1] == AMHOF.flop1_nums[1] + 1:
+                not_obvious_straight_completed_on_turn1 = True
+        # river2
+        if AMHOF.flop2_nums[0] - AMHOF.flop2_nums[1] >= 3 and AMHOF.flop2_nums[1] - AMHOF.flop2_nums[2] == 2:
+            if self.turn2_nums[1] == AMHOF.flop2_nums[1] + 1:
                 not_obvious_straight_completed_on_turn2 = True
 
         return not_obvious_straight_completed_on_turn1, not_obvious_straight_completed_on_turn2
