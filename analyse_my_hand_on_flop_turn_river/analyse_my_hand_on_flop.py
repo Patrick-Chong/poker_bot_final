@@ -121,7 +121,7 @@ class AnalyseFlopDecision:
         if AMHOF.nut_house_not_shared_flop1 or AMHOF.nut_house_not_shared_flop2:
             # later can add more complex stuff if other board is completed etc, but for now bet/check-raise and get it in.
             return 'BET', True
-        # breakpoint()
+
         # bot_run8 scenario2_trips_top_card_paired_fourth_card_on_other_flop
         # I am only losing if someone has the under-house on the flop I have trips on
         if (AMHOF.trips_tcp_not_shared_flop1 and (AMHOF.nothing_completed_flop2 or AMHOF.is_straight_completed_on_flop2 or any([hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary]))) or \
@@ -348,6 +348,16 @@ class AnalyseFlopDecision:
                     # As long as it wasn't me that bet or 3-bet I would call a 3-bet? Because it means more than one person interested in pot.
                     return 'CALL', False
 
+        # bot_run81_scenario3 nut house with overhouse avail one flop other flop inside straight draw to nut straight
+        # with second nut flush draw.
+        if (AMHOF.flopped_house_with_overhouse_avail_flop1 and AMHOF.flopped_second_nut_flush_draw_flop2 and AMHOF.flopped_inside_straight_draw_on_flop2) or \
+            (AMHOF.flopped_house_with_overhouse_avail_flop2 and AMHOF.flopped_second_nut_flush_draw_flop1 and AMHOF.flopped_inside_straight_draw_on_flop1):
+            if not guy_to_right_bet_size:
+                return 'BET', False
+            else:
+                if not has_it_been_three_bet:
+                    return 'CALL', False
+
         # Semi bluff
         # bot_run42 scenario1 A Q Q I have Q only and IP, and other flop not completed
         if (AMHOF.flopped_trips_flop1 and AMHOF.high_or_low_paired_board_flop1 == 'low' and AMHOF.flop1_nums[0] in (14, 13, 12) and AMHOF.nothing_completed_flop2) or \
@@ -455,7 +465,6 @@ class AnalyseFlopDecision:
                 if not guy_to_right_bet_size:
                     return 'BET', False
             # FOLD to any raises, unless SPR is super low like < 1. Then I'm priced in.
-
 
         # bot_run63_scenario6 I have second nut flush and straight complete on other board
         # I am last to act. Should BET as SEMI-bluff/for value
@@ -1329,6 +1338,15 @@ class AnalyseFlopDecision:
                 (AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.flopped_top_two_pair_flop1 and not AMHOF.flop1_two_toned):
             if not guy_to_right_bet_size:
                 if no_players_to_act_ahead_of_me <= 1:
+                    return 'BET', False
+
+        # SEMI-BLUFF
+        # bot_run81 scenario2 nut flush draw on straight completed flop and other flop not completed
+        # checked to me in position, <= 3 players in pot -> BET
+        if (AMHOF.is_straight_completed_on_flop1 and AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.nothing_completed_flop2) or \
+            (AMHOF.is_straight_completed_on_flop2 and AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.nothing_completed_flop1):
+            if no_players_to_act_ahead_of_me == 0 and no_players_in_pot <= 3:
+                if not guy_to_right_bet_size:
                     return 'BET', False
 
         # breakpoint()

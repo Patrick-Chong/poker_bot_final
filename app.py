@@ -210,6 +210,13 @@ def my_SPR_calculator(stack_tracker, has_it_been_three_bet,
 
     number_of_callers_in_pot = sum(player_plaques[pos] in ('green', 'pink', 'orange') for pos in player_plaques)
     number_of_callers_in_pot = number_of_callers_in_pot - 1 if number_of_callers_in_pot >= 2 else number_of_callers_in_pot
+
+    # if only one bettor and no callers, then set number_of_callers_in_pot = 0
+    # See above I take one away in number_of_callers_in_pot to account for one of the bettors, but if there is only one
+    # And no callers, then number_of_callers_in_pot should be 0
+    if sum(player_plaques[pos] in ('pink', 'orange') for pos in player_plaques) == 1 and not any(player_plaques[pos] == 'green' for pos in player_plaques):
+        number_of_callers_in_pot = 0
+
     # bet_amount calculates the amount people have bet; for 3-bet it is not accurate but it does the job well
     # and inflates SPR's which is better than setting them lower as I'll play tighter.
     bet_amount = (total_pot_including_bets - pot_size) - (number_of_callers_in_pot * pot_size)
@@ -217,7 +224,7 @@ def my_SPR_calculator(stack_tracker, has_it_been_three_bet,
     # helper when someone bets/3-bts
     SPR_of_table_not_including_me = dict()
     # REMINDER: DO NOT INCLUDE MY SPR!!! V IMPORTANT
-    # because I use this to calculate higest_SPR_of_other_players_in_pot, and this should NOTTTT include me.
+    # because I use this to calculate higest_SPR_of_other_players_in_pot, and this should NOT include me!
 
     # Calculate SPR of others not including me when there is a bet and raise
     # N.B. if 3-bet SPR's will be shallow and I don't
