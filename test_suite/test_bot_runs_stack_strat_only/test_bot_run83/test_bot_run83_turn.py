@@ -125,3 +125,45 @@ class TestScenarios(TestTurnScenarios):
         breakpoint()
         assert action_on_turn == 'CALL'
         assert not check_raise_hand_condition
+
+    # bot_run83 13:04
+    def test_bot_run_scenario3(self):
+        """
+        No idea why I am betting here.
+        """
+        my_position = 3
+        num_list = [13, 9, 6, 6, 5, 3]
+        suit_list = ['C', 'S', 'H', 'D', 'S', 'D']
+        big_blind = 0.1
+
+        pot_size = 1.5
+        total_pot_including_bets = 1.5
+        guy_to_right_bet_size = 0
+        has_it_been_three_bet = False
+        player_plaques = {3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey', 1: 'grey', 2: 'grey'}
+        fold_tracker = {4: False, 5: False, 6: False, 1: False, 2: False, 3: False}
+        no_players_to_act_ahead_of_me = 3
+        no_players_in_pot = 6
+        my_SPR = 13.166666666666666
+        my_SPR_before_any_betting = 13.166666666666666
+        stack_tracker = {3: 19.75, 4: 9.45, 5: 24.64, 6: 28.38, 1: 8.09, 2: 19.81}
+        SPR_of_table_not_including_me ={3: 0, 4: 6.3, 5: 16.426666666666666, 6: 18.919999999999998, 1: 5.3933333333333335, 2: 13.206666666666665}
+        am_i_in_position_to_bettor =False
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': True, 'opp_bet_on_turn': False, 'checked_on_turn': False, 'my_on_river_action': 'FOLD'}
+
+        turn1, turn2 = [[14, 'C'], [11, 'C'], [8, 'H'], [4, 'C']], [[13, 'H'], [10, 'H'], [7, 'S'], [2, 'H']]
+
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[14, 'C'], [11, 'C'], [8, 'H']], [[13, 'H'], [7, 'S'], [2, 'H']], my_position, extra_information)
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
+
+        action_on_turn, check_raise_hand_condition = self.analyse_turn(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table_not_including_me,
+                                                                       no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF,
+                                                                       SPR_of_table_not_including_me)
+
+        breakpoint()
+        assert action_on_turn == 'CALL'
+        assert not check_raise_hand_condition

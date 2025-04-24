@@ -461,14 +461,17 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
 
         # bot_run40_scenario4 straight completed on river checked through, nothing changed on that straight board, and was BET
         # See bot_run test function description, but we won't call if there is an Ace on the river
+        # later: bot_run83_scenario1 I bet on turn with nut straight and flush completed on other turn.
+        # on river I have second nut straight, and flush still completed on other river, checked to me in position, heads up
         if (AMHOT.did_straight_complete_on_turn1 and AMHOR.did_straight_complete_on_river1 and AMHOR.did_i_river_straight_on_river1 and 14 not in AMHOR.river1_nums) or \
                 (AMHOT.did_straight_complete_on_turn2 and AMHOR.did_straight_complete_on_river2 and AMHOR.did_i_river_straight_on_river2 and 14 not in AMHOR.river2_nums):
-            if not guy_to_right_bet_size:
-                if no_players_to_act_ahead_of_me <= 1:
-                    return 'BET', False
-            else:
-                if not has_it_been_three_bet:
-                    return 'CALL', False
+            if extra_information.get('i_bet_on_turn') or extra_information.get('checked_on_turn'):
+                if not guy_to_right_bet_size:
+                    if no_players_to_act_ahead_of_me <= 1:
+                        return 'BET', False
+                else:
+                    if not has_it_been_three_bet:
+                        return 'CALL', False
 
         # bot_run42_scenario2
         # I hit some straight on the turn IP, Opp check called, nothing changed on this board on river, but on other one something complete

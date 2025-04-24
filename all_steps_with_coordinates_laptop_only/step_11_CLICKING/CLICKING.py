@@ -109,16 +109,20 @@ def click_fold_call_bet(action, my_SPR_before_any_betting, player_plaques={},
         pyautogui.moveTo(610, 775)
         pyautogui.write('9')
         time.sleep(1.2)
-        pyautogui.moveTo(600, 465)  # move to the POT button
+        pyautogui.moveTo(600, 465)  # move top of the chips pile
         time.sleep(2)
         pyautogui.moveTo(610, 775)
         time.sleep(1.2)
         pyautogui.write('9')
-        # If someone is all-in for less than pot and it is just me and that player
+        # Edge case: if someone is all-in for less than pot and it is just me and that player
         # Then only a 'call' button is present! And if code says BET it doesn't hit that call button
         # so adding this to click on that 'call' button
+        # see bot_run83_scenario2 on turn
         if any(player_plaques[plaque]=='pink' for plaque in player_plaques):
-
+            pyautogui.moveTo(480, 775)  # move to the CALL button
+            pyautogui.write('9')
+            time.sleep(1.2)
+            pyautogui.write('9')
 
     else:
         print(f'# The action is {action}; BET, CALL or FOLD was not detected for some reason')

@@ -447,16 +447,19 @@ class AnalyseTurnDecision:
         # On other turn, it is either not completed, or straight completed and I have set on it
         # It was checked all the way on flop, and checked to me on turn
         # SPR of everyone is >= 2.5 -> BET
+        # Where is WENT WRONG: bot_run83_scenario3
         my_hand = list(map(list,zip(self.num_list, self.suit_list)))
         if extra_information.get('checked_on_flop'):
             if AMHOT.did_flush_completed_on_turn1 and [AMHOT.nut_flush_nums_turn1, AMHOT.nut_flush_suit_turn1] in my_hand:
                 if AMHOF.nothing_completed_flop2 or (AMHOF.nothing_completed_flop2 and AMHOT.did_straight_complete_on_turn2) or (AMHOF.is_straight_completed_on_flop2 and AMHOT.turned_some_set_turn2):
                     if not guy_to_right_bet_size and all(SPR_of_table_not_including_me[spr] >= 2.5 for spr in SPR_of_table_not_including_me if SPR_of_table_not_including_me[spr]) and my_SPR_before_any_betting >= 2.5:
-                        return 'BET', False
+                        if no_players_to_act_ahead_of_me <= 1:
+                            return 'BET', False
             if AMHOT.did_flush_completed_on_turn2 and [AMHOT.nut_flush_nums_turn2, AMHOT.nut_flush_suit_turn2] in my_hand:
                 if AMHOF.nothing_completed_flop1 or (AMHOF.nothing_completed_flop1 and AMHOT.did_straight_complete_on_turn1) or (AMHOF.is_straight_completed_on_flop1 and AMHOT.turned_some_set_turn1):
                     if not guy_to_right_bet_size and all(SPR_of_table_not_including_me[spr] >= 2.5 for spr in SPR_of_table_not_including_me if SPR_of_table_not_including_me[spr]) and my_SPR_before_any_betting >= 2.5:
-                        return 'BET', False
+                        if no_players_to_act_ahead_of_me <= 1:
+                            return 'BET', False
 
         # bot_run47_scenario8 I bet on flop and hit some flush above 10 one turn and other hit nut straight on closed board
         # BET from any position, although I am losing to nut flush, I am beating any non-flushes,

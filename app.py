@@ -414,6 +414,10 @@ def check_real_three_bet(player_plaques, pot_size, total_pot_including_bets):
     And same thing if someone else bets and another raise all-in if amount is not big.
     BUT I THINK BELOW CALCULATION ACCOUNTS FOR THIS!!!
     """
+    # if I have orange plaque and there is another orange plaque out there -> set has_it_been_three_bet=True
+    if player_plaques[my_position] == 'orange' and sum(player_plaques[pos] in ('pink', 'orange') for pos in player_plaques) >= 2:
+        return True
+
     number_of_bettors_and_callers = sum(player_plaques[pos] in ('green', 'pink', 'orange') for pos in player_plaques)
     number_of_bettors_and_callers = number_of_bettors_and_callers - 1 if number_of_bettors_and_callers >= 2 else number_of_bettors_and_callers
     if not number_of_bettors_and_callers:
