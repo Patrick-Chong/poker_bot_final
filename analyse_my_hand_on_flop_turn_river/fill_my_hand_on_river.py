@@ -171,6 +171,7 @@ class FillMyHandOnRiver:
         hand_ratings_river2['sth_strong_nothing_completed_on_river']['top_two_pair_nothing_complete'] = self.did_i_river_top_two_pair_nothing_complete_river2
         hand_ratings_river2['sth_strong_completed_on_river']['trips'] = True if self.did_i_river_quads_or_house_on_river2 == 'trips' else False
         hand_ratings_river2['sth_strong_completed_on_river']['nut_house_with_overhouse_avail'] = True if self.did_i_river_quads_or_house_on_river2 == 'nut_house_with_overhouse_avail' else False
+        # breakpoint()
         hand_ratings_river2['sth_strong_completed_on_river']['some_house'] = True if self.did_i_river_quads_or_house_on_river2 == 'some_house' else False
         hand_ratings_river2['sth_strong_completed_on_river']['some_flush_made_on_river'] = True if self.did_i_river_flush_on_river2 else False
         hand_ratings_river2['sth_strong_completed_on_river']['non_nut_straight_made_on_river_no_straights_avail_on_turn'] = True if self.did_i_river_straight_on_river2 == 'some_straight' else False

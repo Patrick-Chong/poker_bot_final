@@ -202,6 +202,17 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                 if not AMHOF.is_board_paired_on_flop2 and AMHOT.turned_second_nut_house_with_overhouse_avail_turn2:
                     return 'BET', False
 
+        # bot_run82_scenario2 I was aggressor on turn I have nut house with overhouse avail one river
+        # other river I have something rated.
+        # if opponent BET I should call
+        # TODO: like one of the other scenarios, perhaps I should only call if heads up?
+        # or in particular if there have been no callers between the person who BET and myself
+        if extra_information.get('i_bet_on_turn') or extra_information.get('checked_on_turn'):
+            if (AMHOR.did_i_river_quads_or_house_on_river1 and any(hand_ratings_river2_summary[rated] for rated in hand_ratings_river2_summary)) or \
+                (AMHOR.did_i_river_quads_or_house_on_river1 and any(hand_ratings_river2_summary[rated] for rated in hand_ratings_river2_summary)):
+                if guy_to_right_bet_size and not has_it_been_three_bet:
+                    return True, 'CALL', False
+
         return False, 'blank', 'blank'
 
 
@@ -486,6 +497,10 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                             return 'BET', False
                         else:
                             # I want to fold, unless I have hit something on other board? But then again should call because I am likely good on on non-nutted straight river
+                            # Yes, proof bot_run82_scenario1 - I hit the weakest of straights.
+                            # Instead I think I should change it such that if there have been no callers
+                            # inbetween myself and bettor, then I can call. Otherwise FOLD.
+                            # TODO: later add the above
                             return 'CALL', False
                 # given low SPR, I would call as long as my straight is still there on the turn where I turned a non-nutted straight,
                 return 'CALL', False

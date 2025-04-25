@@ -391,7 +391,7 @@ class AnalyseTurnDecision:
             if no_players_to_act_ahead_of_me == 0:
                 # TODO: leaves me in an odd position if someone check raises, and it doesn't detect the 3-bet...
                 return 'BET', False
-
+        # breakpoint()
         # I am IP
         # SEMI-BLUFFING!!!
         if no_players_to_act_ahead_of_me <= 1:
@@ -399,14 +399,12 @@ class AnalyseTurnDecision:
                 if not guy_to_right_bet_size:
                     if AMHOT.did_flush_completed_on_turn1:
                         if any([hand_ratings_board2_summary.get('strong_backup_hand'),
-                                hand_ratings_board2_summary.get('made_hand_but_pot_dominated'),
                                 hand_ratings_board2_summary.get('stronger_draw'),
                                 hand_ratings_board2_summary.get('shared_nuts')]):
                             if my_SPR_before_any_betting >= 4:
                                 return 'BET', False
                     if AMHOT.did_flush_completed_on_turn2:
                         if any([hand_ratings_board1_summary.get('strong_backup_hand'),
-                                hand_ratings_board1_summary.get('made_hand_but_pot_dominated'),
                                 hand_ratings_board1_summary.get('stronger_draw'),
                                 hand_ratings_board1_summary.get('shared_nuts')]):
                             if my_SPR_before_any_betting >= 4:
@@ -1117,7 +1115,7 @@ class AnalyseTurnDecision:
         # higest_SPR_of_other_players_in_pot use this and my_SPR_before_betting to make better decisions
         # As opp's SPR could be < 1, not just my SPR.
         higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
-        # breakpoint()
+        breakpoint()
         # bot_run40_scenario4 I have good equity and it check folds on turn after I was aggressor on flop
         if (any([hand for hand in (hand_ratings_turn1_summary[level] for level in hand_ratings_turn1_summary)]) or
             any([hand for hand in (hand_ratings_turn2_summary[level] for level in hand_ratings_turn2_summary)])):
