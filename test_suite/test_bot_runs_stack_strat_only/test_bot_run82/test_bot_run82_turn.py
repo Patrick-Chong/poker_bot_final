@@ -92,6 +92,12 @@ class TestScenarios(TestTurnScenarios):
 
         BUT IF I HAD A MONSTER DRAW ON THE TURN WOULD I DO THE SAME BEING DEAD POTENTIALLY
         ON OTHER TURN?
+        If monster draw and SPR was more than 1, I would change it to check call - otherwise BET is fine.
+
+        Actually, it is folding to a BET if SPR's are higher so nothing to do actually.
+
+        So unless I want to add a CALL with monster draw if SPR was higher (which I don't realy)
+        because I am dead on one board.
         """
         my_position = 1
         num_list = [14, 13, 9, 9, 8, 6]
@@ -101,16 +107,16 @@ class TestScenarios(TestTurnScenarios):
         turn1, turn2 = [[8, 'D'], [7, 'S'], [5, 'D'], [4, 'H']], [[10, 'S'], [10, 'C'], [7, 'D'], [2, 'S']]
         pot_size = 29.31
         total_pot_including_bets = 29.31
-        guy_to_right_bet_size = 0
+        guy_to_right_bet_size = 10
         has_it_been_three_bet = False
         player_plaques = {1: 'grey', 2: 'grey', 3: 'grey', 4: 'grey', 5: 'blue', 6: 'grey'}
         fold_tracker = {2: False, 3: True, 4: True, 5: False, 6: True, 1: False}
         no_players_to_act_ahead_of_me = 2
         no_players_in_pot = 3
         my_SPR = 1.0552712384851586
-        my_SPR_before_any_betting = 1.0552712384851586
+        my_SPR_before_any_betting = 10.0552712384851586
         stack_tracker = {1: 30.93, 2: 36.67, 3: 0, 4: 0, 5: 0.0, 6: 0}
-        SPR_of_table_not_including_me = {1: 0, 2: 10.251108836574548, 3: 0.0, 4: 0.0, 5: 0.0, 6: 0.0}
+        SPR_of_table_not_including_me = {1: 10, 2: 10.251108836574548, 3: 0.0, 4: 0.0, 5: 0.0, 6: 0.0}
         am_i_in_position_to_bettor = False
         extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': True,
                              'checked_on_flop': False, 'i_bet_on_turn': True, 'opp_bet_on_turn': False,

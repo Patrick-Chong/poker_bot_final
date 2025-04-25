@@ -117,7 +117,7 @@ class AnalyseTurnDecision:
         # other turn and the opp bet on the flop. I could be dead.
         # THE EXCEPTION is if I hit trips and top card paired
         # Keep in mind, ***** this function is for any houses that is not the nuts and not strong *******
-        # breakpoint()
+        
         # bot_run28 scenario6 turned_trips on both turns, I was aggressor on flop
         # bot_run28 scenario9, same as above
         if AMHOT.turned_trips_turn1 and AMHOT.turned_trips_turn2:
@@ -133,7 +133,7 @@ class AnalyseTurnDecision:
                                                    AMHOF, AMHOT, my_SPR, my_SPR_before_any_betting, no_players_in_pot,
                                                    has_it_been_three_bet, higest_SPR_of_other_players_in_pot,
                                                    am_i_in_position_to_bettor)
-        # breakpoint()
+        
         # bot_run25_scenario5_trips_non_shared
         if (AMHOT.turned_trips_non_shared_tcp_turn1 and (any([hand_ratings_turn2_summary[rated] for rated in hand_ratings_turn2_summary]) or turned_something_weak_turn2 or
                                                                my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5)) or \
@@ -246,7 +246,7 @@ class AnalyseTurnDecision:
                     if not guy_to_right_bet_size:
                         if my_SPR_before_any_betting >= 4 and higest_SPR_of_other_players_in_pot >= 4:
                             return 'BET', False
-        # breakpoint()
+        
         # bot_run13_scenario3_turned_nut_house_overhouse_avail_checked_on_flop
         if AMHOT.turned_nut_house_with_overhouse_avail_turn1 or AMHOT.turned_nut_house_with_overhouse_avail_turn2:
             if extra_information.get('checked_on_flop') or extra_information.get('i_bet_on_flop'):
@@ -381,7 +381,7 @@ class AnalyseTurnDecision:
         Because nut flush and anything strong would have been dealt before this function.
         So if I have second nuts, or if it is 3-handed or less, I will exploit in certain spots.
         """
-        # breakpoint()
+        
         # bot_run47_scenario4 hit second nut flush on both boards, checked on flop, call a bet on turn and river
         # as long as it has NOT been 3-bet
         if AMHOT.turned_second_nut_flush_turn1 and AMHOT.turned_second_nut_flush_turn2:
@@ -391,7 +391,7 @@ class AnalyseTurnDecision:
             if no_players_to_act_ahead_of_me == 0:
                 # TODO: leaves me in an odd position if someone check raises, and it doesn't detect the 3-bet...
                 return 'BET', False
-        # breakpoint()
+        
         # I am IP
         # SEMI-BLUFFING!!!
         if no_players_to_act_ahead_of_me <= 1:
@@ -438,7 +438,7 @@ class AnalyseTurnDecision:
                                 return 'CALL', False
                     else:
                         return 'BET', False
-        # breakpoint()
+        
         # EXPLOIT
         # bot_run42_scenario6
         # I have bare ace on flush completed turn.
@@ -505,7 +505,7 @@ class AnalyseTurnDecision:
                                                    hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
                                                    my_SPR_before_any_betting, no_players_in_pot, SPR_of_table_not_including_me,
                                                    higest_SPR_of_other_players_in_pot, am_i_in_position_to_bettor):
-        # breakpoint()
+        
         # if we are in here, it means I have top_set_nothing_complete on at least one turn
         # if SPR is low, then just get it in regardless of other turn as long as other
         # turn not complete- I don't want to get free-rolled, if it is complete!
@@ -602,7 +602,7 @@ class AnalyseTurnDecision:
                 else:
                     return 'CALL', False
 
-        # breakpoint()
+        
         # This is an EXPLOIT/SEMI-BLUFF
         # bot_run40_scenario1
         if AMHOT.turned_top_set_nothing_completed_turn1 and (AMHOT.turn1_rainbow or AMHOT.turned_some_flush_draw_on_turn1):
@@ -621,7 +621,7 @@ class AnalyseTurnDecision:
         if (AMHOT.turned_top_set_nothing_completed_turn1 and AMHOT.turn1_rainbow and (AMHOT.nothing_completed_turn2 or AMHOT.turned_two_pair_with_top_pair_turn2)) or \
                 (AMHOT.turned_top_set_nothing_completed_turn2 and AMHOT.turn2_rainbow and (AMHOT.nothing_completed_turn1 or AMHOT.turned_two_pair_with_top_pair_turn1)):
                 return 'BET', False
-        # breakpoint()
+        
         if not guy_to_right_bet_size:
             return 'CALL', False
         return 'FOLD', False
@@ -637,7 +637,7 @@ class AnalyseTurnDecision:
         straight_completed_on_flop2 = True if AMHOF.is_straight_completed_on_flop2 else False
         straight_completed_on_turn_not_flop1 = True if hand_ratings_turn1_summary.get('shared_nuts') and not straight_completed_on_flop1 else False
         straight_completed_on_turn_not_flop2 = True if hand_ratings_turn2_summary.get('shared_nuts') and not straight_completed_on_flop2 else False
-        # breakpoint()
+        
         # See bot_run28 scenario5; and in general I had a look at stronger_draws I would get it in on turn
         # If I have stronger_draw on one turn and the nut straight on the other.
         if ((straight_completed_on_turn_not_flop1 or straight_completed_on_flop1) and hand_ratings_turn2_summary.get('stronger_draw')) or\
@@ -662,7 +662,7 @@ class AnalyseTurnDecision:
                      hand_ratings_turn2_summary.get('made_hand_but_pot_dominated')])) or (straight_completed_on_turn_not_flop2 and
                 any([hand_ratings_turn1_summary.get('strong_backup_hand'),
                      hand_ratings_turn1_summary.get('made_hand_but_pot_dominated')])):
-            # breakpoint()
+            
             if no_players_to_act_ahead_of_me <= 1:
                 # i.e. opp bet on flop but checked on the turn
                 if not guy_to_right_bet_size:
@@ -812,7 +812,7 @@ class AnalyseTurnDecision:
                     if guy_to_right_bet_size and not has_it_been_three_bet:
                         return 'CALL', False
 
-        # breakpoint()
+        
         # dec_X10_2024 - scenario2_low_spr_turned_nut_straight_one_board
         # bot_run38_scenario2
         if higest_SPR_of_other_players_in_pot <= 1.5 or my_SPR_before_any_betting <= 1.5:
@@ -841,7 +841,7 @@ class AnalyseTurnDecision:
             (AMHOT.turned_nut_straight_turn2 and AMHOT.open_or_closed_straight_turn2=='C' and AMHOT.not_obvious_straight_completed_on_turn1 and AMHOT.turned_some_set_turn1):
             return 'BET', False
 
-        # breakpoint()
+        
         # SHOULDN't be many cases here, as other board is not complete...
         if not guy_to_right_bet_size:
             return 'CALL', False
@@ -854,7 +854,7 @@ class AnalyseTurnDecision:
                                             my_SPR_before_any_betting, no_players_in_pot,
                                             has_it_been_three_bet, am_i_in_position_to_bettor,
                                             higest_SPR_of_other_players_in_pot):
-        # breakpoint()
+        
         # bot_run47_scenario9 SPR <= 2.5 btw myself or opp ; I was aggressor on flop
         # One turn I have set with some flush draw (non-obv str8 completed), other turn I turned some straight nut flush draw
         if extra_information.get('i_bet_on_flop'):
@@ -890,7 +890,7 @@ class AnalyseTurnDecision:
         Initially plan was to get all money in with these hands, but a lot of them on second thought
         better to play more passively as I am NOT nutted. I am still playing them aggro in position,
         which without this function I would just check fold, and this is NOT how I would play in real life."""
-        # breakpoint()
+        
         # bot_run25_scenario2_on_turn top_set_turn1 (special top set) nothing complete with flush and straight draw other turn
         if (AMHOT.turned_top_set_nothing_completed_turn1 and AMHOT.turned_some_flush_draw_on_turn2 and AMHOT.turned_any_straight_draw_turn2) or \
                 (AMHOT.turned_top_set_nothing_completed_turn2 and AMHOT.turned_some_flush_draw_on_turn1 and AMHOT.turned_any_straight_draw_turn1):
@@ -901,7 +901,7 @@ class AnalyseTurnDecision:
             if extra_information.get('i_bet_on_flop') or extra_information.get('checked_on_flop'):
                 if higest_SPR_of_other_players_in_pot <= 2.5 or my_SPR_before_any_betting <= 2.5:
                     return True, 'BET', True
-        # breakpoint()
+        
         # some set one turn, some set nut flush on completed straight board other turn
         if (AMHOT.turned_some_set_nothing_completed_turn1 and AMHOT.turned_some_set_with_something_completed_turn2 and AMHOT.turned_nut_flush_draw_turn2 and AMHOT.did_straight_complete_on_turn2) or \
             (AMHOT.turned_some_set_nothing_completed_turn2 and AMHOT.turned_some_set_with_something_completed_turn1 and AMHOT.turned_nut_flush_draw_turn1 and AMHOT.did_straight_complete_on_turn1):
@@ -1063,7 +1063,7 @@ class AnalyseTurnDecision:
             if not has_it_been_three_bet and no_players_to_act_ahead_of_me == 0:
                 if my_SPR_before_any_betting >= 3.5 and higest_SPR_of_other_players_in_pot >= 3.5:
                     return True, 'CALL', False
-        # breakpoint()
+        
         # Bot_run41_scenario1; same nut flush draw both turns, set as well on one,and inside straight draw on the other turn.
         if (AMHOT.turned_nut_flush_draw_turn1 and AMHOT.turned_nut_flush_draw_turn2) and (
                 AMHOT.turned_some_set_turn1 or AMHOT.turned_some_set_turn2):
@@ -1078,7 +1078,7 @@ class AnalyseTurnDecision:
             if extra_information.get('i_bet_on_flop') and not guy_to_right_bet_size:
                 return True, 'BET', False
 
-        # breakpoint()
+        
         return False, 'filler', False
 
     def analyse_action_on_turn(self, hand_ratings_turn1_summary, hand_ratings_turn2_summary, extra_information,
@@ -1115,8 +1115,10 @@ class AnalyseTurnDecision:
         # higest_SPR_of_other_players_in_pot use this and my_SPR_before_betting to make better decisions
         # As opp's SPR could be < 1, not just my SPR.
         higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
-        breakpoint()
+
         # bot_run40_scenario4 I have good equity and it check folds on turn after I was aggressor on flop
+        # bot_run82_scenario3 - if we are down to 0.5 SPR either myself or opp is all in, and if we are here
+        # it means I either bet on flop or called a BET, so get it in.
         if (any([hand for hand in (hand_ratings_turn1_summary[level] for level in hand_ratings_turn1_summary)]) or
             any([hand for hand in (hand_ratings_turn2_summary[level] for level in hand_ratings_turn2_summary)])):
             if my_SPR_before_any_betting <= 0.5 or higest_SPR_of_other_players_in_pot <= 0.5:
@@ -1143,14 +1145,13 @@ class AnalyseTurnDecision:
                                             AMHOT.turned_some_set_turn2, AMHOT.turned_any_straight_draw_turn2,
                                             AMHOT.turned_some_wrap_draw_turn2, AMHOT.turned_non_nut_straight_draw_on_straight_completed_turn2,
                                             ])
-        # breakpoint()
         if hand_ratings_turn1_summary.get('absolute_nuts') or hand_ratings_turn2_summary.get('absolute_nuts'):
             return 'BET', True
-        # breakpoint()
+        
         # I have nut straight on both turns
         if hand_ratings_turn1_summary.get('shared_nuts') and hand_ratings_turn2_summary.get('shared_nuts'):
             return 'BET', True
-        # breakpoint()
+        
         # helper, if I hit anything in hand_ratings_board1 or hand_ratings_board2
         hit_anything_hand_ratings_turn1 = True if any([hand for hand in (hand_ratings_turn1_summary[level] for level in hand_ratings_turn1_summary)]) else False
         hit_anything_hand_ratings_turn2 = True if any([hand for hand in (hand_ratings_turn2_summary[level] for level in hand_ratings_turn2_summary)]) else False
@@ -1162,10 +1163,26 @@ class AnalyseTurnDecision:
                                                                                      my_SPR_before_any_betting,
                                                                                      no_players_to_act_ahead_of_me,
                                                                                      higest_SPR_of_other_players_in_pot)
-        # breakpoint()
+        
         if stack_strat_cond_met:
             return action_on_turn, check_raise
-        # breakpoint()
+
+        # bot_run78_scenario1 if it was checked on flop and I had 10+ high flush and it is 3-ways, bet on turn no matter what
+        # and if it is more than 3-ways do this only with second nut flush on flop
+        # fold to any resistance
+        # SEMI bluff:
+        if extra_information.get('checked_on_flop'):
+            if AMHOF.is_flush_completed_on_flop1 and AMHOT.turned_nut_flush_above_ten_turn1:
+                if no_players_in_pot <= 3 and not guy_to_right_bet_size:
+                    return 'BET', False
+                elif no_players_in_pot > 3 and not guy_to_right_bet_size and AMHOT.turned_second_nut_flush_turn1:
+                    return 'BET', False
+            if AMHOF.is_flush_completed_on_flop2 and AMHOT.turned_nut_flush_above_ten_turn2:
+                if no_players_in_pot <= 3 and not guy_to_right_bet_size:
+                    return 'BET', False
+                elif no_players_in_pot > 3 and not guy_to_right_bet_size and AMHOT.turned_second_nut_flush_turn2:
+                    return 'BET', False
+
         # if board pairs, very binary so treat it separately;
         if AMHOT.did_board_pair_on_turn1 or AMHOT.did_board_pair_on_turn2:
             return self.board_paired_on_turn(no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, hand_ratings_turn1_summary, hand_ratings_turn2_summary,
@@ -1202,7 +1219,7 @@ class AnalyseTurnDecision:
             if straight_cond_met:
                 return action_on_turn, check_raise
 
-        # breakpoint()
+        
         # Special cases
         # bot_run28_scenario3 inside straight draw nut flush draw turn1, wrap on rainbow turn2 ob
         if (AMHOT.turned_nut_flush_draw_inside_straight_draw_turn1 and AMHOT.turned_some_wrap_draw_turn2 and AMHOT.turn2_rainbow) or \
@@ -1218,7 +1235,7 @@ class AnalyseTurnDecision:
                 if guy_to_right_bet_size and not has_it_been_three_bet:
                     return 'CALL', False
 
-        # breakpoint()
+        
         ##########################
         # BELOW are all hands where both turns are **NOT** completed, or they would be covered above
         ##########################
@@ -1229,7 +1246,7 @@ class AnalyseTurnDecision:
                     (hand_ratings_turn2_summary.get('strong_backup_hand') and hand_ratings_turn1_summary.get('stronger_draw')) or \
                     (hand_ratings_turn1_summary.get('stronger_draw') and hand_ratings_turn2_summary.get('stronger_draw')) or \
                     (hand_ratings_turn1_summary.get('strong_backup_hand') and hand_ratings_turn2_summary.get('strong_backup_hand')):
-                # breakpoint()
+                
                 if no_players_to_act_ahead_of_me <= 1:
                     if not guy_to_right_bet_size:
                         return 'BET', False
@@ -1279,7 +1296,7 @@ class AnalyseTurnDecision:
                         # Even if 3-bet I would call 2 monster draws.
                         # Could change this later with one card to come, restrict this to certain SPR's
                         return 'CALL', False
-            # breakpoint()
+            
             # SEMI BLUFF
             # bot_run42 scenario3
             if AMHOF.flopped_set_flop1_completing_closed_straight_flop2:

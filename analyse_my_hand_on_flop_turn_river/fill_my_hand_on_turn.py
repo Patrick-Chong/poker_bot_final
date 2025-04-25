@@ -339,6 +339,7 @@ class FillMyHandOnTurn:
         # creating these two for logging, otherwise dictionary cannot have two of same keys- bottom of this page!
         self.turned_straight_flush_on_turn1 = self.straight_flush_on_turn_gen[0]
         self.turned_straight_flush_on_turn2 = self.straight_flush_on_turn_gen[1]
+        # breakpoint()
 
         self.turned_non_shared_nut_house = self.turned_non_shared_nut_house_on_turn()
         self.turned_non_shared_nut_house_turn1 = self.turned_non_shared_nut_house[0]
@@ -434,6 +435,7 @@ class FillMyHandOnTurn:
         # bot_run32_scenario1
         hand_ratings_turn1_draw['stronger_draw']['turned_any_set_flush_draw_higher_straight_on_straight_completed_turn1'] = self.turned_any_set_flush_draw_higher_straight_on_straight_completed_turn1
         hand_ratings_turn1_draw['stronger_draw']['turned_nut_wrap_nut_flush_draw_turn1'] = self.turned_nut_wrap_nut_flush_draw_turn1
+
         # turn2
         hand_ratings_turn2_draw['stronger_draw']['turned_nut_flush_draw_some_set_no_straight_compl_turn2'] = self.turned_nut_flush_draw_some_set_no_straight_compl_turn2
         hand_ratings_turn2_draw['stronger_draw']['turned_top_set_some_flush_draw_turn2'] = self.turned_top_set_some_flush_draw_turn2
@@ -589,10 +591,8 @@ class FillMyHandOnTurn:
         Start with a count of suits, if any suit count >= 3, then look at its nums.
         n.b. THERE CAN ONLY BE ONE OF SUCH SUIT! - IF THERE IS ONE.
         """
-        turn1_suit = [card[1] for card in self.turn1]
-        turn2_suit = [card[1] for card in self.turn2]
-        suit_counter_turn1 = Counter(turn1_suit)  # Counter({'C': 2, 'S': 1, 'H': 1})
-        suit_counter_turn2 = Counter(turn2_suit)
+        suit_counter_turn1 = Counter(self.turn1_suit)  # Counter({'C': 2, 'S': 1, 'H': 1})
+        suit_counter_turn2 = Counter(self.turn2_suit)
         flush_suit_turn1 = None
         flush_suit_turn2 = None
 
@@ -604,20 +604,22 @@ class FillMyHandOnTurn:
                 flush_suit_turn2 = suit
 
         two_card_straight_flush_combis_on_turn = []
-        # turn1_nums will be of length 0, 3 or 4
-        turn1_nums = [card[0] for card in self.turn1 if card[1] == flush_suit_turn1]
-        turn2_nums = [card[0] for card in self.turn2 if card[1] == flush_suit_turn2]
 
         if self.did_flush_completed_on_turn1:
-            if turn1_nums:
-                for i in range(2):  # consider first to third cards on turn then second to fourth card
+            if self.turn1_nums:
+                for i in range(3):  # consider first to third cards on turn then second to fourth card
                     # No need to consider paired cards, because turn1_nums and turn2_nums consist of card of the same suit only
                     if i == 0:
-                        highest_turn_num = turn1_nums[0]
-                        lowest_turn_num = turn1_nums[2]
-                    elif i == 1 and len(turn1_nums) == 4:
-                        highest_turn_num = turn1_nums[1]
-                        lowest_turn_num = turn1_nums[3]
+                        highest_turn_num = self.turn1_nums[0]
+                        lowest_turn_num = self.turn1_nums[2]
+                        # check all suits are the same for the three card combi about to be considered
+                        if not all(suit==self.turn1_suit[0] for suit in self.turn1_suit[:3]):
+                            continue
+                    elif i == 1 and len(self.turn1_nums) == 4:
+                        highest_turn_num = self.turn1_nums[1]
+                        lowest_turn_num = self.turn1_nums[3]
+                        if not all(suit==self.turn1_suit[1] for suit in self.turn1_suit[1:4]):
+                            continue
                     else:
                         break
 
@@ -630,7 +632,7 @@ class FillMyHandOnTurn:
                         if highest_turn_num - lowest_turn_num == 3:
                             gap_card = None
                             for gap in range(lowest_turn_num, highest_turn_num + 1):
-                                if gap not in turn1_nums:
+                                if gap not in self.turn1_nums:
                                     gap_card = gap
                                     break
                             # 10, 8
@@ -642,7 +644,7 @@ class FillMyHandOnTurn:
                         if highest_turn_num - lowest_turn_num == 4:
                             two_straight_num_card = []  # 7 8
                             for gap in range(lowest_turn_num, highest_turn_num):
-                                if gap not in turn1_nums:
+                                if gap not in self.turn1_nums:
                                     two_straight_num_card.append(gap)
                             two_straight_num_card = two_straight_num_card
                             two_card_straight_flush_combis_on_turn.append([[two_straight_num_card[1], flush_suit_turn1], [two_straight_num_card[0], flush_suit_turn1]])
@@ -654,14 +656,19 @@ class FillMyHandOnTurn:
                             two_card_straight_flush_combis_on_turn.append([[lowest_turn_num-1, flush_suit_turn1], [lowest_turn_num-2, flush_suit_turn1]])
 
         if self.did_flush_completed_on_turn2:
-            if turn2_nums:
-                for i in range(2):  # consider first to third cards on turn then second to fourth card
+            if self.turn2_nums:
+                for i in range(3):  # consider first to third cards on turn then second to fourth card
                     if i == 0:
-                        highest_turn_num = turn2_nums[0]
-                        lowest_turn_num = turn2_nums[2]
-                    elif i == 1 and len(turn2_nums) == 4:
-                        highest_turn_num = turn2_nums[1]
-                        lowest_turn_num = turn2_nums[3]
+                        highest_turn_num = self.turn2_nums[0]
+                        lowest_turn_num = self.turn2_nums[2]
+                        # check all suits are the same for the three card combi about to be considered
+                        if not all(suit == self.turn2_nums[0] for suit in self.turn2_nums[:3]):
+                            continue
+                    elif i == 1 and len(self.turn2_nums) == 4:
+                        highest_turn_num = self.turn2_nums[1]
+                        lowest_turn_num = self.turn2_nums[3]
+                        if not all(suit == self.turn2_nums[1] for suit in self.turn2_nums[1:4]):
+                            continue
                     else:
                         break
 
@@ -674,7 +681,7 @@ class FillMyHandOnTurn:
                         if highest_turn_num - lowest_turn_num == 3:
                             gap_card = None
                             for gap in range(lowest_turn_num, highest_turn_num + 1):
-                                if gap not in turn1_nums:
+                                if gap not in self.turn1_nums:
                                     gap_card = gap
                                     break
                             # 10, 8
@@ -686,7 +693,7 @@ class FillMyHandOnTurn:
                         if highest_turn_num - lowest_turn_num == 4:
                             two_straight_num_card = []  # 7 8
                             for gap in range(lowest_turn_num, highest_turn_num):
-                                if gap not in turn1_nums:
+                                if gap not in self.turn1_nums:
                                     two_straight_num_card.append(gap)
                             two_straight_num_card = two_straight_num_card
                             two_card_straight_flush_combis_on_turn.append([[two_straight_num_card[1], flush_suit_turn2], [two_straight_num_card[0], flush_suit_turn2]])
@@ -2355,6 +2362,18 @@ class FillMyHandOnTurn:
         for two_card_combi in self.two_card_straight_flush_on_turn_combis:  # [[8, 'C'], [7, 'C']]
             if all(combi in num_suit_list_combined for combi in two_card_combi):
                 straight_flush_turn1, straight_flush_turn2 = True, True
+
+        # An edge case when there is 14 in turn_nums need to consider it as 1 as well
+        # there is only one combination of straight flush with 1, namely 1 2 3 4 5
+        # combis on turn_nums are 1 2 3, 1 2 4, 1 2 5, 1 3 4, 1 3 5, 1 4 5,
+        clubs = [[14, 'C'], [5, 'C'], [4, 'C'], [3, 'C'], [2, 'C']]
+        hearts = [[14, 'H'], [5, 'H'], [4, 'H'], [3, 'H'], [2, 'H']]
+        diamonds = [[14, 'D'], [5, 'D'], [4, 'D'], [3, 'D'], [2, 'D']]
+        spades = [[14, 'S'], [5, 'S'], [4, 'S'], [3, 'S'], [2, 'S']]
+        suit_combis = [clubs, hearts, diamonds, spades]
+        for suit_combi in suit_combis:
+            if (sum(combi in self.turn1 for combi in suit_combi) == 3 or sum(combi in self.turn2 for combi in suit_combi)==3) and sum(combi in num_suit_list_combined for combi in suit_combi) == 2:
+                straight_flush_turn1, straight_flush_turn2 = True, True
         return straight_flush_turn1, straight_flush_turn2
 
     def turned_non_shared_nut_house_on_turn(self):
@@ -2440,6 +2459,17 @@ class FillMyHandOnTurn:
         num_suit_list = list(map(list,zip(self.num_list, self.suit_list)))
         turned_double_nut_flush_draw_turn1 = True if len(self.list_of_nut_flush_draw_num_suit_on_turn1) == 2 and all(combi in num_suit_list for combi in self.list_of_nut_flush_draw_num_suit_on_turn1) else False
         turned_double_nut_flush_draw_turn2 = True if len(self.list_of_nut_flush_draw_num_suit_on_turn2) == 2 and all(combi in num_suit_list for combi in self.list_of_nut_flush_draw_num_suit_on_turn2) else False
+
+        # Check that I actually have the flush draw
+        if turned_double_nut_flush_draw_turn1:
+            turned_double_nut_flush_draw_turn1 = True if sum(suit in self.suit_list for suit in self.list_of_nut_flush_draw_num_suit_on_turn1[0][1]) >= 2 and sum(suit in self.suit_list for suit in self.list_of_nut_flush_draw_num_suit_on_turn1[1][1]) >= 2 else False
+        if turned_double_nut_flush_draw_turn2:
+            turned_double_nut_flush_draw_turn2 = True if sum(suit in self.suit_list for suit in self.list_of_nut_flush_draw_num_suit_on_turn2[0][1]) >= 2 and sum(suit in self.suit_list for suit in self.list_of_nut_flush_draw_num_suit_on_turn2[1][1]) >= 2 else False
+
+        if self.did_board_pair_on_turn1 or self.did_flush_completed_on_turn1:
+            turned_double_nut_flush_draw_turn1 = False
+        if self.did_board_pair_on_turn2 or self.did_flush_completed_on_turn2:
+            turned_double_nut_flush_draw_turn2 = False
 
         # Nullify if board paired
         turned_double_nut_flush_draw_turn1 = False if self.did_board_pair_on_turn1 else turned_double_nut_flush_draw_turn1
