@@ -49,6 +49,15 @@ class FillMyHandOnRiver:
         self.nut_flush_nums_river2 = self.flush_complete_on_river[4]
         self.nut_flush_suit_river2 = self.flush_complete_on_river[5]
 
+        # Second nut flush helper
+        self.second_nut_flush_nums_river1 = self.flush_complete_on_river[6]
+        self.second_nut_flush_nums_river2 = self.flush_complete_on_river[7]
+
+        # Rivered second nut flush
+        self.rivered_second_nut_flush_river = self.rivered_second_nut_flush_on_river()
+        self.rivered_second_nut_flush_river1 = self.rivered_second_nut_flush_river[0]
+        self.rivered_second_nut_flush_river2 = self.rivered_second_nut_flush_river[1]
+
         # ten high flush at least
         self.rivered_flush_draw_above_ten = self.rivered_flush_draw_above_ten_river()
         self.rivered_flush_draw_above_ten_turn1 = self.rivered_flush_draw_above_ten[0]
@@ -77,6 +86,7 @@ class FillMyHandOnRiver:
 
         # Rivered any houses
         self.did_i_river_quads_or_house_on_river1, self.did_i_river_quads_or_house_on_river2 = self.did_i_river_quads_or_house_on_river()
+
         self.did_i_river_flush_on_river1, self.did_i_river_flush_on_river2 = self.did_i_river_flush_on_river()
 
         self.did_i_river_straight_on_river1, self.did_i_river_straight_on_river2 = self.did_i_river_straight_on_river()
@@ -145,7 +155,7 @@ class FillMyHandOnRiver:
         hand_ratings_river1['non_shared_nuts']['non_shared_house'] = True if self.rivered_nut_house_non_shared_river1 else False
         hand_ratings_river1['non_shared_nuts']['top_set_nothing_completed'] = True if self.did_i_river_top_set_nothing_complete_river1 else False
         hand_ratings_river1['non_shared_nuts']['absolute_overhouse'] = True if self.did_i_river_quads_or_house_on_river1 == 'absolute_overhouse' else False
-        # breakpoint()
+        
         hand_ratings_river2['non_shared_nuts']['nut_flush'] = True if self.did_i_river_flush_on_river2 == 'nut' else False
         hand_ratings_river2['non_shared_nuts']['quads'] = True if self.did_i_river_quads_or_house_on_river2 == 'quads' else False
         hand_ratings_river2['non_shared_nuts']['straight_flush'] = True if self.did_i_river_straight_flush_river2 else False
@@ -172,7 +182,7 @@ class FillMyHandOnRiver:
         hand_ratings_river2['sth_strong_nothing_completed_on_river']['top_two_pair_nothing_complete'] = self.did_i_river_top_two_pair_nothing_complete_river2
         hand_ratings_river2['sth_strong_completed_on_river']['trips'] = True if self.did_i_river_quads_or_house_on_river2 == 'trips' else False
         hand_ratings_river2['sth_strong_completed_on_river']['nut_house_with_overhouse_avail'] = True if self.did_i_river_quads_or_house_on_river2 == 'nut_house_with_overhouse_avail' else False
-        # breakpoint()
+        
         hand_ratings_river2['sth_strong_completed_on_river']['some_house'] = True if self.did_i_river_quads_or_house_on_river2 == 'some_house' else False
         hand_ratings_river2['sth_strong_completed_on_river']['some_flush_made_on_river'] = True if self.did_i_river_flush_on_river2 else False
         hand_ratings_river2['sth_strong_completed_on_river']['non_nut_straight_made_on_river_no_straights_avail_on_turn'] = True if self.did_i_river_straight_on_river2 == 'some_straight' else False
@@ -226,17 +236,19 @@ class FillMyHandOnRiver:
 
         is_flush_completed_river1 = True if any(self.river1_suit.count(suit) >= 3 for suit in self.river1_suit) else False
         is_flush_completed_river2 = True if any(self.river2_suit.count(suit) >= 3 for suit in self.river2_suit) else False
-        # breakpoint()
+        
         nut_flush_nums_river1 = None
         nut_flush_nums_river2 = None
         nut_flush_suit_river1 = None
         nut_flush_suit_river2 = None
+        second_nut_flush_nums_river1 = None
+        second_nut_flush_nums_river2 = None
 
         if is_flush_completed_river1:
             for suit in self.river1_suit:
                 if self.river1_suit.count(suit) >= 3:
                     nut_flush_suit_river1 = suit
-                    break  # only one flush suit ever possible
+                    break  # only one flush possible on the river
             # Look for the nut flush nums - don't forget to check on other river too, as it could be there
             potential_nut_flush_nums_river1 = 14
             while potential_nut_flush_nums_river1 >= 2:
@@ -247,11 +259,21 @@ class FillMyHandOnRiver:
                 else:
                     potential_nut_flush_nums_river1 -= 1
 
+            # Look for second nut flush nums
+            potential_second_nut_flush_nums_river1 = potential_nut_flush_nums_river1 - 1
+            while potential_second_nut_flush_nums_river1 >= 2:
+                if [potential_second_nut_flush_nums_river1, nut_flush_suit_river1] not in self.river1 and \
+                   [potential_second_nut_flush_nums_river1, nut_flush_suit_river1] not in self.river2:
+                    second_nut_flush_nums_river1 = potential_second_nut_flush_nums_river1
+                    break
+                else:
+                    potential_second_nut_flush_nums_river1 -= 1
+
         if is_flush_completed_river2:
             for suit in self.river2_suit:
                 if self.river2_suit.count(suit) >= 3:
                     nut_flush_suit_river2 = suit
-                    break  # only one flush suit ever possible
+                    break  # only one flush possible on the river
             # Look for the nut flush nums - don't forget to check on other river too, as it could be there
             potential_nut_flush_nums_river2 = 14
             while potential_nut_flush_nums_river2 >= 2:
@@ -262,6 +284,16 @@ class FillMyHandOnRiver:
                 else:
                     potential_nut_flush_nums_river2 -= 1
 
+            # Look for second nut flush nums
+            potential_second_nut_flush_nums_river2 = potential_nut_flush_nums_river2 - 1
+            while potential_second_nut_flush_nums_river2 >= 2:
+                if [potential_second_nut_flush_nums_river2, nut_flush_suit_river1] not in self.river1 and \
+                        [potential_second_nut_flush_nums_river2, nut_flush_suit_river1] not in self.river2:
+                    second_nut_flush_nums_river2 = potential_second_nut_flush_nums_river2
+                    break
+                else:
+                    potential_second_nut_flush_nums_river2 -= 1
+
         # Nullify if board paired
         if self.did_board_pair_on_river1:
             is_flush_completed_river1, nut_flush_nums_river1, nut_flush_suit_river1 = False, None, None
@@ -269,7 +301,19 @@ class FillMyHandOnRiver:
             is_flush_completed_river2, nut_flush_nums_river2, nut_flush_suit_river2 = False, None, None
 
         return (is_flush_completed_river1, nut_flush_nums_river1, nut_flush_suit_river1,
-                is_flush_completed_river2, nut_flush_nums_river2, nut_flush_suit_river2)
+                is_flush_completed_river2, nut_flush_nums_river2, nut_flush_suit_river2,
+                second_nut_flush_nums_river1, second_nut_flush_nums_river2)
+
+    def rivered_second_nut_flush_on_river(self):
+        my_hand = list(zip(self.num_list, self.suit_list))
+        rivered_second_nut_flush_on_river1 = True if (self.second_nut_flush_nums_river1,self.nut_flush_suit_river1) in my_hand else False
+        rivered_second_nut_flush_on_river2 = True if (self.second_nut_flush_nums_river2,self.nut_flush_suit_river2) in my_hand else False
+
+        # Check I have the actual flush, i.e. have two of the flush suits
+        rivered_second_nut_flush_on_river1 = rivered_second_nut_flush_on_river1 if self.suit_list.count(self.nut_flush_suit_river1) >= 2 else False
+        rivered_second_nut_flush_on_river2 = rivered_second_nut_flush_on_river2 if self.suit_list.count(self.nut_flush_suit_river2) >= 2 else False
+
+        return rivered_second_nut_flush_on_river1, rivered_second_nut_flush_on_river2
 
     def rivered_flush_draw_above_ten_river(self):
         rivered_flush_draw_above_ten_turn1 = False
@@ -403,12 +447,12 @@ class FillMyHandOnRiver:
         if len(set(self.river2_nums[1:5])) == 4:
             if self.river2_nums[1] - self.river2_nums[4] == 4:
                 # The above two condition guarantees there is ONLY one gap between the four cards!
-                # breakpoint()
+                
                 for num in range(3):
                     if self.river2_nums[num+1] - self.river2_nums[num+2] == 2:
                         gap_river2 = self.river2_nums[num+1] - 1
                         break
-                # breakpoint()
+                
                 # add the combis
                 two_card_completing_straights_river_2.append([self.river2_nums[1], gap_river2])
                 two_card_completing_straights_river_2.append([self.river2_nums[2], gap_river2])
@@ -615,7 +659,7 @@ class FillMyHandOnRiver:
         paired_cards_on_river2 = [num for num in self.river2_nums if self.river2_nums.count(num) >= 2]
         unpaired_cards_on_river1 = [num for num in self.river1_nums if self.river1_nums.count(num) == 1]
         unpaired_cards_on_river2 = [num for num in self.river2_nums if self.river2_nums.count(num) == 1]
-        # breakpoint()
+        
         if paired_cards_on_river1:
             # river 1:
             # check for quads
@@ -647,8 +691,9 @@ class FillMyHandOnRiver:
                                     else:
                                         what_house_did_i_hit_river1 = 'overhouse'
                                     break
-                                else:
-                                    what_house_did_i_hit_river1 = 'some_house'
+                            if not what_house_did_i_hit_river1:
+                                if num in self.num_list and any(numb in self.num_list for numb in paired_cards_on_river2):
+                                    what_house_did_i_hit_river2 = 'some_house'
                         if not what_house_did_i_hit_river1 or what_house_did_i_hit_river1 == 'some_house':
                             if paired_cards_on_river1[0] in self.num_list and unpaired_cards_on_river1[0] in self.num_list:
                                 what_house_did_i_hit_river1 = 'nut_house_with_overhouse_avail'
@@ -657,7 +702,7 @@ class FillMyHandOnRiver:
                             elif self.river1_nums.count(self.river1_nums[1]) >= 2:
                                 if self.river1_nums[0] in self.river2_nums and self.river1_nums[0] in self.num_list and self.river1_nums[1] in self.num_list:
                                     what_house_did_i_hit_river1 = 'nut_house'
-                # breakpoint()
+                
                 # underhouse
                 if not what_house_did_i_hit_river1:
                     for card in unpaired_cards_on_river1:
@@ -670,7 +715,7 @@ class FillMyHandOnRiver:
                 for card in paired_cards_on_river1:
                     if card in self.num_list:
                         what_house_did_i_hit_river1 = 'trips'
-        # breakpoint()
+        
         # river 2
         # check for quads
         if paired_cards_on_river2:
@@ -703,7 +748,8 @@ class FillMyHandOnRiver:
                                     else:
                                         what_house_did_i_hit_river2 = 'overhouse'
                                     break
-                                else:
+                            if not what_house_did_i_hit_river2:
+                                if num in self.num_list and any(numb in self.num_list for numb in paired_cards_on_river2):
                                     what_house_did_i_hit_river2 = 'some_house'
                         if not what_house_did_i_hit_river2 or what_house_did_i_hit_river2 == 'some_house':
                             if paired_cards_on_river2[0] in self.num_list and unpaired_cards_on_river2[0] in self.num_list:
@@ -726,7 +772,7 @@ class FillMyHandOnRiver:
                 for card in paired_cards_on_river2:
                     if card in self.num_list:
                         what_house_did_i_hit_river2 = 'trips'
-        # breakpoint()
+        
         return what_house_did_i_hit_river1, what_house_did_i_hit_river2
     
     def rivered_second_nut_house_with_one_overhouse_avail_river(self):
@@ -781,10 +827,10 @@ class FillMyHandOnRiver:
         did_i_river_any_straight_on_river1 = None
         did_i_river_any_straight_on_river2 = None
         # if 14 is in my hand - add a 1 to self.num_list temporarily and remove at the end of function
-        # breakpoint()
+        
         if self.num_list[0] == 14:
             self.num_list += [1]
-        # breakpoint()
+        
         if self.two_card_combi_completing_straight_on_river1:
             if all(card in self.num_list for card in self.two_card_combi_completing_straight_on_river1[0]):
                 did_i_river_any_straight_on_river1 = 'nut_straight'

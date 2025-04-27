@@ -85,28 +85,58 @@ def calculate_no_players_to_act(fold_tracker, my_position, player_plaques):
     """Simply calcs how many players have NOT folded between myself and the button.
 
     LATER ADDING:
+    - If no one bet, no_players_to_act_ahead_of_me should just be number of players between
+    me and button going clockwise.
+
     - If someone has BET, then there is more to the calculation.
     Need to add all those that have checked between the button and the person who BET!
+    To calculate no_players_to_act_ahead_of_me:
+        Find first player with orange plaque from me going anti-clockwise.
+        Then no_players_to_act_ahead_of_me are the number of players between me and the guy going clockwise!
+        All the players who haven't folded that is.
+
     """
-    # Gather positions between me and button
-    if my_position == 6:
-        return 0
     no_of_players_to_act_ahead_of_me = 0
-    positions_between_me_and_button = [i for i in range(my_position+1, 7)]
-    # Check if those positions have folded
-    for position in positions_between_me_and_button:
-        if not fold_tracker[position]:
-            no_of_players_to_act_ahead_of_me += 1
-
-    # Add all those players who checked between the button and person who BET
-    if any(player_plaques[plyr]=='orange' for plyr in player_plaques if plyr != my_position):
-        for player in player_plaques:
-            if player_plaques[player] == 'blue':
+    # If not one BET
+    if not any(player_plaques[plaque] =='orange' for plaque in player_plaques):
+        if my_position == 6:
+            return 0
+        # Gather positions between me and button
+        positions_between_me_and_button = [i for i in range(my_position+1, 7)]
+        # Check if those positions have folded
+        for position in positions_between_me_and_button:
+            if not fold_tracker[position]:
                 no_of_players_to_act_ahead_of_me += 1
-            elif player_plaques[player] == 'orange':
-                break
+        return no_of_players_to_act_ahead_of_me
 
-    return no_of_players_to_act_ahead_of_me
+    # If someone bet - see function comments on the calculation
+    else:
+        potential_orange = my_position -1
+        if potential_orange == 0:
+            potential_orange = 6
+        while player_plaques[potential_orange] != 'orange':
+            potential_orange -= 1
+            if potential_orange == 0:
+                potential_orange = 6
+        # potential_orange points to the position of player with orange plaque going anti-clockwise form me
+        if my_position < potential_orange:
+            positions_between_me_and_orange = [i for i in range(my_position + 1, potential_orange)]
+            for position in positions_between_me_and_orange:
+                if not fold_tracker[position]:
+                    no_of_players_to_act_ahead_of_me += 1
+            return no_of_players_to_act_ahead_of_me
+        else:
+            # e.g. I am position 6 and orange is position 2
+            pos_tracker_me_to_orange = my_position + 1
+            if pos_tracker_me_to_orange == 7:
+                pos_tracker_me_to_orange = 1
+            while pos_tracker_me_to_orange != potential_orange:
+                no_of_players_to_act_ahead_of_me += 1
+                pos_tracker_me_to_orange += 1
+                if pos_tracker_me_to_orange == 7:
+                    pos_tracker_me_to_orange = 1
+
+            return no_of_players_to_act_ahead_of_me
 
 
 def am_i_in_position_to_bettor_calculator(player_plaques, no_players_in_pot, fold_tracker, my_position=None):
@@ -636,6 +666,12 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
             os.system("echo 'pot size could not be detected, folding hand and moving to next hand'")
             os.system("say 'pot size could not be detected, folding hand and moving to next hand'")
             raise Exception
+    if pot_size > big_blind * 100 * 6:
+        os.system("echo 'pot size detected as a huge number, folding please look'")
+        os.system("say 'pot size detected as a huge number, folding please look'")
+        # THIS IS AN ISSUE!!! BECAUSE SPR OF EVERYONE WILL BE SET TO 0.000001 and I go all in in these
+        # cases with something weak.
+        raise Exception
     total_pot_including_bets = pot_size if not any(chips_detection[plyr_chips] for plyr_chips in chips_detection) else PSABM.total_bet_amount_under_pot(big_blind)
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
@@ -722,6 +758,12 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
         os.system("echo 'pot size could not be detected, folding please look'")
         os.system("say 'pot size could not be detected, folding please look'")
         logger.error(f'#########  WARNING:  pot_size detected as 0 ##########################')
+        raise Exception
+    if pot_size > big_blind * 100 * 6:
+        os.system("echo 'pot size detected as a huge number, folding please look'")
+        os.system("say 'pot size detected as a huge number, folding please look'")
+        # THIS IS AN ISSUE!!! BECAUSE SPR OF EVERYONE WILL BE SET TO 0.000001 and I go all in in these
+        # cases with something weak.
         raise Exception
     total_pot_including_bets = pot_size if not any(chips_detection[plyr_chips] for plyr_chips in chips_detection) else PSABM.total_bet_amount_under_pot(big_blind)
     has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets) else False
@@ -813,6 +855,12 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
         os.system("echo 'pot size could not be detected, folding please look'")
         os.system("say 'pot size could not be detected, folding please look'")
         logger.error(f'#########  WARNING:  pot_size detected as 0 ##########################')
+        raise Exception
+    if pot_size > big_blind * 100 * 6:
+        os.system("echo 'pot size detected as a huge number, folding please look'")
+        os.system("say 'pot size detected as a huge number, folding please look'")
+        # THIS IS AN ISSUE!!! BECAUSE SPR OF EVERYONE WILL BE SET TO 0.000001 and I go all in in these
+        # cases with something weak.
         raise Exception
     total_pot_including_bets = pot_size if not any(chips_detection[plyr_chips] for plyr_chips in chips_detection) else PSABM.total_bet_amount_under_pot(big_blind)
     has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets) else False
