@@ -88,13 +88,25 @@ def get_stack_sizes(my_position, fold_tracker, pot_size):
 		try:
 			stack_tracker[key] = float(hand)
 		except:
-			# Note that WHEN WE RUN THIS SCRIPT IN ISOLATION, I.E. NOT PART OF THE BOT the below will set every stack
-			# that cannot be detected (i.e. an empty seat) it will set it to the value of an existing stack that is in the hand.
-			# But when running real thing - we consider people who have folded and set their stack to 0.
-			print(f'something went wrong converting a stack: {hand} to float, it is positions {key} stack causing the issue')
-			print(f'So I am setting the stack size of position {key} to the same as my own stack size')
-			stack_tracker[key] = float(stack_tracker[my_position])
+			try:
+				# WHEN THIS SCRIPT IS RUN IN ISOLATION, I.E. NOT PART OF THE BOT the below will set every stack
+				# that cannot be detected (i.e. an empty seat) it will set it to the value of an existing stack that is in the hand.
+				# But when running real thing - we consider people who have folded and set their stack to 0.
 
+				# N.B. sometimes for some reason the below breaks with: - ValueError: could not convert string to float: 'KYA}\n'
+				stack_tracker[key] = float(stack_tracker[my_position])
+			except:
+				# TRY detecting my hand one more time
+				# my stack
+				stack1 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack1.png", region=(
+					875, 1383, 77, 30))
+				im = Image.open(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack1.png")
+				new_im = im.resize((100, 45))
+				current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
+				stack_tracker[current_position] = current_stack
+				stack_tracker[key] = float(stack_tracker[my_position])
+				print(f'tried detecting my stack twice, but it does not work, detected as {current_stack}')
+				logger.info(f'tried detecting my stack twice, but it does not work, detected as {current_stack}')
 	return stack_tracker
 
 
