@@ -139,7 +139,8 @@ def calculate_no_players_to_act(fold_tracker, my_position, player_plaques):
             return no_of_players_to_act_ahead_of_me
 
 
-def am_i_in_position_to_bettor_calculator(player_plaques, no_players_in_pot, fold_tracker, my_position=None):
+def am_i_in_position_to_bettor_calculator(player_plaques, no_players_in_pot, fold_tracker, guy_to_right_bet_size,
+                                          my_position=None):
     """
     To calculate this, I need to check between me and the button, going backwards
     if there is an orange, if there is then I am IP to the person betting
@@ -147,10 +148,9 @@ def am_i_in_position_to_bettor_calculator(player_plaques, no_players_in_pot, fol
 
     Actually if there are two oranges, it could be that someone behind me bet, I called,
     then someone ahead of me raised!
-    So let's say that I am in position to bettor if the is ONE orange plauqe, and he is behind me,
-    i.e. is not between me and the button going forwards.
-    (No need to code this, this will always be considered the way I wrote the code- if anyone
-    between me and button going forward has orange plaque -> I am not in position!)
+    But when it comes back to me the above still holds true! it will still be the
+    first guy to me left with orange plaque that I need to be concerned with to determine
+    if I am in position to them.
 
     N.B. TO BE CLEAR, this calculates if I am in position of the bettor on the CURRENT STREET.
     Because it is often useful to know if I am in position of bettor of previous street, but I will
@@ -159,28 +159,23 @@ def am_i_in_position_to_bettor_calculator(player_plaques, no_players_in_pot, fol
     N.B. ALSO, if no one has bet, then return False! - the way I use the variable returned by
     this function is to check if I am in position, then I am betting. So if no one has bet,
     return False. FYI I use it like this:
-
-    am_i_in_position = True if no_players_to_act_ahead_of_me <= 1 or am_i_in_position_to_bettor else False
-
-    EDGE CASE: This was added later, if I am heads up with someone, then if no_players_ahead_of_me == 1,
-    then I am OOP! - so worth adding this edge case for sure.
-
     """
-    if my_position == 6:
-        return True  # I am in position to everyone
-    players_from_me_to_button_going_forward = [pos for pos in range(my_position+1, 7)]
-    for player in players_from_me_to_button_going_forward:
-        if player_plaques[player] == 'orange':
-            return False  # if last person who bet is between me and button going forward, then I am not in position to them.
-    if not any(player_plaques[player] == 'orange' for player in player_plaques):
-        return False  # If no one bet return False
-
-    # EDGE CASE described in the function doc string above
-    if no_players_in_pot == 2:
-        for player in players_from_me_to_button_going_forward:
-            if not fold_tracker[player]:
-                return False
-    return True
+    if guy_to_right_bet_size:
+        potential_orange = my_position -1
+        if potential_orange == 0:
+            potential_orange = 6
+        while player_plaques[potential_orange] != 'orange':
+            potential_orange -= 1
+            if potential_orange == 0:
+                potential_orange = 6
+        # potential_orange points to the position of the first orange
+        # plaque found going anti-clockwise
+        if potential_orange > my_position:
+            return False
+        else:
+            return True
+    else:
+        return False
 
 
 def my_SPR_calculator(stack_tracker, has_it_been_three_bet,
@@ -678,7 +673,7 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
     has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets) else False
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
     guy_to_right_bet_size = pot_size if check_real_bet(player_plaques, pot_size, total_pot_including_bets,chips_detection, stack_tracker, hand_ratings_board1_summary, hand_ratings_board2_summary) or has_it_been_three_bet else 0
-    am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques, no_players_in_pot, fold_tracker, my_position=my_position)
+    am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques, no_players_in_pot, fold_tracker, guy_to_right_bet_size, my_position=my_position)
     my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me = my_SPR_calculator(stack_tracker, has_it_been_three_bet,
                                                                                          pot_size, total_pot_including_bets,
                                                                                          player_plaques, guy_to_right_bet_size, fold_tracker,
@@ -771,7 +766,7 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
     guy_to_right_bet_size = pot_size if check_real_bet(player_plaques, pot_size, total_pot_including_bets,chips_detection, stack_tracker, hand_ratings_turn1_summary, hand_ratings_turn2_summary) or has_it_been_three_bet else 0
     no_players_in_pot = sum(not val for val in fold_tracker.values())
-    am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques, no_players_in_pot, fold_tracker, my_position=my_position)
+    am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques, no_players_in_pot, fold_tracker, guy_to_right_bet_size, my_position=my_position)
     my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me = my_SPR_calculator(stack_tracker, has_it_been_three_bet,
                                                                                          pot_size, total_pot_including_bets,
                                                                                          player_plaques, guy_to_right_bet_size, fold_tracker,
@@ -868,7 +863,7 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
     guy_to_right_bet_size = pot_size if check_real_bet(player_plaques, pot_size, total_pot_including_bets,chips_detection, stack_tracker, hand_ratings_river1_summary, hand_ratings_river2_summary) or has_it_been_three_bet else 0
     no_players_in_pot = sum(not val for val in fold_tracker.values())
-    am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques, no_players_in_pot, fold_tracker, my_position=my_position)
+    am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques, no_players_in_pot, fold_tracker, guy_to_right_bet_size, my_position=my_position)
     my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me = my_SPR_calculator(stack_tracker, has_it_been_three_bet,
                                                                                          pot_size, total_pot_including_bets,
                                                                                          player_plaques, guy_to_right_bet_size, fold_tracker,
