@@ -24,6 +24,10 @@ class AnalyseTurnDecision:
                                    my_SPR, my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet,
                                    higest_SPR_of_other_players_in_pot, am_i_in_position_to_bettor):
 
+        # We are in this function because I have nut house on at least one board
+        if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
+            return 'BET', True
+
         # I have nut house one turn and something rated on other
         if (AMHOT.turned_nut_house_turn1 and any([hand_ratings_board2_summary.get('strong_backup_hand'),
                                                  hand_ratings_board2_summary.get('made_hand_but_pot_dominated'),
@@ -41,34 +45,47 @@ class AnalyseTurnDecision:
         # I have nut house one turn and weak draw on other
         if (AMHOT.turned_nut_house_turn1 and hand_ratings_board2_summary.get('weaker_draw')) or \
                 (AMHOT.turned_nut_house_turn2 and hand_ratings_board1_summary.get('weaker_draw')):
-            # Ideally I don't want to get it in with someone, but I do want to bet once since no one might have it
+            # Ideally I don't want to get it in with someone, but if I was aggressor on flop, worth continuing
+            # as odds are that opp does not have nut house
             if not guy_to_right_bet_size:
                 return 'BET', False
             else:
+                if extra_information.get('i_bet_on_flop'):
+                    return 'BET', False
                 if has_it_been_three_bet:
                     if am_i_in_position_to_bettor:
                         return 'CALL', False
-                    if my_SPR_before_any_betting <= 2.5 or higest_SPR_of_other_players_in_pot <= 2.5:
+                    if my_SPR_before_any_betting <= 3 or higest_SPR_of_other_players_in_pot <= 3:
+                        # Thought behind SPR of 3 is if I bet 1 and it is raised they will raise it to 3-4
                         return 'BET', False  # get it in
-                    return 'FOLD', False
+                    # So I am folding if I have higher SPR? - still doesnt' seem right
 
-        # I have nut house one board and other board is NOT completed (but I don't have anything, or would be covered above)
+        # I have nut house one turn and other turn is NOT completed (but I don't have anything, or would be covered above)
         if (AMHOT.turned_nut_house_turn1 and AMHOT.nothing_completed_turn2) or \
                 (AMHOT.turned_nut_house_turn2 and AMHOT.nothing_completed_turn1):
             # Here be careful, I would fold to three-bet, what are ppl three-betting?? only the nuts + sth sth
             if has_it_been_three_bet:
-                if my_SPR_before_any_betting > 4:  # I have better spots?
+                if my_SPR_before_any_betting > 4:
+                    # I have better spots?
                     return 'FOLD', False
             if not guy_to_right_bet_size:
                 return 'BET', False
             else:
-                return 'CALL', False
+                if not has_it_been_three_bet:
+                    # I think fold to a real 3-bet if I have nothing on other turn
+                    return 'CALL', False
+                else:
+                    if extra_information.get('i_bet_on_flop'):
+                        # if I bet on flop, and I have nut house I think worth going with it
+                        # or if other board completed? as odds are opp is playing other board
+                        # (see directly below this - it is covered there!- where other turn something is completed)
+                        return 'BET', False
 
-        # I have nut house one turn and other turn board is paired or flush completed or straight completed
+        # I have nut house one turn and other turn something is completed
         # If I had something on other turn and its completed, that would have been dealt with above
         if (AMHOT.turned_nut_house_turn1 and (AMHOT.did_flush_completed_on_turn2 or AMHOT.did_board_pair_on_turn2 or AMHOT.did_straight_complete_on_turn2)) or \
                 (AMHOT.turned_nut_house_turn2 and (AMHOT.did_flush_completed_on_turn1 or AMHOT.did_board_pair_on_turn1 or AMHOT.did_straight_complete_on_turn1)):
-            if no_players_to_act_ahead_of_me <= 1:
+            if no_players_to_act_ahead_of_me ==0 or (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3):
                 if not guy_to_right_bet_size:
                     return 'BET', False  # semi-bluff
                 else:
@@ -77,12 +94,18 @@ class AnalyseTurnDecision:
                     return 'CALL', False  # call and see if I still have nuts on river
 
             if extra_information.get('checked_on_flop') or extra_information.get('i_bet_on_flop'):
-                # if checked on flop and I hit nut house on turn and other complete, worth one bet.
                 if not guy_to_right_bet_size:
                     return 'BET', False
-            if has_it_been_three_bet:
-                if my_SPR_before_any_betting <= 2:  # SPR is too shallow to fold.
-                    return 'CALL', False
+                else:
+                    if not has_it_been_three_bet:
+                        return 'CALL', False
+                    else:
+                        if my_SPR_before_any_betting <= 2.5 or higest_SPR_of_other_players_in_pot <= 2.5:
+                            # SPR is too shallow to fold.
+                            return 'CALL', False
+                        if AMHOF.flopped_nut_house_on_flop1 or AMHOF.flopped_nut_house_on_flop2:
+                            # My nut house on the turn is likely good, given action on flop
+                            return 'BET', False
 
         # See bot_run12_scenario1_turned_nut_house_on_turn; other turned paired/completed opp bet on flop and turn
         # I turned a nut house, which wasn't there on the flop
@@ -94,10 +117,6 @@ class AnalyseTurnDecision:
                 # even 3-bet I am calling
                 # TODO: If it has been three-bet and I have nothing on other board, fold?
                 return 'CALL', False
-
-        # We are in this function because I have nut house on at least one board
-        if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
-            return 'BET', True
 
         if not guy_to_right_bet_size:
             return 'CALL', False
@@ -121,8 +140,17 @@ class AnalyseTurnDecision:
         # bot_run28 scenario6 turned_trips on both turns, I was aggressor on flop
         # bot_run28 scenario9, same as above
         if AMHOT.turned_trips_turn1 and AMHOT.turned_trips_turn2:
-            if not guy_to_right_bet_size or higest_SPR_of_other_players_in_pot <= 1.5 or my_SPR_before_any_betting <= 1.5:
+            if higest_SPR_of_other_players_in_pot <= 1.5 or my_SPR_before_any_betting <= 1.5:
                 return 'BET', False
+            if no_players_to_act_ahead_of_me == 0 or (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+            if extra_information.get('checked_on_flop') or extra_information.get('i_bet_on_flop'):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    if not has_it_been_three_bet:
+                        return 'CALL', False
 
         # Treat nut house separately (top card paired***)
         if AMHOT.turned_nut_house_turn1 or AMHOT.turned_nut_house_turn2:
@@ -135,18 +163,20 @@ class AnalyseTurnDecision:
                                                    am_i_in_position_to_bettor)
         
         # bot_run25_scenario5_trips_non_shared
+        # If I have non-shared trips top card paired and something rated or something weak on other board -> BET
+        # Also if SPRs are <= 1.5 then BET
         if (AMHOT.turned_trips_non_shared_tcp_turn1 and (any([hand_ratings_turn2_summary[rated] for rated in hand_ratings_turn2_summary]) or turned_something_weak_turn2 or
                                                                my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5)) or \
-            (AMHOT.turned_trips_non_shared_tcp_turn2 and (
-                    any([hand_ratings_turn1_summary[rated] for rated in hand_ratings_turn1_summary]) or turned_something_weak_turn1 or
-                    my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5)):
+            (AMHOT.turned_trips_non_shared_tcp_turn2 and (any([hand_ratings_turn1_summary[rated] for rated in hand_ratings_turn1_summary]) or turned_something_weak_turn1 or
+                                                               my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5)):
             return 'BET', False
 
+        # GENERAL SITUATION FOR BOARD PAIRED
         # I am IP
-        if no_players_to_act_ahead_of_me <= 1:
+        if no_players_to_act_ahead_of_me == 0 or (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3):
             if extra_information.get('checked_on_flop') or extra_information.get('i_bet_on_flop'):
-                # Checked on the flop or I was aggressor
                 if not guy_to_right_bet_size:
+                    # SEMI-BLUFFING
                     # I am one of last to act checked to me and I have trips
                     if (AMHOT.turned_trips_turn1 or AMHOT.turned_underhouse_turn1 or AMHOT.turned_weak_house_turn1) and \
                             (AMHOT.nothing_completed_turn2 or hit_anything_hand_ratings_turn2):
@@ -165,22 +195,21 @@ class AnalyseTurnDecision:
                             any([hand_ratings_turn2_summary.get('strong_backup_hand'),
                                  hand_ratings_turn2_summary.get('made_hand_but_pot_dominated'),
                                  hand_ratings_turn2_summary.get('shared_nuts')]):
-                        if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:  # SPR too low to fold regardless of action
+                        if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
+                            # SPR too low to fold regardless of action
                             return 'BET', False
-                        if has_it_been_three_bet:
-                            return 'FOLD', False
-                        return 'CALL', False
+                        if extra_information.get('checked_on_flop'):
+                            if not has_it_been_three_bet and am_i_in_position_to_bettor:
+                                # if I am not in position FOLD, there are better spots
+                                return 'CALL', False
                     if (AMHOT.turned_trips_turn2 or AMHOT.turned_underhouse_turn2 or AMHOT.turned_weak_house_turn2) and \
                             any([hand_ratings_turn1_summary.get('strong_backup_hand'),
                                  hand_ratings_turn1_summary.get('made_hand_but_pot_dominated'),
                                  hand_ratings_turn1_summary.get('shared_nuts')]):
                         if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:  # SPR too low to fold regardless of action
                             return 'BET', False
-                        if my_SPR_before_any_betting <= 1:  # SPR too low to fold regardless of action
+                        if not has_it_been_three_bet and am_i_in_position_to_bettor:
                             return 'CALL', False
-                        if has_it_been_three_bet:
-                            return 'FOLD', False
-                        return 'CALL', False
         # I am OOP
         else:
             if extra_information.get('checked_on_flop') or extra_information.get('i_bet_on_flop'):
@@ -205,7 +234,7 @@ class AnalyseTurnDecision:
                                  hand_ratings_turn2_summary.get('shared_nuts')]):
                         if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
                             return 'BET', False
-                        if not has_it_been_three_bet:
+                        if not has_it_been_three_bet and am_i_in_position_to_bettor:
                             return 'CALL', False
                     if (AMHOT.turned_trips_turn2 or AMHOT.turned_underhouse_turn2 or AMHOT.turned_weak_house_turn2) and \
                         any([hand_ratings_turn1_summary.get('strong_backup_hand'),
@@ -213,10 +242,9 @@ class AnalyseTurnDecision:
                              hand_ratings_turn1_summary.get('shared_nuts')]):
                         if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
                             return 'BET', False
-                        if not has_it_been_three_bet:
+                        if not has_it_been_three_bet and am_i_in_position_to_bettor:
                             return 'CALL', False
 
-        # VERY SIMILAR TO CASE ABOVE
         # bot_run12_scenario3_nut_house_over_house_avail_checked_on_flop_noth_complete_ob
         if (AMHOT.turned_nut_house_with_overhouse_avail_turn1 and turned_something_weak_turn2) or \
                 (AMHOT.turned_nut_house_with_overhouse_avail_turn2 and turned_something_weak_turn1):
@@ -225,52 +253,47 @@ class AnalyseTurnDecision:
                     return 'BET', False
                 else:
                     if not has_it_been_three_bet:
+                        # continue both in position and OOP as unlikely someone has overhouse
                         return 'CALL', False
-            if no_players_to_act_ahead_of_me <= 1:
+            if no_players_to_act_ahead_of_me == 0 or (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3):
                 if not guy_to_right_bet_size:
                     return 'BET', False
+                else:
+                    return 'CALL', False
             if guy_to_right_bet_size and not has_it_been_three_bet:
                 # so long as it hasn't been 3-bet my hand too strong to fold.
                 return 'CALL', False
 
-        ######################
-        # semi-bluffs
-        ######################
-        # bot_run13_scenario2_both_boards_paired_nut_house_with_overhouse_avail_and_noth_on_ob (no one bet in scenario, but if someone did we would be here)
-        # I don't have anything on paired board but something on other board, in position and checked to me with decent SPR
-        if (AMHOT.did_board_pair_on_turn1 and any([hand_ratings_turn2_summary[rated] for rated in hand_ratings_turn2_summary])) or \
-                (AMHOT.did_board_pair_on_turn2 and any([hand_ratings_turn1_summary[rated] for rated in hand_ratings_turn1_summary])):
-            if extra_information.get('i_bet_on_flop') or extra_information.get('checked_on_flop'):
-                if no_players_to_act_ahead_of_me <= 1 and ((higest_SPR_of_other_players_in_pot >= 3 and my_SPR_before_any_betting >= 3) or (higest_SPR_of_other_players_in_pot <= 1 and my_SPR_before_any_betting <= 1)):
-                    # I want to be in position in case someone calls, then easier decision on the river.
-                    if not guy_to_right_bet_size:
-                        if my_SPR_before_any_betting >= 4 and higest_SPR_of_other_players_in_pot >= 4:
-                            return 'BET', False
-        
+        # VERY SIMILAR TO ABOVE CASE, BUT I HAVE NOTHING rated ON THE OTHER TURN HERE.
         # bot_run13_scenario3_turned_nut_house_overhouse_avail_checked_on_flop
         if AMHOT.turned_nut_house_with_overhouse_avail_turn1 or AMHOT.turned_nut_house_with_overhouse_avail_turn2:
             if extra_information.get('checked_on_flop') or extra_information.get('i_bet_on_flop'):
                 if not guy_to_right_bet_size:
                     return 'BET', False
                 else:
-                    # Careful here, bluff catcher
+                    # Careful here, bluff catcher; I would call both IP or OOP since unlikely someone has overhouse,
+                    # since no bet on flop, or I was aggressor on flop
                     if not has_it_been_three_bet:
                         return 'CALL', False
+
+        # Turned any weak house
         if AMHOT.turned_weak_house_turn1 or AMHOT.turned_weak_house_turn2:
-            if no_players_to_act_ahead_of_me <= 1:
-                if not guy_to_right_bet_size:
-                    return 'BET', False
-                else:
-                    if not has_it_been_three_bet and am_i_in_position_to_bettor:
-                        # Careful, bluff catcher
-                        return 'CALL', False
+            if extra_information.get('checked_on_flop') or extra_information.get('i_bet_on_flop'):
+                if no_players_to_act_ahead_of_me == 0 or (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3):
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+                    else:
+                        if not has_it_been_three_bet and am_i_in_position_to_bettor:
+                            # Careful, bluff catcher ; fold to bet if I am OOP, there are better spots
+                            # unlikely someone is betting with nothing, so my house is unlikely good
+                            return 'CALL', False
 
         # bot_run12_scenario2 similar to scenario below, but instead of nut house I hit second nut house
-        # With something weak other hand (two pair with nut flush draw on straight completed board)
+        # with something weak on other turn (two pair with nut flush draw on straight completed board)
         if extra_information.get('checked_on_flop'):
             # turn1
             if AMHOF.flopped_trips_tcp_flop1 and AMHOT.turned_second_nut_house_turn1:
-                if no_players_to_act_ahead_of_me <= 1:
+                if no_players_to_act_ahead_of_me == 0 or (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3):
                     if not guy_to_right_bet_size:
                         return 'BET', False
                     else:
@@ -366,6 +389,26 @@ class AnalyseTurnDecision:
                     (AMHOF.is_flush_completed_on_flop2 and not AMHOF.is_board_paired_on_flop1 and AMHOT.turned_second_nut_house_turn1):
                 if not guy_to_right_bet_size:
                     return 'BET', False
+
+        ######################
+        # semi-bluffs
+        ######################
+        # bot_run13_scenario2_both_boards_paired_nut_house_with_overhouse_avail_and_noth_on_ob (no one bet in scenario, but if someone did we would be here)
+        # I don't have anything on paired board but something on other board, in position and checked to me with decent SPR
+        if (AMHOT.did_board_pair_on_turn1 and any(
+                [hand_ratings_turn2_summary[rated] for rated in hand_ratings_turn2_summary if
+                 rated != 'weaker_draw'])) or \
+                (AMHOT.did_board_pair_on_turn2 and any(
+                    [hand_ratings_turn1_summary[rated] for rated in hand_ratings_turn1_summary if
+                     rated != 'weaker_draw'])):
+            if extra_information.get('i_bet_on_flop') or extra_information.get('checked_on_flop'):
+                if no_players_to_act_ahead_of_me == 0 or (
+                        no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3):
+                    if (higest_SPR_of_other_players_in_pot >= 4 and my_SPR_before_any_betting >= 4) or (
+                            higest_SPR_of_other_players_in_pot <= 1 and my_SPR_before_any_betting <= 1):
+                        # I want to be in position in case someone calls, then easier decision on the river.
+                        if not guy_to_right_bet_size:
+                            return 'BET', False
 
         # Check folding, my hand is not strong enough
         if not guy_to_right_bet_size:
