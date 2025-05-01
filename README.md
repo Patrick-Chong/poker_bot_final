@@ -1,4 +1,4 @@
-# POT_LIMIT_OMAHA6_BOT
+# POT_LIMIT_OMAHA_6_CARDS_ROBOT
 
 This poker robot is built to run against the Pokerbros application. 
 
