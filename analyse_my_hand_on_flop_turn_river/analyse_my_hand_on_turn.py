@@ -745,6 +745,10 @@ class AnalyseTurnDecision:
         straight_completed_on_flop2 = True if AMHOF.is_straight_completed_on_flop2 else False
         straight_completed_on_turn_not_flop1 = True if hand_ratings_turn1_summary.get('shared_nuts') and not straight_completed_on_flop1 else False
         straight_completed_on_turn_not_flop2 = True if hand_ratings_turn2_summary.get('shared_nuts') and not straight_completed_on_flop2 else False
+
+        if my_SPR_before_any_betting <= 1 and higest_SPR_of_other_players_in_pot <= 1:
+            if straight_completed_on_turn_not_flop1 or straight_completed_on_turn_not_flop2:
+                return 'BET', False
         
         # See bot_run28 scenario5; nut straight one turn and strong draw on other
         # If I have stronger_draw on one turn and the nut straight on the other.
@@ -803,99 +807,81 @@ class AnalyseTurnDecision:
             (AMHOT.turned_nut_straight_turn2 and AMHOT.turned_nut_wrap_draw_turn1 and AMHOT.turn1_rainbow and not AMHOF.is_straight_completed_on_flop2):
             return 'BET', True
 
-        # LEFT OFF HERE
         # same as above nut straight MADE ON TURN, but with weaker draw
         if (straight_completed_on_turn_not_flop1 and hand_ratings_turn2_summary.get('weaker_draw')) or \
                 (straight_completed_on_turn_not_flop2 and hand_ratings_turn1_summary.get('weaker_draw')):
-            if higest_SPR_of_other_players_in_pot <= 1 or my_SPR_before_any_betting <= 1:
-                return 'BET', False
             if no_players_to_act_ahead_of_me == 0 or (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3):
                 # position is crucial, esp when my hand is more vulnerable.
                 if not guy_to_right_bet_size:
                     return 'BET', True
                 else:
-                    return 'CALL', False
-            else:
-                # You make more check calling on the river? OR maybe bet here, not sure!
-                # I think check since OPP was aggro on flop.
-                # I am OOP, don't bloat pot, unless it is getting it in
-                if not guy_to_right_bet_size:
-                    return 'BET', False
-                else:
                     if not has_it_been_three_bet:
                         return 'CALL', False
+            else:
+                # I am OOP here so dangerous
+                # Check and take free river, unless I was aggressor on flop?
+                if extra_information.get('i_bet_on_flop'):
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+                if guy_to_right_bet_size and am_i_in_position_to_bettor and not has_it_been_three_bet:
+                    return 'CALL', False
+                # TODO: One more to MAYBE add, I am oop someone in position to me bets and it was checked on flop, or opp bet on flop?
 
         # Unlike above, nut straight here MADE ON FLOP, and SAME NUT STRAIGHT ON TURN
         if hand_ratings_turn1_summary.get('shared_nuts') and straight_completed_on_flop1:
-            if (hand_ratings_turn2_summary.get('made_hand_but_pot_dominated') or
-                    hand_ratings_turn2_summary.get('strong_backup_hand')):
-                # Hand is very strong -> check raise in all cases?
-                # ONE CAVEAT TO DO:
+            if hand_ratings_turn2_summary.get('strong_backup_hand'):
+                # TODO: ONE CAVEAT:
                 # if river SPR is awkward after check raising turn, and you nut straight is vulnerable
                 # then may be worth playing more passively! - leave it like this for now and see what happens.
                 return 'BET', True
 
             if hand_ratings_turn2_summary.get('weaker_draw'):
                 # One hand I have 'nothing' basically; weaker draw so I think play this passively, especially OOP.
-                if no_players_to_act_ahead_of_me <= 1:
+                if no_players_to_act_ahead_of_me == 0 or (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3):
                     if not guy_to_right_bet_size:
                         return 'BET', False
-                else:
+                # if I am OOP take free card, my hand isn't super super strong
+                # unless it was checked on flop?
+                if extra_information.get('checked_on_flop'):
                     if not guy_to_right_bet_size:
-                        # TO DO: add here that if SPR is awkward after opp calls, or my straight is vulnerable,
-                        # then better to check here. But for now I will bet to see where others are.
                         return 'BET', False
 
-        # Same as few lines above but turns switched around
+        # Same as second half of the above but turns switched around
         if hand_ratings_turn2_summary.get('shared_nuts') and straight_completed_on_flop2:
-            if (hand_ratings_turn1_summary.get('made_hand_but_pot_dominated') or
-                    hand_ratings_turn1_summary.get('strong_backup_hand')):
-                # Hand is very strong -> check raise in all cases?
-                # ONE CAVEAT TO DO:
+            if hand_ratings_turn1_summary.get('strong_backup_hand'):
+                # TODO: ONE CAVEAT:
                 # if river SPR is awkward after check raising turn, and you nut straight is vulnerable
                 # then may be worth playing more passively! - leave it like this for now and see what happens.
                 return 'BET', True
 
             if hand_ratings_turn1_summary.get('weaker_draw'):
                 # One hand I have 'nothing' basically; weaker draw so I think play this passively, especially OOP.
-                if no_players_to_act_ahead_of_me <= 1:
+                if no_players_to_act_ahead_of_me == 0 or (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3):
                     if not guy_to_right_bet_size:
                         return 'BET', False
-                else:
-                    if not guy_to_right_bet_size:
-                        # TO DO: add here that if SPR is awkward after opp calls, or my straight is vulnerable,
-                        # then better to check here. But for now I will bet to see where others are.
-                        return 'BET', False
-
-        # SEMI-bluff where I have nut straight on one board that was made on the TURN, but nothing on other;
-        # if 3-handed in any position I would call a bet fold to three bet. And bet if last to act in position.
-        # in full ring play if last to act and checked to me I would bet and fold to three-bet.
-        if (hand_ratings_turn1_summary.get('shared_nuts') and not straight_completed_on_flop1) or \
-                (hand_ratings_turn2_summary.get('shared_nuts') and not straight_completed_on_flop2):
-            if no_players_to_act_ahead_of_me <= 1 and ((higest_SPR_of_other_players_in_pot >= 3 and my_SPR_before_any_betting >= 3) or (higest_SPR_of_other_players_in_pot <= 1 and my_SPR_before_any_betting <= 1)):
-                if not guy_to_right_bet_size:
-                    return 'BET', False
-                if guy_to_right_bet_size and not has_it_been_three_bet:  # bluff catcher, could fold to make it easier, esp since I have nothing on other turn
-                    return 'CALL', False
-
-        # I WAS AGGRESSOR ON FLOP OR NO AGGRESSOR
-        if extra_information.get('i_bet_on_flop') or extra_information.get('checked_on_flop'):
-            # See test_bot_run2_turn.py / test_bot_run_scenario1: nut straight one board and other board flush completed on flop and I have some flush
-            # bot_run28_scenario4 turned nut straight one turn and weak nut straight small pair other board nothing complete IP
-            if (hand_ratings_turn1_summary.get('shared_nuts') and (AMHOF.flopped_any_flush_flop2 or AMHOT.nothing_completed_turn2)) or \
-                    (hand_ratings_turn2_summary.get('shared_nuts') and (AMHOF.flopped_any_flush_flop1 or AMHOT.nothing_completed_turn1)):
-                if no_players_to_act_ahead_of_me <= 1:
+                # if I am OOP take free card, my hand isn't super super strong
+                # unless it was checked on flop?
+                if extra_information.get('checked_on_flop'):
                     if not guy_to_right_bet_size:
                         return 'BET', False
-                    else:
-                        # Reconsider below has_it_been_three_bet after other scenarios hit
-                        # if has_it_been_three_bet:
-                        #     return 'FOLD', False  # not sure about this one but you are highly likely getting rolled, so fold
+        # SEMI-BLUFF
+        # I have nut straight on one turn that was made on the TURN, and nothing on other turn;
+        if straight_completed_on_turn_not_flop1 or straight_completed_on_turn_not_flop2:
+            # I AM IP
+            if no_players_to_act_ahead_of_me == 0 or (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3):
+                if (higest_SPR_of_other_players_in_pot >= 3 and my_SPR_before_any_betting >= 3) or (higest_SPR_of_other_players_in_pot <= 1 and my_SPR_before_any_betting <= 1):
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+                    if guy_to_right_bet_size and not has_it_been_three_bet:  # bluff catcher, could fold to make it easier, esp since I have nothing on other turn
                         return 'CALL', False
-                if not guy_to_right_bet_size:
-                    return 'BET', False
-                else:
-                    if not has_it_been_three_bet:
+                if extra_information.get('checked_on_flop'):
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+            else:
+                # I AM OOP
+                if guy_to_right_bet_size and not has_it_been_three_bet:
+                    # bluff catching
+                    if am_i_in_position_to_bettor:
                         return 'CALL', False
 
         # bot_run63_scenario1 I have nut straight on flop and turn was checked on flop
@@ -919,7 +905,7 @@ class AnalyseTurnDecision:
                     if guy_to_right_bet_size and not has_it_been_three_bet:
                         return 'CALL', False
 
-        
+        # LEFT OFF HERE
         # dec_X10_2024 - scenario2_low_spr_turned_nut_straight_one_board
         # bot_run38_scenario2
         if higest_SPR_of_other_players_in_pot <= 1.5 or my_SPR_before_any_betting <= 1.5:
