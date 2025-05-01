@@ -397,7 +397,8 @@ class AnalyseTurnDecision:
         ######################
         # semi-bluffs
         ######################
-        # bot_run13_scenario2_both_boards_paired_nut_house_with_overhouse_avail_and_noth_on_ob (no one bet in scenario, but if someone did we would be here)
+        # bot_run13_scenario2_both_boards_paired_nut_house_with_overhouse_avail_and_noth_on_ob
+        # (no one bet in scenario, but if someone did we would be here)
         # I don't have anything on paired board but something on other board, in position and checked to me with decent SPR
         if (AMHOT.did_board_pair_on_turn1 and any(
                 [hand_ratings_turn2_summary[rated] for rated in hand_ratings_turn2_summary if
@@ -494,9 +495,10 @@ class AnalyseTurnDecision:
         # bot_run47_scenario8 I bet on flop and hit some flush above 10 one turn and other hit nut straight on closed board
         # BET from any position, although I am losing to nut flush, I am beating any non-flushes,
         # and 3/4ing someone with same straight on other board without the nut flush
-        if extra_information.get('i_bet_on_flop'):
-            if (AMHOT.turned_nut_flush_above_ten_turn1 and AMHOF.is_straight_completed_on_flop1 and AMHOT.turned_nut_straight_turn2 and AMHOT.open_or_closed_straight_turn2=='C') or \
-                    (AMHOT.turned_nut_flush_above_ten_turn2 and AMHOF.is_straight_completed_on_flop2 and AMHOT.turned_nut_straight_turn1 and AMHOT.open_or_closed_straight_turn1 == 'C'):
+        # THE THOUGHT behind getting it in is that opp with nut straight may likely get it in. My hand is generally quite strong.
+        if extra_information.get('i_bet_on_flop') or extra_information.get('checked_on_flop'):
+            if (AMHOT.turned_nut_flush_above_ten_turn1 and AMHOT.turned_nut_straight_turn2 and AMHOT.open_or_closed_straight_turn2=='C') or \
+                    (AMHOT.turned_nut_flush_above_ten_turn2 and AMHOT.turned_nut_straight_turn1 and AMHOT.open_or_closed_straight_turn1 == 'C'):
                 if not guy_to_right_bet_size:
                     return 'BET', False
                 else:
@@ -506,30 +508,33 @@ class AnalyseTurnDecision:
                         # not quite sure, call for now but see what happens in future
                         return 'CALL', False
 
-        # bot_run47 scenario10 I was aggressor on flop, flush completed (which I don't have)
+        # SEMI-BLUFFING
+        # bot_run60_scenario1 I am in position flush completed on turn, checked to me and I have greater than 10 high flush on one turn,
+        # Other turn in game straight completed; but I think I would just BET as semi-bluff here, and fold to any resistance.
+        # being in position if any callers I can check down on river and realise my equity
+        if extra_information.get('checked_on_flop'):
+            if no_players_to_act_ahead_of_me == 0 or (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3):
+                # important only bet if pot is not too big and bet is enough for opp to fold
+                if higest_SPR_of_other_players_in_pot >= 3 and my_SPR_before_any_betting >= 3:
+                    if (not AMHOF.is_flush_completed_on_flop1 and AMHOT.turned_nut_flush_above_ten_turn1) or \
+                        (not AMHOF.is_flush_completed_on_flop2 and AMHOT.turned_nut_flush_above_ten_turn2):
+                        if not guy_to_right_bet_size:
+                            return 'BET', False
+
+        # SEMI-bluffing
+        # bot_run47 scenario10 I was aggressor on flop, flush completed (which I don't have) one turn
         # on other turn I have either two flush draws or one nut flush draw
-        # and say I am IP (this is crucial)
-        # This is a semi-bluff and we are folding to any resistance.
-        if extra_information.get('i_bet_on_flop') and ((higest_SPR_of_other_players_in_pot >= 3 and my_SPR_before_any_betting >= 3) or (higest_SPR_of_other_players_in_pot <= 1 and my_SPR_before_any_betting <= 1)):
+        # and I am IP (this is crucial)
+        if extra_information.get('i_bet_on_flop') and (higest_SPR_of_other_players_in_pot >= 3 and my_SPR_before_any_betting >= 3):
             if (AMHOT.did_flush_completed_on_turn1 and (AMHOT.turned_nut_flush_draw_turn2 or AMHOT.turned_double_flush_draw_turn2)) or \
-                    (AMHOT.did_flush_completed_on_turn2 and (AMHOT.turned_nut_flush_draw_turn1 or AMHOT.turned_double_flush_draw_turn1)):
+                (AMHOT.did_flush_completed_on_turn2 and (AMHOT.turned_nut_flush_draw_turn1 or AMHOT.turned_double_flush_draw_turn1)):
                 if no_players_to_act_ahead_of_me == 0:
                     if not guy_to_right_bet_size:
                         return 'BET', False
 
-        # bot_run60_scenario1 I am in position flush completed on turn, checked to me and I have greater than 10 high flush
-        # Other board, in game straight completed; but I think I would just BET as semi-bluff here, and fold to any resistance.
-        # being in position if any callers I can check down on river and realise my equity
-        if no_players_to_act_ahead_of_me <= 1 and ((higest_SPR_of_other_players_in_pot >= 3 and my_SPR_before_any_betting >= 3) or (higest_SPR_of_other_players_in_pot <= 1 and my_SPR_before_any_betting <= 1)):
-            if (not AMHOF.is_flush_completed_on_flop1 and AMHOT.turned_nut_flush_above_ten_turn1) or \
-                (not AMHOF.is_flush_completed_on_flop2 and AMHOT.turned_nut_flush_above_ten_turn2):
-                if not guy_to_right_bet_size:
-                    return 'BET', False
-
         # I am IP
         # SEMI-BLUFFING!!! Flush completed which I don't have but have something on the other turn
-        if no_players_to_act_ahead_of_me == 0 or (
-                no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3):
+        if no_players_to_act_ahead_of_me == 0 or (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3):
             if extra_information.get('checked_on_flop') or extra_information.get('i_bet_on_flop'):
                 if not guy_to_right_bet_size:
                     if AMHOT.did_flush_completed_on_turn1:
@@ -545,13 +550,12 @@ class AnalyseTurnDecision:
                             if my_SPR_before_any_betting >= 3:
                                 return 'BET', False
 
-        # EXPLOIT
-        # bot_run42_scenario6
-        # I have bare ace on flush completed turn.
+        # EXPLOIT bot_run42_scenario6
+        # I have bare ace on flush completed one turn.
         # On other turn, it is either not completed, or straight completed and I have set on it
         # It was checked all the way on flop, and checked to me on turn
         # SPR of everyone is >= 2.5 -> BET
-        # Where is WENT WRONG: bot_run83_scenario3
+        # Where is WENT WRONG: bot_run83_scenario3, and this fixes that
         my_hand = list(map(list, zip(self.num_list, self.suit_list)))
         if extra_information.get('checked_on_flop'):
             if AMHOT.did_flush_completed_on_turn1 and [AMHOT.nut_flush_nums_turn1,
@@ -575,6 +579,16 @@ class AnalyseTurnDecision:
                         if no_players_to_act_ahead_of_me <= 1:
                             return 'BET', False
 
+        # Blanket SEMI-BLUFF
+        # TODO: potentially to add more if missing, not sure it is thinking back in terms of flush bluffing
+        # if I was aggressor on flop with draws (I will always be in position),
+        # and it was checked to meon turn with flush completing -> BET if SPR is high enough
+        # IN PARTICULAR HEADS UP?
+        # I am in position heads up, BET on flop, it is checked ot me on the turn, and flush is completed on one flop at least
+        if extra_information.get('i_bet_on_flop') and no_players_in_pot == 2 and no_players_to_act_ahead_of_me == 0:
+            if AMHOT.did_flush_completed_on_turn1 or AMHOT.did_flush_completed_on_turn2:
+                if not guy_to_right_bet_size and my_SPR_before_any_betting >= 3 and higest_SPR_of_other_players_in_pot >= 3:
+                    return 'BET', False
 
         # check/folding
         if not guy_to_right_bet_size:
