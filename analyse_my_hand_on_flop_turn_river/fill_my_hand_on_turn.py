@@ -2403,24 +2403,6 @@ class FillMyHandOnTurn:
         # Board pair is nullified in set functions
         return (turned_top_set_with_something_completed_turn1, turned_some_set_with_something_completed_turn1,
                 turned_top_set_with_something_completed_turn2, turned_some_set_with_something_completed_turn2)
-
-    def turned_straight_draw(self):
-        turned_nut_straight_draw_turn1 = False
-        turned_nut_straight_draw_turn2 = False
-        turned_some_straight_draw_turn1 = False
-        turned_some_straight_draw_turn2 = False
-        if self.two_card_straight_draw_combis_on_turn1:
-            if all(card in self.num_list for card in self.two_card_straight_draw_combis_on_turn1[0]):
-                turned_nut_straight_draw_turn1 = True
-            if any(all(card in self.num_list for card in wrap) for wrap in self.two_card_straight_draw_combis_on_turn1):
-                turned_some_straight_draw_turn1 = True
-        if self.two_card_straight_draw_combis_on_turn2:
-            if all(card in self.num_list for card in self.two_card_straight_draw_combis_on_turn2[0]):
-                turned_nut_straight_draw_turn2 = True
-            if any(all(card in self.num_list for card in wrap) for wrap in self.two_card_straight_draw_combis_on_turn2):
-                turned_some_straight_draw_turn2 = True
-        return (turned_nut_straight_draw_turn1, turned_some_straight_draw_turn1,
-                turned_nut_straight_draw_turn2, turned_some_straight_draw_turn2)
     
     def turned_nut_flush_draw_inside_straight_draw(self):
         turned_nut_flush_draw_inside_straight_draw_turn1 = True if self.turned_nut_flush_draw_turn1 and self.turned_inside_straight_draw_turn1 else False
