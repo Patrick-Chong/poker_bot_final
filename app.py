@@ -400,6 +400,7 @@ def check_real_bet(player_plaques, pot_size, total_pot_including_bets, chips_det
     if any(player_plaques[pos]=='orange' for pos in player_plaques if not chips_detection[pos]):
         os.system("echo 'Orange plaque detected but no one bet!'")
         os.system("say 'Orange plaque detected but no one bet!'")
+        logger.info('Orange plaque detected but no one bet!')
 
     if not any(chips_detection[plyr_chips] for plyr_chips in chips_detection):
         return False

@@ -484,7 +484,7 @@ class AnalyseFlopDecision:
                                                   AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                                   my_SPR, my_SPR_before_any_betting, has_it_been_three_bet,
                                                   higest_SPR_of_other_players_in_pot, no_players_in_pot):
-        
+        # breakpoint()
         # I have top set nothing complete on both flops
         if AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flopped_top_set_no_made_flush_straight_flop2:
             return 'BET', True
@@ -595,10 +595,10 @@ class AnalyseFlopDecision:
                 if not has_it_been_three_bet:
                     return 'CALL', False
 
-        # bot_run43_scenario1 top set one-toned flop, other flop dry and I have top pair or overpair
+        # bot_run43_scenario1 top set one-toned flop, other flop dry, nothing completed and I have top pair or overpair
         # should BET out even OOP.
-        if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flop1_one_toned and AMHOF.dry_flop2 and ((AMHOF.flop2_nums[0] in self.num_list) or AMHOF.overpair_on_flop2)) or \
-                (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.flop2_one_toned and AMHOF.dry_flop1 and ((AMHOF.flop1_nums[0] in self.num_list) or AMHOF.overpair_on_flop1)):
+        if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flop1_one_toned and AMHOF.nothing_completed_flop2 and AMHOF.dry_flop2 and ((AMHOF.flop2_nums[0] in self.num_list) or AMHOF.overpair_on_flop2)) or \
+                (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.flop2_one_toned and AMHOF.nothing_completed_flop1 and AMHOF.dry_flop1 and ((AMHOF.flop1_nums[0] in self.num_list) or AMHOF.overpair_on_flop1)):
             if not guy_to_right_bet_size:
                 return 'BET', False
             else:

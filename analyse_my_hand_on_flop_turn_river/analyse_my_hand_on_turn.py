@@ -590,7 +590,7 @@ class AnalyseTurnDecision:
             if AMHOT.did_flush_completed_on_turn1 or AMHOT.did_flush_completed_on_turn2:
                 if not guy_to_right_bet_size and my_SPR_before_any_betting >= 3 and higest_SPR_of_other_players_in_pot >= 3:
                     return 'BET', False
-
+        breakpoint()
         # check/folding
         if not guy_to_right_bet_size:
             return 'CALL', False
@@ -931,7 +931,7 @@ class AnalyseTurnDecision:
             if no_players_to_act_ahead_of_me == 0 or (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3):
                 if not guy_to_right_bet_size:
                     return 'BET', False
-        
+
         # SHOULDN't be many cases here, as other board is not complete...
         if not guy_to_right_bet_size:
             return 'CALL', False
@@ -1272,7 +1272,6 @@ class AnalyseTurnDecision:
                         'stronger_draw', 'current_nuts', 'shared_nuts', 'strong_backup_hand', 'made_hand_but_pot_dominated'])):
                         return 'BET', False
 
-        # breakpoint()
         # TO DO: add here if my_SPR <= 1 or even 2 on the turn and straight made on one of the turns then just get it in??
         # Regardless of other turn.
         # Think of the scenarios on my rated hands; I would do it with quite a lot of them!
@@ -1306,7 +1305,6 @@ class AnalyseTurnDecision:
                                                                                      no_players_to_act_ahead_of_me,
                                                                                      higest_SPR_of_other_players_in_pot,
                                                                                      no_players_in_pot)
-        
         if stack_strat_cond_met:
             return action_on_turn, check_raise
 

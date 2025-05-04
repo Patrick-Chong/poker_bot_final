@@ -1,6 +1,8 @@
 
 import os
 import logging
+from curses.ascii import isdigit
+
 logging.getLogger('PIL').setLevel(logging.ERROR)
 import sys
 from PIL import Image
@@ -89,6 +91,10 @@ class PotSizeAndActionBehindMe:
 		Max buy in is 20.
 
 		if pot_size >= 6 X big_blinds X100 (120 in this case) -> divide pot_size by 100.
+
+		N.B. ADDING LATER NEW APPROACH
+		- The above check is redundant with new approach; new approach will detect total_pot_size_incl_bets
+		correctly.
 		"""
 		total_bet_amount_under_pot_ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pot_size.png", region=(
 			878, 653, 64, 24))
@@ -99,19 +105,36 @@ class PotSizeAndActionBehindMe:
 		total_bet_amount_under_pot = pytesseract.image_to_string(new_im, config='--psm 6')
 
 		# misdetected '7.00' with '7A00\n' before
+
+		# LATEST/LATER: new approach
+		# See bot_run97 flop scenario2;
+		# The digits seem to ALWAYS be detected correctly, so do:
+		"""
+		If three digits detected, simply add a decimal point after the first one. 
+        If four digits detected, add a decimal after first two. 
+        If five digits, add decimal after third one! 
+        
+        This approach works for smaller numbers too, like 0.23 ; 023 then add . between 0 and 2;
+        The reason this works is that if number is < 1, then it will lead with a 0, making it at least 2
+        digits.
+		"""
 		try:
-			total_bet_amount_under_pot =float(total_bet_amount_under_pot)
-			if total_bet_amount_under_pot >= big_blind * 100 * 6:
-				logger.info(f'dividing total_bet_amount_under_pot {total_bet_amount_under_pot} by 100')
-				total_bet_amount_under_pot = total_bet_amount_under_pot / 100
-			return total_bet_amount_under_pot
+			digits_only = ''
+			for pot_digit in total_bet_amount_under_pot:
+				if pot_digit.isdigit():
+					digits_only += pot_digit
+			if len(digits_only) == 3:
+				return float(digits_only[0] + '.' + digits_only[1:])
+			elif len(digits_only) == 4:
+				return float(digits_only[0:2] + '.' + digits_only[2:])
+			elif len(digits_only) == 5:
+				return float(digits_only[0:3] + '.' + digits_only[3:])
+			# Add larger numbers later but any larger would be thousands.
+			else:
+				os.system("echo 'total pot size more than one thousand please look'")
+				os.system("say 'total pot size more than one thousand please look'")
+				return digits_only
 		except:
-			digits_in_bet_amount = [dig for dig in total_bet_amount_under_pot if dig.isdigit()]
-			# this deals with something like 800 being detected, which is clearly 8
-			if digits_in_bet_amount.count('0') == 2:
-				for digit in digits_in_bet_amount:
-					if digit != '0':
-						return float(digit)
 			os.system("echo 'total pot size misdetected please look in logs'")
 			os.system("say 'total pot size misdetected please look in logs'")
 			logger.info(f'total_pot_size looks like {total_bet_amount_under_pot}')

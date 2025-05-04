@@ -363,6 +363,10 @@ class FillMyHandOnTurn:
         self.turned_trips_turn1 = self.turned_any_houses_on_turn_gen[6]
         self.turned_trips_turn2 = self.turned_any_houses_on_turn_gen[14]
 
+        self.turned_trips_tcp_with_overcards_on_turn = self.turned_trips_tcp_with_overcards()
+        self.turned_trips_tcp_with_overcards_turn1 = self.turned_trips_tcp_with_overcards_on_turn[0]
+        self.turned_trips_tcp_with_overcards_turn2 = self.turned_trips_tcp_with_overcards_on_turn[1]
+
         # turned trips non-shared
         self.turned_trips_non_shared_gen = self.turned_trips_non_shared()
         self.turned_trips_non_shared_tcp_turn1 = self.turned_trips_non_shared_gen[0]
@@ -466,6 +470,8 @@ class FillMyHandOnTurn:
         hand_ratings_turn1_draw['weaker_draw']['turned_inside_straight_draw_two_pair_second_nut_flush_draw_turn1'] = self.turned_inside_straight_draw_two_pair_second_nut_flush_draw_turn1
         # bot_run40_scenario3
         hand_ratings_turn1_draw['weaker_draw']['turned_straight_draw_two_pair_with_top_pair_open_straight_complete_checked_on_flop_turn1'] = self.turned_straight_draw_two_pair_with_top_pair_open_straight_complete_checked_on_flop_turn1
+        # bot_run97_scenario2 trips tcp with any overcards - folded to fake bet because nothing was rated
+        hand_ratings_turn1_draw['weaker_draw']['turned_trips_tcp_with_overcards_turn1'] = self.turned_trips_tcp_with_overcards_turn1
 
         # turn2
         hand_ratings_turn2_draw['weaker_draw']['turned_nut_wrap_draw_turn2'] = self.turned_nut_wrap_draw_turn2
@@ -477,7 +483,7 @@ class FillMyHandOnTurn:
         hand_ratings_turn2_draw['weaker_draw']['turned_second_nut_flush_draw_straight_draw_turn2'] = self.turned_second_nut_flush_draw_straight_draw_turn2
         hand_ratings_turn2_draw['weaker_draw']['turned_inside_straight_draw_two_pair_second_nut_flush_draw_turn2'] = self.turned_inside_straight_draw_two_pair_second_nut_flush_draw_turn2
         hand_ratings_turn2_draw['weaker_draw']['turned_straight_draw_two_pair_with_top_pair_open_straight_complete_checked_on_flop_turn2'] = self.turned_straight_draw_two_pair_with_top_pair_open_straight_complete_checked_on_flop_turn2
-        
+        hand_ratings_turn2_draw['weaker_draw']['turned_trips_tcp_with_overcards_turn2'] = self.turned_trips_tcp_with_overcards_turn2
         # ABSOLUTE NUTS
         # turn1
         hand_ratings_turn1_made['absolute_nuts']['turned_quads_turn1'] = self.turned_quads_turn1
@@ -2384,6 +2390,17 @@ class FillMyHandOnTurn:
         if self.turn2_nums.count(self.turn2_nums[0]) == 2 and self.turn2_nums[0] in self.turn1_nums and self.turn2_nums[0] in self.num_list:
             turned_non_shared_nut_house_on_turn2 = True
         return turned_non_shared_nut_house_on_turn1, turned_non_shared_nut_house_on_turn2
+
+    def turned_trips_tcp_with_overcards(self):
+        turned_trips_tcp_with_overcards_turn1 = False
+        turned_trips_tcp_with_overcards_turn2 = False
+        if self.turn1_nums[0] == self.turn1_nums[1] and self.turn1_nums[0] in self.num_list:
+            if any(card > self.turn1_nums[2] for card in self.num_list):
+                turned_trips_tcp_with_overcards_turn1 = True
+        if self.turn2_nums[0] == self.turn2_nums[1] and self.turn2_nums[0] in self.num_list:
+            if any(card > self.turn2_nums[2] for card in self.num_list):
+                turned_trips_tcp_with_overcards_turn2 = True
+        return turned_trips_tcp_with_overcards_turn1, turned_trips_tcp_with_overcards_turn2
 
     def turned_set_with_something_completed(self):
         turned_top_set_with_something_completed_turn1 = False
