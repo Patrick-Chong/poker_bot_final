@@ -1006,7 +1006,7 @@ class AnalyseTurnDecision:
 
     def stack_strat_on_turn(self, AMHOF, AMHOT, guy_to_right_bet_size, has_it_been_three_bet, extra_information,
                             SPR_of_table_not_including_me, my_SPR_before_any_betting, no_players_to_act_ahead_of_me,
-                            higest_SPR_of_other_players_in_pot):
+                            higest_SPR_of_other_players_in_pot, no_players_in_pot):
         """See test_suite/test_stack_strat_on_turn for all scenarios.
 
         Initially plan was to get all money in with these hands, but a lot of them on second thought
@@ -1048,7 +1048,7 @@ class AnalyseTurnDecision:
         if extra_information.get('i_bet_on_flop') or extra_information.get('checked_on_flop'):
             if (AMHOT.turned_some_set_nothing_completed_turn1 and AMHOT.turned_some_straight_and_flush_draw_turn2) or \
                 (AMHOT.turned_some_set_nothing_completed_turn2 and AMHOT.turned_some_straight_and_flush_draw_turn1):
-                if no_players_to_act_ahead_of_me <= 1:
+                if no_players_to_act_ahead_of_me == 0 or (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3):
                     if not guy_to_right_bet_size:
                         return True, 'BET', False
                     else:
@@ -1059,12 +1059,13 @@ class AnalyseTurnDecision:
         # Betting if I am second last or last to act as semi-bluff
         if (AMHOT.turned_some_set_nothing_completed_turn1 and AMHOT.turned_some_set_turn2 and AMHOT.did_straight_complete_on_turn2) or \
             (AMHOT.turned_some_set_nothing_completed_turn2 and AMHOT.turned_some_set_turn1 and AMHOT.did_straight_complete_on_turn1):
-            if no_players_to_act_ahead_of_me <= 1 and ((higest_SPR_of_other_players_in_pot >= 3 and my_SPR_before_any_betting >= 3) or (higest_SPR_of_other_players_in_pot <= 1 and my_SPR_before_any_betting <= 1)):
-                if not guy_to_right_bet_size:
-                    return True, 'BET', False
-                else:
-                    if not has_it_been_three_bet:
-                        return True, 'CALL', False
+            if no_players_to_act_ahead_of_me == 0 or (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3):
+                if (higest_SPR_of_other_players_in_pot >= 3 and my_SPR_before_any_betting >= 3) or (higest_SPR_of_other_players_in_pot <= 1 and my_SPR_before_any_betting <= 1):
+                    if not guy_to_right_bet_size:
+                        return True, 'BET', False
+                    else:
+                        if not has_it_been_three_bet:
+                            return True, 'CALL', False
 
         # test4 both turns I have some set and nut flush draw on str8 comp turn; lots of scenarios already covered by main function
         # but if 3-bet I should call but general function FOLDs
@@ -1072,7 +1073,7 @@ class AnalyseTurnDecision:
             if higest_SPR_of_other_players_in_pot <= 2.5 or my_SPR_before_any_betting <= 2.5:
                 return True, 'BET', True
             if guy_to_right_bet_size and has_it_been_three_bet:
-                if no_players_to_act_ahead_of_me <= 1:
+                if no_players_to_act_ahead_of_me == 0 or (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3):
                     return 'CALL', False
 
         # test4 one turn I have some set nut flush draw on straight completed turn,
@@ -1082,7 +1083,7 @@ class AnalyseTurnDecision:
         if (AMHOT.turned_nut_flush_draw_some_set_with_straight_compl_turn1 and AMHOT.top_set_some_flush_draw_straight_completed_turn2) or \
             (AMHOT.turned_nut_flush_draw_some_set_with_straight_compl_turn2 and AMHOT.top_set_some_flush_draw_straight_completed_turn1):
             if guy_to_right_bet_size and has_it_been_three_bet:
-                if no_players_to_act_ahead_of_me <= 1:
+                if no_players_to_act_ahead_of_me == 0 or (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3):
                     return True, 'CALL', False  # N.B. SPR likely to be very low on river, so just go with it if this is the case on river
             if higest_SPR_of_other_players_in_pot <= 2.5 or my_SPR_before_any_betting <= 2.5:  # NOT SURE ABOUT THIS ONE - I think okay for now, maybe do 1.5 SPR?
                 return True, 'BET', True
@@ -1092,7 +1093,7 @@ class AnalyseTurnDecision:
         # Bot_run41_scenario1; same nut flush draw both turns, set as well on one,and inside straight draw on the other turn.
         if (AMHOT.turned_nut_flush_draw_some_set_with_straight_compl_turn1 and (AMHOT.turned_some_straight_and_flush_draw_turn2 or AMHOT.turned_nut_flush_draw_turn2)) or \
            (AMHOT.turned_nut_flush_draw_some_set_with_straight_compl_turn2 and (AMHOT.turned_some_straight_and_flush_draw_turn1 or AMHOT.turned_nut_flush_draw_turn1)):
-            if no_players_to_act_ahead_of_me <= 1:
+            if no_players_to_act_ahead_of_me == 0 or (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3):
                 if not guy_to_right_bet_size:
                     return True, 'BET', False
                 else:
@@ -1112,7 +1113,7 @@ class AnalyseTurnDecision:
         # two pair with top pair and straight draw other turn
         if (AMHOT.turned_nut_flush_draw_some_set_with_straight_compl_turn1 and AMHOT.turned_two_pair_with_top_pair_turn2 and AMHOT.turned_any_straight_draw_turn2) or \
                 (AMHOT.turned_nut_flush_draw_some_set_with_straight_compl_turn2 and AMHOT.turned_two_pair_with_top_pair_turn1 and AMHOT.turned_any_straight_draw_turn1):
-            if no_players_to_act_ahead_of_me <= 1:
+            if no_players_to_act_ahead_of_me == 0 or (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3):
                 if not guy_to_right_bet_size:
                     return True, 'BET', False
                 else:
@@ -1125,7 +1126,7 @@ class AnalyseTurnDecision:
         # other turn I have set on straight completed board
         if (AMHOT.turned_nut_flush_draw_some_set_with_straight_compl_turn1 and AMHOT.turned_some_set_turn2 and AMHOT.did_straight_complete_on_turn2) or \
                 (AMHOT.turned_nut_flush_draw_some_set_with_straight_compl_turn2 and AMHOT.turned_some_set_turn1 and AMHOT.did_straight_complete_on_turn1):
-            if no_players_to_act_ahead_of_me <= 1:
+            if no_players_to_act_ahead_of_me == 0 or (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3):
                 if not guy_to_right_bet_size:
                     return True, 'BET', False
                 else:
@@ -1140,7 +1141,7 @@ class AnalyseTurnDecision:
                 (AMHOT.top_set_some_flush_draw_straight_completed_turn2 and AMHOT.turned_some_straight_and_flush_draw_turn1):
             if higest_SPR_of_other_players_in_pot <= 1 or my_SPR_before_any_betting <= 1:
                 return True, 'BET', True
-            if no_players_to_act_ahead_of_me <=1:
+            if no_players_to_act_ahead_of_me == 0 or (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3):
                 if not guy_to_right_bet_size:
                     return True, 'BET', False
                 else:
@@ -1160,7 +1161,7 @@ class AnalyseTurnDecision:
             (AMHOT.top_set_some_flush_draw_straight_completed_turn2 and AMHOT.turned_two_pair_with_top_pair_and_straight_draw_turn1):
             if higest_SPR_of_other_players_in_pot <= 1 or my_SPR_before_any_betting <= 1:
                 return True, 'BET', True
-            if no_players_to_act_ahead_of_me <= 1:
+            if no_players_to_act_ahead_of_me == 0 or (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3):
                 if not guy_to_right_bet_size:
                     return True, 'BET', False
                 else:
@@ -1173,7 +1174,7 @@ class AnalyseTurnDecision:
             (AMHOT.top_set_some_flush_draw_straight_completed_turn2 and AMHOT.turned_some_set_with_something_completed_turn1):
             if higest_SPR_of_other_players_in_pot <= 1 or my_SPR_before_any_betting <= 1:
                 return True, 'BET', True
-            if no_players_to_act_ahead_of_me <= 1:
+            if no_players_to_act_ahead_of_me == 0 or (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3):
                 if not guy_to_right_bet_size:
                     return True, 'BET', False
                 else:
@@ -1303,7 +1304,8 @@ class AnalyseTurnDecision:
                                                                                      extra_information, SPR_of_table_not_including_me,
                                                                                      my_SPR_before_any_betting,
                                                                                      no_players_to_act_ahead_of_me,
-                                                                                     higest_SPR_of_other_players_in_pot)
+                                                                                     higest_SPR_of_other_players_in_pot,
+                                                                                     no_players_in_pot)
         
         if stack_strat_cond_met:
             return action_on_turn, check_raise
@@ -1366,12 +1368,12 @@ class AnalyseTurnDecision:
         # bot_run28_scenario3 inside straight draw nut flush draw turn1, wrap on rainbow turn2 ob
         if (AMHOT.turned_nut_flush_draw_inside_straight_draw_turn1 and AMHOT.turned_some_wrap_draw_turn2 and AMHOT.turn2_rainbow) or \
             (AMHOT.turned_nut_flush_draw_inside_straight_draw_turn2 and AMHOT.turned_some_wrap_draw_turn1 and AMHOT.turn1_rainbow):
-            if no_players_to_act_ahead_of_me <= 1:
+            if no_players_to_act_ahead_of_me == 0 or (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3) or am_i_in_position_to_bettor:
                 if guy_to_right_bet_size and not has_it_been_three_bet:
                     if higest_SPR_of_other_players_in_pot >= 3 and my_SPR_before_any_betting >= 3:
                         return 'Call', False
 
-        # bot_run47_scenario2 nut flush draw both turns, and it was just bet, and SPR >= 4 for me and Opponents
+        # bot_run47_scenario2 nut flush draw both turns, and it was only bet, and SPR >= 4 for me and Opponents
         if AMHOT.turned_nut_flush_draw_turn1 and AMHOT.turned_nut_flush_draw_turn2:
             if my_SPR_before_any_betting >= 4 and higest_SPR_of_other_players_in_pot >= 4:
                 if guy_to_right_bet_size and not has_it_been_three_bet:
@@ -1389,7 +1391,7 @@ class AnalyseTurnDecision:
                     (hand_ratings_turn1_summary.get('stronger_draw') and hand_ratings_turn2_summary.get('stronger_draw')) or \
                     (hand_ratings_turn1_summary.get('strong_backup_hand') and hand_ratings_turn2_summary.get('strong_backup_hand')):
                 
-                if no_players_to_act_ahead_of_me <= 1:
+                if no_players_to_act_ahead_of_me == 0 or (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3) or am_i_in_position_to_bettor:
                     if not guy_to_right_bet_size:
                         return 'BET', False
                     else:
@@ -1415,7 +1417,7 @@ class AnalyseTurnDecision:
             if (hand_ratings_turn1_summary.get('strong_backup_hand') and hand_ratings_turn2_summary.get('stronger_draw')) or \
                     (hand_ratings_turn2_summary.get('strong_backup_hand') and hand_ratings_turn1_summary.get('stronger_draw')) or \
                     (hand_ratings_turn1_summary.get('strong_backup_hand') and hand_ratings_turn2_summary.get('strong_backup_hand')):
-                if no_players_to_act_ahead_of_me <= 1:
+                if no_players_to_act_ahead_of_me == 0 or (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3) or am_i_in_position_to_bettor:
                     if not guy_to_right_bet_size:
                         return 'BET', False
                     else:
@@ -1431,28 +1433,52 @@ class AnalyseTurnDecision:
 
             # stronger draw both hands
             if hand_ratings_turn1_summary.get('stronger_draw') and hand_ratings_turn2_summary.get('stronger_draw'):
-                if no_players_to_act_ahead_of_me <= 1:
+                if no_players_to_act_ahead_of_me == 0 or (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3) or (no_players_in_pot == 2 and am_i_in_position_to_bettor):
                     if not guy_to_right_bet_size:
                         return 'BET', False
                     else:
                         # Even if 3-bet I would call 2 monster draws.
                         # Could change this later with one card to come, restrict this to certain SPR's
                         return 'CALL', False
-            
+
+            # bot_run47_scenario6 I was aggressor on flop, some straight on nut flush draw flop, nothing changed on turn
+            # on other flop straight completed on turn I have top set.
+            if (AMHOF.flopped_some_straight_flop1 and AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_what_set_flop2 == 'top' and not AMHOT.did_flush_completed_on_turn2) or \
+                    (AMHOF.flopped_some_straight_flop2 and AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.flopped_what_set_flop1 == 'top' and not AMHOT.did_flush_completed_on_turn1):
+                if extra_information.get('i_bet_on_flop') or extra_information.get('checked_on_flop'):
+                    if higest_SPR_of_other_players_in_pot <= 1.2 or my_SPR_before_any_betting <= 1.2:
+                        return 'BET', False
+
+            # Follow on from case above, I cover scenario where SPR is higher, I would want to continue if I have top set any flush draw
+            # on the other board where I don't have the straight! Otherwise I am happy to check and take a free card, or call a BET
+            # if I have the top set and some flush draw
+            if (AMHOF.flopped_some_straight_flop1 and AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_what_set_flop2 == 'top' and AMHOT.turned_some_flush_draw_on_turn2) or \
+                    (AMHOF.flopped_some_straight_flop2 and AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.flopped_what_set_flop1 == 'top' and not AMHOT.turned_some_flush_draw_on_turn1):
+                # N.B. on other board straight is completed, because if not we would be in function where I have top set nothing completed!
+                if extra_information.get('i_bet_on_flop') or extra_information.get('checked_on_flop'):
+                    if not guy_to_right_bet_size:
+                        if no_players_to_act_ahead_of_me == 0:
+                            return 'BET', False
+                    else:
+                        # fold to 3-bet? I don't think so I have a lot of equity.
+                        return 'CALL', False
+
             # SEMI BLUFF
-            # bot_run42 scenario3
+            # bot_run42 scenario3 I flopped set on a closed straight completed board, and was aggressor on flop
+            # nothing completed on other turn from flop
             if AMHOF.flopped_set_flop1_completing_closed_straight_flop2:
-                if no_players_to_act_ahead_of_me <= 1 and ((higest_SPR_of_other_players_in_pot >= 3 and my_SPR_before_any_betting >= 3) or (higest_SPR_of_other_players_in_pot <= 1 and my_SPR_before_any_betting <= 1)):
-                    if not guy_to_right_bet_size:
-                        if AMHOT.nothing_completed_turn1 or (not AMHOT.did_flush_completed_on_turn2 and not AMHOT.did_board_pair_on_turn2):
-                            return 'BET', False
-                else:
-                    if not guy_to_right_bet_size:
-                        if AMHOT.nothing_completed_turn1 and (not AMHOT.did_flush_completed_on_turn2 and not AMHOT.did_board_pair_on_turn2):
-                            return 'BET', False
+                if no_players_to_act_ahead_of_me == 0 or (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3) or (no_players_in_pot == 2 and am_i_in_position_to_bettor):
+                    if (higest_SPR_of_other_players_in_pot >= 3 and my_SPR_before_any_betting >= 3) or (higest_SPR_of_other_players_in_pot <= 1 and my_SPR_before_any_betting <= 1):
+                        if not guy_to_right_bet_size:
+                            if AMHOT.nothing_completed_turn1 or (not AMHOT.did_flush_completed_on_turn2 and not AMHOT.did_board_pair_on_turn2):
+                                return 'BET', False
+                        else:
+                            if not guy_to_right_bet_size:
+                                if AMHOT.nothing_completed_turn1 and (not AMHOT.did_flush_completed_on_turn2 and not AMHOT.did_board_pair_on_turn2):
+                                    return 'BET', False
 
             if AMHOF.flopped_set_flop2_completing_closed_straight_flop1:
-                if no_players_to_act_ahead_of_me <= 1:
+                if no_players_to_act_ahead_of_me == 0 or (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3) or (no_players_in_pot == 2 and am_i_in_position_to_bettor):
                     if not guy_to_right_bet_size:
                         if AMHOT.nothing_completed_turn2 or (not AMHOT.did_flush_completed_on_turn1 and not AMHOT.did_board_pair_on_turn1):
                             return 'BET', False
@@ -1460,28 +1486,6 @@ class AnalyseTurnDecision:
                     if not guy_to_right_bet_size:
                         if AMHOT.nothing_completed_turn2 and (not AMHOT.did_flush_completed_on_turn1 and not AMHOT.did_board_pair_on_turn1):
                             return 'BET', False
-
-        # bot_run47_scenario6 I was aggressor on flop, some straight on nut flush draw flop, nothing changed on turn
-        # on other flop straight completed on turn I have top set.
-        if (AMHOF.flopped_some_straight_flop1 and AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_what_set_flop2 == 'top' and not AMHOT.did_flush_completed_on_turn2) or \
-                (AMHOF.flopped_some_straight_flop2 and AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.flopped_what_set_flop1 == 'top' and not AMHOT.did_flush_completed_on_turn1):
-            if extra_information.get('i_bet_on_flop') or extra_information.get('checked_on_flop'):
-                if higest_SPR_of_other_players_in_pot <= 1.2 or my_SPR_before_any_betting <= 1.2:
-                    return 'BET', False
-
-        # Collorary from case above, I want to cover if SPR is higher, I would want to continue if I have top set any flush draw
-        # on the other board where I don't have the straight! Otherwise I am happy to check and take a free card, or call a BET
-        # if I have the top set and some flush draw
-        if (AMHOF.flopped_some_straight_flop1 and AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_what_set_flop2 == 'top' and AMHOT.turned_some_flush_draw_on_turn2) or \
-                (AMHOF.flopped_some_straight_flop2 and AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.flopped_what_set_flop1 == 'top' and not AMHOT.turned_some_flush_draw_on_turn1):
-            # N.B. on other board straight is completed, because if not we would be in function where I have top set nothing completed!
-            if extra_information.get('i_bet_on_flop') or extra_information.get('checked_on_flop'):
-                if not guy_to_right_bet_size:
-                    if no_players_to_act_ahead_of_me == 0:
-                        return 'BET', False
-                else:
-                    # fold to 3-bet? I don't think so I have a lot of equity.
-                    return 'CALL', False
 
         # I hit nothing strong enough, check/fold
         if not guy_to_right_bet_size:

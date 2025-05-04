@@ -443,7 +443,7 @@ def check_real_bet(player_plaques, pot_size, total_pot_including_bets, chips_det
     return False
 
 
-def check_real_three_bet(player_plaques, pot_size, total_pot_including_bets):
+def check_real_three_bet(player_plaques, pot_size, total_pot_including_bets, chips_detection):
     """
     Initially I considered number of orange and pink plaques.
 
@@ -456,6 +456,11 @@ def check_real_three_bet(player_plaques, pot_size, total_pot_including_bets):
     And same thing if someone else bets and another raise all-in if amount is not big.
     BUT I THINK BELOW CALCULATION ACCOUNTS FOR THIS!!!
     """
+    # If there are two oranges, including mine, then either I raised or someone else did
+    if chips_detection[my_position] == 'orange' and any(chips_detection[opp] for opp in chips_detection if player_plaques[opp] in ('orange', 'pink')):
+        if total_pot_including_bets >= (pot_size * 2.5):
+            return True
+
     # if I have orange plaque and there is another orange plaque out there -> set has_it_been_three_bet=True
     if player_plaques[my_position] == 'orange' and sum(player_plaques[pos] in ('pink', 'orange') for pos in player_plaques) >= 2:
         return True
@@ -526,7 +531,7 @@ def run_this_on_pre_flop_app_dot_py(does_my_hand_meet_5k_strat, extra_pre_flop_h
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
     player_plaques = get_plaques(my_position, chips_detection)  # dictionary of player position to their color of plaque
     guy_to_right_bet_size = pot_size if check_real_bet(player_plaques, pot_size, total_pot_including_bets, chips_detection, stack_tracker, {}, {}) else 0
-    has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets) else False
+    has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets, chips_detection) else False
     RPF = RunPreFlop(my_position, num_list, suit_list, big_blind, pot_size, guy_to_right_bet_size, has_it_been_three_bet)
     action_pre_flop, extra_information = RPF.pre_flop_action(does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play)
     if action_pre_flop == 'FOLD':
@@ -670,7 +675,7 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
     total_pot_including_bets = pot_size if not any(chips_detection[plyr_chips] for plyr_chips in chips_detection) else PSABM.total_bet_amount_under_pot(big_blind)
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
-    has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets) else False
+    has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets, chips_detection) else False
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
     guy_to_right_bet_size = pot_size if check_real_bet(player_plaques, pot_size, total_pot_including_bets,chips_detection, stack_tracker, hand_ratings_board1_summary, hand_ratings_board2_summary) or has_it_been_three_bet else 0
     am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques, no_players_in_pot, fold_tracker, guy_to_right_bet_size, my_position=my_position)
@@ -768,7 +773,7 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
         # cases with something weak.
         raise Exception
     total_pot_including_bets = pot_size if not any(chips_detection[plyr_chips] for plyr_chips in chips_detection) else PSABM.total_bet_amount_under_pot(big_blind)
-    has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets) else False
+    has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets, chips_detection) else False
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
     guy_to_right_bet_size = pot_size if check_real_bet(player_plaques, pot_size, total_pot_including_bets,chips_detection, stack_tracker, hand_ratings_turn1_summary, hand_ratings_turn2_summary) or has_it_been_three_bet else 0
@@ -865,7 +870,7 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
         # cases with something weak.
         raise Exception
     total_pot_including_bets = pot_size if not any(chips_detection[plyr_chips] for plyr_chips in chips_detection) else PSABM.total_bet_amount_under_pot(big_blind)
-    has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets) else False
+    has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets, chips_detection) else False
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
     guy_to_right_bet_size = pot_size if check_real_bet(player_plaques, pot_size, total_pot_including_bets,chips_detection, stack_tracker, hand_ratings_river1_summary, hand_ratings_river2_summary) or has_it_been_three_bet else 0
