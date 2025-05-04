@@ -89,11 +89,13 @@ def get_stack_sizes(my_position, fold_tracker, pot_size):
 			stack_tracker[key] = float(hand)
 		except:
 			try:
-				# WHEN THIS SCRIPT IS RUN IN ISOLATION, I.E. NOT PART OF THE BOT the below will set every stack
-				# that cannot be detected (i.e. an empty seat) it will set it to the value of an existing stack that is in the hand.
+				# REMINDER: WHEN THIS SCRIPT IS RUN IN ISOLATION, I.E. NOT PART OF THE BOT the below will set every stack
+				# that cannot be detected (i.e. an empty seat) it will set it to the value of an existing stack that is
+				# in the hand.
 				# But when running real thing - we consider people who have folded and set their stack to 0.
 
 				# N.B. sometimes for some reason the below breaks with: - ValueError: could not convert string to float: 'KYA}\n'
+				# SO I AM ADDING SOMETHING NEW BELOW: WHICH IS TO TRY DETECT IT A SECOND TIME!
 				stack_tracker[key] = float(stack_tracker[my_position])
 			except:
 				# TRY detecting my hand one more time

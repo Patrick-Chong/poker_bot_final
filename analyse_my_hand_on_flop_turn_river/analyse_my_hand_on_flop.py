@@ -695,7 +695,7 @@ class AnalyseFlopDecision:
         This function will cover cases where I flopped nut straight and OTHER BOARD IS NOTTT COMPLETE.
         Because if it was completed, it would have been picked up in a function higher up than this.
         """
-        
+        # breakpoint()
         # Bot_run41_scenario1 - nut straight one flop, and overpair with (two) inside straight draws on other flop; I am IP
         # If nut straight flop is closed and rainbow -> GET IT IN
         if (AMHOF.flopped_nut_straight_flop1 and AMHOF.flopped_inside_straight_draw_on_flop2 and AMHOF.overpair_on_flop2) or \
@@ -723,6 +723,12 @@ class AnalyseFlopDecision:
         # other flop is one-toned and I have nut flush draw
         if (AMHOF.flopped_nut_straight_flop1 and AMHOF.open_or_closed_straight_flop1 == 'C' and AMHOF.flop2_one_toned and AMHOF.flopped_nut_flush_draw_flop2) or \
                 (AMHOF.flopped_nut_straight_flop2 and AMHOF.open_or_closed_straight_flop2 == 'C' and AMHOF.flop1_one_toned and AMHOF.flopped_nut_flush_draw_flop1):
+            return True, 'BET', False
+
+        # bot_run97_scenario3 flopped nut straight CLOSED rainbow and other flop I have some set
+        # I am dominating a lot of hands, which also have nut straight, GET IT IN!
+        if (AMHOF.flopped_nut_straight_flop1 and AMHOF.open_or_closed_straight_flop1 == 'C' and AMHOF.is_flop1_rainbow and AMHOF.flopped_what_set_flop2 and AMHOF.nothing_completed_flop2) or \
+                (AMHOF.flopped_nut_straight_flop2 and AMHOF.open_or_closed_straight_flop2 == 'C' and AMHOF.is_flop2_rainbow and AMHOF.flopped_what_set_flop1 and AMHOF.nothing_completed_flop1):
             return True, 'BET', False
 
         # bot_run40_scenario4 nut straight one flop, two pair with top pair other board, quite dry, one-toned straight

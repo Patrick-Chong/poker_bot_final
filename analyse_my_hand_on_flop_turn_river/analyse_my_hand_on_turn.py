@@ -590,7 +590,31 @@ class AnalyseTurnDecision:
             if AMHOT.did_flush_completed_on_turn1 or AMHOT.did_flush_completed_on_turn2:
                 if not guy_to_right_bet_size and my_SPR_before_any_betting >= 3 and higest_SPR_of_other_players_in_pot >= 3:
                     return 'BET', False
-        breakpoint()
+
+        # bot_run97_scenario3 turned closed nut straight wasn't there on flop
+        # other turn flush completed, opp bet on flop then checked to me on turn heads up, I have set on flush completed turn
+        # To make it simpler, I have nuts with redraw IP -> BET
+        if (AMHOT.turned_nut_straight_turn1 and AMHOT.open_or_closed_straight_turn1 and AMHOT.turned_some_set_turn2 and AMHOT.did_flush_completed_on_turn2) or \
+                (AMHOT.turned_nut_straight_turn2 and AMHOT.open_or_closed_straight_turn2 and AMHOT.turned_some_set_turn1 and AMHOT.did_flush_completed_on_turn1):
+            if no_players_to_act_ahead_of_me == 0 or (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    if not has_it_been_three_bet:
+                        return 'CALL', False
+            else:
+                if guy_to_right_bet_size and not has_it_been_three_bet:
+                    # If it is 3-bet someone has nut flush and I'm not getting rolled necessary but maybe
+                    # if they have the nut straight too but I have set redraw too.
+                    # TODO: add that if I BET and it was raised and back to me and I'm last to act to call!!!
+                    return 'CALL', False
+
+        # SEMI-BLUFF blanket - if I am IP and hit nut straight checked to me and I am last to act
+        if no_players_to_act_ahead_of_me == 0 or (no_players_in_pot <= 3 and extra_information.get('checked_on_flop') and no_players_to_act_ahead_of_me <= 1):
+            if not guy_to_right_bet_size:
+                if AMHOT.turned_nut_straight_turn1 or AMHOT.turned_nut_straight_turn2:
+                    return 'BET', False
+
         # check/folding
         if not guy_to_right_bet_size:
             return 'CALL', False
@@ -739,7 +763,7 @@ class AnalyseTurnDecision:
                                       hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
                                       my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet, am_i_in_position_to_bettor,
                                       higest_SPR_of_other_players_in_pot):
-
+        # breakpoint()
         # two helpers to be used further down below
         straight_completed_on_flop1 = True if AMHOF.is_straight_completed_on_flop1 else False
         straight_completed_on_flop2 = True if AMHOF.is_straight_completed_on_flop2 else False
@@ -815,6 +839,15 @@ class AnalyseTurnDecision:
         if (AMHOT.turned_nut_straight_turn1 and AMHOT.turned_nut_wrap_draw_turn2 and AMHOT.turn2_rainbow and not AMHOF.is_straight_completed_on_flop1) or \
             (AMHOT.turned_nut_straight_turn2 and AMHOT.turned_nut_wrap_draw_turn1 and AMHOT.turn1_rainbow and not AMHOF.is_straight_completed_on_flop2):
             return 'BET', True
+
+        # bot_run97_scenario4 nut straight one turn CLOSED (wasn't there on flop) other turn I have
+        # some flush draw with set on straight completed turn.
+        # It is rated weak draw, which is fair since the flush draw is baby
+        # But I'd 100% would like to get this in, so adding extra code here to do that
+        # TODO: perhaps add EITHER i was aggreor on flop/no aggressor OR straight is completed on other turn where I don't have nut straight
+        if (straight_completed_on_turn_not_flop1 and AMHOT.open_or_closed_straight_turn1=='C' and AMHOT.turned_some_flush_draw_on_turn2 and AMHOT.turned_some_set_turn2) or \
+                (straight_completed_on_turn_not_flop2 and AMHOT.open_or_closed_straight_turn2 == 'C' and AMHOT.turned_some_flush_draw_on_turn1 and AMHOT.turned_some_set_turn1):
+            return 'BET', False
 
         # same as above nut straight MADE ON TURN, but with weaker draw
         if (straight_completed_on_turn_not_flop1 and hand_ratings_turn2_summary.get('weaker_draw')) or \
