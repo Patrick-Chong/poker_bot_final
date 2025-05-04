@@ -1492,7 +1492,17 @@ class FillMyHandOnTurn:
             else:
                 three_card_wrap_combis_on_turn2 = three_card_wrap_combis_on_turn[:]
                 three_card_wrap_combis_on_turn = []
-        
+
+        # Remove any numbers higher than 14;
+        # I reference three_card_wrap_combi[0] in other functions
+        final_three_card_wrap_combis_on_turn1 = []
+        for combi in three_card_wrap_combis_on_turn1:
+            if all(num <= 14 for num in combi):
+                final_three_card_wrap_combis_on_turn1.append(combi)
+        final_three_card_wrap_combis_on_turn2 = []
+        for combi in three_card_wrap_combis_on_turn2:
+            if all(num <= 14 for num in combi):
+                final_three_card_wrap_combis_on_turn2.append(combi)
 
         # Nullify SOME draws if straight completed
         # N.B. Unlike flop, where if straight is completed it must be with 3 cards on flop.
@@ -1532,16 +1542,6 @@ class FillMyHandOnTurn:
                 # Think about and consider adding more cases
                 three_card_wrap_combis_on_turn2 = []
 
-        # Remove any numbers higher than 14;
-        # I reference three_card_wrap_combi[0] in other functions
-        final_three_card_wrap_combis_on_turn1 = []
-        for combi in three_card_wrap_combis_on_turn1:
-            if all(num <= 14 for num in combi):
-                final_three_card_wrap_combis_on_turn1.append(combi)
-        final_three_card_wrap_combis_on_turn2 = []
-        for combi in three_card_wrap_combis_on_turn2:
-            if all(num <= 14 for num in combi):
-                final_three_card_wrap_combis_on_turn2.append(combi)
         
         # Nullify if board paired or flush completed
         if self.did_board_pair_on_turn1 or self.did_flush_completed_on_turn1:

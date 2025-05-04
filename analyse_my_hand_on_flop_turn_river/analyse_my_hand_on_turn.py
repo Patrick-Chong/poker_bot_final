@@ -1272,7 +1272,7 @@ class AnalyseTurnDecision:
                         'stronger_draw', 'current_nuts', 'shared_nuts', 'strong_backup_hand', 'made_hand_but_pot_dominated'])):
                         return 'BET', False
 
-
+        # breakpoint()
         # TO DO: add here if my_SPR <= 1 or even 2 on the turn and straight made on one of the turns then just get it in??
         # Regardless of other turn.
         # Think of the scenarios on my rated hands; I would do it with quite a lot of them!
@@ -1486,6 +1486,19 @@ class AnalyseTurnDecision:
                     if not guy_to_right_bet_size:
                         if AMHOT.nothing_completed_turn2 and (not AMHOT.did_flush_completed_on_turn1 and not AMHOT.did_board_pair_on_turn1):
                             return 'BET', False
+
+        # bot_run97 scenario1 I was aggressor on flop, I have nut wrap both flos
+        # nothing completed on turn I still have nut wrap both flops, but have set on turn
+        # Opp bets into me, I should call if I am IP or OOP if SPR >= 2
+        if AMHOT.turned_nut_wrap_draw_turn1 and AMHOT.turned_nut_wrap_draw_turn2 and (AMHOT.turned_some_set_turn1 or AMHOT.turned_some_set_turn2):
+            if guy_to_right_bet_size and not has_it_been_three_bet:
+                return 'CALL', False
+        # similar to above if SPR is high, and at least one turn is rainbow and I have nut wrap on both turns
+        # And crucially I am in position (not sure this is crucial actually unless im planning to bluff?) -> CALL
+        if AMHOT.turned_nut_wrap_draw_turn1 and AMHOT.turned_nut_wrap_draw_turn2 and (AMHOT.turn1_rainbow or AMHOT.turn2_rainbow):
+            if my_SPR_before_any_betting >= 3 and higest_SPR_of_other_players_in_pot >= 3:
+                if guy_to_right_bet_size and not has_it_been_three_bet:
+                    return 'CALL', False
 
         # I hit nothing strong enough, check/fold
         if not guy_to_right_bet_size:

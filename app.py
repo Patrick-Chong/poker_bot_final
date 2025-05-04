@@ -408,8 +408,15 @@ def check_real_bet(player_plaques, pot_size, total_pot_including_bets, chips_det
 
     # issue sometimes when pot_size misdetected as 210.0 and total_pot_size as 4.2
     # total_pot_inc_bets should never be less than pot_size
+    # TODO: need to correct this - this is just a temp fix, it is crucial this is right
+    # TO CALCULATE gut_to_right_bet_size and has_it_been_three_bet
     if total_pot_including_bets < pot_size:
         return True
+
+    # See bot_run97 scenario1 on turn
+    # If someone bet and they are all-in and the bet size is 50% or less of pot, treat it like a check
+    if (total_pot_including_bets - pot_size) <= pot_size * 0.5:
+        return False
 
     # bot_run73 1:26; opponent is all-in for 2.16 and total_pot_inc_bet is 68.65
     # but since others already all in it could not read pot_size amount, but total_pot_size_inc_bet
