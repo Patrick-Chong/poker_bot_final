@@ -108,11 +108,11 @@ def click_fold_call_bet(action, my_SPR_before_any_betting, player_plaques={},
     elif action == 'BET':
         pyautogui.moveTo(610, 775)
         pyautogui.write('9')
-        time.sleep(1.2)
+        time.sleep(1.6)
         pyautogui.moveTo(600, 465)  # move top of the chips pile
-        time.sleep(2)
+        # time.sleep(2)
         pyautogui.moveTo(610, 775)
-        time.sleep(1.2)
+        time.sleep(1.4)
         pyautogui.write('9')
         # Edge case: if someone is all-in for less than pot and it is just me and that player
         # Then only a 'call' button is present! And if code says BET it doesn't hit that call button
