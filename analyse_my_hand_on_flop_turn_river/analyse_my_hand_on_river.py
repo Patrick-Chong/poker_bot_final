@@ -555,7 +555,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
 
 
         # LEFT OFF HERE
-        
+
         # bot_run40_scenario4 straight completed on river checked through, nothing changed on that straight board, and was BET
         # See bot_run test function description, but we won't call if there is an Ace on the river
         # later: bot_run83_scenario1 I bet on turn with nut straight and flush completed on other turn.
@@ -564,7 +564,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                 (AMHOT.did_straight_complete_on_turn2 and AMHOR.did_straight_complete_on_river2 and AMHOR.did_i_river_straight_on_river2 and 14 not in AMHOR.river2_nums):
             if extra_information.get('i_bet_on_turn') or extra_information.get('checked_on_turn'):
                 if not guy_to_right_bet_size:
-                    if no_players_to_act_ahead_of_me <= 1:
+                    if no_players_to_act_ahead_of_me == 0:
                         return 'BET', False
                 else:
                     if not has_it_been_three_bet:
@@ -573,7 +573,6 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         # bot_run42_scenario2
         # I hit some straight on the turn IP, Opp check called, nothing changed on this board on river, but on other one something complete
         # Opp checked to me again -> BET
-        
         if AMHOT.did_straight_complete_on_turn1 and AMHOT.turned_some_straight_turn1 and not AMHOR.did_board_pair_on_river1 and not AMHOR.did_flush_completed_on_river1 and (AMHOT.nothing_completed_turn2 or AMHOT.did_straight_complete_on_turn2) or \
                 AMHOT.did_straight_complete_on_turn2 and AMHOT.turned_some_straight_turn2 and not AMHOR.did_board_pair_on_river2 and not AMHOR.did_flush_completed_on_river2 and (AMHOT.nothing_completed_turn1 or AMHOT.did_straight_complete_on_turn1):
             if no_players_in_pot <= 3:
@@ -593,7 +592,6 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
 
         # bot_run47_scenario2 nut straight on turn became some straight on the river, I am in position or low SPR -> BET
         # if I have something decent on other board then BET even if SPR is not low
-        
         if (AMHOT.turned_nut_straight_turn1 and AMHOR.did_i_river_straight_on_river1 == 'some_straight' and (AMHOR.did_i_river_straight_on_river2 == 'some_straight' or AMHOR.did_i_river_set_on_river2)) or \
                 (AMHOT.turned_nut_straight_turn2 and AMHOR.did_i_river_straight_on_river2 == 'some_straight' and (AMHOR.did_i_river_straight_on_river1 == 'some_straight' or AMHOR.did_i_river_set_on_river1)):
             if my_SPR_before_any_betting <= 1 or higest_SPR_of_other_players_in_pot <= 1:
@@ -623,13 +621,12 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                         return 'BET', False
                     if not guy_to_right_bet_size and no_players_to_act_ahead_of_me == 0:
                         return 'BET', False
-        
 
-        # bot_run47 scenrio5 SEMI bluffing; checked on turn where flush completed and I have higher than 10 high flush
+        # bot_run47 scenario5 SEMI bluffing; checked on turn where flush completed and I have higher than 10 high flush
         # on other river either non-obv straight completed on river, nothing completed on river or straight completed on turn and nothing changed on river
         # Further down I deal with scenario where non-obv straight completed on the river, because I want to consider both
         # if I hit some straight vs. if I did not.
-        if no_players_in_pot <= 3:
+        if no_players_in_pot <= 3 and no_players_to_act_ahead_of_me <= 1:
             if extra_information.get('checked_on_turn'):
                 if (AMHOT.did_flush_completed_on_turn1 and AMHOR.did_flush_completed_on_river1 and AMHOR.rivered_flush_draw_above_ten_turn1 and
                     AMHOR.nothing_completed_river2) or \
@@ -686,8 +683,9 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     if guy_to_right_bet_size and not has_it_been_three_bet:
                         return 'CALL', False
 
-        # TODO: one big consideration is if nuts change don the river and you are hu or even not and it is checked to you
+        # TODO: one big consideration is if nuts changed on the river and you are hu or even not and it is checked to you
         # this is a high risk pay but worth it in a lot of situations, just writing here as a reminder
+        # CAN ADD BLANKET BLUFF HERE! WORTH IT I THINK BUT LOOK AT SCENARIOS WHERE THIS HAS WORKED FOR OPP AND MYSELF
         
         # check/fold - I don't have a strong enough hand
         if not guy_to_right_bet_size:
