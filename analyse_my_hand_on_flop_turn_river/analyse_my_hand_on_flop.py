@@ -1212,7 +1212,7 @@ class AnalyseFlopDecision:
             if my_SPR_before_any_betting >= 4 and higest_SPR_of_other_players_in_pot >= 4:
                 if guy_to_right_bet_size and not has_it_been_three_bet:
                     # I think fold to 3-bet if I have nothing on other flop, there are much better situations
-                    return True, 'CALL', False
+                    return 'CALL', False
 
         # monster + anything weak other flop, I am in position and it has just been bet; fold to a 3-bet
         # bot_run47_scenario3

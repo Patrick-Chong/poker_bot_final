@@ -133,7 +133,8 @@ class PotSizeAndActionBehindMe:
 			else:
 				os.system("echo 'total pot size more than one thousand please look'")
 				os.system("say 'total pot size more than one thousand please look'")
-				return digits_only
+				logger.info(f'digits_only looks like {digits_only}')
+				raise Exception
 		except:
 			os.system("echo 'total pot size misdetected please look in logs'")
 			os.system("say 'total pot size misdetected please look in logs'")
