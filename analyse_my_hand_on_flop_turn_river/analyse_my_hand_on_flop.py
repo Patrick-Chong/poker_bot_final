@@ -372,6 +372,19 @@ class AnalyseFlopDecision:
                     # Argument for taking free card
                     return 'BET', False
 
+        # SEMI-bluffing
+        # bot_run96_scenario7 I am IP board paired one flop and I have top set nothing complete on other flop
+        # SPR is >= 9 it has been BET but not 3-bet, CALL it.
+        # If checked to me and I am last to act -> BET
+        if (AMHOF.is_board_paired_on_flop1 and AMHOF.flopped_top_set_no_made_flush_straight_flop2) or \
+            (AMHOF.is_board_paired_on_flop2 and AMHOF.flopped_top_set_no_made_flush_straight_flop1):
+            if (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot >= 3) or (no_players_in_pot == 2 and no_players_to_act_ahead_of_me== 0) or am_i_in_position_to_bettor:
+                if my_SPR_before_any_betting >= 9 and higest_SPR_of_other_players_in_pot >= 9:
+                    if no_players_to_act_ahead_of_me == 0 and not guy_to_right_bet_size:
+                        return 'BET', False
+                    if guy_to_right_bet_size and not has_it_been_three_bet:
+                        return 'CALL', False
+
         # SEMI Bluff
         # bot_run70_scenario3 I have flush above 10, and nothing on paired board
         # I am in position and checked to me -> BET

@@ -139,7 +139,7 @@ class AnalyseTurnDecision:
         # other turn and the opp bet on the flop. I could be dead.
         # THE EXCEPTION is if I hit trips and top card paired
         # Keep in mind, ***** this function is for any houses that is not the nuts and not strong *******
-        
+
         # bot_run28 scenario6 turned_trips on both turns, I was aggressor on flop
         # bot_run28 scenario9, same as above
         if AMHOT.turned_trips_turn1 and AMHOT.turned_trips_turn2:
@@ -450,7 +450,7 @@ class AnalyseTurnDecision:
                     if my_SPR_before_any_betting >= 3 and higest_SPR_of_other_players_in_pot >= 3:
                         if not guy_to_right_bet_size:
                             return 'BET', False
-
+        # breakpoint()
         # Check folding, my hand is not strong enough
         if not guy_to_right_bet_size:
             return 'CALL', False

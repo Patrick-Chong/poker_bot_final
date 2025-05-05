@@ -232,3 +232,55 @@ class TestScenarios(TestTurnScenarios):
         breakpoint()
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition
+
+    # bot_run96 scenario4 n/a time because it is continuation from flop scenario7
+    def test_bot_run_scenario5(self):
+        """
+        This scenario didn't happen at all, but it is a continuation from bot_run96 flop scenario7
+        Where I am in position and called a BET, and I have top set no made straight or flush one flop and other flop board
+        is paired, opp bet on flop.
+
+        Here I cover the scenario where he checks on the flop, and I still have top set nothing completed, or even
+        something completed, if SPR of both of us is >= 4, then I should BET as semi bluff.
+
+        ALSO CRUCIALLY, add that we are heads up! any more players and this is not so effective and probability
+        that I get myself in trouble is higher.
+        (The only exception may be if Ace hits on the board paired turn) and both opps checked - say it is 3 way max.
+        Then worth betting regardless of what happened on the turn where I have top set.
+        """
+        my_position = 5
+        num_list = [14, 13, 13, 9, 8, 8]
+        suit_list = ['H', 'C', 'D', 'C', 'H', 'D']
+        big_blind = 0.6
+
+        turn1, turn2 = [[12, 'C'], [12, 'S'], [11, 'S'], [3, 'D']], [[14, 'C'], [13, 'S'], [7, 'C'], [5, 'H']]
+        pot_size = 9
+        total_pot_including_bets = 9
+        guy_to_right_bet_size = 0
+        has_it_been_three_bet = False
+        player_plaques = {5: 'grey', 6: None, 1: 'grey', 2: 'blue', 3: 'grey', 4: 'grey'}
+        fold_tracker = {6: False, 1: True, 2: False, 3: True, 4: True, 5: True}
+        chips_detection = {5: False, 6: False, 1: False, 2: False, 3: False, 4: False}
+        no_players_to_act_ahead_of_me = 0
+        no_players_in_pot = 2
+        my_SPR = 10.558333333333332
+        my_SPR_before_any_betting = 10.558333333333332
+        stack_tracker = {5: 0, 6: 38.01, 1: 0, 2: 36.4, 3: 0, 4: 0}
+        SPR_of_table_not_including_me = {6: 8.669444444444444, 1: 25.569444444444443, 2: 10.11111111111111, 3: 0,
+                                         4: 19.869444444444444, 5: 0}
+        am_i_in_position_to_bettor = False
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': True}
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[12, 'C'], [12, 'S'], [11, 'S']], [[14, 'C'], [13, 'S'], [5, 'H']], my_position, extra_information)
+
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
+
+        action_on_turn, check_raise_hand_condition = self.analyse_turn(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table_not_including_me,
+                                                                       no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF,
+                                                                       SPR_of_table_not_including_me)
+        breakpoint()
+        assert action_on_turn == 'BET'
+        assert not check_raise_hand_condition
