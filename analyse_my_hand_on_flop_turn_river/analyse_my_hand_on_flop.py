@@ -919,7 +919,6 @@ class AnalyseFlopDecision:
 
         # Don't change the below order of function for complete boards; the more 'complete' stuff should come first.
         # Because it definitely matters more in some sense.
-
         # Treat board pairing separately
         if AMHOF.is_board_paired_on_flop1 or AMHOF.is_board_paired_on_flop2:
             return self.board_paired_on_flop(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
@@ -961,7 +960,6 @@ class AnalyseFlopDecision:
             if combi_found:
                 return action_on_flop, three_bet
 
-        
         ###############################
         # BELOW are all scenarios where NOTHING IS COMPLETED ON BOTH flops
         # N.B. since I don't have top set (or it would be covered above) - should NEVER BE GETTING IT IN. CALLING AT MOST.
@@ -1369,6 +1367,17 @@ class AnalyseFlopDecision:
                     # bot_run12_flop - scenario2_strong_draw_and_weak_draw_in_position_full_ring (bet below)
                     return 'BET', False
                 # FOLD to any bets, higher up I deal with cases where I have combis of monster_draw and strong_draw
+
+        # bot_run96_scenario2 I have AKQJ10 nut wrap on rainbow flop
+        # Other flop I have two backdoor flushes on straight completes flop (with backdoor wrap but don't code this)
+        if (AMHOF.flopped_two_backdoor_flush_draws_flop1 and AMHOF.AKQJ10_wrap_on_rainbow_flop2_board) or \
+                (AMHOF.flopped_two_backdoor_flush_draws_flop2 and AMHOF.AKQJ10_wrap_on_rainbow_flop1_board):
+            # only call if SPR is >= 4, it needs to be worth the call so more money to play behind to continue
+            if my_SPR_before_any_betting >= 4 and higest_SPR_of_other_players_in_pot >= 4:
+                # DO NOT bet out, even if IP because of the made straight, if someone raises you're getting rolled
+                # and this is NOT the right play, better to take free card if checked to you, even if IP
+                if guy_to_right_bet_size and not has_it_been_three_bet:
+                    return 'CALL', False
 
         # check folding, hand not strong enough
         if not guy_to_right_bet_size:

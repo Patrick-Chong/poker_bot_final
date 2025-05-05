@@ -365,13 +365,11 @@ def are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
         return False
 
     if street_we_are_on == 'flop' and (my_SPR_before_any_betting >= 12 and higest_SPR_of_other_players_in_pot >= 12):
-        print('##### CHECK RAISE CONDITIONS ARE MET ON FLOP######')
         logger.info('##### CHECK RAISE CONDITIONS ARE MET ON FLOP######')
         return True
 
     if (street_we_are_on == 'turn' and (4 < my_SPR_before_any_betting and my_SPR_before_any_betting < 13.5) and
             (4 < higest_SPR_of_other_players_in_pot and higest_SPR_of_other_players_in_pot < 13.5)):
-        print('##### CHECK RAISE CONDITIONS ARE MET ON TURN######')
         logger.info('##### CHECK RAISE CONDITIONS ARE MET ON TURN######')
         return True
 

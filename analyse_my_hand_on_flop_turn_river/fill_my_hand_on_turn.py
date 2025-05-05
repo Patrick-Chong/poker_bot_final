@@ -2276,14 +2276,20 @@ class FillMyHandOnTurn:
         for pos,turn_combi in enumerate(turns_combi):
             for turn_nums in turn_combi:
                 if turn_nums[0] - turn_nums[1] == 1:  # 10 9
-                    if turn_nums[0] + 3 in self.num_list and turn_nums[0] + 2 in self.num_list:  # 12 11
+                    if turn_nums[0] + 3 in self.num_list and turn_nums[0] + 2 in self.num_list:  # 13 12
                         turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
                         turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
-                    if turn_nums[0] + 1 in self.num_list and turn_nums[1] - 2 in self.num_list:  # 8 4
+                    if turn_nums[0] + 3 in self.num_list and turn_nums[0] + 1 in self.num_list:  # 13 11
+                        turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
+                        turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
+                    if turn_nums[0] + 1 in self.num_list and turn_nums[1] - 2 in self.num_list:  # 11 7
                         turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
                         turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
                 if turn_nums[1] - turn_nums[2] == 1 and turn_nums[0] - turn_nums[1] >= 4:
                     if turn_nums[1] + 3 in self.num_list and turn_nums[1] + 2 in self.num_list:
+                        turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
+                        turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
+                    if turn_nums[1] + 3 in self.num_list and turn_nums[1] + 1 in self.num_list:
                         turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
                         turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
                     if turn_nums[1] - 1 in self.num_list and turn_nums[2] - 2 in self.num_list:  # 8 7 and, 6 would make inside straight

@@ -929,6 +929,11 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_backdoor_some_flush_draw_flop1 = self.flopped_backdoor_nut_flush_draw_gen[2]
         self.flopped_backdoor_some_flush_draw_flop2 = self.flopped_backdoor_nut_flush_draw_gen[3]
 
+        # Two backdoor flush draws -- inspo bot_run96_scenario2
+        self.flopped_two_backdoor_flush_draws_gen = self.flopped_two_backdoor_flush_draws()
+        self.flopped_two_backdoor_flush_draws_flop1 = self.flopped_two_backdoor_flush_draws_gen[0]
+        self.flopped_two_backdoor_flush_draws_flop2 = self.flopped_two_backdoor_flush_draws_gen[1]
+
         # Flopped Straight Draws
         self.any_straight_or_wrap_draw_in_my_hand_generator = self.any_straight_or_wrap_draw_in_my_hand()
         self.flopped_any_straight_draw_flop1 = self.any_straight_or_wrap_draw_in_my_hand_generator[0]
@@ -2851,6 +2856,18 @@ class FillHandOnFlop(FlopHelper):
                 backdoor_nut_flush_flop2 = True
         return backdoor_nut_flush_flop1, backdoor_nut_flush_flop2, backdoor_any_flush_flop1, backdoor_any_flush_flop2
 
+    def flopped_two_backdoor_flush_draws(self):
+        flop1_suits_set = set(self.flop1_suits)
+        flop2_suits_set = set(self.flop2_suits)
+        count_flop1_backdoor_suits_in_my_hand = 0
+        count_flop2_backdoor_suits_in_my_hand = 0
+        for suit in flop1_suits_set:
+            if self.suit_list.count(suit) >= 2:
+                count_flop1_backdoor_suits_in_my_hand += 1
+        for suit in flop2_suits_set:
+            if self.suit_list.count(suit) >= 2:
+                count_flop2_backdoor_suits_in_my_hand += 1
+        return count_flop1_backdoor_suits_in_my_hand >= 2, count_flop2_backdoor_suits_in_my_hand >= 2
 
     def top_two_pair_with_nut_flush_draw_on_straight_completed_flop(self):
         flopped_top_two_pair_with_nut_flush_draw_on_straight_completed_flop1 = True if self.is_straight_completed_on_flop1 and self.flopped_top_two_pair_with_nut_flush_draw_flop1 else False
