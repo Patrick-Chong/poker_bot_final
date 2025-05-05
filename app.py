@@ -416,6 +416,7 @@ def check_real_bet(player_plaques, pot_size, total_pot_including_bets, chips_det
 
     # See bot_run97 scenario1 on turn
     # bot_run97 scenario1 on river
+    # Contrary to doing it just heads up: bot_run97 50:18 - but I would have lost the pot
     # If someone bet and they are all-in and the bet size is 50% or less of pot, treat it like a check
     # TODO: should I keep it just heads only? - it is only in later streets heads up that i've come across this so far
     if (total_pot_including_bets - pot_size) <= pot_size * 0.5 and any(player_plaques[plq]=='pink' for plq in player_plaques):

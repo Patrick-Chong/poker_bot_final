@@ -295,10 +295,10 @@ class FillMyHandOnRiver:
                     potential_second_nut_flush_nums_river2 -= 1
 
         # Nullify if board paired
-        if self.did_board_pair_on_river1:
-            is_flush_completed_river1, nut_flush_nums_river1, nut_flush_suit_river1 = False, None, None
-        if self.did_board_pair_on_river2:
-            is_flush_completed_river2, nut_flush_nums_river2, nut_flush_suit_river2 = False, None, None
+        # if self.did_board_pair_on_river1:
+        #     is_flush_completed_river1, nut_flush_nums_river1, nut_flush_suit_river1 = False, None, None
+        # if self.did_board_pair_on_river2:
+        #     is_flush_completed_river2, nut_flush_nums_river2, nut_flush_suit_river2 = False, None, None
 
         return (is_flush_completed_river1, nut_flush_nums_river1, nut_flush_suit_river1,
                 is_flush_completed_river2, nut_flush_nums_river2, nut_flush_suit_river2,
@@ -813,7 +813,9 @@ class FillMyHandOnRiver:
                     did_i_river_any_flush_river2 = 'nut'
                 elif self.suit_list.count(self.nut_flush_suit_river2) >= 2:
                     did_i_river_any_flush_river2 = 'some'
-        # Nullification done in did_flush_completed_on_river1
+        # Nullification
+        did_i_river_any_flush_river1 = False if self.did_board_pair_on_river1 else did_i_river_any_flush_river1
+        did_i_river_any_flush_river2 = False if self.did_board_pair_on_river2 else did_i_river_any_flush_river2
         return did_i_river_any_flush_river1, did_i_river_any_flush_river2
 
     def did_i_river_straight_on_river(self):

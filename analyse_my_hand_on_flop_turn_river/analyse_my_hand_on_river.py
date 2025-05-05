@@ -32,6 +32,16 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         self.something_completed_on_river1 = self.something_completed_on_river_gen[0]
         self.something_completed_on_river2 = self.something_completed_on_river_gen[1]
 
+        # bot_run97_scenario1
+        self.nut_straight_on_board_paired_river_gen = self.nut_straight_on_board_paired_river()
+        self.nut_straight_on_board_paired_river1 = self.nut_straight_on_board_paired_river_gen[0]
+        self.nut_straight_on_board_paired_river2 = self.nut_straight_on_board_paired_river_gen[1]
+
+        # bot_run97_scenario1
+        self.flush_on_board_paired_river_gen = self.flush_on_board_paired_river()
+        self.flush_on_board_paired_river1 = self.flush_on_board_paired_river_gen[0]
+        self.flush_on_board_paired_river2 = self.flush_on_board_paired_river_gen[1]
+
     def not_obvious_straight_completed_on_river(self, AMHOF, AMHOT, AMHOR):
         """
         To decide if a non-obvious straight completed, we need to look at what straight draws there were on the turn.
@@ -138,11 +148,38 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
             something_completed_on_river2 = True
         return something_completed_on_river1, something_completed_on_river2
 
+    def nut_straight_on_board_paired_river(self):
+        """Returns True if I have nut straight on a board paired on river, flush NOT completed"""
+        nut_straight_on_board_paired_river1 = False
+        nut_straight_on_board_paired_river2 = False
+        if self.two_card_combi_completing_straight_on_river1:
+            if all(card in self.num_list for card in self.two_card_combi_completing_straight_on_river1[0]):
+                nut_straight_on_board_paired_river1 = True
+        if self.two_card_combi_completing_straight_on_river2:
+            if all(card in self.num_list for card in self.two_card_combi_completing_straight_on_river2[0]):
+                nut_straight_on_board_paired_river2 = True
+        nut_straight_on_board_paired_river1 = False if not self.did_board_pair_on_river1 else nut_straight_on_board_paired_river1
+        nut_straight_on_board_paired_river2 = False if not self.did_board_pair_on_river2 else nut_straight_on_board_paired_river2
+        return nut_straight_on_board_paired_river1, nut_straight_on_board_paired_river2
+
+    def flush_on_board_paired_river(self):
+        flush_on_board_paired_river1 = False
+        flush_on_board_paired_river2 = False
+        my_hand = list(zip(self.num_list, self.suit_list))
+        if self.nut_flush_nums_river1 and self.did_board_pair_on_river1:
+            if self.suit_list.count(self.nut_flush_suit_river1) >= 2:
+                if (self.nut_flush_nums_river1, self.nut_flush_suit_river1) in my_hand:
+                    flush_on_board_paired_river1 = True
+        if self.nut_flush_nums_river2 and self.did_board_pair_on_river2:
+            if self.suit_list.count(self.nut_flush_suit_river2) >= 2:
+                if (self.nut_flush_nums_river2, self.nut_flush_suit_river2) in my_hand:
+                    flush_on_board_paired_river2 = True
+        return flush_on_board_paired_river1, flush_on_board_paired_river2
+
     def board_paired_on_river_play(self, AMHOF, AMHOR, AMHOT, hand_ratings_river1_summary, hand_ratings_river2_summary,
                                    guy_to_right_bet_size, extra_information, has_it_been_three_bet, no_players_to_act_ahead_of_me,
                                    highest_SPR_of_other_players_in_pot, my_SPR_before_any_betting, no_players_in_pot,
                                    am_i_in_position_to_bettor):
-
         # Any decent house that I have on either rivers, if SPR <= 1, then get it in
         # bot_run70 scenario1 if I was aggressor on turn (had nut house with overhouse avail) and have nut house with overhouse avail still on river
         if my_SPR_before_any_betting <= 1 or highest_SPR_of_other_players_in_pot <= 1:
@@ -246,7 +283,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                 if no_players_in_pot == 2 and no_players_to_act_ahead_of_me == 1 and guy_to_right_bet_size:
                     return True, 'CALL', False
                 # Difference between this and above is that on river2 flush could have completed or board could have paired!
-                if not AMHOF.is_board_paired_on_flop2 and AMHOT.turned_second_nut_house_with_overhouse_avail_turn2:
+                if not AMHOF.is_board_paired_on_flop2 and AMHOT.turned_second_nut_house_with_one_overhouse_avail_turn2:
                     return True, 'BET', False
 
         # bot_run82_scenario2 I was aggressor on turn I have nut house with overhouse avail one river
@@ -268,13 +305,27 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     if no_players_to_act_ahead_of_me == 0 or (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3) or no_players_in_pot == 2:
                         return True, 'CALL', False
 
+        # bot_run97_scenario1 examples of me having nut flush on board paired river1
+        # and nut straight on board paired river2
+        if (self.nut_straight_on_board_paired_river1 and self.flush_on_board_paired_river2) or \
+                (self.nut_straight_on_board_paired_river2 and self.flush_on_board_paired_river1) or \
+                    (self.nut_straight_on_board_paired_river1 and self.nut_straight_on_board_paired_river2) or \
+                        (self.flush_on_board_paired_river2 and self.flush_on_board_paired_river1):
+            if no_players_to_act_ahead_of_me == 0:
+                if not guy_to_right_bet_size:
+                    return True, 'BET', False
+            if no_players_in_pot == 2:
+                if guy_to_right_bet_size and not has_it_been_three_bet:
+                    return True, 'CALL', False
+
         return False, 'blank', 'blank'
 
     def flush_on_river_play(self, AMHOF, AMHOR, AMHOT, hand_ratings_river1_summary,
                             hand_ratings_river2_summary, guy_to_right_bet_size,
                             extra_information, has_it_been_three_bet, no_players_to_act_ahead_of_me,
-                            higest_SPR_of_other_players_in_pot, my_SPR_before_any_betting):
-
+                            higest_SPR_of_other_players_in_pot, my_SPR_before_any_betting, no_players_in_pot
+                            ):
+        # breakpoint()
         # bot_run91_scenario2 rivered second nut flush that wasn't there on turn, and hit some set on straight completed board
         if extra_information.get('i_bet_on_turn') or extra_information.get('checked_on_turn'):
             if (AMHOR.rivered_second_nut_flush_river1 and not AMHOT.did_flush_completed_on_turn1 and AMHOT.turned_some_set_turn2 and AMHOR.did_straight_complete_on_river2) or \
@@ -283,7 +334,22 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     return 'CALL', False
                 elif not guy_to_right_bet_size and no_players_to_act_ahead_of_me == 0:
                     return 'BET', False
-        
+
+        # BLUFFING heads up
+        # bot_run97 scenario3 I am OOP, opp bet on flop where straight completes one board and nothing on other
+        # flush completes on the straight board and straight completes on other turn. Opp checks turn.
+        # Nothing changes on river, I should BET, see test function explanation if not clear why
+        if extra_information.get('opp_bet_on_flop') and not extra_information.get('opp_checked_on_turn'):
+            if no_players_in_pot == 2:
+                if (AMHOF.is_straight_completed_on_flop1 and AMHOF.nothing_completed_flop2 and
+                    AMHOT.did_flush_completed_on_turn1 and AMHOT.did_straight_complete_on_turn2 and
+                     AMHOR.did_flush_completed_on_river1 and AMHOR.did_straight_complete_on_river2) or \
+                    (AMHOF.is_straight_completed_on_flop2 and AMHOF.nothing_completed_flop1 and
+                     AMHOT.did_flush_completed_on_turn2 and AMHOT.did_straight_complete_on_turn1 and
+                     AMHOR.did_flush_completed_on_river2 and AMHOR.did_straight_complete_on_river1):
+                    if not guy_to_right_bet_size and my_SPR_before_any_betting >= 2 and higest_SPR_of_other_players_in_pot >= 2:
+                        return 'BET', False
+
         # check/fold - I don't have a strong enough hand
         if not guy_to_right_bet_size:
             return 'CALL', False
@@ -386,7 +452,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
             board_paired_scenario_hit, action_on_river, three_bet = self.board_paired_on_river_play(AMHOF, AMHOR, AMHOT, hand_ratings_river1_summary, hand_ratings_river2_summary,
                                                                                                     guy_to_right_bet_size, extra_information, has_it_been_three_bet,
                                                                                                     no_players_to_act_ahead_of_me, higest_SPR_of_other_players_in_pot,
-                                                                                                    my_SPR_before_any_betting, no_players_in_pot, am)
+                                                                                                    my_SPR_before_any_betting, no_players_in_pot, am_i_in_position_to_bettor)
             if board_paired_scenario_hit:
                 return action_on_river, three_bet
 
@@ -395,7 +461,8 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
             return self.flush_on_river_play(AMHOF, AMHOR, AMHOT, hand_ratings_river1_summary,
                                             hand_ratings_river2_summary, guy_to_right_bet_size,
                                             extra_information, has_it_been_three_bet, no_players_to_act_ahead_of_me,
-                                            higest_SPR_of_other_players_in_pot, my_SPR_before_any_betting)
+                                            higest_SPR_of_other_players_in_pot, my_SPR_before_any_betting,
+                                            no_players_in_pot)
 
         # non-shared nuts on one river
         if hand_ratings_river1_summary.get('non_shared_nuts') or hand_ratings_river2_summary.get('non_shared_nuts'):

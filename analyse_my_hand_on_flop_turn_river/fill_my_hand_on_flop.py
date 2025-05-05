@@ -1333,7 +1333,8 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop1_draw['weak_draw']['flopped_second_nut_flush_draw_one_toned_flush_backdoor_wrap_flop1'] = self.flopped_second_nut_flush_draw_one_toned_flush_backdoor_wrap_flop1
         # bot_run47_scenario5
         hand_ratings_flop1_draw['weak_draw']['flopped_second_nut_flush_draw_on_straight_completed_flop1'] = self.flopped_second_nut_flush_draw_on_straight_completed_flop1
-
+        # bot_run97 57:46 folded to min/fake bet, I have trips with 3 overs
+        hand_ratings_flop1_draw['weak_draw']['flopped_trips_tcp_three_more_overcards_flop1'] = self.flopped_trips_tcp_three_more_overcards_flop1
         
         # flop2
         hand_ratings_flop2_draw['weak_draw']['flopped_nut_wrap_on_non_rainbow_board_flop2'] = self.flopped_nut_wrap_on_non_rainbow_board_flop2
@@ -1348,7 +1349,7 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop2_draw['weak_draw']['flopped_non_nut_straight_draw_on_straight_complete_flop_with_flush_draw_above_ten_flop2'] = self.flopped_non_nut_straight_draw_on_straight_complete_flop_with_flush_draw_above_ten_flop2
         hand_ratings_flop2_draw['weak_draw']['flopped_second_nut_flush_draw_one_toned_flush_backdoor_wrap_flop2'] = self.flopped_second_nut_flush_draw_one_toned_flush_backdoor_wrap_flop2
         hand_ratings_flop2_draw['weak_draw']['flopped_second_nut_flush_draw_on_straight_completed_flop2'] = self.flopped_second_nut_flush_draw_on_straight_completed_flop2
-
+        hand_ratings_flop2_draw['weak_draw']['flopped_trips_tcp_three_more_overcards_flop2'] = self.flopped_trips_tcp_three_more_overcards_flop2
         
         # STRONG DRAW
         # flop1
