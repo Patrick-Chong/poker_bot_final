@@ -707,8 +707,8 @@ class FlopHelper:
         Will return True if either flops is dry.
         A dry flop is considered one where there is no flush or straight draw.
         """
-        flop1_is_dry = True if not self.two_card_straight_draw_combi_flop1 and not self.is_flush_draw_on_flop1 and not self.is_board_paired_on_flop1 else False
-        flop2_is_dry = True if not self.two_card_straight_draw_combi_flop2 and not self.is_flush_draw_on_flop2 and not self.is_board_paired_on_flop2 else False
+        flop1_is_dry = True if not self.two_card_straight_draw_combi_flop1 and not self.is_flush_draw_on_flop1 and not self.is_board_paired_on_flop1 and not self.is_flush_completed_on_flop1 else False
+        flop2_is_dry = True if not self.two_card_straight_draw_combi_flop2 and not self.is_flush_draw_on_flop2 and not self.is_board_paired_on_flop2 and not self.is_flush_completed_on_flop2 else False
         return flop1_is_dry, flop2_is_dry
 
     def one_toned_flop(self):
@@ -1130,6 +1130,9 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_any_flush_flop1 = self.flopped_any_flush_flop_generator[0]
         self.flopped_any_flush_flop2 = self.flopped_any_flush_flop_generator[1]
 
+        self.flopped_bare_ace_flush_complete_gen = self.flopped_bare_ace_flush_complete()
+        self.flopped_bare_ace_flush_complete_flop1 = self.flopped_bare_ace_flush_complete_gen[0]
+        self.flopped_bare_ace_flush_complete_flop2 = self.flopped_bare_ace_flush_complete_gen[1]
 
         # Flopped Trips and Houses
         self.trips_checker_generator = self.trips_checker()
@@ -1469,7 +1472,7 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop1_made['made_hand_but_pot_dominated']['flopped_top_two_pair_one_toned_or_rainbow_with_ace_or_king_flop1'] = self.flopped_top_two_pair_one_toned_or_rainbow_with_ace_or_king_flop1
         # bot_run47_scenario8
         hand_ratings_flop1_made['made_hand_but_pot_dominated']['flopped_top_two_pair_top_pair_other_flop_flop1'] = self.flopped_top_two_pair_top_pair_other_flop_flop1
-        
+
         # flop2
         hand_ratings_flop2_made['made_hand_but_pot_dominated']['flopped_house_with_overhouse_avail_flop2'] = self.flopped_house_with_overhouse_avail_flop2
         hand_ratings_flop2_made['made_hand_but_pot_dominated']['flopped_non_top_set_nut_wrap_non_rainbow_board_flop2'] = self.flopped_non_top_set_nut_wrap_non_rainbow_board_flop2
@@ -3179,6 +3182,17 @@ class FillHandOnFlop(FlopHelper):
         if self.is_board_paired_on_flop2 or self.is_flush_completed_on_flop2:
             flush_draw_flop1 = False
         return flush_draw_flop1, flush_draw_flop2
+
+    def flopped_bare_ace_flush_complete(self):
+        """Returns True if I have the bare ace and not the flush, but flush is completed on the flop"""
+        flopped_bare_ace_flush_complete_flop1 = False
+        flopped_bare_ace_flush_complete_flop2 = False
+        my_hand = list(map(list, zip(self.num_list, self.suit_list)))
+        if [self.nut_flush_nums_flop1, self.nut_flush_suit_flop1] in my_hand and self.suit_list.count(self.nut_flush_suit_flop1) == 1:
+            flopped_bare_ace_flush_complete_flop1 = True
+        if [self.nut_flush_nums_flop2, self.nut_flush_suit_flop2] in my_hand and self.suit_list.count(self.nut_flush_suit_flop2) == 1:
+            flopped_bare_ace_flush_complete_flop2 = True
+        return flopped_bare_ace_flush_complete_flop1, flopped_bare_ace_flush_complete_flop2
 
     def flopped_any_flush(self):
         flopped_any_flush_flop1 = False

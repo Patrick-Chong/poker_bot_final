@@ -403,7 +403,6 @@ def check_real_bet(player_plaques, pot_size, total_pot_including_bets, chips_det
     if not any(chips_detection[plyr_chips] for plyr_chips in chips_detection):
         return False
     number_of_bettors_and_callers = sum(player_plaques[pos] in ('green', 'pink', 'orange') for pos in player_plaques)
-    number_of_bettors_and_callers = number_of_bettors_and_callers - 1 if number_of_bettors_and_callers > 2 else number_of_bettors_and_callers
 
     # issue sometimes when pot_size misdetected as 210.0 and total_pot_size as 4.2
     # total_pot_inc_bets should never be less than pot_size

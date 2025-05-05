@@ -327,7 +327,10 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                             extra_information, has_it_been_three_bet, no_players_to_act_ahead_of_me,
                             higest_SPR_of_other_players_in_pot, my_SPR_before_any_betting, no_players_in_pot
                             ):
-        # breakpoint()
+
+        if self.did_i_river_flush_on_river1 == 'nut' or self.did_i_river_flush_on_river2 == 'nut':
+            return 'BET', False
+
         # bot_run91_scenario2 rivered second nut flush that wasn't there on turn, and hit some set on straight completed board
         if extra_information.get('i_bet_on_turn') or extra_information.get('checked_on_turn'):
             if (AMHOR.rivered_second_nut_flush_river1 and not AMHOT.did_flush_completed_on_turn1 and AMHOT.turned_some_set_turn2 and AMHOR.did_straight_complete_on_river2) or \
@@ -457,7 +460,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                                                                                                     my_SPR_before_any_betting, no_players_in_pot, am_i_in_position_to_bettor)
             if board_paired_scenario_hit:
                 return action_on_river, three_bet
-
+        # breakpoint()
         # if flush completed on river
         if AMHOR.did_flush_completed_on_river1 or AMHOR.did_flush_completed_on_river2:
             return self.flush_on_river_play(AMHOF, AMHOR, AMHOT, hand_ratings_river1_summary,

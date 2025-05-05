@@ -990,7 +990,7 @@ class AnalyseTurnDecision:
                                             my_SPR_before_any_betting, no_players_in_pot,
                                             has_it_been_three_bet, am_i_in_position_to_bettor,
                                             higest_SPR_of_other_players_in_pot):
-        
+
         # bot_run47_scenario9 SPR <= 2.5; I was aggressor on flop
         # One turn I have set with some flush draw (non-obv str8 completed), other turn I turned some straight nut flush draw
         # TODO: if it is multi-way getting it in is not so ideal as I have a draw on both turns potentially, but heads up for sure get it in
@@ -1048,6 +1048,32 @@ class AnalyseTurnDecision:
                 if not has_it_been_three_bet:
                     return True, 'CALL', False
 
+        # SEMI-BLUFF
+        # bot_run96 scenario4 I am in position, it was checked on flop, on turn another straight completed.
+        # It is checked to me and I have a set on both turns and flush draw on at least one of them
+        # ADDING also if I have just set on both straight completed turns; it's hard for opp to raise unless they have both
+        # straights, so IP it's fine to BET and fold to any resistance. But fold if anyone bet, equity is not great
+        if extra_information.get('checked_on_flop'):
+            if AMHOF.is_straight_completed_on_flop1 or AMHOF.is_straight_completed_on_flop2:
+                if (AMHOT.did_straight_complete_on_turn1 and AMHOT.did_straight_complete_on_turn2) or \
+                    (AMHOT.did_straight_complete_on_turn1 and AMHOT.nothing_completed_turn2) or \
+                    (AMHOT.nothing_completed_turn2 and AMHOT.did_straight_complete_on_turn2):
+                    if AMHOT.turned_some_set_turn1 and AMHOT.turned_some_set_turn2 and (AMHOT.turned_some_flush_draw_on_turn1 or AMHOT.turned_some_flush_draw_on_turn2):
+                        if (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot >= 3) or (
+                                no_players_in_pot == 2 and no_players_to_act_ahead_of_me == 0):
+                            if not guy_to_right_bet_size:
+                                return True, 'BET', False
+                            else:
+                                if not has_it_been_three_bet:
+                                    return True, 'CALL', False
+                    # See comment above, if just sets on both turns, still worth betting in position
+                    # Separating it in case I want to add more to this in the future.
+                    if AMHOT.turned_some_set_turn1 and AMHOT.turned_some_set_turn2:
+                        if (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot >= 3) or (
+                                no_players_in_pot == 2 and no_players_to_act_ahead_of_me == 0):
+                            if not guy_to_right_bet_size:
+                                return True, 'BET', False
+                    # breakpoint()
         return False, 'filler', 'filler'
 
 
