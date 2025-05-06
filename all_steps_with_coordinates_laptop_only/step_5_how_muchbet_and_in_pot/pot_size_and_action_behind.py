@@ -123,6 +123,10 @@ class PotSizeAndActionBehindMe:
 			for pot_digit in total_bet_amount_under_pot:
 				if pot_digit.isdigit():
 					digits_only += pot_digit
+			if len(digits_only) == 1:
+				return float(digits_only)
+			if len(digits_only) == 2:
+				return float(digits_only) if '.' not in total_bet_amount_under_pot else float('0.' + digits_only)
 			if len(digits_only) == 3:
 				return float(digits_only[0] + '.' + digits_only[1:])
 			elif len(digits_only) == 4:
