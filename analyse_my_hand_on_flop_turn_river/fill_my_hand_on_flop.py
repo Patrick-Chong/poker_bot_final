@@ -989,6 +989,9 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_second_nut_flush_draw_and_inside_straight_draw_flop1 = True if self.flopped_second_nut_flush_draw_flop1 and self.flopped_inside_straight_draw_on_flop1 else False
         self.flopped_second_nut_flush_draw_and_inside_straight_draw_flop2 = True if self.flopped_second_nut_flush_draw_flop2 and self.flopped_inside_straight_draw_on_flop2 else False
 
+        self.flopped_inside_straight_draw_with_flush_draw_above_ten_flop1 = True if self.flopped_inside_straight_draw_on_flop1 and self.flopped_nut_flush_draw_above_ten_flop1 else False
+        self.flopped_inside_straight_draw_with_flush_draw_above_ten_flop2 = True if self.flopped_inside_straight_draw_on_flop2 and self.flopped_nut_flush_draw_above_ten_flop2 else False
+
         self.flopped_non_nut_straight_draw_on_straight_complete_flop_with_flush_draw_above_ten_flop1 = True if self.flopped_nut_flush_draw_above_ten_flop1 and self.flopped_non_nutted_straight_draw_on_straight_completed_flop1 else False
         self.flopped_non_nut_straight_draw_on_straight_complete_flop_with_flush_draw_above_ten_flop2 = True if self.flopped_nut_flush_draw_above_ten_flop2 and self.flopped_non_nutted_straight_draw_on_straight_completed_flop2 else False
         
@@ -1170,8 +1173,8 @@ class FillHandOnFlop(FlopHelper):
 
         # nut house helper
         self.nut_house_on_flop_generator = self.check_nut_house_on_flop()
-        self.flopped_nut_house_on_flop1 = (self.nut_house_on_flop_generator[0] or self.flopped_nut_house_lower_card_paired_flop1)
-        self.flopped_nut_house_on_flop2 = (self.nut_house_on_flop_generator[1] or self.flopped_nut_house_lower_card_paired_flop2)
+        self.flopped_nut_house_on_flop1 = self.nut_house_on_flop_generator[0] # I removed flopped_nut_house_lower_card_paired_flop1
+        self.flopped_nut_house_on_flop2 = self.nut_house_on_flop_generator[1]
 
         # nut house LOCKED - where paired card is 10 or higher, and non-paired card is 9 or higher
         self.flopped_locked_nut_house_on_flop = self.flopped_locked_house()
@@ -1187,11 +1190,15 @@ class FillHandOnFlop(FlopHelper):
         self.trips_bcp_not_shared_flop1 = self.trips_bcp_not_shared_flop_generator[0]
         self.trips_bcp_not_shared_flop2 = self.trips_bcp_not_shared_flop_generator[1]
 
+        # house bottom card paired non-shared e.g. 8 5 5 on flop and I have 8 5, and 5 on other flop
+        self.house_bcp_not_shared_flop_generator = self.house_bcp_not_shared_flop()
+        self.house_bcp_not_shared_flop1 = self.house_bcp_not_shared_flop_generator[0]
+        self.house_bcp_not_shared_flop2 = self.house_bcp_not_shared_flop_generator[1]
+
         # trips bottom card paired
         self.trips_bcp_generator = self.trips_bcp()
         self.trips_bcp_flop1 = self.trips_bcp_generator[0]
         self.trips_bcp_flop2 = self.trips_bcp_generator[1]
-
 
         # nut house with overhouse avail
         self.flopped_house_with_overhouse_avail_flop1 = self.flopped_house_with_overhouse_avail_generator[0]
@@ -1335,6 +1342,8 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop1_draw['weak_draw']['flopped_inside_straight_draw_and_overpair_one_toned_flop1'] = self.flopped_inside_straight_draw_and_overpair_one_toned_flop1
         # bot_run42_scenario9
         hand_ratings_flop1_draw['weak_draw']['flopped_second_nut_flush_draw_and_inside_straight_draw_flop1'] = self.flopped_second_nut_flush_draw_and_inside_straight_draw_flop1
+        # bot_run113_scenario1
+        hand_ratings_flop1_draw['weak_draw']['flopped_inside_straight_draw_with_flush_draw_above_ten_flop1'] = self.flopped_inside_straight_draw_with_flush_draw_above_ten_flop1
         # bot_run46 scenario5
         hand_ratings_flop1_draw['weak_draw']['flopped_non_nut_straight_draw_on_straight_complete_flop_with_flush_draw_above_ten_flop1'] = self.flopped_non_nut_straight_draw_on_straight_complete_flop_with_flush_draw_above_ten_flop1
         # bot_run47_scenario2
@@ -1356,6 +1365,7 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop2_draw['weak_draw']['flopped_second_nut_flush_draw_and_inside_straight_draw_flop2'] = self.flopped_second_nut_flush_draw_and_inside_straight_draw_flop2
         hand_ratings_flop2_draw['weak_draw']['flopped_non_nut_straight_draw_on_straight_complete_flop_with_flush_draw_above_ten_flop2'] = self.flopped_non_nut_straight_draw_on_straight_complete_flop_with_flush_draw_above_ten_flop2
         hand_ratings_flop2_draw['weak_draw']['flopped_second_nut_flush_draw_one_toned_flush_backdoor_wrap_flop2'] = self.flopped_second_nut_flush_draw_one_toned_flush_backdoor_wrap_flop2
+        hand_ratings_flop2_draw['weak_draw']['flopped_inside_straight_draw_with_flush_draw_above_ten_flop2'] = self.flopped_second_nut_flush_draw_and_inside_straight_draw_flop2
         hand_ratings_flop2_draw['weak_draw']['flopped_second_nut_flush_draw_on_straight_completed_flop2'] = self.flopped_second_nut_flush_draw_on_straight_completed_flop2
         hand_ratings_flop2_draw['weak_draw']['flopped_trips_tcp_three_more_overcards_flop2'] = self.flopped_trips_tcp_three_more_overcards_flop2
         
@@ -1499,6 +1509,8 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop1_draw['monster_draw']['nut_flush_nut_wrap_flop1'] = self.nut_flush_nut_wrap_flop1
         hand_ratings_flop1_draw['monster_draw']['nut_flush_draw_and_open_ended_straight_flop1'] = self.nut_flush_draw_and_open_ended_straight_flop1
         hand_ratings_flop1_draw['monster_draw']['AKQJ10_wrap_nut_flush_draw_flop1'] = self.AKQJ10_wrap_nut_flush_draw_flop1
+        # bot_run113 scenario8
+        hand_ratings_flop1_draw['monster_draw']['AKQJ10_wrap_rainbow_flop_top_two_pair_flop1'] = True if self.AKQJ10_wrap_on_rainbow_flop1_board and self.flopped_top_two_pair_flop1 else False
         hand_ratings_flop1_draw['monster_draw']['nut_flush_draw_any_set_flop1'] = self.nut_flush_draw_any_set_flop1
         hand_ratings_flop1_draw['monster_draw']['flopped_top_set_nut_flush_draw_flop1'] = self.flopped_top_set_nut_flush_draw_flop1
         # flop2
@@ -1506,9 +1518,9 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop2_draw['monster_draw']['nut_flush_nut_wrap_flop2'] = self.nut_flush_nut_wrap_flop2
         hand_ratings_flop2_draw['monster_draw']['nut_flush_draw_and_open_ended_straight_flop2'] = self.nut_flush_draw_and_open_ended_straight_flop2
         hand_ratings_flop2_draw['monster_draw']['AKQJ10_wrap_nut_flush_draw_flop2'] = self.AKQJ10_wrap_nut_flush_draw_flop2
+        hand_ratings_flop2_draw['monster_draw']['AKQJ10_wrap_rainbow_flop_top_two_pair_flop2'] = True if self.AKQJ10_wrap_on_rainbow_flop2_board and self.flopped_top_two_pair_flop2 else False
         hand_ratings_flop2_draw['monster_draw']['nut_flush_draw_any_set_flop2'] = self.nut_flush_draw_any_set_flop2
         hand_ratings_flop2_draw['monster_draw']['flopped_top_set_nut_flush_draw_flop2'] = self.flopped_top_set_nut_flush_draw_flop2
-        
         # summary of what I hit on turn
         hand_ratings_flop1_summary = dict()
         hand_ratings_flop2_summary = dict()
@@ -1638,7 +1650,7 @@ class FillHandOnFlop(FlopHelper):
     def check_nut_house_on_flop(self):
         """
         This function will return if we have the nut house.
-        This is only possible if we have a 'high' paired board, e.g. 10 10 4
+        This is only possible if we have a 'top paired board', e.g. 10 10 4
         """
         flopped_nut_house_on_flop1 = False
         flopped_nut_house_on_flop2 = False
@@ -1648,16 +1660,6 @@ class FillHandOnFlop(FlopHelper):
         if self.high_or_low_paired_board_flop2 == 'high':
             if self.flop2_nums[1] in self.num_list and self.flop2_nums[2] in self.num_list:
                 flopped_nut_house_on_flop2 = True
-        # e.g. 10 5 5, and I have 10,5 in my hand and there is a 10 on other flop,
-        # this means I have the nuts!
-        if self.high_or_low_paired_board_flop1 == 'low':
-            if self.flop1_nums[0] in self.num_list and self.flop1_nums[1] in self.num_list:
-                if self.flop1_nums[1] in self.flop2_nums:
-                    flopped_nut_house_on_flop1 = True
-        if self.high_or_low_paired_board_flop2 == 'low':
-            if self.flop2_nums[0] in self.num_list and self.flop2_nums[1] in self.num_list:
-                if self.flop2_nums[1] in self.flop1_nums:
-                    flopped_nut_house_on_flop2 = True
         return flopped_nut_house_on_flop1, flopped_nut_house_on_flop2
 
     def flopped_locked_house(self):
@@ -2011,6 +2013,17 @@ class FillHandOnFlop(FlopHelper):
             if self.flop2_nums[2] in self.flop1_nums:
                 trips_tcp_not_shared_flop2 = True
         return trips_tcp_not_shared_flop1, trips_tcp_not_shared_flop2
+
+    def house_bcp_not_shared_flop(self):
+        house_bcp_not_shared_flop1 = False
+        house_bcp_not_shared_flop2 = False
+        if self.high_or_low_paired_board_flop1 == 'low' and self.flop1_nums[0] in self.num_list and self.flop1_nums[1] in self.num_list:
+            if self.flop1_nums[1] in self.flop2_nums:
+                house_bcp_not_shared_flop1 = True
+        if self.high_or_low_paired_board_flop2 == 'low' and self.flop2_nums[0] in self.num_list and self.flop2_nums[1] in self.num_list:
+            if self.flop2_nums[1] in self.flop1_nums:
+                house_bcp_not_shared_flop2 = True
+        return house_bcp_not_shared_flop1, house_bcp_not_shared_flop2
 
     def trips_bcp(self):
         """Simply returns if I have trips with bottom card paired."""
@@ -3010,11 +3023,18 @@ class FillHandOnFlop(FlopHelper):
                 if flop_nums[1] - 1 in self.num_list and flop_nums[1] - 2 in self.num_list:
                     flop1_inside_straight_draw = True if flop_nums == self.flop1_nums else flop1_inside_straight_draw
                     flop2_inside_straight_draw = True if flop_nums == self.flop2_nums else flop2_inside_straight_draw
+                # Added later, if I have 13 11 it is also inside straight draw
+                if flop_nums[0] + 3 in self.num_list and flop_nums[0] + 1 in self.num_list:
+                    flop1_inside_straight_draw = True if flop_nums == self.flop1_nums else flop1_inside_straight_draw
+                    flop2_inside_straight_draw = True if flop_nums == self.flop2_nums else flop2_inside_straight_draw
             if flop_nums[1] - flop_nums[2] == 1 and flop_nums[0] - flop_nums[1] >= 4:
                 if flop_nums[1] + 3 in self.num_list and flop_nums[1] + 2 in self.num_list:
                     flop1_inside_straight_draw = True if flop_nums == self.flop1_nums else flop1_inside_straight_draw
                     flop2_inside_straight_draw = True if flop_nums == self.flop2_nums else flop2_inside_straight_draw
                 if flop_nums[2] - 1 in self.num_list and flop_nums[2] - 2 in self.num_list:
+                    flop1_inside_straight_draw = True if flop_nums == self.flop1_nums else flop1_inside_straight_draw
+                    flop2_inside_straight_draw = True if flop_nums == self.flop2_nums else flop2_inside_straight_draw
+                if flop_nums[1] + 3 in self.num_list and flop_nums[1] + 1 in self.num_list:
                     flop1_inside_straight_draw = True if flop_nums == self.flop1_nums else flop1_inside_straight_draw
                     flop2_inside_straight_draw = True if flop_nums == self.flop2_nums else flop2_inside_straight_draw
             if flop_nums[0] - flop_nums[1] == 2:  # 10 8 ; I have 12 9 or 9 6 or 12 11
@@ -3180,7 +3200,7 @@ class FillHandOnFlop(FlopHelper):
         if self.is_board_paired_on_flop1 or self.is_flush_completed_on_flop1:
             flush_draw_flop1 = False
         if self.is_board_paired_on_flop2 or self.is_flush_completed_on_flop2:
-            flush_draw_flop1 = False
+            flush_draw_flop2 = False
         return flush_draw_flop1, flush_draw_flop2
 
     def flopped_bare_ace_flush_complete(self):
@@ -3222,9 +3242,9 @@ class FillHandOnFlop(FlopHelper):
         if len(all_pairs_flop2) >= 2:
             flopped_two_pairs_on_flop2 = True
         # nullifying if board paired, flush/straight completed
-        if self.is_board_paired_on_flop1 or self.is_flush_completed_on_flop1 or self.is_straight_completed_on_flop1:
+        if self.is_board_paired_on_flop1 or self.is_flush_completed_on_flop1:
             flopped_two_pairs_on_flop1 = False
-        if self.is_board_paired_on_flop2 or self.is_flush_completed_on_flop2 or self.is_straight_completed_on_flop2:
+        if self.is_board_paired_on_flop2 or self.is_flush_completed_on_flop2:
             flopped_two_pairs_on_flop2 = False
         return flopped_two_pairs_on_flop1, flopped_two_pairs_on_flop2
 

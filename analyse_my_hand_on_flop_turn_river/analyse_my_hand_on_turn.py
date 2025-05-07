@@ -450,7 +450,15 @@ class AnalyseTurnDecision:
                     if my_SPR_before_any_betting >= 3 and higest_SPR_of_other_players_in_pot >= 3:
                         if not guy_to_right_bet_size:
                             return 'BET', False
-        # breakpoint()
+        # bot_run113 continuation from the flop
+        # again if face any resistance, fold. Unless SPR is shallow, then get it in.
+        if AMHOF.house_bcp_not_shared_flop1 or AMHOF.house_bcp_not_shared_flop2:
+            if extra_information.get('i_bet_on_flop'):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+            if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
+                return 'BET', False
+
         # Check folding, my hand is not strong enough
         if not guy_to_right_bet_size:
             return 'CALL', False

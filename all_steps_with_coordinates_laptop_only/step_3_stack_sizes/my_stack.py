@@ -106,9 +106,17 @@ def get_stack_sizes(my_position, fold_tracker, pot_size):
 				new_im = im.resize((100, 45))
 				current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
 				stack_tracker[current_position] = current_stack
-				stack_tracker[key] = float(stack_tracker[my_position])
-				print(f'tried detecting my stack twice, but it does not work, detected as {current_stack}')
-				logger.info(f'tried detecting my stack twice, but it does not work, detected as {current_stack}')
+				try:
+					stack_tracker[key] = float(stack_tracker[my_position])
+				except:
+					logger.info(f'tried detecting my stack twice, but it does not work, detected as {current_stack}')
+					raise Exception
+
+	# bot_run113_flop_scenario2 it detected my stack as 0, consequently detecting my SPR as 0, and betting when it should not
+	# I set myself as never folded, so my stack should never be 0, unless I am all in, but then we would not be here
+	if stack_tracker[my_position] == 0:
+		logger.info('my stack detected as 0, should not continue, raising exception')
+		raise Exception
 	return stack_tracker
 
 
