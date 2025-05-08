@@ -320,6 +320,24 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                 if guy_to_right_bet_size and not has_it_been_three_bet:
                     return True, 'CALL', False
 
+        # bot_run110_scenario1 checked on turn or I bet, one turn nothing completed other straight completed
+        # board paired on non-completed turn, and non-obv straight completed on other board, and I have nut or second nut straight
+        # I am heads up with someone
+        # Should bet if checked to me or BET out if OOP.
+        # If I have weaker straight, then only BET if I am IP and checked to me
+        # fold to any resistance
+
+        if extra_information.get('i_bet_on_turn') or extra_information.get('checked_on_turn') and no_players_in_pot == 2:
+            if (AMHOT.nothing_completed_turn1 and AMHOR.did_board_pair_on_river1 and (self.rivered_second_nut_straight_river2 or AMHOR.did_i_river_straight_on_river2=='nut_straight')) or \
+                    (AMHOT.nothing_completed_turn2 and AMHOR.did_board_pair_on_river2 and (self.rivered_second_nut_straight_river1 or AMHOR.did_i_river_straight_on_river1=='nut_straight')):
+                if not guy_to_right_bet_size:
+                    return True, 'BET', False
+            # As per comments above, if I have a weaker straight, then only bet if it has been checked to me
+            if AMHOT.nothing_completed_turn1 and AMHOR.did_board_pair_on_river1 and AMHOR.did_i_river_straight_on_river2 or \
+                    AMHOT.nothing_completed_turn2 and AMHOR.did_board_pair_on_river2 and AMHOR.did_i_river_straight_on_river1:
+                if no_players_to_act_ahead_of_me == 0 and not guy_to_right_bet_size:
+                    return True, 'BET', False
+
         return False, 'blank', 'blank'
 
     def flush_on_river_play(self, AMHOF, AMHOR, AMHOT, hand_ratings_river1_summary,

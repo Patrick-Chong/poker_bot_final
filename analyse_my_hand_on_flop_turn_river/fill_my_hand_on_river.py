@@ -10,6 +10,9 @@ Two people can have nut straight but two people cannot have nut flush; the latte
 """
 from collections import Counter
 import logging
+
+from h5py.h5z import FLAG_SKIP_EDC
+
 logging.basicConfig(filename='test2.txt',
                     filemode='a',
                     format='%(asctime)s, %(message)s',
@@ -90,6 +93,10 @@ class FillMyHandOnRiver:
         self.did_i_river_flush_on_river1, self.did_i_river_flush_on_river2 = self.did_i_river_flush_on_river()
 
         self.did_i_river_straight_on_river1, self.did_i_river_straight_on_river2 = self.did_i_river_straight_on_river()
+        self.rivered_second_nut_straight_gen = self.rivered_second_nut_straight()
+        self.rivered_second_nut_straight_river1 = self.rivered_second_nut_straight_gen[0]
+        self.rivered_second_nut_straight_river2 = self.rivered_second_nut_straight_gen[1]
+
         self.did_i_river_set_on_river1, self.did_i_river_set_on_river2 = self.did_i_river_set_on_river()
         # Nullify set if we hit any sort of house
         self.did_i_river_set_on_river1 = False if self.did_i_river_quads_or_house_on_river1 else self.did_i_river_set_on_river1
@@ -850,6 +857,15 @@ class FillMyHandOnRiver:
         did_i_river_any_straight_on_river2 = False if self.did_flush_completed_on_river2 or self.did_board_pair_on_river2 else did_i_river_any_straight_on_river2
 
         return did_i_river_any_straight_on_river1, did_i_river_any_straight_on_river2
+
+    def rivered_second_nut_straight(self):
+        rivered_second_nut_straight_river1 = False
+        rivered_second_nut_straight_river2 = False
+        if len(self.two_card_combi_completing_straight_on_river1) >= 2:
+            rivered_second_nut_straight_river1 = True if all(card in self.num_list for card in self.two_card_combi_completing_straight_on_river1[1]) else False
+        if len(self.two_card_combi_completing_straight_on_river2) >= 2:
+            rivered_second_nut_straight_river2 = True if all(card in self.num_list for card in self.two_card_combi_completing_straight_on_river2[1]) else False
+        return rivered_second_nut_straight_river1, rivered_second_nut_straight_river2
 
     def did_i_river_set_on_river(self):
         """

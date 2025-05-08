@@ -732,6 +732,7 @@ class AnalyseFlopDecision:
         This function will cover cases where I flopped nut straight and OTHER BOARD IS NOTTT COMPLETE.
         Because if it was completed, it would have been picked up in a function higher up than this.
         """
+
         # Bot_run41_scenario1 - nut straight one flop, and overpair with (two) inside straight draws on other flop; I am IP
         # If nut straight flop is closed and rainbow -> GET IT IN
         if (AMHOF.flopped_nut_straight_flop1 and AMHOF.flopped_inside_straight_draw_on_flop2 and AMHOF.overpair_on_flop2) or \
@@ -766,6 +767,20 @@ class AnalyseFlopDecision:
         if (AMHOF.flopped_nut_straight_flop1 and AMHOF.open_or_closed_straight_flop1 == 'C' and AMHOF.is_flop1_rainbow and AMHOF.flopped_what_set_flop2 and AMHOF.nothing_completed_flop2) or \
                 (AMHOF.flopped_nut_straight_flop2 and AMHOF.open_or_closed_straight_flop2 == 'C' and AMHOF.is_flop2_rainbow and AMHOF.flopped_what_set_flop1 and AMHOF.nothing_completed_flop1):
             return True, 'BET', False
+
+        # Very similar to directly below, but I have second or nut flush to go along with nut straight!
+        # bot_run110 scenario1 nut straight with second nut flush draw and other board one_toned lower cards straight draw, and I have top pair
+        if (AMHOF.flopped_nut_straight_flop1 and (AMHOF.flopped_nut_flush_draw_flop1 or AMHOF.flopped_second_nut_flush_draw_flop1) and AMHOF.flop2_one_toned_lower_cards_straight_draw and AMHOF.flop2_nums[0] in self.num_list) or \
+                (AMHOF.flopped_nut_straight_flop2 and (AMHOF.flopped_nut_flush_draw_flop2 or AMHOF.flopped_second_nut_flush_draw_flop2) and AMHOF.flop1_one_toned_lower_cards_straight_draw and AMHOF.flop1_nums[0] in self.num_list):
+            if not has_it_been_three_bet:
+                return True, 'BET', False
+            else:
+                # if I am IP I like a CALL, otherwise get it in
+                if (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot >= 3) or (
+                        no_players_in_pot == 2 and no_players_to_act_ahead_of_me == 0):
+                    return True, 'CALL', False
+                else:
+                    return True, 'BET', False
 
         # bot_run40_scenario4 nut straight one flop, two pair with top pair other board, quite dry, one-toned straight
         if (AMHOF.flopped_nut_straight_flop1 and AMHOF.open_or_closed_straight_flop1=='C' and AMHOF.flop2_one_toned) or \
@@ -855,6 +870,7 @@ class AnalyseFlopDecision:
                 else:
                     if not has_it_been_three_bet:
                         return 'CALL', False
+
         return False, 'blank', 'blank'
 
     def straight_completed_on_flop(self, hand_ratings_flop1_summary, hand_ratings_flop2_summary,

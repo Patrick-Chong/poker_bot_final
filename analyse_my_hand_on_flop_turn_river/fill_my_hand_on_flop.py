@@ -15,6 +15,8 @@ class FlopHelper:
         self.flop2 = flop2
         self.flop1_nums = [card[0] for card in flop1]
         self.flop2_nums = [card[0] for card in flop2]
+        self.flop1_suit = [card[1] for card in flop1]
+        self.flop2_suit = [card[1] for card in flop2]
         # self.flop1 = [[14, 'S'], [6, 'S'], [5, 'C']]
         self.num_list = num_list
         self.suit_list = suit_list
@@ -121,6 +123,13 @@ class FlopHelper:
         self.one_toned_flop_generator = self.one_toned_flop()
         self.flop1_one_toned = self.one_toned_flop_generator[0]
         self.flop2_one_toned = self.one_toned_flop_generator[1]
+
+        # Inspiration from bot_run110_scenario1
+        # If one-toned straight, check if the two straight draw cards are between first or second two
+        # If second two and I have two pair with top pair or just top pair, my hand is stronger than if straight draw was with first two cards
+        self.flop_one_toned_lower_cards_straight_draw_gen = self.flop_one_toned_lower_cards_straight_draw()
+        self.flop1_one_toned_lower_cards_straight_draw = self.flop_one_toned_lower_cards_straight_draw_gen[0]
+        self.flop2_one_toned_lower_cards_straight_draw = self.flop_one_toned_lower_cards_straight_draw_gen[1]
 
         # low closed straight completed helper
         self.low_closed_straight_on_flop_gen = self.low_closed_straight_on_flop()
@@ -726,6 +735,16 @@ class FlopHelper:
         flop1_one_toned = False if self.flop1_straight_flush_board_paired_nullified else flop1_one_toned
         flop2_one_toned = False if self.flop2_straight_flush_board_paired_nullified else flop2_one_toned
         return flop1_one_toned, flop2_one_toned
+
+    def flop_one_toned_lower_cards_straight_draw(self):
+        # check no flush draw and flop is one toned and second two cards are closer than first two cards
+        flop1_one_toned_straight_lower_cards_paired = True if (len(set(self.flop1_suit)) == 3 and self.flop1_one_toned and 
+                                                               self.flop1_nums[0] - self.flop1_nums[1] > self.flop1_nums[1] - self.flop1_nums[2]) else False
+        flop2_one_toned_straight_lower_cards_paired = True if (len(set(self.flop2_suit)) == 3 and self.flop2_one_toned and
+                                                               self.flop2_nums[0] - self.flop2_nums[1] > self.flop2_nums[1] - self.flop2_nums[2]) else False
+        
+        return flop1_one_toned_straight_lower_cards_paired, flop2_one_toned_straight_lower_cards_paired
+
 
     def low_closed_straight_on_flop(self):
         low_closed_straight_on_flop1 = False
