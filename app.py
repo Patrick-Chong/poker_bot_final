@@ -281,9 +281,10 @@ def my_SPR_calculator(stack_tracker, has_it_been_three_bet,
                 # HOWEVER, if someone is all in pot_size moves positions!!! - so use total_pot_including_bets
                 SPR_of_table_not_including_me[opp] = stack_tracker[opp] / total_pot_including_bets
             except:
-                os.system("echo 'hit a breakpoint'")
-                os.system("say 'hit a breakpoint'")
-                breakpoint()
+                os.system("echo 'issue assigning someones stack, raising exception please look'")
+                os.system("say 'issue assigning someones stack, raising exception please look'")
+                logger.info('issue assigning someones stack, raising exception please look')
+                raise Exception
 
     # V IMP, set my SPR to 0 in SPR_of_table_not_including_me, because I use this to
     # calculate higest_SPR_of_other_players_in_pot
