@@ -160,7 +160,7 @@ class AnalyseFlopDecision:
                 return 'BET', False
             else:
                 return 'CALL', False
-        # breakpoint()
+
         # bot_run22_scenario4_trips_underpaired_non_shared
         # Similar to the above but bottom card paired this time
         # BET from any position if raised lean towards fold, I wanted to continue if other board I have
@@ -519,7 +519,7 @@ class AnalyseFlopDecision:
                                                   AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                                   my_SPR, my_SPR_before_any_betting, has_it_been_three_bet,
                                                   higest_SPR_of_other_players_in_pot, no_players_in_pot):
-        # breakpoint()
+
         # I have top set nothing complete on both flops
         if AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flopped_top_set_no_made_flush_straight_flop2:
             return 'BET', True
@@ -732,7 +732,6 @@ class AnalyseFlopDecision:
         This function will cover cases where I flopped nut straight and OTHER BOARD IS NOTTT COMPLETE.
         Because if it was completed, it would have been picked up in a function higher up than this.
         """
-        # breakpoint()
         # Bot_run41_scenario1 - nut straight one flop, and overpair with (two) inside straight draws on other flop; I am IP
         # If nut straight flop is closed and rainbow -> GET IT IN
         if (AMHOF.flopped_nut_straight_flop1 and AMHOF.flopped_inside_straight_draw_on_flop2 and AMHOF.overpair_on_flop2) or \
@@ -843,6 +842,19 @@ class AnalyseFlopDecision:
             # Even if 3-bet I am still calling, with intentions of getting it in on the turn if my nut straight holds.
             return True, 'CALL', True
 
+        # bot_run111 scenario1 nut straight closed one flop, other top pair with flush draw above 10
+        # checked to me in position, should BET
+        # if just flush draw above ten on other board? - should BET still I think
+        # TODO: worth adding if I have overcards/top pair to the board, this makes a difference, especially when one board is completed!
+        if (AMHOF.flopped_nut_straight_flop1 and AMHOF.open_or_closed_straight_flop1=='C' and AMHOF.flopped_nut_flush_draw_above_ten_flop2) or \
+                (AMHOF.flopped_nut_straight_flop2 and AMHOF.open_or_closed_straight_flop2 == 'C' and AMHOF.flopped_nut_flush_draw_above_ten_flop1):
+            if (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot >= 3) or (
+                    no_players_in_pot == 2 and no_players_to_act_ahead_of_me == 0):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    if not has_it_been_three_bet:
+                        return 'CALL', False
         return False, 'blank', 'blank'
 
     def straight_completed_on_flop(self, hand_ratings_flop1_summary, hand_ratings_flop2_summary,

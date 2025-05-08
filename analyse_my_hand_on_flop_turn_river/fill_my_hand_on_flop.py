@@ -1137,6 +1137,9 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_bare_ace_flush_complete_flop1 = self.flopped_bare_ace_flush_complete_gen[0]
         self.flopped_bare_ace_flush_complete_flop2 = self.flopped_bare_ace_flush_complete_gen[1]
 
+        self.flopped_second_nut_flush_draw_with_two_pair_with_top_pair_flop1 = True if self.flopped_second_nut_flush_draw_flop1 and self.flopped_two_pair_with_top_pair_flop1 else False
+        self.flopped_second_nut_flush_draw_with_two_pair_with_top_pair_flop2 = True if self.flopped_second_nut_flush_draw_flop2 and self.flopped_two_pair_with_top_pair_flop2 else False
+
         # Flopped Trips and Houses
         self.trips_checker_generator = self.trips_checker()
         self.flopped_trips_tcp_three_more_overcards_flop1 = self.trips_checker_generator[0]
@@ -1352,7 +1355,8 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop1_draw['weak_draw']['flopped_second_nut_flush_draw_on_straight_completed_flop1'] = self.flopped_second_nut_flush_draw_on_straight_completed_flop1
         # bot_run97 57:46 folded to min/fake bet, I have trips with 3 overs
         hand_ratings_flop1_draw['weak_draw']['flopped_trips_tcp_three_more_overcards_flop1'] = self.flopped_trips_tcp_three_more_overcards_flop1
-        
+        # bot_run111_scenario2 second nut flush draw with top pair with top pair
+        hand_ratings_flop1_draw['weak_draw']['flopped_second_nut_flush_draw_with_two_pair_with_top_pair_flop1'] = self.flopped_second_nut_flush_draw_with_two_pair_with_top_pair_flop1
         # flop2
         hand_ratings_flop2_draw['weak_draw']['flopped_nut_wrap_on_non_rainbow_board_flop2'] = self.flopped_nut_wrap_on_non_rainbow_board_flop2
         hand_ratings_flop2_draw['weak_draw']['flopped_any_straight_draw_flop2'] = self.flopped_any_straight_draw_flop2

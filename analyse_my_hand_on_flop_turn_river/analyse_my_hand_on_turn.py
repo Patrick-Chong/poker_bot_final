@@ -459,6 +459,24 @@ class AnalyseTurnDecision:
             if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
                 return 'BET', False
 
+        # bot_run111_scenario2 hit second nut flush on turn, and trips on other turn
+        # I am in position and it is checked to me; even if only second nut flush I should bet as semi-bluff; or maybe take free card and call on river?
+        if (AMHOT.turned_second_nut_flush_turn1 and AMHOT.turned_trips_turn2) or \
+                (AMHOT.turned_second_nut_flush_turn2 and AMHOT.turned_trips_turn1):
+            if no_players_to_act_ahead_of_me == 0 or (
+                    no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    if not has_it_been_three_bet:
+                        return 'CALL', False
+            # I am OOP
+            else:
+                if extra_information.get('checked_on_flop'):
+                    if guy_to_right_bet_size and not has_it_been_three_bet:
+                        # calling down, my hand is too strong to fold
+                        return 'CALL', False
+
         # Check folding, my hand is not strong enough
         if not guy_to_right_bet_size:
             return 'CALL', False
@@ -782,7 +800,7 @@ class AnalyseTurnDecision:
                                       hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
                                       my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet, am_i_in_position_to_bettor,
                                       higest_SPR_of_other_players_in_pot):
-        # breakpoint()
+
         # two helpers to be used further down below
         straight_completed_on_flop1 = True if AMHOF.is_straight_completed_on_flop1 else False
         straight_completed_on_flop2 = True if AMHOF.is_straight_completed_on_flop2 else False
@@ -1081,7 +1099,7 @@ class AnalyseTurnDecision:
                                 no_players_in_pot == 2 and no_players_to_act_ahead_of_me == 0):
                             if not guy_to_right_bet_size:
                                 return True, 'BET', False
-                    # breakpoint()
+
         return False, 'filler', 'filler'
 
 
