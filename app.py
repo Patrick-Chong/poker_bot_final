@@ -674,19 +674,7 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
     chips_detection = cc.detect_chips_in_front_of_players(my_position)
     player_plaques = get_plaques(my_position, chips_detection)  # dictionary of player position to their color of plaque
     pot_size = PSABM.pot_size(big_blind)
-    if pot_size == 0:
-        # MUST GET pot_size right; a lot of things like guy_to_right_bet_size is based on it!!!
-        os.system("echo 'pot size could not be detected, setting it to three point two ON THE FLOP, please look'")
-        os.system("say 'pot size could not be detected, setting it to three point two ON THE FLOP, please look'")
-        logger.error(f'#########  WARNING:  pot_size detected as 0 ##########################')
-        logger.error(f'#########  WARNING:  Setting it to 3.2 ON THE FLOP ##########################')
-        if not any(chips_detection[chips] for chips in chips_detection):
-            # Only set it if no one bet.
-            pot_size = 3.2
-        else:
-            os.system("echo 'pot size could not be detected, folding hand and moving to next hand'")
-            os.system("say 'pot size could not be detected, folding hand and moving to next hand'")
-            raise Exception
+
     if pot_size > big_blind * 100 * 6:
         os.system("echo 'pot size detected as a huge number, folding please look'")
         os.system("say 'pot size detected as a huge number, folding please look'")
@@ -766,19 +754,6 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
     chips_detection = cc.detect_chips_in_front_of_players(my_position)
     player_plaques = get_plaques(my_position, chips_detection)  # dictionary of player position to their color of plaque
     pot_size = PSABM.pot_size(big_blind)
-    if pot_size == 0:
-        # MUST GET pot_size right; a lot of things like guy_to_right_bet_size is based on it!!!
-        os.system("echo 'pot size could not be detected, setting it to three point two ON THE TURN please look'")
-        os.system("say 'pot size could not be detected, setting it to three point two ON THE TURN please look'")
-        logger.error(f'#########  WARNING:  pot_size detected as 0 ##########################')
-        logger.error(f'#########  WARNING:  Setting it to 3.2 ON THE FLOP ##########################')
-        if not any(chips_detection[chips] for chips in chips_detection):
-            # Only set it if no one bet.
-            pot_size = 3.2
-        else:
-            os.system("echo 'pot size could not be detected, folding hand and moving to next hand'")
-            os.system("say 'pot size could not be detected, folding hand and moving to next hand'")
-            raise Exception
     if pot_size > big_blind * 100 * 6:
         os.system("echo 'pot size detected as a huge number, folding please look'")
         os.system("say 'pot size detected as a huge number, folding please look'")

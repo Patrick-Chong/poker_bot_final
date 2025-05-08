@@ -73,11 +73,13 @@ class PotSizeAndActionBehindMe:
 				return final_pot_size
 			except:
 				# WARNING!!!!!
-				# You cannot set pot_size to total_bet_amount_under_pot;
+				# You CANNOT set pot_size to total_bet_amount_under_pot;
 				# Because I calculate guy_to_right_bet_size = 0 based on comparing pot_size and total_pot_size_incl_bets
-
-				# Could not detect pot_size image, so look if can detect total_bet_amount_under_pot
-				return 0
+				###### MUST GET pot_size right; a lot of things like guy_to_right_bet_size is based on it!!! ######
+				os.system("echo 'pot size could not be detected, setting it to three point two ON THE FLOP, please look'")
+				os.system("say 'pot size could not be detected, setting it to three point two ON THE FLOP, please look'")
+				logger.error(f'#########  WARNING:  Setting it to 3.2 ON THE FLOP ##########################')
+				return 3.2
 
 	def total_bet_amount_under_pot(self, big_blind):
 		"""

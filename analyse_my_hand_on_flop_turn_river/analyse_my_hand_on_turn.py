@@ -1120,6 +1120,12 @@ class AnalyseTurnDecision:
                             if not guy_to_right_bet_size:
                                 return True, 'BET', False
 
+        # bot_run103 top set on both turns, BET but not 3-bet, SPR of myself and opp >= 3
+        if AMHOT.turned_top_set_turn1 and AMHOT.turned_top_set_turn2:
+            # Can add something here that if lots of players in the pot (you know if you compare total_pot with pot, then worth calling)
+            # you have 20% equity on both boards, so maybe not, unless 4 ways?
+            if guy_to_right_bet_size and not has_it_been_three_bet:
+                return 'BET', False
         return False, 'filler', 'filler'
 
 
