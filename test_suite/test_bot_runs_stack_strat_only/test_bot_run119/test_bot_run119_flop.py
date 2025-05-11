@@ -43,6 +43,8 @@ class TestScenarios(TestFlopScenarios):
         - If I am last to act, one board paired and I have overpair.
         Other board I have top two pair and nut flush draw (likely have overpair because of overpair on
         other flop which is nice).
+        - Note SPR should also be >= 6 lets say, since I want the other person to be able to fold later on.
+        - Also, lets say the non pair card is <= 7 so odds are a higher card will come on the turn
 
         N.B. Doesn't need to be multiway, can be heads up, because if a higher card comes on the board
         pairing flop on the turn, opp will slow down!
@@ -68,6 +70,48 @@ class TestScenarios(TestFlopScenarios):
         SPR_of_table_not_including_me ={4: 10.788888888888888, 5: 0, 6: 4.222222222222221, 1: 0, 2: 0, 3: 0}
         am_i_in_position_to_bettor =False
         extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False}
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list, flop1, flop2, my_position, extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,
+                                                                       no_players_in_pot, total_pot_including_bets, SPR_of_table_not_including_me,
+                                                                       am_i_in_position_to_bettor)
+        breakpoint()
+        assert action_on_flop == 'BET'
+        assert check_raise_hand_condition
+
+# bot_run119 05:17
+    def test_bot_run_scenario2(self):
+        """
+        I have trips tcp with 4 overcards, that's 48% chanves of hitting house by the river.
+        And other board I have top two pairs.
+
+        I should BET out.
+        """
+        my_position = 1
+        num_list = [13, 12, 11, 10, 8, 3]
+        suit_list = ['D', 'H', 'D', 'H', 'H', 'C']
+        big_blind = 0.1
+
+        flop1, flop2 = [[12, 'C'], [8, 'S'], [6, 'C']], [[13, 'H'], [13, 'C'], [6, 'H']]
+        pot_size = 2.25
+        total_pot_including_bets = 2.25
+        guy_to_right_bet_size = 0
+        has_it_been_three_bet = False
+        player_plaques = {1: 'grey', 2: 'grey', 3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey'}
+        fold_tracker = {2: True, 3: False, 4: False, 5: False, 6: False, 1: False}
+        chips_detection = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False}
+        no_players_to_act_ahead_of_me = 4
+        no_players_in_pot = 5
+        my_SPR = 868.8888888888889
+        my_SPR_before_any_betting = 868.8888888888889
+        stack_tracker = {1: 1955.0, 2: 0, 3: 24.09, 4: 7.85, 5: 36.38, 6: 9.99}
+        SPR_of_table_not_including_me ={1: 0, 2: 0.0, 3: 10.706666666666667, 4: 3.488888888888889, 5: 16.16888888888889, 6: 4.44}
+        am_i_in_position_to_bettor =False
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False}
 
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list, flop1, flop2, my_position, extra_information)
 

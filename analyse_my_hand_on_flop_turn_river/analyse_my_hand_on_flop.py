@@ -392,15 +392,16 @@ class AnalyseFlopDecision:
         # bot_run119_scenario1 top two pair nut flush draw one flop
         # other flop is paired and I have overpair to it. It is only BET and not 3-bet
         # Crucially I am last to act!
-
-        # LEFT OFF HERE
-        # # TODO: continue on the turn/river if it is heads up, if opp checks on turn and I am OOP on the river worth a bet
-        # if (AMHOF.is_board_paired_on_flop1 and AMHOF.overpair_on_flop1 and AMHOF.flopped_top_two_pair_flop2 and AMHOF.flopped_nut_flush_draw_flop2) or \
-        #     (AMHOF.is_board_paired_on_flop2 and AMHOF.overpair_on_flop2 and AMHOF.flopped_top_two_pair_flop1 and AMHOF.flopped_nut_flush_draw_flop1):
-        #     if no_players_to_act_ahead_of_me == 0 and not guy_to_right_bet_size:
-        #         return 'BET', False
-        #     if no_players_to_act_ahead_of_me == 0 and guy_to_right_bet_size and not has_it_been_three_bet:
-        #         return 'CALL', False
+        # Also important SPR >= 6 for me and bettor and say non-paired card is <= 7 (so turn card likely to be higher)
+        # TODO: continue on the turn/river if it is heads up, if opp checks on turn and I am OOP on the river worth a bet
+        if AMHOF.high_or_low_paired_board_flop1=='high' or AMHOF.high_or_low_paired_board_flop2=='high':
+            if (AMHOF.is_board_paired_on_flop1 and AMHOF.flop1_nums[2] <= 7 and AMHOF.overpair_on_flop1 and AMHOF.flopped_top_two_pair_flop2 and AMHOF.flopped_nut_flush_draw_flop2) or \
+                    (AMHOF.is_board_paired_on_flop2 and AMHOF.flop2_nums[2] <= 7 and AMHOF.overpair_on_flop2 and AMHOF.flopped_top_two_pair_flop1 and AMHOF.flopped_nut_flush_draw_flop1):
+                if no_players_to_act_ahead_of_me == 0 and not guy_to_right_bet_size:
+                    return 'BET', False
+                if no_players_to_act_ahead_of_me == 0 and guy_to_right_bet_size and not has_it_been_three_bet:
+                    if my_SPR_before_any_betting >= 6 and higest_SPR_of_other_players_in_pot >= 6:
+                        return 'CALL', False
 
         # SEMI Bluff
         # bot_run70_scenario3 I have flush above 10, and nothing on paired board
