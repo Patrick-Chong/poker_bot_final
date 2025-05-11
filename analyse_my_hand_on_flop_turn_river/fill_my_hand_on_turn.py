@@ -339,7 +339,6 @@ class FillMyHandOnTurn:
         # creating these two for logging, otherwise dictionary cannot have two of same keys- bottom of this page!
         self.turned_straight_flush_on_turn1 = self.straight_flush_on_turn_gen[0]
         self.turned_straight_flush_on_turn2 = self.straight_flush_on_turn_gen[1]
-        
 
         self.turned_non_shared_nut_house = self.turned_non_shared_nut_house_on_turn()
         self.turned_non_shared_nut_house_turn1 = self.turned_non_shared_nut_house[0]
@@ -366,6 +365,10 @@ class FillMyHandOnTurn:
         self.turned_trips_tcp_with_overcards_on_turn = self.turned_trips_tcp_with_overcards()
         self.turned_trips_tcp_with_overcards_turn1 = self.turned_trips_tcp_with_overcards_on_turn[0]
         self.turned_trips_tcp_with_overcards_turn2 = self.turned_trips_tcp_with_overcards_on_turn[1]
+
+        self.turned_trips_tcp_with_three_or_more_overcards = self.turned_trips_tcp_with_three_or_more_overcards_turn()
+        self.turned_trips_tcp_with_three_or_more_overcards_turn1 = self.turned_trips_tcp_with_three_or_more_overcards[0]
+        self.turned_trips_tcp_with_three_or_more_overcards_turn2 = self.turned_trips_tcp_with_three_or_more_overcards[1]
 
         # turned trips non-shared
         self.turned_trips_non_shared_gen = self.turned_trips_non_shared()
@@ -2407,6 +2410,11 @@ class FillMyHandOnTurn:
             if any(card > self.turn2_nums[2] for card in self.num_list):
                 turned_trips_tcp_with_overcards_turn2 = True
         return turned_trips_tcp_with_overcards_turn1, turned_trips_tcp_with_overcards_turn2
+
+    def turned_trips_tcp_with_three_or_more_overcards_turn(self):
+        turned_trips_tcp_with_three_or_more_overcards_turn1 = True if self.turned_trips_tcp_with_overcards_turn1 and sum(num for num in self.num_list if num > self.turn1_nums[2]) >= 3 else False
+        turned_trips_tcp_with_three_or_more_overcards_turn2 = True if self.turned_trips_tcp_with_overcards_turn2 and sum(num for num in self.num_list if num > self.turn2_nums[2]) >= 3 else False
+        return turned_trips_tcp_with_three_or_more_overcards_turn1, turned_trips_tcp_with_three_or_more_overcards_turn2
 
     def turned_set_with_something_completed(self):
         turned_top_set_with_something_completed_turn1 = False

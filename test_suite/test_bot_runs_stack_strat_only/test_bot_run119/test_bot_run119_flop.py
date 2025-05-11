@@ -124,3 +124,53 @@ class TestScenarios(TestFlopScenarios):
         breakpoint()
         assert action_on_flop == 'BET'
         assert check_raise_hand_condition
+
+# bot_run119 08:33
+    def test_bot_run_scenario3(self):
+        """
+        I am last to act, have nut wrap on rainbow flop one flop.
+
+        Other flop A2345 straight completed.
+        Checked to me -> BET
+
+        Adding:
+        - A2345 straight completing, this is different to others completing.
+        Someone they are harder to hit and less redraws, especially if straight is CLOSED.
+
+        So in this scenairo make sure that straight is closed for me to SEMI BLUFF.
+        It makes a difference for sure, especially if someone has a flush draw to go with
+        open straight draw, then they will continue and we dont want that.
+        """
+        my_position = 6
+        num_list = [13, 12, 11, 11, 3, 2]
+        suit_list = ['H', 'C', 'H', 'D', 'H', 'D']
+        big_blind = 0.1
+
+        flop1, flop2 = [[14, 'D'], [4, 'C'], [3, 'C']], [[14, 'H'], [10, 'D'], [2, 'S']]
+        pot_size = 1.8
+        total_pot_including_bets = 1.8
+        guy_to_right_bet_size = 0
+        has_it_been_three_bet = False
+        player_plaques = {6: 'grey', 1: 'grey', 2: 'blue', 3: 'blue', 4: 'grey', 5: 'grey'}
+        fold_tracker = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False}
+        chips_detection = {6: False, 1: False, 2: False, 3: False, 4: False, 5: False}
+        no_players_to_act_ahead_of_me = 0
+        no_players_in_pot = 6
+        my_SPR = 10.944444444444445
+        my_SPR_before_any_betting = 10.944444444444445
+        stack_tracker = {6: 19.7, 1: 6.1, 2: 23.63, 3: 6.55, 4: 38.05, 5: 8.04}
+        SPR_of_table_not_including_me ={6: 0, 1: 3.3888888888888884, 2: 13.127777777777776, 3: 3.638888888888889, 4: 21.138888888888886, 5: 4.466666666666666}
+        am_i_in_position_to_bettor =False
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'my_on_river_action': 'FOLD'}
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list, flop1, flop2, my_position, extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,
+                                                                       no_players_in_pot, total_pot_including_bets, SPR_of_table_not_including_me,
+                                                                       am_i_in_position_to_bettor)
+        breakpoint()
+        assert action_on_flop == 'BET'
+        assert check_raise_hand_condition

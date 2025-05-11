@@ -55,6 +55,11 @@ class FlopHelper:
         self.two_card_combis_that_complete_the_straight_on_flop2 = self.made_straight_on_flop_generator[4]
         self.open_or_closed_straight_flop2 = self.made_straight_on_flop_generator[5]  # open: 2,5,6  ; closed: 2 3 6
 
+        # Inspo: bot_run119_scenario3
+        self.A2345_straight_completed = self.A2345_straight_completed_on_flop()
+        self.A2345_straight_completed_flop1 = self.A2345_straight_completed[0]
+        self.A2345_straight_completed_flop1 = self.A2345_straight_completed[1]
+
         # DRAWS AVAILABLE ON FLOP (flush, wrap, straight?)
         # Is there a flush draw on flop
         self.flush_draw_on_flop_generator = self.flush_draw_on_flop()
@@ -388,6 +393,12 @@ class FlopHelper:
         return is_straight_completed_on_flop1, all_two_card_straight_completing_combi_on_flop1,\
                open_or_closed_straight_flop1, is_straight_completed_on_flop2,\
                all_two_card_straight_completing_combi_on_flop2, open_or_closed_straight_flop2
+
+    def A2345_straight_completed_on_flop(self):
+        A2345_straight_cards = [14, 2, 3, 4, 5]
+        A2345_straight_completed_on_flop1 = True if all([num in A2345_straight_cards for num in self.flop1_nums]) else False
+        A2345_straight_completed_on_flop2 = True if all([num in A2345_straight_cards for num in self.flop2_nums]) else False
+        return A2345_straight_completed_on_flop1, A2345_straight_completed_on_flop2
 
     # DRAWS
     def flush_draw_on_flop(self):
@@ -1169,6 +1180,11 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_non_top_card_paired_trips_three_more_overcards_flop2 = self.trips_checker_generator[5]
         self.flopped_non_top_card_paired_trips_less_than_three_overcards_flop1 = self.trips_checker_generator[6]
         self.flopped_non_top_card_paired_trips_less_than_three_overcards_flop2 = self.trips_checker_generator[7]
+
+        # N.B. 4 or more overcards on flop means 48% of hitting one by the river
+        self.flopped_trips_tcp_four_more_overcards = self.flopped_trips_tcp_four_more_overcards_flop()
+        self.flopped_trips_tcp_four_more_overcards_flop1 = self.flopped_trips_tcp_four_more_overcards[0]
+        self.flopped_trips_tcp_four_more_overcards_flop2 = self.flopped_trips_tcp_four_more_overcards[1]
 
         # Rating trips 6 made - move down here so nothing crashes
         self.flopped_trips_flop1 = True if (
@@ -2122,6 +2138,16 @@ class FillHandOnFlop(FlopHelper):
                top_card_paired_trips_less_than_three_overcards_flop1, top_card_paired_trips_less_than_three_overcards_flop2, \
                non_top_card_paired_trips_three_more_overcards_flop1, non_top_card_paired_trips_three_more_overcards_flop2, \
                non_top_card_paired_trips_less_than_three_overcards_flop1, non_top_card_paired_trips_less_than_three_overcards_flop2
+
+    def flopped_trips_tcp_four_more_overcards_flop(self):
+        """Adding this because 4 ovecards means 48% of hitting one by the river.
+
+        Note in check below I check that I have trips tcp with 3 or more overcards,
+        because that saved me the work of having to check that I have trips and that the
+        board is paired on the flop."""
+        flopped_trips_tcp_four_more_overcards_flop1 = True if sum(num for num in self.num_list if num > self.flop1_nums[2]) >= 4 and self.flopped_trips_tcp_three_more_overcards_flop1 else False
+        flopped_trips_tcp_four_more_overcards_flop2 = True if sum(num for num in self.num_list if num > self.flop2_nums[2]) >= 4 and self.flopped_trips_tcp_three_more_overcards_flop2 else False
+        return flopped_trips_tcp_four_more_overcards_flop1, flopped_trips_tcp_four_more_overcards_flop2
 
     def nut_straight_on_closed_rainbow_board(self):
         flopped_nut_straight_on_closed_rainbow_flop1 = False
