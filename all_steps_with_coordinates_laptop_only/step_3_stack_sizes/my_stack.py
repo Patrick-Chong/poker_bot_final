@@ -67,8 +67,11 @@ def get_stack_sizes(my_position, fold_tracker, pot_size):
 	# Cleaning up the stack sizes, they will be floats after the clean
 	for key in stack_tracker:
 		if fold_tracker[key]:  # they have folded or seat is empty
-			stack_tracker[key] = 0
-			continue
+			if key == my_position:
+				pass
+			else:
+				stack_tracker[key] = 0
+				continue
 		stack = stack_tracker.get(key)
 		hand = ''
 		for num in stack:
@@ -116,6 +119,7 @@ def get_stack_sizes(my_position, fold_tracker, pot_size):
 	# I set myself as never folded, so my stack should never be 0, unless I am all in, but then we would not be here
 	if stack_tracker[my_position] == 0:
 		logger.info('my stack detected as 0, should not continue, raising exception')
+		stack1.show()
 		raise Exception
 	return stack_tracker
 

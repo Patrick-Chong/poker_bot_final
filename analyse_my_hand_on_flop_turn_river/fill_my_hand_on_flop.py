@@ -58,7 +58,7 @@ class FlopHelper:
         # Inspo: bot_run119_scenario3
         self.A2345_straight_completed = self.A2345_straight_completed_on_flop()
         self.A2345_straight_completed_flop1 = self.A2345_straight_completed[0]
-        self.A2345_straight_completed_flop1 = self.A2345_straight_completed[1]
+        self.A2345_straight_completed_flop2 = self.A2345_straight_completed[1]
 
         # DRAWS AVAILABLE ON FLOP (flush, wrap, straight?)
         # Is there a flush draw on flop
