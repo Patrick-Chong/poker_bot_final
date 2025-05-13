@@ -281,9 +281,10 @@ def my_SPR_calculator(stack_tracker, has_it_been_three_bet,
                 # HOWEVER, if someone is all in pot_size moves positions!!! - so use total_pot_including_bets
                 SPR_of_table_not_including_me[opp] = stack_tracker[opp] / total_pot_including_bets
             except:
-                os.system("echo 'hit a breakpoint'")
-                os.system("say 'hit a breakpoint'")
-                breakpoint()
+                os.system("echo 'issue assigning someones stack, raising exception please look'")
+                os.system("say 'issue assigning someones stack, raising exception please look'")
+                logger.info('issue assigning someones stack, raising exception please look')
+                raise Exception
 
     # V IMP, set my SPR to 0 in SPR_of_table_not_including_me, because I use this to
     # calculate higest_SPR_of_other_players_in_pot
@@ -468,7 +469,7 @@ def check_real_three_bet(player_plaques, pot_size, total_pot_including_bets, chi
     BUT I THINK BELOW CALCULATION ACCOUNTS FOR THIS!!!
     """
     # If there are two oranges, including mine, then either I raised or someone else did
-    if chips_detection[my_position] == 'orange' and any(chips_detection[opp] for opp in chips_detection if player_plaques[opp] in ('orange', 'pink')):
+    if player_plaques[my_position] == 'orange' and any(chips_detection[opp] for opp in chips_detection if player_plaques[opp] in ('orange', 'pink')):
         # See bot_run97_scenario5 on turn, I bet someone raised it 3.3X, I expect a call bot folds as it considers it 3-bet
         # So adding something special here that if hu and guy three-bets and is all in and bet is <= 4, then call
         # I set it to just a BET rather than 3-bet so that I call!
@@ -501,7 +502,7 @@ def go_to_the_right_street(action, street_we_are_on, extra_information,
                            my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
                            hand_ratings_board1_summary, hand_ratings_board2_summary,
                            flop_turn_river_cards_board_1, flop_turn_river_cards_board_2,
-                           AMHOF, AMHOT, AMHOR):
+                           AMHOF, AMHOT, AMHOR, pot_size, PSABM):
 
     if street_we_are_on == 'pre_flop_play':
         print('Running analysis pre_flop to see what action to take')
@@ -513,7 +514,7 @@ def go_to_the_right_street(action, street_we_are_on, extra_information,
         # logger.info('Running analysis on_flop to see what action to take')
         action, extra_information = run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
                                                                     hand_ratings_board1_summary, hand_ratings_board2_summary,
-                                                                    street_we_are_on)
+                                                                    street_we_are_on, pot_size, PSABM)
     elif street_we_are_on == 'on_turn':
         print('Running analysis on_turn to see what action to take')
         # logger.info('Running analysis on_turn to see what action to take')
@@ -521,29 +522,24 @@ def go_to_the_right_street(action, street_we_are_on, extra_information,
             print('broke in app.py like 100 running turn analysis without filling in my turn hand ratings??? ')
         action, extra_information = run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
                                                                     hand_ratings_board1_summary, hand_ratings_board2_summary,
-                                                                    street_we_are_on)
+                                                                    street_we_are_on, pot_size, PSABM)
     elif street_we_are_on == 'on_river':
         print('Running analysis on_river to see what action to take')
         # logger.info('Running analysis on_river to see what action to take')
         # Note signature of run_this_on_the_river_app_dot_py is different from flop and turn, don't go change it.
         action, extra_information = run_this_on_the_river_app_dot_py(extra_information, flop_turn_river_cards_board_1, flop_turn_river_cards_board_2,
                                                                      AMHOF, AMHOT, AMHOR, my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
-                                                                     hand_ratings_board1_summary, hand_ratings_board2_summary, street_we_are_on)
+                                                                     hand_ratings_board1_summary, hand_ratings_board2_summary, street_we_are_on,
+                                                                     pot_size, PSABM)
     # print(f'my action on {street_we_are_on} is {action}')
     return action, extra_information
 
 
 def run_this_on_pre_flop_app_dot_py(does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play, street_we_are_on):
-    PSABM = PotSizeAndActionBehindMe(my_position)
-    chips_detection = cc.detect_chips_in_front_of_players(my_position)
     # N.B. pre_flop there is no pot size, only the total pot amount including bets, just take it as pot size
+    PSABM = PotSizeAndActionBehindMe(my_position)
     pot_size = PSABM.total_bet_amount_under_pot(big_blind)
-    if pot_size == 0:
-        # MUST GET pot_size right; a lot of things like guy_to_right_bet_size is based on it!!!
-        os.system("echo 'pot size could not be detected, folding please look'")
-        os.system("say 'pot size could not be detected, folding please look'")
-        logger.error(f'#########  WARNING:  pot_size detected as 0 ##########################')
-        raise Exception
+    chips_detection = cc.detect_chips_in_front_of_players(my_position)
     total_pot_including_bets = pot_size if not any(chips_detection[plyr_chips] for plyr_chips in chips_detection) else PSABM.total_bet_amount_under_pot(big_blind)
 
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
@@ -668,19 +664,10 @@ def calling_tiny_raise(my_SPR_before_any_betting, guy_to_right_bet_size, street_
 
 def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
                                     hand_ratings_board1_summary, hand_ratings_board2_summary,
-                                    street_we_are_on):
-
-    PSABM = PotSizeAndActionBehindMe(my_position)
+                                    street_we_are_on, pot_size, PSABM):
     chips_detection = cc.detect_chips_in_front_of_players(my_position)
     player_plaques = get_plaques(my_position, chips_detection)  # dictionary of player position to their color of plaque
-    pot_size = PSABM.pot_size(big_blind)
 
-    if pot_size > big_blind * 100 * 6:
-        os.system("echo 'pot size detected as a huge number, folding please look'")
-        os.system("say 'pot size detected as a huge number, folding please look'")
-        # THIS IS AN ISSUE!!! BECAUSE SPR OF EVERYONE WILL BE SET TO 0.000001 and I go all in in these
-        # cases with something weak.
-        raise Exception
     total_pot_including_bets = pot_size if not any(chips_detection[plyr_chips] for plyr_chips in chips_detection) else PSABM.total_bet_amount_under_pot(big_blind)
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
@@ -748,18 +735,11 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
 
 def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
                                     hand_ratings_turn1_summary, hand_ratings_turn2_summary,
-                                    street_we_are_on):
+                                    street_we_are_on, pot_size, PSABM):
 
-    PSABM = PotSizeAndActionBehindMe(my_position)
     chips_detection = cc.detect_chips_in_front_of_players(my_position)
     player_plaques = get_plaques(my_position, chips_detection)  # dictionary of player position to their color of plaque
-    pot_size = PSABM.pot_size(big_blind)
-    if pot_size > big_blind * 100 * 6:
-        os.system("echo 'pot size detected as a huge number, folding please look'")
-        os.system("say 'pot size detected as a huge number, folding please look'")
-        # THIS IS AN ISSUE!!! BECAUSE SPR OF EVERYONE WILL BE SET TO 0.000001 and I go all in in these
-        # cases with something weak.
-        raise Exception
+
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
     total_pot_including_bets = pot_size if not any(chips_detection[plyr_chips] for plyr_chips in chips_detection) else PSABM.total_bet_amount_under_pot(big_blind)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
@@ -839,24 +819,11 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
 def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, AMHOT, AMHOR,
                                      my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
                                      hand_ratings_river1_summary, hand_ratings_river2_summary,
-                                     street_we_are_on):
+                                     street_we_are_on, pot_size, PSABM):
 
-    PSABM = PotSizeAndActionBehindMe(my_position)
     chips_detection = cc.detect_chips_in_front_of_players(my_position)
     player_plaques = get_plaques(my_position, chips_detection)  # dictionary of player position to their color of plaque
-    pot_size = PSABM.pot_size(big_blind)
-    if pot_size == 0:
-        # MUST GET pot_size right; a lot of things like guy_to_right_bet_size is based on it!!!
-        os.system("echo 'pot size could not be detected, folding please look'")
-        os.system("say 'pot size could not be detected, folding please look'")
-        logger.error(f'#########  WARNING:  pot_size detected as 0 ##########################')
-        raise Exception
-    if pot_size > big_blind * 100 * 6:
-        os.system("echo 'pot size detected as a huge number, folding please look'")
-        os.system("say 'pot size detected as a huge number, folding please look'")
-        # THIS IS AN ISSUE!!! BECAUSE SPR OF EVERYONE WILL BE SET TO 0.000001 and I go all in in these
-        # cases with something weak.
-        raise Exception
+
     total_pot_including_bets = pot_size if not any(chips_detection[plyr_chips] for plyr_chips in chips_detection) else PSABM.total_bet_amount_under_pot(big_blind)
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
     stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
@@ -1019,7 +986,7 @@ def analyse_current_street(streets_completed, street_we_are_on, action, extra_in
                            my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
                            hand_ratings_board1_summary, hand_ratings_board2_summary,
                            flop_turn_river_cards_board_1, flop_turn_river_cards_board_2,
-                           street_to_num_mapper, AMHOF, AMHOT, AMHOR):
+                           street_to_num_mapper, AMHOF, AMHOT, AMHOR, pot_size, PSABM):
     """
     N.B. if previous_street is detected or pre_flop_edge_case has been hit, you don't wan to
     fold your current hand, instead you want to just return and run your bot from the start again!
@@ -1040,7 +1007,7 @@ def analyse_current_street(streets_completed, street_we_are_on, action, extra_in
                                                                my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
                                                                hand_ratings_board1_summary, hand_ratings_board2_summary,
                                                                flop_turn_river_cards_board_1, flop_turn_river_cards_board_2,
-                                                               AMHOF, AMHOT, AMHOR)
+                                                               AMHOF, AMHOT, AMHOR, pot_size, PSABM)
             if action == 'FOLD':
                 return 'FOLD', extra_information, False
             street_we_are_on = ftr.determine_on_what_street()
@@ -1058,11 +1025,6 @@ def analyse_current_street(streets_completed, street_we_are_on, action, extra_in
         if check_if_previous_street_detected(street_to_num_mapper, streets_completed, street_we_are_on):
             return 'FOLD', {}, 'previous_street_detected'
 
-    # Don't believe I need the below return, but my bot broke with
-    #       File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 502, in run_new_hand
-    #     action, extra_information, end_hand_reason = analyse_current_street(streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
-    # TypeError: cannot unpack non-iterable NoneType object
-    # looking on the web what causes this is if nothing is returned
     return action, extra_information, False
 
 
@@ -1117,7 +1079,9 @@ def run_new_hand(extra_information={},
                                                                                    my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
                                                                                    hand_ratings_board1_summary, hand_ratings_board2_summary,
                                                                                    flop_turn_river_cards_board_1, flop_turn_river_cards_board_2, street_to_num_mapper,
-                                                                                   AMHOF, AMHOT, AMHOR)
+                                                                                   AMHOF, AMHOT, AMHOR, pot_size, PSABM)
+                # N.B. For pot_size in argument above this line - it should always be filled, if not, something wrong with the
+                # flow of my code and I need review, so it is a non-issue
                 if end_hand_reason:
                     # If previous street detected, you don't want to fold ur current hand,
                     # you just want to re-run bot from start
@@ -1138,6 +1102,22 @@ def run_new_hand(extra_information={},
             streets_completed, misdetected_board,
             AMHOF, AMHOT, AMHOR) = fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information, AMHOF, AMHOT, AMHOR,
                                                                           num_list=num_list, suit_list=suit_list, my_position=my_position)
+
+            # Detect pot_size when we are first time on a street.
+            PSABM = PotSizeAndActionBehindMe(my_position)
+            pot_size = PSABM.pot_size(big_blind)
+            if pot_size == 0:
+                # MUST GET pot_size right; a lot of things like guy_to_right_bet_size is based on it!!!
+                os.system("echo 'pot size could not be detected, folding please look'")
+                os.system("say 'pot size could not be detected, folding please look'")
+                logger.error(f'#########  WARNING:  pot_size detected as 0 ##########################')
+                raise Exception
+            if pot_size > big_blind * 100 * 6:
+                os.system("echo 'pot size detected as a huge number, folding please look'")
+                os.system("say 'pot size detected as a huge number, folding please look'")
+                # THIS IS AN ISSUE!!! BECAUSE SPR OF EVERYONE WILL BE SET TO 0.000001 and I go all in in these
+                # cases with something weak.
+                raise Exception
 
             print(f'finished filling in my hand rating on street: {street_we_are_on}, waiting for my turn to act.')
             if misdetected_board:

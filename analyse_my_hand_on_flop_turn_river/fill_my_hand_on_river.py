@@ -306,7 +306,6 @@ class FillMyHandOnRiver:
         #     is_flush_completed_river1, nut_flush_nums_river1, nut_flush_suit_river1 = False, None, None
         # if self.did_board_pair_on_river2:
         #     is_flush_completed_river2, nut_flush_nums_river2, nut_flush_suit_river2 = False, None, None
-
         return (is_flush_completed_river1, nut_flush_nums_river1, nut_flush_suit_river1,
                 is_flush_completed_river2, nut_flush_nums_river2, nut_flush_suit_river2,
                 second_nut_flush_nums_river1, second_nut_flush_nums_river2)

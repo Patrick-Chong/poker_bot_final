@@ -388,6 +388,31 @@ class AnalyseFlopDecision:
                     if guy_to_right_bet_size and not has_it_been_three_bet:
                         return 'CALL', False
 
+        # SEMI-bluff calling
+        # bot_run119_scenario1 top two pair nut flush draw one flop
+        # other flop is paired and I have overpair to it. It is only BET and not 3-bet
+        # Crucially I am last to act!
+        # Also important SPR >= 6 for me and bettor and say non-paired card is <= 7 (so turn card likely to be higher)
+        # TODO: continue on the turn/river if it is heads up, if opp checks on turn and I am OOP on the river worth a bet
+        if AMHOF.high_or_low_paired_board_flop1=='high' or AMHOF.high_or_low_paired_board_flop2=='high':
+            if (AMHOF.is_board_paired_on_flop1 and AMHOF.flop1_nums[2] <= 7 and AMHOF.overpair_on_flop1 and AMHOF.flopped_top_two_pair_flop2 and AMHOF.flopped_nut_flush_draw_flop2) or \
+                    (AMHOF.is_board_paired_on_flop2 and AMHOF.flop2_nums[2] <= 7 and AMHOF.overpair_on_flop2 and AMHOF.flopped_top_two_pair_flop1 and AMHOF.flopped_nut_flush_draw_flop1):
+                if no_players_to_act_ahead_of_me == 0 and not guy_to_right_bet_size:
+                    return 'BET', False
+                if no_players_to_act_ahead_of_me == 0 and guy_to_right_bet_size and not has_it_been_three_bet:
+                    if my_SPR_before_any_betting >= 6 and higest_SPR_of_other_players_in_pot >= 6:
+                        return 'CALL', False
+
+        # bot_run119_scenario2 trips tcp with 4 or more overcards, and top two pair on
+        # other flop nothing completed
+        if (AMHOF.flopped_trips_tcp_four_more_overcards_flop1 and AMHOF.flopped_top_two_pair_flop2 and AMHOF.nothing_completed_flop2) or \
+            (AMHOF.flopped_trips_tcp_four_more_overcards_flop2 and AMHOF.flopped_top_two_pair_flop1 and AMHOF.nothing_completed_flop1):
+            if not guy_to_right_bet_size:
+                return 'BET', False
+            else:
+                if not has_it_been_three_bet:
+                    return 'CALL', False
+        # breakpoint()
         # SEMI Bluff
         # bot_run70_scenario3 I have flush above 10, and nothing on paired board
         # I am in position and checked to me -> BET
@@ -917,6 +942,16 @@ class AnalyseFlopDecision:
                 return True, 'CALL', False
             if no_players_to_act_ahead_of_me == 0 and not guy_to_right_bet_size:
                 return True, 'BET', False
+
+        # bot_run119_scenario3 A2345 straight completed and is closed, and I have nut wrap on
+        # other flop which is rainbow, checked to me IP -> BET
+        if (AMHOF.A2345_straight_completed_flop1 and AMHOF.open_or_closed_straight_flop1=='C' and AMHOF.flopped_nut_wrap_on_rainbow_flop2) or \
+                (AMHOF.A2345_straight_completed_flop2 and AMHOF.open_or_closed_straight_flop2=='C' and AMHOF.flopped_nut_wrap_on_rainbow_flop1):
+                # I am IP
+                if (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot >= 3) or (no_players_in_pot == 2 and no_players_to_act_ahead_of_me== 0):
+                    if not guy_to_right_bet_size:
+                        return True, 'BET', False
+
         return False, 'blank', 'blank'
 
     def made_nuts_one_board_something_strong_ob_play(self, guy_to_right_bet_size, no_players_to_act_ahead_of_me, has_it_been_three_bet,

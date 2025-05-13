@@ -130,10 +130,12 @@ class AnalyseTurnDecision:
                              AMHOT, my_SPR, my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet,
                              turned_something_weak_turn1, turned_something_weak_turn2, am_i_in_position_to_bettor,
                              higest_SPR_of_other_players_in_pot):
+
         """
         Note the best hand I have in this function is mediocre like trips, underhouse, second/third nut house.
         If I had any of the nutted houses, it is dealt with before this function overhouse, quads, etc.
         """
+
         # in other locked functions, I have a condition that if SPR <= 1 then just get it in.
         # in this case I don't think I would do it, if I hit trips for example, have nothing on
         # other turn and the opp bet on the flop. I could be dead.
@@ -164,7 +166,7 @@ class AnalyseTurnDecision:
                                                    AMHOF, AMHOT, my_SPR, my_SPR_before_any_betting, no_players_in_pot,
                                                    has_it_been_three_bet, higest_SPR_of_other_players_in_pot,
                                                    am_i_in_position_to_bettor)
-        
+
         # bot_run25_scenario5_trips_non_shared
         # If I have non-shared trips top card paired and something rated or something weak on other board -> BET
         # Also if SPRs are <= 1.5 then BET
@@ -216,6 +218,7 @@ class AnalyseTurnDecision:
                             return 'CALL', False
         # I am OOP
         else:
+            # TODO: need to refactor below to be more specific about cases
             if extra_information.get('checked_on_flop') or extra_information.get('i_bet_on_flop'):
                 if not guy_to_right_bet_size:
                     if (AMHOT.turned_trips_turn1 or AMHOT.turned_underhouse_turn1 or AMHOT.turned_weak_house_turn1 or AMHOT.turned_nut_house_with_overhouse_avail_turn1) and \
@@ -230,6 +233,15 @@ class AnalyseTurnDecision:
                              hand_ratings_turn1_summary.get('shared_nuts')]):
                         return 'BET', False
                 else:
+                    # See slightly above, need to refactor this part in general, but for now just adding a scenario I came across
+                    # bot_run119_scenario2_85 trips four or more overs, and top set nothing completed on other turn
+                    # and either no aggressor or I was aggressor on flop
+                    if (AMHOT.turned_trips_tcp_with_three_or_more_overcards_turn1 and AMHOT.turned_top_set_nothing_completed_turn2) or \
+                            (AMHOT.turned_trips_tcp_with_three_or_more_overcards_turn2 and AMHOT.turned_top_set_nothing_completed_turn1):
+                        # Consider splitting this out if I am in position to bettor and maybe SPR.
+                        # But getting it in is not the worst thing, I have nuts for now plus redraw on other turn
+                        return 'BET', False
+
                     # Someone bet, and I have weak house with something decent on other board
                     # Folding to 3-bet, also can consider folding to bet even, depends.
                     if (AMHOT.turned_trips_turn1 or AMHOT.turned_underhouse_turn1 or AMHOT.turned_weak_house_turn1) and \
@@ -492,6 +504,31 @@ class AnalyseTurnDecision:
                     # We could be full ring play here - very much a semi-bluff
                     return 'BET', False
                 # Add here if I bet and someone raises and SPR <= 2 or 2.5 then go with it
+
+        # bot_run119_scenario2 checked on flop I have trips tcp on one turn
+        # other turn I have top set with flush draw (code without flush draw too)
+        # straight completed.
+        if extra_information.get('checked_on_flop'):
+            if (AMHOT.turned_trips_tcp_with_three_or_more_overcards_turn1 and AMHOT.turned_top_set_some_flush_draw_turn2) or \
+                    (AMHOT.turned_trips_tcp_with_three_or_more_overcards_turn2 and AMHOT.turned_top_set_some_flush_draw_turn1):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    # I am calling both BETs and three bets, I have too much equity
+                    return 'CALL', False
+            # Same as above but I only have top set on non-paired board no flush draw, and straight is completed
+            if (AMHOT.turned_trips_tcp_with_three_or_more_overcards_turn1 and AMHOT.turned_top_set_turn2) or \
+                    (AMHOT.turned_trips_tcp_with_three_or_more_overcards_turn2 and AMHOT.turned_top_set_turn1):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    # if I have top set and no straight completed, go ALL IN
+                    if not AMHOT.did_straight_complete_on_turn1 and not AMHOT.did_straight_complete_on_turn2:
+                        return 'BET', False
+                    # Here the straight is completed on the turn I have top set:
+                    # Only call if it has not been 3-bet otherwise likely someone has house
+                    if not has_it_been_three_bet:
+                        return 'CALL', False
 
         # Check folding, my hand is not strong enough
         if not guy_to_right_bet_size:
