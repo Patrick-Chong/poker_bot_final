@@ -554,7 +554,8 @@ def run_this_on_pre_flop_app_dot_py(does_my_hand_meet_5k_strat, extra_pre_flop_h
     if action_pre_flop == 'FOLD':
         pass
     else:
-        click_fold_call_bet(action_pre_flop, 100, expected_street='pre_flop_play')  # we don't use second argument in pre_flop (my_SPR_before_any_betting)
+        click_fold_call_bet(action_pre_flop, 100, my_position,
+                            expected_street='pre_flop_play')  # we don't use second argument in pre_flop (my_SPR_before_any_betting)
 
     # Available for me to use on future streets:
     # extra_information['i_bet_pre_flop']
@@ -646,7 +647,7 @@ def check_real_raise(my_position, player_plaques, total_pot_including_bets, pot_
 
 def calling_tiny_raise(my_SPR_before_any_betting, guy_to_right_bet_size, street_we_are_on,
                        SPR_of_table_not_including_me, player_plaques, extra_information):
-    click_fold_call_bet('CALL', my_SPR_before_any_betting, check_raise_conditions_met=False,
+    click_fold_call_bet('CALL', my_SPR_before_any_betting, my_position, check_raise_conditions_met=False,
                                 guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
                                 SPR_of_table_not_including_me=SPR_of_table_not_including_me)
     if player_plaques[my_position] == 'green':
@@ -707,7 +708,7 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
     if action_on_flop == 'FOLD':
         pass
     else:
-        click_fold_call_bet(action_on_flop, my_SPR_before_any_betting, check_raise_conditions_met=check_raise_conditions,
+        click_fold_call_bet(action_on_flop, my_SPR_before_any_betting, my_position, check_raise_conditions_met=check_raise_conditions,
                             guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
                             SPR_of_table_not_including_me=SPR_of_table_not_including_me, player_plaques=player_plaques)
     extra_information['my_on_flop_action'] = action_on_flop
@@ -792,7 +793,7 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
     if action_on_turn == 'FOLD':
         pass
     else:
-        click_fold_call_bet(action_on_turn, my_SPR_before_any_betting, check_raise_conditions_met=check_raise_conditions,
+        click_fold_call_bet(action_on_turn, my_SPR_before_any_betting, my_position, check_raise_conditions_met=check_raise_conditions,
                             guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
                             SPR_of_table_not_including_me=SPR_of_table_not_including_me, player_plaques=player_plaques)
     extra_information['i_bet_on_turn'] = True if action_on_turn == 'BET' else False
@@ -873,7 +874,7 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
     if action_on_river == 'FOLD':
         pass
     else:
-        click_fold_call_bet(action_on_river, my_SPR_before_any_betting, check_raise_conditions_met=check_raise_conditions,
+        click_fold_call_bet(action_on_river, my_SPR_before_any_betting, my_position, check_raise_conditions_met=check_raise_conditions,
                             guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
                             SPR_of_table_not_including_me=SPR_of_table_not_including_me, player_plaques=player_plaques)
     extra_information['my_on_river_action'] = action_on_river
@@ -1159,7 +1160,7 @@ while True:
         except Exception as err:
             print(f'station info generation raised an exception here is the error: {err}')
             logging.error(f'station info generation raised an exception here is the error: {err}')
-            click_fold_call_bet('FOLD', 10)  # Folding current hand to move to next hand
+            click_fold_call_bet('FOLD', 10, my_position)  # Folding current hand to move to next hand
             os.system("echo 'PLEASE RE-START THE BOT, AN ERROR HAS BEEN HIT IN THE CODE'")
             os.system("say 'PLEASE RE-START THE BOT, AN ERROR HAS BEEN HIT IN THE CODE'")
             my_position = 'error_detecting_button'
@@ -1169,7 +1170,7 @@ while True:
         if my_position == 'error_detecting_button':
             os.system("echo 'Button misdetected, folding hand and moving to next one'")
             os.system("say 'Button misdetected, folding hand and moving to next one'")
-            click_fold_call_bet('FOLD', 10)
+            click_fold_call_bet('FOLD', 10, my_position)
 
         if ftr.determine_on_what_street() in ('pre_flop_play', 'on_flop'):  # on_flop in case it is bomb pot
             # Below will keep the bot running even if an Exception is hit
@@ -1180,12 +1181,12 @@ while True:
                                                                streets_completed={'pre_flop_play': False, 'on_flop': False, 'on_turn': False, 'on_river': False, 'first_run': True})  # ENTRY POINT!!!!
                 # Just so that I am clicking ONE TIME when FOLDING, click here only
                 # If we are here, it means we have broken out of current hand for whatever reason
-                click_fold_call_bet('FOLD', 10)
+                click_fold_call_bet('FOLD', 10, my_position)
 
             except Exception as err:
                 os.system("echo 'An error has been hit, folding hand and re-starting the bot!!'")
                 os.system("say 'An error has been hit, folding hand and re-starting the bot!!'")
-                click_fold_call_bet('FOLD', 10)
+                click_fold_call_bet('FOLD', 10, my_position)
                 logging.exception('Hit an Exception in code, see test2.txt for more details')
                 print(f'Exception in code hit, it looks like: {err}')
         else:
@@ -1194,7 +1195,7 @@ while True:
             if check_if_my_cards_are_live():
                 while not check_my_turn_to_act.is_it_my_turn_to_act():
                     time.sleep(4)
-                click_fold_call_bet('FOLD', 10)
+                click_fold_call_bet('FOLD', 10, my_position)
 
     else:
         time.sleep(2)
