@@ -167,3 +167,115 @@ class TestScenarios(TestTurnScenarios):
         breakpoint()
         assert action_on_turn == 'CALL'
         assert not check_raise_hand_condition
+
+# bot_run103 scenario3 5:15
+    def test_bot_run_scenario4(self):
+        """
+        Continuation from bot_run on flop.
+
+        I have trips on flop last to act and checked to me and I semi-bluff.
+
+        On turn, if I still only have trips, but hit some straight on other board, and it is checked
+        to me, if we are heads up -> BET. If multi-way then check and see river card.
+
+        ADDING:
+        - I am checking at the moment, so adding that if I was aggressor on flop, and
+        on turn I have trips and some straight, checked to me, SPR >= 3, then BET.
+        I am in position is important.
+        """
+        my_position = 6
+        num_list = [14, 13, 9, 5, 4, 4]
+        suit_list = ['S', 'S', 'H', 'H', 'H', 'C']
+        big_blind = 0.4
+
+        turn1, turn2 = [[10, 'S'], [8, 'D'], [7, 'C'], [6, 'H']], [[12, 'S'], [9, 'D'], [9, 'C'], [8, 'S']]
+        pot_size = 4.2
+        total_pot_including_bets = 4.2
+        guy_to_right_bet_size = 0
+        has_it_been_three_bet = False
+        player_plaques = {6: 'grey', 1: 'grey', 2: 'blue', 3: 'blue', 4: 'grey', 5: 'grey'}
+        fold_tracker = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False}
+        no_players_to_act_ahead_of_me = 0
+        no_players_in_pot = 2
+        my_SPR = 14.65
+        my_SPR_before_any_betting = 14.65
+        stack_tracker = {6: 61.53, 1: 60.17, 2: 18.7, 3: 52.29, 4: 78.58, 5: 120.77}
+        SPR_of_table_not_including_me = {6: 0, 1: 14.326190476190476, 2: 4.452380952380952, 3: 12.45,
+                                         4: 18.70952380952381, 5: 28.754761904761903}
+        am_i_in_position_to_bettor = False
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': True, 'opp_bet_on_flop': True,
+                             'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': False,
+                             'checked_on_turn': True, 'my_on_river_action': 'FOLD'}
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[10, 'S'], [8, 'D'], [6, 'H']], [[12, 'S'], [9, 'D'], [9, 'C']], my_position, extra_information)
+
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
+
+        action_on_turn, check_raise_hand_condition = self.analyse_turn(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table_not_including_me,
+                                                                       no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF,
+                                                                       SPR_of_table_not_including_me)
+        breakpoint()
+        assert action_on_turn == 'CALL'
+        assert not check_raise_hand_condition
+
+# bot_run103 scenario3 7:46
+    def test_bot_run_scenario5(self):
+        """
+        Continuation from flop, I took over in real time but just checking that I call a BET on the turn.
+        Or even BET and get it in!
+
+        It FOLDS!
+
+        Need to add DRY BOARD top pair is something. Or dry board overpair.
+        Something as in, if I have monster made hand on other, should continue.
+        Same with on the flop.
+        (Actually no need to code this- focus on the other turn, on this one check that nothing is completed will do)
+
+        Code that if I hit nut straight that I didn't have on flop- it is closed on turn; with either nut flush draw or top set.
+        Then CALL a BET or BET if no one BET.
+
+         V IMPORTANT:
+         - Often I put too much emphasis on both boards; sometimes when one board is clearly to play for you
+         should only code that board; the other one can just check that nothing is completed, because in
+         real life, I would not care as much about that board mentally either. And it is correctly to do this.
+         Because odds are if nothing is completed, opp also is not sure/can't consider this too much in decision making.
+        """
+        my_position = 5
+        num_list = [14, 14, 13, 12, 11, 4]
+        suit_list = ['H', 'D', 'H', 'S', 'C', 'D']
+        big_blind = 0.4
+
+        turn1, turn2 = [[12, 'D'], [9, 'C'], [5, 'S'], [2, 'H']], [[14, 'C'], [11, 'S'], [10, 'H'], [7, 'H']]
+        pot_size = 12.6
+        total_pot_including_bets = 12.6
+        guy_to_right_bet_size = 12.6
+        has_it_been_three_bet = False
+        player_plaques = {6: 'grey', 1: 'grey', 2: 'grey', 3: 'orange', 4: 'grey', 5: None}
+        no_players_to_act_ahead_of_me = 0
+        no_players_in_pot = 2
+        my_SPR = 5
+        my_SPR_before_any_betting = 5
+        stack_tracker = {6: 0, 1: 50, 2: 0, 3: 52.18, 4:0, 5:0}
+        SPR_of_table_not_including_me = {6: 0, 1: 5, 2:0, 3: 10,
+                                         4: 0, 5: 0}
+        am_i_in_position_to_bettor = False
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': True, 'opp_bet_on_flop': True,
+                             'checked_on_flop': True, 'i_bet_on_turn': False, 'opp_bet_on_turn': False,
+                             'checked_on_turn': True, 'my_on_river_action': 'FOLD'}
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[9, 'C'], [5, 'S'], [2, 'H']], [[11, 'S'], [10, 'H'], [7, 'H']], my_position, extra_information)
+
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
+
+        action_on_turn, check_raise_hand_condition = self.analyse_turn(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table_not_including_me,
+                                                                       no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF,
+                                                                       SPR_of_table_not_including_me)
+        breakpoint()
+        assert action_on_turn == 'CALL'
+        assert not check_raise_hand_condition

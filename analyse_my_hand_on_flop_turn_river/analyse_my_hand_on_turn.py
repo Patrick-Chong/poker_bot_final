@@ -530,6 +530,16 @@ class AnalyseTurnDecision:
                     if not has_it_been_three_bet:
                         return 'CALL', False
 
+        # bot_run103_scenario3 continuation from where I semi bluff flop, on turn I still have trips or house and
+        # any straight on other board, I am IP checked to me -> BET
+        # N.B. made_hand_but_pot_dominated covers all the smaller houses ONLY!
+        if extra_information.get('i_bet_on_flop') and no_players_in_pot == 2 and no_players_to_act_ahead_of_me == 0:
+            if ((hand_ratings_turn1_summary.get('made_hand_but_pot_dominated') or AMHOT.turned_trips_turn1) and AMHOT.turned_some_straight_turn2) or \
+                    ((hand_ratings_turn2_summary.get('made_hand_but_pot_dominated') or AMHOT.turned_trips_turn2) and AMHOT.turned_some_straight_turn1):
+                if my_SPR_before_any_betting >= 3 and higest_SPR_of_other_players_in_pot >= 3:
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+
         # Check folding, my hand is not strong enough
         if not guy_to_right_bet_size:
             return 'CALL', False
@@ -700,10 +710,12 @@ class AnalyseTurnDecision:
                 if AMHOT.turned_nut_straight_turn1 or AMHOT.turned_nut_straight_turn2:
                     return 'BET', False
 
-        # LEFT OFF HERE
         # bot_run103 flush completed and I have 10 high flush, other flop/turn I have top set nut flush draw and on turn straight completed
         # If BET I should call at least if SPR >= 3
-        # if AMHOF.is_flush_completed_on_flop1 and AMHOF.flopped
+        if (AMHOF.is_flush_completed_on_flop1 and AMHOT.turned_nut_flush_above_ten_turn1 and AMHOT.turned_top_set_turn2 and AMHOT.turned_nut_flush_draw_turn2) or \
+                (AMHOF.is_flush_completed_on_flop2 and AMHOT.turned_nut_flush_above_ten_turn2 and AMHOT.turned_top_set_turn1 and AMHOT.turned_nut_flush_draw_turn1):
+            if guy_to_right_bet_size and not has_it_been_three_bet:
+                return 'CALL', False
 
         # check/folding
         if not guy_to_right_bet_size:
@@ -1082,7 +1094,19 @@ class AnalyseTurnDecision:
                 if not guy_to_right_bet_size:
                     return 'BET', False
 
-        # SHOULDN't be many cases here, as other board is not complete...
+        # bot_run103_scenario5 I have nut straight closed with either top set or nut flush draw one flop
+        # Importantly I did not have straight on flop, but there was a straight on the flop
+        # Other flop nothing is completed
+        if (AMHOF.is_straight_completed_on_flop1 and not AMHOF.flopped_nut_straight_flop1 and AMHOT.turned_nut_straight_turn1 and AMHOT.open_or_closed_straight_turn1=='C' and
+            (AMHOT.turned_top_set_turn1 or AMHOT.turned_nut_flush_draw_turn1) and AMHOT.nothing_completed_turn2) or \
+            (AMHOF.is_straight_completed_on_flop2 and not AMHOF.flopped_nut_straight_flop2 and AMHOT.turned_nut_straight_turn2 and AMHOT.open_or_closed_straight_turn2=='C' and
+             (AMHOT.turned_top_set_turn2 or AMHOT.turned_nut_flush_draw_turn2) and AMHOT.nothing_completed_turn1):
+            if not guy_to_right_bet_size:
+                return 'BET', False
+            else:
+                # even calling three-bet because of my re-draw on nut straight board
+                return 'CALL', False
+
         if not guy_to_right_bet_size:
             return 'CALL', False
         return 'FOLD', False
