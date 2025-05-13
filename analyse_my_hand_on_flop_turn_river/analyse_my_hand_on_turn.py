@@ -508,7 +508,6 @@ class AnalyseTurnDecision:
         Because nut flush and anything strong would have been dealt before this function.
         So if I have second nuts, or if it is 3-handed or less, I will exploit in certain spots.
         """
-        
         # bot_run47_scenario4 hit second nut flush on both boards, checked on flop, call a bet on turn and river
         # as long as it has NOT been 3-bet
         if AMHOT.turned_second_nut_flush_turn1 and AMHOT.turned_second_nut_flush_turn2:
@@ -664,6 +663,11 @@ class AnalyseTurnDecision:
                 if AMHOT.turned_nut_straight_turn1 or AMHOT.turned_nut_straight_turn2:
                     return 'BET', False
 
+        # LEFT OFF HERE
+        # bot_run103 flush completed and I have 10 high flush, other flop/turn I have top set nut flush draw and on turn straight completed
+        # If BET I should call at least if SPR >= 3
+        # if AMHOF.is_flush_completed_on_flop1 and AMHOF.flopped
+
         # check/folding
         if not guy_to_right_bet_size:
             return 'CALL', False
@@ -803,7 +807,24 @@ class AnalyseTurnDecision:
                         # If SPR <= 1 btw me and opp then I BET higher up in the function.
                         if not guy_to_right_bet_size:
                             return 'BET', False
-        
+
+        # bot_run103_scenario2 top set with second nut flush draw one turn.
+        # other turn second nut flush draw with overpair; non-obv straight completed on turn.
+        # My SPR is roughly 2.1
+        # I am in position in scenario and it bet which is great.
+        # But when I change to OOP, it checks, but with this SPR I want to get it in.
+        # THIS CODE ONLY DEALS WITH OOP with SPR <= 2.5, to BET. So I will code the hand I want to do this with.
+        # N.B. I don't add condition that I have flush draw on top set board because of low SPR
+        # TODO:maybe: add later weird straight completing on other board because that's what happened in the scenario.
+        if (AMHOT.turned_top_set_nothing_completed_turn1 and not AMHOF.is_straight_completed_on_flop2 and AMHOT.turned_some_flush_draw_on_turn2 and (
+                AMHOT.turned_some_set_turn2 or AMHOT.any_two_pair_in_my_hand_turn2 or AMHOT.turned_any_straight_draw_turn2 or AMHOT.turned_some_wrap_draw_turn2)) or \
+            (AMHOT.turned_top_set_nothing_completed_turn2 and not AMHOF.is_straight_completed_on_flop1 and AMHOT.turned_some_flush_draw_on_turn1 and (
+                AMHOT.turned_some_set_turn1 or AMHOT.any_two_pair_in_my_hand_turn1 or AMHOT.turned_any_straight_draw_turn1 or AMHOT.turned_some_wrap_draw_turn1)):
+            # do not change 2.2
+            # TODO: make sure follow on river, I go all in no matter what from here
+            if my_SPR_before_any_betting <= 2.2 or higest_SPR_of_other_players_in_pot <= 2.2:
+                return 'BET', False
+
         if not guy_to_right_bet_size:
             return 'CALL', False
         return 'FOLD', False
@@ -1036,7 +1057,6 @@ class AnalyseTurnDecision:
                                             my_SPR_before_any_betting, no_players_in_pot,
                                             has_it_been_three_bet, am_i_in_position_to_bettor,
                                             higest_SPR_of_other_players_in_pot):
-
         # bot_run47_scenario9 SPR <= 2.5; I was aggressor on flop
         # One turn I have set with some flush draw (non-obv str8 completed), other turn I turned some straight nut flush draw
         # TODO: if it is multi-way getting it in is not so ideal as I have a draw on both turns potentially, but heads up for sure get it in
@@ -1137,7 +1157,6 @@ class AnalyseTurnDecision:
         Initially plan was to get all money in with these hands, but a lot of them on second thought
         better to play more passively as I am NOT nutted. I am still playing them aggro in position,
         which without this function I would just check fold, and this is NOT how I would play in real life."""
-
         # LEFT OFF HERE
         # bot_run25_scenario2_on_turn top_set_turn1 (special top set) nothing complete with flush and straight draw other turn
         if (AMHOT.turned_top_set_nothing_completed_turn1 and AMHOT.turned_some_flush_draw_on_turn2 and AMHOT.turned_any_straight_draw_turn2) or \
