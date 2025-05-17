@@ -67,8 +67,11 @@ def get_stack_sizes(my_position, fold_tracker, pot_size):
 	# Cleaning up the stack sizes, they will be floats after the clean
 	for key in stack_tracker:
 		if fold_tracker[key]:  # they have folded or seat is empty
-			stack_tracker[key] = 0
-			continue
+			if key == my_position:
+				pass
+			else:
+				stack_tracker[key] = 0
+				continue
 		stack = stack_tracker.get(key)
 		hand = ''
 		for num in stack:
@@ -89,11 +92,13 @@ def get_stack_sizes(my_position, fold_tracker, pot_size):
 			stack_tracker[key] = float(hand)
 		except:
 			try:
-				# WHEN THIS SCRIPT IS RUN IN ISOLATION, I.E. NOT PART OF THE BOT the below will set every stack
-				# that cannot be detected (i.e. an empty seat) it will set it to the value of an existing stack that is in the hand.
+				# REMINDER: WHEN THIS SCRIPT IS RUN IN ISOLATION, I.E. NOT PART OF THE BOT the below will set every stack
+				# that cannot be detected (i.e. an empty seat) it will set it to the value of an existing stack that is
+				# in the hand.
 				# But when running real thing - we consider people who have folded and set their stack to 0.
 
 				# N.B. sometimes for some reason the below breaks with: - ValueError: could not convert string to float: 'KYA}\n'
+				# SO I AM ADDING SOMETHING NEW BELOW: WHICH IS TO TRY DETECT IT A SECOND TIME!
 				stack_tracker[key] = float(stack_tracker[my_position])
 			except:
 				# TRY detecting my hand one more time
@@ -104,9 +109,18 @@ def get_stack_sizes(my_position, fold_tracker, pot_size):
 				new_im = im.resize((100, 45))
 				current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
 				stack_tracker[current_position] = current_stack
-				stack_tracker[key] = float(stack_tracker[my_position])
-				print(f'tried detecting my stack twice, but it does not work, detected as {current_stack}')
-				logger.info(f'tried detecting my stack twice, but it does not work, detected as {current_stack}')
+				try:
+					stack_tracker[key] = float(stack_tracker[my_position])
+				except:
+					logger.info(f'tried detecting my stack twice, but it does not work, detected as {current_stack}')
+					raise Exception
+
+	# bot_run113_flop_scenario2 it detected my stack as 0, consequently detecting my SPR as 0, and betting when it should not
+	# I set myself as never folded, so my stack should never be 0, unless I am all in, but then we would not be here
+	if stack_tracker[my_position] == 0:
+		logger.info('my stack detected as 0, should not continue, raising exception')
+		stack1.show()
+		raise Exception
 	return stack_tracker
 
 

@@ -339,7 +339,6 @@ class FillMyHandOnTurn:
         # creating these two for logging, otherwise dictionary cannot have two of same keys- bottom of this page!
         self.turned_straight_flush_on_turn1 = self.straight_flush_on_turn_gen[0]
         self.turned_straight_flush_on_turn2 = self.straight_flush_on_turn_gen[1]
-        
 
         self.turned_non_shared_nut_house = self.turned_non_shared_nut_house_on_turn()
         self.turned_non_shared_nut_house_turn1 = self.turned_non_shared_nut_house[0]
@@ -362,6 +361,14 @@ class FillMyHandOnTurn:
         # or if no one bet or I bet on flop; this would be much stronger.
         self.turned_trips_turn1 = self.turned_any_houses_on_turn_gen[6]
         self.turned_trips_turn2 = self.turned_any_houses_on_turn_gen[14]
+
+        self.turned_trips_tcp_with_overcards_on_turn = self.turned_trips_tcp_with_overcards()
+        self.turned_trips_tcp_with_overcards_turn1 = self.turned_trips_tcp_with_overcards_on_turn[0]
+        self.turned_trips_tcp_with_overcards_turn2 = self.turned_trips_tcp_with_overcards_on_turn[1]
+
+        self.turned_trips_tcp_with_three_or_more_overcards = self.turned_trips_tcp_with_three_or_more_overcards_turn()
+        self.turned_trips_tcp_with_three_or_more_overcards_turn1 = self.turned_trips_tcp_with_three_or_more_overcards[0]
+        self.turned_trips_tcp_with_three_or_more_overcards_turn2 = self.turned_trips_tcp_with_three_or_more_overcards[1]
 
         # turned trips non-shared
         self.turned_trips_non_shared_gen = self.turned_trips_non_shared()
@@ -466,6 +473,8 @@ class FillMyHandOnTurn:
         hand_ratings_turn1_draw['weaker_draw']['turned_inside_straight_draw_two_pair_second_nut_flush_draw_turn1'] = self.turned_inside_straight_draw_two_pair_second_nut_flush_draw_turn1
         # bot_run40_scenario3
         hand_ratings_turn1_draw['weaker_draw']['turned_straight_draw_two_pair_with_top_pair_open_straight_complete_checked_on_flop_turn1'] = self.turned_straight_draw_two_pair_with_top_pair_open_straight_complete_checked_on_flop_turn1
+        # bot_run97_scenario2 trips tcp with any overcards - folded to fake bet because nothing was rated
+        hand_ratings_turn1_draw['weaker_draw']['turned_trips_tcp_with_overcards_turn1'] = self.turned_trips_tcp_with_overcards_turn1
 
         # turn2
         hand_ratings_turn2_draw['weaker_draw']['turned_nut_wrap_draw_turn2'] = self.turned_nut_wrap_draw_turn2
@@ -477,7 +486,7 @@ class FillMyHandOnTurn:
         hand_ratings_turn2_draw['weaker_draw']['turned_second_nut_flush_draw_straight_draw_turn2'] = self.turned_second_nut_flush_draw_straight_draw_turn2
         hand_ratings_turn2_draw['weaker_draw']['turned_inside_straight_draw_two_pair_second_nut_flush_draw_turn2'] = self.turned_inside_straight_draw_two_pair_second_nut_flush_draw_turn2
         hand_ratings_turn2_draw['weaker_draw']['turned_straight_draw_two_pair_with_top_pair_open_straight_complete_checked_on_flop_turn2'] = self.turned_straight_draw_two_pair_with_top_pair_open_straight_complete_checked_on_flop_turn2
-        
+        hand_ratings_turn2_draw['weaker_draw']['turned_trips_tcp_with_overcards_turn2'] = self.turned_trips_tcp_with_overcards_turn2
         # ABSOLUTE NUTS
         # turn1
         hand_ratings_turn1_made['absolute_nuts']['turned_quads_turn1'] = self.turned_quads_turn1
@@ -1492,7 +1501,17 @@ class FillMyHandOnTurn:
             else:
                 three_card_wrap_combis_on_turn2 = three_card_wrap_combis_on_turn[:]
                 three_card_wrap_combis_on_turn = []
-        
+
+        # Remove any numbers higher than 14;
+        # I reference three_card_wrap_combi[0] in other functions
+        final_three_card_wrap_combis_on_turn1 = []
+        for combi in three_card_wrap_combis_on_turn1:
+            if all(num <= 14 for num in combi):
+                final_three_card_wrap_combis_on_turn1.append(combi)
+        final_three_card_wrap_combis_on_turn2 = []
+        for combi in three_card_wrap_combis_on_turn2:
+            if all(num <= 14 for num in combi):
+                final_three_card_wrap_combis_on_turn2.append(combi)
 
         # Nullify SOME draws if straight completed
         # N.B. Unlike flop, where if straight is completed it must be with 3 cards on flop.
@@ -1532,16 +1551,6 @@ class FillMyHandOnTurn:
                 # Think about and consider adding more cases
                 three_card_wrap_combis_on_turn2 = []
 
-        # Remove any numbers higher than 14;
-        # I reference three_card_wrap_combi[0] in other functions
-        final_three_card_wrap_combis_on_turn1 = []
-        for combi in three_card_wrap_combis_on_turn1:
-            if all(num <= 14 for num in combi):
-                final_three_card_wrap_combis_on_turn1.append(combi)
-        final_three_card_wrap_combis_on_turn2 = []
-        for combi in three_card_wrap_combis_on_turn2:
-            if all(num <= 14 for num in combi):
-                final_three_card_wrap_combis_on_turn2.append(combi)
         
         # Nullify if board paired or flush completed
         if self.did_board_pair_on_turn1 or self.did_flush_completed_on_turn1:
@@ -2270,14 +2279,20 @@ class FillMyHandOnTurn:
         for pos,turn_combi in enumerate(turns_combi):
             for turn_nums in turn_combi:
                 if turn_nums[0] - turn_nums[1] == 1:  # 10 9
-                    if turn_nums[0] + 3 in self.num_list and turn_nums[0] + 2 in self.num_list:  # 12 11
+                    if turn_nums[0] + 3 in self.num_list and turn_nums[0] + 2 in self.num_list:  # 13 12
                         turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
                         turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
-                    if turn_nums[0] + 1 in self.num_list and turn_nums[1] - 2 in self.num_list:  # 8 4
+                    if turn_nums[0] + 3 in self.num_list and turn_nums[0] + 1 in self.num_list:  # 13 11
+                        turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
+                        turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
+                    if turn_nums[0] + 1 in self.num_list and turn_nums[1] - 2 in self.num_list:  # 11 7
                         turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
                         turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
                 if turn_nums[1] - turn_nums[2] == 1 and turn_nums[0] - turn_nums[1] >= 4:
                     if turn_nums[1] + 3 in self.num_list and turn_nums[1] + 2 in self.num_list:
+                        turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
+                        turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
+                    if turn_nums[1] + 3 in self.num_list and turn_nums[1] + 1 in self.num_list:
                         turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
                         turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
                     if turn_nums[1] - 1 in self.num_list and turn_nums[2] - 2 in self.num_list:  # 8 7 and, 6 would make inside straight
@@ -2385,6 +2400,22 @@ class FillMyHandOnTurn:
             turned_non_shared_nut_house_on_turn2 = True
         return turned_non_shared_nut_house_on_turn1, turned_non_shared_nut_house_on_turn2
 
+    def turned_trips_tcp_with_overcards(self):
+        turned_trips_tcp_with_overcards_turn1 = False
+        turned_trips_tcp_with_overcards_turn2 = False
+        if self.turn1_nums[0] == self.turn1_nums[1] and self.turn1_nums[0] in self.num_list:
+            if any(card > self.turn1_nums[2] for card in self.num_list):
+                turned_trips_tcp_with_overcards_turn1 = True
+        if self.turn2_nums[0] == self.turn2_nums[1] and self.turn2_nums[0] in self.num_list:
+            if any(card > self.turn2_nums[2] for card in self.num_list):
+                turned_trips_tcp_with_overcards_turn2 = True
+        return turned_trips_tcp_with_overcards_turn1, turned_trips_tcp_with_overcards_turn2
+
+    def turned_trips_tcp_with_three_or_more_overcards_turn(self):
+        turned_trips_tcp_with_three_or_more_overcards_turn1 = True if self.turned_trips_tcp_with_overcards_turn1 and sum(num for num in self.num_list if num > self.turn1_nums[2]) >= 3 else False
+        turned_trips_tcp_with_three_or_more_overcards_turn2 = True if self.turned_trips_tcp_with_overcards_turn2 and sum(num for num in self.num_list if num > self.turn2_nums[2]) >= 3 else False
+        return turned_trips_tcp_with_three_or_more_overcards_turn1, turned_trips_tcp_with_three_or_more_overcards_turn2
+
     def turned_set_with_something_completed(self):
         turned_top_set_with_something_completed_turn1 = False
         turned_some_set_with_something_completed_turn1 = False
@@ -2403,24 +2434,6 @@ class FillMyHandOnTurn:
         # Board pair is nullified in set functions
         return (turned_top_set_with_something_completed_turn1, turned_some_set_with_something_completed_turn1,
                 turned_top_set_with_something_completed_turn2, turned_some_set_with_something_completed_turn2)
-
-    def turned_straight_draw(self):
-        turned_nut_straight_draw_turn1 = False
-        turned_nut_straight_draw_turn2 = False
-        turned_some_straight_draw_turn1 = False
-        turned_some_straight_draw_turn2 = False
-        if self.two_card_straight_draw_combis_on_turn1:
-            if all(card in self.num_list for card in self.two_card_straight_draw_combis_on_turn1[0]):
-                turned_nut_straight_draw_turn1 = True
-            if any(all(card in self.num_list for card in wrap) for wrap in self.two_card_straight_draw_combis_on_turn1):
-                turned_some_straight_draw_turn1 = True
-        if self.two_card_straight_draw_combis_on_turn2:
-            if all(card in self.num_list for card in self.two_card_straight_draw_combis_on_turn2[0]):
-                turned_nut_straight_draw_turn2 = True
-            if any(all(card in self.num_list for card in wrap) for wrap in self.two_card_straight_draw_combis_on_turn2):
-                turned_some_straight_draw_turn2 = True
-        return (turned_nut_straight_draw_turn1, turned_some_straight_draw_turn1,
-                turned_nut_straight_draw_turn2, turned_some_straight_draw_turn2)
     
     def turned_nut_flush_draw_inside_straight_draw(self):
         turned_nut_flush_draw_inside_straight_draw_turn1 = True if self.turned_nut_flush_draw_turn1 and self.turned_inside_straight_draw_turn1 else False
