@@ -769,8 +769,8 @@ class AnalyseTurnDecision:
                 return 'BET', True
 
             # other turn where I don't have top set I have something strong
-            if (AMHOT.turned_top_set_nothing_completed_turn1 and any(hit_anything_hand_ratings_turn2[rated] for rated in hit_anything_hand_ratings_turn2 if rated !='weaker_draw')) or \
-                    (AMHOT.turned_top_set_nothing_completed_turn2 and any(hit_anything_hand_ratings_turn1[rated] for rated in hit_anything_hand_ratings_turn1 if rated !='weaker_draw')):
+            if (AMHOT.turned_top_set_nothing_completed_turn1 and any(hand_ratings_board2_summary[rated] for rated in hand_ratings_board2_summary if rated !='weaker_draw')) or \
+                    (AMHOT.turned_top_set_nothing_completed_turn2 and any(hand_ratings_board1_summary[rated] for rated in hand_ratings_board1_summary if rated !='weaker_draw')):
                 return 'BET', True
             # Bottom of this function I default BET if I am in position if I am OOP and have nothing on the other flop, avoid betting, as I
             # could be getting rolled!
@@ -902,7 +902,7 @@ class AnalyseTurnDecision:
             # and I have enough to get away from the hand.
             if AMHOT.turned_nut_straight_turn1 or AMHOT.turned_nut_straight_turn2:
                 return 'BET', False
-        
+
         # See bot_run28 scenario5; nut straight one turn and strong draw on other
         # If I have stronger_draw on one turn and the nut straight on the other.
         if ((straight_completed_on_turn_not_flop1 or straight_completed_on_flop1) and hand_ratings_turn2_summary.get('stronger_draw')) or\
@@ -1106,6 +1106,17 @@ class AnalyseTurnDecision:
             else:
                 # even calling three-bet because of my re-draw on nut straight board
                 return 'CALL', False
+
+        # SEMI-BLUFF BLANKET - if I hit nut straight closed on the turn, and other board board not paired and no flush completed
+        # bot_run120_scenario2 checked on flop and checked to me on turn OOP multi-way
+        # I have nut straight closed and some flush draw on other turn
+        # Nut straight closed is enough to BET
+        if extra_information.get('checked_on_flop') or extra_information('i_bet_on_flop'):
+            if (AMHOT.turned_nut_straight_turn1 and AMHOT.open_or_closed_straight_turn1=='C' and not AMHOT.did_flush_completed_on_turn2 and not AMHOT.did_board_pair_on_turn2) or \
+                    (AMHOT.turned_nut_straight_turn2 and AMHOT.open_or_closed_straight_turn2 == 'C' and not AMHOT.did_flush_completed_on_turn1 and not AMHOT.did_board_pair_on_turn1):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+
 
         if not guy_to_right_bet_size:
             return 'CALL', False
