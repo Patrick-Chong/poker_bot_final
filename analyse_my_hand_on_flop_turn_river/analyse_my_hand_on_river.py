@@ -199,7 +199,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     return 'BET', False
             if no_players_to_act_ahead_of_me == 0 and not guy_to_right_bet_size:
                 # Difference between this and above is that on river2 flush could have completed or board could have paired!
-                if not AMHOF.is_board_paired_on_flop2 and AMHOT.turned_second_nut_house_with_overhouse_avail_turn2:
+                if not AMHOF.is_board_paired_on_flop2 and AMHOT.turned_second_nut_house_with_one_overhouse_avail_turn2:
                     return 'BET', False
 
         # bot_run82_scenario2 I was aggressor on turn I have nut house with overhouse avail one river
