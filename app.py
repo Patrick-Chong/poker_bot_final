@@ -911,12 +911,16 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information,
     streets_completed[street_we_are_on] = True
     # logger.info(f'# Filling hand_rating on street {street_we_are_on}')
     if street_we_are_on == 'pre_flop_play':
-        SWPTPFH = ShouldWePlayThisPreFlopHand(my_position, num_list, suit_list)
-        my_hand_rating_made_on_board1 = SWPTPFH.does_my_hand_meet_5k_strat()
-        my_hand_rating_made_on_board2 = SWPTPFH.extra_pre_flop_hands_to_play()
-        if not my_hand_rating_made_on_board1 and not my_hand_rating_made_on_board2:
-            print('5k strat nor extra hand qualified will check fold this pre_flop hand')
-            logger.info('5k strat nor extra hand qualified will check fold this pre_flop hand')
+        while ftr.determine_on_what_street() == 'pre_flop_play':
+            time.sleep(1)
+            print('detected pre_flop, sleeping for a second and then detecting street again')
+            logger.info('detected pre_flop, sleeping for a second and then detecting street again')
+        # SWPTPFH = ShouldWePlayThisPreFlopHand(my_position, num_list, suit_list)
+        # my_hand_rating_made_on_board1 = SWPTPFH.does_my_hand_meet_5k_strat()
+        # my_hand_rating_made_on_board2 = SWPTPFH.extra_pre_flop_hands_to_play()
+        # if not my_hand_rating_made_on_board1 and not my_hand_rating_made_on_board2:
+        #     print('5k strat nor extra hand qualified will check fold this pre_flop hand')
+        #     logger.info('5k strat nor extra hand qualified will check fold this pre_flop hand')
     elif street_we_are_on == 'on_flop':
         TF = TheFlop()
         flop1, flop2, misdetected_board = TF.organise_flop()
