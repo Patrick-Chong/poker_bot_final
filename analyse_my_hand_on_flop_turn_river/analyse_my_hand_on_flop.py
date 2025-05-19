@@ -412,6 +412,15 @@ class AnalyseFlopDecision:
             else:
                 if not has_it_been_three_bet:
                     return 'CALL', False
+
+        # Blanket Semi-BLUFF with trips
+        # Bot_run103_scenario2 I have trips and non-paired card is high
+        if AMHOF.flopped_trips_flop1 or AMHOF.flopped_trips_flop2:
+            if my_SPR_before_any_betting >= 5 and higest_SPR_of_other_players_in_pot >= 5:
+                if (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot >= 3) or (no_players_in_pot == 2 and no_players_to_act_ahead_of_me== 0):
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+
         # breakpoint()
         # SEMI Bluff
         # bot_run70_scenario3 I have flush above 10, and nothing on paired board
