@@ -502,19 +502,19 @@ def go_to_the_right_street(action, street_we_are_on, extra_information,
                            my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
                            hand_ratings_board1_summary, hand_ratings_board2_summary,
                            flop_turn_river_cards_board_1, flop_turn_river_cards_board_2,
-                           AMHOF, AMHOT, AMHOR, pot_size, PSABM):
+                           AMHOF, AMHOT, AMHOR, pot_size, PSABM, stack_tracker):
 
-    if street_we_are_on == 'pre_flop_play':
-        print('Running analysis pre_flop to see what action to take')
-        # logger.info('Running analysis pre_flop to see what action to take')
-        action, extra_information = run_this_on_pre_flop_app_dot_py(my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, street_we_are_on)
+    # if street_we_are_on == 'pre_flop_play':
+    #     print('Running analysis pre_flop to see what action to take')
+    #     # logger.info('Running analysis pre_flop to see what action to take')
+    #     action, extra_information = run_this_on_pre_flop_app_dot_py(my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, street_we_are_on)
 
-    elif street_we_are_on == 'on_flop':
+    if street_we_are_on == 'on_flop':
         print('Running analysis on_flop to see what action to take')
         # logger.info('Running analysis on_flop to see what action to take')
         action, extra_information = run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
                                                                     hand_ratings_board1_summary, hand_ratings_board2_summary,
-                                                                    street_we_are_on, pot_size, PSABM)
+                                                                    street_we_are_on, pot_size, PSABM, stack_tracker)
     elif street_we_are_on == 'on_turn':
         print('Running analysis on_turn to see what action to take')
         # logger.info('Running analysis on_turn to see what action to take')
@@ -522,7 +522,7 @@ def go_to_the_right_street(action, street_we_are_on, extra_information,
             print('broke in app.py like 100 running turn analysis without filling in my turn hand ratings??? ')
         action, extra_information = run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
                                                                     hand_ratings_board1_summary, hand_ratings_board2_summary,
-                                                                    street_we_are_on, pot_size, PSABM)
+                                                                    street_we_are_on, pot_size, PSABM, stack_tracker)
     elif street_we_are_on == 'on_river':
         print('Running analysis on_river to see what action to take')
         # logger.info('Running analysis on_river to see what action to take')
@@ -530,39 +530,38 @@ def go_to_the_right_street(action, street_we_are_on, extra_information,
         action, extra_information = run_this_on_the_river_app_dot_py(extra_information, flop_turn_river_cards_board_1, flop_turn_river_cards_board_2,
                                                                      AMHOF, AMHOT, AMHOR, my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
                                                                      hand_ratings_board1_summary, hand_ratings_board2_summary, street_we_are_on,
-                                                                     pot_size, PSABM)
+                                                                     pot_size, PSABM, stack_tracker)
     # print(f'my action on {street_we_are_on} is {action}')
     return action, extra_information
 
 
-def run_this_on_pre_flop_app_dot_py(does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play, street_we_are_on):
-    # N.B. pre_flop there is no pot size, only the total pot amount including bets, just take it as pot size
-    PSABM = PotSizeAndActionBehindMe(my_position)
-    pot_size = PSABM.total_bet_amount_under_pot(big_blind)
-    chips_detection = cc.detect_chips_in_front_of_players(my_position)
-    total_pot_including_bets = pot_size if not any(chips_detection[plyr_chips] for plyr_chips in chips_detection) else PSABM.total_bet_amount_under_pot(big_blind)
-
-    fold_tracker = plip.detect_if_cards_in_hand(my_position)
-    stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
-    player_plaques = get_plaques(my_position, chips_detection)  # dictionary of player position to their color of plaque
-    no_players_in_pot = sum(not val for val in fold_tracker.values())
-    guy_to_right_bet_size = pot_size if check_real_bet(player_plaques, pot_size, total_pot_including_bets, chips_detection,
-                                                       stack_tracker, {}, {}, no_players_in_pot) else 0
-    has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets, chips_detection, no_players_in_pot) else False
-    RPF = RunPreFlop(my_position, num_list, suit_list, big_blind, pot_size, guy_to_right_bet_size, has_it_been_three_bet)
-    action_pre_flop, extra_information = RPF.pre_flop_action(does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play)
-    if action_pre_flop == 'FOLD':
-        pass
-    else:
-        click_fold_call_bet(action_pre_flop, 100, my_position,
-                            expected_street='pre_flop_play')  # we don't use second argument in pre_flop (my_SPR_before_any_betting)
-
-    # Available for me to use on future streets:
-    # extra_information['i_bet_pre_flop']
-    # extra_information['opp_bet_pre_flop']
-    # extra_information['limped_pre_flop']
-
-    return action_pre_flop, extra_information
+# def run_this_on_pre_flop_app_dot_py(does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play, street_we_are_on):
+#     # N.B. pre_flop there is no pot size, only the total pot amount including bets, just take it as pot size
+#     PSABM = PotSizeAndActionBehindMe(my_position)
+#     pot_size = PSABM.total_bet_amount_under_pot(big_blind)
+#     chips_detection = cc.detect_chips_in_front_of_players(my_position)
+#     total_pot_including_bets = pot_size if not any(chips_detection[plyr_chips] for plyr_chips in chips_detection) else PSABM.total_bet_amount_under_pot(big_blind)
+#
+#     fold_tracker = plip.detect_if_cards_in_hand(my_position)
+#     player_plaques = get_plaques(my_position, chips_detection)  # dictionary of player position to their color of plaque
+#     no_players_in_pot = sum(not val for val in fold_tracker.values())
+#     guy_to_right_bet_size = pot_size if check_real_bet(player_plaques, pot_size, total_pot_including_bets, chips_detection,
+#                                                        stack_tracker, {}, {}, no_players_in_pot) else 0
+#     has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets, chips_detection, no_players_in_pot) else False
+#     RPF = RunPreFlop(my_position, num_list, suit_list, big_blind, pot_size, guy_to_right_bet_size, has_it_been_three_bet)
+#     action_pre_flop, extra_information = RPF.pre_flop_action(does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play)
+#     if action_pre_flop == 'FOLD':
+#         pass
+#     else:
+#         click_fold_call_bet(action_pre_flop, 100, my_position,
+#                             expected_street='pre_flop_play')  # we don't use second argument in pre_flop (my_SPR_before_any_betting)
+#
+#     # Available for me to use on future streets:
+#     # extra_information['i_bet_pre_flop']
+#     # extra_information['opp_bet_pre_flop']
+#     # extra_information['limped_pre_flop']
+#
+#     return action_pre_flop, extra_information
 
 
 def check_real_raise(my_position, player_plaques, total_pot_including_bets, pot_size,
@@ -665,7 +664,11 @@ def calling_tiny_raise(my_SPR_before_any_betting, guy_to_right_bet_size, street_
 
 def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
                                     hand_ratings_board1_summary, hand_ratings_board2_summary,
-                                    street_we_are_on, pot_size, PSABM):
+                                    street_we_are_on, pot_size, PSABM, stack_tracker):
+    import time
+
+    # Save timestamp
+    start = time.time()
     chips_detection = cc.detect_chips_in_front_of_players(my_position)
     player_plaques = get_plaques(my_position, chips_detection)  # dictionary of player position to their color of plaque
 
@@ -673,7 +676,6 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets, chips_detection, no_players_in_pot) else False
-    stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
     guy_to_right_bet_size = pot_size if check_real_bet(player_plaques, pot_size, total_pot_including_bets,chips_detection, stack_tracker,
                                                        hand_ratings_board1_summary, hand_ratings_board2_summary, no_players_in_pot) or has_it_been_three_bet else 0
     am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques, no_players_in_pot, fold_tracker, guy_to_right_bet_size, my_position=my_position)
@@ -681,7 +683,10 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
                                                                                          pot_size, total_pot_including_bets,
                                                                                          player_plaques, guy_to_right_bet_size, fold_tracker,
                                                                                          my_position=my_position)
+    end = time.time()
 
+    print(end - start)
+    breakpoint()
     if player_plaques[my_position] in ('green', 'orange'):
         real_raise = check_real_raise(my_position, player_plaques, total_pot_including_bets, pot_size,
                                       guy_to_right_bet_size, has_it_been_three_bet)
@@ -736,7 +741,7 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
 
 def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
                                     hand_ratings_turn1_summary, hand_ratings_turn2_summary,
-                                    street_we_are_on, pot_size, PSABM):
+                                    street_we_are_on, pot_size, PSABM, stack_tracker):
 
     chips_detection = cc.detect_chips_in_front_of_players(my_position)
     player_plaques = get_plaques(my_position, chips_detection)  # dictionary of player position to their color of plaque
@@ -746,7 +751,6 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size,
                                                          total_pot_including_bets, chips_detection, no_players_in_pot) else False
-    stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
     guy_to_right_bet_size = pot_size if check_real_bet(player_plaques, pot_size, total_pot_including_bets,chips_detection, stack_tracker,
                                                        hand_ratings_turn1_summary, hand_ratings_turn2_summary, no_players_in_pot) or has_it_been_three_bet else 0
     am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(player_plaques, no_players_in_pot, fold_tracker, guy_to_right_bet_size, my_position=my_position)
@@ -820,14 +824,13 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
 def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, AMHOT, AMHOR,
                                      my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
                                      hand_ratings_river1_summary, hand_ratings_river2_summary,
-                                     street_we_are_on, pot_size, PSABM):
+                                     street_we_are_on, pot_size, PSABM, stack_tracker):
 
     chips_detection = cc.detect_chips_in_front_of_players(my_position)
     player_plaques = get_plaques(my_position, chips_detection)  # dictionary of player position to their color of plaque
 
     total_pot_including_bets = pot_size if not any(chips_detection[plyr_chips] for plyr_chips in chips_detection) else PSABM.total_bet_amount_under_pot(big_blind)
     fold_tracker = plip.detect_if_cards_in_hand(my_position)
-    stack_tracker = get_stack_sizes(my_position, fold_tracker, pot_size)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets, chips_detection, no_players_in_pot) else False
     guy_to_right_bet_size = pot_size if check_real_bet(player_plaques, pot_size, total_pot_including_bets,chips_detection, stack_tracker,
@@ -991,7 +994,7 @@ def analyse_current_street(streets_completed, street_we_are_on, action, extra_in
                            my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
                            hand_ratings_board1_summary, hand_ratings_board2_summary,
                            flop_turn_river_cards_board_1, flop_turn_river_cards_board_2,
-                           street_to_num_mapper, AMHOF, AMHOT, AMHOR, pot_size, PSABM):
+                           street_to_num_mapper, AMHOF, AMHOT, AMHOR, pot_size, PSABM, stack_tracker):
     """
     N.B. if previous_street is detected or pre_flop_edge_case has been hit, you don't wan to
     fold your current hand, instead you want to just return and run your bot from the start again!
@@ -1012,7 +1015,7 @@ def analyse_current_street(streets_completed, street_we_are_on, action, extra_in
                                                                my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
                                                                hand_ratings_board1_summary, hand_ratings_board2_summary,
                                                                flop_turn_river_cards_board_1, flop_turn_river_cards_board_2,
-                                                               AMHOF, AMHOT, AMHOR, pot_size, PSABM)
+                                                               AMHOF, AMHOT, AMHOR, pot_size, PSABM, stack_tracker)
             if action == 'FOLD':
                 return 'FOLD', extra_information, False
             street_we_are_on = ftr.determine_on_what_street()
@@ -1051,6 +1054,10 @@ def run_new_hand(extra_information={},
         # For each hand, we are inside this while loop
         action = None
         street_we_are_on = ftr.determine_on_what_street()
+        while street_we_are_on not in ('on_flop', 'on_turn', 'on_river'):
+            street_we_are_on = ftr.determine_on_what_street()
+            print('we are not on flop turn or river, so sleeping for a second')
+            time.sleep(1)
         latest_street = max(street_to_num_mapper[street] for street in streets_completed if streets_completed[street])
 
         # We jump into this while statement once 99we have filled in out current hand (in fill_my_hand... it marks the current street as True),
@@ -1084,9 +1091,10 @@ def run_new_hand(extra_information={},
                                                                                    my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
                                                                                    hand_ratings_board1_summary, hand_ratings_board2_summary,
                                                                                    flop_turn_river_cards_board_1, flop_turn_river_cards_board_2, street_to_num_mapper,
-                                                                                   AMHOF, AMHOT, AMHOR, pot_size, PSABM)
+                                                                                   AMHOF, AMHOT, AMHOR, pot_size, PSABM, stack_tracker)
                 # N.B. For pot_size in argument above this line - it should always be filled, if not, something wrong with the
                 # flow of my code and I need review, so it is a non-issue
+                # Same for stack_tracker
                 if end_hand_reason:
                     # If previous street detected, you don't want to fold ur current hand,
                     # you just want to re-run bot from start
@@ -1098,7 +1106,8 @@ def run_new_hand(extra_information={},
                     logger.info('FOLDING, end_of_current_hand_we_folded_after_analyse_current_street')
                     return 'end_of_current_hand_we_folded_after_analyse_current_street'
 
-        # Fill in strength of my hand on each street
+        # Fill in strength of my hand on each street; we run through here if it is our first time on
+        # this street
         if not streets_completed[street_we_are_on]:
             (my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
              my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
@@ -1111,6 +1120,7 @@ def run_new_hand(extra_information={},
             # Detect pot_size when we are first time on a street.
             PSABM = PotSizeAndActionBehindMe(my_position)
             pot_size = PSABM.pot_size(big_blind)
+            stack_tracker = get_stack_sizes(my_position)
             if pot_size == 0:
                 # MUST GET pot_size right; a lot of things like guy_to_right_bet_size is based on it!!!
                 os.system("echo 'pot size could not be detected, folding please look'")
