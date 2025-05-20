@@ -1056,7 +1056,7 @@ def run_new_hand(extra_information={},
         street_we_are_on = ftr.determine_on_what_street()
         while street_we_are_on not in ('on_flop', 'on_turn', 'on_river'):
             street_we_are_on = ftr.determine_on_what_street()
-            print('we are not on flop turn or river, so sleeping for a second')
+            print('we are not on flop turn or river street, so sleeping for a second')
             time.sleep(1)
         latest_street = max(street_to_num_mapper[street] for street in streets_completed if streets_completed[street])
 
@@ -1186,30 +1186,23 @@ while True:
             os.system("say 'Button misdetected, folding hand and moving to next one'")
             click_fold_call_bet('FOLD', 10, my_position)
 
-        if ftr.determine_on_what_street() in ('pre_flop_play', 'on_flop'):  # on_flop in case it is bomb pot
-            # Below will keep the bot running even if an Exception is hit
-            try:
-                return_sth_to_help_unit_testing = run_new_hand(num_list=num_list,
-                                                               suit_list=suit_list,
-                                                               my_position=my_position,
-                                                               streets_completed={'pre_flop_play': False, 'on_flop': False, 'on_turn': False, 'on_river': False, 'first_run': True})  # ENTRY POINT!!!!
-                # Just so that I am clicking ONE TIME when FOLDING, click here only
-                # If we are here, it means we have broken out of current hand for whatever reason
-                click_fold_call_bet('FOLD', 10, my_position)
+        # N.B. I removed some logic where it only proceed if we were on flop, so that turn and river
+        # is folded if flop not, but I am confident we can play them in isolation, nothing will break
+        try:
+            return_sth_to_help_unit_testing = run_new_hand(num_list=num_list,
+                                                           suit_list=suit_list,
+                                                           my_position=my_position,
+                                                           streets_completed={'pre_flop_play': False, 'on_flop': False, 'on_turn': False, 'on_river': False, 'first_run': True})  # ENTRY POINT!!!!
+            # Just so that I am clicking ONE TIME when FOLDING, click here only
+            # If we are here, it means we have broken out of current hand for whatever reason
+            click_fold_call_bet('FOLD', 10, my_position)
 
-            except Exception as err:
-                os.system("echo 'An error has been hit, folding hand and re-starting the bot!!'")
-                os.system("say 'An error has been hit, folding hand and re-starting the bot!!'")
-                click_fold_call_bet('FOLD', 10, my_position)
-                logging.exception('Hit an Exception in code, see test2.txt for more details')
-                print(f'Exception in code hit, it looks like: {err}')
-        else:
-            # we started running the bot when it is the turn or river, so we missed any flop or turn detection,
-            # FOLD and move to next hand.
-            if check_if_my_cards_are_live():
-                while not check_my_turn_to_act.is_it_my_turn_to_act():
-                    time.sleep(4)
-                click_fold_call_bet('FOLD', 10, my_position)
+        except Exception as err:
+            os.system("echo 'An error has been hit, folding hand and re-starting the bot!!'")
+            os.system("say 'An error has been hit, folding hand and re-starting the bot!!'")
+            click_fold_call_bet('FOLD', 10, my_position)
+            logging.exception('Hit an Exception in code, see test2.txt for more details')
+            print(f'Exception in code hit, it looks like: {err}')
 
     else:
         time.sleep(2)
