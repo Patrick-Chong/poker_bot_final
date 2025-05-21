@@ -465,4 +465,9 @@ def test_run_this_on_the_flop_app_dot_py_runtime():
     PSABM = PotSizeAndActionBehindMe(my_position)
     run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
                                     hand_ratings_board1_summary, hand_ratings_board2_summary,
-                                    'flop', pot_size, PSABM)
+                                    'flop', pot_size, PSABM, stack_tracker)
+
+    PSABM = PotSizeAndActionBehindMe(my_position)
+    run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
+                                    hand_ratings_board1_summary, hand_ratings_board2_summary,
+                                    'flop', pot_size, PSABM, stack_tracker)

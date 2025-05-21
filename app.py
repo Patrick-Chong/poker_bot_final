@@ -504,13 +504,13 @@ def go_to_the_right_street(action, street_we_are_on, extra_information,
                            flop_turn_river_cards_board_1, flop_turn_river_cards_board_2,
                            AMHOF, AMHOT, AMHOR, pot_size, PSABM, stack_tracker):
 
-    if street_we_are_on == 'pre_flop_play':
-        print('Running analysis pre_flop to see what action to take')
-        # logger.info('Running analysis pre_flop to see what action to take')
-        action, extra_information = run_this_on_pre_flop_app_dot_py(my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
-                                                                    street_we_are_on, stack_tracker, pot_size)
 
-    elif street_we_are_on == 'on_flop':
+    # if street_we_are_on == 'pre_flop_play':
+    #     print('Running analysis pre_flop to see what action to take')
+    #     # logger.info('Running analysis pre_flop to see what action to take')
+    #     action, extra_information = run_this_on_pre_flop_app_dot_py(my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, street_we_are_on)
+
+    if street_we_are_on == 'on_flop':
         print('Running analysis on_flop to see what action to take')
         # logger.info('Running analysis on_flop to see what action to take')
         action, extra_information = run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
@@ -562,6 +562,34 @@ def run_this_on_pre_flop_app_dot_py(does_my_hand_meet_5k_strat, extra_pre_flop_h
     # extra_information['limped_pre_flop']
 
     return action_pre_flop, extra_information
+
+# def run_this_on_pre_flop_app_dot_py(does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play, street_we_are_on):
+#     # N.B. pre_flop there is no pot size, only the total pot amount including bets, just take it as pot size
+#     PSABM = PotSizeAndActionBehindMe(my_position)
+#     pot_size = PSABM.total_bet_amount_under_pot(big_blind)
+#     chips_detection = cc.detect_chips_in_front_of_players(my_position)
+#     total_pot_including_bets = pot_size if not any(chips_detection[plyr_chips] for plyr_chips in chips_detection) else PSABM.total_bet_amount_under_pot(big_blind)
+#
+#     fold_tracker = plip.detect_if_cards_in_hand(my_position)
+#     player_plaques = get_plaques(my_position, chips_detection)  # dictionary of player position to their color of plaque
+#     no_players_in_pot = sum(not val for val in fold_tracker.values())
+#     guy_to_right_bet_size = pot_size if check_real_bet(player_plaques, pot_size, total_pot_including_bets, chips_detection,
+#                                                        stack_tracker, {}, {}, no_players_in_pot) else 0
+#     has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets, chips_detection, no_players_in_pot) else False
+#     RPF = RunPreFlop(my_position, num_list, suit_list, big_blind, pot_size, guy_to_right_bet_size, has_it_been_three_bet)
+#     action_pre_flop, extra_information = RPF.pre_flop_action(does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play)
+#     if action_pre_flop == 'FOLD':
+#         pass
+#     else:
+#         click_fold_call_bet(action_pre_flop, 100, my_position,
+#                             expected_street='pre_flop_play')  # we don't use second argument in pre_flop (my_SPR_before_any_betting)
+#
+#     # Available for me to use on future streets:
+#     # extra_information['i_bet_pre_flop']
+#     # extra_information['opp_bet_pre_flop']
+#     # extra_information['limped_pre_flop']
+#
+#     return action_pre_flop, extra_information
 
 
 def check_real_raise(my_position, player_plaques, total_pot_including_bets, pot_size,
@@ -665,6 +693,7 @@ def calling_tiny_raise(my_SPR_before_any_betting, guy_to_right_bet_size, street_
 def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
                                     hand_ratings_board1_summary, hand_ratings_board2_summary,
                                     street_we_are_on, pot_size, PSABM, stack_tracker):
+
     chips_detection = cc.detect_chips_in_front_of_players(my_position)
     player_plaques = get_plaques(my_position, chips_detection)  # dictionary of player position to their color of plaque
 
@@ -1047,6 +1076,10 @@ def run_new_hand(extra_information={},
         # For each hand, we are inside this while loop
         action = None
         street_we_are_on = ftr.determine_on_what_street()
+        while street_we_are_on not in ('on_flop', 'on_turn', 'on_river'):
+            street_we_are_on = ftr.determine_on_what_street()
+            print('we are not on flop turn or river street, so sleeping for a second')
+            time.sleep(1)
         latest_street = max(street_to_num_mapper[street] for street in streets_completed if streets_completed[street])
 
         # We jump into this while statement once 99we have filled in out current hand (in fill_my_hand... it marks the current street as True),
@@ -1083,6 +1116,7 @@ def run_new_hand(extra_information={},
                                                                                    AMHOF, AMHOT, AMHOR, pot_size, PSABM, stack_tracker)
                 # N.B. For pot_size in argument above this line - it should always be filled, if not, something wrong with the
                 # flow of my code and I need review, so it is a non-issue
+                # Same for stack_tracker
                 if end_hand_reason:
                     # If previous street detected, you don't want to fold ur current hand,
                     # you just want to re-run bot from start
@@ -1094,7 +1128,8 @@ def run_new_hand(extra_information={},
                     logger.info('FOLDING, end_of_current_hand_we_folded_after_analyse_current_street')
                     return 'end_of_current_hand_we_folded_after_analyse_current_street'
 
-        # Fill in strength of my hand on each street
+        # Fill in strength of my hand on each street; we run through here if it is our first time on
+        # this street
         if not streets_completed[street_we_are_on]:
             (my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
              my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
@@ -1172,30 +1207,23 @@ while True:
             os.system("say 'Button misdetected, folding hand and moving to next one'")
             click_fold_call_bet('FOLD', 10, my_position)
 
-        if ftr.determine_on_what_street() in ('pre_flop_play', 'on_flop'):  # on_flop in case it is bomb pot
-            # Below will keep the bot running even if an Exception is hit
-            try:
-                return_sth_to_help_unit_testing = run_new_hand(num_list=num_list,
-                                                               suit_list=suit_list,
-                                                               my_position=my_position,
-                                                               streets_completed={'pre_flop_play': False, 'on_flop': False, 'on_turn': False, 'on_river': False, 'first_run': True})  # ENTRY POINT!!!!
-                # Just so that I am clicking ONE TIME when FOLDING, click here only
-                # If we are here, it means we have broken out of current hand for whatever reason
-                click_fold_call_bet('FOLD', 10, my_position)
+        # N.B. I removed some logic where it only proceed if we were on flop, so that turn and river
+        # is folded if flop not, but I am confident we can play them in isolation, nothing will break
+        try:
+            return_sth_to_help_unit_testing = run_new_hand(num_list=num_list,
+                                                           suit_list=suit_list,
+                                                           my_position=my_position,
+                                                           streets_completed={'pre_flop_play': False, 'on_flop': False, 'on_turn': False, 'on_river': False, 'first_run': True})  # ENTRY POINT!!!!
+            # Just so that I am clicking ONE TIME when FOLDING, click here only
+            # If we are here, it means we have broken out of current hand for whatever reason
+            click_fold_call_bet('FOLD', 10, my_position)
 
-            except Exception as err:
-                os.system("echo 'An error has been hit, folding hand and re-starting the bot!!'")
-                os.system("say 'An error has been hit, folding hand and re-starting the bot!!'")
-                click_fold_call_bet('FOLD', 10, my_position)
-                logging.exception('Hit an Exception in code, see test2.txt for more details')
-                print(f'Exception in code hit, it looks like: {err}')
-        else:
-            # we started running the bot when it is the turn or river, so we missed any flop or turn detection,
-            # FOLD and move to next hand.
-            if check_if_my_cards_are_live():
-                while not check_my_turn_to_act.is_it_my_turn_to_act():
-                    time.sleep(4)
-                click_fold_call_bet('FOLD', 10, my_position)
+        except Exception as err:
+            os.system("echo 'An error has been hit, folding hand and re-starting the bot!!'")
+            os.system("say 'An error has been hit, folding hand and re-starting the bot!!'")
+            click_fold_call_bet('FOLD', 10, my_position)
+            logging.exception('Hit an Exception in code, see test2.txt for more details')
+            print(f'Exception in code hit, it looks like: {err}')
 
     else:
         time.sleep(2)
