@@ -34,56 +34,40 @@ class PlayersLeftInPot:
 		(LEFT, UPPER, RIGHT, LOWER).
 		"""
 		fold_tracker = dict()
-		# My position - I always set myself to not folded - no harm in doing this
-		# image1 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/img1.png", region=(
-		# 	1000, 1280, 76, 50))
-		image1_path = f"{sys.path[0]}/photo_dump/img1.png"
-		# Guy to my left
-		image2 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/img2.png", region=(
-			535, 993, 65,52))
-		image2_path = f"{sys.path[0]}/photo_dump/img2.png"
-		# Guy two to left
-		image3 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/img3.png", region=(
-			580, 602, 65,52))
-		image3_path = f"{sys.path[0]}/photo_dump/img3.png"
-		# Guy top of screen
-		image4 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/img4.png", region=(
-			930, 372, 65, 52))
-		image4_path = f"{sys.path[0]}/photo_dump/img4.png"
-		# Guy top of screen + 1
-		image5 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/img5.png", region=(
-			1173, 602, 65,52))
-		image5_path = f"{sys.path[0]}/photo_dump/img5.png"
-		# Guy top of screen + 2
-		image6 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/img6.png", region=(
-			1222, 993, 65,52))
-		image6_path = f"{sys.path[0]}/photo_dump/img6.png"
+		# Big image of everyone's stack all at once
+		big_ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/big_ss_plyrs_in_pot.png", region=(
+			530, 360, 757, 1020))
+		# big_ss.show()
 
-		# image1.show()
-		# image2.show()
-		# image3.show()
-		# image4.show()
-		# image5.show()
-		# image6.show()
+		# Grab stacks from each position in the ss
+		image_all_stacks = Image.open(f"{sys.path[0]}/photo_dump/big_ss_plyrs_in_pot.png")
+		# (LEFT, UPPER, RIGHT, LOWER).
+		stack_segments = [(0, 630,74, 684),  # guy to my left
+						  (45, 238,119, 292),  # guy to his left going clockwise
+						  (395, 10,471, 68),
+						  (638, 238,712, 292),
+						  (686, 630,800, 684),
+						  ]
 
-		# Add my position
-		images = [image2_path, image3_path, image4_path, image5_path, image6_path]
 		pointer = my_position + 1
 		pointer %= 7
-		if pointer == 0:
-			pointer = 1
-		for image in images:
-			# Player has folded
-			if self.calcdiff(image, f"{sys.path[0]}/photo_dump/not_folded.png") > 65 and \
-					self.calcdiff(image, f"{sys.path[0]}/photo_dump/folded.png") < 45:
-				# breakpoint()
+		for pos, stack_position in enumerate(stack_segments, 1):
+			# if pos == 5:
+			# start with my stack and go round clockwise
+			cropped_im = image_all_stacks.crop(stack_position)
+			# cropped_im.show()
+
+			cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/plyr_in_pot{pos}.png")
+			cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/plyr_in_pot{pos}.png"
+
+			if self.calcdiff(cropped_im_path, f"{sys.path[0]}/photo_dump/not_folded.png") > 65 and \
+				self.calcdiff(cropped_im_path, f"{sys.path[0]}/photo_dump/folded.png") < 45:
 				fold_tracker[pointer] = True
 				pointer += 1
 				pointer %= 7
 				if pointer == 0:
 					pointer = 1
 			else:
-				# breakpoint()
 				# player has not folded
 				fold_tracker[pointer] = False
 				pointer += 1
@@ -91,6 +75,7 @@ class PlayersLeftInPot:
 
 				if pointer == 0:
 					pointer = 1
+
 		# No harm in always setting myself to not folded.
 		# But it created loads of issues with SPR and betting when
 		# I set my_SPR to 0 or even sometimes, so always set it to False.
@@ -100,4 +85,4 @@ class PlayersLeftInPot:
 
 # x = PlayersLeftInPot()
 # print(f"fold_tracker is"
-# 	  f"{x.detect_if_cards_in_hand(5)}")
+# 	  f"{x.detect_if_cards_in_hand(2)}")

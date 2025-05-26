@@ -22,3 +22,4 @@
 2025-05-19,17:53:01, my stack detected as 0, should not continue, raising exception
 2025-05-19,17:53:06, my stack detected as 0, should not continue, raising exception
 2025-05-19,17:53:39, my stack detected as 0, should not continue, raising exception
+2025-05-26,09:15:03, #########  WARNING:  Setting it to 3.2 ON THE FLOP ##########################
