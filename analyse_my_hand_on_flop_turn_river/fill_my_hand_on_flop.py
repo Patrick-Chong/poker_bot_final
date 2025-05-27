@@ -7,7 +7,6 @@ logging.basicConfig(filename='test2.txt',
                     level=logging.DEBUG)
 logger = logging.getLogger('amhof')
 
-
 class FlopHelper:
     # Note this class can and should be used on the turn and river too!
     def __init__(self, num_list, suit_list, flop1, flop2):
@@ -155,20 +154,18 @@ class FlopHelper:
          2) if it is an 'low' paired or 'high' paired.  'low' paired 10 3 3 board, and 'high' paired 10 10 3 board
         """
         # self.flop1 = [[14, 'S'], [6, 'S'], [5, 'C']]
-        flop1_nums = [card[0] for card in self.flop1]
-        flop2_nums = [card[0] for card in self.flop2]
-        is_flop1_paired = True if len(set(flop1_nums)) < 3 else False
-        is_flop2_paired = True if len(set(flop2_nums)) < 3 else False
+        is_flop1_paired = True if len(set(self.flop1_nums)) < 3 else False
+        is_flop2_paired = True if len(set(self.flop2_nums)) < 3 else False
 
         if is_flop1_paired:
-            high_or_low_paired_board_flop1 = 'high' if flop1_nums[0] == flop1_nums[1] else 'low'
-            paired_card_flop1 = flop1_nums[0] if high_or_low_paired_board_flop1 == 'high' else flop1_nums[2]
+            high_or_low_paired_board_flop1 = 'high' if self.flop1_nums[0] == self.flop1_nums[1] else 'low'
+            paired_card_flop1 = self.flop1_nums[0] if high_or_low_paired_board_flop1 == 'high' else self.flop1_nums[2]
         else:
             high_or_low_paired_board_flop1 = None
             paired_card_flop1 = None
         if is_flop2_paired:
-            high_or_low_paired_board_flop2 = 'high' if flop2_nums[0] == flop2_nums[1] else 'low'
-            paired_card_flop2 = flop2_nums[0] if high_or_low_paired_board_flop2 == 'high' else flop2_nums[2]
+            high_or_low_paired_board_flop2 = 'high' if self.flop2_nums[0] == self.flop2_nums[1] else 'low'
+            paired_card_flop2 = self.flop2_nums[0] if high_or_low_paired_board_flop2 == 'high' else self.flop2_nums[2]
         else:
             high_or_low_paired_board_flop2 = None
             paired_card_flop2 = None
