@@ -1,6 +1,6 @@
 import logging
 logging.getLogger('PIL').setLevel(logging.ERROR)
-import sys
+import sys, os
 from PIL import Image
 import pytesseract
 import pyautogui
@@ -12,7 +12,7 @@ logging.basicConfig(filename='test2.txt',
 logger = logging.getLogger('something1')
 
 
-def get_stack_sizes(my_position, fold_tracker, pot_size):
+def get_stack_sizes_and_pot_size(my_position, big_blind):
 	"""
 	crop_rectangle tuple represents
 	(LEFT, UPPER, RIGHT, LOWER).
@@ -23,55 +23,51 @@ def get_stack_sizes(my_position, fold_tracker, pot_size):
 	stack_tracker = dict()
 	# App coordinates
 
-	# my stack
-	stack1 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack1.png", region=(
-		875, 1383, 77, 30))
-	# guy to my left
-	stack2 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack2.png", region=(
-		590, 1090, 75, 29))
-	# guy two to my left
-	stack3 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack3.png", region=(
-		636, 692, 70, 29))  # to do
-	# guy top of screen
-	# two ss for guy top of screen as detection fails only on this seat, sometimes
-	stack4 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack4.png", region=(
-		878, 464, 67, 24))
-	# top of screen + 1
-	stack5 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack5.png", region=(
-		1118, 696, 65, 23))
-	# top of screen + 2
-	stack6 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack6.png", region=(
-		1160, 1092, 75, 26))
+	big_ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png", region=(
+		565, 448, 800, 982))
+	# big_ss.show()
 
-	# stack1.show()
-	# stack2.show()
-	# stack3.show()
-	# stack4.show()
-	# stack5.show()
-	# stack6.show()
-
-	current_position = my_position
-	for i in range(1, 7):
-		# stack1 will always be my stack.
-		im = Image.open(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{i}.png")
-		new_im = im.resize((100, 45))
-		# new_im.show()
+	# Grab stacks from each position in the ss
+	image_all_stacks = Image.open(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png")
+	# (LEFT, UPPER, RIGHT, LOWER).
+	stack_segments = [(300, 940,388, 964),
+					  (16, 641,108, 671),
+					  (54, 242,150, 275),
+					  (306, 18,382, 40),
+					  (549, 242,622, 275),
+					  (582, 641,675, 671),
+					  ]
+	current_pos = my_position
+	for pos, stack_position in enumerate(stack_segments, 1):
+		# if pos == 4:
+		# start with my stack and go round clockwise
+		cropped_im = image_all_stacks.crop(stack_position)
+		# cropped_im.show()
+		# breakpoint()
+		cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png")
+		cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png"
+		new_im = Image.open(cropped_im_path)
 		current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
-		stack_tracker[current_position] = current_stack
-		current_position = (current_position + 1) % 7
+		# breakpoint()
+		# Usually current_stack looks like 10.01/n, and the /n is the last char and counts as one char.
+		if current_stack:
+			current_stack = current_stack[:len(current_stack)-1]
+		# start by filling in my stack, for first loop where pos=1
+		stack_tracker[current_pos] = current_stack
+		current_pos += 1  # moving current_pos clockwise starting from my position
+		current_pos = current_pos % 7
 
 		# To adjust for the fact that modulo has 0 but my positions start from 1
-		if current_position == 0: 
-			current_position = 1
+		if current_pos == 0:
+			current_pos = 1
 
+	valid_numbers_and_decimals = '1234567890.'
 	# Cleaning up the stack sizes, they will be floats after the clean
 	for key in stack_tracker:
-		if fold_tracker[key]:  # they have folded or seat is empty
-			if key == my_position:
-				pass
-			else:
-				stack_tracker[key] = 0
-				continue
+		if not all([num in valid_numbers_and_decimals for num in stack_tracker[key]]):
+			# seat is empty, so set stack to 0
+			stack_tracker[key] = 0
+			continue
 		stack = stack_tracker.get(key)
 		hand = ''
 		for num in stack:
@@ -108,22 +104,54 @@ def get_stack_sizes(my_position, fold_tracker, pot_size):
 				im = Image.open(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack1.png")
 				new_im = im.resize((100, 45))
 				current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
-				stack_tracker[current_position] = current_stack
+
+				stack_tracker[key] = current_stack
 				try:
 					stack_tracker[key] = float(stack_tracker[my_position])
 				except:
 					logger.info(f'tried detecting my stack twice, but it does not work, detected as {current_stack}')
-					raise Exception
+					# raise Exception
+	pot_size = get_pot_size(image_all_stacks, big_blind)
+	return stack_tracker, pot_size
 
-	# bot_run113_flop_scenario2 it detected my stack as 0, consequently detecting my SPR as 0, and betting when it should not
-	# I set myself as never folded, so my stack should never be 0, unless I am all in, but then we would not be here
-	if stack_tracker[my_position] == 0:
-		logger.info('my stack detected as 0, should not continue, raising exception')
-		stack1.show()
-		raise Exception
-	return stack_tracker
+def get_pot_size(image_all_stacks, big_blind):
+	pot_size_segment = (317, 155,380, 179)
+	cropped_im = image_all_stacks.crop(pot_size_segment)
+	# cropped_im.show()
+	# breakpoint()
+	cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/pot_size.png")
+	cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/pot_size.png"
+	new_im = Image.open(cropped_im_path)
+	pot_size = pytesseract.image_to_string(new_im, config='--psm 6')
 
+	if '.' not in pot_size:
+		final_pot_size = [char for char in pot_size if char.isdigit()]
+		final_pot_size = ''.join(final_pot_size)
+		if final_pot_size == '':
+			return 3
+		return float(final_pot_size)
+	final_pot_size = ''
+	for char in pot_size:
+		if char.isdigit() or char == '.':
+			final_pot_size += char
+	try:
+		final_pot_size = float(final_pot_size)
+
+		# See bottom of function comments; correct decimal detection
+		if final_pot_size >= big_blind * 100 * 6:
+			logger.info(f'dividing final_pot_size {final_pot_size} by 100')
+			final_pot_size = final_pot_size / 100
+		return final_pot_size
+	except:
+		# WARNING!!!!!
+		# You CANNOT set pot_size to total_bet_amount_under_pot;
+		# Because I calculate guy_to_right_bet_size = 0 based on comparing pot_size and total_pot_size_incl_bets
+		###### MUST GET pot_size right; a lot of things like guy_to_right_bet_size is based on it!!! ######
+		os.system("echo 'pot size could not be detected, setting it to three point two ON THE FLOP, please look'")
+		os.system("say 'pot size could not be detected, setting it to three point two ON THE FLOP, please look'")
+		logger.error(f'#########  WARNING:  Setting it to 3.2 ON THE FLOP ##########################')
+		return 3.2
 
 # Note that when running this script in isolation the below will set every stack that cannot be detected (i.e. an empty seat) it will set it to
 # the value of an existing stack that is in the hand.
-# print(get_stack_sizes(3, {1: False, 2: False, 3: False, 4: False, 5: False, 6: False}, 6))
+# print(get_stack_sizes_and_pot_size(3, 1))
