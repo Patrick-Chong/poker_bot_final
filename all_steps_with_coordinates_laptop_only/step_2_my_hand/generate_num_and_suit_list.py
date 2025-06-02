@@ -157,17 +157,21 @@ def generate_num_list_from_my_hand():
 	num_list_detection = []
 
 	ss_of_my_hand = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/my_hand.png",
-										 region=(509, 124, 148, 34))
+				region=(525, 141, 153, 34))
 	# ss_of_my_hand.show()
 
 	#  (LEFT, UPPER, RIGHT, LOWER).
-	num_list_6_cards = [(0, 0, 24, 47), (24, 0, 48, 45), (47, 1, 73, 54),
-						(74, 0, 98, 47), (97, 0, 123, 45), (123, 1, 152, 54)]
+	num_list_6_cards = [(0, 0, 24, 47),
+						(24, 0, 50, 45),
+						(49, 1, 74, 54),
+						(76, 0, 100, 47),
+						(103, 0, 126, 45),
+						(128, 1, 153, 54)]
 	num_list_image_open = Image.open(f"{sys.path[0]}/photo_dump/my_hand.png")
-	# count = 1
+	count = 1
 	for pos,coordinate_split in enumerate(num_list_6_cards):
 		cropped_im = num_list_image_open.crop(coordinate_split)
-		# commented out is to test individual cards - what they look like
+		# # commented out is to test individual cards - what they look like
 		# cropped_im.save(f"{sys.path[0]}/hand_split/individual_card_{count}.png")
 		# cropped_im_path = f"{sys.path[0]}/hand_split/individual_card_{count}.png"
 		# new_im = Image.open(cropped_im_path)
@@ -213,7 +217,7 @@ def generate_num_list_from_my_hand():
 	return num_list, suit_list
 
 
-# num_list, suit_list = generate_num_list_from_my_hand(1)
+# num_list, suit_list = generate_num_list_from_my_hand()
 # print(num_list, suit_list)
 
 

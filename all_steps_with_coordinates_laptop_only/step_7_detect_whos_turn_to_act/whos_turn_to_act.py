@@ -41,7 +41,7 @@ class IsItMyTurnToAct:
 		analyse it, it's best to scan the start of the bar which will stay yellow the longest.
 		"""
 		my_strip = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/my_top_yellow_strip.png", region=(
-			535, 200, 10, 10))
+			519, 216, 10, 10))
 		my_strip = Image.open(f"{sys.path[0]}/photo_dump/my_top_yellow_strip.png", "r")
 		# my_strip.show()
 		if IsItMyTurnToAct.detect_yellow_strip(my_strip):

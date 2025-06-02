@@ -42,10 +42,10 @@ def bot_detection(top_left_image_path, top_right_image_path):
         raise Exception('Bot detection has been hit in flop_turn_river.py')
 
 
-def click_fold_call_bet(action, my_SPR_before_any_betting, my_position, player_plaques={},
+def click_fold_call_bet(action, my_SPR_before_any_betting,
                         check_raise_conditions_met=False, guy_to_right_bet_size=0,
-                        expected_street=None, SPR_of_table_not_including_me={}
-                        ):
+                        expected_street=None, SPR_of_table_not_including_me={},
+                        player_plaques={}):
     """
     'action' argument will be one of three input strings: 'CALL', "FOLD", 'BET'.
     Note that Call/check and bet/raise are the same button, so just use the same name.
@@ -58,14 +58,13 @@ def click_fold_call_bet(action, my_SPR_before_any_betting, my_position, player_p
     to False, because it means I will be raising their bet anyway.
     And whether someone bets behind me or in front of me, the computer treats it the same.
     """
-    higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
-
     # if action == 'BET':
     #     os.system("echo 'BETTING please look!'")
     #     os.system("say 'BETTING please look'")
     # if guy_to_right_bet_size and action == 'CALL':
     #     os.system("echo 'Calling a BET please look!'")
     #     os.system("say 'Calling a BET please look'")
+
 
     # higest_SPR_of_other_players_in_pot use this and my_SPR_before_betting to make better decisions
     # As opp's SPR could be < 1, not just my SPR.
@@ -81,18 +80,12 @@ def click_fold_call_bet(action, my_SPR_before_any_betting, my_position, player_p
             logger.info('##### I AM CHECK RAISING, HENCE THE CHECK HERE ######')
             action = 'CALL'  # this is a CHECK
 
-    # If my SPR or highest opp SPR is <= 2.2 and I BET and someone raised, just get it in, SPR too shallow.
-    # If I don't add this, sometimes it will FOLD which is incorrect
-    if my_SPR_before_any_betting <= 2.2 or higest_SPR_of_other_players_in_pot <= 2.2:
-        if player_plaques[my_position] == 'orange':
-            action = 'BET'
-
     if action == 'FOLD':
-        pyautogui.moveTo(320, 765)
+        pyautogui.moveTo(320, 790)
         pyautogui.write('9')
         time.sleep(2)
         # Sometimes, we need to click an additional 'yes'/'confirm'
-        pyautogui.moveTo(555, 587)  # coordinates are not right change it here
+        pyautogui.moveTo(555, 605)  # coordinates are not right change it here
         time.sleep(1.3)
         pyautogui.write('9')
         # check for bot detection - previously it ALWAYS popped up after I clicked fold
@@ -108,29 +101,26 @@ def click_fold_call_bet(action, my_SPR_before_any_betting, my_position, player_p
         bot_detection(top_left_image_path, top_right_image_path)
 
     elif action == 'CALL':
-        pyautogui.moveTo(480, 775)
+        pyautogui.moveTo(480, 800)
         pyautogui.write('9')
         time.sleep(2)
         pyautogui.write('9')
 
     elif action == 'BET':
-        pyautogui.moveTo(610, 775)
+        pyautogui.moveTo(610, 800)
         pyautogui.write('9')
-        time.sleep(1.4)
-        pyautogui.moveTo(600, 465)  # move top of the chips pile
-        time.sleep(1.8)
-        pyautogui.moveTo(610, 775)
-        time.sleep(1.4)
+        time.sleep(1.2)
+        pyautogui.moveTo(610, 485)  # move to the POT button
+        time.sleep(1.2)
+        pyautogui.moveTo(610, 800)
+        time.sleep(1.2)
         pyautogui.write('9')
-        # Edge case: if someone is all-in for less than pot and it is just me and that player
-        # Then only a 'call' button is present! And if code says BET it doesn't hit that call button
-        # so adding this to click on that 'call' button
-        # see bot_run83_scenario2 on turn
         if any(player_plaques[plaque]=='pink' for plaque in player_plaques):
-            pyautogui.moveTo(480, 775)  # move to the CALL button
+            pyautogui.moveTo(480, 800)
             pyautogui.write('9')
             time.sleep(1.2)
             pyautogui.write('9')
+
 
     else:
         print(f'# The action is {action}; BET, CALL or FOLD was not detected for some reason')
@@ -140,4 +130,4 @@ def click_fold_call_bet(action, my_SPR_before_any_betting, my_position, player_p
 
 # helpers:
 # print(pyautogui.position())
-# pyautogui.moveTo(607, 460)
+# pyautogui.moveTo(555, 560)

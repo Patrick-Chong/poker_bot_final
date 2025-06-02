@@ -31,19 +31,18 @@ class TheFlop:
 		"""
 		flop1, flop2, misdetected_flop_num = TheFlop.detect_flop_nums_and_suit()
 		if not misdetected_flop_num:
-			flop1 = list(map(list, sorted(flop1, key=lambda x: x[0], reverse=True)))  # Sorting from largest to smallest, hence reverse=True
+			flop1 = list(map(list,sorted(flop1, key=lambda x: x[0], reverse=True)))  # Sorting from largest to smallest, hence reverse=True
 			flop2 = list(map(list,sorted(flop2, key=lambda x: x[0], reverse=True)))  # Sorting from largest to smallest, hence reverse=True
+
+		logger.info(f'flop1, flop2 = {flop1}, {flop2}')
 		return flop1, flop2, misdetected_flop_num
 
 	@staticmethod
-	def number_corrector(num_list_or_turn_or_river_num, flop2_suit=None):
+	def number_corrector(num_list_or_turn_or_river_num):
 		"""
 		Sometimes the number recogniser reads the number slightly wrong and takes it as a letter.
 		I'll map some of the common examples here so that we can correct it, and add to it as I run it on
-		many different scenarios.
-
-		N.B. The 7 of Diamonds on the third card ALWAYS gets misdetected - it is the only card that I've
-		noticed gets misdetected in all the bot_runs, so just hard-code it, if it is the third card on flop2.
+		many different scenarios. 
 		"""
 		misdetected_board = False
 		valid_nums = {'1', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'}
@@ -57,13 +56,8 @@ class TheFlop:
 						num_list_or_turn_or_river_num[pos] = corrector[i]
 					else:
 						if i not in valid_nums:
-							# edge case; third card on flop2 7 of Diamonds is always misdected, so hard-code it
-							if pos == 2 and flop2_suit:
-								if flop2_suit[2] == 'D':
-									num_list_or_turn_or_river_num[pos] = '7'
-							else:
-								misdetected_board = True
-								return num_list_or_turn_or_river_num, misdetected_board
+							misdetected_board = True
+							break
 		# turn and river card
 		else:
 			if num_list_or_turn_or_river_num in corrector:
@@ -134,8 +128,8 @@ class TheFlop:
 		elif b_average > r_average and b_average > g_average:
 			return 'D'
 		else:
-			print('misdetected hand')
-			logger.info('misdetected')
+			print(f'cropped image path is:{cropped_im_path}, r_average: {r_average}, g_average:{g_average}, b_average:{b_average}')
+			raise Exception('something wrong with suit detection')
 
 	@staticmethod
 	def determine_black_spades(cropped_im_path):
@@ -171,17 +165,21 @@ class TheFlop:
 
 		# REAL APP COORDINATES
 		pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_flop1.png", region=(
-			686, 740, 233, 33))
+			708, 779, 227, 32))
 		pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_flop2.png", region=(
-			692, 858, 233, 27))
+			714, 900, 223, 29))
 		image_of_flop1_cards = Image.open(f"{sys.path[0]}/photo_dump/ss_of_flop1.png")
 		image_of_flop2_cards = Image.open(f"{sys.path[0]}/photo_dump/ss_of_flop2.png")
 		# image_of_flop1_cards.show()
 		# image_of_flop2_cards.show()
 
 		# Get the three individual nums and suits from the TWO separate flop cards
-		crop_coordinates_of_flop1_cards = [(0, 0, 28, 70), (94, 3, 120, 67), (187, 3, 216, 65)]
-		crop_coordinates_of_flop2_cards = [(0, 1, 29, 44), (92, 0, 120, 44), (183, 1, 210, 54)]
+		crop_coordinates_of_flop1_cards = [(1, 0, 28, 70),
+										   (96, 3, 125, 67),
+										   (195, 3, 222, 65)]
+		crop_coordinates_of_flop2_cards = [(0, 1, 29, 44),
+										   (95, 0, 122, 44),
+										   (189, 1, 218, 62)]
 		two_flop_coordinates = [crop_coordinates_of_flop1_cards, crop_coordinates_of_flop2_cards]
 		for pos, curr_flop in enumerate(two_flop_coordinates):
 			for flop_coord in curr_flop:
@@ -195,7 +193,7 @@ class TheFlop:
 					flop1_num.append(current_num)
 					# get suit of the card
 					flop1_suit.append(TheFlop.determine_black_spades(cropped_im_path))
-				elif pos == 1:  # flop2
+				if pos == 1:  # flop2
 					cropped_im = image_of_flop2_cards.crop(flop_coord)
 					cropped_im.save(f"{sys.path[0]}/photo_dump/flop2_card.png")
 					cropped_im_path = f"{sys.path[0]}/photo_dump/flop2_card.png"
@@ -221,7 +219,7 @@ class TheFlop:
 				return 'flop1_num_misdetected', 'flop1_num_misdetected', True
 
 		flop2_num = [i[:len(i)-1] for i in flop2_num]  # screenshot has additional chars, so only choose the number
-		flop2_num, misdetected_flop = TheFlop.number_corrector(flop2_num, flop2_suit)
+		flop2_num, misdetected_flop = TheFlop.number_corrector(flop2_num)
 		if misdetected_flop:
 			return 'flop2_num_misdetected', flop2_num, True
 
@@ -280,9 +278,9 @@ class TheTurn(TheFlop):
 		(LEFT, UPPER, RIGHT, LOWER)
 		"""
 		turn1_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_turn1.png", region=(
-			967, 742, 27, 32))
+			999, 780, 29, 33))
 		turn2_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_turn2.png", region=(
-			967, 858, 26, 30))
+			996, 900, 29, 31))
 		turn1_image_path = f"{sys.path[0]}/photo_dump/ss_of_turn1.png"
 		turn2_image_path = f"{sys.path[0]}/photo_dump/ss_of_turn2.png"
 		# turn1_image.show()
@@ -314,8 +312,8 @@ class TheTurn(TheFlop):
 		# common number recognition problems, try correct
 		turn1_num, misdetected_turn_num1 = TheFlop.number_corrector(turn1_num)
 		turn2_num, misdetected_turn_num2 = TheFlop.number_corrector(turn2_num)
-		if misdetected_turn_num1 or misdetected_turn_num2:
-			return 'misdetected_turn_num', 'misdetected_turn_num', True
+		# if misdetected_turn_num1 or misdetected_turn_num2:
+		# 	return 'misdetected_turn_num', 'misdetected_turn_num', True
 
 		# convert the turn num to number if it is a face card
 		turn1_num, misdetected_turn1_num = self.convert_j_q_k_a(turn1_num)
@@ -344,9 +342,11 @@ class TheTurn(TheFlop):
 		self.flop looks like: [[13, 'S'], [10, 'C'], [9, 'S']]
 		turn will look like: [[13, 'S'], [10, 'C'], [9, 'S'], [8, 'C']] ; after we sort it.
 		"""
+		turn1_card, turn2_card = None, None
+
 		turn1_card, turn2_card, misdetected_turn = self.detect_turn_nums_and_suit()
-		if misdetected_turn:
-			return 'misdetected_turn_num', 'misdetected_turn_num', True
+		# if misdetected_turn:
+		# 	return 'misdetected_turn_num', 'misdetected_turn_num', True
 
 		turn1_card[0] = int(turn1_card[0])
 		turn2_card[0] = int(turn2_card[0])
@@ -357,6 +357,7 @@ class TheTurn(TheFlop):
 		# Sort the turn cards with flop so everything is in descending order
 		turn1 = sorted(turn1, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
 		turn2 = sorted(turn2, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
+		logger.info(f'turn1, turn2 = {turn1}, {turn2}')
 		return turn1, turn2, misdetected_turn
 
 
@@ -364,6 +365,7 @@ class TheRiver(TheTurn):
 
 	def __init__(self):
 		TheTurn.__init__(self)
+		self.river1, self.river2, misdetected_board = self.organise_river()
 
 	def detect_river_nums_and_suit(self):
 		"""
@@ -372,13 +374,13 @@ class TheRiver(TheTurn):
 		(LEFT, UPPER, RIGHT, LOWER)
 		"""
 		river1_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_river1.png", region=(
-			1060, 744, 27, 32))
+			1098, 779, 26, 32))
 		river2_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_river2.png", region=(
-			1056, 857, 26, 32))
+			1092, 900, 28, 31))
 		river1_image_path = f"{sys.path[0]}/photo_dump/ss_of_river1.png"
 		river2_image_path = f"{sys.path[0]}/photo_dump/ss_of_river2.png"
-		# river1_image.show()
-		# river2_image.show()
+		river1_image.show()
+		river2_image.show()
 		# breakpoint()
 
 		# river card num and suit detection
@@ -405,8 +407,8 @@ class TheRiver(TheTurn):
 		# common number recognition problems, try correct
 		river1_num, misdetected_river1 = TheFlop.number_corrector(river1_num)
 		river2_num, misdetected_river2 = TheFlop.number_corrector(river2_num)
-		if misdetected_river1 or misdetected_river2:
-			return 'misdetected_river_num', 'misdetected_river_num', True
+		# if misdetected_river1 or misdetected_river2:
+		# 	return 'misdetected_river_num', 'misdetected_river_num', True
 
 		# convert the river num to number if it is a face card
 		river1_num, misdetected_river1_num = self.convert_j_q_k_a(river1_num)
@@ -417,7 +419,7 @@ class TheRiver(TheTurn):
 
 		river1_card = [river1_num, river1_suit]
 		river2_card = [river2_num, river2_suit]
-
+		# breakpoint()
 		# misdetected card, save image of board to misdetected_hand and raise Exception so we fold our current hand
 		if misdetected_river1_num:
 			print('################  ALERT   #######################')
@@ -442,7 +444,7 @@ class TheRiver(TheTurn):
 		river1_card, river2_card, misdetected_river_num = self.detect_river_nums_and_suit()
 		if misdetected_river_num:
 			return 'misdetected_river_num', 'misdetected_river_num', True
-
+		# breakpoint()
 		river1 = self.turn1 + [river1_card]
 		river2 = self.turn2 + [river2_card]
 
@@ -455,11 +457,9 @@ class TheRiver(TheTurn):
 
 # x = TheFlop()
 # y, z, misdetect_flop = x.detect_flop_nums_and_suit()
-# print(f'flop1 looks like: {[card for card in y]}')
-# print(f'flop2 looks like: {[card for card in z]}')
 
 # y = TheTurn()
 # print(y.detect_turn_nums_and_suit())
 #
-# z = TheRiver()
-# print(z.detect_river_nums_and_suit())
+z = TheRiver()
+print(z.detect_river_nums_and_suit())

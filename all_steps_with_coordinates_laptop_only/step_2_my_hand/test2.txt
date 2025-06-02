@@ -12,3 +12,17 @@
 2024-11-10,08:33:09, ######## Misdetected a card pre_flop, folding hand #########
 2024-11-10,08:33:35, ######## Misdetected a card pre_flop, folding hand #########
 2024-11-11,13:38:25, ######## Misdetected a card pre_flop, folding hand #########
+2025-02-22,09:54:23, ######## Misdetected a card pre_flop, folding hand #########
+2025-02-22,09:54:26, ######## Misdetected a card pre_flop, folding hand #########
+2025-02-22,09:54:46, ######## Misdetected a card pre_flop, folding hand #########
+2025-02-22,09:54:56, ######## Misdetected a card pre_flop, folding hand #########
+2025-02-22,09:55:08, ######## Misdetected a card pre_flop, folding hand #########
+2025-02-22,09:55:22, ######## Misdetected a card pre_flop, folding hand #########
+2025-02-22,09:55:28, ######## Misdetected a card pre_flop, folding hand #########
+2025-02-22,09:57:14, ######## Misdetected a card pre_flop, folding hand #########
+2025-02-22,09:57:43, ######## Misdetected a card pre_flop, folding hand #########
+2025-02-22,09:58:20, ######## Misdetected a card pre_flop, folding hand #########
+2025-02-22,09:58:29, ######## Misdetected a card pre_flop, folding hand #########
+2025-02-22,09:58:46, ######## Misdetected a card pre_flop, folding hand #########
+2025-02-22,09:59:47, ######## Misdetected a card pre_flop, folding hand #########
+2025-02-27,17:49:21, ######## Misdetected a card pre_flop, folding hand #########

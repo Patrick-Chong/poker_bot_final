@@ -18,14 +18,16 @@ class FlopTurnRiver:
 	def determine_on_what_street():
 		# (LEFT, UPPER, RIGHT, LOWER)
 		image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/flop.png", region=(
-			730, 785, 470, 60))
+			735, 785, 470, 60))
 
 		# image.show()
 
 		image_of_flop_turn_river_cards = Image.open(f"{sys.path[0]}/photo_dump/flop.png")
-		crop_flop_turn_river = [(340, 1, 400, 300), (240, 1, 310, 53), (140, 20, 220, 53)]
+		# Note below coordinates represent river, turn, flop
+		crop_flop_turn_river = [(370, 1, 400, 300), (270, 1, 310, 53), (180, 20, 220, 200)]
 		# crop_flop_turn_river = [(340, 1, 400, 300)]  # river
 		for pos, crop_coord in enumerate(crop_flop_turn_river):
+			# if pos == 1:
 			cropped_image = image_of_flop_turn_river_cards.crop(crop_coord)
 			# cropped_image.show()
 			if FlopTurnRiver.check_card(cropped_image):

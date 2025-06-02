@@ -48,23 +48,28 @@ class MyPositionClass:
         and determines what position we are in, relative to the button
         """
         # my position
-        pos1 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos1.png", region=(798, 1251, 32, 32))
+        pos1 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos1.png", region=(
+            825, 1307, 32, 32))
         pos1_path = f"{sys.path[0]}/photo_dump/pos1.png"
         # guy one to my left
         pos2 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos2.png", region=(
-            681, 1109, 32, 32))
+            704, 1160, 32, 32))
         pos2_path = f"{sys.path[0]}/photo_dump/pos2.png"
         # guy two to my left
-        pos3 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos3.png", region=(723, 710, 32, 32))
+        pos3 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos3.png", region=(
+            747, 748, 32, 32))
         pos3_path = f"{sys.path[0]}/photo_dump/pos3.png"
         # guy top of screen
-        pos4 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos4.png", region=(830, 478, 32, 32))
+        pos4 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos4.png", region=(
+            858, 507, 32, 32))
         pos4_path = f"{sys.path[0]}/photo_dump/pos4.png"
         # guy top of screen + 1
-        pos5 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos5.png", region=(1068, 711, 32, 32))
+        pos5 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos5.png", region=(
+            1103, 747, 32, 32))
         pos5_path = f"{sys.path[0]}/photo_dump/pos5.png"
         # guy top of screen + 2
-        pos6 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos6.png", region=(1109, 1109, 32, 32))
+        pos6 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos6.png", region=(
+            1147, 1160, 32, 32))
         pos6_path = f"{sys.path[0]}/photo_dump/pos6.png"
         pos_path = [pos1_path, pos2_path, pos3_path, pos4_path, pos5_path, pos6_path]
 
@@ -74,7 +79,7 @@ class MyPositionClass:
         # pos4.show()
         # pos5.show()
         # pos6.show()
-        button_with = None
+        # button_with = None
         for pos in pos_path:
             if MyPositionClass.determine_white_pixels(pos):
                 button_with = pos
