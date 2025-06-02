@@ -358,6 +358,15 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
             if not guy_to_right_bet_size or no_players_in_pot == 2:
                 return True, 'BET', False
 
+        # bot_run120 scenario2 checked on flop and turn and baord paired on river and I have a house
+        # Should bet if no one bet in any position and fold to any resistance. If it was BET before
+        # me I am happy to let it fold
+        if extra_information.get('checked_on_flop') and extra_information.get('checked_on_turn'):
+            if (AMHOR.did_i_river_quads_or_house_on_river1 and not AMHOT.did_board_pair_on_turn1) or \
+                    (AMHOR.did_i_river_quads_or_house_on_river2 and not AMHOT.did_board_pair_on_turn2):
+                if not guy_to_right_bet_size:
+                    return True, 'BET', False
+
         return False, 'blank', 'blank'
 
     def flush_on_river_play(self, AMHOF, AMHOR, AMHOT, hand_ratings_river1_summary,

@@ -138,6 +138,20 @@ def calculate_no_players_to_act(fold_tracker, my_position, player_plaques):
 
             return no_of_players_to_act_ahead_of_me
 
+def calculate_spr_of_latest_bettor(fold_tracker, my_position, player_plaques, SPR_of_table_not_including_me):
+
+    # Calculate the position of player who BET first to my right
+    potential_orange = my_position - 1
+    if potential_orange == 0:
+        potential_orange = 6
+    while player_plaques[potential_orange] != 'orange':
+        potential_orange -= 1
+        if potential_orange == 0:
+            potential_orange = 6
+
+    # potential_orange points to that position
+    return SPR_of_table_not_including_me[potential_orange]
+
 
 def am_i_in_position_to_bettor_calculator(player_plaques, no_players_in_pot, fold_tracker, guy_to_right_bet_size,
                                           my_position=None):
@@ -690,6 +704,10 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
                                       SPR_of_table_not_including_me, player_plaques, extra_information)
 
     no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position, player_plaques)
+
+    # Calculating this to make decision whether to 3-bet or call three-bet!
+    # COME BACK LATER maybe, not sure I want to add this. idea was to go all in if bettor SPR is 3-4 on flop for example
+    # spr_of_latest_bettor = calculate_spr_of_latest_bettor(fold_tracker, my_position, player_plaques, SPR_of_table_not_including_me)
 
     AFD = AnalyseFlopDecision(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind)
 

@@ -1517,6 +1517,7 @@ class AnalyseFlopDecision:
                     return 'BET', False
 
         # SEMI-bluffing BLANKET
+        # TODO: consider making the below only 3 way's max? See bot_run120_scenario2
         # Above I cover scenarios with combis of strong and monster and weak draws, here mainly is for made_hand_but_pot_dominated
         if (hand_ratings_flop1_summary.get('weak_draw') and any([hand_ratings_flop2_summary.get('monster_draw'),
                                                                  hand_ratings_flop2_summary.get('strong_draw'),

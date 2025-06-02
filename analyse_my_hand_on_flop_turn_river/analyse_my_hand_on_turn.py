@@ -440,6 +440,7 @@ class AnalyseTurnDecision:
         # If it is heads up, I was aggressor on flop, and I and OOP, SPR >= 3
         # IF FLOP NOT PAIRED BUT TURN PAIRED.
         # *** When I write this I have draws in mind that I bet in position on flop! ***
+        # test_bot_run_scenario4 it worked!
         if no_players_in_pot <= 2 and extra_information.get('i_bet_on_flop'):
             if not AMHOF.is_board_paired_on_flop1 and AMHOT.did_board_pair_on_turn1:
                 if no_players_to_act_ahead_of_me == 0 and my_SPR_before_any_betting >= 3 and higest_SPR_of_other_players_in_pot >= 3:
