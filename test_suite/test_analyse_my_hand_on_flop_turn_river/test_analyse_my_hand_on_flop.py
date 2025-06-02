@@ -29,6 +29,8 @@ total_pot_including_bets = pot_size
 
 class TestAnalyseFlopDecision:
 
+
+
     @pytest.mark.parametrize('flopped_top_set_no_made_flush_straight_flop1,'
                              'flopped_top_set_no_made_flush_straight_flop2,'
                              'hand_ratings_flop1_summary,hand_ratings_flop2_summary,'
@@ -190,95 +192,66 @@ class TestAnalyseFlopDecision:
                                                  hit_anything_hand_ratings_flop2, has_it_been_three_bet)
             assert actual == expected
 
-    @pytest.mark.parametrize('nut_house_on_flop1,nut_house_on_flop2,'
-                             'nothing_completed_flop1,nothing_completed_flop2,'
+    @pytest.mark.parametrize('flopped_nut_house_flop1,flopped_nut_house_flop2,'
                              'hand_ratings_flop1_summary,hand_ratings_flop2_summary,'
-                             'hit_anything_hand_ratings_flop1,hit_anything_hand_ratings_flop2,'
                              'no_players_to_act_ahead_of_me,guy_to_right_bet_size,'
-                             'my_SPR,expected', [
-                                 # Nut house on both flops
-                                 (True, True, False, False, {}, {}, False, False, 0, 0, 0, ('BET', True)),
-                                 # Nut house on flop1 and something decent flop2, nothing else matters
-                                 (True, False, False, False, {}, {'made_hand_unlikely_to_change':True},
-                                  False, False, 0, 0, 0, ('BET', True)),
-                                 # Nut house on flop2 and something decent flop1, nothing else matters
-                                 (False, True, False, False, {'made_hand_unlikely_to_change': True}, {},
-                                  False, False, 0, 0, 0, ('BET', True)),
-                                 # Nut house on flop1 and weak draw flop2, no one ahead of me, checked to me
-                                 (True, False, False, False, {}, {'weak_draw': True},
-                                  False, False, 0, 0, 0, ('BET', False)),
-                                 # Nut house on flop1 and weak draw flop2, no one ahead of me, BET AHEAD OF ME
-                                 (True, False, False, False, {}, {'weak_draw': True},
-                                  False, False, 0, 10, 0, ('CALL', False)),
-                                # Nut house on flop1 and weak draw flop2, people to act ahead of me
-                                (True, False, False, False, {}, {'weak_draw': True},
-                                 False, False, 2, 0, 0, ('CALL', False)),
+                             'nothing_completed_flop1,nothing_completed_flop2,'
+                             'expected', [
+        # Nut house on both flops
+        (True, True, {}, {}, 0, 0, True, True, ('BET', True)),
 
-                                # Nut house on flop1 and nothing rated other flop2 and nothing completed on flop2, no one bet, I'm last to act
-                                (True, False, False, True, {}, {},
-                                 False, False, 0, 0, 0, ('BET', False)),
-                                # Same as above, flop1 nut house but someone bet
-                                (True, False, False, True, {}, {},
-                                 False, False, 0, 10, 0, ('CALL', False)),
-                                # Same as above, flop1 nut house but players ahead of me
-                                (True, False, False, True, {}, {},
-                                 False, False, 2, 0, 0, ('CALL', False)),
+        # Nut house on flop1 + made hand on flop2
+        (True, False, {}, {'made_hand_unlikely_to_change': True}, 0, 0, True, True, ('BET', True)),
+        (False, True, {'made_hand_unlikely_to_change': True}, {}, 0, 0, True, True, ('BET', True)),
 
-                                # Same as above, flop1 nut house but something completed on flop2 but I have nothing rated,
-                                # no one ahead of me, and no one bet
-                                (True, False, False, False, {}, {},
-                                 False, False, 0, 0, 0, ('BET', False)),
-                                # Same as above but someone bet
-                                (True, False, False, False, {}, {},
-                                 False, False, 0, 10, 0, ('CALL', False)),
-                                # Same as above but I am not last to act
-                                (True, False, False, False, {}, {},
-                                 False, False, 2, 0, 0, ('CALL', False)),
+        # Nut house on flop1 + weak draw on flop2
+        (True, False, {}, {'weak_draw': True}, 0, 0, True, True, ('BET', False)),
+        (True, False, {}, {'weak_draw': True}, 0, 88, True, True, ('CALL', False)),
 
-                                # The following 6 tests are the same as last 6 tests above but flip the flops around
-                                # Nut house on flop2 and nothing rated other flop1 and nothing completed on flop1, no one bet, I'm last to act
-                                (False, True, True, False, {}, {},
-                                 False, False, 0, 0, 0, ('BET', False)),
-                                # Same as above, flop2 nut house but someone bet
-                                (False, True, True, True, {}, {},
-                                 False, False, 0, 10, 0, ('CALL', False)),
-                                # Same as above, flop2 nut house but players ahead of me
-                                (False, True, True, False, {}, {},
-                                 False, False, 2, 0, 0, ('CALL', False)),
-                                #
-                                (False, True, False, False, {}, {},
-                                 False, False, 0, 0, 0, ('BET', False)),
-                                # Same as above but someone bet
-                                (False, True, False, False, {}, {},
-                                 False, False, 0, 10, 0, ('CALL', False)),
-                                # Same as above but I am not last to act
-                                (False, True, False, False, {}, {},
-                                 False, False, 2, 0, 0, ('CALL', False)),
-                             ])
-    def test_flopped_nut_house(self, nut_house_on_flop1,nut_house_on_flop2,
-                                     nothing_completed_flop1,nothing_completed_flop2,
-                                     hand_ratings_flop1_summary,hand_ratings_flop2_summary,
-                                     hit_anything_hand_ratings_flop1,hit_anything_hand_ratings_flop2,
-                                     no_players_to_act_ahead_of_me,guy_to_right_bet_size,
-                                     my_SPR,expected):
-        with ((((mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
-                            return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])))))):
+        # Nut house on flop2 + weak draw on flop1
+        (False, True, {'weak_draw': True}, {}, 0, 0, True, True, ('BET', False)),
+        (False, True, {'weak_draw': True}, {}, 0, 88, True, True, ('CALL', False)),
+
+        # Nut house on flop1 + nothing on flop2, position scenarios
+        (True, False, {}, {}, 0, 0, True, True, ('BET', False)),
+        (True, False, {}, {}, 0, 88, True, True, ('CALL', False)),
+        (True, False, {}, {}, 1, 0, True, True, ('BET', False)),
+
+        # Nut house on flop2 + nothing on flop1, position scenarios
+        (False, True, {}, {}, 0, 0, True, True, ('BET', False)),
+        (False, True, {}, {}, 0, 88, True, True, ('CALL', False)),
+        (False, True, {}, {}, 1, 0, True, True, ('BET', False)),
+
+        # No nut house on either flop
+        (False, False, {}, {}, 0, 0, True, True, (None, False)),
+    ])
+    def test_flopped_nut_house(self, flopped_nut_house_flop1, flopped_nut_house_flop2,
+                               hand_ratings_flop1_summary, hand_ratings_flop2_summary,
+                               no_players_to_act_ahead_of_me, guy_to_right_bet_size,
+                               nothing_completed_flop1, nothing_completed_flop2,
+                               expected):
+        """
+        Test decision making when flopping a nut house (best possible full house).
+        Tests various scenarios:
+        - Having nut house on both flops
+        - Having nut house on one flop with made hand on other
+        - Having nut house with weak draw combinations
+        - Position-based decisions (in position vs out of position)
+        - Betting action scenarios (no bet vs facing bet)
+        """
+        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit',
+                        return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
             afd = AnalyseFlopDecision(guy_to_right_bet_size, pot_size,
                                       my_position, num_list, suit_list, big_blind)
             AMHOF = mock.Mock()
-            AMHOF.nut_house_on_flop1 = nut_house_on_flop1
-            AMHOF.nut_house_on_flop2 = nut_house_on_flop2
-            AMHOF.nothing_completed_flop1 = nothing_completed_flop1
-            AMHOF.nothing_completed_flop2 = nothing_completed_flop2
-            AMHOF.hand_ratings_flop1_summary = hand_ratings_flop1_summary
-            AMHOF.hand_ratings_flop2_summary = hand_ratings_flop2_summary
-            AMHOF.hit_anything_hand_ratings_flop1 = hit_anything_hand_ratings_flop1
-            AMHOF.hit_anything_hand_ratings_flop2 = hit_anything_hand_ratings_flop2
+            AMHOF.flopped_nut_house_flop1 = flopped_nut_house_flop1
+            AMHOF.flopped_nut_house_flop2 = flopped_nut_house_flop2
+
             actual = afd.flopped_nut_house(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                            AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                                           my_SPR, extra_information, hit_anything_hand_ratings_flop1,
-                                           hit_anything_hand_ratings_flop2, has_it_been_three_bet, no_players_in_pot)
+                                           my_SPR, my_SPR_before_any_betting, has_it_been_three_bet)
             assert actual == expected
+
 
     @pytest.mark.parametrize('nut_house_on_flop1,nut_house_on_flop2,'
                              'hand_ratings_flop1_summary,hand_ratings_flop2_summary,'

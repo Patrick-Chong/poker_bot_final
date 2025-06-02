@@ -112,10 +112,10 @@ class PotSizeAndActionBehindMe:
 		# See bot_run97 flop scenario2;
 		# The digits seem to ALWAYS be detected correctly, so do:
 		"""
-		If three digits detected, simply add a decimal point after the first one. 
-        If four digits detected, add a decimal after first two. 
-        If five digits, add decimal after third one! 
-        
+		If three digits detected, simply add a decimal point after the first one.
+        If four digits detected, add a decimal after first two.
+        If five digits, add decimal after third one!
+
         This approach works for smaller numbers too, like 0.23 ; 023 then add . between 0 and 2;
         The reason this works is that if number is < 1, then it will lead with a 0, making it at least 2
         digits.
@@ -149,5 +149,5 @@ class PotSizeAndActionBehindMe:
 
 
 # x = PotSizeAndActionBehindMe(1)
-# print(f'total bet amount under the pot is: {x.total_bet_amount_under_pot()}')
+# print(f'total bet amount under the pot is: {x.total_bet_amount_under_pot(0.6)}')
 # print(f'the pot size is: {x.pot_size(0.6)}')

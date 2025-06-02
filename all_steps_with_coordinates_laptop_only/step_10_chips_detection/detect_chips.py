@@ -55,52 +55,35 @@ class CheckChips:
         """
         chips_detection = dict()
 
-        # my position
-        pos1 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos1.png", region=(
-            893, 1094, 33, 32))
-        pos1_path = f"{sys.path[0]}/photo_dump/pos1.png"
-        # guy one to my left
-        pos2 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos2.png", region=(
-            726, 1035, 33, 29))
-        pos2_path = f"{sys.path[0]}/photo_dump/pos2.png"
-        # guy two to my left
-        pos3 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos3.png", region=(
-            768, 640, 30, 30))
-        pos3_path = f"{sys.path[0]}/photo_dump/pos3.png"
-        # guy top of screen
-        pos4 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos4.png", region=(
-            985, 447, 27, 27))
-        pos4_path = f"{sys.path[0]}/photo_dump/pos4.png"
-        # guy top of screen + 1
-        pos5 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos5.png", region=(
-            1027, 644, 29, 25))
-        pos5_path = f"{sys.path[0]}/photo_dump/pos5.png"
-        # guy top of screen + 2
-        pos6 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos6.png", region=(
-            1062, 1038, 29, 28))
-        pos6_path = f"{sys.path[0]}/photo_dump/pos6.png"
-        pos_path = [pos1_path, pos2_path, pos3_path, pos4_path, pos5_path, pos6_path]
+        big_ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/card1.png", region=(
+        640, 450, 570, 870))
+        # big_ss.show()
 
-        # pos1.show()
-        # pos2.show()
-        # pos3.show()
-        # pos4.show()
-        # pos5.show()
-        # pos6.show()
-
-        # for debugging single path
-        # pos_path = [pos4_path]
-
+        # Grab stacks from each position in the ss
+        image_all_plaques = Image.open(f"{sys.path[0]}/photo_dump/card1.png")
+        # (LEFT, UPPER, RIGHT, LOWER).
+        stack_segments = [(254, 642,286, 675),  # my plaque
+                          (87, 584,116, 610),  # guy to my left
+                          (129, 191, 154, 212),  # guy to his left going clockwise
+                          (343, 0,367, 20),
+                          (385, 190, 412, 212),
+                          (424, 586,449, 608),
+                          ]
         pointer = my_position
         pointer %= 7
         if pointer == 0:
             pointer = 1
-        for pos in pos_path:
-            # pos1 will always be me
-            chips_detection[pointer] = CheckChips.determine_if_chips_detected(pos)
-            pointer = pointer % 7
+        for pos, plaque in enumerate(stack_segments, 1):
+            # if pos == 6:
+            # start with my stack and go round clockwise
+            cropped_im = image_all_plaques.crop(plaque)
+            # cropped_im.show()
+            cropped_im.save(f"{sys.path[0]}/photo_dump/chips{pos}.png")
+            cropped_im_path = f"{sys.path[0]}/photo_dump/chips{pos}.png"
+            # cropped_im_path = f"{sys.path[0]}/photo_dump/plaque0.png"
 
-            # To adjust for the fact that modulo has 0 but my positions start from 1
+            chips_detection[pointer] = CheckChips.determine_if_chips_detected(cropped_im_path)
+
             pointer += 1
             pointer %= 7
             if pointer == 0:

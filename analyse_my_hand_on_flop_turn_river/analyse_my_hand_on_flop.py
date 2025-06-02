@@ -50,27 +50,42 @@ class AnalyseFlopDecision:
                     # GETTING IT IN
                     return 'BET', False
 
+        if AMHOF.flopped_locked_nut_house_on_flop1 or AMHOF.flopped_locked_nut_house_on_flop2:
+            if not guy_to_right_bet_size:
+                return 'BET', False
+            flop1_conditions = (
+                    AMHOF.flopped_locked_nut_house_on_flop1 and (
+                    AMHOF.flopped_any_flush_draw_flop2 or
+                    AMHOF.flopped_backdoor_wrap_on_flop2 or
+                    AMHOF.flopped_top_two_pair_flop2 or
+                    any(hand_ratings_flop2_summary.values()) or
+                    flopped_something_weak_flop2))
+            flop2_conditions = (
+                    AMHOF.flopped_locked_nut_house_on_flop2 and (
+                    AMHOF.flopped_any_flush_draw_flop1 or
+                    AMHOF.flopped_backdoor_wrap_on_flop1 or
+                    AMHOF.flopped_top_two_pair_flop1 or
+                    any(hand_ratings_flop1_summary.values()) or
+                    flopped_something_weak_flop1))
+            if flop1_conditions or flop2_conditions:
+                return 'BET', False
+
         # Nut house with something strong on the other flop.
         # bot_run2 scenario1_nut_house_with_nut_flush_draw_and_something_made_ob
-        if (AMHOF.flopped_nut_house_on_flop1 and any([
-                         hand_ratings_flop2_summary.get('made_hand_unlikely_to_change'),
-                         hand_ratings_flop2_summary.get('made_hand_but_pot_dominated'),
-                         hand_ratings_flop2_summary.get('strong_draw'),
-                         hand_ratings_flop2_summary.get('monster_draw')])) or \
-                (AMHOF.flopped_nut_house_on_flop2 and any([
-                         hand_ratings_flop1_summary.get('made_hand_unlikely_to_change'),
-                         hand_ratings_flop1_summary.get('made_hand_but_pot_dominated'),
-                         hand_ratings_flop1_summary.get('strong_draw'),
-                         hand_ratings_flop1_summary.get('monster_draw')])):
-            return 'BET', True  # bet get it in
+        if (AMHOF.flopped_nut_house_on_flop1 and any(hand_ratings_flop2_summary.get(key) for key in [
+            'made_hand_unlikely_to_change', 'made_hand_but_pot_dominated', 'strong_draw', 'monster_draw'])) or \
+           (AMHOF.flopped_nut_house_on_flop2 and any(hand_ratings_flop1_summary.get(key) for key in [
+            'made_hand_unlikely_to_change', 'made_hand_but_pot_dominated', 'strong_draw', 'monster_draw'])):
+            return 'BET', True
 
         # bot_run40_scenario5
-        if (AMHOF.flopped_nut_house_on_flop1 and hand_ratings_flop2_summary.get('weak_draw')) or \
-            (AMHOF.flopped_nut_house_on_flop2 and hand_ratings_flop1_summary.get('weak_draw')):
+        if AMHOF.flopped_nut_house_on_flop1 and hand_ratings_flop2_summary.get('weak_draw') or \
+                AMHOF.flopped_nut_house_on_flop2 and hand_ratings_flop1_summary.get('weak_draw'):
             # Opp may not have nut house
             # Had this as BET initially, I prefer check calling or letting it check through
             # Then betting on the turn if I still have nut house.
             return 'CALL', True
+
         # semi-bluff/equity spot nut house one flop, but nothing on other flop and that flop nothing is completed
         if (AMHOF.flopped_nut_house_on_flop1 and AMHOF.nothing_completed_flop2) or \
                 (AMHOF.flopped_nut_house_on_flop2 and AMHOF.nothing_completed_flop1):
@@ -120,11 +135,17 @@ class AnalyseFlopDecision:
 
         # if SPR is <= 1; if I have any sort of house or trips -> BET and get it in
         if my_SPR_before_any_betting <= 1 or higest_SPR_of_other_players_in_pot <= 1:
-            if AMHOF.flopped_trips_flop1 or AMHOF.flopped_trips_flop2 or AMHOF.flopped_underhouse_flop1 or AMHOF.flopped_underhouse_flop2 or \
-                AMHOF.flopped_house_with_overhouse_avail_flop1 or AMHOF.flopped_house_with_overhouse_avail_flop2 or AMHOF.flopped_nut_house_lower_card_paired_flop1 or \
-                AMHOF.flopped_nut_house_lower_card_paired_flop2 or AMHOF.flopped_nut_house_on_flop1 or AMHOF.flopped_nut_house_on_flop2 or \
-                AMHOF.flopped_locked_nut_house_on_flop1 or AMHOF.flopped_locked_nut_house_on_flop2 or AMHOF.trips_tcp_not_shared_flop1 or AMHOF.trips_tcp_not_shared_flop2 or \
-                    AMHOF.trips_bcp_not_shared_flop1 or AMHOF.trips_bcp_not_shared_flop2 or AMHOF.trips_bcp_flop1 or AMHOF.trips_bcp_flop2:
+            if any([
+                AMHOF.flopped_trips_flop1, AMHOF.flopped_trips_flop2,
+                AMHOF.flopped_underhouse_flop1, AMHOF.flopped_underhouse_flop2,
+                AMHOF.flopped_house_with_overhouse_avail_flop1, AMHOF.flopped_house_with_overhouse_avail_flop2,
+                AMHOF.flopped_nut_house_lower_card_paired_flop1, AMHOF.flopped_nut_house_lower_card_paired_flop2,
+                AMHOF.flopped_nut_house_on_flop1, AMHOF.flopped_nut_house_on_flop2,
+                AMHOF.flopped_locked_nut_house_on_flop1, AMHOF.flopped_locked_nut_house_on_flop2,
+                AMHOF.trips_tcp_not_shared_flop1, AMHOF.trips_tcp_not_shared_flop2,
+                AMHOF.trips_bcp_not_shared_flop1, AMHOF.trips_bcp_not_shared_flop2,
+                AMHOF.trips_bcp_flop1, AMHOF.trips_bcp_flop2
+            ]):
                 return 'BET', False
 
         # bot_run113 scenario7 I have nut house bottom card paired on one flop
@@ -287,13 +308,13 @@ class AnalyseFlopDecision:
         
         # semi -bluffs
         # bot_run13 - scenario8_second_set_kings_noth_complete_one_flop_board_paired_low_ob
-        if (any([hand_ratings_flop1_summary.get('made_hand_unlikely_to_change'),
-                hand_ratings_flop1_summary.get('strong_draw'),
-                hand_ratings_flop1_summary.get('monster_draw')]) and AMHOF.high_or_low_paired_board_flop2 == 'low') or \
-            (any([hand_ratings_flop2_summary.get('made_hand_unlikely_to_change'),
-                  hand_ratings_flop2_summary.get('strong_draw'),
-                  hand_ratings_flop2_summary.get('monster_draw')]) and AMHOF.high_or_low_paired_board_flop1 == 'low'):
-            # ANY 3-bets -> FOLD, my hand is not-nutted. But could be on the turn! So continue if just singular bet.
+        if ((AMHOF.high_or_low_paired_board_flop2 == 'low' and
+                 any(hand_ratings_flop1_summary.get(rating) for rating in
+                     ['made_hand_unlikely_to_change', 'strong_draw', 'monster_draw'])) or
+            (AMHOF.high_or_low_paired_board_flop1 == 'low' and
+                 any(hand_ratings_flop2_summary.get(rating) for rating in
+                     ['made_hand_unlikely_to_change', 'strong_draw', 'monster_draw']))):
+            # Proceed only if there are at most 3 players in the pot and 1 or fewer players left to act
             if no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3:
                 if not guy_to_right_bet_size:
                     return 'BET', False

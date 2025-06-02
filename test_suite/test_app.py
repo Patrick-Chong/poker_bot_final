@@ -1,9 +1,10 @@
 import pytest, unittest, mock
 from mock import patch
-from app import (are_check_raise_conditions_met, go_to_the_right_street, run_this_on_pre_flop_app_dot_py,
+from all_steps_with_coordinates_laptop_only.step_5_how_muchbet_and_in_pot.pot_size_and_action_behind import PotSizeAndActionBehindMe
+from app import (are_check_raise_conditions_met, go_to_the_right_street,
                                  fill_my_hand_rating_on_flop_turn_river, run_new_hand, analyse_current_street,
                                  calculate_no_players_to_act, am_i_in_position_to_bettor_calculator, my_SPR_calculator,
-                                 check_real_bet)
+                                 check_real_bet, run_this_on_the_flop_app_dot_py)
 
 ############################### (R)!!!!!!!!!!!
 """
@@ -454,6 +455,19 @@ def test_run_new_hand_previous_street_detected(mock_determine_on_what_street, mo
     ({1:'grey', 2: 'grey', 3: 'orange', 4: 'green', 5:'blue', 6: 'grey'},10, 30, True),
 ])
 def test_check_real_bet(player_plaques, pot_size, total_pot_including_bets, expected):
-    actual = check_real_bet(player_plaques, pot_size, total_pot_including_bets)
+    actual = check_real_bet(player_plaques, pot_size, total_pot_including_bets, chips_detection, stack_tracker,
+                            hand_ratings_board1_summary, hand_ratings_board2_summary, no_players_in_pot)
 
     assert actual == expected
+
+
+def test_run_this_on_the_flop_app_dot_py_runtime():
+    PSABM = PotSizeAndActionBehindMe(my_position)
+    run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
+                                    hand_ratings_board1_summary, hand_ratings_board2_summary,
+                                    'flop', pot_size, PSABM, stack_tracker)
+
+    PSABM = PotSizeAndActionBehindMe(my_position)
+    run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
+                                    hand_ratings_board1_summary, hand_ratings_board2_summary,
+                                    'flop', pot_size, PSABM, stack_tracker)
