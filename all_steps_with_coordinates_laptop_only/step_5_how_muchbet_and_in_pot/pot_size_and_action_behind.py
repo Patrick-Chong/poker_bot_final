@@ -72,40 +72,6 @@ class PotSizeAndActionBehindMe:
 				# Could not detect pot_size image, so look if can detect total_bet_amount_under_pot
 				return 0
 
-	def total_bet_amount_under_pot(self, big_blind):
-		"""
-		This function will scan the number below the pot number, and return it.
-		(LEFT, UPPER, RIGHT, LOWER)
-		"""
-		total_bet_amount_under_pot_ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pot_size.png", region=(
-			908, 688, 64, 26))
-		# total_bet_amount_under_pot_ss.show()
-		im = Image.open(f"{sys.path[0]}/photo_dump/pot_size.png")
-		new_im = im.resize((109, 45))
-		# im.show()
-		total_bet_amount_under_pot = pytesseract.image_to_string(new_im, config='--psm 6')
-		# if '.' not in total_bet_amount_under_pot:
-			# SOMETIMES THE FULL STOP ISN'T DETECTED IN THE AMOUNT, SO DO A CHECK IF AMOUNT LOOKS SENSIBLE
-			# Determine if we need to add a decimal point
-			# I REMOVED LOGIC BELOW- COMPARE IT TO MY STACK, BECAUSE THAT'S THE ONLY STACK I WILL BE DETECTING!
-
-		# misdetected '7.00' with '7A00\n' before
-		try:
-			total_bet_amount_under_pot = float(total_bet_amount_under_pot)
-			if total_bet_amount_under_pot >= big_blind * 100 * 6:
-				logger.info(f'dividing total_bet_amount_under_pot {total_bet_amount_under_pot} by 100')
-				total_bet_amount_under_pot = total_bet_amount_under_pot / 100
-			return total_bet_amount_under_pot
-		except:
-			digits_in_bet_amount = [dig for dig in total_bet_amount_under_pot if dig.isdigit()]
-			if digits_in_bet_amount.count('0') == 2:
-				for digit in digits_in_bet_amount:
-					if digit != '0':
-						return float(digit)
-			os.system("echo 'BOTH pot_size and total_pot_size misdetected please look'")
-			os.system("say 'BOTH pot_size and total_pot_size misdetected please look'")
-			raise Exception
-
 
 # x = PotSizeAndActionBehindMe(1)
 # print(f'total bet amount under the pot is: {x.total_bet_amount_under_pot()}')
