@@ -127,20 +127,6 @@ def calculate_no_players_to_act(fold_tracker, my_position, bet_tracker):
 
             return no_of_players_to_act_ahead_of_me
 
-def calculate_spr_of_latest_bettor(fold_tracker, my_position, bet_tracker, SPR_of_table_not_including_me):
-
-    # Calculate the position of player who BET first to my right
-    potential_orange = my_position - 1
-    if potential_orange == 0:
-        potential_orange = 6
-    while not bet_tracker[potential_orange]:
-        potential_orange -= 1
-        if potential_orange == 0:
-            potential_orange = 6
-
-    # potential_orange points to that position
-    return SPR_of_table_not_including_me[potential_orange]
-
 
 def am_i_in_position_to_bettor_calculator(bet_tracker, guy_to_right_bet_size, my_position=None):
     """
@@ -173,11 +159,11 @@ def am_i_in_position_to_bettor_calculator(bet_tracker, guy_to_right_bet_size, my
         # potential_orange points to the position of the first orange
         # plaque found going anti-clockwise
         if potential_orange > my_position:
-            return False
+            return False, potential_orange
         else:
-            return True
+            return True, potential_orange
     else:
-        return False
+        return False, None
 
 
 def my_SPR_calculator(stack_tracker_start_of_street, pot_size,biggest_bet,
@@ -569,7 +555,7 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
                                            hand_ratings_flop1_summary, hand_ratings_flop2_summary)
     has_it_been_three_bet = True if check_real_three_bet(biggest_bet, pot_size) else False
 
-    am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(bet_tracker, guy_to_right_bet_size, my_position=my_position)
+    am_i_in_position_to_bettor, pos_of_bettor = am_i_in_position_to_bettor_calculator(bet_tracker, guy_to_right_bet_size, my_position=my_position)
     my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me = my_SPR_calculator(stack_tracker_start_of_street, pot_size,biggest_bet,
                                                                                          my_position=my_position)
 
@@ -577,7 +563,7 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
 
     # Calculating this to make decision whether to 3-bet or call three-bet!
     # COME BACK LATER maybe, not sure I want to add this. idea was to go all in if bettor SPR is 3-4 on flop for example
-    # spr_of_latest_bettor = calculate_spr_of_latest_bettor(fold_tracker, my_position, SPR_of_table_not_including_me)
+    spr_of_latest_bettor = SPR_of_table_not_including_me.get(pos_of_bettor)
 
     AFD = AnalyseFlopDecision(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind)
 
@@ -662,7 +648,7 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
 
 
 
-    am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(bet_tracker, guy_to_right_bet_size,
+    am_i_in_position_to_bettor, pos_of_bettor = am_i_in_position_to_bettor_calculator(bet_tracker, guy_to_right_bet_size,
                                                                        my_position=my_position)
     my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me = my_SPR_calculator(stack_tracker_start_of_street,
                                                                                          pot_size, biggest_bet,
@@ -759,7 +745,7 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
     has_it_been_three_bet = True if check_real_three_bet(biggest_bet, pot_size) else False
 
 
-    am_i_in_position_to_bettor = am_i_in_position_to_bettor_calculator(bet_tracker, guy_to_right_bet_size,
+    am_i_in_position_to_bettor, pos_of_bettor = am_i_in_position_to_bettor_calculator(bet_tracker, guy_to_right_bet_size,
                                                                        my_position=my_position)
     my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me = my_SPR_calculator(stack_tracker_start_of_street,
                                                                                          pot_size, biggest_bet,
