@@ -67,7 +67,7 @@ class AnalyseFlopDecision:
                     AMHOF.flopped_top_two_pair_flop1 or
                     any(hand_ratings_flop1_summary.values()) or
                     flopped_something_weak_flop1))
-            if flop1_conditions or flop2_conditions:
+            if (flop1_conditions and AMHOF.flopped_locked_nut_house_on_flop2) or (flop2_conditions and AMHOF.flopped_locked_nut_house_on_flop1):
                 return 'BET', False
 
         # Nut house with something strong on the other flop.
@@ -81,9 +81,11 @@ class AnalyseFlopDecision:
         # bot_run40_scenario5
         if AMHOF.flopped_nut_house_on_flop1 and hand_ratings_flop2_summary.get('weak_draw') or \
                 AMHOF.flopped_nut_house_on_flop2 and hand_ratings_flop1_summary.get('weak_draw'):
+            if my_SPR_before_any_betting <= 2 or higest_SPR_of_other_players_in_pot <= 2:
+                return 'BET', False
             # Opp may not have nut house
             # Had this as BET initially, I prefer check calling or letting it check through
-            # Then betting on the turn if I still have nut house.
+            # Then betting on the turn if I still have nut house- if I do then get it in, otherwise consider folding
             return 'CALL', True
 
         # semi-bluff/equity spot nut house one flop, but nothing on other flop and that flop nothing is completed
@@ -124,7 +126,7 @@ class AnalyseFlopDecision:
                              flopped_something_weak_flop1, flopped_something_weak_flop2,
                              has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor,
                              higest_SPR_of_other_players_in_pot, danger_zone_spr,
-                             player_plaques, my_position):
+                             bet_tracker, my_position):
 
         # Treat nut house separately
         if AMHOF.flopped_nut_house_on_flop1 or AMHOF.flopped_nut_house_on_flop2:
@@ -322,7 +324,7 @@ class AnalyseFlopDecision:
         # bot_run41_scenario5 I have nut flush other flop paired two people showing interest and highest SPR <= 5 between me and opps
         if (AMHOF.flopped_nut_flush_flop1 and AMHOF.is_board_paired_on_flop2) or (AMHOF.flopped_nut_flush_flop2 and AMHOF.is_board_paired_on_flop1):
             if my_SPR_before_any_betting <= 5 or higest_SPR_of_other_players_in_pot <= 5:
-                if sum(player_plaques[plaques] in ('orange', 'pink', 'green') for plaques in player_plaques if plaques != my_position) >= 2:
+                if sum(bet_tracker[opp] for opp in bet_tracker if opp != my_position) >= 2:
                     return 'BET', False
                 else:
                     if guy_to_right_bet_size and not has_it_been_three_bet:
@@ -352,15 +354,15 @@ class AnalyseFlopDecision:
             # I think can make the below SPR 3 instead of 5. It is a one and done bluff, but if I improve on turn I will go all in.
             # Otherwise since I am in position I will take free card!
             if no_players_to_act_ahead_of_me <= 1 and my_SPR_before_any_betting >= 5 and higest_SPR_of_other_players_in_pot >= 5:
-                if not guy_to_right_bet_size:
+                if no_players_to_act_ahead_of_me <= 1 and not guy_to_right_bet_size:
                     return 'BET', False
 
         # SEMI-BLUFF
-        # bot_run23_scenario3 trips btp one flop and top two pair noth complete ob, checked to me IP
+        # bot_run23_scenario3 trips bcp one flop and top two pair noth complete ob, checked to me IP
         # Look at how it ends! - someone has house.
         if (AMHOF.trips_bcp_flop1 and AMHOF.nothing_completed_flop2 and AMHOF.flopped_top_two_pair_flop2 and (AMHOF.flop2_one_toned or AMHOF.is_flop2_rainbow)) or \
             (AMHOF.trips_bcp_flop2 and AMHOF.nothing_completed_flop1 and AMHOF.flopped_top_two_pair_flop1 and (AMHOF.flop1_one_toned or AMHOF.is_flop1_rainbow)):
-            if no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3:
+            if no_players_to_act_ahead_of_me == 0 and no_players_in_pot <= 3:
                 if not guy_to_right_bet_size:
                     return 'BET', False
 
@@ -442,12 +444,6 @@ class AnalyseFlopDecision:
                     if not guy_to_right_bet_size:
                         return 'BET', False
 
-        # breakpoint()
-        # SEMI Bluff
-        # bot_run70_scenario3 I have flush above 10, and nothing on paired board
-        # I am in position and checked to me -> BET
-        # if AMHOF.flopped_nut_flush_draw_above_ten_flop1???
-        
         # Check/Folding
         if guy_to_right_bet_size:
             return 'FOLD', False
@@ -549,7 +545,6 @@ class AnalyseFlopDecision:
             if no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3 and (
                     (higest_SPR_of_other_players_in_pot >= 3 and my_SPR_before_any_betting >= 3) or (
                     higest_SPR_of_other_players_in_pot <= 1 and my_SPR_before_any_betting <= 1)):
-                # can change later but I don't want to run this unless less players in pot
                 if not guy_to_right_bet_size:
                     if my_SPR_before_any_betting >= 3:
                         return 'BET', False  # fold to any resistance
@@ -1041,7 +1036,7 @@ class AnalyseFlopDecision:
     def analyse_action_on_flop(self, hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                my_SPR, my_SPR_before_any_betting, extra_information, has_it_been_three_bet,
-                               SPR_of_table_not_including_me, my_position, player_plaques, no_players_in_pot,
+                               SPR_of_table_not_including_me, my_position, bet_tracker, no_players_in_pot,
                                pot_size, total_pot_including_bets, am_i_in_position_to_bettor):
         """
         In this function, I analyse the strength of my hand and return the appropriate play.
@@ -1111,7 +1106,7 @@ class AnalyseFlopDecision:
                                              flopped_something_weak_flop1, flopped_something_weak_flop2,
                                              has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor,
                                              higest_SPR_of_other_players_in_pot, danger_zone_spr,
-                                             player_plaques, my_position)
+                                             bet_tracker, my_position)
         # Treat flush completing separately
         if AMHOF.is_flush_completed_on_flop1 or AMHOF.is_flush_completed_on_flop2:
             return self.flush_completed_on_flop(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
@@ -1577,7 +1572,6 @@ class AnalyseFlopDecision:
         else:
             print('# someone bet, my hand is not strong enough to continue')
             logger.info('# someone bet, my hand is not strong enough to continue')
-            print(f'player_plaques looks like {player_plaques}')
             return 'FOLD', False
 
     #     Reminder for CHECK-RAISING ON THE FLOP**:

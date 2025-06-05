@@ -211,6 +211,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                         if AMHOR.did_i_river_quads_or_house_on_river1 in ('nut_house_with_overhouse_avail', 'nut_house', 'overhouse'):
                             return True, 'CALL', False
             # I am OOP
+            # For smaller/non-nutted houses better to check-call OOP
             else:
                 if extra_information.get('checked_on_turn') or extra_information.get('i_bet_on_turn'):
                     if AMHOR.did_i_river_quads_or_house_on_river1 in ('nut_house_with_overhouse_avail', 'nut_house', 'overhouse'):
