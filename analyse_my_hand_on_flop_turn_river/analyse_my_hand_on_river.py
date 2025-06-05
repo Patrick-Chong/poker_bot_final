@@ -454,7 +454,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                                       hand_ratings_river1_summary, hand_ratings_river2_summary,
                                       has_it_been_three_bet, no_players_in_pot,
                                       my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me,
-                                      am_i_in_position_to_bettor):
+                                      am_i_in_position_to_bettor, pos_of_bettor_on_turn):
         """
         1) Non-shared nuts
             - nut flush

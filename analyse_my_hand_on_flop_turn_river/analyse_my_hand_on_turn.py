@@ -1422,7 +1422,7 @@ class AnalyseTurnDecision:
     def analyse_action_on_turn(self, hand_ratings_turn1_summary, hand_ratings_turn2_summary, extra_information,
                                AMHOF, AMHOT, my_SPR, my_SPR_before_any_betting, no_players_to_act_ahead_of_me,
                                guy_to_right_bet_size, has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor,
-                               SPR_of_table_not_including_me):
+                               SPR_of_table_not_including_me, pos_of_bettor_on_flop):
         """
         1) absolute nuts:
             - nut flush
