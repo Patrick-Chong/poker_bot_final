@@ -11,10 +11,6 @@ logging.basicConfig(filename='test2.txt',
                     level=logging.DEBUG)
 logger = logging.getLogger('amhof')
 
-from all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river import FlopTurnRiver
-
-ftr = FlopTurnRiver()
-
 
 def bot_detection(top_left_image_path, top_right_image_path):
     pixels_top_left = list(top_left_image_path.getdata())

@@ -2877,7 +2877,7 @@ class FillHandOnFlop(FlopHelper):
         backdoor_any_flush_flop1 = False
         backdoor_any_flush_flop2 = False
         my_hand = list(map(list, zip(self.num_list, self.suit_list)))
-        suit_count_higher_than_two_in_my_hand = [suit for suit in self.suit_list if self.suit_list.count(suit) >= 2]
+        suit_count_higher_than_two_in_my_hand = set([suit for suit in self.suit_list if self.suit_list.count(suit) >= 2])
         potential_nut_flush_draw_num_suit = []
         if suit_count_higher_than_two_in_my_hand:
             potential_nut_flush_draw_num_suit = [[self.num_list[self.suit_list.index(suit)], suit] for suit in suit_count_higher_than_two_in_my_hand]

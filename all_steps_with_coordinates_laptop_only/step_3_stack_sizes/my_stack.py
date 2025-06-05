@@ -1,15 +1,91 @@
-import logging
+import os, pytesseract, pyautogui, logging
 logging.getLogger('PIL').setLevel(logging.ERROR)
-import sys, os
-from PIL import Image
-import pytesseract
-import pyautogui
+import sys
+from PIL import Image, ImageChops
+import numpy as np
+from pytesseract import pytesseract
 logging.basicConfig(filename='test2.txt',
                     filemode='a',
                     format='%(asctime)s, %(message)s',
                     datefmt='%Y-%m-%d,%H:%M:%S',
                     level=logging.DEBUG)
 logger = logging.getLogger('something1')
+
+
+def calcdiff(im1_path, im2_path):
+	"""
+	Difference in image of cards vs. no cards.
+	If two images have cards, the difference is 28, if one has cards and the other doesn't, difference is 91.
+	"""
+
+	im1 = Image.open(im1_path)
+	im2 = Image.open(im2_path)
+	dif = ImageChops.difference(im1, im2)
+	return np.mean(np.array(dif))
+
+def detect_if_cards_in_hand(my_position):
+	"""
+	The below 'fold_tracker' checks if there are cards in a players' hand.
+	If someone has folded there is never cards in their hand.
+	(LEFT, UPPER, RIGHT, LOWER).
+	"""
+	# App coordinates
+	big_ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/big_ss.png",
+								  region=(545, 375, 815, 1030))
+	# big_ss.show()
+	# breakpoint()
+
+	# Grab stacks from each position in the ssAdd commentMore actions
+	image_all_stacks = Image.open(f"{sys.path[0]}/photo_dump/big_ss.png")
+	# (LEFT, UPPER, RIGHT, LOWER).
+
+	stack_segments = [(0, 661, 80, 717),
+					  (48, 256, 125, 318),
+					  (415, 20, 493, 80),
+					  (661, 258, 741, 312),
+					  (715, 660, 790, 720),
+					  ]
+	image_paths = []
+	for pos, image_segment in enumerate(stack_segments, 1):
+		# if pos == 5:
+		cropped_im = image_all_stacks.crop(image_segment)
+		# cropped_im.show()
+		# breakpoint()
+		cropped_im.save(f"{sys.path[0]}/photo_dump/not_folded{pos}.png")
+		cropped_im_path = f"{sys.path[0]}/photo_dump/not_folded{pos}.png"
+		image_paths.append(cropped_im_path)
+
+	# Add my position
+	# Don't add my path to below, just set mine directly - it is just before returning
+	fold_tracker = dict()
+	pointer = my_position + 1
+	pointer %= 7
+	if pointer == 0:
+		pointer = 1
+	for image in image_paths:
+		# Player has folded
+		if calcdiff(image, f"{sys.path[0]}/photo_dump/not_folded.png") > 65 and \
+				calcdiff(image, f"{sys.path[0]}/photo_dump/folded.png") < 45:
+			# breakpoint()
+			fold_tracker[pointer] = True
+			pointer += 1
+			pointer %= 7
+			if pointer == 0:
+				pointer = 1
+		else:
+			# breakpoint()
+			# player has not folded
+			fold_tracker[pointer] = False
+			pointer += 1
+			pointer %= 7
+
+			if pointer == 0:
+				pointer = 1
+	# No harm in always setting myself to not folded.
+	# But it created loads of issues with SPR and betting when
+	# I set my_SPR to 0 or even sometimes, so ALWAYS SET MY POSITION TO FALSE.
+	fold_tracker[my_position] = False
+	return fold_tracker
 
 
 def get_pot_size(image_all_stacks, big_blind):
@@ -55,64 +131,79 @@ def get_pot_size(image_all_stacks, big_blind):
 		return 3.2
 
 
-def get_stack_sizes_and_pot_size(my_position, big_blind):
+def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_run_stacks=None):
 	"""
 	crop_rectangle tuple represents
 	(LEFT, UPPER, RIGHT, LOWER).
+
+	first_run_stacks will hold the stacks if it was run the first time we are on a street,
+	and is being passed into this function, or will be empty and we fill it when it is my
+	turn to act.
 	"""
+	fold_tracker = detect_if_cards_in_hand(my_position)
 	stack_tracker = dict()
-	# App coordinates
-	big_ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png",
-					region=(600, 448, 810, 1030))
-	# big_ss.show()
-	# breakpoint()
-
-	# Grab stacks from each position in the ssAdd commentMore actions
+	# Grab stacks from each position in the ss
 	image_all_stacks = Image.open(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png")
-	# (LEFT, UPPER, RIGHT, LOWER).
+	if not first_run_stacks:
+		first_run_stacks = []
+		big_ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png",
+						region=(600, 448, 810, 1030))
+		# big_ss.show()
+		# breakpoint()
 
-	# TODO: 4.84 was 484, but after adjusting it detected '.'
-	stack_segments = [(285, 993, 390, 1026),
-					  (0, 690, 94, 720),
-					  (47, 285, 143, 309),
-					  (299, 40, 382, 69),
-					  (545, 276, 630, 309),
-					  (582, 690, 690, 721),
-					  ]
+		# (LEFT, UPPER, RIGHT, LOWER).
+
+		# TODO: 4.84 was 484, but after adjusting it detected '.'
+		stack_segments = [(285, 993, 390, 1026),
+						  (0, 690, 94, 720),
+						  (47, 285, 143, 309),
+						  (299, 40, 382, 69),
+						  (545, 276, 630, 309),
+						  (582, 690, 690, 721),
+						  ]
+		for pos, stack_position in enumerate(stack_segments, 1):
+			# if pos == 1:
+				# start with my stack and go round clockwise
+			cropped_im = image_all_stacks.crop(stack_position)
+
+			cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png")
+			cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png"
+			new_im = Image.open(cropped_im_path)
+			current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
+			first_run_stacks.append(current_stack)
+
 	current_pos = my_position
-	for pos, stack_position in enumerate(stack_segments, 1):
-		# if pos == 1:
-			# start with my stack and go round clockwise
-		cropped_im = image_all_stacks.crop(stack_position)
-		# cropped_im.show()
-
-		cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png")
-		cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png"
-		new_im = Image.open(cropped_im_path)
-		current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
-
+	for pos, current_stack in enumerate(first_run_stacks, 1):
 		# breakpoint()
 		# Usually current_stack looks like 10.01/n, and the /n is the last char and counts as one char.
-		if current_stack:
-			current_stack = current_stack[:len(current_stack) - 1]
-		# start by filling in my stack, for first loop where pos=1
-		stack_tracker[current_pos] = current_stack
+		if fold_tracker[current_pos]:
+			stack_tracker[current_pos] = 0
+		else:
+			if current_stack:
+				current_stack = current_stack[:len(current_stack) - 1]
+				# N.B. detected one 15.10. ; and broke converting it to float
+				# Keep only 2 numbers after first .
+				if '.' in stack_tracker:
+					dot_position = stack_tracker[current_pos].index('.')
+					stack_tracker[current_pos] = stack_tracker[current_pos][:dot_position + 2]
+				stack_tracker[current_pos] = float(stack_tracker[current_pos])
+				stack_tracker[current_pos] = current_stack
+			else:
+				# We should never be here, if we are it means a real stack of someone not
+				# folded has not been detected.
+				os.system("echo 'someones stack who has not folded could not be detected'")
+				os.system("say 'someones stack who has not folded could not be detected'")
+				logger.error(f'ALERT: someones stack who has not folded could not be detected')
+				raise Exception
+
 		current_pos += 1  # moving current_pos clockwise starting from my position
 		current_pos = current_pos % 7
 		if current_pos == 0:
 			current_pos = 1
 
-	valid_numbers_and_decimals = '1234567890.'
-	for key in stack_tracker:
-		if not all([num in valid_numbers_and_decimals for num in stack_tracker[key]]):
-			# seat is empty, so set stack to 0
-			stack_tracker[key] = 0
-			continue
-
 	pot_size = get_pot_size(image_all_stacks, big_blind)
-	return stack_tracker, pot_size
+	return stack_tracker, pot_size, fold_tracker
 
 
-# Note that when running this script in isolation the below will set every stack that cannot be detected (i.e. an empty seat) it will set it to
-# the value of an existing stack that is in the hand.
-# print(get_stack_sizes_and_pot_size(3, 0.4))
+# Stack_tracker and pot_size and fold_tracker
+# print(get_stack_sizes_and_pot_size_and_fold_tracker(3, 0.4))

@@ -1022,3 +1022,773 @@ am_i_in_position_to_bettor =False
 extra_information = {'my_on_flop_action': 'BET', 'i_bet_on_flop': True, 'opp_bet_on_flop': False, 'checked_on_flop': False}
  # action_on_flop = BET
 2025-05-12,23:09:32, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2025-06-04,08:26:34, flop1, flop2 = flop1_num_misdetected, ['9', '10', '']
+2025-06-04,08:28:26, Creating converter from 7 to 5
+2025-06-04,08:28:26, Creating converter from 5 to 7
+2025-06-04,08:28:26, Creating converter from 7 to 5
+2025-06-04,08:28:26, Creating converter from 5 to 7
+2025-06-04,08:28:58, 
+my_position = 6
+num_list = [13, 12, 11, 8, 4, 2]
+suit_list = ['C', 'C', 'C', 'D', 'H', 'S']
+big_blind = 0.1
+2025-06-04,08:29:00, flop1, flop2 = [[10, 'C'], [6, 'C'], [2, 'H']], [[13, 'H'], [7, 'D'], [3, 'D']]
+2025-06-04,08:29:01, flop1, flop2 = [[10, 'C'], [6, 'C'], [2, 'H']], [[13, 'H'], [7, 'D'], [3, 'D']]
+2025-06-04,08:29:01, flop1, flop2 = [[10, 'C'], [6, 'C'], [2, 'H']], [[13, 'H'], [7, 'D'], [3, 'D']]
+2025-06-04,08:31:32, Creating converter from 7 to 5
+2025-06-04,08:31:32, Creating converter from 5 to 7
+2025-06-04,08:31:32, Creating converter from 7 to 5
+2025-06-04,08:31:32, Creating converter from 5 to 7
+2025-06-04,08:31:36, 
+my_position = 3
+num_list = [9, 6, 4, 3, 2, 2]
+suit_list = ['H', 'H', 'C', 'S', 'C', 'D']
+big_blind = 0.1
+2025-06-04,08:31:37, flop1, flop2 = [[10, 'H'], [8, 'H'], [6, 'C']], [[14, 'H'], [13, 'H'], [4, 'S']]
+2025-06-04,08:31:38, flop1, flop2 = [[10, 'H'], [8, 'H'], [6, 'C']], [[14, 'H'], [13, 'H'], [4, 'S']]
+2025-06-04,08:31:38, flop1, flop2 = [[10, 'H'], [8, 'H'], [6, 'C']], [[14, 'H'], [13, 'H'], [4, 'S']]
+2025-06-04,08:31:50, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 1128, in <module>
+    return_sth_to_help_unit_testing = run_new_hand(num_list=num_list,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 1028, in run_new_hand
+    action, extra_information, end_hand_reason = analyse_current_street(streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 952, in analyse_current_street
+    action, extra_information = go_to_the_right_street(action, street_we_are_on, extra_information,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 426, in go_to_the_right_street
+    action, extra_information = run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 560, in run_this_on_the_flop_app_dot_py
+    biggest_bet = max(stack_tracker_start_of_street[opp] - stack_tracker_my_turn[opp] for opp in stack_tracker_my_turn)
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 560, in <genexpr>
+    biggest_bet = max(stack_tracker_start_of_street[opp] - stack_tracker_my_turn[opp] for opp in stack_tracker_my_turn)
+TypeError: unhashable type: 'dict'
+2025-06-04,08:33:15, Creating converter from 7 to 5
+2025-06-04,08:33:15, Creating converter from 5 to 7
+2025-06-04,08:33:15, Creating converter from 7 to 5
+2025-06-04,08:33:15, Creating converter from 5 to 7
+2025-06-04,08:33:26, 
+my_position = 1
+num_list = [12, 10, 6, 3, 3, 2]
+suit_list = ['C', 'C', 'C', 'S', 'D', 'S']
+big_blind = 0.1
+2025-06-04,08:33:27, flop1, flop2 = [[10, 'S'], [9, 'D'], [3, 'C']], [[13, 'C'], [12, 'H'], [5, 'S']]
+2025-06-04,08:33:28, flop1, flop2 = [[10, 'S'], [9, 'D'], [3, 'C']], [[13, 'C'], [12, 'H'], [5, 'S']]
+2025-06-04,08:33:28, flop1, flop2 = [[10, 'S'], [9, 'D'], [3, 'C']], [[13, 'C'], [12, 'H'], [5, 'S']]
+2025-06-04,08:35:09, Creating converter from 7 to 5
+2025-06-04,08:35:09, Creating converter from 5 to 7
+2025-06-04,08:35:09, Creating converter from 7 to 5
+2025-06-04,08:35:09, Creating converter from 5 to 7
+2025-06-04,08:35:54, 
+my_position = 5
+num_list = [9, 8, 7, 6, 4, 4]
+suit_list = ['C', 'C', 'S', 'C', 'C', 'D']
+big_blind = 0.1
+2025-06-04,08:35:57, flop1, flop2 = [[13, 'D'], [6, 'S'], [5, 'D']], [[14, 'D'], [12, 'C'], [11, 'D']]
+2025-06-04,08:35:58, flop1, flop2 = [[13, 'D'], [6, 'S'], [5, 'D']], [[14, 'D'], [12, 'C'], [11, 'D']]
+2025-06-04,08:35:58, flop1, flop2 = [[13, 'D'], [6, 'S'], [5, 'D']], [[14, 'D'], [12, 'C'], [11, 'D']]
+2025-06-04,08:36:15, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 1129, in <module>
+    return_sth_to_help_unit_testing = run_new_hand(num_list=num_list,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 1029, in run_new_hand
+    action, extra_information, end_hand_reason = analyse_current_street(streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 953, in analyse_current_street
+    action, extra_information = go_to_the_right_street(action, street_we_are_on, extra_information,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 426, in go_to_the_right_street
+    action, extra_information = run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 561, in run_this_on_the_flop_app_dot_py
+    biggest_bet = max(stack_tracker_start_of_street[opp] - stack_tracker_my_turn[opp] for opp in stack_tracker_my_turn)
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 561, in <genexpr>
+    biggest_bet = max(stack_tracker_start_of_street[opp] - stack_tracker_my_turn[opp] for opp in stack_tracker_my_turn)
+TypeError: unsupported operand type(s) for -: 'str' and 'str'
+2025-06-04,08:36:49, Creating converter from 7 to 5
+2025-06-04,08:36:49, Creating converter from 5 to 7
+2025-06-04,08:36:49, Creating converter from 7 to 5
+2025-06-04,08:36:49, Creating converter from 5 to 7
+2025-06-04,08:37:30, 
+my_position = 4
+num_list = [12, 8, 6, 5, 4, 3]
+suit_list = ['C', 'S', 'S', 'D', 'S', 'S']
+big_blind = 0.1
+2025-06-04,08:37:33, flop1, flop2 = [[10, 'S'], [7, 'H'], [6, 'C']], [[9, 'S'], [7, 'C'], [3, 'C']]
+2025-06-04,08:37:33, flop1, flop2 = [[10, 'S'], [7, 'H'], [6, 'C']], [[9, 'S'], [7, 'C'], [3, 'C']]
+2025-06-04,08:37:33, flop1, flop2 = [[10, 'S'], [7, 'H'], [6, 'C']], [[9, 'S'], [7, 'C'], [3, 'C']]
+2025-06-04,08:39:04, Creating converter from 7 to 5
+2025-06-04,08:39:04, Creating converter from 5 to 7
+2025-06-04,08:39:04, Creating converter from 7 to 5
+2025-06-04,08:39:04, Creating converter from 5 to 7
+2025-06-04,08:39:21, 
+my_position = 3
+num_list = [10, 10, 7, 7, 6, 4]
+suit_list = ['S', 'D', 'C', 'D', 'D', 'H']
+big_blind = 0.1
+2025-06-04,08:39:31, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 1129, in <module>
+    return_sth_to_help_unit_testing = run_new_hand(num_list=num_list,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 1060, in run_new_hand
+    stack_tracker_start_of_street, pot_size = get_stack_sizes_and_pot_size(my_position, big_blind)
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_laptop_only/step_3_stack_sizes/my_stack.py", line 112, in get_stack_sizes_and_pot_size
+    stack_tracker[key] = float(stack_tracker[key])
+ValueError: could not convert string to float: ''
+2025-06-04,08:39:33, 
+my_position = 3
+num_list = [10, 10, 7, 7, 6, 4]
+suit_list = ['S', 'D', 'C', 'D', 'D', 'H']
+big_blind = 0.1
+2025-06-04,08:39:34, flop1, flop2 = [[14, 'D'], [12, 'C'], [7, 'H']], [[11, 'S'], [9, 'D'], [6, 'H']]
+2025-06-04,08:40:19, Creating converter from 7 to 5
+2025-06-04,08:40:19, Creating converter from 5 to 7
+2025-06-04,08:40:19, Creating converter from 7 to 5
+2025-06-04,08:40:19, Creating converter from 5 to 7
+2025-06-04,08:40:40, 
+my_position = 2
+num_list = [14, 13, 9, 7, 6, 4]
+suit_list = ['S', 'H', 'H', 'H', 'H', 'C']
+big_blind = 0.1
+2025-06-04,08:40:42, flop1, flop2 = [[14, 'D'], [13, 'S'], [3, 'D']], [[13, 'D'], [11, 'H'], [9, 'C']]
+2025-06-04,08:40:43, flop1, flop2 = [[14, 'D'], [13, 'S'], [3, 'D']], [[13, 'D'], [11, 'H'], [9, 'C']]
+2025-06-04,08:40:43, flop1, flop2 = [[14, 'D'], [13, 'S'], [3, 'D']], [[13, 'D'], [11, 'H'], [9, 'C']]
+2025-06-04,08:40:57, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 1129, in <module>
+    return_sth_to_help_unit_testing = run_new_hand(num_list=num_list,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 1029, in run_new_hand
+    action, extra_information, end_hand_reason = analyse_current_street(streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 953, in analyse_current_street
+    action, extra_information = go_to_the_right_street(action, street_we_are_on, extra_information,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 426, in go_to_the_right_street
+    action, extra_information = run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 574, in run_this_on_the_flop_app_dot_py
+    my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me = my_SPR_calculator(stack_tracker_start_of_street, pot_size,biggest_bet,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 244, in my_SPR_calculator
+    SPR_of_table_not_including_me[opp] = stack_tracker_start_of_street[opp] / biggest_bet
+ZeroDivisionError: float division by zero
+2025-06-04,08:40:59, 
+my_position = 2
+num_list = [14, 13, 9, 7, 6, 4]
+suit_list = ['S', 'H', 'H', 'H', 'H', 'C']
+big_blind = 0.1
+2025-06-04,08:41:00, flop1, flop2 = [[14, 'D'], [13, 'S'], [3, 'D']], [[13, 'D'], [11, 'H'], [9, 'C']]
+2025-06-04,08:41:01, flop1, flop2 = [[14, 'D'], [13, 'S'], [3, 'D']], [[13, 'D'], [11, 'H'], [9, 'C']]
+2025-06-04,08:41:01, flop1, flop2 = [[14, 'D'], [13, 'S'], [3, 'D']], [[13, 'D'], [11, 'H'], [9, 'C']]
+2025-06-04,08:42:18, Creating converter from 7 to 5
+2025-06-04,08:42:18, Creating converter from 5 to 7
+2025-06-04,08:42:18, Creating converter from 7 to 5
+2025-06-04,08:42:18, Creating converter from 5 to 7
+2025-06-04,08:42:33, 
+my_position = 6
+num_list = [14, 7, 5, 4, 3, 2]
+suit_list = ['D', 'D', 'H', 'S', 'S', 'H']
+big_blind = 0.1
+2025-06-04,08:42:36, flop1, flop2 = [[13, 'C'], [11, 'D'], [5, 'S']], [[14, 'S'], [12, 'D'], [12, 'C']]
+2025-06-04,08:42:37, flop1, flop2 = [[13, 'C'], [11, 'D'], [5, 'S']], [[14, 'S'], [12, 'D'], [12, 'C']]
+2025-06-04,08:42:37, flop1, flop2 = [[13, 'C'], [11, 'D'], [5, 'S']], [[14, 'S'], [12, 'D'], [12, 'C']]
+2025-06-04,08:43:10, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 1132, in <module>
+    return_sth_to_help_unit_testing = run_new_hand(num_list=num_list,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 1032, in run_new_hand
+    action, extra_information, end_hand_reason = analyse_current_street(streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 956, in analyse_current_street
+    action, extra_information = go_to_the_right_street(action, street_we_are_on, extra_information,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 429, in go_to_the_right_street
+    action, extra_information = run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 577, in run_this_on_the_flop_app_dot_py
+    my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me = my_SPR_calculator(stack_tracker_start_of_street, pot_size,biggest_bet,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 254, in my_SPR_calculator
+    return (stack_tracker_start_of_street[my_position] / biggest_bet), (stack_tracker_start_of_street[my_position] / pot_size), SPR_of_table_not_including_me
+ZeroDivisionError: float division by zero
+2025-06-04,08:43:11, 
+my_position = 6
+num_list = [14, 7, 5, 4, 3, 2]
+suit_list = ['D', 'D', 'H', 'S', 'S', 'H']
+big_blind = 0.1
+2025-06-04,08:43:13, flop1, flop2 = [[13, 'C'], [11, 'D'], [5, 'S']], [[14, 'S'], [12, 'D'], [12, 'C']]
+2025-06-04,08:45:32, Creating converter from 7 to 5
+2025-06-04,08:45:32, Creating converter from 5 to 7
+2025-06-04,08:45:32, Creating converter from 7 to 5
+2025-06-04,08:45:32, Creating converter from 5 to 7
+2025-06-04,08:45:36, 
+my_position = 2
+num_list = [10, 6, 4, 3, 2, 2]
+suit_list = ['C', 'H', 'H', 'H', 'H', 'D']
+big_blind = 0.1
+2025-06-04,08:45:38, flop1, flop2 = [[13, 'C'], [8, 'H'], [4, 'C']], [[9, 'C'], [9, 'D'], [9, 'S']]
+2025-06-04,08:45:39, flop1, flop2 = [[13, 'C'], [8, 'H'], [4, 'C']], [[9, 'C'], [9, 'D'], [9, 'S']]
+2025-06-04,08:45:39, flop1, flop2 = [[13, 'C'], [8, 'H'], [4, 'C']], [[9, 'C'], [9, 'D'], [9, 'S']]
+2025-06-04,08:45:48, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 1137, in <module>
+    return_sth_to_help_unit_testing = run_new_hand(num_list=num_list,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 1068, in run_new_hand
+    stack_tracker_start_of_street, pot_size = get_stack_sizes_and_pot_size(my_position, big_blind)
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_laptop_only/step_3_stack_sizes/my_stack.py", line 114, in get_stack_sizes_and_pot_size
+    stack_tracker[key] = float(stack_tracker[key])
+ValueError: could not convert string to float: '15.10.'
+2025-06-04,08:45:49, 
+my_position = 2
+num_list = [10, 6, 4, 3, 2, 2]
+suit_list = ['C', 'H', 'H', 'H', 'H', 'D']
+big_blind = 0.1
+2025-06-04,08:45:51, flop1, flop2 = [[13, 'C'], [8, 'H'], [4, 'C']], [[9, 'C'], [9, 'D'], [9, 'S']]
+2025-06-04,08:49:02, Creating converter from 7 to 5
+2025-06-04,08:49:02, Creating converter from 5 to 7
+2025-06-04,08:49:02, Creating converter from 7 to 5
+2025-06-04,08:49:02, Creating converter from 5 to 7
+2025-06-04,08:49:05, 
+my_position = 3
+num_list = [13, 12, 11, 9, 7, 5]
+suit_list = ['H', 'D', 'H', 'H', 'S', 'D']
+big_blind = 0.1
+2025-06-04,08:49:07, flop1, flop2 = [[14, 'S'], [6, 'S'], [3, 'D']], [[14, 'D'], [7, 'H'], [3, 'H']]
+2025-06-04,08:49:08, flop1, flop2 = [[14, 'S'], [6, 'S'], [3, 'D']], [[14, 'D'], [7, 'H'], [3, 'H']]
+2025-06-04,08:49:08, flop1, flop2 = [[14, 'S'], [6, 'S'], [3, 'D']], [[14, 'D'], [7, 'H'], [3, 'H']]
+2025-06-04,08:49:12, # Real bet detected
+2025-06-04,08:49:12, # someone bet, my hand is not strong enough to continue
+2025-06-04,08:49:12, 
+pot_size = 1.5 
+total_pot_including_bets = 17.3 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = True 
+fold_tracker = {4: False, 5: True, 6: False, 1: False, 2: True, 3: False} 
+no_players_to_act_ahead_of_me = 4 
+no_players_in_pot = 4 
+my_SPR = 1.2468354430379747 
+my_SPR_before_any_betting = 13.133333333333333 
+stack_tracker_start_of_street = {3: 19.7, 4: 8.7, 5: 0, 6: 23.5, 1: 1.2, 2: 15.8} 
+stack_tracker_my_turn = {3: 19.7, 4: 8.7, 5: 0, 6: 23.5, 1: 1.2, 2: 0} 
+SPR_of_table_not_including_me ={3: 0, 4: 0.550632911392405, 5: 0.0, 6: 1.4873417721518987, 1: 0.07594936708860758, 2: 1.0} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False}
+ # action_on_flop = FOLD
+2025-06-04,08:49:12, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-06-04,08:55:15, Creating converter from 7 to 5
+2025-06-04,08:55:15, Creating converter from 5 to 7
+2025-06-04,08:55:15, Creating converter from 7 to 5
+2025-06-04,08:55:15, Creating converter from 5 to 7
+2025-06-04,08:55:45, 
+my_position = 2
+num_list = [13, 12, 11, 11, 9, 2]
+suit_list = ['H', 'D', 'S', 'D', 'H', 'S']
+big_blind = 0.1
+2025-06-04,08:55:47, flop1, flop2 = [[13, 'C'], [12, 'S'], [6, 'H']], [[8, 'D'], [7, 'D'], [4, 'D']]
+2025-06-04,08:55:48, flop1, flop2 = [[13, 'C'], [12, 'S'], [6, 'H']], [[8, 'D'], [7, 'D'], [4, 'D']]
+2025-06-04,08:55:48, flop1, flop2 = [[13, 'C'], [12, 'S'], [6, 'H']], [[8, 'D'], [7, 'D'], [4, 'D']]
+2025-06-04,08:55:57, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 1130, in <module>
+    return_sth_to_help_unit_testing = run_new_hand(num_list=num_list,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 1061, in run_new_hand
+    stack_tracker_start_of_street, pot_size = get_stack_sizes_and_pot_size(my_position, big_blind)
+TypeError: get_stack_sizes_and_pot_size() missing 1 required positional argument: 'fold_tracker'
+2025-06-04,08:55:58, 
+my_position = 2
+num_list = [13, 12, 11, 11, 9, 2]
+suit_list = ['H', 'D', 'S', 'D', 'H', 'S']
+big_blind = 0.1
+2025-06-04,08:56:00, flop1, flop2 = [[13, 'C'], [12, 'S'], [6, 'H']], [[8, 'D'], [7, 'D'], [4, 'D']]
+2025-06-04,08:59:26, Creating converter from 7 to 5
+2025-06-04,08:59:26, Creating converter from 5 to 7
+2025-06-04,08:59:26, Creating converter from 7 to 5
+2025-06-04,08:59:26, Creating converter from 5 to 7
+2025-06-04,08:59:31, Creating converter from 7 to 5
+2025-06-04,08:59:31, Creating converter from 5 to 7
+2025-06-04,08:59:31, Creating converter from 7 to 5
+2025-06-04,08:59:31, Creating converter from 5 to 7
+2025-06-04,09:00:21, 
+my_position = 2
+num_list = [14, 11, 10, 10, 6, 5]
+suit_list = ['C', 'H', 'H', 'D', 'S', 'S']
+big_blind = 0.1
+2025-06-04,09:00:22, flop1, flop2 = [[9, 'S'], [3, 'C'], [2, 'S']], [[6, 'C'], [5, 'C'], [3, 'S']]
+2025-06-04,09:00:23, flop1, flop2 = [[9, 'S'], [3, 'C'], [2, 'S']], [[6, 'C'], [5, 'C'], [3, 'S']]
+2025-06-04,09:00:23, flop1, flop2 = [[9, 'S'], [3, 'C'], [2, 'S']], [[6, 'C'], [5, 'C'], [3, 'S']]
+2025-06-04,09:00:32, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 1130, in <module>
+    return_sth_to_help_unit_testing = run_new_hand(num_list=num_list,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 1061, in run_new_hand
+    stack_tracker_start_of_street, pot_size = get_stack_sizes_and_pot_size(my_position, big_blind, fold_tracker={})
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_laptop_only/step_3_stack_sizes/my_stack.py", line 107, in get_stack_sizes_and_pot_size
+    if fold_tracker[key]:
+KeyError: 2
+2025-06-04,09:03:08, Creating converter from 7 to 5
+2025-06-04,09:03:08, Creating converter from 5 to 7
+2025-06-04,09:03:08, Creating converter from 7 to 5
+2025-06-04,09:03:08, Creating converter from 5 to 7
+2025-06-04,09:03:17, 
+my_position = 3
+num_list = [11, 8, 8, 7, 7, 5]
+suit_list = ['D', 'H', 'D', 'H', 'C', 'D']
+big_blind = 0.1
+2025-06-04,09:03:18, flop1, flop2 = [[13, 'C'], [12, 'D'], [3, 'H']], [[12, 'C'], [9, 'D'], [4, 'D']]
+2025-06-04,09:03:19, flop1, flop2 = [[13, 'C'], [12, 'D'], [3, 'H']], [[12, 'C'], [9, 'D'], [4, 'D']]
+2025-06-04,09:03:19, flop1, flop2 = [[13, 'C'], [12, 'D'], [3, 'H']], [[12, 'C'], [9, 'D'], [4, 'D']]
+2025-06-04,09:03:29, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 1131, in <module>
+    return_sth_to_help_unit_testing = run_new_hand(num_list=num_list,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 1062, in run_new_hand
+    stack_tracker_start_of_street, pot_size = get_stack_sizes_and_pot_size(my_position, big_blind, fold_tracker)
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_laptop_only/step_3_stack_sizes/my_stack.py", line 116, in get_stack_sizes_and_pot_size
+    dot_position = stack_tracker[key].index('.')
+ValueError: substring not found
+2025-06-04,09:03:31, 
+my_position = 3
+num_list = [11, 8, 8, 7, 7, 5]
+suit_list = ['D', 'H', 'D', 'H', 'C', 'D']
+big_blind = 0.1
+2025-06-04,09:03:32, flop1, flop2 = [[13, 'C'], [12, 'D'], [3, 'H']], [[12, 'C'], [9, 'D'], [4, 'D']]
+2025-06-04,13:33:46, Creating converter from 7 to 5
+2025-06-04,13:33:46, Creating converter from 5 to 7
+2025-06-04,13:33:46, Creating converter from 7 to 5
+2025-06-04,13:33:46, Creating converter from 5 to 7
+2025-06-04,13:34:36, 
+my_position = 2
+num_list = [13, 11, 8, 7, 6, 4]
+suit_list = ['D', 'H', 'H', 'D', 'C', 'D']
+big_blind = 0.1
+2025-06-04,13:34:38, flop1, flop2 = [[14, 'H'], [5, 'C'], [5, 'D']], [[11, 'C'], [9, 'S'], [6, 'D']]
+2025-06-04,13:34:39, flop1, flop2 = [[14, 'H'], [5, 'C'], [5, 'D']], [[11, 'C'], [9, 'S'], [6, 'D']]
+2025-06-04,13:34:39, flop1, flop2 = [[14, 'H'], [5, 'C'], [5, 'D']], [[11, 'C'], [9, 'S'], [6, 'D']]
+2025-06-04,13:34:47, 
+pot_size = 2.4 
+total_pot_including_bets = 2.4 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {3: False, 4: False, 5: False, 6: False, 1: False, 2: False} 
+no_players_to_act_ahead_of_me = 4 
+no_players_in_pot = 6 
+my_SPR = 16.5 
+my_SPR_before_any_betting = 16.5 
+stack_tracker_start_of_street = {2: 39.6, 3: 31.6, 4: 18.92, 5: 21.3, 6: 88.13, 1: 81.99} 
+stack_tracker_my_turn = {2: 39.6, 3: 31.6, 4: 18.92, 5: 21.3, 6: 88.13, 1: 81.99} 
+SPR_of_table_not_including_me ={2: 0, 3: 13.166666666666668, 4: 7.883333333333335, 5: 8.875, 6: 36.72083333333333, 1: 34.1625} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True}
+ # action_on_flop = CALL
+2025-06-04,13:34:56, # Real bet detected
+2025-06-04,13:34:56, 
+pot_size = 2.4 
+total_pot_including_bets = 158.65 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = True 
+fold_tracker = {3: True, 4: True, 5: False, 6: True, 1: False, 2: False} 
+no_players_to_act_ahead_of_me = 4 
+no_players_in_pot = 3 
+my_SPR = 0.44933620787473055 
+my_SPR_before_any_betting = 16.5 
+stack_tracker_start_of_street = {2: 39.6, 3: 31.6, 4: 18.92, 5: 21.3, 6: 88.13, 1: 81.99} 
+stack_tracker_my_turn = {2: 38.0, 3: 0, 4: 0, 5: 12.5, 6: 0, 1: 74.79} 
+SPR_of_table_not_including_me ={2: 0, 3: 0.358561216384886, 4: 0.21468285487348238, 5: 0.24168841484171114, 6: 1.0, 1: 0.9303301940315443} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False}
+ # action_on_flop = FOLD
+2025-06-04,13:34:56, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-06-04,13:35:20, 
+my_position = 1
+num_list = [13, 11, 7, 6, 4, 3]
+suit_list = ['D', 'D', 'S', 'C', 'S', 'D']
+big_blind = 0.1
+2025-06-04,13:35:25, flop1, flop2 = [[7, 'H'], [7, 'D'], [6, 'H']], [[12, 'S'], [10, 'H'], [4, 'D']]
+2025-06-04,13:35:25, flop1, flop2 = [[7, 'H'], [7, 'D'], [6, 'H']], [[12, 'S'], [10, 'H'], [4, 'D']]
+2025-06-04,13:35:25, flop1, flop2 = [[7, 'H'], [7, 'D'], [6, 'H']], [[12, 'S'], [10, 'H'], [4, 'D']]
+2025-06-04,13:35:33, 
+pot_size = 1.5 
+total_pot_including_bets = 1.5 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {2: False, 3: False, 4: False, 5: False, 6: False, 1: False} 
+no_players_to_act_ahead_of_me = 5 
+no_players_in_pot = 6 
+my_SPR = 26.5 
+my_SPR_before_any_betting = 26.5 
+stack_tracker_start_of_street = {1: 39.75, 2: 31.35, 3: 18.67, 4: 19.75, 5: 87.88, 6: 107.04} 
+stack_tracker_my_turn = {1: 39.75, 2: 31.35, 3: 18.67, 4: 19.75, 5: 87.88, 6: 107.04} 
+SPR_of_table_not_including_me ={1: 0, 2: 20.900000000000002, 3: 12.446666666666667, 4: 13.166666666666666, 5: 58.586666666666666, 6: 71.36} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True}
+ # action_on_flop = CALL
+2025-06-04,13:35:37, # Real bet detected
+2025-06-04,13:38:16, Creating converter from 7 to 5
+2025-06-04,13:38:16, Creating converter from 5 to 7
+2025-06-04,13:38:16, Creating converter from 7 to 5
+2025-06-04,13:38:16, Creating converter from 5 to 7
+2025-06-04,13:38:23, 
+my_position = 5
+num_list = [11, 8, 6, 3, 2, 2]
+suit_list = ['H', 'C', 'D', 'C', 'S', 'D']
+big_blind = 0.1
+2025-06-04,13:38:26, flop1, flop2 = [[14, 'D'], [8, 'S'], [2, 'H']], [[14, 'S'], [10, 'S'], [4, 'H']]
+2025-06-04,13:38:26, flop1, flop2 = [[14, 'D'], [8, 'S'], [2, 'H']], [[14, 'S'], [10, 'S'], [4, 'H']]
+2025-06-04,13:38:26, flop1, flop2 = [[14, 'D'], [8, 'S'], [2, 'H']], [[14, 'S'], [10, 'S'], [4, 'H']]
+2025-06-04,13:38:59, Creating converter from 7 to 5
+2025-06-04,13:38:59, Creating converter from 5 to 7
+2025-06-04,13:38:59, Creating converter from 7 to 5
+2025-06-04,13:38:59, Creating converter from 5 to 7
+2025-06-04,13:39:22, ######## Misdetected a card pre_flop, folding hand #########
+2025-06-04,13:39:22, 
+my_position = 4
+num_list = []
+suit_list = ['S', 'S', 'S', 'S', 'S', 'S']
+big_blind = 0.1
+2025-06-04,13:39:27, flop1, flop2 = [[12, 'S'], [9, 'C'], [9, 'S']], [[10, 'D'], [7, 'H'], [2, 'H']]
+2025-06-04,13:39:28, flop1, flop2 = [[12, 'S'], [9, 'C'], [9, 'S']], [[10, 'D'], [7, 'H'], [2, 'H']]
+2025-06-04,13:39:28, flop1, flop2 = [[12, 'S'], [9, 'C'], [9, 'S']], [[10, 'D'], [7, 'H'], [2, 'H']]
+2025-06-04,13:41:46, Creating converter from 7 to 5
+2025-06-04,13:41:46, Creating converter from 5 to 7
+2025-06-04,13:41:46, Creating converter from 7 to 5
+2025-06-04,13:41:46, Creating converter from 5 to 7
+2025-06-04,13:42:08, Creating converter from 7 to 5
+2025-06-04,13:42:08, Creating converter from 5 to 7
+2025-06-04,13:42:08, Creating converter from 7 to 5
+2025-06-04,13:42:08, Creating converter from 5 to 7
+2025-06-04,13:42:25, ######## Misdetected a card pre_flop, folding hand #########
+2025-06-04,13:42:25, 
+my_position = 1
+num_list = []
+suit_list = ['S', 'S', 'S', 'S', 'S', 'S']
+big_blind = 0.1
+2025-06-04,13:42:27, detected pre_flop, sleeping for a second and then detecting street again
+2025-06-04,13:42:31, flop1, flop2 = [[14, 'H'], [10, 'H'], [9, 'C']], [[5, 'C'], [2, 'S'], [2, 'D']]
+2025-06-04,13:42:31, flop1, flop2 = [[14, 'H'], [10, 'H'], [9, 'C']], [[5, 'C'], [2, 'S'], [2, 'D']]
+2025-06-04,13:42:31, flop1, flop2 = [[14, 'H'], [10, 'H'], [9, 'C']], [[5, 'C'], [2, 'S'], [2, 'D']]
+2025-06-04,13:42:40, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 1129, in <module>
+    return_sth_to_help_unit_testing = run_new_hand(num_list=num_list,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 1052, in run_new_hand
+    AMHOF, AMHOT, AMHOR) = fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information, AMHOF, AMHOT, AMHOR,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 868, in fill_my_hand_rating_on_flop_turn_river
+    AMHOF = FillHandOnFlop(num_list, suit_list, flop1, flop2, my_position, extra_information)
+  File "/Users/patrickchong/Desktop/poker_bot_final/analyse_my_hand_on_flop_turn_river/fill_my_hand_on_flop.py", line 953, in __init__
+    self.flopped_backdoor_nut_flush_draw_gen = self.flopped_backdoor_nut_flush_draw()
+  File "/Users/patrickchong/Desktop/poker_bot_final/analyse_my_hand_on_flop_turn_river/fill_my_hand_on_flop.py", line 2883, in flopped_backdoor_nut_flush_draw
+    potential_nut_flush_draw_num_suit = [[self.num_list[self.suit_list.index(suit)], suit] for suit in suit_count_higher_than_two_in_my_hand]
+  File "/Users/patrickchong/Desktop/poker_bot_final/analyse_my_hand_on_flop_turn_river/fill_my_hand_on_flop.py", line 2883, in <listcomp>
+    potential_nut_flush_draw_num_suit = [[self.num_list[self.suit_list.index(suit)], suit] for suit in suit_count_higher_than_two_in_my_hand]
+IndexError: list index out of range
+2025-06-04,13:44:50, Creating converter from 7 to 5
+2025-06-04,13:44:50, Creating converter from 5 to 7
+2025-06-04,13:44:50, Creating converter from 7 to 5
+2025-06-04,13:44:50, Creating converter from 5 to 7
+2025-06-04,13:44:53, 
+my_position = 4
+num_list = [14, 13, 5, 4, 3, 2]
+suit_list = ['H', 'C', 'H', 'C', 'D', 'D']
+big_blind = 0.1
+2025-06-04,13:44:59, flop1, flop2 = flop1_num_misdetected, ['', '', '']
+2025-06-04,13:45:43, Creating converter from 7 to 5
+2025-06-04,13:45:43, Creating converter from 5 to 7
+2025-06-04,13:45:43, Creating converter from 7 to 5
+2025-06-04,13:45:43, Creating converter from 5 to 7
+2025-06-04,13:46:23, Creating converter from 7 to 5
+2025-06-04,13:46:23, Creating converter from 5 to 7
+2025-06-04,13:46:23, Creating converter from 7 to 5
+2025-06-04,13:46:23, Creating converter from 5 to 7
+2025-06-04,13:46:31, 
+my_position = 6
+num_list = [12, 12, 10, 10, 7, 2]
+suit_list = ['H', 'C', 'S', 'H', 'S', 'H']
+big_blind = 0.1
+2025-06-04,13:46:32, flop1, flop2 = [[13, 'S'], [7, 'D'], [4, 'H']], [[13, 'D'], [3, 'D'], [2, 'C']]
+2025-06-04,13:46:33, flop1, flop2 = [[13, 'S'], [7, 'D'], [4, 'H']], [[13, 'D'], [3, 'D'], [2, 'C']]
+2025-06-04,13:46:33, flop1, flop2 = [[13, 'S'], [7, 'D'], [4, 'H']], [[13, 'D'], [3, 'D'], [2, 'C']]
+2025-06-04,13:47:12, Creating converter from 7 to 5
+2025-06-04,13:47:12, Creating converter from 5 to 7
+2025-06-04,13:47:12, Creating converter from 7 to 5
+2025-06-04,13:47:12, Creating converter from 5 to 7
+2025-06-04,13:47:45, Creating converter from 7 to 5
+2025-06-04,13:47:45, Creating converter from 5 to 7
+2025-06-04,13:47:45, Creating converter from 7 to 5
+2025-06-04,13:47:45, Creating converter from 5 to 7
+2025-06-04,13:49:31, Creating converter from 7 to 5
+2025-06-04,13:49:31, Creating converter from 5 to 7
+2025-06-04,13:49:31, Creating converter from 7 to 5
+2025-06-04,13:49:31, Creating converter from 5 to 7
+2025-06-04,13:49:45, 
+my_position = 6
+num_list = [12, 11, 10, 8, 2, 2]
+suit_list = ['S', 'H', 'S', 'D', 'S', 'D']
+big_blind = 0.2
+2025-06-04,13:49:46, flop1, flop2 = [[10, 'H'], [5, 'H'], [3, 'D']], [[14, 'H'], [12, 'C'], [2, 'H']]
+2025-06-04,13:49:47, flop1, flop2 = [[10, 'H'], [5, 'H'], [3, 'D']], [[14, 'H'], [12, 'C'], [2, 'H']]
+2025-06-04,13:49:47, flop1, flop2 = [[10, 'H'], [5, 'H'], [3, 'D']], [[14, 'H'], [12, 'C'], [2, 'H']]
+2025-06-04,13:49:53, # everyone checked behind me, so I am checking
+2025-06-04,13:49:56, 
+pot_size = 3 
+total_pot_including_bets = 3.0 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {1: True, 2: True, 3: False, 4: False, 5: False, 6: False} 
+no_players_to_act_ahead_of_me = 0 
+no_players_in_pot = 4 
+my_SPR = 13.626666666666667 
+my_SPR_before_any_betting = 13.626666666666667 
+stack_tracker_start_of_street = {6: 40.88, 1: 0, 2: 0, 3: 68.48, 4: 91.86, 5: 99.02} 
+stack_tracker_my_turn = {6: 40.88, 1: 0, 2: 0, 3: 68.48, 4: 91.86, 5: 99.02} 
+SPR_of_table_not_including_me ={6: 0, 1: 0.0, 2: 0.0, 3: 22.826666666666668, 4: 30.62, 5: 33.00666666666667} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True}
+ # action_on_flop = CALL
+2025-06-04,13:49:57, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2025-06-04,13:49:58, flop1, flop2 = [[10, 'H'], [5, 'H'], [3, 'D']], [[14, 'H'], [12, 'C'], [2, 'H']]
+2025-06-04,13:49:59, turn1, turn2 = [[12, 'D'], [10, 'H'], [5, 'H'], [3, 'D']], [[14, 'H'], [12, 'C'], [5, 'S'], [2, 'H']]
+2025-06-04,13:51:11, Creating converter from 7 to 5
+2025-06-04,13:51:11, Creating converter from 5 to 7
+2025-06-04,13:51:11, Creating converter from 7 to 5
+2025-06-04,13:51:11, Creating converter from 5 to 7
+2025-06-04,13:51:15, ######## Misdetected a card pre_flop, folding hand #########
+2025-06-04,13:51:15, 
+my_position = 3
+num_list = []
+suit_list = ['S', 'S', 'S', 'S', 'S', 'S']
+big_blind = 0.2
+2025-06-04,13:51:20, flop1, flop2 = flop1_num_misdetected, ['', '', '']
+2025-06-04,13:51:21, flop1, flop2 = flop1_num_misdetected, ['Q', 'K', '']
+2025-06-04,13:51:21, flop1, flop2 = flop1_num_misdetected, ['Q', 'K', '']
+2025-06-04,13:51:32, 
+my_position = 2
+num_list = [10, 9, 8, 8, 7, 3]
+suit_list = ['D', 'D', 'S', 'D', 'D', 'S']
+big_blind = 0.2
+2025-06-04,13:52:33, Creating converter from 7 to 5
+2025-06-04,13:52:33, Creating converter from 5 to 7
+2025-06-04,13:52:33, Creating converter from 7 to 5
+2025-06-04,13:52:33, Creating converter from 5 to 7
+2025-06-04,13:52:51, Creating converter from 7 to 5
+2025-06-04,13:52:51, Creating converter from 5 to 7
+2025-06-04,13:52:51, Creating converter from 7 to 5
+2025-06-04,13:52:51, Creating converter from 5 to 7
+2025-06-04,13:53:18, 
+my_position = 6
+num_list = [13, 13, 9, 9, 5, 4]
+suit_list = ['S', 'C', 'H', 'C', 'D', 'C']
+big_blind = 0.2
+2025-06-04,13:53:20, flop1, flop2 = [[7, 'C'], [5, 'H'], [5, 'C']], [[7, 'H'], [6, 'C'], [2, 'D']]
+2025-06-04,13:53:20, flop1, flop2 = [[7, 'C'], [5, 'H'], [5, 'C']], [[7, 'H'], [6, 'C'], [2, 'D']]
+2025-06-04,13:53:20, flop1, flop2 = [[7, 'C'], [5, 'H'], [5, 'C']], [[7, 'H'], [6, 'C'], [2, 'D']]
+2025-06-04,13:54:00, Creating converter from 7 to 5
+2025-06-04,13:54:00, Creating converter from 5 to 7
+2025-06-04,13:54:00, Creating converter from 7 to 5
+2025-06-04,13:54:00, Creating converter from 5 to 7
+2025-06-04,13:54:08, 
+my_position = 5
+num_list = [14, 13, 12, 6, 6, 3]
+suit_list = ['S', 'C', 'D', 'H', 'D', 'D']
+big_blind = 0.1
+2025-06-04,13:54:11, flop1, flop2 = [[6, 'S'], [3, 'S'], [2, 'S']], [[12, 'S'], [9, 'C'], [4, 'C']]
+2025-06-04,13:54:12, flop1, flop2 = [[6, 'S'], [3, 'S'], [2, 'S']], [[12, 'S'], [9, 'C'], [4, 'C']]
+2025-06-04,13:54:12, flop1, flop2 = [[6, 'S'], [3, 'S'], [2, 'S']], [[12, 'S'], [9, 'C'], [4, 'C']]
+2025-06-04,13:55:11, Creating converter from 7 to 5
+2025-06-04,13:55:11, Creating converter from 5 to 7
+2025-06-04,13:55:11, Creating converter from 7 to 5
+2025-06-04,13:55:11, Creating converter from 5 to 7
+2025-06-04,13:55:19, 
+my_position = 4
+num_list = [14, 13, 12, 11, 9, 3]
+suit_list = ['C', 'C', 'H', 'S', 'H', 'S']
+big_blind = 0.2
+2025-06-04,13:55:21, flop1, flop2 = [[9, 'D'], [4, 'D'], [3, 'C']], [[14, 'S'], [7, 'H'], [6, 'C']]
+2025-06-04,13:55:21, flop1, flop2 = [[9, 'D'], [4, 'D'], [3, 'C']], [[14, 'S'], [7, 'H'], [6, 'C']]
+2025-06-04,13:55:21, flop1, flop2 = [[9, 'D'], [4, 'D'], [3, 'C']], [[14, 'S'], [7, 'H'], [6, 'C']]
+2025-06-04,13:55:30, # everyone checked behind me, so I am checking
+2025-06-04,13:55:33, 
+pot_size = 4.8 
+total_pot_including_bets = 4.8 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {5: False, 6: False, 1: False, 2: False, 3: False, 4: False} 
+no_players_to_act_ahead_of_me = 2 
+no_players_in_pot = 6 
+my_SPR = 8.166666666666668 
+my_SPR_before_any_betting = 8.166666666666668 
+stack_tracker_start_of_street = {4: 39.2, 5: 3115.0, 6: 12.45, 1: 67.99, 2: 101.31, 3: 96.25} 
+stack_tracker_my_turn = {4: 39.2, 5: 3115.0, 6: 12.45, 1: 67.99, 2: 101.31, 3: 96.25} 
+SPR_of_table_not_including_me ={4: 0, 5: 648.9583333333334, 6: 2.59375, 1: 14.164583333333333, 2: 21.106250000000003, 3: 20.052083333333336} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True}
+ # action_on_flop = CALL
+2025-06-04,13:56:00, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 1129, in <module>
+    return_sth_to_help_unit_testing = run_new_hand(num_list=num_list,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 1025, in run_new_hand
+    action, extra_information, end_hand_reason = analyse_current_street(streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 949, in analyse_current_street
+    action, extra_information = go_to_the_right_street(action, street_we_are_on, extra_information,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 433, in go_to_the_right_street
+    action, extra_information = run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 563, in run_this_on_the_flop_app_dot_py
+    stack_tracker_my_turn, not_needed_pot_size, fold_tracker = get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind)
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_laptop_only/step_3_stack_sizes/my_stack.py", line 192, in get_stack_sizes_and_pot_size_and_fold_tracker
+    stack_tracker[key] = float(stack_tracker[key])
+ValueError: could not convert string to float: 'WAct)'
+2025-06-04,14:16:58, Creating converter from 7 to 5
+2025-06-04,14:16:58, Creating converter from 5 to 7
+2025-06-04,14:16:58, Creating converter from 7 to 5
+2025-06-04,14:16:58, Creating converter from 5 to 7
+2025-06-04,14:18:24, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 1133, in <module>
+    return_sth_to_help_unit_testing = run_new_hand(num_list=[],
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 998, in run_new_hand
+    stack_tracker_start_of_street, pot_size, fold_tracker = get_stack_sizes_and_pot_size_and_fold_tracker(
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_laptop_only/step_3_stack_sizes/my_stack.py", line 139, in get_stack_sizes_and_pot_size_and_fold_tracker
+    fold_tracker = detect_if_cards_in_hand(my_position)
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_laptop_only/step_3_stack_sizes/my_stack.py", line 61, in detect_if_cards_in_hand
+    pointer = my_position + 1
+TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'
+2025-06-04,14:25:55, Creating converter from 7 to 5
+2025-06-04,14:25:55, Creating converter from 5 to 7
+2025-06-04,14:25:55, Creating converter from 7 to 5
+2025-06-04,14:25:55, Creating converter from 5 to 7
+2025-06-04,14:26:01, 
+my_position = 6
+num_list = [9, 7, 6, 6, 4, 2]
+suit_list = ['D', 'C', 'S', 'C', 'C', 'S']
+big_blind = 0.2
+2025-06-04,14:26:04, flop1, flop2 = [[7, 'H'], [5, 'S'], [4, 'S']], [[11, 'H'], [10, 'H'], [2, 'C']]
+2025-06-04,14:26:04, flop1, flop2 = [[7, 'H'], [5, 'S'], [4, 'S']], [[11, 'H'], [10, 'H'], [2, 'C']]
+2025-06-04,14:26:04, flop1, flop2 = [[7, 'H'], [5, 'S'], [4, 'S']], [[11, 'H'], [10, 'H'], [2, 'C']]
+2025-06-04,14:26:15, # Real bet detected
+2025-06-04,14:26:15, # someone bet, my hand is not strong enough to continue
+2025-06-04,14:26:15, 
+pot_size = 3 
+total_pot_including_bets = 208.76 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = True 
+fold_tracker = {1: True, 2: False, 3: False, 4: False, 5: False, 6: False} 
+no_players_to_act_ahead_of_me = 4 
+no_players_in_pot = 5 
+my_SPR = 1.11078125 
+my_SPR_before_any_betting = 118.48333333333333 
+stack_tracker_start_of_street = {6: 355.45, 1: 0, 2: 6.44, 3: 174.0, 4: 2.66, 5: 10.08} 
+stack_tracker_my_turn = {6: 35.45, 1: 0, 2: 26.44, 3: 71.74, 4: 122.66, 5: 86.58} 
+SPR_of_table_not_including_me ={6: 0, 1: 0.0, 2: 0.020125, 3: 0.54375, 4: 0.0083125, 5: 0.0315} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False}
+ # action_on_flop = FOLD
+2025-06-04,14:26:15, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street
+2025-06-04,14:30:41, Creating converter from 7 to 5
+2025-06-04,14:30:41, Creating converter from 5 to 7
+2025-06-04,14:30:41, Creating converter from 7 to 5
+2025-06-04,14:30:41, Creating converter from 5 to 7
+2025-06-04,14:30:56, 
+my_position = 4
+num_list = [10, 9, 9, 7, 6, 2]
+suit_list = ['C', 'S', 'C', 'H', 'C', 'S']
+big_blind = 0.2
+2025-06-04,14:31:06, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 1131, in <module>
+    return_sth_to_help_unit_testing = run_new_hand(num_list=num_list,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 998, in run_new_hand
+    stack_tracker_start_of_street, pot_size, fold_tracker = get_stack_sizes_and_pot_size_and_fold_tracker(
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_laptop_only/step_3_stack_sizes/my_stack.py", line 194, in get_stack_sizes_and_pot_size_and_fold_tracker
+    stack_tracker[key] = float(stack_tracker[key])
+ValueError: could not convert string to float: 'Ch ee'
+2025-06-04,14:31:08, 
+my_position = 4
+num_list = [10, 9, 9, 7, 6, 2]
+suit_list = ['C', 'S', 'C', 'H', 'C', 'S']
+big_blind = 0.2
+2025-06-04,14:33:46, Creating converter from 7 to 5
+2025-06-04,14:33:46, Creating converter from 5 to 7
+2025-06-04,14:33:46, Creating converter from 7 to 5
+2025-06-04,14:33:46, Creating converter from 5 to 7
+2025-06-04,14:34:20, 
+my_position = 1
+num_list = [14, 13, 11, 10, 9, 3]
+suit_list = ['C', 'H', 'D', 'H', 'D', 'H']
+big_blind = 0.2
+2025-06-04,14:34:25, flop1, flop2 = [[6, 'H'], [4, 'D'], [3, 'S']], [[14, 'S'], [12, 'H'], [7, 'C']]
+2025-06-04,14:34:26, flop1, flop2 = [[6, 'H'], [4, 'D'], [3, 'S']], [[14, 'S'], [12, 'H'], [7, 'C']]
+2025-06-04,14:34:26, flop1, flop2 = [[6, 'H'], [4, 'D'], [3, 'S']], [[14, 'S'], [12, 'H'], [7, 'C']]
+2025-06-04,14:36:36, Creating converter from 7 to 5
+2025-06-04,14:36:36, Creating converter from 5 to 7
+2025-06-04,14:36:36, Creating converter from 7 to 5
+2025-06-04,14:36:36, Creating converter from 5 to 7
+2025-06-04,14:36:44, 
+my_position = 5
+num_list = [11, 9, 5, 5, 2, 2]
+suit_list = ['H', 'C', 'S', 'H', 'S', 'D']
+big_blind = 0.2
+2025-06-04,14:36:55, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 1131, in <module>
+    return_sth_to_help_unit_testing = run_new_hand(num_list=num_list,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 998, in run_new_hand
+    stack_tracker_start_of_street, pot_size, fold_tracker = get_stack_sizes_and_pot_size_and_fold_tracker(
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_laptop_only/step_3_stack_sizes/my_stack.py", line 194, in get_stack_sizes_and_pot_size_and_fold_tracker
+    stack_tracker[key] = float(stack_tracker[key])
+ValueError: could not convert string to float: 'Sse'
+2025-06-04,14:36:57, 
+my_position = 5
+num_list = [11, 9, 5, 5, 2, 2]
+suit_list = ['H', 'C', 'S', 'H', 'S', 'D']
+big_blind = 0.2
+2025-06-04,14:37:30, Creating converter from 7 to 5
+2025-06-04,14:37:30, Creating converter from 5 to 7
+2025-06-04,14:37:30, Creating converter from 7 to 5
+2025-06-04,14:37:30, Creating converter from 5 to 7
+2025-06-04,14:38:13, 
+my_position = 4
+num_list = [12, 11, 10, 7, 7, 5]
+suit_list = ['S', 'H', 'S', 'H', 'C', 'S']
+big_blind = 0.2
+2025-06-04,14:38:22, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 1131, in <module>
+    return_sth_to_help_unit_testing = run_new_hand(num_list=num_list,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 998, in run_new_hand
+    stack_tracker_start_of_street, pot_size, fold_tracker = get_stack_sizes_and_pot_size_and_fold_tracker(
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_laptop_only/step_3_stack_sizes/my_stack.py", line 194, in get_stack_sizes_and_pot_size_and_fold_tracker
+    stack_tracker[key] = float(stack_tracker[key])
+ValueError: could not convert string to float: 'oes ee'
+2025-06-04,14:38:50, ######## Misdetected a card pre_flop, folding hand #########
+2025-06-04,14:38:50, 
+my_position = error_detecting_button
+num_list = []
+suit_list = ['S', 'S', 'S', 'S', 'S', 'S']
+big_blind = 0.2
+2025-06-04,14:39:38, Creating converter from 7 to 5
+2025-06-04,14:39:38, Creating converter from 5 to 7
+2025-06-04,14:39:38, Creating converter from 7 to 5
+2025-06-04,14:39:38, Creating converter from 5 to 7
+2025-06-04,21:47:49, Creating converter from 7 to 5
+2025-06-04,21:47:49, Creating converter from 5 to 7
+2025-06-04,21:47:49, Creating converter from 7 to 5
+2025-06-04,21:47:49, Creating converter from 5 to 7
+2025-06-04,21:48:36, ######## Misdetected a card pre_flop, folding hand #########
+2025-06-04,21:48:36, 
+my_position = error_detecting_button
+num_list = []
+suit_list = ['S', 'S', 'S', 'S', 'S', 'S']
+big_blind = 0.1
+2025-06-04,21:49:00, Creating converter from 7 to 5
+2025-06-04,21:49:00, Creating converter from 5 to 7
+2025-06-04,21:49:00, Creating converter from 7 to 5
+2025-06-04,21:49:00, Creating converter from 5 to 7
+2025-06-04,21:49:13, 
+my_position = 2
+num_list = [10, 8, 7, 3, 2, 2]
+suit_list = ['C', 'H', 'S', 'D', 'S', 'C']
+big_blind = 0.1
+2025-06-04,21:49:22, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 1173, in <module>
+    return_sth_to_help_unit_testing = run_new_hand(first_street_stacks,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 1010, in run_new_hand
+    stack_tracker_start_of_street, pot_size, fold_tracker = get_stack_sizes_and_pot_size_and_fold_tracker(
+TypeError: get_stack_sizes_and_pot_size_and_fold_tracker() got an unexpected keyword argument 'first_street_stacks'
+2025-06-04,21:51:16, Creating converter from 7 to 5
+2025-06-04,21:51:16, Creating converter from 5 to 7
+2025-06-04,21:51:16, Creating converter from 7 to 5
+2025-06-04,21:51:16, Creating converter from 5 to 7
+2025-06-04,21:51:46, 
+my_position = 6
+num_list = [14, 8, 7, 6, 4, 4]
+suit_list = ['H', 'H', 'S', 'S', 'S', 'D']
+big_blind = 0.1
