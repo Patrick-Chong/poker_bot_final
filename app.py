@@ -664,7 +664,7 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
                                                                             extra_information, AMHOF, AMHOT, my_SPR, my_SPR_before_any_betting,
                                                                             no_players_to_act_ahead_of_me, guy_to_right_bet_size,
                                                                             has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor,
-                                                                            SPR_of_table_not_including_me, pos_of_bettor_on_flop)
+                                                                            SPR_of_table_not_including_me, pos_of_bettor_on_flop, my_position)
 
     # Add check raise check here
     check_raise_conditions = are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
@@ -1140,7 +1140,8 @@ while True:
                     # when filling in the stacks of each player later
                     current_stack = ''
                 first_street_stacks.append(current_stack)
-
+            # breakpoint()
+            # print(f'first_street_stacks looks like {first_street_stacks}')
             # big_ss.show()
             my_position, num_list, suit_list, my_pos_in_current_hand = generate_print_and_log_static_info()
         except Exception as err:

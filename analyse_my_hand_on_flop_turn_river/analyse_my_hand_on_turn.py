@@ -1422,7 +1422,7 @@ class AnalyseTurnDecision:
     def analyse_action_on_turn(self, hand_ratings_turn1_summary, hand_ratings_turn2_summary, extra_information,
                                AMHOF, AMHOT, my_SPR, my_SPR_before_any_betting, no_players_to_act_ahead_of_me,
                                guy_to_right_bet_size, has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor,
-                               SPR_of_table_not_including_me, pos_of_bettor_on_flop):
+                               SPR_of_table_not_including_me, pos_of_bettor_on_flop, my_position):
         """
         1) absolute nuts:
             - nut flush
@@ -1450,6 +1450,19 @@ class AnalyseTurnDecision:
         6) made hand potentially dominated:
             - Non-nut straight made on flop or turn
         """
+        # V IMP - general exploit;
+        # If straight is made on turn or nut house on turn and someone bets and I am IP to them.
+        # If nothing changes on the river where I have (shared) nuts on the turn, and they check to me -> BET
+        # Idea is that they may be playing the other board and it changed nuts; or even on turn flush completed and I called as I have nut straight
+        if (AMHOT.turned_nut_straight_turn1 and AMHOF.flopped_nut_straight_flop1) or (
+                AMHOT.turned_nut_straight_turn2 and AMHOF.flopped_nut_straight_flop2) or \
+                (AMHOT.turned_nut_house_turn1 and AMHOF.flopped_nut_house_on_flop1) or (
+                AMHOT.turned_nut_house_turn2 and AMHOF.flopped_nut_house_on_flop2):
+            if extra_information.get('opp_bet_on_flop') and pos_of_bettor_on_flop < my_position:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+
+
         # higest_SPR_of_other_players_in_pot use this and my_SPR_before_betting to make better decisions
         # As opp's SPR could be < 1, not just my SPR.
         higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())

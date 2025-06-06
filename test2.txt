@@ -1792,3 +1792,78 @@ my_position = 6
 num_list = [14, 8, 7, 6, 4, 4]
 suit_list = ['H', 'H', 'S', 'S', 'S', 'D']
 big_blind = 0.1
+2025-06-05,16:49:03, Creating converter from 7 to 5
+2025-06-05,16:49:03, Creating converter from 5 to 7
+2025-06-05,16:49:03, Creating converter from 7 to 5
+2025-06-05,16:49:03, Creating converter from 5 to 7
+2025-06-05,16:49:07, 
+my_position = 4
+num_list = [12, 9, 9, 7, 6, 4]
+suit_list = ['H', 'S', 'H', 'S', 'H', 'C']
+big_blind = 0.2
+2025-06-05,16:49:17, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 1162, in <module>
+    return_sth_to_help_unit_testing = run_new_hand(first_street_stacks,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app.py", line 999, in run_new_hand
+    stack_tracker_start_of_street, pot_size, fold_tracker = get_stack_sizes_and_pot_size_and_fold_tracker(
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_laptop_only/step_3_stack_sizes/my_stack.py", line 189, in get_stack_sizes_and_pot_size_and_fold_tracker
+    stack_tracker[current_pos] = float(stack_tracker[current_pos])
+KeyError: 4
+2025-06-05,16:51:50, Creating converter from 7 to 5
+2025-06-05,16:51:50, Creating converter from 5 to 7
+2025-06-05,16:51:50, Creating converter from 7 to 5
+2025-06-05,16:51:50, Creating converter from 5 to 7
+2025-06-05,16:51:56, 
+my_position = 2
+num_list = [14, 13, 12, 11, 7, 5]
+suit_list = ['D', 'D', 'C', 'H', 'H', 'S']
+big_blind = 0.2
+2025-06-05,16:56:40, Creating converter from 7 to 5
+2025-06-05,16:56:40, Creating converter from 5 to 7
+2025-06-05,16:56:40, Creating converter from 7 to 5
+2025-06-05,16:56:40, Creating converter from 5 to 7
+2025-06-05,16:57:47, Creating converter from 7 to 5
+2025-06-05,16:57:47, Creating converter from 5 to 7
+2025-06-05,16:57:47, Creating converter from 7 to 5
+2025-06-05,16:57:47, Creating converter from 5 to 7
+2025-06-05,16:57:53, ######## Misdetected a card pre_flop, folding hand #########
+2025-06-05,16:57:54, 
+my_position = 4
+num_list = []
+suit_list = ['S', 'S', 'S', 'S', 'S', 'S']
+big_blind = 0.2
+2025-06-05,16:58:39, Creating converter from 7 to 5
+2025-06-05,16:58:39, Creating converter from 5 to 7
+2025-06-05,16:58:39, Creating converter from 7 to 5
+2025-06-05,16:58:39, Creating converter from 5 to 7
+2025-06-05,17:01:26, Creating converter from 7 to 5
+2025-06-05,17:01:26, Creating converter from 5 to 7
+2025-06-05,17:01:26, Creating converter from 7 to 5
+2025-06-05,17:01:26, Creating converter from 5 to 7
+2025-06-05,17:01:32, ######## Misdetected a card pre_flop, folding hand #########
+2025-06-05,17:01:32, 
+my_position = 1
+num_list = []
+suit_list = ['S', 'S', 'S', 'S', 'S', 'S']
+big_blind = 0.2
+2025-06-05,17:04:13, Creating converter from 7 to 5
+2025-06-05,17:04:13, Creating converter from 5 to 7
+2025-06-05,17:04:13, Creating converter from 7 to 5
+2025-06-05,17:04:13, Creating converter from 5 to 7
+2025-06-05,17:04:23, ######## Misdetected a card pre_flop, folding hand #########
+2025-06-05,17:04:23, 
+my_position = 5
+num_list = []
+suit_list = ['S', 'S', 'S', 'S', 'S', 'S']
+big_blind = 0.2
+2025-06-05,17:12:46, Creating converter from 7 to 5
+2025-06-05,17:12:46, Creating converter from 5 to 7
+2025-06-05,17:12:46, Creating converter from 7 to 5
+2025-06-05,17:12:46, Creating converter from 5 to 7
+2025-06-05,17:12:50, ######## Misdetected a card pre_flop, folding hand #########
+2025-06-05,17:12:50, 
+my_position = 4
+num_list = []
+suit_list = ['S', 'S', 'S', 'S', 'S', 'S']
+big_blind = 0.2

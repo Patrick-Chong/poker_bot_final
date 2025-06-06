@@ -141,7 +141,7 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 	turn to act.
 	"""
 	fold_tracker = detect_if_cards_in_hand(my_position)
-	stack_tracker = dict()
+	stack_tracker = first_run_stacks if first_run_stacks else dict()
 	# Grab stacks from each position in the ss
 	image_all_stacks = Image.open(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png")
 	if not first_run_stacks:
@@ -186,8 +186,11 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 				if '.' in stack_tracker:
 					dot_position = stack_tracker[current_pos].index('.')
 					stack_tracker[current_pos] = stack_tracker[current_pos][:dot_position + 2]
-				stack_tracker[current_pos] = float(stack_tracker[current_pos])
-				stack_tracker[current_pos] = current_stack
+				try:
+					stack_tracker[current_pos] = float(stack_tracker[current_pos])
+					stack_tracker[current_pos] = current_stack
+				except:
+					breakpoint()
 			else:
 				# We should never be here, if we are it means a real stack of someone not
 				# folded has not been detected.
