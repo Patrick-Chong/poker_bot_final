@@ -141,7 +141,8 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 	turn to act.
 	"""
 	fold_tracker = detect_if_cards_in_hand(my_position)
-	stack_tracker = first_run_stacks if first_run_stacks else dict()
+	stack_tracker = dict()
+
 	# Grab stacks from each position in the ss
 	image_all_stacks = Image.open(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png")
 	if not first_run_stacks:
@@ -172,6 +173,15 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 			current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
 			first_run_stacks.append(current_stack)
 
+	# if isinstance(first_run_stacks, list):
+	# 	# first_run_stacks is a list of len 5 when we are first time on a street,
+	# 	# but below I enumerate from 1-6 so index out of range error will be hit
+	# 	# instead convert the list into a dictionary, and imitate how I fill the dict above
+	# 	temp = dict()
+	# 	for pos,stack in enumerate(first_run_stacks, 1):
+	# 		temp[pos] = stack
+	# 	first_run_stacks = temp
+
 	current_pos = my_position
 	for pos, current_stack in enumerate(first_run_stacks, 1):
 		# breakpoint()
@@ -180,15 +190,20 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 			stack_tracker[current_pos] = 0
 		else:
 			if current_stack:
-				current_stack = current_stack[:len(current_stack) - 1]
+				print(f'current_stack looks like {current_stack}')
+				current_stack = current_stack[:len(current_stack) - 1]  # it is a string here
+				stack_tracker[current_pos] = current_stack
 				# N.B. detected one 15.10. ; and broke converting it to float
 				# Keep only 2 numbers after first .
 				if '.' in stack_tracker:
-					dot_position = stack_tracker[current_pos].index('.')
-					stack_tracker[current_pos] = stack_tracker[current_pos][:dot_position + 2]
+					dot_position = current_stack.index('.')
+					if len(current_stack) >= dot_position + 2:
+						current_stack = current_stack[:dot_position + 2]
+					else:
+						# sometimes 42. is detected, so keep 42
+						current_stack = current_stack[:dot_position]
 				try:
-					stack_tracker[current_pos] = float(stack_tracker[current_pos])
-					stack_tracker[current_pos] = current_stack
+					stack_tracker[current_pos] = float(current_stack)
 				except:
 					breakpoint()
 			else:
