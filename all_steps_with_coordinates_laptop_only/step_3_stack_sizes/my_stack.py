@@ -99,7 +99,8 @@ def get_pot_size(image_all_stacks, big_blind):
 	# breakpoint()
 	cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/pot_size.png")
 	cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/pot_size.png"
-	new_im = Image.open(cropped_im_path)
+	im = Image.open(cropped_im_path)
+	new_im = im.resize((100, 45))
 	pot_size = pytesseract.image_to_string(new_im, config='--psm 6')
 
 	if '.' not in pot_size:
@@ -165,11 +166,11 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 
 		# TODO: 4.84 was 484, but after adjusting it detected '.'
 		stack_segments = [(285, 993, 390, 1026),
-						  (0, 690, 94, 720),
-						  (47, 285, 143, 309),
+						  (0, 690, 93, 721),
+						  (47, 283, 143, 309),
 						  (299, 40, 382, 69),
-						  (545, 276, 630, 309),
-						  (582, 690, 690, 721),
+						  (546, 283, 630, 309),
+						  (584, 690, 689, 721),
 						  ]
 		for pos, stack_position in enumerate(stack_segments, 1):
 			# if pos == 1:
@@ -177,9 +178,11 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 			cropped_im = image_all_stacks.crop(stack_position)
 
 			cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png")
-			cropped_im.show()
+			# cropped_im.show()
 			cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png"
-			new_im = Image.open(cropped_im_path)
+			im = Image.open(cropped_im_path)
+			new_im = im.resize((140, 45))
+			new_im.show()
 			current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
 			first_run_stacks.append(current_stack)
 

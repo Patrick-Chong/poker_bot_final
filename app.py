@@ -1078,7 +1078,8 @@ def run_new_hand(extra_information={},
 
                     cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png")
                     cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png"
-                    new_im = Image.open(cropped_im_path)
+                    im = Image.open(cropped_im_path)
+                    new_im = im.resize((140, 45))
                     current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
 
                     # breakpoint()
