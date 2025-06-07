@@ -131,6 +131,15 @@ def get_pot_size(image_all_stacks, big_blind):
 		return 3.2
 
 
+def adjust_pot_size(stack_tracker, pot_size):
+	"""Often the '.' is missed when detecting pot size, so compare it against stacks - it shoukd never be
+	more than any stack, and if it is, check if it is bigger than 10x a few of the stacks, if so
+	then divide it by 100."""
+	pot_bigger_than_stack_count = any([stack for stack in stack_tracker if pot_size > stack * 10])
+	if pot_bigger_than_stack_count:
+		return pot_size / 100
+
+
 def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_run_stacks=None):
 	"""
 	crop_rectangle tuple represents
@@ -168,19 +177,11 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 			cropped_im = image_all_stacks.crop(stack_position)
 
 			cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png")
+			cropped_im.show()
 			cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png"
 			new_im = Image.open(cropped_im_path)
 			current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
 			first_run_stacks.append(current_stack)
-
-	# if isinstance(first_run_stacks, list):
-	# 	# first_run_stacks is a list of len 5 when we are first time on a street,
-	# 	# but below I enumerate from 1-6 so index out of range error will be hit
-	# 	# instead convert the list into a dictionary, and imitate how I fill the dict above
-	# 	temp = dict()
-	# 	for pos,stack in enumerate(first_run_stacks, 1):
-	# 		temp[pos] = stack
-	# 	first_run_stacks = temp
 
 	current_pos = my_position
 	for pos, current_stack in enumerate(first_run_stacks, 1):
@@ -190,7 +191,7 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 			stack_tracker[current_pos] = 0
 		else:
 			if current_stack:
-				print(f'current_stack looks like {current_stack}')
+				# print(f'current_stack looks like {current_stack}')
 				current_stack = current_stack[:len(current_stack) - 1]  # it is a string here
 				stack_tracker[current_pos] = current_stack
 				# N.B. detected one 15.10. ; and broke converting it to float
@@ -220,8 +221,9 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 			current_pos = 1
 
 	pot_size = get_pot_size(image_all_stacks, big_blind)
+	pot_size = adjust_pot_size(stack_tracker, pot_size)
 	return stack_tracker, pot_size, fold_tracker
 
 
 # Stack_tracker and pot_size and fold_tracker
-# print(get_stack_sizes_and_pot_size_and_fold_tracker(3, 0.4))
+print(get_stack_sizes_and_pot_size_and_fold_tracker(3, 0.4))

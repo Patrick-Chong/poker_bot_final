@@ -1,0 +1,1 @@
+2025-06-07,16:10:36, ALERT: someones stack who has not folded could not be detected
