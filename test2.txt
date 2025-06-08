@@ -2482,3 +2482,34 @@ big_blind = 0.4
 2025-06-08,09:22:21, flop1, flop2 = [[13, 'S'], [12, 'D'], [4, 'S']], [[11, 'S'], [9, 'S'], [9, 'D']]
 2025-06-08,09:22:22, flop1, flop2 = [[13, 'S'], [12, 'D'], [4, 'S']], [[11, 'S'], [9, 'S'], [9, 'D']]
 2025-06-08,09:22:22, flop1, flop2 = [[13, 'S'], [12, 'D'], [4, 'S']], [[11, 'S'], [9, 'S'], [9, 'D']]
+2025-06-08,10:58:46, Creating converter from 7 to 5
+2025-06-08,10:58:46, Creating converter from 5 to 7
+2025-06-08,10:58:46, Creating converter from 7 to 5
+2025-06-08,10:58:46, Creating converter from 5 to 7
+2025-06-08,10:59:11, 
+my_position = 5
+num_list = [11, 6, 6, 5, 3, 2]
+suit_list = ['H', 'S', 'C', 'H', 'S', 'C']
+big_blind = 0.4
+2025-06-08,10:59:13, flop1, flop2 = [[14, 'S'], [13, 'S'], [9, 'C']], [[12, 'C'], [11, 'S'], [3, 'H']]
+2025-06-08,10:59:14, flop1, flop2 = [[14, 'S'], [13, 'S'], [9, 'C']], [[12, 'C'], [11, 'S'], [3, 'H']]
+2025-06-08,10:59:14, flop1, flop2 = [[14, 'S'], [13, 'S'], [9, 'C']], [[12, 'C'], [11, 'S'], [3, 'H']]
+2025-06-08,10:59:30, # Real bet detected
+2025-06-08,10:59:30, # someone bet, my hand is not strong enough to continue
+2025-06-08,10:59:30, 
+pot_size = 8.0 
+total_pot_including_bets = 48.0 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = True 
+fold_tracker = {6: False, 1: False, 2: False, 3: True, 4: True, 5: False} 
+no_players_to_act_ahead_of_me = 2 
+no_players_in_pot = 4 
+my_SPR = 2.596875 
+my_SPR_before_any_betting = 10.3875 
+stack_tracker_start_of_street = {5: 83.1, 6: 57.7, 1: 230.5, 2: 43.4, 3: 0, 4: 0} 
+stack_tracker_my_turn = {5: 83.1, 6: 57.7, 1: 222.5, 2: 11.4, 3: 0, 4: 0} 
+SPR_of_table_not_including_me ={5: 0, 6: 1.803125, 1: 7.203125, 2: 1.35625, 3: 0.0, 4: 0.0} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'pos_of_bettor_on_flop': 2}
+ # action_on_flop = FOLD
+2025-06-08,10:59:30, FOLDING, end_of_current_hand_we_folded_after_analyse_current_street

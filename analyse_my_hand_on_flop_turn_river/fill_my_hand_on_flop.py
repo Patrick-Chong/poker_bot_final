@@ -1608,6 +1608,10 @@ class FillHandOnFlop(FlopHelper):
         flopped_second_nut_flush_draw_flop1 = True if [self.second_nut_flush_draw_nums_flop1, self.second_nut_flush_draw_suit_flop1] in num_suit_list else False
         flopped_second_nut_flush_draw_flop2 = True if [self.second_nut_flush_draw_nums_flop2, self.second_nut_flush_draw_suit_flop2] in num_suit_list else False
 
+        # No harm in marking second nut flush draw if I have nut flush draw
+        flopped_second_nut_flush_draw_flop1 = True if flopped_nut_flush_draw_flop1 else flopped_second_nut_flush_draw_flop1
+        flopped_second_nut_flush_draw_flop2 = True if flopped_nut_flush_draw_flop2 else flopped_second_nut_flush_draw_flop2
+
         # check I have the flush draw!
         if not self.suit_list.count(self.nut_flush_draw_suit_on_flop1) >=2:
             flopped_nut_flush_draw_flop1 = False
