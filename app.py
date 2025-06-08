@@ -1063,11 +1063,11 @@ def run_new_hand(extra_information={},
                 # big_ss.show()
                 # breakpoint()
                 stack_segments = [(285, 993, 390, 1026),
-                                  (0, 690, 94, 720),
-                                  (47, 285, 143, 309),
+                                  (0, 690, 93, 721),
+                                  (47, 283, 143, 309),
                                   (299, 40, 382, 69),
-                                  (545, 276, 630, 309),
-                                  (582, 690, 690, 721),
+                                  (546, 283, 630, 309),
+                                  (584, 690, 689, 721),
                                   ]
                 image_all_stacks = Image.open(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png")
                 for pos, stack_position in enumerate(stack_segments, 1):

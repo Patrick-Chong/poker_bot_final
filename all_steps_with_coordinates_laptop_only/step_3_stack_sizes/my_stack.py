@@ -100,7 +100,7 @@ def get_pot_size(image_all_stacks, big_blind):
 	cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/pot_size.png")
 	cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/pot_size.png"
 	im = Image.open(cropped_im_path)
-	new_im = im.resize((100, 45))
+	new_im = im.resize((140, 45))
 	pot_size = pytesseract.image_to_string(new_im, config='--psm 6')
 
 	if '.' not in pot_size:
