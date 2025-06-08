@@ -85,6 +85,7 @@ def detect_if_cards_in_hand(my_position):
 	# But it created loads of issues with SPR and betting when
 	# I set my_SPR to 0 or even sometimes, so ALWAYS SET MY POSITION TO FALSE.
 	fold_tracker[my_position] = False
+
 	return fold_tracker
 
 
@@ -94,14 +95,22 @@ def get_pot_size(image_all_stacks, big_blind):
 	(LEFT, UPPER, RIGHT, LOWER).
 	"""
 	pot_size_segment = (304, 186,380, 211)
+	# image_all_stacks.show()
 	cropped_im = image_all_stacks.crop(pot_size_segment)
 	# cropped_im.show()
 	# breakpoint()
 	cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/pot_size.png")
 	cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/pot_size.png"
 	im = Image.open(cropped_im_path)
+	# im.show()
+	# breakpoint()
 	new_im = im.resize((140, 45))
+	# new_im.show()
+	# breakpoint()
+
 	pot_size = pytesseract.image_to_string(new_im, config='--psm 6')
+
+	pot_size = pot_size[:len(pot_size)-1]  # remove \n at the end
 
 	if '.' not in pot_size:
 		final_pot_size = [char for char in pot_size if char.isdigit()]
@@ -139,6 +148,8 @@ def adjust_pot_size(stack_tracker, pot_size):
 	pot_bigger_than_stack_count = any([stack for stack in stack_tracker if pot_size > stack * 10])
 	if pot_bigger_than_stack_count:
 		return pot_size / 100
+	else:
+		return pot_size
 
 
 def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_run_stacks=None):
@@ -153,11 +164,14 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 	fold_tracker = detect_if_cards_in_hand(my_position)
 	stack_tracker = dict()
 
+	# first_run_stacks = ['88.54', '27.66', '69.55', '68.99', '37.24', '27.50']
+
 	# Grab stacks from each position in the ss
-	image_all_stacks = Image.open(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png")
-	if not first_run_stacks:
+	if first_run_stacks:
+		image_all_stacks = Image.open(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png")
+	else:
 		first_run_stacks = []
-		big_ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png",
+		image_all_stacks = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png",
 						region=(600, 448, 810, 1030))
 		# big_ss.show()
 		# breakpoint()
@@ -167,7 +181,7 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 		# TODO: 4.84 was 484, but after adjusting it detected '.'
 		stack_segments = [(285, 993, 390, 1026),
 						  (0, 690, 93, 721),
-						  (47, 283, 143, 309),
+						  (47, 283, 143, 308),
 						  (299, 40, 382, 69),
 						  (546, 283, 630, 309),
 						  (584, 690, 689, 721),
@@ -182,30 +196,58 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 			cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png"
 			im = Image.open(cropped_im_path)
 			new_im = im.resize((140, 45))
-			new_im.show()
+			# new_im.show()
 			current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
 			first_run_stacks.append(current_stack)
-
+	# print(first_run_stacks)
 	current_pos = my_position
-	for pos, current_stack in enumerate(first_run_stacks, 1):
-		# breakpoint()
+	for current_stack in first_run_stacks:
 		# Usually current_stack looks like 10.01/n, and the /n is the last char and counts as one char.
-		if fold_tracker[current_pos]:
+		# fold_tracker_pos = current_pos + 1 if current_pos < 6 else 1
+		fold_tracker_pos = current_pos
+		if fold_tracker[fold_tracker_pos]:  # N.B. because of indexing, fold_tracker's pos is one behind
 			stack_tracker[current_pos] = 0
 		else:
 			if current_stack:
 				# print(f'current_stack looks like {current_stack}')
 				current_stack = current_stack[:len(current_stack) - 1]  # it is a string here
 				stack_tracker[current_pos] = current_stack
+
+				# Very often a weird char is detected in stack, but the numbers are all correct,
+				# so what I'll do is keep all the numbers and remove everything else, and
+				# if 4-digit number I'll place decimal in the middle.
+				# if 5-digit number, I'll place it after the third number: 543.21
+				temp_stack = ''
+				for potential_num in current_stack:
+					if potential_num.isdigit():
+						temp_stack+=potential_num
+					if potential_num == '.':
+						if '.' not in temp_stack:  # just add one, sometimes two detected
+							temp_stack += potential_num
+
+				if '.' not in stack_tracker:
+					if len(temp_stack) == 1:
+						# Initial worry with 1 or 2 char is that 87 is actually 0.87, however
+						# then it will usually detect 087, so no worries here :)
+						current_stack = temp_stack
+					if len(temp_stack) == 2:
+						current_stack = temp_stack
+					if len(temp_stack) == 3:
+						current_stack = temp_stack[:1] + '.' + temp_stack[1:]
+					if len(temp_stack) == 4:
+						current_stack = temp_stack[:2] + '.' + temp_stack[2:]
+					elif len(temp_stack) == 5:
+						current_stack = temp_stack[:3] + '.' + temp_stack[3:]
+
 				# N.B. detected one 15.10. ; and broke converting it to float
 				# Keep only 2 numbers after first .
-				if '.' in stack_tracker:
-					dot_position = current_stack.index('.')
-					if len(current_stack) >= dot_position + 2:
-						current_stack = current_stack[:dot_position + 2]
+				if '.' in temp_stack:
+					dot_position = temp_stack.index('.')
+					if len(temp_stack) >= dot_position + 2:
+						current_stack = temp_stack[:dot_position + 2]
 					else:
 						# sometimes 42. is detected, so keep 42
-						current_stack = current_stack[:dot_position]
+						current_stack = temp_stack[:dot_position]
 				try:
 					stack_tracker[current_pos] = float(current_stack)
 				except:
@@ -216,6 +258,7 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 				os.system("echo 'someones stack who has not folded could not be detected'")
 				os.system("say 'someones stack who has not folded could not be detected'")
 				logger.error(f'ALERT: someones stack who has not folded could not be detected')
+				breakpoint()
 				raise Exception
 
 		current_pos += 1  # moving current_pos clockwise starting from my position
@@ -229,4 +272,4 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 
 
 # Stack_tracker and pot_size and fold_tracker
-print(get_stack_sizes_and_pot_size_and_fold_tracker(3, 0.4))
+# print(get_stack_sizes_and_pot_size_and_fold_tracker(3, 0.4))

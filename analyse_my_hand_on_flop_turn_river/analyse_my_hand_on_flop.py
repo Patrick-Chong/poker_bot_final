@@ -356,7 +356,7 @@ class AnalyseFlopDecision:
                     return 'BET', False
 
         # LEFT OFF HERE
-        
+
         # bot_run41_scenario5 I have nut flush other flop paired two people showing interest and highest SPR <= 5 between me and opps
         if (AMHOF.flopped_nut_flush_flop1 and AMHOF.is_board_paired_on_flop2) or (AMHOF.flopped_nut_flush_flop2 and AMHOF.is_board_paired_on_flop1):
             if my_SPR_before_any_betting <= 5 or higest_SPR_of_other_players_in_pot <= 5:
