@@ -102,8 +102,6 @@ def get_pot_size(image_all_stacks, big_blind):
 	cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/pot_size.png")
 	cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/pot_size.png"
 	im = Image.open(cropped_im_path)
-	# im.show()
-	# breakpoint()
 	new_im = im.resize((140, 45))
 	# new_im.show()
 	# breakpoint()
@@ -152,7 +150,7 @@ def adjust_pot_size(stack_tracker, pot_size):
 		return pot_size
 
 
-def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_run_stacks=None):
+def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_run_stacks=None, first_time_on_street=False):
 	"""
 	crop_rectangle tuple represents
 	(LEFT, UPPER, RIGHT, LOWER).
@@ -251,6 +249,9 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 				try:
 					stack_tracker[current_pos] = float(current_stack)
 				except:
+					os.system("echo 'someones stack who has not folded could not be detected'")
+					os.system("say 'someones stack who has not folded could not be detected'")
+					logger.error(f'ALERT: someones stack who has not folded could not be detected')
 					breakpoint()
 			else:
 				# We should never be here, if we are it means a real stack of someone not
@@ -265,9 +266,11 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 		current_pos = current_pos % 7
 		if current_pos == 0:
 			current_pos = 1
-
-	pot_size = get_pot_size(image_all_stacks, big_blind)
-	pot_size = adjust_pot_size(stack_tracker, pot_size)
+	if not first_time_on_street:
+		pot_size = get_pot_size(image_all_stacks, big_blind)
+		pot_size = adjust_pot_size(stack_tracker, pot_size)
+	else:
+		pot_size = None
 	return stack_tracker, pot_size, fold_tracker
 
 

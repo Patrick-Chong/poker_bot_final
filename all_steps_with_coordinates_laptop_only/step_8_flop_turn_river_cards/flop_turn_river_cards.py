@@ -379,8 +379,8 @@ class TheRiver(TheTurn):
 			1092, 900, 28, 31))
 		river1_image_path = f"{sys.path[0]}/photo_dump/ss_of_river1.png"
 		river2_image_path = f"{sys.path[0]}/photo_dump/ss_of_river2.png"
-		river1_image.show()
-		river2_image.show()
+		# river1_image.show()
+		# river2_image.show()
 		# breakpoint()
 
 		# river card num and suit detection
