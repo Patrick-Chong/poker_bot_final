@@ -89,12 +89,48 @@ def detect_if_cards_in_hand(my_position):
 	return fold_tracker
 
 
+def get_total_pot_including_bets(image_all_stacks, pot_size):
+	"""
+		crop_rectangle tuple represents
+		(LEFT, UPPER, RIGHT, LOWER).
+		"""
+	total_pot_size_segment = (303, 236, 380, 268)
+	# image_all_stacks.show()
+	cropped_im = image_all_stacks.crop(total_pot_size_segment)
+	# cropped_im.show()
+	# breakpoint()
+	cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/total_pot_size.png")
+	cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/total_pot_size.png"
+	im = Image.open(cropped_im_path)
+	new_im = im.resize((100, 45))
+	# new_im.show()
+	# breakpoint()
+
+	total_pot_size = pytesseract.image_to_string(new_im, config='--psm 6')
+
+	total_pot_size = total_pot_size[:len(total_pot_size) - 1]  # remove \n at the end
+
+	if '.' not in total_pot_size:
+		final_pot_size = [char for char in total_pot_size if char.isdigit()]
+		final_pot_size = ''.join(final_pot_size)
+		if final_pot_size == '':
+			return 3
+		final_pot_size = float(final_pot_size)
+
+	final_pot_size = ''
+	for char in total_pot_size:
+		if char.isdigit() or char == '.':
+			final_pot_size += char
+
+	return float(final_pot_size) == pot_size
+
+
 def get_pot_size(image_all_stacks, big_blind):
 	"""
 	crop_rectangle tuple represents
 	(LEFT, UPPER, RIGHT, LOWER).
 	"""
-	pot_size_segment = (304, 186,380, 211)
+	pot_size_segment = (305, 186,380, 211)
 	# image_all_stacks.show()
 	cropped_im = image_all_stacks.crop(pot_size_segment)
 	# cropped_im.show()
@@ -249,18 +285,52 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 				try:
 					stack_tracker[current_pos] = float(current_stack)
 				except:
-					os.system("echo 'someones stack who has not folded could not be detected'")
-					os.system("say 'someones stack who has not folded could not be detected'")
-					logger.error(f'ALERT: someones stack who has not folded could not be detected')
+					os.system("echo 'someones stack could not be detected, trying again'")
+					os.system("say 'someones stack could not be detected, trying again'")
+					logger.error(f'ALERT: someones stack could not be detected, trying again')
+					index_of_issue = first_run_stacks.index(current_stack)
+					issue_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{index_of_issue}.png"
+					im = Image.open(issue_im_path)
+					im.show()
 					breakpoint()
-			else:
-				# We should never be here, if we are it means a real stack of someone not
-				# folded has not been detected.
-				os.system("echo 'someones stack who has not folded could not be detected'")
-				os.system("say 'someones stack who has not folded could not be detected'")
-				logger.error(f'ALERT: someones stack who has not folded could not be detected')
-				breakpoint()
-				raise Exception
+					# Trying to run exactly as per above one more time
+					image_all_stacks = pyautogui.screenshot(
+						f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png",
+						region=(600, 448, 810, 1030))
+					# big_ss.show()
+					# breakpoint()
+
+					# (LEFT, UPPER, RIGHT, LOWER).
+
+					# TODO: 4.84 was 484, but after adjusting it detected '.'
+					stack_segments = [(285, 993, 390, 1026),
+									  (0, 690, 93, 721),
+									  (47, 283, 143, 308),
+									  (299, 40, 382, 69),
+									  (546, 283, 630, 309),
+									  (584, 690, 689, 721),
+									  ]
+					for pos, stack_position in enumerate(stack_segments, 1):
+						# if pos == 1:
+						# start with my stack and go round clockwise
+						cropped_im = image_all_stacks.crop(stack_position)
+
+						cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png")
+						# cropped_im.show()
+						cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png"
+						im = Image.open(cropped_im_path)
+						new_im = im.resize((140, 45))
+						# new_im.show()
+						current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
+						first_run_stacks.append(current_stack)
+					try:
+						stack_tracker[current_pos] = float(current_stack)
+					except:
+						os.system("echo 'tried detecting a stack twice but could not detect'")
+						os.system("say 'tried detecting a stack twice but could not detect'")
+						logger.error(f'ALERT: tried detecting a stack twice but could not detect')
+						new_im.show()
+						breakpoint()
 
 		current_pos += 1  # moving current_pos clockwise starting from my position
 		current_pos = current_pos % 7
@@ -269,9 +339,11 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 	if not first_time_on_street:
 		pot_size = get_pot_size(image_all_stacks, big_blind)
 		pot_size = adjust_pot_size(stack_tracker, pot_size)
+		is_pot_size_same_as_total_pot_size = get_total_pot_including_bets(image_all_stacks, pot_size)
 	else:
+		is_pot_size_same_as_total_pot_size = True
 		pot_size = None
-	return stack_tracker, pot_size, fold_tracker
+	return stack_tracker, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size
 
 
 # Stack_tracker and pot_size and fold_tracker

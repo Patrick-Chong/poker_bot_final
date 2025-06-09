@@ -1067,7 +1067,7 @@ class AnalyseFlopDecision:
                                AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                my_SPR, my_SPR_before_any_betting, extra_information, has_it_been_three_bet,
                                SPR_of_table_not_including_me, my_position, bet_tracker, no_players_in_pot,
-                               pot_size, total_pot_including_bets, am_i_in_position_to_bettor):
+                               pot_size, am_i_in_position_to_bettor):
         """
         In this function, I analyse the strength of my hand and return the appropriate play.
 
@@ -1454,8 +1454,10 @@ class AnalyseFlopDecision:
             (AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.nothing_completed_flop1):
             if my_SPR_before_any_betting >= 9 and higest_SPR_of_other_players_in_pot >= 9:
                 if guy_to_right_bet_size and not has_it_been_three_bet:
-                    if (total_pot_including_bets >= pot_size * 3) or no_players_to_act_ahead_of_me >= 3:  # at least one called to the bet
-                        return 'CALL', False
+                    # TODO: change the below logic to not use total_pot_including_bets
+                    return 'CALL'
+                    # if (total_pot_including_bets >= pot_size * 3) or no_players_to_act_ahead_of_me >= 3:  # at least one called to the bet
+                    #     return 'CALL', False
         # bot_run63_scenario4 similar to above but someone bet, it is my turn to act and lots of players behind me who checked or are yet to act
         # IDENTICAL TO THE ABOVE bot_run35, but here I also have top two pair, and so I am lowering threshold of SPR to >= 4,
         # since I have more outs!
@@ -1463,8 +1465,10 @@ class AnalyseFlopDecision:
             (AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.flopped_top_two_pair_flop2 and AMHOF.nothing_completed_flop1):
             if my_SPR_before_any_betting >= 4 and higest_SPR_of_other_players_in_pot >= 4:
                 if guy_to_right_bet_size and not has_it_been_three_bet:
-                    if (total_pot_including_bets >= pot_size * 3) or no_players_to_act_ahead_of_me >= 3:  # at least one called to the bet
-                        return 'CALL', False
+                    # TODO: change the below logic to not use total_pot_including_bets
+                    return 'CALL', False
+                    # if (total_pot_including_bets >= pot_size * 3) or no_players_to_act_ahead_of_me >= 3:  # at least one called to the bet
+                    #     return 'CALL', False
 
         # bot_run41_scenario4 AK top two pair with nut flush draw, I am OOP, but highest SPR <= 5
         if my_SPR_before_any_betting <= 5 or higest_SPR_of_other_players_in_pot <= 5:
