@@ -42,6 +42,25 @@ class AnalyseFlopDecision:
         # I have nut house on at least one flop, SPR shallow, definitely just go with it.
         if my_SPR_before_any_betting <= 2.5 or highest_SPR_of_other_players_in_pot <= 2.5:
             return 'BET', False
+        if AMHOF.flopped_locked_nut_house_on_flop1 or AMHOF.flopped_locked_nut_house_on_flop2:
+            if not guy_to_right_bet_size:
+                return 'BET', False
+            flop1_conditions = (
+                    AMHOF.flopped_locked_nut_house_on_flop1 and (
+                    AMHOF.flopped_any_flush_draw_flop2 or
+                    AMHOF.flopped_backdoor_wrap_on_flop2 or
+                    AMHOF.flopped_top_two_pair_flop2 or
+                    any(hand_ratings_flop2_summary.values()) or
+                    flopped_something_weak_flop2))
+            flop2_conditions = (
+                    AMHOF.flopped_locked_nut_house_on_flop2 and (
+                    AMHOF.flopped_any_flush_draw_flop1 or
+                    AMHOF.flopped_backdoor_wrap_on_flop1 or
+                    AMHOF.flopped_top_two_pair_flop1 or
+                    any(hand_ratings_flop1_summary.values()) or
+                    flopped_something_weak_flop1))
+            if (flop1_conditions and AMHOF.flopped_locked_nut_house_on_flop2) or (flop2_conditions and AMHOF.flopped_locked_nut_house_on_flop1):
+                return 'BET', False
 
         # Nut house with something strong on the other flop.
         # bot_run2 scenario1_nut_house_with_nut_flush_draw_and_something_made_ob
@@ -55,9 +74,11 @@ class AnalyseFlopDecision:
         # Nut house + weaker draw on other flop
         if AMHOF.flopped_nut_house_on_flop1 and hand_ratings_flop2_summary.get('weak_draw') or \
                 AMHOF.flopped_nut_house_on_flop2 and hand_ratings_flop1_summary.get('weak_draw'):
+            if my_SPR_before_any_betting <= 2 or higest_SPR_of_other_players_in_pot <= 2:
+                return 'BET', False
             # Opp may not have nut house
             # Had this as BET initially, I prefer check calling or letting it check through
-            # Then betting on the turn if I still have nut house.
+            # Then betting on the turn if I still have nut house- if I do then get it in, otherwise consider folding
             return 'CALL', True
 
         # Nut house + nothing completed on other flop and I have nothing on other flop
@@ -104,8 +125,8 @@ class AnalyseFlopDecision:
                              my_SPR, my_SPR_before_any_betting, extra_information,
                              flopped_something_weak_flop1, flopped_something_weak_flop2,
                              has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor,
-                             highest_SPR_of_other_players_in_pot,
-                             bet_tracker, my_position, SPR_of_table_not_including_me):
+                             higest_SPR_of_other_players_in_pot, danger_zone_spr,
+                             bet_tracker, my_position):
 
         # Treat nut house separately
         if AMHOF.flopped_nut_house_on_flop1 or AMHOF.flopped_nut_house_on_flop2:
@@ -360,12 +381,15 @@ class AnalyseFlopDecision:
 
         # bot_run41_scenario5 I have nut flush, other flop paired two people showing interest and highest SPR <= 5 between me and opps
         if (AMHOF.flopped_nut_flush_flop1 and AMHOF.is_board_paired_on_flop2) or (AMHOF.flopped_nut_flush_flop2 and AMHOF.is_board_paired_on_flop1):
-            if sum(bet_tracker[opp] for opp in bet_tracker if opp != my_position) >= 2:
-                # Initially I had SPR <=5 but does it make a difference? I think not.
-                return 'BET', False
-            else:
-                if guy_to_right_bet_size and not has_it_been_three_bet and am_i_in_position_to_bettor:
-                    # if I am OOP it is far less attractive to continue, if only one person shows interest
+            if my_SPR_before_any_betting <= 5 or higest_SPR_of_other_players_in_pot <= 5:
+                if sum(bet_tracker[opp] for opp in bet_tracker if opp != my_position) >= 2:
+                    return 'BET', False
+                else:
+                    if guy_to_right_bet_size and not has_it_been_three_bet:
+                        return 'CALL', False
+                    # I think fold to a three-bet? But maybe not since only way we are here is if I bet and someone raised!
+                    # Call it off if SPR <= 5?
+                    # As long as it wasn't me that bet or 3-bet I would call a 3-bet? Because it means more than one person interested in pot.
                     return 'CALL', False
                 return 'CALL', False
 
@@ -475,7 +499,7 @@ class AnalyseFlopDecision:
         # but the balance is that I am not losing money when they do.
         # Solution is to only do this short-handed, and if I have something on the other board, otherwise
         # take it to show down is better
-        
+ 
         # Check/Folding
         if guy_to_right_bet_size:
             return 'FOLD', False
@@ -1192,8 +1216,8 @@ class AnalyseFlopDecision:
                                              my_SPR, my_SPR_before_any_betting, extra_information,
                                              flopped_something_weak_flop1, flopped_something_weak_flop2,
                                              has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor,
-                                             highest_SPR_of_other_players_in_pot,
-                                             bet_tracker, my_position, SPR_of_table_not_including_me)
+                                             higest_SPR_of_other_players_in_pot, danger_zone_spr,
+                                             bet_tracker, my_position)
         # Treat flush completing separately
         if AMHOF.is_flush_completed_on_flop1 or AMHOF.is_flush_completed_on_flop2:
             return self.flush_completed_on_flop(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
