@@ -475,6 +475,7 @@ class FillMyHandOnTurn:
         hand_ratings_turn1_draw['weaker_draw']['turned_straight_draw_two_pair_with_top_pair_open_straight_complete_checked_on_flop_turn1'] = self.turned_straight_draw_two_pair_with_top_pair_open_straight_complete_checked_on_flop_turn1
         # bot_run97_scenario2 trips tcp with any overcards - folded to fake bet because nothing was rated
         hand_ratings_turn1_draw['weaker_draw']['turned_trips_tcp_with_overcards_turn1'] = self.turned_trips_tcp_with_overcards_turn1
+        hand_ratings_turn1_draw['weaker_draw']['top_set_some_flush_draw_straight_completed_turn1'] = self.top_set_some_flush_draw_straight_completed_turn1
 
         # turn2
         hand_ratings_turn2_draw['weaker_draw']['turned_nut_wrap_draw_turn2'] = self.turned_nut_wrap_draw_turn2
@@ -487,6 +488,7 @@ class FillMyHandOnTurn:
         hand_ratings_turn2_draw['weaker_draw']['turned_inside_straight_draw_two_pair_second_nut_flush_draw_turn2'] = self.turned_inside_straight_draw_two_pair_second_nut_flush_draw_turn2
         hand_ratings_turn2_draw['weaker_draw']['turned_straight_draw_two_pair_with_top_pair_open_straight_complete_checked_on_flop_turn2'] = self.turned_straight_draw_two_pair_with_top_pair_open_straight_complete_checked_on_flop_turn2
         hand_ratings_turn2_draw['weaker_draw']['turned_trips_tcp_with_overcards_turn2'] = self.turned_trips_tcp_with_overcards_turn2
+        hand_ratings_turn2_draw['weaker_draw']['top_set_some_flush_draw_straight_completed_turn2'] = self.top_set_some_flush_draw_straight_completed_turn2
         # ABSOLUTE NUTS
         # turn1
         hand_ratings_turn1_made['absolute_nuts']['turned_quads_turn1'] = self.turned_quads_turn1

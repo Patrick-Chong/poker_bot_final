@@ -455,7 +455,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                                       hand_ratings_river1_summary, hand_ratings_river2_summary,
                                       has_it_been_three_bet, no_players_in_pot,
                                       my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me,
-                                      am_i_in_position_to_bettor):
+                                      am_i_in_position_to_bettor, pos_of_bettor_on_turn):
         """
         1) Non-shared nuts
             - nut flush
@@ -487,6 +487,16 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         # higest_SPR_of_other_players_in_pot use this and my_SPR_before_betting to make better decisions
         # As opp's SPR could be < 1, not just my SPR.
         higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
+
+        # V IMP - general exploit;
+        # If straight is made on turn or nut house on turn and someone bets and I am IP to them.
+        # If nothing changes on the river where I have (shared) nuts on the turn, and they check to me -> BET
+        # Idea is that they may be playing the other board and it changed nuts; or even on turn flush completed and I called as I have nut straight
+        if (AMHOT.turned_nut_straight_turn1 and AMHOR.did_i_river_straight_on_river1=='nut_straight') or (AMHOT.turned_nut_straight_turn2 and AMHOR.did_i_river_straight_on_river2=='nut_straight') or \
+                (AMHOT.turned_nut_house_turn1 and AMHOR.did_i_river_quads_or_house_on_river1 in ('nut_house', 'nut_house_with_overhouse_avail')) or (AMHOT.turned_nut_house_turn2 and AMHOR.did_i_river_quads_or_house_on_river2 in ('nut_house', 'nut_house_with_overhouse_avail')):
+                if extra_information.get('opp_bet_on_turn') and pos_of_bettor_on_turn < my_position:
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
 
         # TODO: bot_run41_scenario1 straight completed on turn, board paired on river and I hit some house
 
@@ -717,7 +727,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
 
         # bot_run47 scenario2 both boards non-obvious straight completed;
         # I was aggressor on turn with top set one turn with nut flush draw, and not much on other; but on river I river a set on other.
-        if extra_information.get('i_bet_on_turn') or extra_information.get('checked__on_turn'):
+        if extra_information.get('i_bet_on_turn') or extra_information.get('checked_on_turn'):
             if AMHOT.turned_top_set_nothing_completed_turn1 and self.not_obvious_straight_completed_on_river1:
                 if any(hand_ratings_river2[rated] for rated in hand_ratings_river2) or (AMHOR.nothing_completed_river2 and AMHOR.did_i_river_set_on_river2) or \
                         (AMHOR.not_obvious_straight_completed_on_river2 and AMHOR.did_i_river_set_on_river2):

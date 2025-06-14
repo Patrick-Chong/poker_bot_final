@@ -11,10 +11,6 @@ logging.basicConfig(filename='test2.txt',
                     level=logging.DEBUG)
 logger = logging.getLogger('amhof')
 
-from all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river import FlopTurnRiver
-
-ftr = FlopTurnRiver()
-
 
 def bot_detection(top_left_image_path, top_right_image_path):
     pixels_top_left = list(top_left_image_path.getdata())
@@ -42,10 +38,9 @@ def bot_detection(top_left_image_path, top_right_image_path):
         raise Exception('Bot detection has been hit in flop_turn_river.py')
 
 
-def click_fold_call_bet(action, my_SPR_before_any_betting,
+def click_fold_call_bet(action, my_SPR_before_any_betting, my_position, stack_tracker_my_turn,
                         check_raise_conditions_met=False, guy_to_right_bet_size=0,
-                        expected_street=None, SPR_of_table_not_including_me={},
-                        player_plaques={}):
+                        expected_street=None, SPR_of_table_not_including_me={}):
     """
     'action' argument will be one of three input strings: 'CALL', "FOLD", 'BET'.
     Note that Call/check and bet/raise are the same button, so just use the same name.
@@ -58,13 +53,6 @@ def click_fold_call_bet(action, my_SPR_before_any_betting,
     to False, because it means I will be raising their bet anyway.
     And whether someone bets behind me or in front of me, the computer treats it the same.
     """
-    # if action == 'BET':
-    #     os.system("echo 'BETTING please look!'")
-    #     os.system("say 'BETTING please look'")
-    # if guy_to_right_bet_size and action == 'CALL':
-    #     os.system("echo 'Calling a BET please look!'")
-    #     os.system("say 'Calling a BET please look'")
-
 
     # higest_SPR_of_other_players_in_pot use this and my_SPR_before_betting to make better decisions
     # As opp's SPR could be < 1, not just my SPR.
@@ -115,12 +103,12 @@ def click_fold_call_bet(action, my_SPR_before_any_betting,
         pyautogui.moveTo(610, 800)
         time.sleep(1.2)
         pyautogui.write('9')
-        if any(player_plaques[plaque]=='pink' for plaque in player_plaques):
+        if not any(stack_tracker_my_turn[opp] for opp in stack_tracker_my_turn):
+            # Someone's stack is 0, i.e. they are all in
             pyautogui.moveTo(480, 800)
             pyautogui.write('9')
             time.sleep(1.2)
             pyautogui.write('9')
-
 
     else:
         print(f'# The action is {action}; BET, CALL or FOLD was not detected for some reason')

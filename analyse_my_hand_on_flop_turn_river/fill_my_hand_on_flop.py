@@ -1608,6 +1608,10 @@ class FillHandOnFlop(FlopHelper):
         flopped_second_nut_flush_draw_flop1 = True if [self.second_nut_flush_draw_nums_flop1, self.second_nut_flush_draw_suit_flop1] in num_suit_list else False
         flopped_second_nut_flush_draw_flop2 = True if [self.second_nut_flush_draw_nums_flop2, self.second_nut_flush_draw_suit_flop2] in num_suit_list else False
 
+        # No harm in marking second nut flush draw if I have nut flush draw
+        flopped_second_nut_flush_draw_flop1 = True if flopped_nut_flush_draw_flop1 else flopped_second_nut_flush_draw_flop1
+        flopped_second_nut_flush_draw_flop2 = True if flopped_nut_flush_draw_flop2 else flopped_second_nut_flush_draw_flop2
+
         # check I have the flush draw!
         if not self.suit_list.count(self.nut_flush_draw_suit_on_flop1) >=2:
             flopped_nut_flush_draw_flop1 = False
@@ -2877,7 +2881,7 @@ class FillHandOnFlop(FlopHelper):
         backdoor_any_flush_flop1 = False
         backdoor_any_flush_flop2 = False
         my_hand = list(map(list, zip(self.num_list, self.suit_list)))
-        suit_count_higher_than_two_in_my_hand = [suit for suit in self.suit_list if self.suit_list.count(suit) >= 2]
+        suit_count_higher_than_two_in_my_hand = set([suit for suit in self.suit_list if self.suit_list.count(suit) >= 2])
         potential_nut_flush_draw_num_suit = []
         if suit_count_higher_than_two_in_my_hand:
             potential_nut_flush_draw_num_suit = [[self.num_list[self.suit_list.index(suit)], suit] for suit in suit_count_higher_than_two_in_my_hand]
