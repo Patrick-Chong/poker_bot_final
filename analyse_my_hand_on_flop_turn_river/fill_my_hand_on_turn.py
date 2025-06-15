@@ -1997,7 +1997,7 @@ class FillMyHandOnTurn:
 
 
     def any_two_pair_on_turn(self):
-        """Returns if I have two pair on either Turns.
+        """Returns if I have two pair on the turn.
         Also return if I have two pair with A or K as the highest card."""
         num_list_set = set(self.num_list)
         turn1_nums_set = set([card[0] for card in self.turn1])

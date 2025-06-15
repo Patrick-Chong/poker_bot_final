@@ -595,10 +595,6 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
                                                            'flop', check_raise_hand_condition, SPR_of_table_not_including_me,
                                                             big_blind, no_players_in_pot)
 
-    # if not guy_to_right_bet_size:
-    #     action_on_flop = 'CALL'
-    # else:
-    #     action_on_flop = 'FOLD'
     click_fold_call_bet(action_on_flop, my_SPR_before_any_betting, my_position, stack_tracker_my_turn_on_flop, check_raise_conditions_met=check_raise_conditions,
                         guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
                         SPR_of_table_not_including_me=SPR_of_table_not_including_me)
