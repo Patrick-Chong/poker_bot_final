@@ -630,11 +630,13 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
                 f'\nmy_SPR = {my_SPR} '
                 f'\nmy_SPR_before_any_betting = {my_SPR_before_any_betting} '
                 f'\nstack_tracker_start_of_street = {stack_tracker_start_of_street} '
-                f'\nstack_tracker_my_turn_on_flop = {stack_tracker_my_turn_on_flop} '
+                # f'\nstack_tracker_my_turn_on_flop = {stack_tracker_my_turn_on_flop} '
                 f'\nSPR_of_table_not_including_me ={SPR_of_table_not_including_me} '
                 f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
                 f'\nextra_information = {extra_information}'
                 f'\n # action_on_flop = {action_on_flop}')
+    for pos in stack_tracker_my_turn_on_flop:
+        print(f'position {pos} has stack size {stack_tracker_my_turn_on_flop[pos]}')
 
     return action_on_flop, extra_information, stack_tracker_my_turn_on_flop
 
@@ -729,11 +731,13 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
           f'\nmy_SPR = {my_SPR} '
           f'\nmy_SPR_before_any_betting = {my_SPR_before_any_betting} '
           f'\nstack_tracker_start_of_street = {stack_tracker_start_of_street} '
-          f'\nstack_tracker_my_turn_on_turn = {stack_tracker_my_turn_on_turn} '
+          # f'\nstack_tracker_my_turn_on_turn = {stack_tracker_my_turn_on_turn} '
           f'\nSPR_of_table_not_including_me ={SPR_of_table_not_including_me} '
           f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
-          f'\nextra_information = {extra_information}'
-          f'\n # action_on_flop = {action_on_turn}')
+          f'\nextra_information = {extra_information} '
+          f'\n # action_on_flop = {action_on_turn}' )
+    for pos in stack_tracker_my_turn_on_turn:
+        print(f'position {pos} has stack size {stack_tracker_my_turn_on_turn[pos]}')
     return action_on_turn, extra_information, stack_tracker_my_turn_on_turn
 
 
@@ -823,11 +827,13 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
           f'\nmy_SPR = {my_SPR} '
           f'\nmy_SPR_before_any_betting = {my_SPR_before_any_betting} '
           f'\nstack_tracker_start_of_street = {stack_tracker_start_of_street} '
-          f'\nstack_tracker_my_turn_on_river = {stack_tracker_my_turn_on_river} '
+          # f'\nstack_tracker_my_turn_on_river = {stack_tracker_my_turn_on_river} '
           f'\nSPR_of_table_not_including_me ={SPR_of_table_not_including_me} '
           f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
           f'\nextra_information = {extra_information}'
           f'\n # action_on_flop = {action_on_river}')
+    for pos in stack_tracker_my_turn_on_river:
+        print(f'position {pos} has stack size {stack_tracker_my_turn_on_river[pos]}')
     return action_on_river, extra_information, stack_tracker_my_turn_on_river
 
 
@@ -1111,8 +1117,10 @@ def run_new_hand(extra_information={},
                 my_position, big_blind, first_run_stacks=first_street_stacks, first_time_on_street=True)
             print(f'\nFIRST TIME ON STREET DETAILS:'
                   f'\nfold_tracker looks like: {fold_tracker},'
-                  f'\nstack_tracker_start_of_street looks like: {stack_tracker_start_of_street},'
+                  # f'\nstack_tracker_start_of_street looks like: {stack_tracker_start_of_street},'
                   f'\npot_size looks like: {pot_size}')
+            for pos in stack_tracker_start_of_street:
+                print(f'position {pos} has stack size {stack_tracker_start_of_street[pos]}')
             logger.info(f'\nFIRST TIME ON STREET DETAILS:'
                         f'\nfold_tracker looks like: {fold_tracker},'
                         f'\nstack_tracker_start_of_street looks like: {stack_tracker_start_of_street},'

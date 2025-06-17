@@ -537,7 +537,8 @@ class AnalyseFlopDecision:
                 else:
                     # bluff catching with something strong on other board
                     # typically opp will check on turn if they have nothing
-                    if my_SPR_before_any_betting >= 5 and highest_SPR_of_other_players_in_pot >= 5:
+                    # TODO: consider removing below, I prefer to be on the safer side, but see how it plays out, especially with check on the flop
+                    if my_SPR_before_any_betting >= 5 and highest_SPR_of_other_players_in_pot >= 5 and extra_information.get('checked_on_flop'):
                         if hand_ratings_flop1_summary.get('monster_draw') or hand_ratings_flop2_summary.get('monster_draw') or \
                             hand_ratings_flop1_summary.get('made_hand_unlikely_to_change') or hand_ratings_flop2_summary.get('made_hand_unlikely_to_change'):
                             return 'CALL', False
@@ -545,10 +546,8 @@ class AnalyseFlopDecision:
         # bot_run60_scenario9 top set one flop, some set on flush completed board.
         # im in position and checked to me -> BET. And get it in?
         # I can never be in too bad a position equity wise
-        if (
-                AMHOF.flopped_what_set_flop1 == 'top' and AMHOF.is_flush_completed_on_flop2 and AMHOF.flopped_what_set_flop2) or \
-                (
-                        AMHOF.flopped_what_set_flop2 == 'top' and AMHOF.is_flush_completed_on_flop1 and AMHOF.flopped_what_set_flop1):
+        if (AMHOF.flopped_what_set_flop1 == 'top' and AMHOF.is_flush_completed_on_flop2 and AMHOF.flopped_what_set_flop2) or \
+                ( AMHOF.flopped_what_set_flop2 == 'top' and AMHOF.is_flush_completed_on_flop1 and AMHOF.flopped_what_set_flop1):
             return 'BET', False
 
         # See bot_run8 scenario4, I have top set on the made flush board and the flush - though having the flush doesn't matter a huge deal
@@ -557,10 +556,13 @@ class AnalyseFlopDecision:
         # TODO: add nut flush draw nut wrap to the combi below?
         if (AMHOF.flopped_any_set_nut_flush_draw_flop1 and AMHOF.flopped_any_set_on_made_flush_flop2) or \
                 (AMHOF.flopped_any_set_nut_flush_draw_flop2 and AMHOF.flopped_any_set_on_made_flush_flop1):
-            if not guy_to_right_bet_size:
-                return 'BET', False
-            else:
-                return 'CALL', False
+            if (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot >= 3) or (
+                    no_players_in_pot == 2 and no_players_to_act_ahead_of_me == 0):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    if highest_SPR_of_other_players_in_pot >= 3 and my_SPR_before_any_betting >= 3:
+                        return 'CALL', False
 
         # SEMI-BLUFF, monster draw one board and other board flush completed, checked to me in IP -> BET
         if (hand_ratings_flop1_summary.get('monster_draw') and AMHOF.is_flush_completed_on_flop2) or \
