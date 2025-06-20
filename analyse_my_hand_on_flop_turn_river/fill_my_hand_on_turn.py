@@ -162,6 +162,10 @@ class FillMyHandOnTurn:
         self.turned_two_pair_with_top_pair_turn1 = self.top_two_pair_generator[2]
         self.turned_two_pair_with_top_pair_turn2 = self.top_two_pair_generator[3]
 
+        self.turned_top_two_pair_above_ten = self.turned_top_two_pair_above_ten_turn()
+        self.turned_top_two_pair_above_ten_turn1 = self.turned_top_two_pair_above_ten[0]
+        self.turned_top_two_pair_above_ten_turn2 = self.turned_top_two_pair_above_ten[1]
+
         # top two pair or two pair with top pair on straight completed board
         # important to differentiate to the above, because in the above I've assumed
         # nothing is completed on the board!
@@ -517,18 +521,18 @@ class FillMyHandOnTurn:
         # STRONG BACKUP HAND
         # turn1
         hand_ratings_turn1_made['strong_backup_hand']['turned_some_set_nothing_completed_turn1'] = self.turned_some_set_nothing_completed_turn1
-        hand_ratings_turn1_made['strong_backup_hand']['turned_top_two_pair_turn1'] = self.turned_top_two_pair_turn1
+        hand_ratings_turn1_made['strong_backup_hand']['turned_top_two_pair_above_ten_turn1'] = self.turned_top_two_pair_above_ten_turn1
         hand_ratings_turn1_made['strong_backup_hand']['turned_two_pair_with_top_pair_and_flush_draw_turn1'] = self.turned_two_pair_with_top_pair_and_flush_draw_turn1
         hand_ratings_turn1_made['strong_backup_hand']['turned_two_pair_with_top_pair_and_straight_draw_turn1'] = self.turned_two_pair_with_top_pair_and_straight_draw_turn1
         # turn2
         hand_ratings_turn2_made['strong_backup_hand']['turned_some_set_nothing_completed_turn2'] = self.turned_some_set_nothing_completed_turn2
-        hand_ratings_turn2_made['strong_backup_hand']['turned_top_two_pair_turn2'] = self.turned_top_two_pair_turn2
+        hand_ratings_turn2_made['strong_backup_hand']['turned_top_two_pair_one_toned_turn2'] = self.turned_top_two_pair_turn2
         hand_ratings_turn2_made['strong_backup_hand']['turned_two_pair_with_top_pair_and_flush_draw_turn2'] = self.turned_two_pair_with_top_pair_and_flush_draw_turn2
         hand_ratings_turn2_made['strong_backup_hand']['turned_two_pair_with_top_pair_and_straight_draw_turn2'] = self.turned_two_pair_with_top_pair_and_straight_draw_turn2
         # MADE HAND POTENTIALLY DOMINATE
         # turn1
         hand_ratings_turn1_made['made_hand_but_pot_dominated']['turned_nut_house_with_overhouse_avail_turn1'] = self.turned_nut_house_with_overhouse_avail_turn1
-        hand_ratings_turn1_made['made_hand_but_pot_dominated']['turned_underhouse_turn1'] = self.turned_underhouse_turn1
+        hand_ratings_turn1_made['made_hand_but_pot_dominated']['turned_top_two_pair_above_ten_turn2'] = self.turned_top_two_pair_above_ten_turn2
         hand_ratings_turn1_made['made_hand_but_pot_dominated']['turned_second_nut_house_turn1'] = self.turned_second_nut_house_turn1
         hand_ratings_turn1_made['made_hand_but_pot_dominated']['turned_weak_house_turn1'] = self.turned_weak_house_turn1
         hand_ratings_turn1_made['made_hand_but_pot_dominated']['turned_second_nut_straight_turn1'] = self.turned_second_nut_straight_turn1
@@ -1958,6 +1962,12 @@ class FillMyHandOnTurn:
         # turn1_top_pair_with_another_pair_in_my_hand = False if turn1_top_two_pair_in_my_hand else turn1_top_pair_with_another_pair_in_my_hand
         # turn2_top_pair_with_another_pair_in_my_hand = False if turn2_top_two_pair_in_my_hand else turn2_top_pair_with_another_pair_in_my_hand
         return turn1_top_two_pair_in_my_hand, turn2_top_two_pair_in_my_hand, turn1_top_pair_with_another_pair_in_my_hand, turn2_top_pair_with_another_pair_in_my_hand
+
+    def turned_top_two_pair_above_ten_turn(self):
+        nums_above_ten = [14, 13, 12, 11, 10]
+        turned_top_two_pair_above_ten_turn1 = True if self.turned_top_two_pair_turn1 and self.turn1_nums[0] in nums_above_ten and self.turn1_nums[1] in nums_above_ten else False
+        turned_top_two_pair_above_ten_turn2 = True if self.turned_top_two_pair_turn2 and self.turn2_nums[0] in nums_above_ten and self.turn2_nums[1] in nums_above_ten else False
+        return turned_top_two_pair_above_ten_turn1, turned_top_two_pair_above_ten_turn2
 
     def top_two_pair_straight_compl(self):
         """This is to differentiate from the above function, where I assumed/nullify top two pair or
