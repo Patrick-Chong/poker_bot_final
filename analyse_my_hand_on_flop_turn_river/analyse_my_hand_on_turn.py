@@ -1809,30 +1809,21 @@ class AnalyseTurnDecision:
                         # Could change this later with one card to come, restrict this to certain SPR's
                         return 'CALL', False
 
-        # LEFT OFF HERE - to do the next two batches below, everything else under it is done
-            
+
             # bot_run47_scenario6 I was aggressor on flop, some straight on nut flush draw flop, nothing changed on turn
             # on other flop straight completed on turn I have top set.
-            # TODO: check scenario the description doesn't match the code
-            # if (AMHOF.flopped_some_straight_flop1 and AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_what_set_flop2 == 'top' and not AMHOT.did_flush_completed_on_turn2) or \
-            #         (AMHOF.flopped_some_straight_flop2 and AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.flopped_what_set_flop1 == 'top' and not AMHOT.did_flush_completed_on_turn1):
-            #     if extra_information.get('i_bet_on_flop') or extra_information.get('checked_on_flop'):
-            #         if higest_SPR_of_other_players_in_pot <= 1.2 or my_SPR_before_any_betting <= 1.2:
-            #             return 'BET', False
-
-            # Follow on from case above, I cover scenario where SPR is higher, I would want to continue if I have top set any flush draw
-            # on the other board where I don't have the straight! Otherwise, I am happy to check and take a free card, or call a BET
-            # if I have the top set and some flush draw
-            if (AMHOF.flopped_some_straight_flop1 and AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_what_set_flop2 == 'top' and AMHOT.turned_some_flush_draw_on_turn2) or \
-                    (AMHOF.flopped_some_straight_flop2 and AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.flopped_what_set_flop1 == 'top' and not AMHOT.turned_some_flush_draw_on_turn1):
-                # N.B. on other board straight is completed, because if not we would be in function where I have top set nothing completed!
+            if (AMHOF.flopped_some_straight_flop1 and AMHOF.flopped_nut_flush_draw_flop1 and AMHOT.turned_some_straight_turn1 and AMHOF.flopped_what_set_flop2 == 'top' and not AMHOT.did_straight_complete_on_turn2) or \
+                    (AMHOF.flopped_some_straight_flop2 and AMHOF.flopped_nut_flush_draw_flop2 and AMHOT.turned_some_straight_turn2 and AMHOF.flopped_what_set_flop1 == 'top' and not AMHOT.did_flush_completed_on_turn1):
                 if extra_information.get('i_bet_on_flop') or extra_information.get('checked_on_flop'):
+                    if higest_SPR_of_other_players_in_pot <= 1.2 or my_SPR_before_any_betting <= 1.2:
+                        return 'BET', False
+                # Unless it is short handed, prefer taking free card
+                if (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot >= 3) or (
+                        no_players_in_pot == 2 and no_players_to_act_ahead_of_me == 0):
                     if not guy_to_right_bet_size:
-                        if no_players_to_act_ahead_of_me == 0:
-                            return 'BET', False
-                    else:
-                        # fold to 3-bet? I don't think so I have a lot of equity.
-                        return 'CALL', False
+                        return 'BET', False
+                # TODO: add consideration if guy bets? Fold, unless specific scenario? - my hand is not bad actually; my straight is likely good
+                # I think I should continue if it is heads up, and SPR was decent.
 
         # bot_run97 scenario1 I was aggressor on flop, I have nut wrap both flops
         # nothing completed on turn I still have nut wrap both turns, but also turned a set
