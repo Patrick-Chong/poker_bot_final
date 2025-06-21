@@ -311,7 +311,9 @@ def are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
         # see bot_run42_flop_scenario_10
         return False
 
-    if street_we_are_on == 'flop' and (my_SPR_before_any_betting >= 12 and higest_SPR_of_other_players_in_pot >= 12):
+    if street_we_are_on == 'flop' and (my_SPR_before_any_betting >= 7 and higest_SPR_of_other_players_in_pot >= 7):
+        # See test_recent_plays rr1_flop scenario1
+        # If you bet with SPR of 6 and there is just one caller, SPR on turn will be around 1.67777; enough for a BET for any decent hand.
         logger.info('##### CHECK RAISE CONDITIONS ARE MET ON FLOP######')
         return True
 

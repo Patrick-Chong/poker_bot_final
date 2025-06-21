@@ -3147,9 +3147,10 @@ class FillHandOnFlop(FlopHelper):
                     flop2_inside_straight_draw = True
 
         # Nullification board paired or flush complete
-        if self.is_board_paired_on_flop1 or self.is_flush_completed_on_flop1 or self.is_straight_completed_on_flop1:
+        # TODO: I took out straight completed, see rr1_flop scenario3
+        if self.is_board_paired_on_flop1 or self.is_flush_completed_on_flop1:
             flop1_inside_straight_draw = False
-        if self.is_board_paired_on_flop2 or self.is_flush_completed_on_flop2 or self.is_straight_completed_on_flop2:
+        if self.is_board_paired_on_flop2 or self.is_flush_completed_on_flop2:
             flop2_inside_straight_draw = False
 
         if 1 in self.num_list:
