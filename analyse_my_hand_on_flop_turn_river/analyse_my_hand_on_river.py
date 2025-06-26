@@ -181,7 +181,8 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
     def board_paired_on_river_play(self, AMHOF, AMHOR, AMHOT, hand_ratings_river1_summary, hand_ratings_river2_summary,
                                    guy_to_right_bet_size, extra_information, has_it_been_three_bet, no_players_to_act_ahead_of_me,
                                    highest_SPR_of_other_players_in_pot, my_SPR_before_any_betting, no_players_in_pot,
-                                   am_i_in_position_to_bettor, higest_SPR_of_other_players_in_pot):
+                                   am_i_in_position_to_bettor, lowest_SPR_of_other_players_in_pot, higest_SPR_of_other_players_in_pot, SPR_of_table_not_including_me,
+                                   lowest_spr_of_bettors_and_callers=None, highest_spr_of_bettors_and_callers=None):
 
         # Any decent house that I have on either rivers, if SPR <= 1, then get it in
         # bot_run70 scenario1 if I was aggressor on turn (had nut house with overhouse avail) and have nut house with overhouse avail still on river
@@ -203,7 +204,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
             # TODO: reconsider, risky, I prefer playing equity, so make it strict; I am last to act and no one bet on flop
             # OR heads up, and opp bet on flop and checked on turn and SPR permits, otherwise I have showdown.
             # I am IP
-            if no_players_to_act_ahead_of_me == 0 and extra_information('checked_on_flop'):
+            if no_players_to_act_ahead_of_me == 0 and extra_information.get('checked_on_flop'):
                 if not guy_to_right_bet_size:
                     return 'BET', False
                 else:
@@ -252,10 +253,10 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         # so I want to have backup on the other river to be able to call down
         # TODO: note that the house is not nutted so be careful, only BET in position otherwise take showdown; consider only betting short-handed
         if (not AMHOT.did_board_pair_on_turn1 and AMHOR.did_i_river_quads_or_house_on_river1 and
-            (AMHOR.did_i_river_set_on_river2 and (AMHOR.not_obvious_straight_completed_on_river2 or AMHOR.nothing_completed_river2) or
+            (AMHOR.did_i_river_set_on_river2 and (self.not_obvious_straight_completed_on_river2 or AMHOR.nothing_completed_river2) or
             AMHOR.did_i_river_straight_on_river2 or AMHOR.did_i_river_top_two_pair_nothing_complete_river2)) or \
             (not AMHOT.did_board_pair_on_turn2 and AMHOR.did_i_river_quads_or_house_on_river2 and
-             (AMHOR.did_i_river_set_on_river1 and (AMHOR.not_obvious_straight_completed_on_river1 or AMHOR.nothing_completed_river1) or
+             (AMHOR.did_i_river_set_on_river1 and (self.not_obvious_straight_completed_on_river1 or AMHOR.nothing_completed_river1) or
               AMHOR.did_i_river_straight_on_river1 or AMHOR.did_i_river_top_two_pair_nothing_complete_river1)):
             if highest_SPR_of_other_players_in_pot <= 1 or my_SPR_before_any_betting <= 1:
                 return 'BET', False
@@ -401,6 +402,26 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     if not guy_to_right_bet_size:
                         return 'BET', False
 
+        # dr1_scenario2 straight completed on both turns, I have set on one turn and nothing on other
+        # on the river I still have set on one turn same straight completed,
+        # other turn I hit trips (non-top card paired)
+        # It was three-ways I am in middle position from turn, and same on river
+        # SPR last guy is 0.5 and first guy is huge
+        # I SHOULD BET for value/semi-bluff
+        if no_players_in_pot <= 3:
+            if all([1 <= spr or spr >= 3 for spr in SPR_of_table_not_including_me]):
+                # IMPORTANTLY same straights should be on river
+                if AMHOT.turned_some_set_with_something_completed_turn1 and AMHOT.did_straight_complete_on_turn1 and \
+                    AMHOT.two_card_combi_completing_straight_on_turn1[0] == AMHOR.two_card_combi_completing_straight_on_river1[0]:
+                    if AMHOT.did_straight_complete_on_turn2 and AMHOR.did_i_river_quads_or_house_on_river2 == 'trips':
+                        if not guy_to_right_bet_size:
+                            return 'BET', False
+                if AMHOT.turned_some_set_with_something_completed_turn2 and AMHOT.did_straight_complete_on_turn2 and \
+                    AMHOT.two_card_combi_completing_straight_on_turn2[0] == AMHOR.two_card_combi_completing_straight_on_river2[0]:
+                    if AMHOT.did_straight_complete_on_turn1 and AMHOR.did_i_river_quads_or_house_on_river1 == 'trips':
+                        if not guy_to_right_bet_size:
+                            return 'BET', False
+
         if guy_to_right_bet_size:
             return 'FOLD', False
         else:
@@ -531,7 +552,8 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         lowest_spr_of_bettors_and_callers, highest_spr_of_bettors_and_callers = None, None
         pos_of_bettors_and_callers = [opp for opp in bet_tracker if bet_tracker[opp]]
         higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
-        lowest_SPR_of_other_players_in_pot = min(SPR_of_table_not_including_me.values())
+        lowest_SPR_of_other_players_in_pot = min([spr for spr in SPR_of_table_not_including_me.values() if spr != 0])
+
         if guy_to_right_bet_size:
             lowest_spr_of_bettors_and_callers = min(
                 SPR_of_table_not_including_me.get(opp) for opp in pos_of_bettors_and_callers)
@@ -557,8 +579,9 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
             return self.board_paired_on_river_play(AMHOF, AMHOR, AMHOT, hand_ratings_river1_summary, hand_ratings_river2_summary,
                                                     guy_to_right_bet_size, extra_information, has_it_been_three_bet,
                                                     no_players_to_act_ahead_of_me, higest_SPR_of_other_players_in_pot,
-                                                    my_SPR_before_any_betting, no_players_in_pot, am_i_in_position_to_bettor,
-                                                    higest_SPR_of_other_players_in_pot)
+                                                    my_SPR_before_any_betting, no_players_in_pot, am_i_in_position_to_bettor, lowest_SPR_of_other_players_in_pot,
+                                                    higest_SPR_of_other_players_in_pot, SPR_of_table_not_including_me, lowest_spr_of_bettors_and_callers=lowest_spr_of_bettors_and_callers,
+                                                    highest_spr_of_bettors_and_callers=highest_spr_of_bettors_and_callers)
 
         # if flush completed on river
         if AMHOR.did_flush_completed_on_river1 or AMHOR.did_flush_completed_on_river2:
@@ -782,7 +805,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         if extra_information.get('i_bet_on_turn') or extra_information.get('checked_on_turn'):
             if AMHOT.turned_top_set_nothing_completed_turn1 and self.not_obvious_straight_completed_on_river1:
                 if any(hand_ratings_river2[rated] for rated in hand_ratings_river2) or (AMHOR.nothing_completed_river2 and AMHOR.did_i_river_set_on_river2) or \
-                        (AMHOR.not_obvious_straight_completed_on_river2 and AMHOR.did_i_river_set_on_river2):
+                        (self.not_obvious_straight_completed_on_river2 and AMHOR.did_i_river_set_on_river2):
                     if higest_SPR_of_other_players_in_pot <= 1.3 or my_SPR_before_any_betting <= 1.3:
                         # Argument for betting because of the check on the turn or I bet on turn and it wasn't raised all in.
                         return 'BET', False

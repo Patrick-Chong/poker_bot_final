@@ -128,12 +128,13 @@ class AnalyseTurnDecision:
                              hand_ratings_turn2_summary, hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF,
                              AMHOT, my_SPR, my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet,
                              turned_something_weak_turn1, turned_something_weak_turn2, am_i_in_position_to_bettor,
-                             higest_SPR_of_other_players_in_pot):
+                             higest_SPR_of_other_players_in_pot, highest_spr_of_bettors_and_callers, lowest_spr_of_bettors_and_callers):
 
         """
         Note the best hand I have in this function is mediocre like trips, underhouse, second/third nut house.
         If I had any of the nutted houses, it is dealt with before this function overhouse, quads, etc.
         """
+
         # N.B. in app.py on_turn analysis I have generic if SPRs <= 1 and I have anything rated and I was aggressot on flop -> BET
         if extra_information.get('checked_on_flop') and my_SPR_before_any_betting <= 1 or higest_SPR_of_other_players_in_pot <= 1:
             # made_hand_but_pot_dominated contains all weaker houses
@@ -298,6 +299,12 @@ class AnalyseTurnDecision:
                 if not guy_to_right_bet_size:
                     return 'BET', False
                 else:
+                    # dr_scenario2, if our SPR's were very high, I reckon I would fold to a 3-bet?
+                    # OK, let's FOLD if there are more than two of us in the pot that have shown interest.
+                    # OR if my other hand is strong made?
+                    if has_it_been_three_bet and my_SPR_before_any_betting >= 10 and highest_spr_of_bettors_and_callers >= 10:
+                        # Better spots if someone is willing to get it in this deep.
+                        return 'FOLD', False
                     return 'CALL', False
             if guy_to_right_bet_size and not has_it_been_three_bet:
                 # so long as it hasn't been 3-bet my hand too strong to fold; due to checks on flop.
@@ -367,6 +374,21 @@ class AnalyseTurnDecision:
                         if any([hand_ratings_turn1_summary[rated] for rated in hand_ratings_turn1_summary]) or turned_something_weak_turn1:
                             if not has_it_been_three_bet:
                                 return 'CALL', False
+        # drec1_turn scenario1 - very similar to directly above
+        # was checked on flop, I am in first position; had trips on flop and second nut house on turn low card paired
+        # other turn higher than 10 flush made on flop - if other board not completed or I have something rated also BET out
+        # it was 4 handed including myself; lets make this the cut-off I dont want to do this when full ring table
+        # Full-ring I prefer being second last or last to act on the turn and then betting, you have more control.
+        # TODO: reminder to write a continuation for this on the river.
+        if extra_information.get('checked_on_flop'):
+            if ((AMHOF.is_flush_completed_on_flop1 and AMHOF.flopped_flush_above_ten_flop1) or any([
+                hand_ratings_turn1_summary[rated] for rated in hand_ratings_turn1_summary])) and AMHOT.turned_weak_house_turn2 and AMHOF.high_or_low_paired_board_flop2=='low':
+                if not guy_to_right_bet_size and no_players_in_pot <= 4:
+                    return 'BET', False
+            if ((AMHOF.is_flush_completed_on_flop2 and AMHOF.flopped_flush_above_ten_flop2) or any([
+                hand_ratings_turn2_summary[rated] for rated in hand_ratings_turn2_summary])) and AMHOT.turned_weak_house_turn1 and AMHOF.high_or_low_paired_board_flop1=='low':
+                if not guy_to_right_bet_size and no_players_in_pot <= 4:
+                    return 'BET', False
 
         # bot_run23 scenario1 I have trips tcp on FLOP, and hit nut house with over-house on turn.
         # THIS IS THE NUTS 99% of the time, if I have anything on other board, or other board not completed-> BET get it in
@@ -457,12 +479,12 @@ class AnalyseTurnDecision:
         # like a strong draw or something made strong
         # As usual I would SEMI-bluff if at most 3 players in pot, and I am second last or last to act
         # Also I would prefer if board is lower card paired, added.
-        if (AMHOT.did_board_pair_on_turn1 and any(AMHOT.turn1_nums.count(AMHOT.turn1_nums[card]) >= 2 for card in AMHOT.turn1_nums if card != AMHOT.turn1_nums[0]) and
+        if (AMHOT.did_board_pair_on_turn1 and any(AMHOT.turn1_nums.count(AMHOT.turn1_nums.count(card)) >= 2 for card in AMHOT.turn1_nums if card != AMHOT.turn1_nums[0]) and
                                               any([hand_ratings_turn2_summary.get('strong_backup_hand'),
                                                    hand_ratings_turn2_summary.get('stronger_draw'),
                                                    hand_ratings_turn2_summary.get('current_nuts'),
                                                    hand_ratings_turn2_summary.get('shared_nuts')])) or \
-            (AMHOT.did_board_pair_on_turn2 and any(AMHOT.turn2_nums.count(AMHOT.turn2_nums[card]) >= 2 for card in AMHOT.turn2_nums if card != AMHOT.turn2_nums[0]) and
+            (AMHOT.did_board_pair_on_turn2 and any(AMHOT.turn2_nums.count(AMHOT.turn2_nums.count(card)) >= 2 for card in AMHOT.turn2_nums if card != AMHOT.turn2_nums[0]) and
                                                any([hand_ratings_turn1_summary.get('strong_backup_hand'),
                                                     hand_ratings_turn1_summary.get('stronger_draw'),
                                                     hand_ratings_turn1_summary.get('current_nuts'),
@@ -573,14 +595,14 @@ class AnalyseTurnDecision:
         # If board pair other board, make it so that it is 'locked', i.e. paired and non paired card is above 10
         # test_bot_run_scenario4 it worked!
         if extra_information.get('i_bet_on_flop') or extra_information.get('checked_on_flop'):
-            if any(AMHOT.turn1_nums.count(AMHOT.turn1_nums[card]) >= 2 for card in AMHOT.turn1_nums if card != AMHOT.turn1_nums[0]):
+            if any(AMHOT.turn1_nums.count(AMHOT.turn1_nums.count(card)) >= 2 for card in AMHOT.turn1_nums if card != AMHOT.turn1_nums[0]):
                 if AMHOT.turn2_rainbow or len(AMHOT.list_of_nut_flush_draw_num_suit_on_turn2) == 2 or (AMHOT.did_board_pair_on_turn2 and all(num >= 10 for num in AMHOT.turn2_nums[:3])):
                     if no_players_in_pot <= 3 and no_players_to_act_ahead_of_me <= 1:
                         if not AMHOF.is_board_paired_on_flop1 and AMHOT.did_board_pair_on_turn1:  # paired on turn
                             if my_SPR_before_any_betting >= 3 and higest_SPR_of_other_players_in_pot >= 3:
                                 if not guy_to_right_bet_size:
                                     return 'BET', False
-            if any(AMHOT.turn2_nums.count(AMHOT.turn2_nums[card]) >= 2 for card in AMHOT.turn2_nums if card != AMHOT.turn2_nums[0]):
+            if any(AMHOT.turn2_nums.count(AMHOT.turn2_nums.count(card)) >= 2 for card in AMHOT.turn2_nums if card != AMHOT.turn2_nums[0]):
                 if AMHOT.turn1_rainbow or len(AMHOT.list_of_nut_flush_draw_num_suit_on_turn1) == 2 or (AMHOT.did_board_pair_on_turn1 and all(num >= 10 for num in AMHOT.turn1_nums[:3])):
                     if not AMHOF.is_board_paired_on_flop2 and AMHOT.did_board_pair_on_turn2:
                         if no_players_to_act_ahead_of_me == 0 and my_SPR_before_any_betting >= 3 and higest_SPR_of_other_players_in_pot >= 3:
@@ -1672,7 +1694,8 @@ class AnalyseTurnDecision:
         if AMHOT.did_board_pair_on_turn1 or AMHOT.did_board_pair_on_turn2:
             return self.board_paired_on_turn(no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, hand_ratings_turn1_summary, hand_ratings_turn2_summary,
                                              hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR, my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet,
-                                             turned_something_weak_turn1, turned_something_weak_turn2, am_i_in_position_to_bettor, higest_SPR_of_other_players_in_pot)
+                                             turned_something_weak_turn1, turned_something_weak_turn2, am_i_in_position_to_bettor, higest_SPR_of_other_players_in_pot,
+                                             highest_spr_of_bettors_and_callers, lowest_spr_of_bettors_and_callers)
         # if flush completes, very binary so treat it separately;
         if AMHOT.did_flush_completed_on_turn1 or AMHOT.did_flush_completed_on_turn2:
             return self.flush_completed_on_turn_play(no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size,

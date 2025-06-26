@@ -29,47 +29,6 @@ logging.basicConfig(filename='test2.txt',
 logger = logging.getLogger('amhof')
 
 
-def do_nothing_just_wait():
-    count = 0
-    while True:
-        time.sleep(1)
-        count += 1
-        print(f'doing nothing for {count} second')
-        if count == 20:
-            break
-
-
-def bot_detection():
-    """Function will run in the background and every 5 second scan a part of the
-    screen to see if it is totally black - if so it will make a noise"""
-    while True:
-        screenshot1 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/bot_detection1.png", region=(
-            500, 460, 40, 40))
-        # screenshot2 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/bot_detection2.png", region=(
-        #     1350, 460, 40, 40))
-        bot_detection_image1_path = f"{sys.path[0]}/photo_dump/bot_detection1.png"
-        # bot_detection_image2_path = f"{sys.path[0]}/photo_dump/bot_detection2.png"
-        # screenshot1.show()
-        # screenshot2.show()
-
-        ss1 = Image.open(bot_detection_image1_path)
-        pixels = list(ss1.getdata())
-        # black pixels, the RGB values are extremely close to each other
-        black_pixel_count = 0
-        for pixel in pixels:
-            R,G,B,C = pixel
-            if abs(R - G) + abs(G - B) <= 10:
-                black_pixel_count += 1
-
-        if black_pixel_count / len(pixels) >= 0.9:
-            os.system("echo 'SOLVE BOT PUZZLE PLEASE!'")
-            os.system("say 'SOLVE BOT PUZZLE PLEASE!'")
-            logging.exception('Bot detection hit!!')
-            print(f'Bot detection hit!!')
-
-        time.sleep(6)
-
-
 def calculate_no_players_to_act(fold_tracker, my_position, bet_tracker):
     """Simply calcs how many players have NOT folded between myself and the button.
 
@@ -373,14 +332,14 @@ def check_real_bet(biggest_bet, pot_size, stack_tracker_my_turn,
             logger.info('# Real bet detected')
             return True
         else:
-            if not any(hand_ratings_board1_summary[rated] for rated in hand_ratings_board1_summary) and not any(hand_ratings_board2_summary[rated] for rated in hand_ratings_board2_summary):
+            # Bet is less than 30% of the pot, so check if I have anything rated to continue
+            if not any(hand_ratings_board1_summary[rated] for rated in hand_ratings_board1_summary) and not any(
+                    hand_ratings_board2_summary[rated] for rated in hand_ratings_board2_summary):
                 print('# Fake bet detected, but I have nothing rated so setting it as real BET and FOLDING')
                 logger.info('# Fake bet detected, but I have nothing rated so setting it as real BET and FOLDING')
-                return True
-            # print('# Fake bet detected')
-            # logger.info('# Fake bet detected')
-            # for testing changed the below from False to True
-            # TODO: chnage back to False
+                return False
+            print('# Fake bet detected and I have something rated so continue')
+            logger.info('Fake bet detected and I have something rated so continue')
             return True
     return False
 
@@ -410,11 +369,6 @@ def go_to_the_right_street(my_position, num_list, suit_list, action, street_we_a
                            AMHOF, AMHOT, AMHOR, stack_tracker_start_of_street):
 
 
-    # if street_we_are_on == 'pre_flop_play':
-    #     print('Running analysis pre_flop to see what action to take')
-    #     # logger.info('Running analysis pre_flop to see what action to take')
-    #     action, extra_information = run_this_on_pre_flop_app_dot_py(my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, street_we_are_on)
-
     if street_we_are_on == 'on_flop':
         print('Running analysis on_flop to see what action to take')
         # logger.info('Running analysis on_flop to see what action to take')
@@ -443,32 +397,6 @@ def go_to_the_right_street(my_position, num_list, suit_list, action, street_we_a
                                                                      stack_tracker_start_of_street)
     # print(f'my action on {street_we_are_on} is {action}')
     return action, extra_information, stack_tracker_my_turn
-
-
-# def run_this_on_pre_flop_app_dot_py(does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play, street_we_are_on):
-#     # N.B. pre_flop there is no pot size, only the total pot amount including bets, just take it as pot size
-#     total_pot_including_bets = pot_size if not any(chips_detection[plyr_chips] for plyr_chips in chips_detection) else total_bet_amount_under_pot(big_blind)
-#
-#     fold_tracker = plip.detect_if_cards_in_hand(my_position)
-#     player_plaques = get_plaques(my_position, chips_detection)  # dictionary of player position to their color of plaque
-#     no_players_in_pot = sum(not val for val in fold_tracker.values())
-#     guy_to_right_bet_size = pot_size if check_real_bet(player_plaques, pot_size, total_pot_including_bets, chips_detection,
-#                                                        stack_tracker, {}, {}, no_players_in_pot) else 0
-#     has_it_been_three_bet = True if check_real_three_bet(player_plaques, pot_size, total_pot_including_bets, chips_detection, no_players_in_pot) else False
-#     RPF = RunPreFlop(my_position, num_list, suit_list, big_blind, pot_size, guy_to_right_bet_size, has_it_been_three_bet)
-#     action_pre_flop, extra_information = RPF.pre_flop_action(does_my_hand_meet_5k_strat, extra_pre_flop_hands_to_play)
-#     if action_pre_flop == 'FOLD':
-#         pass
-#     else:
-#         click_fold_call_bet(action_pre_flop, 100, my_position,
-#                             expected_street='pre_flop_play')  # we don't use second argument in pre_flop (my_SPR_before_any_betting)
-#
-#     # Available for me to use on future streets:
-#     # extra_information['i_bet_pre_flop']
-#     # extra_information['opp_bet_pre_flop']
-#     # extra_information['limped_pre_flop']
-#
-#     return action_pre_flop, extra_information
 
 
 def check_real_raise(biggest_bet, pot_size, has_it_been_three_bet):
@@ -535,6 +463,7 @@ def check_real_raise(biggest_bet, pot_size, has_it_been_three_bet):
     return True
 
 
+# TODO: come back later on this
 def calling_tiny_raise(my_SPR_before_any_betting, guy_to_right_bet_size, street_we_are_on,
                        SPR_of_table_not_including_me, extra_information, my_action, my_position):
     click_fold_call_bet('CALL', my_SPR_before_any_betting, my_position, {}, check_raise_conditions_met=False,
@@ -621,24 +550,28 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
                 f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
                 f'\nextra_information = {extra_information}'
                 f'\n # action_on_flop = {action_on_flop}')
-    print(f'\nbiggest_bet = {biggest_bet} '
-          f'\npot_size = {pot_size} '
+
+    print(      f'\nbiggest_bet = {biggest_bet} '
+                f'\npot_size = {pot_size} '
                 f'\nis_pot_size_same_as_total_pot_size = {is_pot_size_same_as_total_pot_size} '
                 f'\nguy_to_right_bet_size = {guy_to_right_bet_size} '
                 f'\nhas_it_been_three_bet = {has_it_been_three_bet} '
-                f'\nfold_tracker = {fold_tracker} '
-                f'\nno_players_to_act_ahead_of_me = {no_players_to_act_ahead_of_me} '
-                f'\nno_players_in_pot = {no_players_in_pot} '
+                # f'\nfold_tracker = {fold_tracker} '
+                # f'\nno_players_to_act_ahead_of_me = {no_players_to_act_ahead_of_me} '
+                # f'\nno_players_in_pot = {no_players_in_pot} '
+                # f'\nstack_tracker_start_of_street = {stack_tracker_start_of_street} '
+                # f'\nSPR_of_table_not_including_me ={SPR_of_table_not_including_me} '
+                f'\nbet_tracker = {bet_tracker} '
                 f'\nmy_SPR = {my_SPR} '
                 f'\nmy_SPR_before_any_betting = {my_SPR_before_any_betting} '
-                f'\nstack_tracker_start_of_street = {stack_tracker_start_of_street} '
-                # f'\nstack_tracker_my_turn_on_flop = {stack_tracker_my_turn_on_flop} '
-                f'\nSPR_of_table_not_including_me ={SPR_of_table_not_including_me} '
                 f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
                 f'\nextra_information = {extra_information}'
                 f'\n # action_on_flop = {action_on_flop}')
+    for pos in SPR_of_table_not_including_me:
+        print(f'pos{pos} SPR_of_table is {SPR_of_table_not_including_me[pos]} ')
     for pos in stack_tracker_my_turn_on_flop:
-        print(f'position {pos} has stack size {stack_tracker_my_turn_on_flop[pos]}')
+        print(f'pos{pos} stack_tracker_my_turn_on_flop is {stack_tracker_my_turn_on_flop[pos]}')
+
 
     return action_on_flop, extra_information, stack_tracker_my_turn_on_flop
 
@@ -723,23 +656,25 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
                 f'\nextra_information = {extra_information}'
                 f'\n # action_on_turn = {action_on_turn}')
     print(f'\nbiggest_bet = {biggest_bet} '
-        f'\npot_size = {pot_size} '
+          f'\npot_size = {pot_size} '
           f'\nis_pot_size_same_as_total_pot_size = {is_pot_size_same_as_total_pot_size} '
           f'\nguy_to_right_bet_size = {guy_to_right_bet_size} '
           f'\nhas_it_been_three_bet = {has_it_been_three_bet} '
-          f'\nfold_tracker = {fold_tracker} '
-          f'\nno_players_to_act_ahead_of_me = {no_players_to_act_ahead_of_me} '
-          f'\nno_players_in_pot = {no_players_in_pot} '
+          # f'\nfold_tracker = {fold_tracker} '
+          # f'\nno_players_to_act_ahead_of_me = {no_players_to_act_ahead_of_me} '
+          # f'\nno_players_in_pot = {no_players_in_pot} '
+          # f'\nstack_tracker_start_of_street = {stack_tracker_start_of_street} '
+          # f'\nSPR_of_table_not_including_me ={SPR_of_table_not_including_me} '
+          f'\nbet_tracker = {bet_tracker} '
           f'\nmy_SPR = {my_SPR} '
           f'\nmy_SPR_before_any_betting = {my_SPR_before_any_betting} '
-          f'\nstack_tracker_start_of_street = {stack_tracker_start_of_street} '
-          # f'\nstack_tracker_my_turn_on_turn = {stack_tracker_my_turn_on_turn} '
-          f'\nSPR_of_table_not_including_me ={SPR_of_table_not_including_me} '
           f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
-          f'\nextra_information = {extra_information} '
-          f'\n # action_on_flop = {action_on_turn}' )
+          f'\nextra_information = {extra_information}'
+          f'\n # action_on_turn = {action_on_turn}')
+    for pos in SPR_of_table_not_including_me:
+        print(f'pos{pos} SPR_of_table is {SPR_of_table_not_including_me[pos]} ')
     for pos in stack_tracker_my_turn_on_turn:
-        print(f'position {pos} has stack size {stack_tracker_my_turn_on_turn[pos]}')
+        print(f'pos{pos} stack_tracker_my_turn_on_turn is {stack_tracker_my_turn_on_turn[pos]}')
     return action_on_turn, extra_information, stack_tracker_my_turn_on_turn
 
 
@@ -819,23 +754,25 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
                 f'\nextra_information = {extra_information}'
                 f'\n # action_on_river = {action_on_river}')
     print(f'\nbiggest_bet = {biggest_bet} '
-        f'\npot_size = {pot_size} '
+          f'\npot_size = {pot_size} '
           f'\nis_pot_size_same_as_total_pot_size = {is_pot_size_same_as_total_pot_size} '
           f'\nguy_to_right_bet_size = {guy_to_right_bet_size} '
           f'\nhas_it_been_three_bet = {has_it_been_three_bet} '
-          f'\nfold_tracker = {fold_tracker} '
-          f'\nno_players_to_act_ahead_of_me = {no_players_to_act_ahead_of_me} '
-          f'\nno_players_in_pot = {no_players_in_pot} '
+          # f'\nfold_tracker = {fold_tracker} '
+          # f'\nno_players_to_act_ahead_of_me = {no_players_to_act_ahead_of_me} '
+          # f'\nno_players_in_pot = {no_players_in_pot} '
+          # f'\nstack_tracker_start_of_street = {stack_tracker_start_of_street} '
+          # f'\nSPR_of_table_not_including_me ={SPR_of_table_not_including_me} '
+          f'\nbet_tracker = {bet_tracker} '
           f'\nmy_SPR = {my_SPR} '
           f'\nmy_SPR_before_any_betting = {my_SPR_before_any_betting} '
-          f'\nstack_tracker_start_of_street = {stack_tracker_start_of_street} '
-          # f'\nstack_tracker_my_turn_on_river = {stack_tracker_my_turn_on_river} '
-          f'\nSPR_of_table_not_including_me ={SPR_of_table_not_including_me} '
           f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
           f'\nextra_information = {extra_information}'
-          f'\n # action_on_flop = {action_on_river}')
+          f'\n # action_on_river = {action_on_river}')
+    for pos in SPR_of_table_not_including_me:
+        print(f'pos{pos} SPR_of_table is {SPR_of_table_not_including_me[pos]} ')
     for pos in stack_tracker_my_turn_on_river:
-        print(f'position {pos} has stack size {stack_tracker_my_turn_on_river[pos]}')
+        print(f'pos{pos} stack_tracker_my_turn_on_river is {stack_tracker_my_turn_on_river[pos]}')
     return action_on_river, extra_information, stack_tracker_my_turn_on_river
 
 
@@ -903,23 +840,6 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information,
            flop_turn_river_cards_board_1, flop_turn_river_cards_board_2, street_we_are_on, streets_completed, misdetected_board, \
            AMHOF, AMHOT, AMHOR
 
-# def check_pre_flop_edge_case():
-    # """
-    # There are two edge case pre_flop:
-    # 1) I am in the big blind and everyone folds, then it moves to the next hand, my bot
-    # doesn't detect this correctly and will stay the previous hand, and use information
-    # from previous hand - which is clearly wrong.
-    # 2) If I raise pre_flop and everyone folds, this is also not detected by the bot,
-    # since I use previous streets to detect if we are in the new hand, and there is no previous
-    # street before pre_flop!
-    #
-    # Solution: All I need to do is to check that if 1) I am pre_flop 2) my_turn_to_act,
-    # then check something easy, like the button position.
-    # If it is the same, then proceed, but if it is different, break out of current hand!
-    # """
-    # if my_pos_in_current_hand != take_ss_and_determine_position():
-    #     return True
-    # return False
 
 def check_if_previous_street_detected(street_to_num_mapper, streets_completed, street_we_are_on):
     latest_street = max(street_to_num_mapper[street] for street in streets_completed if streets_completed[street])
@@ -1030,6 +950,7 @@ def run_new_hand(extra_information={},
             if street_to_num_mapper[street_we_are_on] > latest_street:
                 print('moving on to next street')
                 break
+            # TODO: consider removing below? dont think I've seen it in logs recently
             # We are in a previous street than the latest one, so must be next hand -> FOLD
             if check_if_previous_street_detected(street_to_num_mapper, streets_completed, street_we_are_on):
                 logger.info(f'end_of_current_hand_previous_street_detected_so_new_hand')
@@ -1083,7 +1004,7 @@ def run_new_hand(extra_information={},
                 image_all_stacks = Image.open(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png")
                 for pos, stack_position in enumerate(stack_segments, 1):
                     # if pos == 1:
-                    # start with my stack and go round clockwise
+                        # start with my stack and go round clockwise
                     cropped_im = image_all_stacks.crop(stack_position)
                     # cropped_im.show()
 
@@ -1094,17 +1015,15 @@ def run_new_hand(extra_information={},
                     current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
 
                     # breakpoint()
-                    # Usually current_stack looks like 10.01/n, and the /n is the last char and counts as one char.
                     if current_stack:
+                        # Everytime pytesseract is used to read numbers from image, it will add a /n to the end
                         current_stack = current_stack[:len(current_stack) - 1]
                     else:
                         # Need to fill each place in current stack with something because I rely on it
                         # when filling in the stacks of each player later
                         current_stack = ''
                     first_street_stacks.append(current_stack)
-                # breakpoint()
                 # print(f'first_street_stacks looks like {first_street_stacks}')
-                # big_ss.show()
                 my_position, num_list, suit_list = generate_print_and_log_static_info()
             except Exception as err:
                 print(f'station info generation raised an exception here is the error: {err}')
@@ -1117,12 +1036,11 @@ def run_new_hand(extra_information={},
 
             stack_tracker_start_of_street, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size = get_stack_sizes_and_pot_size_and_fold_tracker(
                 my_position, big_blind, first_run_stacks=first_street_stacks, first_time_on_street=True)
-            print(f'\nFIRST TIME ON STREET DETAILS:'
+            print(f'\nFIRST TIME ON STREET {street_we_are_on} DETAILS:'
                   f'\nfold_tracker looks like: {fold_tracker},'
-                  # f'\nstack_tracker_start_of_street looks like: {stack_tracker_start_of_street},'
                   f'\npot_size looks like: {pot_size}')
             for pos in stack_tracker_start_of_street:
-                print(f'position {pos} has stack size {stack_tracker_start_of_street[pos]}')
+                print(f'pos {pos} stack_tracker_start_of_street {stack_tracker_start_of_street[pos]}')
             logger.info(f'\nFIRST TIME ON STREET DETAILS:'
                         f'\nfold_tracker looks like: {fold_tracker},'
                         f'\nstack_tracker_start_of_street looks like: {stack_tracker_start_of_street},'
@@ -1139,9 +1057,9 @@ def run_new_hand(extra_information={},
             print(f'finished filling in my hand rating on street: {street_we_are_on}, waiting for my turn to act.')
             if misdetected_board:
                 print('####################  BOARD WAS MISDETECTED, FOLDING CURRENT HAND  ###########################')
-                # os.system("echo 'BOARD WAS MISDETECTED, FOLDING CURRENT HAND and moving to next hand'")
-                # os.system("say 'BOARD WAS MISDETECTED, FOLDING CURRENT HAND and moving to next hand'")
+                logger.info('####################  BOARD WAS MISDETECTED, FOLDING CURRENT HAND  ###########################')
                 print(f'We are on street {determine_on_what_street()}')
+                logger.info('We are on street {determine_on_what_street()}')
                 return 'misdetected_hand_folding_and_moving_to_next_hand'
 
 
@@ -1170,8 +1088,6 @@ while True:
 
     if check_if_my_cards_are_live():
         print('#################### NOW STARTING A NEW HAND ###############')
-
-
         try:
             return_sth_to_help_unit_testing = run_new_hand(num_list=[],
                                                            suit_list=[],
@@ -1191,8 +1107,6 @@ while True:
     else:
         time.sleep(2)
 
-
-# print(bot_detection())
 
 # BELOW IS TO HELP TRACK TIMING OF FUNCTIONS
 # start_time = time.time()

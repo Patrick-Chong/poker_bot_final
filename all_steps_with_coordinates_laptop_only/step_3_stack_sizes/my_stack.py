@@ -107,7 +107,6 @@ def get_total_pot_including_bets(image_all_stacks, pot_size):
 	# breakpoint()
 
 	total_pot_size = pytesseract.image_to_string(new_im, config='--psm 6')
-
 	total_pot_size = total_pot_size[:len(total_pot_size) - 1]  # remove \n at the end
 
 	if '.' not in total_pot_size:
@@ -143,36 +142,28 @@ def get_pot_size(image_all_stacks, big_blind):
 	# breakpoint()
 
 	pot_size = pytesseract.image_to_string(new_im, config='--psm 6')
-
 	pot_size = pot_size[:len(pot_size)-1]  # remove \n at the end
 
-	if '.' not in pot_size:
-		final_pot_size = [char for char in pot_size if char.isdigit()]
-		final_pot_size = ''.join(final_pot_size)
-		if final_pot_size == '':
-			return 3
-		return float(final_pot_size)
+	final_pot_size = [char for char in pot_size if char.isdigit()]
+	final_pot_size = ''.join(final_pot_size)  # it is a string here
+	if final_pot_size:
+		if final_pot_size[0] == '0' and len(final_pot_size) >= 2:
+			return float(final_pot_size[0] + '.' + final_pot_size[1:])
 
-	final_pot_size = ''
-	for char in pot_size:
-		if char.isdigit() or char == '.':
-			final_pot_size += char
-	try:
-		final_pot_size = float(final_pot_size)
-		# See bottom of function comments; correct decimal detectionAdd commentMore actions
-		if final_pot_size >= big_blind * 100 * 6:
-			logger.info(f'dividing final_pot_size {final_pot_size} by 100')
-			final_pot_size = final_pot_size / 100
-		return final_pot_size
-	except:
-		# WARNING!!!!!
-		# You CANNOT set pot_size to total_bet_amount_under_pot;
-		# Because I calculate guy_to_right_bet_size = 0 based on comparing pot_size and total_pot_size_incl_bets
-		###### MUST GET pot_size right; a lot of things like guy_to_right_bet_size is based on it!!! ######
-		os.system("echo 'pot size could not be detected, setting it to three point two ON THE FLOP, please look'")
-		os.system("say 'pot size could not be detected, setting it to three point two ON THE FLOP, please look'")
-		logger.error(f'#########  WARNING:  Setting it to 3.2 ON THE FLOP ##########################')
-		return 3.2
+	# TODO: monitor: I am going to assume that decimal place is always detected.
+	# If not, then need to think of a way around knowing when it is actually there and when it is not.
+	if '.' in pot_size:
+		if len(final_pot_size) == 3:
+			return float(final_pot_size[0] + '.' + final_pot_size[1:])
+		elif len(final_pot_size) == 4:
+			return float(final_pot_size[:2] + '.' + final_pot_size[2:])
+		elif len(final_pot_size) == 5:
+			return float(final_pot_size[:3] + '.' + final_pot_size[3:])
+		else:
+			raise Exception(
+				f'More than 5 digits detected for final_pot_size, final_pot_size looks like {final_pot_size}')
+	else:
+		return float(final_pot_size)
 
 
 def adjust_pot_size(stack_tracker, pot_size):
@@ -194,10 +185,13 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 	first_run_stacks will hold the stacks if it was run the first time we are on a street,
 	and is being passed into this function, or will be empty and we fill it when it is my
 	turn to act.
+
+	As a reminder, everytime you use pytesseract to read numbers from image, it will add a /n to the end of the string.
 	"""
 	fold_tracker = detect_if_cards_in_hand(my_position)
 	stack_tracker = dict()
 
+	# When first_run_stacks is passed into this function, it looks like;
 	# first_run_stacks = ['88.54', '27.66', '69.55', '68.99', '37.24', '27.50']
 
 	# Grab stacks from each position in the ss
@@ -207,11 +201,9 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 		first_run_stacks = []
 		image_all_stacks = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png",
 						region=(600, 448, 810, 1030))
-		# big_ss.show()
+		# image_all_stacks.show()
 		# breakpoint()
-
 		# (LEFT, UPPER, RIGHT, LOWER).
-
 		# TODO: 4.84 was 484, but after adjusting it detected '.'
 		stack_segments = [(285, 993, 390, 1026),
 						  (0, 690, 93, 721),
@@ -232,6 +224,7 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 			new_im = im.resize((140, 45))
 			# new_im.show()
 			current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
+			current_stack = current_stack[:len(current_stack) - 1]
 			first_run_stacks.append(current_stack)
 	# print(first_run_stacks)
 	current_pos = my_position
@@ -243,8 +236,7 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 			stack_tracker[current_pos] = 0
 		else:
 			if current_stack:
-				# print(f'current_stack looks like {current_stack}')
-				current_stack = current_stack[:len(current_stack) - 1]  # it is a string here
+				print(f'current_stack first time on street: {current_stack}')
 				stack_tracker[current_pos] = current_stack
 
 				# Very often a weird char is detected in stack, but the numbers are all correct,
@@ -259,7 +251,7 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 						if '.' not in temp_stack:  # just add one, sometimes two detected
 							temp_stack += potential_num
 
-				if '.' not in stack_tracker:
+				if '.' not in temp_stack:
 					if len(temp_stack) == 1:
 						# Initial worry with 1 or 2 char is that 87 is actually 0.87, however
 						# then it will usually detect 087, so no worries here :)
@@ -273,64 +265,14 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 					elif len(temp_stack) == 5:
 						current_stack = temp_stack[:3] + '.' + temp_stack[3:]
 
-				# N.B. detected one 15.10. ; and broke converting it to float
-				# Keep only 2 numbers after first .
-				if '.' in temp_stack:
-					dot_position = temp_stack.index('.')
-					if len(temp_stack) >= dot_position + 2:
-						current_stack = temp_stack[:dot_position + 2]
-					else:
-						# sometimes 42. is detected, so keep 42
-						current_stack = temp_stack[:dot_position]
-				try:
-					stack_tracker[current_pos] = float(current_stack)
-				except:
-					os.system("echo 'someones stack could not be detected, trying again'")
-					os.system("say 'someones stack could not be detected, trying again'")
-					logger.error(f'ALERT: someones stack could not be detected, trying again')
-					index_of_issue = first_run_stacks.index(current_stack)
-					issue_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{index_of_issue}.png"
-					im = Image.open(issue_im_path)
-					im.show()
-					breakpoint()
-					# Trying to run exactly as per above one more time
-					image_all_stacks = pyautogui.screenshot(
-						f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png",
-						region=(600, 448, 810, 1030))
-					# big_ss.show()
-					# breakpoint()
-
-					# (LEFT, UPPER, RIGHT, LOWER).
-
-					# TODO: 4.84 was 484, but after adjusting it detected '.'
-					stack_segments = [(285, 993, 390, 1026),
-									  (0, 690, 93, 721),
-									  (47, 283, 143, 308),
-									  (299, 40, 382, 69),
-									  (546, 283, 630, 309),
-									  (584, 690, 689, 721),
-									  ]
-					for pos, stack_position in enumerate(stack_segments, 1):
-						# if pos == 1:
-						# start with my stack and go round clockwise
-						cropped_im = image_all_stacks.crop(stack_position)
-
-						cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png")
-						# cropped_im.show()
-						cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png"
-						im = Image.open(cropped_im_path)
-						new_im = im.resize((140, 45))
-						# new_im.show()
-						current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
-						first_run_stacks.append(current_stack)
-					try:
-						stack_tracker[current_pos] = float(current_stack)
-					except:
-						os.system("echo 'tried detecting a stack twice but could not detect'")
-						os.system("say 'tried detecting a stack twice but could not detect'")
-						logger.error(f'ALERT: tried detecting a stack twice but could not detect')
-						new_im.show()
-						breakpoint()
+				# As per comment above, we know 86 vs. 0.86 if 0 is leading digit
+				if temp_stack:
+					if temp_stack[0] == 0:
+						current_stack = temp_stack[0] + '.' + temp_stack[1:3]
+				if '.' in current_stack:
+					decimal_index = current_stack.index('.')
+					current_stack = current_stack[:decimal_index + 2]
+				stack_tracker[current_pos] = float(current_stack)
 
 		current_pos += 1  # moving current_pos clockwise starting from my position
 		current_pos = current_pos % 7
@@ -347,4 +289,106 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 
 
 # Stack_tracker and pot_size and fold_tracker
-# print(get_stack_sizes_and_pot_size_and_fold_tracker(3, 0.4))
+# print(get_stack_sizes_and_pot_size_and_fold_tracker(my_position, 0.4))
+
+
+######  Test to get stack detection right #######
+
+# def fill_my_hand_rating_on_flop_turn_river(streets_completed):
+#     """
+#     Fill my hand rating before it is my turn to act - I only need to know what is on the flop, turn or river
+#     to fill this in. So it doesn't need to be my turn to act to run this!
+#     """
+#     street_we_are_on = determine_on_what_street()
+#     streets_completed[street_we_are_on] = True
+#
+#     return streets_completed
+#
+# from all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river import determine_on_what_street
+# from all_steps_with_coordinates_laptop_only.step_1_my_button.my_button import take_ss_and_determine_position
+# from all_steps_with_coordinates_laptop_only.step_7_detect_whos_turn_to_act.whos_turn_to_act import is_it_my_turn_to_act
+# from all_steps_with_coordinates_laptop_only.step_2_my_hand.is_my_hand_folded import check_if_my_cards_are_live
+# import time
+#
+# streets_completed = dict()
+# street_to_num_mapper = {'first_run': -1, 'pre_flop_play': 0, 'on_flop': 1, 'on_turn': 2, 'on_river': 3}
+# while True:
+# 	if check_if_my_cards_are_live():
+# 		# For each hand, we are inside this while loop
+# 		action = None
+# 		street_we_are_on = determine_on_what_street()
+# 		while street_we_are_on not in ('on_flop', 'on_turn', 'on_river'):
+# 			street_we_are_on = determine_on_what_street()
+# 			time.sleep(0.5)
+#
+# 		# latest_street = max(street_to_num_mapper[street] for street in streets_completed if streets_completed[street])
+#
+# 		# We run through here if it is our first time on this street
+# 		if not streets_completed.get(street_we_are_on):
+#
+# 			# HERE IS WHERE YOU NEED TO TAKE SS OF STACKS AND OTHER STUFF
+# 			# Detect pot_size when we are first time on a street.
+# 			# Start by generating the static information; run all the coordinates scripts
+# 			first_street_stacks = []
+# 			big_ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png",
+# 										  region=(600, 448, 810, 1030))
+# 			# big_ss.show()
+# 			# breakpoint()
+# 			# (LEFT, UPPER, RIGHT, LOWER).
+# 			stack_segments = [(285, 993, 390, 1026),
+# 							  (0, 690, 93, 721),
+# 							  (47, 283, 143, 309),
+# 							  (299, 40, 382, 70),
+# 							  (546, 283, 630, 309),
+# 							  (584, 690, 689, 721),
+# 							  ]
+# 			image_all_stacks = Image.open(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png")
+# 			for pos, stack_position in enumerate(stack_segments, 1):
+# 				# if pos == 1:
+# 				# start with my stack and go round clockwise
+# 				cropped_im = image_all_stacks.crop(stack_position)
+# 				# cropped_im.show()
+#
+# 				cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png")
+# 				cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png"
+# 				im = Image.open(cropped_im_path)
+# 				new_im = im.resize((140, 45))
+# 				current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
+#
+# 				# breakpoint()
+# 				# Usually current_stack looks like 10.01/n, and the /n is the last char and counts as one char.
+# 				if current_stack:
+# 					current_stack = current_stack[:len(current_stack) - 1]
+# 				else:
+# 					# Need to fill each place in current stack with something because I rely on it
+# 					# when filling in the stacks of each player later
+# 					current_stack = ''
+# 				first_street_stacks.append(current_stack)
+# 			stack_tracker_start_of_street, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size = get_stack_sizes_and_pot_size_and_fold_tracker(
+# 				1, 3, first_run_stacks=first_street_stacks, first_time_on_street=True)
+# 			for stack in stack_tracker_start_of_street:
+# 				print(f'stack {stack} in stack_tracker_start_of_street looks like {stack_tracker_start_of_street[stack]}')
+#
+# 			streets_completed =	fill_my_hand_rating_on_flop_turn_river(streets_completed)
+#
+# 		if streets_completed.get(street_we_are_on):
+# 			while streets_completed[street_we_are_on]:
+#
+# 				if is_it_my_turn_to_act():
+# 					my_position = take_ss_and_determine_position()
+# 					# We are on the next street
+# 					street_we_are_on = determine_on_what_street()
+# 					# if street_to_num_mapper[street_we_are_on] > latest_street:
+# 					# 	print('moving on to next street')
+# 					# 	break
+#
+# 					stack_tracker_my_turn_on_flop, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size = get_stack_sizes_and_pot_size_and_fold_tracker(my_position, 1)
+#
+# 					print(f'\npot_size = {pot_size} '
+# 						  f'\nis_pot_size_same_as_total_pot_size = {is_pot_size_same_as_total_pot_size} '
+# 						  f'\nfold_tracker = {fold_tracker}')
+# 					for pos in stack_tracker_my_turn_on_flop:
+# 						print(f'\npos {pos} stack_tracker_my_turn_on_flop has stack_size {stack_tracker_my_turn_on_flop[pos]}')
+#
+# 	else:
+# 		time.sleep(2)

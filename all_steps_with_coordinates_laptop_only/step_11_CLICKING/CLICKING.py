@@ -75,7 +75,7 @@ def click_fold_call_bet(action, my_SPR_before_any_betting, my_position, stack_tr
         # Sometimes, we need to click an additional 'yes'/'confirm'
         # pyautogui.moveTo(555, 605)  # coordinates are not right change it here
         # time.sleep(1.3)
-        # pyautogui.write('9')
+        pyautogui.write('9')
         # check for bot detection - previously it ALWAYS popped up after I clicked fold
         # TODO: add it for new laptop; coordinates are same as old laptop,
         # but perhaps it works as is!

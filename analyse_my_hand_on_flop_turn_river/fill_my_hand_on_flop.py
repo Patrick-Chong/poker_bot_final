@@ -1160,6 +1160,10 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_any_flush_flop1 = self.flopped_any_flush_flop_generator[0]
         self.flopped_any_flush_flop2 = self.flopped_any_flush_flop_generator[1]
 
+        self.flopped_flush_above_ten = self.flopped_flush_above_ten_flop()
+        self.flopped_flush_above_ten_flop1 = self.flopped_flush_above_ten[0]
+        self.flopped_flush_above_ten_flop2 = self.flopped_flush_above_ten[1]
+
         self.flopped_bare_ace_flush_complete_gen = self.flopped_bare_ace_flush_complete()
         self.flopped_bare_ace_flush_complete_flop1 = self.flopped_bare_ace_flush_complete_gen[0]
         self.flopped_bare_ace_flush_complete_flop2 = self.flopped_bare_ace_flush_complete_gen[1]
@@ -2309,12 +2313,21 @@ class FillHandOnFlop(FlopHelper):
     def second_nut_flush_check(self):
         flop1_second_nut_flush = True if any((self.second_nut_flush_nums_flop1, self.second_nut_flush_suit_flop1) == combi for combi in list(zip(self.num_list, self.suit_list))) else False
         flop2_second_nut_flush = True if (self.second_nut_flush_nums_flop2, self.second_nut_flush_suit_flop2) in list(zip(self.num_list, self.suit_list)) else False
-
         # check I actually have the flush, i.e. two of the flush suits!
         flop1_second_nut_flush = False if sum(suit == self.second_nut_flush_suit_flop1 for suit in self.suit_list) < 2 else flop1_second_nut_flush
         flop2_second_nut_flush = False if sum(suit == self.second_nut_flush_suit_flop2 for suit in self.suit_list) < 2 else flop2_second_nut_flush
-
         return flop1_second_nut_flush, flop2_second_nut_flush
+
+    def flopped_flush_above_ten_flop(self):
+        flopped_flush_above_ten_flop1 = False
+        flopped_flush_above_ten_flop2 = False
+        if self.flopped_any_flush_flop1:
+            if self.num_list[self.suit_list.index(self.nut_flush_suit_flop1)] >= 10:
+                flopped_flush_above_ten_flop1 = True
+        if self.flopped_any_flush_flop2:
+            if self.num_list[self.suit_list.index(self.nut_flush_suit_flop2)] >= 10:
+                flopped_flush_above_ten_flop2 = True
+        return flopped_flush_above_ten_flop1, flopped_flush_above_ten_flop2
 
     def top_set_no_made_flush_straight_checker(self):
         """
@@ -2588,7 +2601,6 @@ class FillHandOnFlop(FlopHelper):
         flopped_flush_draw_ten_high_at_least_flop2 = True if self.flopped_nut_flush_draw_flop2 else False
         flopped_num_of_flush_flop1 = 0
         flopped_num_of_flush_flop2 = 0
-
         if self.flopped_any_flush_draw_flop1:
             flopped_num_of_flush_flop1 = self.num_list[self.suit_list.index(self.nut_flush_draw_suit_on_flop1)]
         if self.flopped_any_flush_draw_flop2:
