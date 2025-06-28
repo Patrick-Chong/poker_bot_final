@@ -337,10 +337,10 @@ def check_real_bet(biggest_bet, pot_size, stack_tracker_my_turn,
                     hand_ratings_board2_summary[rated] for rated in hand_ratings_board2_summary):
                 print('# Fake bet detected, but I have nothing rated so setting it as real BET and FOLDING')
                 logger.info('# Fake bet detected, but I have nothing rated so setting it as real BET and FOLDING')
-                return False
+                return True
             print('# Fake bet detected and I have something rated so continue')
             logger.info('Fake bet detected and I have something rated so continue')
-            return True
+            return False
     return False
 
 
@@ -561,7 +561,7 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
                 # f'\nno_players_in_pot = {no_players_in_pot} '
                 # f'\nstack_tracker_start_of_street = {stack_tracker_start_of_street} '
                 # f'\nSPR_of_table_not_including_me ={SPR_of_table_not_including_me} '
-                f'\nbet_tracker = {bet_tracker} '
+                # f'\nbet_tracker = {bet_tracker} '
                 f'\nmy_SPR = {my_SPR} '
                 f'\nmy_SPR_before_any_betting = {my_SPR_before_any_betting} '
                 f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
@@ -571,8 +571,8 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
         print(f'pos{pos} SPR_of_table is {SPR_of_table_not_including_me[pos]} ')
     for pos in stack_tracker_my_turn_on_flop:
         print(f'pos{pos} stack_tracker_my_turn_on_flop is {stack_tracker_my_turn_on_flop[pos]}')
-
-
+    for pos in bet_tracker:
+        print(f'pos{pos} bet_tracker is {bet_tracker[pos]}')
     return action_on_flop, extra_information, stack_tracker_my_turn_on_flop
 
 
@@ -665,7 +665,7 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
           # f'\nno_players_in_pot = {no_players_in_pot} '
           # f'\nstack_tracker_start_of_street = {stack_tracker_start_of_street} '
           # f'\nSPR_of_table_not_including_me ={SPR_of_table_not_including_me} '
-          f'\nbet_tracker = {bet_tracker} '
+          # f'\nbet_tracker = {bet_tracker} '
           f'\nmy_SPR = {my_SPR} '
           f'\nmy_SPR_before_any_betting = {my_SPR_before_any_betting} '
           f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
@@ -675,6 +675,8 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
         print(f'pos{pos} SPR_of_table is {SPR_of_table_not_including_me[pos]} ')
     for pos in stack_tracker_my_turn_on_turn:
         print(f'pos{pos} stack_tracker_my_turn_on_turn is {stack_tracker_my_turn_on_turn[pos]}')
+    for pos in bet_tracker:
+        print(f'pos{pos} bet_tracker is {bet_tracker[pos]}')
     return action_on_turn, extra_information, stack_tracker_my_turn_on_turn
 
 
@@ -763,7 +765,7 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
           # f'\nno_players_in_pot = {no_players_in_pot} '
           # f'\nstack_tracker_start_of_street = {stack_tracker_start_of_street} '
           # f'\nSPR_of_table_not_including_me ={SPR_of_table_not_including_me} '
-          f'\nbet_tracker = {bet_tracker} '
+          # f'\nbet_tracker = {bet_tracker} '
           f'\nmy_SPR = {my_SPR} '
           f'\nmy_SPR_before_any_betting = {my_SPR_before_any_betting} '
           f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
@@ -773,6 +775,8 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
         print(f'pos{pos} SPR_of_table is {SPR_of_table_not_including_me[pos]} ')
     for pos in stack_tracker_my_turn_on_river:
         print(f'pos{pos} stack_tracker_my_turn_on_river is {stack_tracker_my_turn_on_river[pos]}')
+    for pos in bet_tracker:
+        print(f'pos{pos} bet_tracker is {bet_tracker[pos]}')
     return action_on_river, extra_information, stack_tracker_my_turn_on_river
 
 
@@ -804,36 +808,32 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information,
         #     logger.info('5k strat nor extra hand qualified will check fold this pre_flop hand')
     elif street_we_are_on == 'on_flop':
         TF = TheFlop()
-        flop1, flop2, misdetected_board = TF.organise_flop()
-        logger.info(f'flop1, flop2 = {flop1}, {flop2}')
-        if not misdetected_board:
-            AMHOF = FillHandOnFlop(num_list, suit_list, flop1, flop2, my_position, extra_information)
-            my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, \
-            my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,\
-            hand_ratings_board1_summary, hand_ratings_board2_summary = AMHOF.my_hand_ratings_on_both_flops(extra_information)
-            flop_turn_river_cards_board_1, flop_turn_river_cards_board_2 = flop1, flop2
+        flop1, flop2 = TF.organise_flop()
+        AMHOF = FillHandOnFlop(num_list, suit_list, flop1, flop2, my_position, extra_information)
+        my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, \
+        my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,\
+        hand_ratings_board1_summary, hand_ratings_board2_summary = AMHOF.my_hand_ratings_on_both_flops(extra_information)
+        flop_turn_river_cards_board_1, flop_turn_river_cards_board_2 = flop1, flop2
 
     elif street_we_are_on == 'on_turn':
         TT = TheTurn()
-        turn1, turn2, misdetected_board = TT.organise_turn()
+        turn1, turn2 = TT.organise_turn()
         logger.info(f'turn1, turn2 = {turn1}, {turn2}')
-        if not misdetected_board:
-            AMHOT = FillMyHandOnTurn(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
-            my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2, \
-            hand_ratings_board1_summary, hand_ratings_board2_summary = AMHOT.my_hand_ratings_on_both_turns()
-            flop_turn_river_cards_board_1, flop_turn_river_cards_board_2 = turn1, turn2
+        AMHOT = FillMyHandOnTurn(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
+        my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2, \
+        hand_ratings_board1_summary, hand_ratings_board2_summary = AMHOT.my_hand_ratings_on_both_turns()
+        flop_turn_river_cards_board_1, flop_turn_river_cards_board_2 = turn1, turn2
 
     elif street_we_are_on == 'on_river':
         # N.B. for the river I just 'set up' what I have, I don't actually fill in strength of my hands.
         # I also generate what the two river cards are of course.
         # Keep in mind this is done before it is my turn to act in most cases.
         TR = TheRiver()
-        river1, river2, misdetected_board = TR.organise_river()
-        if not misdetected_board:
-            flop_turn_river_cards_board_1, flop_turn_river_cards_board_2 = river1, river2
-            AMHOR = FillMyHandOnRiver(num_list, suit_list, river1, river2)
-            (my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
-             hand_ratings_board1_summary, hand_ratings_board2_summary) = AMHOR.my_hand_ratings_on_both_rivers()
+        river1, river2 = TR.organise_river()
+        flop_turn_river_cards_board_1, flop_turn_river_cards_board_2 = river1, river2
+        AMHOR = FillMyHandOnRiver(num_list, suit_list, river1, river2)
+        (my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
+         hand_ratings_board1_summary, hand_ratings_board2_summary) = AMHOR.my_hand_ratings_on_both_rivers()
 
     return my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2, \
            hand_ratings_board1_summary, hand_ratings_board2_summary, \
@@ -960,9 +960,6 @@ def run_new_hand(extra_information={},
 
             # We are on same street, and it is my turn to act again
             if is_it_my_turn_to_act() and streets_completed[street_we_are_on] and street_we_are_on == determine_on_what_street():
-                # if street_we_are_on == 'pre_flop_play' and check_pre_flop_edge_case():
-                #     logger.info(f'end_of_current_hand_due_to_pre_flop_edge_case')
-                #     return 'end_of_current_hand_due_to_pre_flop_edge_case'
                 action, extra_information, end_hand_reason = analyse_current_street(my_position, num_list, suit_list, streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
                                                                                    my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
                                                                                    hand_ratings_board1_summary, hand_ratings_board2_summary,
@@ -985,54 +982,47 @@ def run_new_hand(extra_information={},
         # Fill in strength of my hand on each street; we run through here if it is our first time on this street
         if not streets_completed[street_we_are_on]:
 
-            # HERE IS WHERE YOU NEED TO TAKE SS OF STACKS AND OTHER STUFF
-            # Detect pot_size when we are first time on a street.
-            # Start by generating the static information; run all the coordinates scripts
-            try:
-                first_street_stacks = []
-                big_ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png",
-                                              region=(600, 448, 810, 1030))
-                # big_ss.show()
-                # breakpoint()
-                stack_segments = [(285, 993, 390, 1026),
-                                  (0, 690, 93, 721),
-                                  (47, 283, 143, 309),
-                                  (299, 40, 382, 69),
-                                  (546, 283, 630, 309),
-                                  (584, 690, 689, 721),
-                                  ]
-                image_all_stacks = Image.open(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png")
-                for pos, stack_position in enumerate(stack_segments, 1):
-                    # if pos == 1:
-                        # start with my stack and go round clockwise
-                    cropped_im = image_all_stacks.crop(stack_position)
-                    # cropped_im.show()
+            # FIRST DETECTION OF STACK_TRACKER
+            # and static information; running all the coordinates scripts
+            first_street_stacks = []
+            big_ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png",
+                                          region=(600, 448, 810, 1030))
+            # big_ss.show()
+            # breakpoint()
+            stack_segments = [(285, 993, 390, 1026),
+                              (0, 690, 93, 721),
+                              (47, 283, 143, 309),
+                              (299, 40, 382, 69),
+                              (546, 283, 630, 309),
+                              (584, 690, 689, 721),
+                              ]
+            image_all_stacks = Image.open(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png")
+            for pos, stack_position in enumerate(stack_segments, 1):
+                # if pos == 1:
+                    # start with my stack and go round clockwise
+                cropped_im = image_all_stacks.crop(stack_position)
+                # cropped_im.show()
 
-                    cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png")
-                    cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png"
-                    im = Image.open(cropped_im_path)
-                    new_im = im.resize((140, 45))
-                    current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
+                cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png")
+                cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png"
+                im = Image.open(cropped_im_path)
+                new_im = im.resize((140, 45))
+                current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
 
-                    # breakpoint()
-                    if current_stack:
-                        # Everytime pytesseract is used to read numbers from image, it will add a /n to the end
-                        current_stack = current_stack[:len(current_stack) - 1]
-                    else:
-                        # Need to fill each place in current stack with something because I rely on it
-                        # when filling in the stacks of each player later
-                        current_stack = ''
-                    first_street_stacks.append(current_stack)
-                # print(f'first_street_stacks looks like {first_street_stacks}')
-                my_position, num_list, suit_list = generate_print_and_log_static_info()
-            except Exception as err:
-                print(f'station info generation raised an exception here is the error: {err}')
-                logging.error(f'station info generation raised an exception here is the error: {err}')
-                click_fold_call_bet('FOLD', 10, my_position, {})  # Folding current hand to move to next hand
-                os.system("echo 'PLEASE RE-START THE BOT, AN ERROR HAS BEEN HIT IN THE CODE'")
-                os.system("say 'PLEASE RE-START THE BOT, AN ERROR HAS BEEN HIT IN THE CODE'")
-                my_position = 'error_detecting_button'
                 # breakpoint()
+                if current_stack:
+                    # Everytime pytesseract is used to read numbers from image, it will add a /n to the end
+                    current_stack = current_stack[:len(current_stack) - 1]
+                else:
+                    # Need to fill each place in current stack with something because I rely on it
+                    # when filling in the stacks of each player later
+                    current_stack = ''
+                first_street_stacks.append(current_stack)
+            # Take a second ss in case one of stacks cannot be detected in first ss
+            big_ss_back_up = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss_back_up.png",
+                                                    region=(600, 448, 810, 1030))
+            # print(f'first_street_stacks looks like {first_street_stacks}')
+            my_position, num_list, suit_list = generate_print_and_log_static_info()
 
             stack_tracker_start_of_street, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size = get_stack_sizes_and_pot_size_and_fold_tracker(
                 my_position, big_blind, first_run_stacks=first_street_stacks, first_time_on_street=True)
@@ -1059,8 +1049,7 @@ def run_new_hand(extra_information={},
                 print('####################  BOARD WAS MISDETECTED, FOLDING CURRENT HAND  ###########################')
                 logger.info('####################  BOARD WAS MISDETECTED, FOLDING CURRENT HAND  ###########################')
                 print(f'We are on street {determine_on_what_street()}')
-                logger.info('We are on street {determine_on_what_street()}')
-                return 'misdetected_hand_folding_and_moving_to_next_hand'
+                logger.info(f'We are on street {determine_on_what_street()}')
 
 
 def generate_print_and_log_static_info():
@@ -1093,13 +1082,18 @@ while True:
                                                            suit_list=[],
                                                            my_position=None,
                                                            streets_completed={'pre_flop_play': False, 'on_flop': False, 'on_turn': False, 'on_river': False, 'first_run': True})  # ENTRY POINT!!!!
-            # Just so that I am clicking ONE TIME when FOLDING, click here only
-            # If we are here, it means we have broken out of current hand for whatever reason
+            # I don't want to raise an Exception each time we come to an end of street,
+            # So simply fold if we are here - it means the current hand has ended, since we
+            # are returning out of run_new_hand() function
+            while not is_it_my_turn_to_act():
+                time.sleep(1)
             click_fold_call_bet('FOLD', 10, 1, {})
 
         except Exception as err:
             os.system("echo 'An error has been hit, folding hand and re-starting the bot!!'")
             os.system("say 'An error has been hit, folding hand and re-starting the bot!!'")
+            while not is_it_my_turn_to_act():
+                time.sleep(1)
             click_fold_call_bet('FOLD', 10, 1, {})
             logging.exception('Hit an Exception in code, see test2.txt for more details')
             print(f'Exception in code hit, it looks like: {err}')

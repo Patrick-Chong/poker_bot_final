@@ -201,9 +201,10 @@ def generate_num_list_from_my_hand():
 			num_list[pos] = '5'
 
 	if not all(card in common_num_cards for card in num_list) or len(num_list) < 6:
-		print('######## Misdetected a card pre_flop, folding hand #########')
-		logging.error('######## Misdetected a card pre_flop, folding hand #########')
-		# TO DO: SAVE DOWN MISDETECTED HAND/CARD INTO MISDETECTED FOLDER/
+		print('######## Misdetected num_list, folding hand #########')
+		print(f'######## num_list detected looks like {num_list} #########')
+		logging.error('######## Misdetected a card on board, folding hand #########')
+		logging.error(f'######## num_list detected looks like {num_list} #########')
 		# ss_of_my_hand.show()
 		# breakpoint()
 

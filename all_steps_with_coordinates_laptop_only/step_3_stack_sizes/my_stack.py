@@ -177,6 +177,79 @@ def adjust_pot_size(stack_tracker, pot_size):
 		return pot_size
 
 
+def back_up_stack_detection(stack_tracker, current_pos, fold_tracker):
+	back_up_stacks = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss_back_up.png"
+	image_all_stacks = Image.open(back_up_stacks)
+	stack_segments = [(285, 993, 390, 1026),
+					  (0, 690, 93, 721),
+					  (47, 283, 143, 308),
+					  (299, 40, 382, 69),
+					  (546, 283, 630, 309),
+					  (584, 690, 689, 721),
+					  ]
+	first_run_stacks = []
+	for pos, stack_position in enumerate(stack_segments, 1):
+		# if pos == 1:
+		# start with my stack and go round clockwise
+		cropped_im = image_all_stacks.crop(stack_position)
+		# cropped_im.show()
+
+		cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png")
+		cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png"
+		im = Image.open(cropped_im_path)
+		new_im = im.resize((140, 45))
+		current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
+
+		if current_stack:
+			current_stack = current_stack[:len(current_stack) - 1]
+		else:
+			current_stack = ''
+		first_run_stacks.append(current_stack)
+
+	for current_stack in first_run_stacks:
+		fold_tracker_pos = current_pos
+		if fold_tracker[fold_tracker_pos]:  # N.B. because of indexing, fold_tracker's pos is one behind
+			stack_tracker[current_pos] = 0
+		else:
+			if current_stack:
+				# Edge case, people with 0 in stack because they've gone all in seems to be detected as (@) always
+				if '@' or ('(' and ')') in current_stack:
+					stack_tracker[current_pos] = 0
+					continue
+
+				print(f'current_stack first time on street: {current_stack}')
+
+				temp_stack = ''
+				for potential_num in current_stack:
+					if potential_num.isdigit():
+						temp_stack+=potential_num
+					if potential_num == '.':
+						if '.' not in temp_stack:  # just add one, sometimes two detected
+							temp_stack += potential_num
+
+				if '.' not in temp_stack:
+					if len(temp_stack) == 1:
+						current_stack = temp_stack
+					if len(temp_stack) == 2:
+						current_stack = temp_stack
+					if len(temp_stack) == 3:
+						current_stack = temp_stack[:1] + '.' + temp_stack[1:]
+					if len(temp_stack) == 4:
+						current_stack = temp_stack[:2] + '.' + temp_stack[2:]
+					elif len(temp_stack) == 5:
+						current_stack = temp_stack[:3] + '.' + temp_stack[3:]
+
+				# As per comment above, we know 86 vs. 0.86 if 0 is leading digit
+				if temp_stack:
+					if temp_stack[0] == 0:
+						current_stack = temp_stack[0] + '.' + temp_stack[1:3]
+				if '.' in current_stack:
+					decimal_index = current_stack.index('.')
+					current_stack = current_stack[:decimal_index + 2]
+				stack_tracker[current_pos] = float(current_stack)
+	return stack_tracker
+
+
 def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_run_stacks=None, first_time_on_street=False):
 	"""
 	crop_rectangle tuple represents
@@ -195,9 +268,7 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 	# first_run_stacks = ['88.54', '27.66', '69.55', '68.99', '37.24', '27.50']
 
 	# Grab stacks from each position in the ss
-	if first_run_stacks:
-		image_all_stacks = Image.open(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png")
-	else:
+	if not first_run_stacks:
 		first_run_stacks = []
 		image_all_stacks = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png",
 						region=(600, 448, 810, 1030))
@@ -236,8 +307,12 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 			stack_tracker[current_pos] = 0
 		else:
 			if current_stack:
+				# Edge case, people with 0 in stack because they've gone all in seems to be detected as (@) always
+				if ('@' in current_stack) or (('(' and ')') in current_stack):
+					stack_tracker[current_pos] = 0
+					continue
+
 				print(f'current_stack first time on street: {current_stack}')
-				stack_tracker[current_pos] = current_stack
 
 				# Very often a weird char is detected in stack, but the numbers are all correct,
 				# so what I'll do is keep all the numbers and remove everything else, and
@@ -272,12 +347,18 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 				if '.' in current_stack:
 					decimal_index = current_stack.index('.')
 					current_stack = current_stack[:decimal_index + 2]
-				stack_tracker[current_pos] = float(current_stack)
+				try:
+					stack_tracker[current_pos] = float(current_stack)
+				except:
+					# Try detecting stacks a second time
+					stack_tracker = back_up_stack_detection(stack_tracker, current_pos, fold_tracker)
+					break
 
 		current_pos += 1  # moving current_pos clockwise starting from my position
 		current_pos = current_pos % 7
 		if current_pos == 0:
 			current_pos = 1
+
 	if not first_time_on_street:
 		pot_size = get_pot_size(image_all_stacks, big_blind)
 		pot_size = adjust_pot_size(stack_tracker, pot_size)
