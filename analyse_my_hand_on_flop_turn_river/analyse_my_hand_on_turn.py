@@ -135,13 +135,23 @@ class AnalyseTurnDecision:
         If I had any of the nutted houses, it is dealt with before this function overhouse, quads, etc.
         """
 
-        # N.B. in app.py on_turn analysis I have generic if SPRs <= 1 and I have anything rated and I was aggressot on flop -> BET
+        # N.B. in app.py on_turn analysis I have generic if SPRs <= 1 and I have anything rated and I was aggressor on flop -> BET
         if extra_information.get('checked_on_flop') and my_SPR_before_any_betting <= 1 or higest_SPR_of_other_players_in_pot <= 1:
             # made_hand_but_pot_dominated contains all weaker houses
             if hand_ratings_turn1_summary.get('made_hand_but_pot_dominated') or hand_ratings_turn2_summary.get('made_hand_but_pot_dominated') or \
                 AMHOT.turned_trips_tcp_with_overcards_turn1 or AMHOT.turned_trips_tcp_with_overcards_turn2:
                 # See further down for trips analysis, I do cover low SPR
                 return 'BET', False
+
+        # V IMP dr1_scenario8 flop not paired, turn paired top card and I have second nut house
+        # other board straight was completed on the flop (paired on the turn, but doesn't matter as much)
+        # Opp has SPR 1.15, they BET and I am FOLDING, not good should defo call off ; they were aggressor on flop
+        # TODO: not adding that flop straight was completed on other board, can add later
+        if (not AMHOF.is_board_paired_on_flop1 and AMHOT.turned_second_nut_house_turn2) or \
+                (not AMHOF.is_board_paired_on_flop2 and AMHOT.turned_second_nut_house_turn1):
+            if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
+                return 'BET', False  # SPR too shallow to do anything else
+
 
         # Treat nut house separately (top card paired***)
         if AMHOT.turned_nut_house_turn1 or AMHOT.turned_nut_house_turn2:
@@ -276,6 +286,49 @@ class AnalyseTurnDecision:
                 # TODO: Consider splitting this out into more scenarios; like who was aggressor on flop, was board paired on flop, etc.
                 # Can't go wrong with just betting for now.
                 return 'BET', False
+
+        # Same as above trips, tcp with 3 or more overs and nut straight
+        # OR just trips tcp and nut straight
+        # dr1_scenario1 in this case I have 4 over and was aggressor on flop
+        if (AMHOT.AKQJ10_nut_straight_in_my_hand_turn1 and AMHOT.turned_trips_tcp_with_three_or_more_overcards_turn2) or \
+                (AMHOT.AKQJ10_nut_straight_in_my_hand_turn2 and AMHOT.turned_trips_tcp_with_three_or_more_overcards_turn1):
+            if extra_information.get('checked_on_flop') or extra_information.get('i_bet_on_flop'):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    return 'CALL', False
+            # opp bet on flop
+            else:
+                # I am IP
+                if no_players_to_act_ahead_of_me == 0:
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+                    else:
+                        return 'CALL', False
+                # I am OOP
+                # TODO: fold to 3-bet? don't think I would tbf
+                if guy_to_right_bet_size:
+                    return 'CALL', False
+
+        # Another corollary from above scenario; I have just trips from flop not necessarily any overs
+        # But have nut straight on other turn, and was aggressor on flop
+        # SEMI-bluff
+        if (AMHOT.AKQJ10_nut_straight_in_my_hand_turn1 and AMHOT.turned_trips_turn2) or \
+                (AMHOT.AKQJ10_nut_straight_in_my_hand_turn2 and AMHOT.turned_trips_turn1):
+            # if I was not aggressor on flop, DO NOT bet here, take the free card; your trips could be dead
+            if extra_information.get('i_bet_on_flop'):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+
+        # Another corollary from above scenario; we are heads up, I am IP, and opp is betting
+        # As long as I have nut straight, keep calling, if I have trips on other board.
+        # Some opp may be betting with just straight
+        # TODO: check on river too that if heads up I am calling down a BET
+        if (AMHOT.AKQJ10_nut_straight_in_my_hand_turn1 and AMHOT.turned_trips_turn2) or \
+                (AMHOT.AKQJ10_nut_straight_in_my_hand_turn2 and AMHOT.turned_trips_turn1):
+            if no_players_to_act_ahead_of_me == 0 and no_players_in_pot == 2:
+                if guy_to_right_bet_size:
+                    return 'CALL', False
 
         # TODO: consider removing the next 3 batches of scenarios? - leave them for now; I want to make my decisions easy, this leaves
         # a potentially very awkward decision on the river.
@@ -1076,6 +1129,7 @@ class AnalyseTurnDecision:
         # bot_run40_scenario6 nut straight with second set on one turn, other turn top two pair second nut flush draw; no straight was completed
         # on this turn on the flop, and I was aggressor on flop -> BET get it in
         # If I have nut straight with decent redraw one turn, and other turn something decent like two pair with flush draw -> GET IT IN
+        # dr1_scenario6 nut straight one turn, other turn some straight
         if (AMHOT.turned_nut_straight_turn1 and (AMHOT.turned_nut_flush_draw_turn1 or AMHOT.turned_second_nut_flush_draw_turn1 or AMHOT.turned_some_set_turn1) and
                 (AMHOT.turned_nut_flush_draw_turn2 or AMHOT.turned_second_nut_flush_draw_turn2) and (AMHOT.turned_top_two_pair_regardless_of_straight_compl_turn2 or
                     AMHOT.turned_two_pair_with_top_pair_regardless_of_straight_compl_turn2)) or \

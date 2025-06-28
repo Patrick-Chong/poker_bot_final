@@ -2097,6 +2097,7 @@ class FillHandOnFlop(FlopHelper):
             for card in self.num_list:
                 if card > self.flop1_nums[2]:
                     overcards_flop1_count += 1
+
             top_card_paired_trips_three_more_overcards_flop1 = True if overcards_flop1_count >=3 and top_card_paired_trips_three_more_overcards_flop1 else False
             top_card_paired_trips_less_than_three_overcards_flop1 = True if overcards_flop1_count < 3 and top_card_paired_trips_three_more_overcards_flop1 else False
         if self.high_or_low_paired_board_flop2 == 'high':
@@ -2138,7 +2139,6 @@ class FillHandOnFlop(FlopHelper):
         if self.flop2_nums[0] in self.num_list:
             non_top_card_paired_trips_three_more_overcards_flop2 = False
             non_top_card_paired_trips_less_than_three_overcards_flop2 = False
-
         return top_card_paired_trips_three_more_overcards_flop1, top_card_paired_trips_three_more_overcards_flop2, \
                top_card_paired_trips_less_than_three_overcards_flop1, top_card_paired_trips_less_than_three_overcards_flop2, \
                non_top_card_paired_trips_three_more_overcards_flop1, non_top_card_paired_trips_three_more_overcards_flop2, \

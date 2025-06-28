@@ -1346,9 +1346,9 @@ class FillMyHandOnTurn:
 
         # Nullifying
         if self.did_board_pair_on_turn1 or self.did_flush_completed_on_turn1:
-            two_cards_completing_AKQJ10_straight_turn1 = [[]]
+            two_cards_completing_AKQJ10_straight_turn1 = []
         if self.did_board_pair_on_turn2 or self.did_flush_completed_on_turn2:
-            two_cards_completing_AKQJ10_straight_turn2 = [[]]
+            two_cards_completing_AKQJ10_straight_turn2 = []
 
         return two_cards_completing_AKQJ10_straight_turn1, two_cards_completing_AKQJ10_straight_turn2
 

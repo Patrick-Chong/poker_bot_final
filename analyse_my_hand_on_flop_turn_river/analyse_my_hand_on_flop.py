@@ -252,6 +252,41 @@ class AnalyseFlopDecision:
                 if am_i_in_position_to_bettor:
                     return 'CALL', False
 
+        # dr1_flop_scenario10 I have trips tcp 5 overcards (N.B. 4 overcards is 50% to hit by river)
+        # Other board I have closed nut straight (AKQJ10), there is a flush draw that I don't have
+        if (AMHOF.flopped_trips_tcp_four_more_overcards_flop1 and AMHOF.flopped_nut_straight_flop2) or \
+            (AMHOF.flopped_trips_tcp_four_more_overcards_flop2 and AMHOF.flopped_nut_straight_flop1):
+            if not guy_to_right_bet_size:
+                return 'BET', True
+            else:
+                # if the straight board is closed and no flush draw, then get it in (or if flush draw and i have it, get it in)
+                if (AMHOF.flopped_nut_straight_flop1 and AMHOF.open_or_closed_straight_flop1=='C' and (AMHOF.is_flop1_rainbow or AMHOF.flopped_any_flush_draw_flop1)) or \
+                        (AMHOF.flopped_nut_straight_flop2 and AMHOF.open_or_closed_straight_flop2=='C' and (AMHOF.is_flop2_rainbow or AMHOF.flopped_any_flush_draw_flop2)):
+                    return 'BET', False
+                # otherwise CALL to check that I still have nuts on the straight board, idea is to get it in on turn with NUTs + DRAW
+                # Even if 3-bet I am calling off, I have way too much equity
+                return 'CALL', False
+
+        # Same as above; 4 or more overcard tcp trips one flop
+        # Other one nut wrap any flush draw, or 10 or higher flush draw and any wrap nothing completed OR nut wrap on rainbow
+        # BET -> GET IT IN
+        breakpoint()
+        # TODO: if nut wrap any flush draw, can be dominated? Reconsider but I'm happy with getting the others in
+        if (AMHOF.flopped_trips_tcp_four_more_overcards_flop1 and (
+                (AMHOF.flopped_nut_wrap_on_any_flop2 and AMHOF.flopped_any_flush_draw_flop2) or
+                (AMHOF.flopped_nut_flush_draw_above_ten_flop2 and AMHOF.flopped_any_wrap_draw_flop2) or
+                (AMHOF.flopped_nut_wrap_on_rainbow_flop2 and (AMHOF.over_pair_non_completed_flop2 or AMHOF.flopped_top_two_pair_flop2)))
+        ):
+            return 'BET', True
+        if (AMHOF.flopped_trips_tcp_four_more_overcards_flop2 and (
+                (AMHOF.flopped_nut_wrap_on_any_flop1 and AMHOF.flopped_any_flush_draw_flop1) or
+                (AMHOF.flopped_nut_flush_draw_above_ten_flop1 and AMHOF.flopped_any_wrap_draw_flop1) or
+                (AMHOF.flopped_nut_wrap_on_rainbow_flop1 and (AMHOF.over_pair_non_completed_flop1 or AMHOF.flopped_top_two_pair_flop1)))
+        ):
+            return 'BET', True
+
+
+
         # Trips top card paired 3 or more overs + nut flush or nut wrap draws other board
         # bot_run113_scenario1 I have trips tcp one flop and other I have above 10 high flush draw with inside straight draw
         if (AMHOF.flopped_trips_tcp_three_more_overcards_flop1 and any([hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary])) or \
@@ -430,6 +465,7 @@ class AnalyseFlopDecision:
         # SEMI-BLUFF
         # bot_run12 - scenario4_trips_under_card_paired_with_three_or_more_over-cards_nothing_complete_ob
         # bot_run28_scenario5 trips with 3 over-cards and nothing much on ob
+        # dr1_flop scenario9 - doesn't work out because guy in position raised I am second last to act, but it's not bad :)
         if (AMHOF.flopped_non_top_card_paired_trips_three_more_overcards_flop1 and flopped_something_weak_flop2) or \
                 (AMHOF.flopped_non_top_card_paired_trips_three_more_overcards_flop2 and flopped_something_weak_flop1):
             # TO BE CLEAR: This is a one and done type deal - if anyone bets behind me -> FOLD.
@@ -531,6 +567,11 @@ class AnalyseFlopDecision:
                     return 'BET', False
                 else:
                     if not has_it_been_three_bet:
+                        # board paired will not be dry so it will be other flop if either is dry
+                        # dr1_scenario11; read test notes, better to check raise OOP because it will be hard to play on turn if I don't hit something
+                        # I've given this thought - it is correct.
+                        if (AMHOF.dry_flop1 or AMHOF.dry_flop2) and not am_i_in_position_to_bettor:
+                            return 'BET', False
                         return 'CALL', False
             if guy_to_right_bet_size and not has_it_been_three_bet:
                 # Only worth continuing if SPR is high enough, to add I am in position continue only?
@@ -559,7 +600,6 @@ class AnalyseFlopDecision:
                 if no_players_to_act_ahead_of_me == 0 and lowest_SPR_of_other_players_in_pot >= 3:
                     if not guy_to_right_bet_size:
                         return 'BET', False
-
 
         # Check/Folding
         if guy_to_right_bet_size:
@@ -1305,7 +1345,7 @@ class AnalyseFlopDecision:
         # highest_SPR_of_other_players_in_pot use this and my_SPR_before_betting to make better decisions
         # As opp's SPR could be < 1, not just my SPR.
         lowest_spr_of_bettors_and_callers, highest_spr_of_bettors_and_callers = None, None
-        pos_of_bettors_and_callers = [opp for opp in bet_tracker if bet_tracker[opp]]
+        pos_of_bettors_and_callers = [opp for opp in bet_tracker if bet_tracker[opp] if opp != my_position]
         highest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
         lowest_SPR_of_other_players_in_pot = min(SPR_of_table_not_including_me.values())
         if guy_to_right_bet_size:
@@ -1326,7 +1366,7 @@ class AnalyseFlopDecision:
         # That (I think) is considered is if I bet and someone raises all in
         # then I fold, but I have 3-bet detection that will just consider that a bet if the raise is not big enough!
         danger_zone_spr = True if (4 <= my_SPR_before_any_betting > 1.5) or (4 >= highest_SPR_of_other_players_in_pot > 1.5) else False
-        
+
         # TO DO: If my SPR is <= 1 on the flop, if I hit anything except for weak draw on either hand
         # and SPR <= 1, I should auto go all in on flop for sure.
         # N.B. just to note that if it is multi-way it can easily be SPR <= 1, but I think still

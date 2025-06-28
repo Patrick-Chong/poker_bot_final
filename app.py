@@ -182,11 +182,12 @@ def my_SPR_calculator(stack_tracker_start_of_street, pot_size,biggest_bet,
     # because I use this to calculate higest_SPR_of_other_players_in_pot, and this should NOT include me!
 
     # Fill in opponent's SPR
+    # N.B. round(10,2) -> 10    round(10.93284023, 2) -> 10.93
     for opp in stack_tracker_start_of_street:
         if biggest_bet:
-            SPR_of_table_not_including_me[opp] = stack_tracker_start_of_street[opp] / biggest_bet
+            SPR_of_table_not_including_me[opp] = round(stack_tracker_start_of_street[opp] / biggest_bet, 2)
         else:
-            SPR_of_table_not_including_me[opp] = stack_tracker_start_of_street[opp] / pot_size
+            SPR_of_table_not_including_me[opp] = round(stack_tracker_start_of_street[opp] / pot_size, 2)
 
     # V IMP, set my SPR to 0 in SPR_of_table_not_including_me, because I use this to
     # calculate higest_SPR_of_other_players_in_pot
@@ -198,7 +199,7 @@ def my_SPR_calculator(stack_tracker_start_of_street, pot_size,biggest_bet,
     else:
         my_SPR = stack_tracker_start_of_street[my_position] / pot_size
 
-    return my_SPR, (stack_tracker_start_of_street[my_position] / pot_size), SPR_of_table_not_including_me
+    return round(my_SPR, 2), round((stack_tracker_start_of_street[my_position] / pot_size), 2), SPR_of_table_not_including_me
 
 
 def are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
@@ -268,6 +269,12 @@ def are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
         return False
     if no_players_in_pot >= 2 and no_players_to_act_ahead_of_me <= 1:
         # see bot_run42_flop_scenario_10
+        return False
+
+    if pot_size <= big_blind * 10.5:
+        # See dr1 at time 4:58
+        # 0.6 BB and pot is 6.3 ; I would bet in real life.
+        # TODO: if I find any smaller, add it here and change the condition
         return False
 
     if street_we_are_on == 'flop' and (my_SPR_before_any_betting >= 7 and higest_SPR_of_other_players_in_pot >= 7):
