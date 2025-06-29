@@ -4,6 +4,10 @@ import logging
 import sys
 import os
 from PIL import Image
+
+from all_steps_with_coordinates_laptop_only.step_7_detect_whos_turn_to_act.whos_turn_to_act import is_it_my_turn_to_act
+from all_steps_with_coordinates_laptop_only.step_2_my_hand.is_my_hand_folded import check_if_my_cards_are_live
+
 logging.basicConfig(filename='test2.txt',
                     filemode='a',
                     format='%(asctime)s, %(message)s',
@@ -40,7 +44,7 @@ def bot_detection(top_left_image_path, top_right_image_path):
 
 def click_fold_call_bet(action, my_SPR_before_any_betting, my_position, stack_tracker_my_turn,
                         check_raise_conditions_met=False, guy_to_right_bet_size=0,
-                        expected_street=None, SPR_of_table_not_including_me={}):
+                        expected_street=None, SPR_of_table_not_including_me={}, it_is_my_turn=False):
     """
     'action' argument will be one of three input strings: 'CALL', "FOLD", 'BET'.
     Note that Call/check and bet/raise are the same button, so just use the same name.
@@ -67,7 +71,10 @@ def click_fold_call_bet(action, my_SPR_before_any_betting, my_position, stack_tr
             print('##### I AM CHECK RAISING, HENCE THE CHECK HERE######')
             logger.info('##### I AM CHECK RAISING, HENCE THE CHECK HERE ######')
             action = 'CALL'  # this is a CHECK
-
+    if not it_is_my_turn:
+        while not is_it_my_turn_to_act() and check_if_my_cards_are_live():
+            print('#### Waiting until its my turn to ACT TO FOLD! #####')
+            time.sleep(1)
     if action == 'FOLD':
         pyautogui.moveTo(320, 790)
         pyautogui.write('9')
