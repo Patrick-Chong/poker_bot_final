@@ -285,7 +285,15 @@ class AnalyseFlopDecision:
         ):
             return 'BET', True
 
-
+        # dr2_scenario1 trips tcp four or more overs, other flop nothing completed
+        # I am IP to bettor, SPR of myself and opp betting >= 3.
+        # SHOULD CALL at least for sure
+        # N.B. If I am OOP, then there are better spots to continue
+        if (AMHOF.flopped_trips_tcp_four_more_overcards_flop1 and AMHOF.nothing_completed_flop2) or \
+                (AMHOF.flopped_trips_tcp_four_more_overcards_flop2 and AMHOF.nothing_completed_flop1):
+            if guy_to_right_bet_size and not has_it_been_three_bet and am_i_in_position_to_bettor:
+                if my_SPR_before_any_betting >= 4 and lowest_spr_of_bettors_and_callers >= 4:
+                    return 'CALL', False
 
         # Trips top card paired 3 or more overs + nut flush or nut wrap draws other board
         # bot_run113_scenario1 I have trips tcp one flop and other I have above 10 high flush draw with inside straight draw
@@ -1204,6 +1212,7 @@ class AnalyseFlopDecision:
                                      flopped_something_weak_flop1, flopped_something_weak_flop2,
                                      higest_SPR_of_other_players_in_pot, no_players_in_pot,
                                      highest_spr_of_bettors_and_callers, lowest_spr_of_bettors_and_callers):
+
         # rr1_flop scenario3 inside straight draw to nut straight AKQJ10 nut flush draw, other board top two pair above 10, nothing completed
         if (AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_inside_straight_draw_on_flop1 and AMHOF.flopped_top_two_pair_flop2 and AMHOF.nothing_completed_flop2) or \
                 (AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.flopped_inside_straight_draw_on_flop2 and AMHOF.flopped_top_two_pair_flop1 and AMHOF.nothing_completed_flop1):
@@ -1254,6 +1263,13 @@ class AnalyseFlopDecision:
                 if no_players_in_pot <= 3 and no_players_to_act_ahead_of_me == 0:
                     if not guy_to_right_bet_size:
                         return  'BET', False
+
+        # dr2_scenario2 top set nut wrap on small straight completed board. 2 5 6 and I have 66789
+        # Other flop I have nut wrap with some (baby in this case) flush draw
+        # Defo enough to get it in
+        if (AMHOF.flopped_what_set_flop1=='top' and AMHOF.flopped_nut_wrap_on_any_flop1 and AMHOF.flopped_nut_wrap_on_any_flop2 and (AMHOF.flopped_any_flush_draw_flop2 or AMHOF.is_flop2_rainbow)) or \
+                (AMHOF.flopped_what_set_flop2 == 'top' and AMHOF.flopped_nut_wrap_on_any_flop2 and AMHOF.flopped_nut_wrap_on_any_flop1 and (AMHOF.flopped_any_flush_draw_flop1 or AMHOF.is_flop1_rainbow)):
+            return 'BET', True
 
         if guy_to_right_bet_size:
             return 'FOLD', False

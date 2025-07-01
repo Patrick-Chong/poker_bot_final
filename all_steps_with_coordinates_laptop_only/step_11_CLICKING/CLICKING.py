@@ -72,7 +72,10 @@ def click_fold_call_bet(action, my_SPR_before_any_betting, my_position, stack_tr
             logger.info('##### I AM CHECK RAISING, HENCE THE CHECK HERE ######')
             action = 'CALL'  # this is a CHECK
     if not it_is_my_turn:
-        while not is_it_my_turn_to_act() and check_if_my_cards_are_live():
+        while not is_it_my_turn_to_act():
+            if not check_if_my_cards_are_live():
+                # Means I have folded! 
+                return
             print('#### Waiting until its my turn to ACT TO FOLD! #####')
             time.sleep(1)
     if action == 'FOLD':
