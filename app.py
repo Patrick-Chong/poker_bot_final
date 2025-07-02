@@ -507,7 +507,9 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
     stack_tracker_my_turn_on_flop, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size = get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     biggest_bet = max(stack_tracker_start_of_street[opp] - stack_tracker_my_turn_on_flop[opp] for opp in fold_tracker if not fold_tracker[opp])
-    bet_tracker = {opp:True if stack_tracker_start_of_street[opp] - stack_tracker_my_turn_on_flop[opp] else False for opp in stack_tracker_my_turn_on_flop if opp != my_position}
+    bet_tracker = {opp:False for opp in fold_tracker if not fold_tracker[opp]}
+    if not is_pot_size_same_as_total_pot_size:
+        bet_tracker = {opp:True if stack_tracker_start_of_street[opp] - stack_tracker_my_turn_on_flop[opp] else False for opp in stack_tracker_my_turn_on_flop if opp != my_position}
 
     # Below can easily be calculated by comparing stack sizes as described above
     guy_to_right_bet_size = check_real_bet(biggest_bet, pot_size, stack_tracker_my_turn_on_flop,
@@ -518,7 +520,9 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
 
     # Returning pos_of_bettor from this function- it will return a value only if someone bets, then on next street you have
     # more info on whether this person bets again - this is extremely handy if you are in position to them!
-    am_i_in_position_to_bettor, pos_of_bettor = am_i_in_position_to_bettor_calculator(bet_tracker, guy_to_right_bet_size, my_position=my_position)
+    am_i_in_position_to_bettor, pos_of_bettor = False, None
+    if guy_to_right_bet_size:
+        am_i_in_position_to_bettor, pos_of_bettor = am_i_in_position_to_bettor_calculator(bet_tracker, guy_to_right_bet_size, my_position=my_position)
     my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me = my_SPR_calculator(stack_tracker_start_of_street, pot_size, biggest_bet,
                                                                                          my_position=my_position)
 
@@ -585,9 +589,6 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
                 # f'\nfold_tracker = {fold_tracker} '
                 # f'\nno_players_to_act_ahead_of_me = {no_players_to_act_ahead_of_me} '
                 # f'\nno_players_in_pot = {no_players_in_pot} '
-                # f'\nstack_tracker_start_of_street = {stack_tracker_start_of_street} '
-                # f'\nSPR_of_table_not_including_me ={SPR_of_table_not_including_me} '
-                # f'\nbet_tracker = {bet_tracker} '
                 f'\nmy_SPR = {my_SPR} '
                 f'\nmy_SPR_before_any_betting = {my_SPR_before_any_betting} '
                 f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
@@ -609,7 +610,9 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
     stack_tracker_my_turn_on_turn, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size = get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     biggest_bet = max(stack_tracker_start_of_street[opp] - stack_tracker_my_turn_on_turn[opp] for opp in fold_tracker if not fold_tracker[opp])
-    bet_tracker = {opp: True if stack_tracker_start_of_street[opp] - stack_tracker_my_turn_on_turn[opp] else False for opp in stack_tracker_my_turn_on_turn if opp != my_position}
+    bet_tracker = {opp: False for opp in fold_tracker if not fold_tracker[opp]}
+    if not is_pot_size_same_as_total_pot_size:
+        bet_tracker = {opp: True if stack_tracker_start_of_street[opp] - stack_tracker_my_turn_on_turn[opp] else False for opp in stack_tracker_my_turn_on_turn if opp != my_position}
 
     # Below can easily be calculated by comparing stack sizes as described above
     guy_to_right_bet_size = check_real_bet(biggest_bet, pot_size, stack_tracker_my_turn_on_turn,
@@ -620,8 +623,9 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
 
     # Returning pos_of_bettor from this function- it will return a value only if someone bets, then on next street you have
     # more info on whether this person bets again - this is extremely handy if you are in position to them!
-    am_i_in_position_to_bettor, pos_of_bettor = am_i_in_position_to_bettor_calculator(bet_tracker, guy_to_right_bet_size,
-                                                                       my_position=my_position)
+    am_i_in_position_to_bettor, pos_of_bettor = False, None
+    if guy_to_right_bet_size:
+        am_i_in_position_to_bettor, pos_of_bettor = am_i_in_position_to_bettor_calculator(bet_tracker, guy_to_right_bet_size, my_position=my_position)
     my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me = my_SPR_calculator(stack_tracker_start_of_street,
                                                                                          pot_size, biggest_bet,
                                                                                          my_position=my_position)
@@ -691,9 +695,6 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
           # f'\nfold_tracker = {fold_tracker} '
           # f'\nno_players_to_act_ahead_of_me = {no_players_to_act_ahead_of_me} '
           # f'\nno_players_in_pot = {no_players_in_pot} '
-          # f'\nstack_tracker_start_of_street = {stack_tracker_start_of_street} '
-          # f'\nSPR_of_table_not_including_me ={SPR_of_table_not_including_me} '
-          # f'\nbet_tracker = {bet_tracker} '
           f'\nmy_SPR = {my_SPR} '
           f'\nmy_SPR_before_any_betting = {my_SPR_before_any_betting} '
           f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
@@ -716,7 +717,9 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
     stack_tracker_my_turn_on_river, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size = get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     biggest_bet = max(stack_tracker_start_of_street[opp] - stack_tracker_my_turn_on_river[opp] for opp in fold_tracker if not fold_tracker[opp])
-    bet_tracker = {opp: True if stack_tracker_start_of_street[opp] - stack_tracker_my_turn_on_river[opp] else False for opp in stack_tracker_my_turn_on_river if opp != my_position}
+    bet_tracker = {opp: False for opp in fold_tracker if not fold_tracker[opp]}
+    if not is_pot_size_same_as_total_pot_size:
+        bet_tracker = {opp: True if stack_tracker_start_of_street[opp] - stack_tracker_my_turn_on_river[opp] else False for opp in stack_tracker_my_turn_on_river if opp != my_position}
 
     # Below can easily be calculated by comparing stack sizes as described above
     guy_to_right_bet_size = check_real_bet(biggest_bet, pot_size, stack_tracker_my_turn_on_river,
@@ -725,9 +728,9 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
     guy_to_right_bet_size = False if is_pot_size_same_as_total_pot_size else guy_to_right_bet_size
     has_it_been_three_bet = True if check_real_three_bet(biggest_bet, pot_size) else False
 
-
-    am_i_in_position_to_bettor, pos_of_bettor = am_i_in_position_to_bettor_calculator(bet_tracker, guy_to_right_bet_size,
-                                                                       my_position=my_position)
+    am_i_in_position_to_bettor, pos_of_bettor = False, None
+    if guy_to_right_bet_size:
+        am_i_in_position_to_bettor, pos_of_bettor = am_i_in_position_to_bettor_calculator(bet_tracker, guy_to_right_bet_size, my_position=my_position)
     my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me = my_SPR_calculator(stack_tracker_start_of_street,
                                                                                          pot_size, biggest_bet,
                                                                                          my_position=my_position)
@@ -790,9 +793,6 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
           # f'\nfold_tracker = {fold_tracker} '
           # f'\nno_players_to_act_ahead_of_me = {no_players_to_act_ahead_of_me} '
           # f'\nno_players_in_pot = {no_players_in_pot} '
-          # f'\nstack_tracker_start_of_street = {stack_tracker_start_of_street} '
-          # f'\nSPR_of_table_not_including_me ={SPR_of_table_not_including_me} '
-          # f'\nbet_tracker = {bet_tracker} '
           f'\nmy_SPR = {my_SPR} '
           f'\nmy_SPR_before_any_betting = {my_SPR_before_any_betting} '
           f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '

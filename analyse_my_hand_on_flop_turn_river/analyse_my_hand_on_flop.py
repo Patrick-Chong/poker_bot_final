@@ -1753,7 +1753,7 @@ class AnalyseFlopDecision:
                 if guy_to_right_bet_size and not has_it_been_three_bet:
                     # At least one caller to the BET apart from me
                     if sum(bet_tracker[opp] for opp in bet_tracker if opp != my_position) >= 2:
-                        return 'CALl', False
+                        return 'CALL', False
 
         # bot_run63_scenario4 similar to above but someone bet, it is my turn to act and lots of players behind me who checked or are yet to act
         # IDENTICAL TO THE ABOVE bot_run35, but here I also have top two pair, and so I am lowering threshold of SPR to >= 4,

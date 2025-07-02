@@ -102,26 +102,43 @@ def get_total_pot_including_bets(image_all_stacks, pot_size):
 	cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/total_pot_size.png")
 	cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/total_pot_size.png"
 	im = Image.open(cropped_im_path)
-	new_im = im.resize((100, 45))
+	new_im = im.resize((110, 45))
 	# new_im.show()
 	# breakpoint()
 
 	total_pot_size = pytesseract.image_to_string(new_im, config='--psm 6')
 	total_pot_size = total_pot_size[:len(total_pot_size) - 1]  # remove \n at the end
-
-	if '.' not in total_pot_size:
-		final_pot_size = [char for char in total_pot_size if char.isdigit()]
-		final_pot_size = ''.join(final_pot_size)
-		if final_pot_size == '':
-			return 3
-		final_pot_size = float(final_pot_size)
-
-	final_pot_size = ''
-	for char in total_pot_size:
-		if char.isdigit() or char == '.':
-			final_pot_size += char
-
-	return float(final_pot_size) == pot_size
+	try:
+		total_pot_size = float(total_pot_size)
+		return total_pot_size
+	except:
+		final_total_pot_size = None
+		print(f'final_total_pot_size could not be detected, it looks like {final_total_pot_size}')
+		return final_total_pot_size
+	# try:
+	# 	total_pot_size = [char for char in total_pot_size if char.isdigit()]
+	# 	final_total_pot_size = ''.join(total_pot_size)  # it is a string here
+	# 	if final_total_pot_size:
+	# 		if final_total_pot_size[0] == '0' and len(final_total_pot_size) >= 2:
+	# 			return float(final_total_pot_size[0] + '.' + final_total_pot_size[1:])
+	#
+	# 	# TODO: monitor: I am going to assume that decimal place is always detected.
+	# 	# If not, then need to think of a way around knowing when it is actually there and when it is not.
+	# 	if '.' in pot_size:
+	# 		if len(final_total_pot_size) == 3:
+	# 			return float(final_total_pot_size[0] + '.' + final_total_pot_size[1:])
+	# 		elif len(final_total_pot_size) == 4:
+	# 			return float(final_total_pot_size[:2] + '.' + final_total_pot_size[2:])
+	# 		elif len(final_total_pot_size) == 5:
+	# 			return float(final_total_pot_size[:3] + '.' + final_total_pot_size[3:])
+	# 		else:
+	# 			print(f'More than 5 digits detected for final_total_pot_size, final_total_pot_size looks like {final_total_pot_size}')
+	# 			raise Exception(
+	# 				f'More than 5 digits detected for final_total_pot_size, final_total_pot_size looks like {final_total_pot_size}')
+	# except:
+	# 	final_total_pot_size = None
+	# 	print(f'final_total_pot_size could not be detected, it looks like {final_total_pot_size}')
+	# 	return final_total_pot_size
 
 
 def get_pot_size(image_all_stacks, big_blind):
@@ -246,11 +263,18 @@ def back_up_stack_detection(stack_tracker, current_pos, fold_tracker):
 				if '.' in current_stack:
 					decimal_index = current_stack.index('.')
 					current_stack = current_stack[:decimal_index + 2]
-				stack_tracker[current_pos] = float(current_stack)
+				try:
+					stack_tracker[current_pos] = float(current_stack)
+				except:
+					print(
+						f'tried detecting stack in pos {current_stack} looks like {current_stack} twice but failed, setting it to 0')
+					stack_tracker[current_pos] = 0
+				# TODO: more to consider, if we set stack to 0
 	return stack_tracker
 
 
-def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_run_stacks=None, first_time_on_street=False):
+def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_run_stacks=None,
+												  first_time_on_street=False):
 	"""
 	crop_rectangle tuple represents
 	(LEFT, UPPER, RIGHT, LOWER).
@@ -351,8 +375,9 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 					stack_tracker[current_pos] = float(current_stack)
 				except:
 					# Try detecting stacks a second time
+					print(f'stack in pos {current_pos} could not be detected, looks like {current_stack},'
+						  f'trying to detect it a second time')
 					stack_tracker = back_up_stack_detection(stack_tracker, current_pos, fold_tracker)
-					break
 
 		current_pos += 1  # moving current_pos clockwise starting from my position
 		current_pos = current_pos % 7
@@ -362,7 +387,9 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 	if not first_time_on_street:
 		pot_size = get_pot_size(image_all_stacks, big_blind)
 		pot_size = adjust_pot_size(stack_tracker, pot_size)
-		is_pot_size_same_as_total_pot_size = get_total_pot_including_bets(image_all_stacks, pot_size)
+		total_pot_incl_bets = get_total_pot_including_bets(image_all_stacks, pot_size)
+		print(f'total_pot_incl_bets looks like {total_pot_incl_bets}')
+		is_pot_size_same_as_total_pot_size = True if total_pot_incl_bets == pot_size else False
 	else:
 		is_pot_size_same_as_total_pot_size = True
 		pot_size = None
@@ -370,7 +397,7 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 
 
 # Stack_tracker and pot_size and fold_tracker
-# print(get_stack_sizes_and_pot_size_and_fold_tracker(my_position, 0.4))
+# print(get_stack_sizes_and_pot_size_and_fold_tracker(5, 0.4))
 
 
 ######  Test to get stack detection right #######

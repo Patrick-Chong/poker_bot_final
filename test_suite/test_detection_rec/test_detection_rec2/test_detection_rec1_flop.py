@@ -123,3 +123,54 @@ class TestScenarios(TestFlopScenarios):
         breakpoint()
         assert action_on_flop == 'BET'
         assert check_raise_hand_condition
+
+# dr2 scenario3 15:52
+    def test_bot_run_scenario3(self):
+        """
+        I top two pair with nut flush draw one flop, other flop nothing completed
+        I have two pair with top pair.
+        Both flops are draw heavy, which is fine.
+
+        I am last to act, there is a BET and a CALL, so two people interested in pot.
+        Everyone's SPR is high. Should defo call, writing this unit test to check
+        that it does call.
+
+        It is calling. It hit a different error which is now fixed in the code.
+        """
+        my_position = 5
+        num_list = [14, 13, 10, 9, 7, 3]
+        suit_list = ['S', 'H', 'H', 'C', 'C', 'S']
+        big_blind = 0.2
+
+        flop1, flop2 = [[9, 'D'], [4, 'D'], [3, 'H']], [[10, 'S'], [9, 'H'], [5, 'S']]
+        pot_size = 3.6
+        guy_to_right_bet_size = True
+        has_it_been_three_bet = False
+        no_players_to_act_ahead_of_me = 0
+        no_players_in_pot = 3
+        my_SPR = 5
+        my_SPR_before_any_betting = 14
+        bet_tracker = {1: False, 2:False, 3: True, 4: False, 6: True}
+        SPR_of_table_not_including_me = {6: 10, 1: 0, 2: 0, 3: 12, 4: 0}
+        am_i_in_position_to_bettor = False
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
+                             'checked_on_flop': True, 'pos_of_bettor_on_flop': None}
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list,
+                                                                                                        suit_list,
+                                                                                                        flop1, flop2,
+                                                                                                        my_position,
+                                                                                                        extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position,
+                                                                       num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary,
+                                                                       hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information, no_players_to_act_ahead_of_me,
+                                                                       my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet,
+                                                                       no_players_in_pot, SPR_of_table_not_including_me,
+                                                                       am_i_in_position_to_bettor, bet_tracker)
+        breakpoint()
+        assert action_on_flop == 'BET'
+        assert check_raise_hand_condition
