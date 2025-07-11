@@ -422,6 +422,16 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                         if not guy_to_right_bet_size:
                             return 'BET', False
 
+
+        # dr3_scenario1 board paired on both flops, low card paired, checked on flop and turn and river to me - I am OOP.
+        # I have second nut house with overhouse avail, everyone's SPR is >= 4, should defo BET, and CALL a BET but fold to any three bets or resistance
+        if AMHOF.high_or_low_paired_board_flop1=='low' and AMHOF.high_or_low_paired_board_flop2=='low':
+            if extra_information.get('checked_on_flop') and extra_information.get('checked_on_turn'):
+                if (AMHOR.rivered_second_nut_house_with_overhouse_avail_river1 or AMHOR.did_i_river_quads_or_house_on_river1=='nut_house_with_overhouse_avail') or \
+                        (AMHOR.rivered_second_nut_house_with_overhouse_avail_river2 or AMHOR.did_i_river_quads_or_house_on_river2 == 'nut_house_with_overhouse_avail'):
+                    if not guy_to_right_bet_size and my_SPR_before_any_betting >= 4 and all(spr >= 4 for spr in SPR_of_table_not_including_me.values() if spr != 0):
+                        return 'BET', False
+
         if guy_to_right_bet_size:
             return 'FOLD', False
         else:

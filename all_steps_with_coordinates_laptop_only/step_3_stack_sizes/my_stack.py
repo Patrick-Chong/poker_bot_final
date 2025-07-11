@@ -236,41 +236,54 @@ def back_up_stack_detection(stack_tracker, current_pos, fold_tracker):
 
 				print(f'current_stack first time on street: {current_stack}')
 
-				temp_stack = ''
-				for potential_num in current_stack:
-					if potential_num.isdigit():
-						temp_stack+=potential_num
-					if potential_num == '.':
-						if '.' not in temp_stack:  # just add one, sometimes two detected
-							temp_stack += potential_num
-
-				if '.' not in temp_stack:
-					if len(temp_stack) == 1:
-						current_stack = temp_stack
-					if len(temp_stack) == 2:
-						current_stack = temp_stack
-					if len(temp_stack) == 3:
-						current_stack = temp_stack[:1] + '.' + temp_stack[1:]
-					if len(temp_stack) == 4:
-						current_stack = temp_stack[:2] + '.' + temp_stack[2:]
-					elif len(temp_stack) == 5:
-						current_stack = temp_stack[:3] + '.' + temp_stack[3:]
-
-				# As per comment above, we know 86 vs. 0.86 if 0 is leading digit
-				if temp_stack:
-					if temp_stack[0] == 0:
-						current_stack = temp_stack[0] + '.' + temp_stack[1:3]
-				if '.' in current_stack:
-					decimal_index = current_stack.index('.')
-					current_stack = current_stack[:decimal_index + 2]
+				current_stack = screenshot_to_float(current_stack)
 				try:
 					stack_tracker[current_pos] = float(current_stack)
 				except:
-					print(
-						f'tried detecting stack in pos {current_stack} looks like {current_stack} twice but failed, setting it to 0')
-					stack_tracker[current_pos] = 0
-				# TODO: more to consider, if we set stack to 0
+					print(f'tried detecting stack in pos {current_stack} looks like {current_stack} twice but failed, setting it to 0')
+					logger.info(f'tried detecting stack in pos {current_stack} looks like {current_stack} twice but failed, setting it to 0')
+					raise Exception(f'tried detecting stack in position {current_pos} twice, it looks like this the second time {current_stack}')
 	return stack_tracker
+
+
+def screenshot_to_float(current_stack):
+	"""Code below was in the main get_stack_sizes_and_pot_size_and_fold_tracker
+	function, but moving it out to make things clearer."""
+
+	# Very often a weird char is detected in stack, but the numbers are all correct,
+	# so what I'll do is keep all the numbers and remove everything else, and
+	# if 4-digit number I'll place decimal in the middle.
+	# if 5-digit number, I'll place it after the third number: 543.21
+	temp_stack = ''
+	for potential_num in current_stack:
+		if potential_num.isdigit():
+			temp_stack += potential_num
+		if potential_num == '.':
+			if '.' not in temp_stack:  # just add one, sometimes two detected
+				temp_stack += potential_num
+
+	if '.' not in temp_stack:
+		if len(temp_stack) == 1:
+			# Initial worry with 1 or 2 char is that 87 is actually 0.87, however
+			# then it will usually detect 087, so no worries here :)
+			current_stack = temp_stack
+		if len(temp_stack) == 2:
+			current_stack = temp_stack
+		if len(temp_stack) == 3:
+			current_stack = temp_stack[:1] + '.' + temp_stack[1:]
+		if len(temp_stack) == 4:
+			current_stack = temp_stack[:2] + '.' + temp_stack[2:]
+		elif len(temp_stack) == 5:
+			current_stack = temp_stack[:3] + '.' + temp_stack[3:]
+
+	# As per comment above, we know 86 vs. 0.86 if 0 is leading digit
+	if temp_stack:
+		if temp_stack[0] == 0:
+			current_stack = temp_stack[0] + '.' + temp_stack[1:3]
+	if '.' in current_stack:
+		decimal_index = current_stack.index('.')
+		current_stack = current_stack[:decimal_index + 2]
+	return current_stack
 
 
 def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_run_stacks=None,
@@ -291,7 +304,7 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 	# When first_run_stacks is passed into this function, it looks like;
 	# first_run_stacks = ['88.54', '27.66', '69.55', '68.99', '37.24', '27.50']
 
-	# Grab stacks from each position in the ss
+	# We are in here when it is MY TURN TO ACT and we grab stacks
 	if not first_run_stacks:
 		first_run_stacks = []
 		image_all_stacks = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png",
@@ -321,13 +334,21 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 			current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
 			current_stack = current_stack[:len(current_stack) - 1]
 			first_run_stacks.append(current_stack)
-	# print(first_run_stacks)
+	else:
+		# N.B. printing below because I couldn't figure out why
+		# stack_tracker_start_of_street looks like: {1: 310.6, 2: 115.5, 3: 143.2, 4: 120.4, 5: 150.8}
+		# Wasn't filling ALL THE POSITIONS, position 6 in the above example
+		print(f'first_run_stacks from FIRST TIME ON STREET looks like:\n'
+			  f'{first_run_stacks}')
+		logger.info(f'first_run_stacks from FIRST TIME ON STREET looks like:\n'
+			  f'{first_run_stacks}')
+
+	# first_run_stacks is a list where I append each stack starting from mind going clockwise
 	current_pos = my_position
 	for current_stack in first_run_stacks:
-		# Usually current_stack looks like 10.01/n, and the /n is the last char and counts as one char.
+		# fold_tracker has pos 1 to 6, but first_run_stacks worth with indexes, so the adjustment is;
 		# fold_tracker_pos = current_pos + 1 if current_pos < 6 else 1
-		fold_tracker_pos = current_pos
-		if fold_tracker[fold_tracker_pos]:  # N.B. because of indexing, fold_tracker's pos is one behind
+		if fold_tracker[current_pos]:
 			stack_tracker[current_pos] = 0
 		else:
 			if current_stack:
@@ -336,50 +357,25 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 					stack_tracker[current_pos] = 0
 					continue
 
-				print(f'current_stack first time on street: {current_stack}')
+				print(f'current_stack first time on street is: {current_stack}')
+				logger.info(f'current_stack first time on street is: {current_stack}')
 
-				# Very often a weird char is detected in stack, but the numbers are all correct,
-				# so what I'll do is keep all the numbers and remove everything else, and
-				# if 4-digit number I'll place decimal in the middle.
-				# if 5-digit number, I'll place it after the third number: 543.21
-				temp_stack = ''
-				for potential_num in current_stack:
-					if potential_num.isdigit():
-						temp_stack+=potential_num
-					if potential_num == '.':
-						if '.' not in temp_stack:  # just add one, sometimes two detected
-							temp_stack += potential_num
+				current_stack = screenshot_to_float(current_stack)
 
-				if '.' not in temp_stack:
-					if len(temp_stack) == 1:
-						# Initial worry with 1 or 2 char is that 87 is actually 0.87, however
-						# then it will usually detect 087, so no worries here :)
-						current_stack = temp_stack
-					if len(temp_stack) == 2:
-						current_stack = temp_stack
-					if len(temp_stack) == 3:
-						current_stack = temp_stack[:1] + '.' + temp_stack[1:]
-					if len(temp_stack) == 4:
-						current_stack = temp_stack[:2] + '.' + temp_stack[2:]
-					elif len(temp_stack) == 5:
-						current_stack = temp_stack[:3] + '.' + temp_stack[3:]
-
-				# As per comment above, we know 86 vs. 0.86 if 0 is leading digit
-				if temp_stack:
-					if temp_stack[0] == 0:
-						current_stack = temp_stack[0] + '.' + temp_stack[1:3]
-				if '.' in current_stack:
-					decimal_index = current_stack.index('.')
-					current_stack = current_stack[:decimal_index + 2]
 				try:
 					stack_tracker[current_pos] = float(current_stack)
 				except:
 					# Try detecting stacks a second time
 					print(f'stack in pos {current_pos} could not be detected, looks like {current_stack},'
 						  f'trying to detect it a second time')
-					stack_tracker = back_up_stack_detection(stack_tracker, current_pos, fold_tracker)
+					logger.info(f'stack in pos {current_pos} could not be detected, looks like {current_stack},'
+						  		f'trying to detect it a second time')
 
-		current_pos += 1  # moving current_pos clockwise starting from my position
+					# Below we try to detect all the stacks again, so after finished if it worked, break out of the for loop we are in
+					stack_tracker = back_up_stack_detection(stack_tracker, current_pos, fold_tracker)
+					break
+
+		current_pos += 1  # moving current_pos clockwise starting from my position (as this is how the screenshot collects stacks!)
 		current_pos = current_pos % 7
 		if current_pos == 0:
 			current_pos = 1

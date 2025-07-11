@@ -894,10 +894,6 @@ def analyse_current_street(my_position, num_list, suit_list, streets_completed, 
         # whether it is a street ahead, or a street behind (new hand entirely)
         if is_it_my_turn_to_act():
             street_we_are_on = determine_on_what_street()
-            # if street_we_are_on == 'pre_flop_play' and check_pre_flop_edge_case():
-            #     print(f'pre_flop_edge_case hit, moving to new hand')
-            #     logger.info(f'pre_flop_edge_case hit, moving to new hand')
-            #     return 'FOLD', {}, 'pre_flop_edge_case_hit'
 
             if stack_tracker_my_turn:
                 # This will be true if it is my turn to act twice, e.g. if someone after me bet or raised and it
@@ -962,17 +958,11 @@ def run_new_hand(extra_information={},
 
         latest_street = max(street_to_num_mapper[street] for street in streets_completed if streets_completed[street])
 
-        # We jump into this while statement once 99we have filled in out current hand (in fill_my_hand... it marks the current street as True),
-        # and we stay in this while statement until we are in a different street.
-        # We do this because if it is our turn to act twice but in the same street, then we don't need to run fill_my_hand... again,
-        # only need to run analyse_my_hand...
+        # We jump into this while statement once we have filled in out current hand and we stay in this while statement until we are in a different street.
+        # We do this because if it is our turn to act twice but in the same street, then we don't need to run fill_my_hand again,
+        # simply run analyse_my_hand...
         while streets_completed[street_we_are_on]:
-            # Check that fill_my_hand... has been run on current street.
-            if any([(street_we_are_on == 'on_flop' and not AMHOF) or (street_we_are_on == 'on_turn' and not AMHOT) or (street_we_are_on == 'on_river' and not AMHOR)]):
-                logger.info(f'ending_current_hand_we_moved_to_analysis on street: {street_we_are_on} without running fill_my_hand...')
-                return f'ending_current_hand_we_moved_to_analysis on street: {street_we_are_on} without running fill_my_hand...'
 
-            # We are on the next street
             street_we_are_on = determine_on_what_street()
             if street_to_num_mapper[street_we_are_on] > latest_street:
                 print('moving on to next street')
@@ -985,8 +975,10 @@ def run_new_hand(extra_information={},
                      f'street_to_num_mapper looks like: {street_to_num_mapper}, streets_completed looks like: {streets_completed}')
                 return 'end_of_current_hand_previous_street_detected_so_new_hand'
 
-            # We are on same street, and it is my turn to act again
-            if is_it_my_turn_to_act() and streets_completed[street_we_are_on] and street_we_are_on == determine_on_what_street():
+            # We have filled in my hand strength on this street, now run analysis to see what action to take
+            # if is_it_my_turn_to_act() and streets_completed[street_we_are_on] and street_we_are_on == determine_on_what_street():
+            # COMMENTED OUT the line above this, which is what I had, I don't get why I added the last two conditions at the end
+            if is_it_my_turn_to_act():
                 action, extra_information, end_hand_reason = analyse_current_street(my_position, num_list, suit_list, streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
                                                                                    my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
                                                                                    hand_ratings_board1_summary, hand_ratings_board2_summary,

@@ -32,6 +32,10 @@ class FillMyHandOnTurn:
         self.did_board_pair_on_turn2 = self.did_board_pair_on_turn_generator[2]
         self.board_pair_top_card_turn2 = self.did_board_pair_on_turn_generator[3]
 
+        self.board_paired_card_on_other_turn = self.paired_card_on_other_turn()
+        self.board_paired_turn1_card_on_turn2 = self.board_paired_card_on_other_turn[0]
+        self.board_paired_turn2_card_on_turn1 = self.board_paired_card_on_other_turn[1]
+
         # Did flush complete
         self.flush_complete_on_turn = self.flush_completed_on_turn()
         self.did_flush_completed_on_turn1 = self.flush_complete_on_turn[0]
@@ -42,6 +46,11 @@ class FillMyHandOnTurn:
         self.nut_flush_suit_turn2 = self.flush_complete_on_turn[5]
         self.second_nut_flush_nums_turn1 = self.flush_complete_on_turn[6]
         self.second_nut_flush_nums_turn2 = self.flush_complete_on_turn[7]
+
+        # Did flush completed on board paired turn
+        self.flush_completed_paired_turn_gen = self.flush_completed_paired_turn()
+        self.flush_completed_paired_turn1 = self.flush_completed_paired_turn_gen[0]
+        self.flush_completed_paired_turn2 = self.flush_completed_paired_turn_gen[1]
 
         # Did straight complete
         self.any_straight_completed_on_turn_generator = self.any_straight_completed_on_turn()
@@ -586,6 +595,21 @@ class FillMyHandOnTurn:
                 is_turn2_top_card_paired = True
         return is_turn1_paired, is_turn1_top_card_paired, is_turn2_paired, is_turn2_top_card_paired
 
+    def paired_card_on_other_turn(self):
+        """If the paired card on one turn appears on the turn on other board"""
+        board_paired_turn1_card_on_turn2 = False
+        board_paired_turn2_card_on_turn1 = False
+        if self.did_board_pair_on_turn1:
+            paired_num_turn1 = [num for num in self.turn1_nums if self.turn1_nums.count(num)>=2]
+            if any(num in self.turn2_nums for num in paired_num_turn1):
+                board_paired_turn1_card_on_turn2 = True
+        if self.did_board_pair_on_turn2:
+            paired_num_turn2 = [num for num in self.turn2_nums if self.turn2_nums.count(num)>=2]
+            if any(num in self.turn1_nums for num in paired_num_turn2):
+                board_paired_turn1_card_on_turn2 = True
+
+        return board_paired_turn1_card_on_turn2, board_paired_turn2_card_on_turn1
+
     def two_card_straight_flush_combis_on_turn_generator(self):
         """
         Returns all two card combis that make a straight flush on turn.
@@ -998,11 +1022,8 @@ class FillMyHandOnTurn:
         Previously I did not consider before what happens if the nut flush nums is on the other board,
         I am considering it now in the logic below.
         """
-        turn1_suit = [card[1] for card in self.turn1]
-        turn2_suit = [card[1] for card in self.turn2]
-
-        suit_counter_turn1 = Counter(turn1_suit)  # Counter({'C': 2, 'S': 1, 'H': 1})
-        suit_counter_turn2 = Counter(turn2_suit)  # Counter({'C': 2, 'S': 1, 'H': 1})
+        suit_counter_turn1 = Counter(self.turn1_suit)  # Counter({'C': 2, 'S': 1, 'H': 1})
+        suit_counter_turn2 = Counter(self.turn2_suit)  # Counter({'C': 2, 'S': 1, 'H': 1})
 
         is_flush_completed_turn1 = True if any(suit_counter_turn1[count] >= 3 for count in suit_counter_turn1) else False
         is_flush_completed_turn2 = True if any(suit_counter_turn2[count] >= 3 for count in suit_counter_turn2) else False
@@ -1071,6 +1092,13 @@ class FillMyHandOnTurn:
         return is_flush_completed_turn1, nut_flush_nums_turn1, nut_flush_suit_turn1, is_flush_completed_turn2, \
                nut_flush_nums_turn2, nut_flush_suit_turn2, second_nut_flush_nums_turn1, second_nut_flush_nums_turn2
 
+    def flush_completed_paired_turn(self):
+        suit_counter_turn1 = Counter(self.turn1_suit)  # Counter({'C': 2, 'S': 1, 'H': 1})
+        suit_counter_turn2 = Counter(self.turn2_suit)  # Counter({'C': 2, 'S': 1, 'H': 1})
+        flush_completed_paired_turn1 = True if self.did_board_pair_on_turn1 and any(suit_counter_turn1[suit] >= 3 for suit in suit_counter_turn1) else False
+        flush_completed_paired_turn2 = True if self.did_board_pair_on_turn1 and any(suit_counter_turn1[suit] >= 3 for suit in suit_counter_turn1) else False
+        return flush_completed_paired_turn1, flush_completed_paired_turn2
+
     def turned_nut_flush_above_ten_turn(self):
         turned_nut_flush_above_ten_turn1 = False
         turned_nut_flush_above_ten_turn2 = False
@@ -1092,11 +1120,12 @@ class FillMyHandOnTurn:
         turned_double_flush_draw_turn2 = False
         suit_counter_turn1 = Counter(self.turn1_suit)  # Counter({'C': 2, 'S': 1, 'H': 1})
         suit_counter_turn2 = Counter(self.turn2_suit)  # Counter({'C': 2, 'S': 1, 'H': 1})
+
         if all(suit_count == 2 for suit_count in suit_counter_turn1.values()):
-            if all(self.num_list.count(suit_count) >= 2 for suit_count in suit_counter_turn1):
+            if all(self.suit_list.count(suit_count) >= 2 for suit_count in suit_counter_turn1):
                 turned_double_flush_draw_turn1 = True
         if all(suit_count == 2 for suit_count in suit_counter_turn2.values()):
-            if all(self.num_list.count(suit_count) >= 2 for suit_count in suit_counter_turn2):
+            if all(self.suit_list.count(suit_count) >= 2 for suit_count in suit_counter_turn2):
                 turned_double_flush_draw_turn2 = True
         return turned_double_flush_draw_turn1, turned_double_flush_draw_turn2
 
