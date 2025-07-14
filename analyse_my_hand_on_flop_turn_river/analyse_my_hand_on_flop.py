@@ -137,6 +137,28 @@ class AnalyseFlopDecision:
             return 'CALL', False
         return 'FOLD', False
 
+    def low_spr_strat_on_flop(self, hand_ratings_flop1_summary, hand_ratings_flop2_summary,
+                              AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
+                              my_SPR, my_SPR_before_any_betting, extra_information,
+                              flopped_something_weak_flop1, flopped_something_weak_flop2,
+                              has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor,
+                              highest_SPR_of_other_players_in_pot, lowest_SPR_of_other_players_in_pot,
+                              bet_tracker, my_position, SPR_of_table_not_including_me,
+                              highest_spr_of_bettors_and_callers, lowest_spr_of_bettors_and_callers):
+
+        # NOTE: WE ARE IN THIS FUNCTION if my_SPR_before_any_bet or the highest_SPR_of_opp in pot is <= 4.5
+
+        # dr4 scenario2 nut straight closed one flop, other flop rainbow flop with top pair (or any two pair) and open-ended straight draw
+        if (AMHOF.flopped_nut_straight_flop1 and AMHOF.open_or_closed_straight_flop1=='C' and AMHOF.is_flop2_rainbow and AMHOF.open_ended_nut_straight_draw_flop2 and
+                (AMHOF.flopped_any_two_pair_flop2 or AMHOF.flop2_nums[0] in self.num_list)) or \
+            (AMHOF.flopped_nut_straight_flop2 and AMHOF.open_or_closed_straight_flop2 == 'C' and AMHOF.is_flop1_rainbow and AMHOF.open_ended_nut_straight_draw_flop1 and
+                (AMHOF.flopped_any_two_pair_flop1 or AMHOF.flop1_nums[0] in self.num_list)):
+            if not guy_to_right_bet_size:
+                return True, 'BET', False
+
+        return False, '', ''
+
+
     def board_paired_on_flop(self, hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                              AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                              my_SPR, my_SPR_before_any_betting, extra_information,
@@ -764,6 +786,7 @@ class AnalyseFlopDecision:
                                                   my_SPR, my_SPR_before_any_betting, has_it_been_three_bet,
                                                   highest_SPR_of_other_players_in_pot, no_players_in_pot, bet_tracker,
                                                   am_i_in_position_to_bettor):
+
         # I have top set nothing complete on both flops
         if AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flopped_top_set_no_made_flush_straight_flop2:
             return 'BET', True
@@ -861,6 +884,7 @@ class AnalyseFlopDecision:
         if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flop1_one_toned and hand_ratings_flop2_summary.get('weak_draw') and (AMHOF.flop1_one_toned or AMHOF.dry_flop1)) or \
                 (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.flop2_one_toned and hand_ratings_flop1_summary.get('weak_draw') and (AMHOF.flop2_one_toned or AMHOF.dry_flop2)):
             return 'BET', True
+
         # VERY SIMILAR TO ABOVE - GET RID OF THIS? Only difference is two_toned
         if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and hand_ratings_flop2_summary.get('weak_draw') and AMHOF.flop1_two_toned) or \
             (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and hand_ratings_flop1_summary.get('weak_draw') and AMHOF.flop2_two_toned):
@@ -1444,6 +1468,19 @@ class AnalyseFlopDecision:
         if hand_ratings_flop1_summary.get('made_hand_wont_change') or hand_ratings_flop2_summary.get('made_hand_wont_change'):
             return 'BET', True  # should always check-raise imo, UNLESS action was more than raised on the flop, then just bet.
 
+        # LOWER SPR btw myself and others in pot, if <= 4.5 on flop, certain hands I would like to BET and get it in
+        # it is going in anyway on the turn if you BET, or call a BET
+        if my_SPR_before_any_betting <= 4.5 or highest_SPR_of_other_players_in_pot <= 4.5:
+            low_spr_strat_met, action_on_flop, check_raise = self.low_spr_strat_on_flop(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
+                                                                                        AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
+                                                                                        my_SPR, my_SPR_before_any_betting, extra_information,
+                                                                                        flopped_something_weak_flop1, flopped_something_weak_flop2,
+                                                                                        has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor,
+                                                                                        highest_SPR_of_other_players_in_pot, lowest_SPR_of_other_players_in_pot,
+                                                                                        bet_tracker, my_position, SPR_of_table_not_including_me,
+                                                                                        highest_spr_of_bettors_and_callers, lowest_spr_of_bettors_and_callers)
+            if low_spr_strat_met:
+                return action_on_flop, check_raise
         # Don't change the below order of function for complete boards; the more 'complete' stuff should come first.
         # Because it definitely matters more in some sense.
         # Treat board pairing separately

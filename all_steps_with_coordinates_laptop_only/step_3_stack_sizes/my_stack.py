@@ -334,6 +334,10 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 			current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
 			current_stack = current_stack[:len(current_stack) - 1]
 			first_run_stacks.append(current_stack)
+		print(f'first_run_stacks from MY TURN TO ACT looks like:\n'
+			  f'{first_run_stacks}')
+		logger.info(f'first_run_stacks from MY TURN TO ACT looks like:\n'
+			  		f'{first_run_stacks}')
 	else:
 		# N.B. printing below because I couldn't figure out why
 		# stack_tracker_start_of_street looks like: {1: 310.6, 2: 115.5, 3: 143.2, 4: 120.4, 5: 150.8}
@@ -357,8 +361,8 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 					stack_tracker[current_pos] = 0
 					continue
 
-				print(f'current_stack first time on street is: {current_stack}')
-				logger.info(f'current_stack first time on street is: {current_stack}')
+				print(f'current_stack of non-folded player in pos {current_pos} is: {current_stack}')
+				logger.info(f'current_stack of non-folded player in pos {current_pos} is: {current_stack}')
 
 				current_stack = screenshot_to_float(current_stack)
 

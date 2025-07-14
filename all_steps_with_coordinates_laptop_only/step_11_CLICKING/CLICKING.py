@@ -116,6 +116,9 @@ def click_fold_call_bet(action, my_SPR_before_any_betting, my_position, stack_tr
         pyautogui.write('9')
         if not any(stack_tracker_my_turn[opp] for opp in stack_tracker_my_turn):
             # Someone's stack is 0, i.e. they are all in
+            # CLICK THE CALL BUTTON!! - because the BET button doesn't click call so it will eventually fold if I don't click it!
+            # TODO: this didn't work because stack_tracker_my_turn not detected correctly;
+            # TODO: see dr18 14:39; add more scenarios here until it works!
             pyautogui.moveTo(480, 800)
             pyautogui.write('9')
             time.sleep(1.2)

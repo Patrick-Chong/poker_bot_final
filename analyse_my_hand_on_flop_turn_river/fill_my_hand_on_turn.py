@@ -225,10 +225,10 @@ class FillMyHandOnTurn:
         self.turned_any_straight_draw_turn2 = self.turned_straight_draw_turn_gen[3]
         
         # bot_run40_scenario4: two inside straight draws to nuts = straight draw!
-        self.turned_two_inside_straight_draw_turn_gen = self.turned_two_inside_straight_draw_turn()
-        self.turned_nut_straight_draw_turn1 = True if self.turned_two_inside_straight_draw_turn_gen[0] else self.turned_nut_straight_draw_turn1
-        self.turned_nut_straight_draw_turn2 = True if self.turned_two_inside_straight_draw_turn_gen[1] else self.turned_nut_straight_draw_turn2
-        
+        # self.turned_two_inside_straight_draw_turn_gen = self.turned_two_inside_straight_draw_turn()
+        # self.turned_nut_straight_draw_turn1 = True if self.turned_two_inside_straight_draw_turn_gen[0] else self.turned_nut_straight_draw_turn1
+        # self.turned_nut_straight_draw_turn2 = True if self.turned_two_inside_straight_draw_turn_gen[1] else self.turned_nut_straight_draw_turn2
+        #
 
         # WEAKER DRAW (flush OR straight draw)    - REMINDER: THIS NEEDS TO BE FIRST BECAUSE OTHER FUNCTIONS CALL ON THESE FUNCTIONS
         # 1) any wrap
@@ -839,7 +839,7 @@ class FillMyHandOnTurn:
                     two_card_turn2_straight_draw_combis = [two_card_turn2_straight_draw_combis[0]]
                 else:
                     two_card_turn2_straight_draw_combis = []
-        
+
         # Remove any combis where num is > 14 or < 1
         valid_nums_range = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
         final_two_card_turn1_straight_draw_combis = []
@@ -850,6 +850,17 @@ class FillMyHandOnTurn:
         for combi in two_card_turn2_straight_draw_combis:
             if all(num in valid_nums_range for num in combi):
                 final_two_card_turn2_straight_draw_combis.append(combi)
+
+
+        # if 14 is in two_card_turn1_straight_draw_combis or two_card_turn2_straight_draw_combis; need to adjust
+        # at the moment, e.g. if 13 12 on the turn, then it will be 14, 11; but this isn't right
+        # SEE dr18_scenario1 unit test.
+        if final_two_card_turn1_straight_draw_combis:
+            if final_two_card_turn1_straight_draw_combis[0] == [14, 11]:
+                final_two_card_turn1_straight_draw_combis = final_two_card_turn1_straight_draw_combis[1:]
+        if final_two_card_turn1_straight_draw_combis:
+            if final_two_card_turn2_straight_draw_combis[0] == [14, 11]:
+                final_two_card_turn2_straight_draw_combis = final_two_card_turn2_straight_draw_combis[1:]
         return final_two_card_turn1_straight_draw_combis, final_two_card_turn2_straight_draw_combis
 
     def turned_straight_draw_on_straight_completed_turn(self):

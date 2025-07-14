@@ -507,6 +507,9 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
     stack_tracker_my_turn_on_flop, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size = get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     biggest_bet = max(stack_tracker_start_of_street[opp] - stack_tracker_my_turn_on_flop[opp] for opp in fold_tracker if not fold_tracker[opp])
+    # dr18_8:51 see logs
+    pot_size = pot_size * 100 if pot_size*10 < biggest_bet or pot_size < 1 else pot_size
+
     bet_tracker = {opp:False for opp in fold_tracker if not fold_tracker[opp]}
     if not is_pot_size_same_as_total_pot_size:
         bet_tracker = {opp:True if stack_tracker_start_of_street[opp] - stack_tracker_my_turn_on_flop[opp] else False for opp in stack_tracker_my_turn_on_flop if opp != my_position}
@@ -611,6 +614,8 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     biggest_bet = max(stack_tracker_start_of_street[opp] - stack_tracker_my_turn_on_turn[opp] for opp in fold_tracker if not fold_tracker[opp])
     bet_tracker = {opp: False for opp in fold_tracker if not fold_tracker[opp]}
+    # dr18_8:51 see logs
+    pot_size = pot_size * 100 if pot_size*10 < biggest_bet or pot_size < 1 else pot_size
     if not is_pot_size_same_as_total_pot_size:
         bet_tracker = {opp: True if stack_tracker_start_of_street[opp] - stack_tracker_my_turn_on_turn[opp] else False for opp in stack_tracker_my_turn_on_turn if opp != my_position}
 
@@ -717,6 +722,8 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
     stack_tracker_my_turn_on_river, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size = get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     biggest_bet = max(stack_tracker_start_of_street[opp] - stack_tracker_my_turn_on_river[opp] for opp in fold_tracker if not fold_tracker[opp])
+    # dr18_8:51 see logs
+    pot_size = pot_size * 100 if pot_size*10 < biggest_bet or pot_size < 1 else pot_size
     bet_tracker = {opp: False for opp in fold_tracker if not fold_tracker[opp]}
     if not is_pot_size_same_as_total_pot_size:
         bet_tracker = {opp: True if stack_tracker_start_of_street[opp] - stack_tracker_my_turn_on_river[opp] else False for opp in stack_tracker_my_turn_on_river if opp != my_position}
@@ -933,6 +940,63 @@ def analyse_current_street(my_position, num_list, suit_list, streets_completed, 
     return action, extra_information, False
 
 
+def get_stack_tracker_first_time_on_street(second_attempt=False):
+    """This code was in run_new_hand, separating it for clarity."""
+    first_street_stacks = []
+
+    big_ss = 'big_ss' if not second_attempt else 'big_ss_back_up'
+
+    stack_segments = [(285, 993, 390, 1026),
+                      (0, 690, 93, 721),
+                      (47, 283, 143, 309),
+                      (299, 40, 382, 69),
+                      (546, 283, 630, 309),
+                      (584, 690, 689, 721),
+                      ]
+    image_all_stacks = Image.open(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/{big_ss}.png")
+    for pos, stack_position in enumerate(stack_segments, 1):
+        # if pos == 1:
+        # start with my stack and go round clockwise
+        cropped_im = image_all_stacks.crop(stack_position)
+        # cropped_im.show()
+
+        cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png")
+        cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png"
+        im = Image.open(cropped_im_path)
+        new_im = im.resize((140, 45))
+        current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
+
+        # breakpoint()
+        if current_stack:
+            # Everytime pytesseract is used to read numbers from image, it will add a /n to the end
+            current_stack = current_stack[:len(current_stack) - 1]
+        else:
+            # Need to fill each place in current stack with something because I rely on it
+            # when filling in the stacks of each player later
+            current_stack = ''
+        first_street_stacks.append(current_stack)
+
+    # In the first attempt at getting the stacks sometimes it detects something completely gibberish, but
+    # it is always full of Letters when this happens and no numbers detected
+    # If more than 2 chars detected or no numbers detected, re-do detection a second time, then raise error
+    for stack in first_street_stacks:
+        if sum([char != '.' or not char.isnumeric() for char in stack]) >= 2 or not any([char.isnumeric() for char in stack]):
+            if not second_attempt:
+                print(f'first_street_stacks could not be detected first time, looks '
+                        f'like this the FIRST time: {first_street_stacks}, trying to detect a second time')
+                logger.info(f'first_street_stacks could not be detected first time, looks '
+                            f'like this the FIRST time: {first_street_stacks}, trying to detect a second time')
+                first_street_stacks = get_stack_tracker_first_time_on_street(second_attempt=True)
+                break
+            else:
+                print(f'tried to detect first_street_stacks twice but could not, looks '
+                      f'like this the second time: {first_street_stacks}, raising exception')
+                logger.info(f'tried to detect first_street_stacks twice but could not, looks '
+                      f'like this the second time: {first_street_stacks}, raising exception')
+                raise Exception(f'tried to detect first_street_stacks twice but could not, looks '
+                                f'like this the second time: {first_street_stacks}, raising exception')
+    return first_street_stacks
+
 
 # I am passing in the below arguments just for unit testing
 def run_new_hand(extra_information={},
@@ -1002,45 +1066,15 @@ def run_new_hand(extra_information={},
         if not streets_completed[street_we_are_on]:
 
             # FIRST DETECTION OF STACK_TRACKER
-            # and static information; running all the coordinates scripts
-            first_street_stacks = []
             big_ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png",
                                           region=(600, 448, 810, 1030))
-            # big_ss.show()
-            # breakpoint()
-            stack_segments = [(285, 993, 390, 1026),
-                              (0, 690, 93, 721),
-                              (47, 283, 143, 309),
-                              (299, 40, 382, 69),
-                              (546, 283, 630, 309),
-                              (584, 690, 689, 721),
-                              ]
-            image_all_stacks = Image.open(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png")
-            for pos, stack_position in enumerate(stack_segments, 1):
-                # if pos == 1:
-                    # start with my stack and go round clockwise
-                cropped_im = image_all_stacks.crop(stack_position)
-                # cropped_im.show()
-
-                cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png")
-                cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png"
-                im = Image.open(cropped_im_path)
-                new_im = im.resize((140, 45))
-                current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
-
-                # breakpoint()
-                if current_stack:
-                    # Everytime pytesseract is used to read numbers from image, it will add a /n to the end
-                    current_stack = current_stack[:len(current_stack) - 1]
-                else:
-                    # Need to fill each place in current stack with something because I rely on it
-                    # when filling in the stacks of each player later
-                    current_stack = ''
-                first_street_stacks.append(current_stack)
+            time.sleep(0.1)
             # Take a second ss in case one of stacks cannot be detected in first ss
             big_ss_back_up = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss_back_up.png",
-                                                    region=(600, 448, 810, 1030))
-            # print(f'first_street_stacks looks like {first_street_stacks}')
+                                                  region=(600, 448, 810, 1030))
+            first_street_stacks = get_stack_tracker_first_time_on_street()
+
+            # static information; running all the coordinates scripts
             my_position, num_list, suit_list = generate_print_and_log_static_info()
 
             stack_tracker_start_of_street, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size = get_stack_sizes_and_pot_size_and_fold_tracker(

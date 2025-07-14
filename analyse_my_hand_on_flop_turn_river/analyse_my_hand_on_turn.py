@@ -1506,6 +1506,19 @@ class AnalyseTurnDecision:
             N.B. The majority of scenarios below I have strong equity but NOT have the nuts! - very strong draw only, so better
             to be aggro and continue in position only."""
 
+        # dr18_scenario1 top set on flop but second set on turn; one toned
+        # other turn I have open-ended straight draw with higher than 10 flush draw.
+        # I BET on flop, and I am OOP heads up on turn, SPR is 6 btw myself and opp; should BET or check raise.
+        # I prefer BET for some reason, but can change later on
+        # I'm writing it so that I can add more hands here later in similar situation where top set on flop but second set on turn
+
+        if AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOT.nothing_completed_turn1:
+            if AMHOT.turned_nut_straight_draw_turn2 and AMHOT.turned_flush_draw_above_ten_turn2:
+                return True, 'BET', True
+        if AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOT.nothing_completed_turn2:
+            if AMHOT.turned_nut_straight_draw_turn1 and AMHOT.turned_flush_draw_above_ten_turn1:
+                return True, 'BET', True
+
         # bot_run25_scenario2_on_turn top_set_turn1 nothing complete with flush and straight draw other turn
         # N.B. if I have middle set with top card blocker, I code it as top set!
         if (AMHOT.turned_top_set_nothing_completed_turn1 and AMHOT.turned_some_flush_draw_on_turn2 and AMHOT.turned_any_straight_draw_turn2) or \
@@ -1613,6 +1626,9 @@ class AnalyseTurnDecision:
                 (AMHOT.top_set_some_flush_draw_straight_completed_turn2 and AMHOT.turned_some_straight_and_flush_draw_turn1):
             if (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot >= 3) or (no_players_in_pot == 2 and no_players_to_act_ahead_of_me== 0):
                 if not guy_to_right_bet_size:
+                    return True, 'BET', False
+                # dr4 scenario1 if SPR is low should 100% get it in as well
+                elif my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
                     return True, 'BET', False
                 else:
                     if not has_it_been_three_bet:

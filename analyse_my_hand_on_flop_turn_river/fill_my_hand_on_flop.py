@@ -1343,6 +1343,10 @@ class FillHandOnFlop(FlopHelper):
         self.nut_flush_nut_wrap_flop1 = self.nut_flush_nut_wrap_generator[0]
         self.nut_flush_nut_wrap_flop2 = self.nut_flush_nut_wrap_generator[1]
 
+        self.open_ended_nut_straight_draw_flop_gen = self.open_ended_nut_straight_draw_flop()
+        self.open_ended_nut_straight_draw_flop1 = self.open_ended_nut_straight_draw_flop_gen[0]
+        self.open_ended_nut_straight_draw_flop2 = self.open_ended_nut_straight_draw_flop_gen[1]
+
         self.nut_flush_draw_and_open_ended_straight_generator = self.nut_flush_draw_and_open_ended_straight()
         self.nut_flush_draw_and_open_ended_straight_flop1 = self.nut_flush_draw_and_open_ended_straight_generator[0]
         self.nut_flush_draw_and_open_ended_straight_flop2 = self.nut_flush_draw_and_open_ended_straight_generator[1]
@@ -2634,8 +2638,18 @@ class FillHandOnFlop(FlopHelper):
     def nut_flush_nut_wrap_draw(self):
         nut_flush_nut_wrap_draw_flop1 = True if self.flopped_nut_wrap_on_any_flop1 and self.nut_flush_draw_flop1 else False
         nut_flush_nut_wrap_draw_flop2 = True if self.flopped_nut_wrap_on_any_flop2 and self.nut_flush_draw_flop2 else False
-
         return nut_flush_nut_wrap_draw_flop1, nut_flush_nut_wrap_draw_flop2
+
+    def open_ended_nut_straight_draw_flop(self):
+        open_ended_nut_straight_draw_flop1 = False
+        open_ended_nut_straight_draw_flop2 = False
+        if self.two_card_straight_draw_combi_flop1:
+            if all(card in self.num_list for card in self.two_card_straight_draw_combi_flop1[0]):
+                open_ended_nut_straight_draw_flop1 = True
+        if self.two_card_straight_draw_combi_flop2:
+            if all(card in self.num_list for card in self.two_card_straight_draw_combi_flop2[0]):
+                open_ended_nut_straight_draw_flop2 = True
+        return open_ended_nut_straight_draw_flop1, open_ended_nut_straight_draw_flop2
 
     def nut_flush_draw_and_open_ended_straight(self):
         """ Returns True if I have the nut flush draw and an open-ended straight draw"""

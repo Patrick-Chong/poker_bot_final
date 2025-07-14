@@ -203,6 +203,15 @@ class TheFlop:
 					flop2_suit.append(TheFlop.determine_black_spades(cropped_im_path))
 
 		flop1_num = [i[:len(i)-1] for i in flop1_num]  # screenshot has additional chars, so only choose the number
+
+		# TODO: add more to this in the future, [A, 9, ''] detected where '' is 7 of diamonds
+		# it is always 7 of D misdetected in the LAST position on the flop, so hard-code it
+		if not flop1_num[2]:
+			flop1_num[2] = 7
+			print(f'flop1_num[2] was misdetected as empty string, usually this is 7 of DIAMONDS so hard-coding it')
+			logger.info(
+				f'flop1_num[2] was misdetected as empty string, usually this is 7 of DIAMONDS so hard-coding it')
+
 		flop1_num, misdetected_flop = TheFlop.number_corrector(flop1_num)
 		if misdetected_flop:
 			raise Exception(f'misdetected flop1_num could not recognise num, flop1_num looks like: {flop1_num}')
@@ -212,6 +221,15 @@ class TheFlop:
 				raise Exception(f'misdetected flop1_num, len of num is not one and num is not 10, flop1_num looks like: {flop1_num}')
 
 		flop2_num = [i[:len(i)-1] for i in flop2_num]  # screenshot has additional chars, so only choose the number
+
+		# TODO: add more to this in the future, [A, 9, ''] detected where '' is 7 of diamonds
+		# it is always 7 of D misdetected in the LAST position on the flop, so hard-code it
+		if not flop2_num[2]:
+			flop2_num[2] = 7
+			print(f'flop2_num[2] was misdetected as empty string, usually this is 7 of DIAMONDS so hard-coding it')
+			logger.info(
+				f'flop2_num[2] was misdetected as empty string, usually this is 7 of DIAMONDS so hard-coding it')
+
 		flop2_num, misdetected_flop = TheFlop.number_corrector(flop2_num)
 		if misdetected_flop:
 			raise Exception(f'misdetected flop2_num could not recognise num, flop2_num looks like: {flop2_num}')
