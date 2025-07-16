@@ -858,7 +858,7 @@ class FillMyHandOnTurn:
         if final_two_card_turn1_straight_draw_combis:
             if final_two_card_turn1_straight_draw_combis[0] == [14, 11]:
                 final_two_card_turn1_straight_draw_combis = final_two_card_turn1_straight_draw_combis[1:]
-        if final_two_card_turn1_straight_draw_combis:
+        if final_two_card_turn2_straight_draw_combis:
             if final_two_card_turn2_straight_draw_combis[0] == [14, 11]:
                 final_two_card_turn2_straight_draw_combis = final_two_card_turn2_straight_draw_combis[1:]
         return final_two_card_turn1_straight_draw_combis, final_two_card_turn2_straight_draw_combis

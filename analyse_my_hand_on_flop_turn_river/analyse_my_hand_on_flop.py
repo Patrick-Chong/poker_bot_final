@@ -316,7 +316,24 @@ class AnalyseFlopDecision:
                 if my_SPR_before_any_betting >= 4 and lowest_spr_of_bettors_and_callers >= 4:
                     return 'CALL', False
 
-        # dr3_scenario2; trips tcp with 3 overcards; other flop nut straight closed rainbow -> GET IT IN.
+        # dr17_scenario3 identical to the above, but on non-paired flop I have inside straight draw and two
+        # backdoor flush draws; OR code out
+        if (AMHOF.flopped_trips_tcp_four_more_overcards_flop1 and AMHOF.flopped_two_backdoor_flush_draws_flop2 and AMHOF.flopped_inside_straight_draw_on_flop2 and AMHOF.is_flop2_rainbow) or \
+                (AMHOF.flopped_trips_tcp_four_more_overcards_flop2 and AMHOF.flopped_two_backdoor_flush_draws_flop1 and AMHOF.flopped_inside_straight_draw_on_flop1 and AMHOF.is_flop1_rainbow):
+            if guy_to_right_bet_size and am_i_in_position_to_bettor:
+                # I prefer calling if IP and someone betting into me if I don't have nuts on either board
+                # if OOP then just get it in, equity I am doing just fine
+                return 'CALL', False
+            return 'BET', True
+        # Not a real scenario, but follow on from above, if I had straight draw on rainbow flop, I would call 3-bet too.
+        if (AMHOF.flopped_trips_tcp_four_more_overcards_flop1 and AMHOF.flopped_any_straight_or_wrap_draw_flop2 and AMHOF.is_flop1_rainbow2) or \
+                (AMHOF.flopped_trips_tcp_four_more_overcards_flop2 and AMHOF.flopped_any_straight_or_wrap_draw_flop1 and AMHOF.is_flop1_rainbow1):
+            # Not folding even to 3-bet, happy to get it in equity wise
+            if guy_to_right_bet_size and am_i_in_position_to_bettor:
+                return 'CALL', False
+            return 'BET', False
+
+                # dr3_scenario2; trips tcp with 3 overcards; other flop nut straight closed rainbow -> GET IT IN.
         if (AMHOF.flopped_trips_tcp_three_more_overcards_flop1 and AMHOF.flopped_nut_straight_flop2 and AMHOF.open_or_closed_straight_flop2=='C' and (
                 AMHOF.is_flop2_rainbow or AMHOF.flopped_any_flush_draw_flop2)) or \
            (AMHOF.flopped_trips_tcp_three_more_overcards_flop2 and AMHOF.flopped_nut_straight_flop1 and AMHOF.open_or_closed_straight_flop1 == 'C' and (
@@ -881,6 +898,7 @@ class AnalyseFlopDecision:
         
         # top set + weak_draw
         # bot_run13_scenario5 - top_set_noth_complete_and_weaker_draw_ob_both_flops_one_toned
+        # dr17_scenario2 top set nothing compl, both flops rainbow, other flop straight completed but I have higher straight draw.
         if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flop1_one_toned and hand_ratings_flop2_summary.get('weak_draw') and (AMHOF.flop1_one_toned or AMHOF.dry_flop1)) or \
                 (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.flop2_one_toned and hand_ratings_flop1_summary.get('weak_draw') and (AMHOF.flop2_one_toned or AMHOF.dry_flop2)):
             return 'BET', True
@@ -1080,12 +1098,11 @@ class AnalyseFlopDecision:
                                      my_SPR, my_SPR_before_any_betting, has_it_been_three_bet,
                                      flopped_something_weak_flop1, flopped_something_weak_flop2,
                                      highest_SPR_of_other_players_in_pot, no_players_in_pot,
-                                     am_i_in_position_to_bettor):
+                                     am_i_in_position_to_bettor, highest_spr_of_bettors_and_callers):
         """
         This function will cover cases where I flopped nut straight and OTHER BOARD IS NOTTT COMPLETE.
         Because if it was completed, it would have been picked up in a function higher up than this.
         """
-
         # Bot_run41_scenario1 - nut straight one flop, and overpair with (two) inside straight draws on other flop; I am IP
         # If both boards rainbow -> GET IT ALL IN ; even if nut straight is open
         if (AMHOF.flopped_nut_straight_flop1 and AMHOF.flopped_inside_straight_draw_on_flop2 and AMHOF.overpair_on_flop2) or \
@@ -1268,6 +1285,17 @@ class AnalyseFlopDecision:
                 else:
                     if not has_it_been_three_bet:
                         return 'CALL', False
+
+        # dr17_scenario1 nut straight closed with 10 or higher flush draw one flop.
+        # Other I have open-ended straight draw on rainbow flop
+        if (AMHOF.flopped_nut_straight_flop1 and AMHOF.open_or_closed_straight_flop1=='C' and
+            AMHOF.flopped_nut_flush_draw_above_ten_flop1 and AMHOF.flopped_any_straight_draw_flop2 and
+            AMHOF.is_flop2_rainbow) or \
+            (AMHOF.flopped_nut_straight_flop2 and AMHOF.open_or_closed_straight_flop2 == 'C' and
+             AMHOF.flopped_nut_flush_draw_above_ten_flop2 and AMHOF.flopped_any_straight_draw_flop1 and
+             AMHOF.is_flop1_rainbow):
+            if my_SPR_before_any_betting <= 6 or highest_SPR_of_other_players_in_pot <= 6 or highest_spr_of_bettors_and_callers <= 6:
+                return 'BET', True
 
         if guy_to_right_bet_size:
             return 'FOLD', False
@@ -1521,11 +1549,11 @@ class AnalyseFlopDecision:
         # Treat nut straight separately
         if AMHOF.flopped_nut_straight_flop1 or AMHOF.flopped_nut_straight_flop2:
             return self.flopped_nut_straight_on_flop(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
-                                                                                       AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                                                                                       my_SPR, my_SPR_before_any_betting, has_it_been_three_bet,
-                                                                                       flopped_something_weak_flop1, flopped_something_weak_flop2,
-                                                                                       highest_SPR_of_other_players_in_pot, no_players_in_pot,
-                                                                                       am_i_in_position_to_bettor)
+                                                   AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
+                                                   my_SPR, my_SPR_before_any_betting, has_it_been_three_bet,
+                                                   flopped_something_weak_flop1, flopped_something_weak_flop2,
+                                                   highest_SPR_of_other_players_in_pot, no_players_in_pot,
+                                                   am_i_in_position_to_bettor, highest_spr_of_bettors_and_callers)
 
         # Treat straight completed separately (I don't necessarily have any straight here)
         if AMHOF.is_straight_completed_on_flop1 or AMHOF.is_straight_completed_on_flop2:

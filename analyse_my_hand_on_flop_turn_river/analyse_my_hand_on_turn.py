@@ -135,7 +135,6 @@ class AnalyseTurnDecision:
         Note the best hand I have in this function is mediocre like trips, underhouse, second/third nut house.
         If I had any of the nutted houses, it is dealt with before this function overhouse, quads, etc.
         """
-
         # N.B. in app.py on_turn analysis I have generic if SPRs <= 1 and I have anything rated and I was aggressor on flop -> BET
         if extra_information.get('checked_on_flop') and my_SPR_before_any_betting <= 1 or higest_SPR_of_other_players_in_pot <= 1:
             # made_hand_but_pot_dominated contains all weaker houses
@@ -1204,6 +1203,7 @@ class AnalyseTurnDecision:
                 return 'BET', True
 
         # bot_run42_scenario5 nut straight one turn and some set with inside straight draw on other turn
+        # TODO: dr17_scenario3; should be FOLDING. Actually NOT sure, just a cooler tbh.
         if (AMHOT.turned_nut_straight_turn1 and AMHOT.turned_some_set_turn2 and (AMHOT.turned_inside_straight_draw_turn2 or AMHOT.turned_any_straight_draw_turn2)) or \
             (AMHOT.turned_nut_straight_turn2 and AMHOT.turned_some_set_turn1 and (AMHOT.turned_inside_straight_draw_turn1 or AMHOT.turned_any_straight_draw_turn1)):
             return 'BET', True
@@ -1742,6 +1742,8 @@ class AnalyseTurnDecision:
 
         # EXPLOIT/Semi-bluff: if heads up, I was aggressor on flop, one of the board pairs
         # checked to me on turn, SPR of both me and opp >=3 -> BET
+        # TODO: should I only do this if I have something on other turn?
+        # dr17_scenario1
         if no_players_in_pot == 2:
             if no_players_to_act_ahead_of_me == 0:
                 if extra_information.get('i_bet_on_flop') and not guy_to_right_bet_size:

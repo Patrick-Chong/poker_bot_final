@@ -127,42 +127,9 @@ def am_i_in_position_to_bettor_calculator(bet_tracker, guy_to_right_bet_size, my
 def my_SPR_calculator(stack_tracker_start_of_street, pot_size,biggest_bet,
                       my_position=None):
     """
-    V IMPORTANT TO NOTE:
-    If it has NOT been three bet, then calculate my_SPR as my_stack divided by pot.
-    If it has been three-bet then calculate it as my_stack divided by pot * 4.
-
-    I make a distinction between my_SPR and my_SPR_before_betting.
-    In a lot of cases I code that if my_SPR <= 1 and I have anything then just get it in.
-    But let's say an early position bet and there are 5 callers, my_SPR would be very low.
-    So I want to use my_SPR_before_betting.
-    The former is used more for pot odds calculation.
-
-    For SPR of opponents:
-    I want to only calculate SPR of those in the hand who have not folded.
-    But be careful because I reference this as numbers so cannot be False/True.
-    I think I can default SPR of those who have folded to 0-> just need to remember that I am doing this.
-    Because the only reason for this now is to see the max SPR of others in pot to make decisions.
-
-    (R)!!! / N.B. Consider the below carefully when calculating SPR of opponents;
-    What do I really want to know when I calculate SPR of opps when it has been 3-bet?
-    I want to know what opponent SPR is before any betting in ALL CASES, I believe.
-
-    Moreover, if it has been three_bet, I am careful anyway in the logic of my code.
-    What I want to avoid is the situation where it detects that our SPR <= 1.5, when in
-    actual numbers stacks are larger.
-
-    So if it is BET or three_bet the SPR will be calculated as what the opp bet + their stack size
-    divided by the pot.
-
-    i.e. in all cases the SPR_of_opp is their overall stack (including any of their bets) / pot_size.
-
-    The issue is with 3-betting, hard to calculate correctly the stacks of the two oranges, because
-    one of them would have bet and the next would have raised.
-    So the bet_amount will point at larger amount.
-    (R)!!!
-    But this is very important because sometimes I bet with mediocre hand in position, and would fold to genuine three_bet.
-    So in fact assuming the bet amount is the larger amount inflates the SPR!
-    Which would make me only continue with stronger hands!
+    N.B. The only SPR of opp we care about is their stack_size / pot_size.
+    Even if it is BET or 3-BET.
+    We can calculate everything else around this in other places, and I do.
 
     N.B. If you are worried about not catching the situation where if you say bet 1SPR and opp raises to 1.5SPR and
     they are all in, look at the function check_real_raise().
@@ -171,27 +138,17 @@ def my_SPR_calculator(stack_tracker_start_of_street, pot_size,biggest_bet,
     Added later, NOTE: if someone is all-in their stack is 0, so if you do any calculation with it -> SPR=0.
     So adjusting this if someone is all in, so that it doesn't end up as SPR=0.
     """
-    # If not one bet, more reliable to use total_pot_including_bets because of others
-    # go all in, the pot_size moves up a bit and there are like 3 numbers;
-    # see bot_run22 the first scenario in the video.
 
     # helper when someone bets/3-bts
     SPR_of_table_not_including_me = dict()
     # REMINDER: DO NOT INCLUDE MY SPR!!! V IMPORTANT
     # because I use this to calculate higest_SPR_of_other_players_in_pot, and this should NOT include me!
 
-    # Fill in opponent's SPR
+    # N.B. I DIVIDED opp's stack by biggest_bet before if 3-bet, but this is not right.
+    # THE ONLY FIGURE I care about in terms of their SPR is their stack/pot_size.
     # N.B. round(10,2) -> 10    round(10.93284023, 2) -> 10.93
     for opp in stack_tracker_start_of_street:
-        if biggest_bet:
-            SPR_of_table_not_including_me[opp] = round(stack_tracker_start_of_street[opp] / biggest_bet, 2)
-        else:
-            SPR_of_table_not_including_me[opp] = round(stack_tracker_start_of_street[opp] / pot_size, 2)
-
-    # V IMP, set my SPR to 0 in SPR_of_table_not_including_me, because I use this to
-    # calculate higest_SPR_of_other_players_in_pot
-    # TODO: delete my position in this? -
-    SPR_of_table_not_including_me[my_position] = 0
+        SPR_of_table_not_including_me[opp] = round(stack_tracker_start_of_street[opp] / pot_size, 2)
 
     if biggest_bet:
         my_SPR = stack_tracker_start_of_street[my_position] / biggest_bet
@@ -368,18 +325,6 @@ def check_real_bet(biggest_bet, pot_size, stack_tracker_my_turn,
 
 
 def check_real_three_bet(biggest_bet, pot_size):
-    """
-    Initially I considered number of orange and pink plaques.
-
-    But in fact we don't need a count of these, we can work out from pot_size and
-    total_bets_incl_bets and number of callers/bettors whether it has been 3-bet.
-    By considering pink/orange plaques as bettors.
-
-    Want to add a special case where if I bet and someone raises, all in for example,
-    And it isn't much more than mine, then it's not 3-bet.
-    And same thing if someone else bets and another raise all-in if amount is not big.
-    BUT I THINK BELOW CALCULATION ACCOUNTS FOR THIS!!!
-    """
     if biggest_bet >= 2.5 * pot_size:
         return True
     return False
@@ -394,14 +339,12 @@ def go_to_the_right_street(my_position, num_list, suit_list, action, street_we_a
 
     if street_we_are_on == 'on_flop':
         print('Running analysis on_flop to see what action to take')
-        # logger.info('Running analysis on_flop to see what action to take')
         action, extra_information, stack_tracker_my_turn = run_this_on_the_flop_app_dot_py(
                                                                     my_position, num_list, suit_list, extra_information, AMHOF,
                                                                     hand_ratings_board1_summary, hand_ratings_board2_summary,
                                                                     street_we_are_on, stack_tracker_start_of_street)
     elif street_we_are_on == 'on_turn':
         print('Running analysis on_turn to see what action to take')
-        # logger.info('Running analysis on_turn to see what action to take')
         if not AMHOT:
             print('broke in app.py like 100 running turn analysis without filling in my turn hand ratings??? ')
         action, extra_information, stack_tracker_my_turn = run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list,
@@ -411,8 +354,7 @@ def go_to_the_right_street(my_position, num_list, suit_list, action, street_we_a
                                                                             )
     elif street_we_are_on == 'on_river':
         print('Running analysis on_river to see what action to take')
-        # logger.info('Running analysis on_river to see what action to take')
-        # Note signature of run_this_on_the_river_app_dot_py is different from flop and turn, don't go change it.
+        # Note signature of run_this_on_the_river_app_dot_py is different from flop and turn, do NOT change it.
         action, extra_information, stack_tracker_my_turn = run_this_on_the_river_app_dot_py(
                                                                     my_position, num_list, suit_list, extra_information, flop_turn_river_cards_board_1, flop_turn_river_cards_board_2,
                                                                      AMHOF, AMHOT, AMHOR, my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
@@ -501,10 +443,33 @@ def calling_tiny_raise(my_SPR_before_any_betting, guy_to_right_bet_size, street_
         return 'BET', extra_information
 
 
+def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn):
+    """
+    See dr17_scenario2 on turn.
+
+    My stack was detected on flop everywhere correctly as 176.6, then on turn
+    FIRST TIME ON STREET detected as 1.7, but my turn detected as 176.6.
+
+    Disaster if it thinks my stack is tiny, I want to avoid this, so if my stack is 99x smaller or larger
+    when comparing them from start of street and end of street.
+    Same disaster if it detects opp's stack as tiny when it is in fact huge, as I will push to go all in!
+
+    If you think about it - doesn't matter if someone BETs or 5 bets, my stack generally should NEVER be 100* smaller
+    between my turn and start of street.
+    """
+    for stack in stack_tracker_start_of_street:
+        if stack_tracker_start_of_street[stack] > 99 * stack_tracker_my_turn[stack]:
+            stack_tracker_my_turn[stack] = stack_tracker_my_turn[stack] * 100
+        if stack_tracker_start_of_street[stack] < 99 * stack_tracker_my_turn[stack]:
+            stack_tracker_start_of_street[stack] = stack_tracker_start_of_street[stack] * 100
+    return stack_tracker_start_of_street, stack_tracker_my_turn
+
+
 def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_information, AMHOF,
                                     hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                     street_we_are_on, stack_tracker_start_of_street):
     stack_tracker_my_turn_on_flop, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size = get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind)
+    stack_tracker_start_of_street, stack_tracker_my_turn_on_flop = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_flop)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     biggest_bet = max(stack_tracker_start_of_street[opp] - stack_tracker_my_turn_on_flop[opp] for opp in fold_tracker if not fold_tracker[opp])
     # dr18_8:51 see logs
@@ -531,12 +496,7 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
 
     no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position, bet_tracker)
 
-    # Calculating this to make decision whether to 3-bet or call three-bet!
-    # COME BACK LATER maybe, not sure I want to add this. idea was to go all in if bettor SPR is 3-4 on flop for example
-    spr_of_latest_bettor = SPR_of_table_not_including_me.get(pos_of_bettor)
-
     AFD = AnalyseFlopDecision(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind)
-
     action_on_flop, check_raise_hand_condition = AFD.analyse_action_on_flop(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                                                             AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                                                             my_SPR, my_SPR_before_any_betting, extra_information,
@@ -611,6 +571,7 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
                                     street_we_are_on, stack_tracker_start_of_street):
     pos_of_bettor_on_flop = extra_information.get('pos_of_bettor_on_flop')
     stack_tracker_my_turn_on_turn, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size = get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind)
+    stack_tracker_start_of_street, stack_tracker_my_turn_on_turn = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_turn)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     biggest_bet = max(stack_tracker_start_of_street[opp] - stack_tracker_my_turn_on_turn[opp] for opp in fold_tracker if not fold_tracker[opp])
     bet_tracker = {opp: False for opp in fold_tracker if not fold_tracker[opp]}
@@ -720,6 +681,7 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
                                      street_we_are_on, stack_tracker_start_of_street):
     pos_of_bettor_on_turn = extra_information.get('pos_of_bettor_on_turn')
     stack_tracker_my_turn_on_river, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size = get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind)
+    stack_tracker_start_of_street, stack_tracker_my_turn_on_river = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_river)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     biggest_bet = max(stack_tracker_start_of_street[opp] - stack_tracker_my_turn_on_river[opp] for opp in fold_tracker if not fold_tracker[opp])
     # dr18_8:51 see logs
