@@ -1354,6 +1354,8 @@ class AnalyseTurnDecision:
         # I have set with some flush draw (non-obv str8 completed) one turn, other turn I turned some straight nut flush draw
         # TODO: if it is multi-way getting it in is not so ideal as I have a draw on both turns potentially, but heads up for sure get it in
         # OR if I am in position and it is checked to me then BET.
+        # AFTER THE ABOVE, another scenario dr17 scenario4; top set on flop became second set nothign completed on turn
+        # hit second nut straight on other board with second nut flush draw. SPR opp 3.1, mine is about 10 -> SHOULD DEFO BET and it is.
         if extra_information.get('i_bet_on_flop'):
             if (AMHOT.not_obvious_straight_completed_on_turn1 and AMHOT.turned_some_set_turn1 and AMHOT.turned_some_flush_draw_on_turn1 and
                 AMHOT.turned_some_straight_turn2 and AMHOT.turned_nut_flush_draw_turn2 or AMHOT.turned_second_nut_flush_draw_turn2) or \
@@ -1364,6 +1366,9 @@ class AnalyseTurnDecision:
                         return 'BET', False
                     else:
                         # Do I ever fold heads up?
+                        # if stacks are huge, there is still potential (but unlikely that I am no good if he has nut straight, and top set)
+                        # TODO: add that if it has been 3-bet and SPR are huge there is argument for folding.
+                        # HOWEVER I should NOT be running bot on those SPR, I should leave table once stack built up to that amount
                         return 'CALL', False
                 # I am IP
                 if (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot >= 3) or (
@@ -1770,6 +1775,7 @@ class AnalyseTurnDecision:
                                             AMHOT.turned_some_set_turn2, AMHOT.turned_any_straight_draw_turn2,
                                             AMHOT.turned_some_wrap_draw_turn2, AMHOT.turned_non_nut_straight_draw_on_straight_completed_turn2,
                                             ])
+
         if hand_ratings_turn1_summary.get('absolute_nuts') or hand_ratings_turn2_summary.get('absolute_nuts'):
             # TODO: come back here when other scenarios are hit that run through here :)
             # N.B. if there are people behind, worth calling to get more peeps in the pot?

@@ -28,7 +28,7 @@ class TestTurnScenarios:
 
 class TestScenarios(TestTurnScenarios):
 
-    # dr18_turn scenario1 2:06
+    # dr17_turn scenario1 2:06
     def test_detection_rec_scenario1(self):
         """
         Checking that I do check in this scenario, rather than BET, which is what I did in game- I was playing, not bot.
@@ -112,7 +112,7 @@ class TestScenarios(TestTurnScenarios):
         """
         return 'nothing to do, was stack misdetected see function notes '
 
-# dr18_turn scenario3 6:09
+# dr17_turn scenario3 6:09
     def test_detection_rec_scenario3(self):
         """
         Tricky scenario this one.
@@ -174,7 +174,7 @@ class TestScenarios(TestTurnScenarios):
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition
 
-# dr18_turn scenario4 11:50
+# dr17_turn scenario4 11:50
     def test_detection_rec_scenario4(self):
         """
         Checked on the flop.
@@ -192,6 +192,9 @@ class TestScenarios(TestTurnScenarios):
 
 
         It's actually FOLDING!
+
+        TODO: add later, quicte a lot to code, maybe leave out the part where I am blocking the nut straight on
+        other board where I have higher than 10 flush draw
         """
         my_position = 5
         num_list = [13, 12, 10, 9, 7, 7]
@@ -214,6 +217,120 @@ class TestScenarios(TestTurnScenarios):
                              'opp_bet_on_turn': False, 'checked_on_turn': False, 'pos_of_bettor_on_turn': None}
         bet_tracker = {6: False, 2: True, 4: True, 1: False, 3: False}
         AMHOF = FillHandOnFlop(num_list, suit_list, [[14, 'S'], [6, 'H'], [3, 'H']], [[14, 'D'], [8, 'H'], [6, 'S']], my_position, extra_information)
+
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
+
+        action_on_turn, check_raise_hand_condition = self.analyse_turn(guy_to_right_bet_size, pot_size, my_position,
+                                                                       num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary,
+                                                                       hand_ratings_board2_summary, AMHOT,
+                                                                       extra_information, no_players_to_act_ahead_of_me,
+                                                                       my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet,
+                                                                       SPR_of_table_not_including_me,
+                                                                       no_players_in_pot, am_i_in_position_to_bettor,
+                                                                       AMHOF,
+                                                                       SPR_of_table_not_including_me,
+                                                                       extra_information.get('pos_of_bettor_on_flop'),
+                                                                       bet_tracker=bet_tracker)
+        breakpoint()
+        assert action_on_turn == 'BET'
+        assert not check_raise_hand_condition
+
+# dr17_turn scenario4 13:22
+    def test_detection_rec_scenario5(self):
+        """
+        Continuation from flop scenario, where I was aggressor.
+        Both flops rainbow I had top set one flop other flop open-ended straight draw.
+
+        On turn I hit my straight but second nut straight. Also have second nut flush draw to go with it.
+
+        Other board I have second set now.
+
+        SPR is about 3. Should defo BET.
+
+        It is indeed betting :)
+        """
+        my_position = 5
+        num_list = [13, 12, 10, 9, 7, 7]
+        suit_list = ['S', 'H', 'S', 'C', 'H', 'C']
+        big_blind = 0.6
+
+        turn1, turn2 = [[11, 'H'], [6, 'S'], [5, 'D'], [3, 'S']], [[12, 'H'], [9, 'S'], [6, 'D'], [4, 'C']]
+        biggest_bet = 0
+        pot_size = 28.8
+        guy_to_right_bet_size = False
+        has_it_been_three_bet = False
+        no_players_to_act_ahead_of_me = 1
+        no_players_in_pot = 2
+        my_SPR = 10
+        my_SPR_before_any_betting = 10
+        SPR_of_table_not_including_me = {6: 0, 2: 0, 3: 0, 4: 3.2, 5:0}
+        am_i_in_position_to_bettor = False
+        extra_information = {'my_on_flop_action': 'BET', 'i_bet_on_flop': True, 'opp_bet_on_flop': False,
+                             'checked_on_flop': False, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': True,
+                             'opp_bet_on_turn': False, 'checked_on_turn': False, 'pos_of_bettor_on_turn': None}
+        bet_tracker = {6: False, 2: False, 4: True, 1: False, 3: False}
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[11, 'H'], [5, 'D'], [3, 'S']], [[9, 'S'], [6, 'D'], [4, 'C']], my_position, extra_information)
+
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
+
+        action_on_turn, check_raise_hand_condition = self.analyse_turn(guy_to_right_bet_size, pot_size, my_position,
+                                                                       num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary,
+                                                                       hand_ratings_board2_summary, AMHOT,
+                                                                       extra_information, no_players_to_act_ahead_of_me,
+                                                                       my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet,
+                                                                       SPR_of_table_not_including_me,
+                                                                       no_players_in_pot, am_i_in_position_to_bettor,
+                                                                       AMHOF,
+                                                                       SPR_of_table_not_including_me,
+                                                                       extra_information.get('pos_of_bettor_on_flop'),
+                                                                       bet_tracker=bet_tracker)
+        breakpoint()
+        assert action_on_turn == 'BET'
+        assert not check_raise_hand_condition
+
+# dr17_turn scenario6 15:38
+    def test_detection_rec_scenario6(self):
+        """
+        Checking that I do BET out.
+
+        Checked on flop.
+
+        One flop board paired I have nothing on flop, but on turn I hit second overhouse.
+        Other flop straight completed on the turn but I am blocking the nut straight with two nums in my hand and
+        a third is on the other turn, so there is only one more card that makes the nut straight out there.
+
+        It is indeed betting :)
+
+        Not so nice is it is getting it in?? Ahh because it is detecting that I have absolute nuts on the paired board.
+        Need to address this.
+        """
+        my_position = 1
+        num_list = [11, 9, 7, 7, 6, 2]
+        suit_list = ['H', 'H', 'S', 'D', 'S', 'H']
+        big_blind = 0.6
+
+        turn1, turn2 = [[10, 'S'], [6, 'D'], [5, 'H'], [4, 'D']], [[11, 'D'], [7, 'H'], [4, 'C'], [4, 'H']]
+        biggest_bet = 0
+        pot_size = 4.8
+        guy_to_right_bet_size = True
+        has_it_been_three_bet = True
+        no_players_to_act_ahead_of_me = 3
+        no_players_in_pot = 4
+        my_SPR = 60
+        my_SPR_before_any_betting = 60
+        SPR_of_table_not_including_me = {6: 40, 2: 0, 3: 0, 4: 30, 5:20}
+        am_i_in_position_to_bettor = False
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
+                             'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': True,
+                             'opp_bet_on_turn': False, 'checked_on_turn': False, 'pos_of_bettor_on_turn': None}
+        bet_tracker = {6: False, 2: False, 4: False, 1: True, 3: False}
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[10, 'S'], [6, 'D'], [4, 'D']], [[11, 'D'], [4, 'C'], [4, 'H']], my_position, extra_information)
 
 
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
