@@ -426,11 +426,23 @@ def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn
     If you think about it - doesn't matter if someone BETs or 5 bets, my stack generally should NEVER be 100* smaller
     between my turn and start of street.
     """
-    for stack in stack_tracker_start_of_street:
-        if stack_tracker_start_of_street[stack] > 99 * stack_tracker_my_turn[stack]:
-            stack_tracker_my_turn[stack] = stack_tracker_my_turn[stack] * 100
-        if stack_tracker_start_of_street[stack] < 99 * stack_tracker_my_turn[stack]:
-            stack_tracker_start_of_street[stack] = stack_tracker_start_of_street[stack] * 100
+    for pos in stack_tracker_start_of_street:
+        if stack_tracker_start_of_street[pos] > 99 * stack_tracker_my_turn[pos]:
+            print(f'multiplying stack_tracker_my_turn[pos] by 100 as it is 100X less than stack_tracker_start_of_street[pos]'
+                  f'stack_tracker_my_turn[pos] looks like {stack_tracker_my_turn[pos]}, stack_tracker_start_of_street[pos] looks like: {stack_tracker_start_of_street[pos]}')
+            logger.info(f'multiplying stack_tracker_my_turn[pos] by 100 as it is 100X less than stack_tracker_start_of_street[pos]'
+                  f'stack_tracker_my_turn[pos] looks like {stack_tracker_my_turn[pos]}, stack_tracker_start_of_street[pos] looks like: {stack_tracker_start_of_street[pos]}')
+
+            stack_tracker_my_turn[pos] = stack_tracker_my_turn[pos] * 100
+        if stack_tracker_start_of_street[pos] * 99 <  stack_tracker_my_turn[pos]:
+            print(
+                f'multiplying stack_tracker_my_turn[pos] by 100 as it is 100X less than stack_tracker_start_of_street[pos]'
+                f'stack_tracker_my_turn[pos] looks like {stack_tracker_my_turn[pos]}, stack_tracker_start_of_street[pos] looks like: {stack_tracker_start_of_street[pos]}')
+            logger.info(
+                f'multiplying stack_tracker_start_of_street[pos] by 100 as it is 100X less than stack_tracker_my_turn[pos]'
+                f'stack_tracker_start_of_street[pos] looks like {stack_tracker_start_of_street[pos]}, stack_tracker_my_turn[pos] looks like: {stack_tracker_my_turn[pos]}')
+
+            stack_tracker_start_of_street[pos] = stack_tracker_start_of_street[pos] * 100
     return stack_tracker_start_of_street, stack_tracker_my_turn
 
 
@@ -440,7 +452,16 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
     stack_tracker_my_turn_on_flop, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size = get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind)
     stack_tracker_start_of_street, stack_tracker_my_turn_on_flop = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_flop)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
+    # try:
     biggest_bet = max(stack_tracker_start_of_street[opp] - stack_tracker_my_turn_on_flop[opp] for opp in fold_tracker if not fold_tracker[opp])
+    # except:
+    #     breakpoint()
+    #     print(f'biggest_best cal often raises error;'
+    #           f'stack_tracker_start_of_street looks like: {stack_tracker_start_of_street};'
+    #           f'stack_tracker_my_turn_on_flop looks like: {stack_tracker_my_turn_on_flop}')
+    #     logger.info(f'biggest_best cal often raises error;'
+    #           f'stack_tracker_start_of_street looks like: {stack_tracker_start_of_street};'
+    #           f'stack_tracker_my_turn_on_flop looks like: {stack_tracker_my_turn_on_flop}')
     # dr18_8:51 see logs; often pot is detected as 100X less than it is
     pot_size = pot_size * 100 if pot_size*10 < biggest_bet or pot_size < 1 else pot_size
 
@@ -535,7 +556,10 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
     stack_tracker_my_turn_on_turn, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size = get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind)
     stack_tracker_start_of_street, stack_tracker_my_turn_on_turn = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_turn)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
+    # try:
     biggest_bet = max(stack_tracker_start_of_street[opp] - stack_tracker_my_turn_on_turn[opp] for opp in fold_tracker if not fold_tracker[opp])
+    # except:
+    #     breakpoint()
     bet_tracker = {opp: False for opp in fold_tracker if not fold_tracker[opp]}
     pot_size = pot_size * 100 if pot_size*10 < biggest_bet or pot_size < 1 else pot_size
     if not is_pot_size_same_as_total_pot_size:
@@ -644,7 +668,10 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
     stack_tracker_my_turn_on_river, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size = get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind)
     stack_tracker_start_of_street, stack_tracker_my_turn_on_river = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_river)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
+    # try:
     biggest_bet = max(stack_tracker_start_of_street[opp] - stack_tracker_my_turn_on_river[opp] for opp in fold_tracker if not fold_tracker[opp])
+    # except:
+    #     breakpoint()
     pot_size = pot_size * 100 if pot_size*10 < biggest_bet or pot_size < 1 else pot_size
     bet_tracker = {opp: False for opp in fold_tracker if not fold_tracker[opp]}
     if not is_pot_size_same_as_total_pot_size:
@@ -875,6 +902,7 @@ def get_stack_tracker_first_time_on_street(second_attempt=False):
         im = Image.open(cropped_im_path)
         new_im = im.resize((140, 45))
         current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
+        # new_im.show()
 
         # breakpoint()
         if current_stack:
@@ -889,7 +917,14 @@ def get_stack_tracker_first_time_on_street(second_attempt=False):
     # In the first attempt at getting the stacks sometimes it detects something completely gibberish, but
     # it is always full of Letters when this happens and no numbers detected
     # If more than 2 chars detected or no numbers detected, re-do detection a second time, then raise error
-    for stack in first_street_stacks:
+    # TODO: N.B. we don't have access to fold_tracker, so any stacks detected as '' is someone folded, so allow it
+    for pos,stack in enumerate(first_street_stacks):
+        if stack == '':
+            first_street_stacks[pos] = 0
+            continue
+        if not any([char.isnumeric() for char in stack]):
+            first_street_stacks[pos] = 0
+            continue
         if sum([char != '.' and not char.isnumeric() for char in stack]) >= 2 or not any([char.isnumeric() for char in stack]):
             if not second_attempt:
                 print(f'first_street_stacks could not be detected first time, looks '
@@ -978,7 +1013,8 @@ def run_new_hand(extra_information={},
             # static information; running all the coordinates scripts
             my_position, num_list, suit_list = generate_print_and_log_static_info()
 
-            stack_tracker_start_of_street, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size = get_stack_sizes_and_pot_size_and_fold_tracker(
+            (stack_tracker_start_of_street, pot_size, fold_tracker,
+             is_pot_size_same_as_total_pot_size) = get_stack_sizes_and_pot_size_and_fold_tracker(
                 my_position, big_blind, first_run_stacks=first_street_stacks, first_time_on_street=True)
             print(f'\nFIRST TIME ON STREET {street_we_are_on} DETAILS:'
                   f'\nfold_tracker looks like: {fold_tracker},'

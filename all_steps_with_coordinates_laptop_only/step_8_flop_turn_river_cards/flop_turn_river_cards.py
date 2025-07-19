@@ -212,6 +212,12 @@ class TheFlop:
 			logger.info(
 				f'flop1_num[2] was misdetected as empty string, usually this is 7 of DIAMONDS so hard-coding it')
 
+		# See dr21_detection_test_run_logs
+		if flop1_num[2] in ('=)', '2)'):
+			print('third flop card detected as =) or 2), setting it to 5 based on previous misdetections')
+			logger.info('third flop card detected as =) or 2) , setting it to 5 based on previous misdetections')
+			flop1_num[2] = 5
+
 		flop1_num, misdetected_flop = TheFlop.number_corrector(flop1_num)
 		if misdetected_flop:
 			raise Exception(f'misdetected flop1_num could not recognise num, flop1_num looks like: {flop1_num}')
@@ -229,6 +235,12 @@ class TheFlop:
 			print(f'flop2_num[2] was misdetected as empty string, usually this is 7 of DIAMONDS so hard-coding it')
 			logger.info(
 				f'flop2_num[2] was misdetected as empty string, usually this is 7 of DIAMONDS so hard-coding it')
+
+		# See dr21_detection_test_run_logs
+		if flop2_num[2] in ('=)', '2)'):
+			print('third flop card detected as =) or 2), setting it to 5 based on previous misdetections')
+			logger.info('third flop card detected as =) or 2) , setting it to 5 based on previous misdetections')
+			flop2_num[2] = 5
 
 		flop2_num, misdetected_flop = TheFlop.number_corrector(flop2_num)
 		if misdetected_flop:
