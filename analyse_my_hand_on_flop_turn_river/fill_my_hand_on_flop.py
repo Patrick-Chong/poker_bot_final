@@ -58,7 +58,7 @@ class FlopHelper:
         self.two_card_combis_that_complete_the_straight_on_flop2 = self.made_straight_on_flop_generator[4]
         self.open_or_closed_straight_flop2 = self.made_straight_on_flop_generator[5]  # open: 2,5,6  ; closed: 2 3 6
 
-        # Inspo: bot_run119_scenario3
+        # Inspo: bot_run119_scenario3 /dr16_scenario2
         self.A2345_straight_completed = self.A2345_straight_completed_on_flop()
         self.A2345_straight_completed_flop1 = self.A2345_straight_completed[0]
         self.A2345_straight_completed_flop2 = self.A2345_straight_completed[1]
@@ -400,6 +400,7 @@ class FlopHelper:
         return is_straight_completed_on_flop1, all_two_card_straight_completing_combi_on_flop1,\
                open_or_closed_straight_flop1, is_straight_completed_on_flop2,\
                all_two_card_straight_completing_combi_on_flop2, open_or_closed_straight_flop2
+
 
     def A2345_straight_completed_on_flop(self):
         A2345_straight_cards = [14, 2, 3, 4, 5]
@@ -2279,7 +2280,7 @@ class FillHandOnFlop(FlopHelper):
         if top_two_pair_flop2:
             top_two_pair_cards_flop2 = [flop2_nums[0], flop2_nums[1]]
 
-        # Nullify - I believe I should
+        # Nullify - I believe I should, yes we should dr16_scenario2, can create another function if I want top two pair with something completed
         if self.flop1_straight_flush_board_paired_nullified:
             top_two_pair_flop1, top_two_pair_cards_flop1 = False, None
         if self.flop2_straight_flush_board_paired_nullified:

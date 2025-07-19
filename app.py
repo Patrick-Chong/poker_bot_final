@@ -504,7 +504,8 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
 
     click_fold_call_bet(action_on_flop, my_SPR_before_any_betting, my_position, stack_tracker_my_turn_on_flop, check_raise_conditions_met=check_raise_conditions,
                         guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
-                        SPR_of_table_not_including_me=SPR_of_table_not_including_me, it_is_my_turn=True)
+                        SPR_of_table_not_including_me=SPR_of_table_not_including_me, it_is_my_turn=True,
+                        biggest_bet=biggest_bet, pot_size=pot_size)
     extra_information['my_on_flop_action'] = action_on_flop
     extra_information['i_bet_on_flop'] = True if action_on_flop == 'BET' else False
     extra_information['opp_bet_on_flop'] = True if (guy_to_right_bet_size and action_on_flop == 'CALL') else False
@@ -617,7 +618,8 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
     click_fold_call_bet(action_on_turn, my_SPR_before_any_betting, my_position, stack_tracker_my_turn_on_turn,
                         check_raise_conditions_met=check_raise_conditions,
                         guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
-                        SPR_of_table_not_including_me=SPR_of_table_not_including_me, it_is_my_turn=True)
+                        SPR_of_table_not_including_me=SPR_of_table_not_including_me, it_is_my_turn=True,
+                        biggest_bet=biggest_bet, pot_size=pot_size)
     extra_information['i_bet_on_turn'] = True if action_on_turn == 'BET' else False
     extra_information['opp_bet_on_turn'] = True if guy_to_right_bet_size else False
     extra_information['checked_on_turn'] = True if not guy_to_right_bet_size and action_on_turn == 'CALL' else False
@@ -723,7 +725,8 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
     click_fold_call_bet(action_on_river, my_SPR_before_any_betting, my_position, stack_tracker_my_turn_on_river,
                         check_raise_conditions_met=check_raise_conditions,
                         guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
-                        SPR_of_table_not_including_me=SPR_of_table_not_including_me, it_is_my_turn=True)
+                        SPR_of_table_not_including_me=SPR_of_table_not_including_me, it_is_my_turn=True,
+                        biggest_bet=biggest_bet, pot_size=pot_size)
     extra_information['my_on_river_action'] = action_on_river
     logger.info(f'\nbiggest_bet = {biggest_bet} '
         f'\npot_size = {pot_size} '

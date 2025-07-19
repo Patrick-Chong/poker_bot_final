@@ -1368,12 +1368,54 @@ class AnalyseFlopDecision:
         else:
             return 'CALL', False
 
+    def A2345_straight_completed_on_flop(self, hand_ratings_flop1_summary, hand_ratings_flop2_summary,
+                                         AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
+                                         my_SPR, my_SPR_before_any_betting, has_it_been_three_bet,
+                                         flopped_something_weak_flop1, flopped_something_weak_flop2,
+                                         higest_SPR_of_other_players_in_pot, no_players_in_pot,
+                                         highest_spr_of_bettors_and_callers, lowest_spr_of_bettors_and_callers,
+                                         am_i_in_position_to_bettor):
+        # dr16_scenario2 I don't have A2345 straight but inside straight to nut straight, ace pair (important) and second nut flush draw
+        # other flop I have top two pair on rainbow flop, nothing completed
+        # full-ring I am IP, checked to me -> BET
+        if (AMHOF.A2345_straight_completed_flop1 and AMHOF.flopped_second_nut_flush_draw_flop1 and AMHOF.flopped_inside_straight_draw_on_flop1 and AMHOF.flopped_top_two_pair_flop2 and AMHOF.is_flop2_rainbow) or \
+                (AMHOF.A2345_straight_completed_flop2 and AMHOF.flopped_second_nut_flush_draw_flop2 and AMHOF.flopped_inside_straight_draw_on_flop2 and AMHOF.flopped_top_two_pair_flop1 and AMHOF.is_flop1_rainbow):
+            if (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot >= 3) or (
+                    no_players_in_pot == 2 and no_players_to_act_ahead_of_me == 0):
+                if not guy_to_right_bet_size:
+                    return 'BET', True
+                else:
+                    if not has_it_been_three_bet:
+                        # TODO: add SPR consideration?
+                        return 'CALL', False
+            # I am OOP
+            else:
+                if guy_to_right_bet_size and not has_it_been_three_bet and am_i_in_position_to_bettor:
+                    if lowest_spr_of_bettors_and_callers >= 5 and my_SPR_before_any_betting >= 5:
+                        return 'CALL', False
+
+        if not guy_to_right_bet_size:
+            return 'CALL', False
+        else:
+            return 'FOLD', False
+
     def straight_completed_on_flop(self, hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                      AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                      my_SPR, my_SPR_before_any_betting, has_it_been_three_bet,
                                      flopped_something_weak_flop1, flopped_something_weak_flop2,
                                      higest_SPR_of_other_players_in_pot, no_players_in_pot,
-                                     highest_spr_of_bettors_and_callers, lowest_spr_of_bettors_and_callers):
+                                     highest_spr_of_bettors_and_callers, lowest_spr_of_bettors_and_callers,
+                                     am_i_in_position_to_bettor):
+
+        if AMHOF.A2345_straight_completed_flop1 or AMHOF.A2345_straight_completed_flop2:
+            return self.A2345_straight_completed_on_flop(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
+                                     AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
+                                     my_SPR, my_SPR_before_any_betting, has_it_been_three_bet,
+                                     flopped_something_weak_flop1, flopped_something_weak_flop2,
+                                     higest_SPR_of_other_players_in_pot, no_players_in_pot,
+                                     highest_spr_of_bettors_and_callers, lowest_spr_of_bettors_and_callers,
+                                     am_i_in_position_to_bettor)
+
 
         # rr1_flop scenario3 inside straight draw to nut straight AKQJ10 nut flush draw, other board top two pair above 10, nothing completed
         if (AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_inside_straight_draw_on_flop1 and AMHOF.flopped_top_two_pair_flop2 and AMHOF.nothing_completed_flop2) or \
@@ -1629,7 +1671,8 @@ class AnalyseFlopDecision:
                                                    my_SPR, my_SPR_before_any_betting, has_it_been_three_bet,
                                                    flopped_something_weak_flop1, flopped_something_weak_flop2,
                                                    highest_SPR_of_other_players_in_pot, no_players_in_pot,
-                                                   highest_spr_of_bettors_and_callers, lowest_spr_of_bettors_and_callers)
+                                                   highest_spr_of_bettors_and_callers, lowest_spr_of_bettors_and_callers,
+                                                   am_i_in_position_to_bettor)
 
         ###############################
         # BELOW are all scenarios where NOTHING IS COMPLETED ON BOTH flops
@@ -2079,6 +2122,22 @@ class AnalyseFlopDecision:
                 # and this is NOT the right play, better to take free card if checked to you, even if IP
                 if guy_to_right_bet_size and not has_it_been_three_bet:
                     return 'CALL', False
+
+        # dr16_scenario1 nut flush draw on one flop, one-toned flush.
+        # Other flop open-ended nut straight draw with top pair
+        # I am IP full-ring; enough equity to get it in btw.
+        if (AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flop1_one_toned and AMHOF.is_flop2_rainbow and AMHOF.flopped_nut_straight_draw_flop2 and (AMHOF.flop2_nums[0] in self.num_list or AMHOF.flopped_any_two_pair_flop2)) or \
+                (AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.flop2_one_toned and AMHOF.is_flop1_rainbow and AMHOF.flopped_nut_straight_draw_flop1 and (AMHOF.flop1_nums[0] in self.num_list or AMHOF.flopped_any_two_pair_flop1)):
+                if (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot >= 3) or (
+                        no_players_in_pot == 2 and no_players_to_act_ahead_of_me == 0):
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+                    else:
+                        if not has_it_been_three_bet:
+                            # I have enough equity to call even a 3-bet, but don't hate folding it either
+                            # If I had backdoor wraps, which I do in this case, just need to code it out in fill_my_hand...
+                            # I have two backdoor wraps in fact, one is nut one non-nutted, then get it in.
+                            return 'CALL', False
 
 
         # check folding, hand not strong enough
