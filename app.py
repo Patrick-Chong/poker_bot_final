@@ -426,6 +426,7 @@ def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn
     If you think about it - doesn't matter if someone BETs or 5 bets, my stack generally should NEVER be 100* smaller
     between my turn and start of street.
     """
+    # VALIDATE THAT STACK SIZES ARE NOT 100X OFF BETWEEN START OF STREET & MY TURN
     for pos in stack_tracker_start_of_street:
         if stack_tracker_start_of_street[pos] > 99 * stack_tracker_my_turn[pos]:
             print(f'multiplying stack_tracker_my_turn[pos] by 100 as it is 100X less than stack_tracker_start_of_street[pos]'
@@ -443,6 +444,15 @@ def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn
                 f'stack_tracker_start_of_street[pos] looks like {stack_tracker_start_of_street[pos]}, stack_tracker_my_turn[pos] looks like: {stack_tracker_my_turn[pos]}')
 
             stack_tracker_start_of_street[pos] = stack_tracker_start_of_street[pos] * 100
+
+    # VALIDATE THAT BOTH STACK TRACKERS ARE OF LENGTH 6
+    if len(stack_tracker_start_of_street) != 6 or len(stack_tracker_my_turn) != 6:
+        print(f'Length of stack_tracker_start_of_street is not 6, it looks like: {stack_tracker_start_of_street}, '
+              f'length of stack_tracker_my_turn is not 6, it looks like: {stack_tracker_my_turn}')
+        logger.info(f'Length of stack_tracker_start_of_street is not 6, it looks like: {stack_tracker_start_of_street}, '
+                    f'length of stack_tracker_my_turn is not 6, it looks like: {stack_tracker_my_turn}')
+        breakpoint()
+
     return stack_tracker_start_of_street, stack_tracker_my_turn
 
 
@@ -943,6 +953,10 @@ def get_stack_tracker_first_time_on_street(second_attempt=False):
                       f'like this the second time: {first_street_stacks}, raising exception')
                 raise Exception(f'tried to detect first_street_stacks twice but could not, looks '
                                 f'like this the second time: {first_street_stacks}, raising exception')
+    if len(first_street_stacks) != 6:
+        print(f'first_street_stacks in app.py does not have 6 items, looks like {first_street_stacks}')
+        logger.info(f'first_street_stacks in app.py does not have 6 items, looks like {first_street_stacks}')
+        breakpoint()
     return first_street_stacks
 
 

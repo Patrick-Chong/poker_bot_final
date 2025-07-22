@@ -304,7 +304,7 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 	# When first_run_stacks is passed into this function, it looks like;
 	# first_run_stacks = ['88.54', '27.66', '69.55', '68.99', '37.24', '27.50']
 
-	# We are in here when it is MY TURN TO ACT and we grab stacks
+	# We ENTER HERE IF it is MY TURN TO ACT and we grab stacks, NNNOOOTTT when it is first time we are on street
 	if not first_run_stacks:
 		first_run_stacks = []
 		image_all_stacks = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png",
