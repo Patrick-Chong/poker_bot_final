@@ -193,12 +193,21 @@ def generate_num_list_from_my_hand():
 	for pos, num in enumerate(num_list):
 		if num == '0':
 			num_list[pos] = '10'
-		elif num == '2)':
+		elif num == '2)':  # TODO: N.B. on flop_nums this can be 5 sometimes.
 			num_list[pos] = '9'
 		elif num == 'S':
 			num_list[pos] = '9'
-		elif num == ')':  # needs more testing
+		elif num == ')':  # CONFIRMED! - on flop_nums quite a few also like this
 			num_list[pos] = '5'
+
+	# Recently (July 2025) '4,' and '5.' have been detected, when they are 4 and 5 respectively.
+	# So filter out the non-numeric characters
+	# Below is tested, it works for removing the non-numeric characters
+	for pos,num in enumerate(num_list):
+		if '.' in num:
+			num_list[pos] = num.replace('.', '')
+		elif ',' in num:
+			num_list[pos] = num.replace(',', '')
 
 	if not all(card in common_num_cards for card in num_list) or len(num_list) < 6:
 		print('######## Misdetected num_list, folding hand #########')
