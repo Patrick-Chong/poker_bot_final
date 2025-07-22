@@ -163,9 +163,9 @@ class TheFlop:
 
 		# REAL APP COORDINATES
 		pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_flop1.png", region=(
-			708, 779, 227, 32))
+			706, 777, 227, 32))
 		pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_flop2.png", region=(
-			714, 900, 223, 29))
+			714, 898, 223, 29))
 		image_of_flop1_cards = Image.open(f"{sys.path[0]}/photo_dump/ss_of_flop1.png")
 		image_of_flop2_cards = Image.open(f"{sys.path[0]}/photo_dump/ss_of_flop2.png")
 		# image_of_flop1_cards.show()
@@ -176,7 +176,7 @@ class TheFlop:
 										   (96, 3, 125, 67),
 										   (195, 3, 222, 65)]
 		crop_coordinates_of_flop2_cards = [(0, 1, 29, 44),
-										   (95, 0, 122, 44),
+										   (94, 0, 122, 44),
 										   (189, 1, 218, 62)]
 		two_flop_coordinates = [crop_coordinates_of_flop1_cards, crop_coordinates_of_flop2_cards]
 		for pos, curr_flop in enumerate(two_flop_coordinates):
@@ -213,10 +213,14 @@ class TheFlop:
 				f'flop1_num[2] was misdetected as empty string, usually this is 7 of DIAMONDS so hard-coding it')
 
 		# See dr21_detection_test_run_logs
-		if flop1_num[2] in ('=)', '2)'):
+		if flop1_num[2] in ('=)', '2)', 'o)', 'e)'):
 			print('third flop card detected as =) or 2), setting it to 5 based on previous misdetections')
 			logger.info('third flop card detected as =) or 2) , setting it to 5 based on previous misdetections')
-			flop1_num[2] = 5
+			flop1_num[2] = '5'
+		elif ')' in flop1_num[2]:
+			print('third flop card detected as =) or 2), setting it to 5 based on previous misdetections')
+			logger.info('third flop card detected as =) or 2) , setting it to 5 based on previous misdetections')
+			flop1_num[2] = '5'
 
 		flop1_num, misdetected_flop = TheFlop.number_corrector(flop1_num)
 		if misdetected_flop:
@@ -237,10 +241,14 @@ class TheFlop:
 				f'flop2_num[2] was misdetected as empty string, usually this is 7 of DIAMONDS so hard-coding it')
 
 		# See dr21_detection_test_run_logs
-		if flop2_num[2] in ('=)', '2)'):
+		if flop2_num[2] in ('=)', '2)', 'o)', 'e)'):
 			print('third flop card detected as =) or 2), setting it to 5 based on previous misdetections')
 			logger.info('third flop card detected as =) or 2) , setting it to 5 based on previous misdetections')
-			flop2_num[2] = 5
+			flop2_num[2] = '5'
+		elif ')' in flop2_num[2]:
+			print('third flop card detected as =) or 2), setting it to 5 based on previous misdetections')
+			logger.info('third flop card detected as =) or 2) , setting it to 5 based on previous misdetections')
+			flop2_num[2] = '5'
 
 		flop2_num, misdetected_flop = TheFlop.number_corrector(flop2_num)
 		if misdetected_flop:
@@ -257,8 +265,8 @@ class TheFlop:
 		flop1_num = list(map(int, flop1_num))
 		flop2_num = list(map(int, flop2_num))
 
-		flop1 = zip(flop1_num, flop1_suit)
-		flop2 = zip(flop2_num, flop2_suit)
+		flop1 = list(zip(flop1_num, flop1_suit))
+		flop2 = list(zip(flop2_num, flop2_suit))
 
 		# Misdetected card
 		if misdetected_num_on_flop1:
@@ -447,7 +455,7 @@ class TheRiver(TheTurn):
 
 
 # x = TheFlop()
-# y, z, misdetect_flop = x.detect_flop_nums_and_suit()
+# print(x.detect_flop_nums_and_suit())
 
 # y = TheTurn()
 # print(y.detect_turn_nums_and_suit())

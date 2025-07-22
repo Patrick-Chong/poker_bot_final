@@ -193,7 +193,7 @@ class TestScenarios(TestTurnScenarios):
 
         It's actually FOLDING!
 
-        TODO: add later, quicte a lot to code, maybe leave out the part where I am blocking the nut straight on
+        TODO: add later, quite a lot to code, maybe leave out the part where I am blocking the nut straight on
         other board where I have higher than 10 flush draw
         """
         my_position = 5
