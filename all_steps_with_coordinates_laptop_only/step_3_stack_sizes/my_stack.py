@@ -194,7 +194,7 @@ def adjust_pot_size(stack_tracker, pot_size):
 		return pot_size
 
 
-def back_up_stack_detection(stack_tracker, current_pos, fold_tracker):
+def back_up_stack_detection(stack_tracker, current_pos, fold_tracker, my_position):
 	back_up_stacks = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss_back_up.png"
 	image_all_stacks = Image.open(back_up_stacks)
 	stack_segments = [(285, 993, 390, 1026),
@@ -223,6 +223,7 @@ def back_up_stack_detection(stack_tracker, current_pos, fold_tracker):
 			current_stack = ''
 		first_run_stacks.append(current_stack)
 
+	current_pos = my_position
 	for current_stack in first_run_stacks:
 		fold_tracker_pos = current_pos
 		if fold_tracker[fold_tracker_pos]:  # N.B. because of indexing, fold_tracker's pos is one behind
@@ -230,19 +231,27 @@ def back_up_stack_detection(stack_tracker, current_pos, fold_tracker):
 		else:
 			if current_stack:
 				# Edge case, people with 0 in stack because they've gone all in seems to be detected as (@) always
-				if '@' or ('(' and ')') in current_stack:
+				if ('@' in current_stack) or (('(' and ')') in current_stack):
 					stack_tracker[current_pos] = 0
-					continue
+				else:
+					print(f'current_stack first time on street: {current_stack}')
 
-				print(f'current_stack first time on street: {current_stack}')
+					current_stack = screenshot_to_float(current_stack)
+					try:
+						stack_tracker[current_pos] = float(current_stack)
+					except:
+						print(f'tried detecting stack in pos {current_stack} looks like {current_stack} twice but failed, setting it to 0')
+						logger.info(f'tried detecting stack in pos {current_stack} looks like {current_stack} twice but failed, setting it to 0')
+						raise Exception(f'tried detecting stack in position {current_pos} twice, it looks like this the second time {current_stack}')
+			else:
+				# Note that I set stacks = '' in app.py if an empty is found; i.e. empty seat for example
+				# So set the stack to 0 here
+				stack_tracker[current_pos] = 0
+		current_pos += 1  # moving current_pos clockwise starting from my position (as this is how the screenshot collects stacks!)
+		current_pos = current_pos % 7
+		if current_pos == 0:
+			current_pos = 1
 
-				current_stack = screenshot_to_float(current_stack)
-				try:
-					stack_tracker[current_pos] = float(current_stack)
-				except:
-					print(f'tried detecting stack in pos {current_stack} looks like {current_stack} twice but failed, setting it to 0')
-					logger.info(f'tried detecting stack in pos {current_stack} looks like {current_stack} twice but failed, setting it to 0')
-					raise Exception(f'tried detecting stack in position {current_pos} twice, it looks like this the second time {current_stack}')
 	return stack_tracker
 
 
@@ -357,27 +366,28 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 		else:
 			if current_stack:
 				# Edge case, people with 0 in stack because they've gone all in seems to be detected as (@) always
-				if ('@' in current_stack) or (('(' and ')') in current_stack):
+				if ('@' in current_stack) or (('(' and ')') in current_stack) or (not current_stack):
 					stack_tracker[current_pos] = 0
-					continue
+				else:
+					print(f'current_stack of non-folded player in pos {current_pos} is: {current_stack}')
+					logger.info(f'current_stack of non-folded player in pos {current_pos} is: {current_stack}')
 
-				print(f'current_stack of non-folded player in pos {current_pos} is: {current_stack}')
-				logger.info(f'current_stack of non-folded player in pos {current_pos} is: {current_stack}')
+					current_stack = screenshot_to_float(current_stack)
 
-				current_stack = screenshot_to_float(current_stack)
+					try:
+						stack_tracker[current_pos] = float(current_stack)
+					except:
+						# Try detecting stacks a second time
+						print(f'stack in pos {current_pos} could not be detected, looks like {current_stack},'
+							  f'trying to detect it a second time')
+						logger.info(f'stack in pos {current_pos} could not be detected, looks like {current_stack},'
+									f'trying to detect it a second time')
 
-				try:
-					stack_tracker[current_pos] = float(current_stack)
-				except:
-					# Try detecting stacks a second time
-					print(f'stack in pos {current_pos} could not be detected, looks like {current_stack},'
-						  f'trying to detect it a second time')
-					logger.info(f'stack in pos {current_pos} could not be detected, looks like {current_stack},'
-						  		f'trying to detect it a second time')
-
-					# Below we try to detect all the stacks again, so after finished if it worked, break out of the for loop we are in
-					stack_tracker = back_up_stack_detection(stack_tracker, current_pos, fold_tracker)
-					break
+						# Below we try to detect all the stacks again, so after finished if it worked, break out of the for loop we are in
+						stack_tracker = back_up_stack_detection(stack_tracker, current_pos, fold_tracker, my_position)
+						break
+			else:
+				stack_tracker[current_pos] = 0
 
 		current_pos += 1  # moving current_pos clockwise starting from my position (as this is how the screenshot collects stacks!)
 		current_pos = current_pos % 7
