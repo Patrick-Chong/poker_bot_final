@@ -327,7 +327,7 @@ class AnalyseFlopDecision:
             return 'BET', True
         # Not a real scenario, but follow on from above, if I had straight draw on rainbow flop, I would call 3-bet too.
         if (AMHOF.flopped_trips_tcp_four_more_overcards_flop1 and AMHOF.flopped_any_straight_or_wrap_draw_flop2 and AMHOF.is_flop1_rainbow2) or \
-                (AMHOF.flopped_trips_tcp_four_more_overcards_flop2 and AMHOF.flopped_any_straight_or_wrap_draw_flop1 and AMHOF.is_flop1_rainbow1):
+                (AMHOF.flopped_trips_tcp_four_more_overcards_flop2 and AMHOF.flopped_any_straight_or_wrap_draw_flop1 and AMHOF.is_flop1_rainbow):
             # Not folding even to 3-bet, happy to get it in equity wise
             if guy_to_right_bet_size and am_i_in_position_to_bettor:
                 return 'CALL', False
@@ -664,6 +664,15 @@ class AnalyseFlopDecision:
                 if no_players_to_act_ahead_of_me == 0 and lowest_SPR_of_other_players_in_pot >= 3:
                     if not guy_to_right_bet_size:
                         return 'BET', False
+
+        # from test_random scenario1; I have nut flush, someone bet (1/3 in this case but any normal bet)
+        # other flop I have trips bcp. Should defo call at least, if not raise.
+        # Don't like raise, prefer to call, only better on the paired board will call the raise, better to call as there is a chance I 3/4 opp
+        if (AMHOF.flopped_nut_flush_flop1 and AMHOF.flopped_trips_flop2) or \
+                (AMHOF.flopped_nut_flush_flop2 and AMHOF.flopped_trips_flop1):
+            if guy_to_right_bet_size and not has_it_been_three_bet:
+                return 'CALL', False
+            # TODO: add if it's been 3-bet and more than heads up then call or if stacks are shallow?
 
         # Check/Folding
         if guy_to_right_bet_size:

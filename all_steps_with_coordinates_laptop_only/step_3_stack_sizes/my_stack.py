@@ -365,9 +365,15 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 			stack_tracker[current_pos] = 0
 		else:
 			if current_stack:
+				one_to_nine_string_and_dec = '1234567890.'
 				# Edge case, people with 0 in stack because they've gone all in seems to be detected as (@) always
 				if ('@' in current_stack) or (('(' and ')') in current_stack) or (not current_stack):
 					stack_tracker[current_pos] = 0
+				# sometimes it detects extra stuff like '_99.92&'
+				elif not all([char in one_to_nine_string_and_dec for char in current_stack]) and any([char in one_to_nine_string_and_dec for char in current_stack]):
+					current_stack = [char for char in current_stack if char in one_to_nine_string_and_dec]
+					current_stack = ''.join(current_stack)
+					stack_tracker[current_pos] = float(current_stack)
 				else:
 					print(f'current_stack of non-folded player in pos {current_pos} is: {current_stack}')
 					logger.info(f'current_stack of non-folded player in pos {current_pos} is: {current_stack}')

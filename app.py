@@ -938,6 +938,12 @@ def get_stack_tracker_first_time_on_street(second_attempt=False):
         if not any([char.isnumeric() for char in stack]):
             first_street_stacks[pos] = 0
             continue
+        # sometimes there is somthing extra like '63.64-' ; so change it to '63.64'
+        one_to_nine_string_and_dec = '1234567890.'
+        if not all([char in one_to_nine_string_and_dec for char in stack]) and any([char in one_to_nine_string_and_dec for char in stack]):
+            stack = [char for char in stack if char in one_to_nine_string_and_dec]
+            stack = ''.join(stack)
+
         if sum([char != '.' and not char.isnumeric() for char in stack]) >= 2 or not any([char.isnumeric() for char in stack]):
             if not second_attempt:
                 print(f'first_street_stacks could not be detected first time, looks '
