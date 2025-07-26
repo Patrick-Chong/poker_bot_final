@@ -5,7 +5,7 @@ from all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_ri
 from all_steps_with_coordinates_laptop_only.step_3_stack_sizes.my_stack import get_stack_sizes_and_pot_size_and_fold_tracker
 from all_steps_with_coordinates_laptop_only.step_7_detect_whos_turn_to_act.whos_turn_to_act import is_it_my_turn_to_act
 from all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards import TheFlop, TheTurn, TheRiver
-
+from all_steps_with_coordinates_laptop_only.step_11_CLICKING.CLICKING import click_fold_call_bet
 
 from analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop import FillHandOnFlop
 from analyse_my_hand_on_flop_turn_river.fill_my_hand_on_turn import FillMyHandOnTurn
@@ -487,10 +487,6 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
 
     print(f'action_on_flop is {action_on_flop}')
 
-    click_fold_call_bet(action_on_flop, my_SPR_before_any_betting, my_position, check_raise_conditions_met=check_raise_conditions,
-                        guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
-                        SPR_of_table_not_including_me=SPR_of_table_not_including_me)
-
     # Consider check-raise condition
     check_raise_conditions = False
     if action_on_flop == 'BET':
@@ -609,10 +605,6 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
 
     print(f'action_on_turn is {action_on_turn}')
 
-    click_fold_call_bet(action_on_turn, my_SPR_before_any_betting, my_position, check_raise_conditions_met=check_raise_conditions,
-                        guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
-                        SPR_of_table_not_including_me=SPR_of_table_not_including_me, player_plaques=player_plaques)
-
     # N.B. if you have a combined equity from both boards of 50% or more, and SPR is <= 1.5, get it in
     # OR if I was aggressor on flop and have anything rated, get it in
     # bot_run75_scenario1 - read the function comments
@@ -727,9 +719,7 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
                                                                 big_blind, no_players_in_pot)
 
     print(f'action_on_river looks like {action_on_river}')
-    click_fold_call_bet(action_on_river, my_SPR_before_any_betting, my_position, check_raise_conditions_met=check_raise_conditions,
-                        guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
-                        SPR_of_table_not_including_me=SPR_of_table_not_including_me, player_plaques=player_plaques)
+
     click_fold_call_bet(action_on_river, my_SPR_before_any_betting, my_position, stack_tracker_my_turn_on_river,
                         check_raise_conditions_met=check_raise_conditions,
                         guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
