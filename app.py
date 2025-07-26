@@ -396,10 +396,11 @@ def check_real_bet(player_plaques, pot_size, total_pot_including_bets, chips_det
        Quite complicated, so if I have nothing rated, then even if FAKE BET, treat it as a real bet.
     """
     # Just to inform me that someone's plaque is detected as orange when they have not BET!
-    if any(player_plaques[pos]=='orange' for pos in player_plaques if not chips_detection[pos]):
-        os.system("echo 'Orange plaque detected but no one bet!'")
-        os.system("say 'Orange plaque detected but no one bet!'")
-        logger.info('Orange plaque detected but no one bet!')
+    # TODO: think about it I reckon can remove this?
+    # if any(player_plaques[pos]=='orange' for pos in player_plaques if not chips_detection[pos]):
+    #     os.system("echo 'Orange plaque detected but no one bet!'")
+    #     os.system("say 'Orange plaque detected but no one bet!'")
+    #     logger.info('Orange plaque detected but no one bet!')
 
     if not any(chips_detection[plyr_chips] for plyr_chips in chips_detection):
         return False
@@ -518,7 +519,6 @@ def go_to_the_right_street(action, street_we_are_on, extra_information,
                                                                     street_we_are_on, pot_size, PSABM, stack_tracker)
     elif street_we_are_on == 'on_turn':
         print('Running analysis on_turn to see what action to take')
-        # logger.info('Running analysis on_turn to see what action to take')
         if not AMHOT:
             print('broke in app.py like 100 running turn analysis without filling in my turn hand ratings??? ')
         action, extra_information = run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
@@ -732,12 +732,18 @@ def run_this_on_the_flop_app_dot_py(extra_information, AMHOF,
                                                            'flop', check_raise_hand_condition, SPR_of_table_not_including_me,
                                                             big_blind, no_players_in_pot)
 
-    if action_on_flop == 'FOLD':
-        pass
-    else:
-        click_fold_call_bet(action_on_flop, my_SPR_before_any_betting, my_position, check_raise_conditions_met=check_raise_conditions,
-                            guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
-                            SPR_of_table_not_including_me=SPR_of_table_not_including_me, player_plaques=player_plaques)
+    print(f'action_on_flop is {action_on_flop}')
+    # if action_on_flop == 'FOLD':
+    #     pass
+    # else:
+    click_fold_call_bet(action_on_flop, my_SPR_before_any_betting, my_position, check_raise_conditions_met=check_raise_conditions,
+                        guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
+                        SPR_of_table_not_including_me=SPR_of_table_not_including_me, player_plaques=player_plaques)
+
+    print(f'stack_tracker looks like {stack_tracker}')
+    print(f'fold_tracker looks like {fold_tracker}')
+    print(f'chips_detection looks like {chips_detection}')
+    print(f'plaque_detection looks like {player_plaques}')
     extra_information['my_on_flop_action'] = action_on_flop
     extra_information['i_bet_on_flop'] = True if action_on_flop == 'BET' else False
     extra_information['opp_bet_on_flop'] = True if (guy_to_right_bet_size and action_on_flop == 'CALL') else False
@@ -801,7 +807,10 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
                                                             'turn', check_raise_hand_condition, SPR_of_table_not_including_me,
                                                             big_blind, no_players_in_pot)
 
-
+    print(f'stack_tracker looks like {stack_tracker}')
+    print(f'fold_tracker looks like {fold_tracker}')
+    print(f'chips_detection looks like {chips_detection}')
+    print(f'plaque_detection looks like {player_plaques}')
     higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
     if extra_information.get('i_bet_on_flop'):
         if my_SPR_before_any_betting <= 0.5 or higest_SPR_of_other_players_in_pot <= 0.5:
@@ -816,12 +825,13 @@ def run_this_on_the_turn_app_dot_py(extra_information, AMHOF, AMHOT,
         #         logger.info('SPR between myself and opponent is <= 0.5, and I bet on flop, so going all in on turn regardless of my hand')
         #         action_on_turn = 'BET'
 
-    if action_on_turn == 'FOLD':
-        pass
-    else:
-        click_fold_call_bet(action_on_turn, my_SPR_before_any_betting, my_position, check_raise_conditions_met=check_raise_conditions,
-                            guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
-                            SPR_of_table_not_including_me=SPR_of_table_not_including_me, player_plaques=player_plaques)
+    print(f'action_on_turn is {action_on_turn}')
+    # if action_on_turn == 'FOLD':
+    #     pass
+    # else:
+    click_fold_call_bet(action_on_turn, my_SPR_before_any_betting, my_position, check_raise_conditions_met=check_raise_conditions,
+                        guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
+                        SPR_of_table_not_including_me=SPR_of_table_not_including_me, player_plaques=player_plaques)
     extra_information['i_bet_on_turn'] = True if action_on_turn == 'BET' else False
     extra_information['opp_bet_on_turn'] = True if guy_to_right_bet_size else False
     extra_information['checked_on_turn'] = True if not guy_to_right_bet_size and action_on_turn == 'CALL' else False
@@ -896,12 +906,13 @@ def run_this_on_the_river_app_dot_py(extra_information, river1, river2, AMHOF, A
                                            'river', check_raise_hand_condition, SPR_of_table_not_including_me,
                                                             big_blind, no_players_in_pot)
 
-    if action_on_river == 'FOLD':
-        pass
-    else:
-        click_fold_call_bet(action_on_river, my_SPR_before_any_betting, my_position, check_raise_conditions_met=check_raise_conditions,
-                            guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
-                            SPR_of_table_not_including_me=SPR_of_table_not_including_me, player_plaques=player_plaques)
+    # if action_on_river == 'FOLD':
+    #     pass
+    # else:
+    print(f'action_on_river looks like {action_on_river}')
+    click_fold_call_bet(action_on_river, my_SPR_before_any_betting, my_position, check_raise_conditions_met=check_raise_conditions,
+                        guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
+                        SPR_of_table_not_including_me=SPR_of_table_not_including_me, player_plaques=player_plaques)
     extra_information['my_on_river_action'] = action_on_river
     logger.info(f'\npot_size = {pot_size} '
                 f'\ntotal_pot_including_bets = {total_pot_including_bets} '

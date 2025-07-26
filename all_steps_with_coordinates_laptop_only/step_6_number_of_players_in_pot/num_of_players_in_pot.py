@@ -48,9 +48,11 @@ class PlayersLeftInPot:
 						  (638, 238,712, 292),
 						  (686, 630,800, 684),
 						  ]
-
+		fold_tracker[my_position] = False
 		pointer = my_position + 1
 		pointer %= 7
+		if pointer == 0:
+			pointer = 1
 		for pos, stack_position in enumerate(stack_segments, 1):
 			# if pos == 5:
 			# start with my stack and go round clockwise

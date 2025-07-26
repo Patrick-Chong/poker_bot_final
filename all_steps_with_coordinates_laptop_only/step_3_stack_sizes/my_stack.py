@@ -115,6 +115,23 @@ def get_stack_sizes_and_pot_size(my_position, big_blind):
 	return stack_tracker, pot_size
 
 def get_pot_size(image_all_stacks, big_blind):
+	"""
+	This function simply returns the size of the pot; post flop it takes a ss of the pot.
+	Pre_flop it will simply sum the action_so_far dictionary values.
+	I need to calculate it pre-flop because of the SPR tracker, which uses the pot size to calculate SPR.
+	crop_rectangle tuple represents (LEFT, UPPER, RIGHT, LOWER).
+
+	N.B. The pot size is the number that's higher up; it won't change as people bet on the current street.
+	Whereas the number that's just below it is the 'total current bet' and includes the bets/calls currently
+	out there.
+
+	N.B. / (R) CORRECTING POT_SIZE
+	See bot_run64_flop scenario5, pot_size was detected as 210 instead of 2.10.
+	Big_blind was 0.2.
+	Max buy in is 20.
+
+	if pot_size >= 6 X big_blinds X100 (120 in this case) -> divide pot_size by 100.
+	"""
 	pot_size_segment = (317, 155,380, 179)
 	cropped_im = image_all_stacks.crop(pot_size_segment)
 	# cropped_im.show()

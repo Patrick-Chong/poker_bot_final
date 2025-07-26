@@ -117,10 +117,11 @@ def get_plaques(my_position, chips_detection):
         # if player_plaque is orange, but no chips in front of them, set it to blue, and SAY SOMETHING OUT LOUD
         if player_plaques[pos] == 'orange' and not chips_detection.get(pos):
             player_plaques[pos] = 'blue'
-            os.system(f"echo 'AN orange player plaque was detected without chips in front of player {pos},"
-                      f"setting their plaque to blue.'")
-            os.system(f"say 'AN orange player plaque was detected without chips in front of player {pos},"
-                      f"setting their plaque to blue.'")
+            # TODO: think about removing below, dont need to say it out loud
+            # os.system(f"echo 'AN orange player plaque was detected without chips in front of player {pos},"
+            #           f"setting their plaque to blue.'")
+            # os.system(f"say 'AN orange player plaque was detected without chips in front of player {pos},"
+            #           f"setting their plaque to blue.'")
 
     return player_plaques
 
