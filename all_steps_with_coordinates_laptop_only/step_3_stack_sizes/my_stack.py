@@ -141,12 +141,11 @@ def get_total_pot_including_bets(image_all_stacks, pot_size):
 	# 	return final_total_pot_size
 
 
-def get_pot_size(image_all_stacks, big_blind):
+def get_pot_size(my_position, big_blind):
 	"""
 	crop_rectangle tuple represents
 	(LEFT, UPPER, RIGHT, LOWER).
 	"""
-<<<<<<< HEAD
 	stack_tracker = dict()
 	# App coordinates
 
@@ -260,10 +259,8 @@ def get_pot_size(image_all_stacks, big_blind):
 	if pot_size >= 6 X big_blinds X100 (120 in this case) -> divide pot_size by 100.
 	"""
 	pot_size_segment = (317, 155,380, 179)
-=======
-	pot_size_segment = (305, 186,380, 211)
+
 	# image_all_stacks.show()
->>>>>>> 967b6d6642dcae9f72080d418ca4ad95dd9ec4c3
 	cropped_im = image_all_stacks.crop(pot_size_segment)
 	# cropped_im.show()
 	# breakpoint()
