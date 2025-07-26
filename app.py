@@ -584,10 +584,12 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
                                                                             bet_tracker)
 
     # Add check raise check here
-    check_raise_conditions = are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
-                                                           pot_size, my_SPR, my_SPR_before_any_betting, stack_tracker, guy_to_right_bet_size,
-                                                            'turn', check_raise_hand_condition, SPR_of_table_not_including_me,
-                                                            big_blind, no_players_in_pot)
+    check_raise_conditions = False
+    if action_on_turn == 'BET':
+        check_raise_conditions = are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
+                                                               pot_size, my_SPR, my_SPR_before_any_betting, guy_to_right_bet_size,
+                                                                'turn', check_raise_hand_condition, SPR_of_table_not_including_me,
+                                                                big_blind, no_players_in_pot)
 
     check_raise_conditions = False
     if action_on_turn == 'BET':

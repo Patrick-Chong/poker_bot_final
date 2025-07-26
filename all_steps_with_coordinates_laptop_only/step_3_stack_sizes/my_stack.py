@@ -178,6 +178,8 @@ def get_stack_sizes_and_pot_size(my_position, big_blind):
 		# Usually current_stack looks like 10.01/n, and the /n is the last char and counts as one char.
 		if current_stack:
 			current_stack = current_stack[:len(current_stack)-1]
+		else:
+			current_stack = 0
 		# start by filling in my stack, for first loop where pos=1
 		stack_tracker[current_pos] = current_stack
 		current_pos += 1  # moving current_pos clockwise starting from my position
@@ -257,8 +259,10 @@ def get_pot_size(image_all_stacks, big_blind):
 	Max buy in is 20.
 
 	if pot_size >= 6 X big_blinds X100 (120 in this case) -> divide pot_size by 100.
+
+	(LEFT, UPPER, RIGHT, LOWER).
 	"""
-	pot_size_segment = (317, 155,380, 179)
+	pot_size_segment = (305, 186,380, 211)
 
 	# image_all_stacks.show()
 	cropped_im = image_all_stacks.crop(pot_size_segment)
