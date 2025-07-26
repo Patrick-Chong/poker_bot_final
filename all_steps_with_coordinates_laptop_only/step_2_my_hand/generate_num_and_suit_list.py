@@ -157,17 +157,21 @@ def generate_num_list_from_my_hand():
 	num_list_detection = []
 
 	ss_of_my_hand = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/my_hand.png",
-										 region=(509, 124, 148, 34))
+				region=(525, 141, 153, 34))
 	# ss_of_my_hand.show()
 
 	#  (LEFT, UPPER, RIGHT, LOWER).
-	num_list_6_cards = [(0, 0, 24, 47), (24, 0, 48, 45), (47, 1, 73, 54),
-						(74, 0, 98, 47), (97, 0, 123, 45), (123, 1, 152, 54)]
+	num_list_6_cards = [(0, 0, 24, 47),
+						(24, 0, 50, 45),
+						(49, 1, 74, 54),
+						(76, 0, 100, 47),
+						(103, 0, 126, 45),
+						(128, 1, 153, 54)]
 	num_list_image_open = Image.open(f"{sys.path[0]}/photo_dump/my_hand.png")
-	# count = 1
+	count = 1
 	for pos,coordinate_split in enumerate(num_list_6_cards):
 		cropped_im = num_list_image_open.crop(coordinate_split)
-		# commented out is to test individual cards - what they look like
+		# # commented out is to test individual cards - what they look like
 		# cropped_im.save(f"{sys.path[0]}/hand_split/individual_card_{count}.png")
 		# cropped_im_path = f"{sys.path[0]}/hand_split/individual_card_{count}.png"
 		# new_im = Image.open(cropped_im_path)
@@ -189,17 +193,29 @@ def generate_num_list_from_my_hand():
 	for pos, num in enumerate(num_list):
 		if num == '0':
 			num_list[pos] = '10'
-		elif num == '2)':
+		elif num == '2)':  # TODO: N.B. on flop_nums this can be 5 sometimes.
 			num_list[pos] = '9'
 		elif num == 'S':
 			num_list[pos] = '9'
-		elif num == ')':  # needs more testing
+		elif num == ')':  # CONFIRMED! - on flop_nums quite a few also like this
+			num_list[pos] = '5'
+		elif num == '3)':
 			num_list[pos] = '5'
 
+	# Recently (July 2025) '4,' and '5.' have been detected, when they are 4 and 5 respectively.
+	# So filter out the non-numeric characters
+	# Below is tested, it works for removing the non-numeric characters
+	for pos,num in enumerate(num_list):
+		if '.' in num:
+			num_list[pos] = num.replace('.', '')
+		elif ',' in num:
+			num_list[pos] = num.replace(',', '')
+
 	if not all(card in common_num_cards for card in num_list) or len(num_list) < 6:
-		print('######## Misdetected a card pre_flop, folding hand #########')
-		logging.error('######## Misdetected a card pre_flop, folding hand #########')
-		# TO DO: SAVE DOWN MISDETECTED HAND/CARD INTO MISDETECTED FOLDER/
+		print('######## Misdetected num_list, folding hand #########')
+		print(f'######## num_list detected looks like {num_list} #########')
+		logging.error('######## Misdetected a card on board, folding hand #########')
+		logging.error(f'######## num_list detected looks like {num_list} #########')
 		# ss_of_my_hand.show()
 		# breakpoint()
 
@@ -213,7 +229,7 @@ def generate_num_list_from_my_hand():
 	return num_list, suit_list
 
 
-# num_list, suit_list = generate_num_list_from_my_hand(1)
+# num_list, suit_list = generate_num_list_from_my_hand()
 # print(num_list, suit_list)
 
 

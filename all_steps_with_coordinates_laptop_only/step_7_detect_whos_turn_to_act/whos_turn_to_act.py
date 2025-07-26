@@ -11,44 +11,38 @@ logging.basicConfig(filename='test2.txt',
 logger = logging.getLogger('something1')
 
 
-class IsItMyTurnToAct:
+def detect_yellow_strip(image):
+	pixels = list(image.getdata())
+	yellow_count = 0
+	non_yellow_count = 0
 
-	@staticmethod
-	def detect_yellow_strip(image):
-		pixels = list(image.getdata())
-		yellow_count = 0 
-		non_yellow_count = 0 
+	for pixel in pixels:
+		r, g, b, c = pixel
+		if r >= (2*b) and g >= (2*b):  # this is a yellow strip!
+			yellow_count += 1
+		else:
+			non_yellow_count += 1
+	if yellow_count > non_yellow_count:
+		return True
 
-		for pixel in pixels:
-			r, g, b, c = pixel
-			if r >= (2*b) and g >= (2*b):  # this is a yellow strip!
-				yellow_count += 1
-			else: 
-				non_yellow_count += 1
-		if yellow_count > non_yellow_count: 
-			return True
+def is_it_my_turn_to_act():
+	"""
+	crop_rectangle tuple represents (LEFT, UPPER, RIGHT, LOWER).
 
-	@staticmethod
-	def is_it_my_turn_to_act():
-		"""
-		crop_rectangle tuple represents (LEFT, UPPER, RIGHT, LOWER).
+	Instead of scanning the bottom yellow bar, I scan the top yellow bar - there is one at the top where my hand is
+	that counts down exactly the same - it is easier to scan that.
 
-		Instead of scanning the bottom yellow bar, I scan the top yellow bar - there is one at the top where my hand is
-		that counts down exactly the same - it is easier to scan that.
-
-		You only want to scan the first part of the bar, because if you scan the whole thing there is an issue
-		since a big part of it will be black/grey as the timer runs down! And since we are using colour to
-		analyse it, it's best to scan the start of the bar which will stay yellow the longest.
-		"""
-		my_strip = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/my_top_yellow_strip.png", region=(
-			535, 200, 10, 10))
-		my_strip = Image.open(f"{sys.path[0]}/photo_dump/my_top_yellow_strip.png", "r")
-		# my_strip.show()
-		if IsItMyTurnToAct.detect_yellow_strip(my_strip):
-			return True
-		return False
+	You only want to scan the first part of the bar, because if you scan the whole thing there is an issue
+	since a big part of it will be black/grey as the timer runs down! And since we are using colour to
+	analyse it, it's best to scan the start of the bar which will stay yellow the longest.
+	"""
+	my_strip = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/my_top_yellow_strip.png", region=(
+		519, 216, 10, 10))
+	my_strip = Image.open(f"{sys.path[0]}/photo_dump/my_top_yellow_strip.png", "r")
+	# my_strip.show()
+	if detect_yellow_strip(my_strip):
+		return True
+	return False
 
 
-
-# mtta = IsItMyTurnToAct()
-# print(mtta.is_it_my_turn_to_act())
+# print(is_it_my_turn_to_act())

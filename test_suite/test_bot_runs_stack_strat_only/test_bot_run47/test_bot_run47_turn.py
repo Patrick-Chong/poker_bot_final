@@ -297,7 +297,7 @@ class TestScenarios(TestTurnScenarios):
     # bot_run47, 46:09
     def test_bot_run_scenario6(self):
         """
-        Follow on scenrio from the flop, where I was aggressor.
+        Follow on scenario from the flop, where I was aggressor.
 
         Hard one to code as a lot going on, so I'll just code the scenario exactly as it is,
         hard to generalise is what I mean.

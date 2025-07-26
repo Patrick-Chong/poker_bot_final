@@ -168,3 +168,47 @@ class TestScenarios(TestTurnScenarios):
         breakpoint()
         assert action_on_turn == 'CALL'
         assert not check_raise_hand_condition
+
+# bot_run120 scenario1 20:25
+    def test_bot_run_scenario4(self):
+        """
+        Initially didn't agree with the play, but looking at the code I do.
+        It was running through code that already existed in same position as this,
+        and it worked in that spot too - it only does this heads up, which I like!
+        """
+        my_position = 3
+        num_list = [14, 12, 11, 7, 6, 3]
+        suit_list = ['S', 'S', 'C', 'D', 'D', 'D']
+        big_blind = 0.4
+
+        turn1, turn2 = [[10, 'D'], [10, 'H'], [9, 'S'], [6, 'S']], [[14, 'H'], [9, 'D'], [8, 'H'], [2, 'H']]
+        pot_size = 11.4
+        total_pot_including_bets = 11.4
+        guy_to_right_bet_size = 0
+        has_it_been_three_bet = False
+        player_plaques = {3: 'grey', 4: 'grey', 5: 'grey', 6: 'grey', 1: 'grey', 2: 'grey'}
+        fold_tracker = {4: True, 5: False, 6: True, 1: True, 2: True, 3: False}
+        no_players_to_act_ahead_of_me = 1
+        no_players_in_pot = 2
+        my_SPR = 4.491228070175438
+        my_SPR_before_any_betting = 4.491228070175438
+        stack_tracker = {3: 51.2, 4: 0, 5: 102.14, 6: 0, 1: 0, 2: 0}
+        SPR_of_table_not_including_me = {3: 0, 4: 0.0, 5: 8.959649122807017, 6: 0.0, 1: 0.0, 2: 0.0}
+        am_i_in_position_to_bettor = False
+        extra_information = {'my_on_flop_action': 'BET', 'i_bet_on_flop': True, 'opp_bet_on_flop': False,
+                             'checked_on_flop': False, 'i_bet_on_turn': True, 'opp_bet_on_turn': False,
+                             'checked_on_turn': False, 'my_on_river_action': 'FOLD'}
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[10, 'D'], [9, 'S'], [6, 'S']], [[14, 'H'], [8, 'H'], [2, 'H']],  my_position, extra_information)
+
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
+
+        action_on_turn, check_raise_hand_condition = self.analyse_turn(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table_not_including_me,
+                                                                       no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF,
+                                                                       SPR_of_table_not_including_me)
+        breakpoint()
+        assert action_on_turn == 'CALL'
+        assert not check_raise_hand_condition

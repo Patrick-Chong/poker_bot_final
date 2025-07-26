@@ -104,8 +104,8 @@ class FillMyHandOnRiver:
 
         # bot_run75_scenario1
         self.rivered_second_nut_house_with_one_overhouse_avail = self.rivered_second_nut_house_with_one_overhouse_avail_river()
-        self.rivered_second_nut_house_with_one_overhouse_avail_river1 = self.rivered_second_nut_house_with_one_overhouse_avail[0]
-        self.rivered_second_nut_house_with_one_overhouse_avail_river2 = self.rivered_second_nut_house_with_one_overhouse_avail[1]
+        self.rivered_second_nut_house_with_overhouse_avail_river1 = self.rivered_second_nut_house_with_one_overhouse_avail[0]
+        self.rivered_second_nut_house_with_overhouse_avail_river2 = self.rivered_second_nut_house_with_one_overhouse_avail[1]
 
         self.did_i_river_straight_flush_river1, self.did_i_river_straight_flush_river2 = self.did_i_river_straight_flush_on_river()
 
@@ -783,21 +783,34 @@ class FillMyHandOnRiver:
     
     def rivered_second_nut_house_with_one_overhouse_avail_river(self):
         """
-        e.g. 10 7 7 6 3 2
-        And I have 7 6. 
-        There should only be one overhouse, which is 10 10.
+        N.B. if board paired and I have second nut house with overhouse avail is meant the first num cannot be paired.
+        so it has to be the second or third num, third or fourt, or fourth and fifth.
         """
-        rivered_second_nut_house_with_one_overhouse_avail_river1 = False
-        rivered_second_nut_house_with_one_overhouse_avail_river2 = False
+        rivered_second_nut_house_with_overhouse_avail_river1 = False
+        rivered_second_nut_house_with_overhouse_avail_river2 = False
         
-        if len(set(self.river1_nums)) == 4 and self.river1_nums[1] == self.river1_nums[2]:
-            if self.river1_nums[2] in self.num_list and self.river1_nums[3] in self.num_list:
-                rivered_second_nut_house_with_one_overhouse_avail_river1 = True
-        if len(set(self.river2_nums)) == 4 and self.river2_nums[1] == self.river2_nums[2]:
-            if self.river2_nums[2] in self.num_list and self.river2_nums[3] in self.num_list:
-                rivered_second_nut_house_with_one_overhouse_avail_river2 = True
+        if self.did_board_pair_on_river1:
+            if self.river1_nums[1] == self.river1_nums[2]:
+                if self.river1_nums[1] in self.num_list and self.river1_nums[3] in self.num_list:
+                    rivered_second_nut_house_with_overhouse_avail_river1 = True
+            elif self.river1_nums[2] == self.river1_nums[3]:
+                if self.river1_nums[2] in self.num_list and self.river1_nums[1] in self.num_list:
+                    rivered_second_nut_house_with_overhouse_avail_river1 = True
+            elif self.river1_nums[3] == self.river1_nums[4]:
+                if self.river1_nums[3] in self.num_list and self.river1_nums[1] in self.num_list:
+                    rivered_second_nut_house_with_overhouse_avail_river1 = True
+        if self.did_board_pair_on_river2:
+            if self.river2_nums[1] == self.river2_nums[2]:
+                if self.river2_nums[1] in self.num_list and self.river2_nums[3] in self.num_list:
+                    rivered_second_nut_house_with_overhouse_avail_river2 = True
+            elif self.river2_nums[2] == self.river2_nums[3]:
+                if self.river2_nums[2] in self.num_list and self.river2_nums[1] in self.num_list:
+                    rivered_second_nut_house_with_overhouse_avail_river2 = True
+            elif self.river2_nums[3] == self.river2_nums[4]:
+                if self.river2_nums[3] in self.num_list and self.river2_nums[1] in self.num_list:
+                    rivered_second_nut_house_with_overhouse_avail_river2 = True
 
-        return rivered_second_nut_house_with_one_overhouse_avail_river1, rivered_second_nut_house_with_one_overhouse_avail_river2
+        return rivered_second_nut_house_with_overhouse_avail_river1, rivered_second_nut_house_with_overhouse_avail_river2
         
 
     def did_i_river_flush_on_river(self):
