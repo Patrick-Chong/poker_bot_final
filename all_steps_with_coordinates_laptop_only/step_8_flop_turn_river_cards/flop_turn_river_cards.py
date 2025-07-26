@@ -223,6 +223,10 @@ class TheFlop:
 			print('third flop card detected as =) or 2), setting it to 5 based on previous misdetections')
 			logger.info('third flop card detected as =) or 2) , setting it to 5 based on previous misdetections')
 			flop1_num[2] = '5'
+		# See latest_br5; few times J detected as 'd'
+		flop1_num = list(map(lambda x: 'J' if x == 'd' else x, flop1_num))
+		# Same as above; few times ['9', '‘7', '2'] detected, remove the extra apostrophe
+		flop1_num = list(map(lambda x: x.replace('‘', ''), flop1_num))
 
 		flop1_num, misdetected_flop = TheFlop.number_corrector(flop1_num)
 		if misdetected_flop:
@@ -231,7 +235,6 @@ class TheFlop:
 		for pos, num in enumerate(flop1_num):
 			if len(num) != 1 and num != '10':
 				raise Exception(f'misdetected flop1_num, len of num is not one and num is not 10, flop1_num looks like: {flop1_num}')
-
 		flop2_num = [i[:len(i)-1] for i in flop2_num]  # screenshot has additional chars, so only choose the number
 
 		# TODO: add more to this in the future, [A, 9, ''] detected where '' is 7 of diamonds
@@ -251,6 +254,8 @@ class TheFlop:
 			print('third flop card detected as =) or 2), setting it to 5 based on previous misdetections')
 			logger.info('third flop card detected as =) or 2) , setting it to 5 based on previous misdetections')
 			flop2_num[2] = '5'
+		flop2_num = list(map(lambda x: 'J' if x == 'd' else x, flop2_num))
+		flop2_num = list(map(lambda x: x.replace('‘', ''), flop2_num))
 
 		flop2_num, misdetected_flop = TheFlop.number_corrector(flop2_num)
 		if misdetected_flop:
