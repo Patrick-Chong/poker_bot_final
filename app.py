@@ -1029,6 +1029,7 @@ def run_new_hand(extra_information={},
             (stack_tracker_start_of_street, pot_size, fold_tracker,
              is_pot_size_same_as_total_pot_size) = get_stack_sizes_and_pot_size_and_fold_tracker(
                 my_position, big_blind, first_run_stacks=first_street_stacks, first_time_on_street=True)
+
             print(f'\nFIRST TIME ON STREET {street_we_are_on} DETAILS:'
                   f'\nfold_tracker looks like: {fold_tracker},'
                   f'\npot_size looks like: {pot_size}')

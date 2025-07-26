@@ -141,7 +141,7 @@ def get_total_pot_including_bets(image_all_stacks, pot_size):
 	# 	return final_total_pot_size
 
 
-def get_pot_size(my_position, big_blind):
+def get_stack_sizes_and_pot_size(my_position, big_blind):
 	"""
 	crop_rectangle tuple represents
 	(LEFT, UPPER, RIGHT, LOWER).
