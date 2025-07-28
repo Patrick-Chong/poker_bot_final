@@ -163,37 +163,45 @@ class TestScenarios(TestFlopScenarios):
         assert action_on_flop == 'CALL'
         assert check_raise_hand_condition
 
-# bot_run6 31:50
+# bot_run8 10:56
     def test_bot_run_scenario4(self):
         """
-        Disaster happened, where stacks and pot_sizes misdetected,
-        and it goes all in blind basically, because it sees my stack as < 20% of the pot.
+        Small disaster happened, where it is getting it all in with nothing, because the stacks were misdetected,
+        which caused biggest_bet to be inflated, which caused pot_size to be inflated
+        and it goes all in blind, because it sees my stack as < 20% of the pot.
 
         MAKING THE CHANGE WHERE RATHER THAN MULTIPLYING UPWARDS, CHECK IF OTHER STACKS ARE MUCH CLOSER
-        TO THE SMALLER AMOUNT OR LARGER AMOUNT! - BECAUSE WE ARE GOING THE WRONG WAY IN THISE CASE,
+        TO THE SMALLER AMOUNT OR LARGER AMOUNT! - BECAUSE WE ARE GOING THE WRONG WAY IN THESE CASE,
         AND IT SHOULD DIVIDE BY 100 RATHER THAN MULTIPLY BY 100.
+
+        And the above should fix everything!
         """
-        my_position = 2
-        num_list = [14, 14, 13, 13, 11, 3]
-        suit_list = ['S', 'H', 'S', 'H', 'D', 'D']
-        big_blind = 0.4
+        my_position = 3
+        num_list = [13, 11, 10, 8, 8, 2]
+        suit_list = ['C', 'S', 'H', 'H', 'D', 'D']
+        big_blind = 0.6
 
-        flop1, flop2 = [[10, 'C'], [9, 'C'], [4, 'S']], [[11, 'S'], [8, 'S'], [6, 'H']]
-        biggest_bet = 4.8
-        pot_size = 7.2
-        guy_to_right_bet_size = True
+        flop1, flop2 = [[9, 'C'], [9, 'D'], [3, 'H']], [[14, 'S'], [13, 'S'], [6, 'C']]
+        biggest_bet = 1800.0
+        pot_size = 900.0
+        is_pot_size_same_as_total_pot_size = False
+        guy_to_right_bet_size = False
         has_it_been_three_bet = False
-        no_players_to_act_ahead_of_me = 1
-        no_players_in_pot = 4
-        my_SPR = 4
-        my_SPR_before_any_betting = 7
-        SPR_of_table_not_including_me = {1: 0, 3: 4, 4: 3, 5: 0, 6: 20}
+        fold_tracker = {4: False, 5: False, 6: True, 1: True, 2: True, 3: False}
+        no_players_to_act_ahead_of_me = 4
+        no_players_in_pot = 3
+        my_SPR = 0.04
+        my_SPR_before_any_betting = 0.09
+        stack_tracker_start_of_street = {3: 80.6, 4: 118.5, 5: 38710.0, 6: 73.8, 1: 135.6, 2: 160.5}
+        stack_tracker_my_turn_on_flop = {3: 80.6, 4: 115.5, 5: 36910.0, 6: 0, 1: 0, 2: 0}
+        SPR_of_table_not_including_me = {3: 0.09, 4: 0.13, 5: 43.01, 6: 0.08, 1: 0.15, 2: 0.18}
         am_i_in_position_to_bettor = False
-        extra_information = {'my_on_flop_action': None, 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
-                             'checked_on_flop': False, 'pos_of_bettor_on_flop': 6, 'i_bet_on_turn': False,
-                             'opp_bet_on_turn': False, 'checked_on_turn': True, 'pos_of_bettor_on_turn': None}
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
+                             'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False,
+                             'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 4}
+        # action_on_flop = CALL
 
-        bet_tracker = {5: False, 1: False, 3: False, 4: True, 6: True}
+        bet_tracker = {2: False, 1: False, 4: True, 5: True, 6:False}
 
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list, flop1, flop2, my_position, extra_information)
 
