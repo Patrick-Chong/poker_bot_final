@@ -110,6 +110,8 @@ def get_total_pot_including_bets(image_all_stacks, pot_size):
 	total_pot_size = total_pot_size[:len(total_pot_size) - 1]  # remove \n at the end
 	try:
 		total_pot_size = float(total_pot_size)
+		print(f'total_pot_size looks like {total_pot_size}')
+		logger.info(f'total_pot_size looks like {total_pot_size}')
 		return total_pot_size
 	except:
 		final_total_pot_size = None

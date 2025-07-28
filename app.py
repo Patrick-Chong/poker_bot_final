@@ -415,24 +415,53 @@ def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn
     If you think about it - doesn't matter if someone BETs or 5 bets, my stack generally should NEVER be 100* smaller
     between my turn and start of street.
     """
-    # VALIDATE THAT STACK SIZES ARE NOT 100X OFF BETWEEN START OF STREET & MY TURN
+    # VALIDATE THAT STACK SIZES ARE NOT 100X OFF BETWEEN START OF STREET & MY TURN;
+
+    # REMINDER: see bot_run8_scenario1 on flop, it went the wrong way by multiplying by 100 when it should have divided by 100.
+    # SO we should compare the stack to other stacks to decide whether to multiply the smaller one by 100 or,
+    # dividing the larger one by 100.
     for pos in stack_tracker_start_of_street:
         if stack_tracker_start_of_street[pos] != 0 and stack_tracker_my_turn[pos] != 0:
             if stack_tracker_start_of_street[pos] > 99 * stack_tracker_my_turn[pos]:
-                print(f'multiplying stack_tracker_my_turn[pos] by 100 as it is 100X less than stack_tracker_start_of_street[pos]'
-                      f'stack_tracker_my_turn[pos] looks like {stack_tracker_my_turn[pos]}, stack_tracker_start_of_street[pos] looks like: {stack_tracker_start_of_street[pos]}')
-                logger.info(f'multiplying stack_tracker_my_turn[pos] by 100 as it is 100X less than stack_tracker_start_of_street[pos]'
-                      f'stack_tracker_my_turn[pos] looks like {stack_tracker_my_turn[pos]}, stack_tracker_start_of_street[pos] looks like: {stack_tracker_start_of_street[pos]}')
-                stack_tracker_my_turn[pos] = stack_tracker_my_turn[pos] * 100
-            if stack_tracker_start_of_street[pos] * 99 <  stack_tracker_my_turn[pos]:
-                print(
-                    f'multiplying stack_tracker_my_turn[pos] by 100 as it is 100X less than stack_tracker_start_of_street[pos]'
-                    f'stack_tracker_my_turn[pos] looks like {stack_tracker_my_turn[pos]}, stack_tracker_start_of_street[pos] looks like: {stack_tracker_start_of_street[pos]}')
-                logger.info(
-                    f'multiplying stack_tracker_start_of_street[pos] by 100 as it is 100X less than stack_tracker_my_turn[pos]'
-                    f'stack_tracker_start_of_street[pos] looks like {stack_tracker_start_of_street[pos]}, stack_tracker_my_turn[pos] looks like: {stack_tracker_my_turn[pos]}')
+                # There is an issue, so print out stack_tracker_my_turn and stack_tracker_start_of_street for debugging
+                print(f'stack_tracker_my_turn looks like {stack_tracker_my_turn}')
+                logger.info(f'stack_tracker_my_turn looks like {stack_tracker_my_turn}')
+                print(f'stack_tracker_start_of_street looks like {stack_tracker_start_of_street}')
+                logger.info(f'stack_tracker_start_of_street looks like {stack_tracker_start_of_street}')
 
-                stack_tracker_start_of_street[pos] = stack_tracker_start_of_street[pos] * 100
+                for pos in stack_tracker_start_of_street:
+                    if stack_tracker_start_of_street[pos] != 0 and stack_tracker_my_turn[pos] != 0:
+                        # Adjust stack_tracker_start_of_street
+                        if stack_tracker_start_of_street[pos] > 99 * stack_tracker_my_turn[pos]:
+                            if any([stack_tracker_start_of_street[pos] > stack * 50 for position, stack in
+                                    enumerate(stack_tracker_start_of_street) if stack != 0 and position != pos]):
+                                stack_tracker_start_of_street[pos] = stack_tracker_start_of_street[pos] / 100
+                                print(f'DIVIDING stack_start_of_street of pos {pos} by 100 as it is 100X bigger than my_turn_stack of pos {pos}')
+                                logger.info(f'DIVIDING stack_start_of_street of pos {pos} by 100 as it is 100X bigger than my_turn_stack of pos {pos}')
+
+                        if stack_tracker_start_of_street[pos] * 99 < stack_tracker_my_turn[pos]:
+                            if any([stack_tracker_start_of_street[pos] < (stack_tracker_start_of_street[position] / 50)
+                                    for position, stack in enumerate(stack_tracker_start_of_street, 1) if
+                                    stack != 0 and position != pos]):
+                                stack_tracker_start_of_street[pos] = stack_tracker_start_of_street[pos] * 100
+                                print(f'MULTIPLYING stack_start_of_street of pos {pos} by 100 as it is 100X smaller than my_turn_stack of pos {pos}')
+                                logger.info(f'MULTIPLYING stack_start_of_street of pos {pos} by 100 as it is 100X smaller than my_turn_stack of pos {pos}')
+
+                        # Adjust stack_tracker_my_turn
+                        if stack_tracker_my_turn[pos] > 99 * stack_tracker_start_of_street[pos]:
+                            if any([stack_tracker_my_turn[pos] > stack * 50 for position, stack in
+                                    enumerate(stack_tracker_my_turn) if stack != 0 and position != pos]):
+                                stack_tracker_my_turn[pos] = stack_tracker_my_turn[pos] / 100
+                                print(f'DIVIDING stack_tracker_my_turn of pos {pos} by 100 as it is 100X bigger than stack_start_of_street of pos {pos}')
+                                logger.info(f'DIVIDING stack_tracker_my_turn of pos {pos} by 100 as it is 100X bigger than stack_start_of_street of pos {pos}')
+
+                        if stack_tracker_my_turn[pos] * 99 < stack_tracker_start_of_street[pos]:
+                            if any([stack_tracker_my_turn[pos] < (stack_tracker_my_turn[position] / 50) for
+                                    position, stack in enumerate(stack_tracker_my_turn, 1) if
+                                    stack != 0 and position != pos]):
+                                stack_tracker_my_turn[pos] = stack_tracker_my_turn[pos] * 100
+                                print(f'MULTIPLYING stack_tracker_my_turn of pos {pos} by 100 as it is 100X bigger than stack_start_of_street of pos {pos}')
+                                logger.info(f'MULTIPLYING stack_tracker_my_turn of pos {pos} by 100 as it is 100X bigger than stack_start_of_street of pos {pos}')
 
     # VALIDATE THAT BOTH STACK TRACKERS ARE OF LENGTH 6
     if len(stack_tracker_start_of_street) != 6 or len(stack_tracker_my_turn) != 6:
