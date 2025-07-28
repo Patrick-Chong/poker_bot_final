@@ -605,6 +605,17 @@ class AnalyseFlopDecision:
             else:
                 return 'BET', False
 
+        # bot_run6_recent Similar-ish to the above house with overhouse avail, but it is closed, K 10 10.
+        # Other board paired too and I have flush draw above 10, but it's paired so it won't count this as things stand,
+        # But I'm adding an extra thing so it is detected
+        if (AMHOF.flopped_locked_nut_house_with_overhouse_avail_flop1 and AMHOF.flopped_flush_draw_above_ten_with_board_pair_flop2) or \
+                (AMHOF.flopped_locked_nut_house_with_overhouse_avail_flop2 and AMHOF.flopped_flush_draw_above_ten_with_board_pair_flop1):
+            if guy_to_right_bet_size and not has_it_been_three_bet:
+                # TODO: is it a cooler if someone has overhouse? Should I add SPR? But then what on the turn if they BET?
+                return 'CALL', False
+            else:
+                return 'BET', False
+
         # SEMI-bluff calling
         # bot_run119_scenario1 top two pair nut flush draw one flop
         # other flop is paired and I have overpair to it. It is only BET and not 3-bet
@@ -1414,7 +1425,7 @@ class AnalyseFlopDecision:
                                      flopped_something_weak_flop1, flopped_something_weak_flop2,
                                      higest_SPR_of_other_players_in_pot, no_players_in_pot,
                                      highest_spr_of_bettors_and_callers, lowest_spr_of_bettors_and_callers,
-                                     am_i_in_position_to_bettor):
+                                     am_i_in_position_to_bettor, number_of_bettors_and_callers):
 
         if AMHOF.A2345_straight_completed_flop1 or AMHOF.A2345_straight_completed_flop2:
             return self.A2345_straight_completed_on_flop(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
@@ -1483,6 +1494,21 @@ class AnalyseFlopDecision:
         if (AMHOF.flopped_what_set_flop1=='top' and AMHOF.flopped_nut_wrap_on_any_flop1 and AMHOF.flopped_nut_wrap_on_any_flop2 and (AMHOF.flopped_any_flush_draw_flop2 or AMHOF.is_flop2_rainbow)) or \
                 (AMHOF.flopped_what_set_flop2 == 'top' and AMHOF.flopped_nut_wrap_on_any_flop2 and AMHOF.flopped_nut_wrap_on_any_flop1 and (AMHOF.flopped_any_flush_draw_flop1 or AMHOF.is_flop1_rainbow)):
             return 'BET', True
+
+        # bot_run6_recent nut flush draw one flop and top two pair noth completed other flop
+        # two players have shown interest, only been BET not three-bet, SPR's are higher than 5 (it's like 20 for everyone).
+        # Should call at least once, say SPR is higher than 5 in code.
+        if (AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_top_two_pair_flop2 and AMHOF.nothing_completed_flop2) or \
+                (AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.flopped_top_two_pair_flop1 and AMHOF.nothing_completed_flop1):
+            if my_SPR_before_any_betting >= 5 and lowest_spr_of_bettors_and_callers >= 5:
+                if number_of_bettors_and_callers >= 2:
+                    if guy_to_right_bet_size and not has_it_been_three_bet:
+                        return 'CALL', False
+                elif number_of_bettors_and_callers == 1:  # heads up; less value so check SPR is higher
+                    if my_SPR_before_any_betting >= 13 and lowest_spr_of_bettors_and_callers >= 13:
+                        if guy_to_right_bet_size and not has_it_been_three_bet:
+                            return 'CALL', False
+
 
         if guy_to_right_bet_size:
             return 'FOLD', False
@@ -1577,6 +1603,7 @@ class AnalyseFlopDecision:
         pos_of_bettors_and_callers = [opp for opp in bet_tracker if bet_tracker[opp] if opp != my_position]
         highest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
         lowest_SPR_of_other_players_in_pot = min([val for val in SPR_of_table_not_including_me.values() if val != 0])
+        number_of_bettors_and_callers = len(pos_of_bettors_and_callers)
         if guy_to_right_bet_size:
             lowest_spr_of_bettors_and_callers = min(
                 SPR_of_table_not_including_me.get(opp) for opp in pos_of_bettors_and_callers)
@@ -1681,7 +1708,7 @@ class AnalyseFlopDecision:
                                                    flopped_something_weak_flop1, flopped_something_weak_flop2,
                                                    highest_SPR_of_other_players_in_pot, no_players_in_pot,
                                                    highest_spr_of_bettors_and_callers, lowest_spr_of_bettors_and_callers,
-                                                   am_i_in_position_to_bettor)
+                                                   am_i_in_position_to_bettor, number_of_bettors_and_callers)
 
         ###############################
         # BELOW are all scenarios where NOTHING IS COMPLETED ON BOTH flops
@@ -2147,7 +2174,12 @@ class AnalyseFlopDecision:
                             # If I had backdoor wraps, which I do in this case, just need to code it out in fill_my_hand...
                             # I have two backdoor wraps in fact, one is nut one non-nutted, then get it in.
                             return 'CALL', False
-
+        # bot_run6 scenario3 flopped nut flush draw with (two) overpair(s) on one flop, other flop nothing completed
+        # Two players at least shown interest, it's been BET but not three-bet, so I can call
+        if AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.nothing_completed_flop1 and AMHOF.overpair_on_flop1 and (AMHOF.flopped_inside_straight_draw_on_flop2 or AMHOF.flopped_backdoor_some_flush_draw_flop2 and AMHOF.overpair_on_flop2) or \
+              AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.nothing_completed_flop2 and AMHOF.overpair_on_flop2 and (AMHOF.flopped_inside_straight_draw_on_flop1 or AMHOF.flopped_backdoor_some_flush_draw_flop1 and AMHOF.overpair_on_flop1):
+                if number_of_bettors_and_callers >= 2 and guy_to_right_bet_size and not has_it_been_three_bet:
+                    return 'CALL', False
 
         # check folding, hand not strong enough
         if not guy_to_right_bet_size:

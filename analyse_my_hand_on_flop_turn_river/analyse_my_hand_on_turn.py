@@ -682,9 +682,15 @@ class AnalyseTurnDecision:
                 if not guy_to_right_bet_size:
                     return 'BET', False
 
-        # dr3_scenario9 SEMI-BLUFF
+        # bot_run6_recent, SPR around 1.3/1.4 I had nut straight on flop board paried on the turn, other board nut wrap rainbow, still nut wrap rainbow on turn
+        # Checked to me heads up, I should 100% BET.
+        # N.B. important on the turn I have nut straight no flush completed even though board paired.
+        if (AMHOF.flopped_nut_straight_flop1 and AMHOT.did_board_pair_on_turn1 and AMHOT.turned_nut_wrap_draw_turn2 and len(set(AMHOT.turn1_suit)) >= 2) or \
+                (AMHOF.flopped_nut_straight_flop2 and AMHOT.did_board_pair_on_turn2 and AMHOT.turned_nut_wrap_draw_turn1 and len(set(AMHOT.turn2_suit)) >= 2):
+            if no_players_in_pot == 2 and no_players_to_act_ahead_of_me == 0 and extra_information.get('i_bet_on_flop'):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
 
-        # breakpoint()
         # dr3_scenario10 bluff catcher, I turned nut straight closed with baby flush redraw, and other turn board paired low and flush completed and I have baby flush
         # SPR of myself and opp who bet are high, like 13+, it was bet but not three bet
         # if (AMHOT.board_paired_turn1_card_on_turn2 and AMHOT.flush_completed_paired_turn1 and AMHOT.turned_nut_straight_turn2 and AMHOT.open_or_closed_straight_turn2=='C')

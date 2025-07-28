@@ -436,7 +436,8 @@ class FlopHelper:
         nut_flush_draw_suit_flop2 = None
 
         # By running this check directly below it is nullifying
-        if not self.is_flush_completed_on_flop1 and not self.is_board_paired_on_flop1 and len(set(flop1_suit)) == 2:
+        # NOTE TO SELF! - not nullifying here, because I want to detect flush draw on board_paired sometimes
+        if len(set(flop1_suit)) == 2:
             if flop1_suit[0] == flop1_suit[1]:  # compare first and second card suits
                 nut_flush_draw_suit_flop1 = flop1_suit[0]
             else:
@@ -452,7 +453,7 @@ class FlopHelper:
                 else:
                     potential_nut_flush_nums_flop1 -= 1
 
-        if not self.is_flush_completed_on_flop2 and not self.is_board_paired_on_flop2 and len(set(flop2_suit)) == 2:
+        if len(set(flop2_suit)) == 2:
             if flop2_suit[0] == flop2_suit[1]:  # compare first and second card suits
                 nut_flush_draw_suit_flop2 = flop2_suit[0]
             else:
@@ -465,7 +466,6 @@ class FlopHelper:
                     break
                 else:
                     potential_nut_flush_nums_flop2 -= 1
-
         return is_flush_draw_flop1, nut_flush_draw_nums_flop1, nut_flush_draw_suit_flop1,\
                is_flush_draw_flop2, nut_flush_draw_nums_flop2, nut_flush_draw_suit_flop2
 
@@ -942,6 +942,9 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_flush_draw_ten_high_at_least = self.flopped_flush_draw_ten_high_at_least_flop()
         self.flopped_nut_flush_draw_above_ten_flop1 = self.flopped_flush_draw_ten_high_at_least[0]
         self.flopped_nut_flush_draw_above_ten_flop2 = self.flopped_flush_draw_ten_high_at_least[1]
+        # ten or higher flush draw on board paired flop:
+        self.flopped_flush_draw_above_ten_with_board_pair_flop1 = self.flopped_flush_draw_ten_high_at_least[2]
+        self.flopped_flush_draw_above_ten_with_board_pair_flop2 = self.flopped_flush_draw_ten_high_at_least[3]
 
         self.nut_flush_draw_generator = self.nut_flush_draw()
         self.nut_flush_draw_flop1 = self.nut_flush_draw_generator[0]
@@ -2621,20 +2624,34 @@ class FillHandOnFlop(FlopHelper):
     def flopped_flush_draw_ten_high_at_least_flop(self):
         flopped_flush_draw_ten_high_at_least_flop1 = True if self.flopped_nut_flush_draw_flop1 else False
         flopped_flush_draw_ten_high_at_least_flop2 = True if self.flopped_nut_flush_draw_flop2 else False
+        # ten or higher flush draw on board paired flop
+        flopped_flush_draw_above_ten_with_board_pair_flop1 = False
+        flopped_flush_draw_above_ten_with_board_pair_flop2 = False
+
         flopped_num_of_flush_flop1 = 0
         flopped_num_of_flush_flop2 = 0
-        if self.flopped_any_flush_draw_flop1:
-            flopped_num_of_flush_flop1 = self.num_list[self.suit_list.index(self.nut_flush_draw_suit_on_flop1)]
-        if self.flopped_any_flush_draw_flop2:
-            flopped_num_of_flush_flop2 = self.num_list[self.suit_list.index(self.nut_flush_draw_suit_on_flop2)]
-
+        if self.nut_flush_draw_suit_on_flop1:
+            if self.nut_flush_draw_suit_on_flop1 in self.suit_list:
+                flopped_num_of_flush_flop1 = self.num_list[self.suit_list.index(self.nut_flush_draw_suit_on_flop1)]
+        if self.nut_flush_draw_suit_on_flop2:
+            if self.nut_flush_draw_suit_on_flop2 in self.suit_list:
+                flopped_num_of_flush_flop2 = self.num_list[self.suit_list.index(self.nut_flush_draw_suit_on_flop2)]
         if flopped_num_of_flush_flop1 >= 10:
             flopped_flush_draw_ten_high_at_least_flop1 = True
         if flopped_num_of_flush_flop2 >= 10:
             flopped_flush_draw_ten_high_at_least_flop2 = True
+        if self.is_board_paired_on_flop1 and flopped_flush_draw_ten_high_at_least_flop1:
+            flopped_flush_draw_above_ten_with_board_pair_flop1 = True
+        if self.is_board_paired_on_flop2 and flopped_flush_draw_ten_high_at_least_flop2:
+            flopped_flush_draw_above_ten_with_board_pair_flop2 = True
+        # Nullification
+        if self.is_board_paired_on_flop1 or self.is_flush_completed_on_flop1:
+            flopped_flush_draw_ten_high_at_least_flop1 = False
+        if self.is_board_paired_on_flop2 or self.is_flush_completed_on_flop2:
+            flopped_flush_draw_ten_high_at_least_flop2 = False
 
-        return flopped_flush_draw_ten_high_at_least_flop1, flopped_flush_draw_ten_high_at_least_flop2
-
+        return (flopped_flush_draw_ten_high_at_least_flop1, flopped_flush_draw_ten_high_at_least_flop2,
+                flopped_flush_draw_above_ten_with_board_pair_flop1, flopped_flush_draw_above_ten_with_board_pair_flop2)
 
     def nut_flush_nut_wrap_draw(self):
         nut_flush_nut_wrap_draw_flop1 = True if self.flopped_nut_wrap_on_any_flop1 and self.nut_flush_draw_flop1 else False

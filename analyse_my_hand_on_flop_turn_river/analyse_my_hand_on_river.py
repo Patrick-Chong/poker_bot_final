@@ -443,6 +443,21 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     if not guy_to_right_bet_size and my_SPR_before_any_betting >= 4 and all(spr >= 4 for spr in SPR_of_table_not_including_me.values() if spr != 0):
                         return 'BET', False
 
+        # bot_run6_recent, both myself and opp have SPR <= 1; I have trips one board (no flush or straight completed, even though it is paired)
+        # Other board I had nut straight from flop to turn and on river board paired but flush did not come in.
+        # I should for sure BET or CALL a BET, given SPR  definitely BET.
+        # Importantly, no flush completed on the river where I have nut straight.
+        if (AMHOT.turned_nut_straight_turn1 and AMHOR.did_board_pair_on_river1 and all(AMHOR.river1_suit.count(suit) <= 2 for suit in AMHOR.river1_suit) and
+                AMHOR.did_i_river_quads_or_house_on_river2 == 'trips' and all([self.river2_suit.count(suit) <= 2 for suit in self.river2_suit])) or \
+            (AMHOT.turned_nut_straight_turn2 and AMHOR.did_board_pair_on_river2 and all(AMHOR.river2_suit.count(suit) <= 2 for suit in AMHOR.river2_suit) and
+                AMHOR.did_i_river_quads_or_house_on_river1 == 'trips' and all([self.river1_suit.count(suit) <= 2 for suit in self.river1_suit])):
+            if no_players_in_pot == 2:
+                if my_SPR_before_any_betting <= 1 or highest_SPR_of_other_players_in_pot <= 1:
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+                    else:
+                        return 'CALL', False
+
         if guy_to_right_bet_size:
             return 'FOLD', False
         else:
