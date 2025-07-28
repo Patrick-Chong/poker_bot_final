@@ -204,3 +204,57 @@ class TestScenarios(TestTurnScenarios):
         breakpoint()
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition
+
+# bot_run6 29:57
+    def test_detection_rec_scenario4(self):
+        """
+        I have overhouse (nut overhouse) one turn and underhouse on the other turn.
+        I should defo BET, and get it all in.
+
+        Check here tha I am betting and getting it in vs. any raises or 3-bets.
+
+        Very nice, yes it is betting and getting it in.
+        """
+        my_position = 3
+        num_list = [13, 13, 11, 6, 6, 5]
+        suit_list = ['S', 'C', 'D', 'S', 'D', 'S']
+        big_blind = 0.4
+
+        turn1, turn2 = [[13, 'D'], [5, 'C'], [3, 'H'], [3, 'D']], [[14, 'S'], [14, 'C'], [13, 'C'], [10, 'H']]
+        biggest_bet = 0.0
+        pot_size = 8.4
+        guy_to_right_bet_size = True
+        has_it_been_three_bet = True
+        no_players_to_act_ahead_of_me = 3
+        no_players_in_pot = 6
+        my_SPR = 7
+        my_SPR_before_any_betting = 7
+        SPR_of_table_not_including_me = {6: 20, 1: 10, 2: 10, 4: 10, 5: 3.5}
+        am_i_in_position_to_bettor = False
+        extra_information = {'my_on_flop_action': 'BET', 'i_bet_on_flop': True, 'opp_bet_on_flop': False,
+                             'checked_on_flop': False, 'pos_of_bettor_on_flop': 5, 'i_bet_on_turn': False,
+                             'opp_bet_on_turn': False, 'checked_on_turn': True, 'pos_of_bettor_on_turn': None}
+        # action_on_turn = CALL
+
+        bet_tracker = {5: True, 2: False, 4: False, 1: False, 3: False}
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[13, 'D'], [5, 'C'], [3, 'D']], [[14, 'S'], [14, 'C'], [10, 'H']], my_position, extra_information)
+
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
+
+        action_on_turn, check_raise_hand_condition = self.analyse_turn(guy_to_right_bet_size, pot_size, my_position,
+                                                                       num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary,
+                                                                       hand_ratings_board2_summary, AMHOT,
+                                                                       extra_information, no_players_to_act_ahead_of_me,
+                                                                       my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet,
+                                                                       SPR_of_table_not_including_me,
+                                                                       no_players_in_pot, am_i_in_position_to_bettor,
+                                                                       AMHOF,
+                                                                       SPR_of_table_not_including_me,
+                                                                       extra_information.get('pos_of_bettor_on_flop'),
+                                                                       bet_tracker=bet_tracker)
+        breakpoint()
+        assert action_on_turn == 'BET'
+        assert not check_raise_hand_condition
