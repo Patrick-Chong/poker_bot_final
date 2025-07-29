@@ -65,13 +65,9 @@ def click_fold_call_bet(action, my_SPR_before_any_betting, my_position, stack_tr
         higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
 
     if action == 'BET' and check_raise_conditions_met:
-        if my_SPR_before_any_betting <= 1.99 or higest_SPR_of_other_players_in_pot <= 1.99:
-            # my_SPR is too low to CR, just bet, it is most likely going to go in
-            action = 'BET'
-        else:
-            print('##### I AM CHECK RAISING, HENCE THE CHECK HERE######')
-            logger.info('##### I AM CHECK RAISING, HENCE THE CHECK HERE ######')
-            action = 'CALL'  # this is a CHECK
+        print('##### I AM CHECK RAISING, my_action set to CALL ######')
+        logger.info('##### I AM CHECK RAISING, my_action set to CALL ######')
+        action = 'CALL'  # this is a CHECK
     if not it_is_my_turn:
         # here if it is folding because we have moved to older street
         while not is_it_my_turn_to_act():
