@@ -1125,6 +1125,16 @@ while True:
             click_fold_call_bet('FOLD', 10, 1, {},
                                 it_is_my_turn=False)
 
+        except ValueError:
+            # THIS IS USED TO CAPTURE MISDETECTS; as I want to NOT say anything out loud if board is being run out
+            # and someone is all in, as there is nothing wrong with this.
+            # TODO: think about how to identify if it is a misdetect or someone has gone all in.
+            # I THOUGHT DETECT STACKS, BUT IT WON'T WORK IF SCREEN GOES DARK AS IT DOES WHEN PPL ALL IN.
+            #
+            # SIMPLE WAY I CAN THINK OF IS TO CHECK IF THE SCREEN IS BLACK, WHICH IS WHAT HAPPENS WHEN PPL ARE ALL IN
+            print('we are all in and the board is being run out')
+            logger.info('we are all in and the board is being run out')
+            os.system("we are all in and the board is being run out, REMOVE THIS VOICE NOTE ONCE IT IS WORKING as expected")
         except Exception as err:
             os.system("echo 'An error has been hit, folding hand and re-starting the bot!!'")
             os.system("say 'An error has been hit, folding hand and re-starting the bot!!'")
