@@ -87,6 +87,8 @@ def click_fold_call_bet(action, my_SPR_before_any_betting, my_position, stack_tr
 												                                             first_time_on_street=False)
         # N.B. if total_pot_size can't be detected then is_pot_size_same_as_total_pot_size defaults to False and we FOLD, which is a fail safe.
         if is_pot_size_same_as_total_pot_size:  # no one has BET
+            print('#### click_fold_call_bet entered NOT from street analysis; no BETS detected so checking #####')
+            logger.info('#### click_fold_call_bet entered NOT from street analysis; no BETS detected so checking #####')
             action = 'CALL'
 
     ### Run the clicking of whatever the action is determined to be
