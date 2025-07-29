@@ -85,6 +85,7 @@ def click_fold_call_bet(action, my_SPR_before_any_betting, my_position, stack_tr
         (stack_tracker_start_of_street, pot_size, fold_tracker,
          is_pot_size_same_as_total_pot_size) = get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=None,
 												                                             first_time_on_street=False)
+        # N.B. if total_pot_size can't be detected then is_pot_size_same_as_total_pot_size defaults to False and we FOLD, which is a fail safe.
         if is_pot_size_same_as_total_pot_size:  # no one has BET
             action = 'CALL'
 
