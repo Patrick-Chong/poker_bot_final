@@ -880,10 +880,13 @@ class AnalyseFlopDecision:
         if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flop1_one_toned and AMHOF.flopped_top_two_pair_flop2 and (AMHOF.flopped_any_flush_draw_flop2 or AMHOF.flopped_any_straight_draw_flop2)) or \
             (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.flop2_one_toned and AMHOF.flopped_top_two_pair_flop1 and (AMHOF.flopped_any_flush_draw_flop1 or AMHOF.flopped_any_straight_draw_flop1)):
             return 'BET', True
-        
+
         # top set + made_but_potential_dominated_hand
         # See bot_run8 scenario3 (I had this as directly above - but with made_but_potential_dominated_hand I don't want to get stacks in)
         # I want to see the turn cheaply or be the aggro until I know I have the best hand based on play or based on the turn card**
+        # Contrary kinda to the above,
+        # bot_run7_scenario3 top set noth completed one-toned straight both flops. other flop I have top two pair.
+        # Argument for getting it in because someone could have smaller set on the board where I have top set.
         if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and hand_ratings_flop2_summary.get('made_hand_but_pot_dominated')) or \
                 (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and hand_ratings_flop1_summary.get('made_hand_but_pot_dominated')):
             # TODO: I would say add backdoor considerations here, if I have any backdoors then worth continuing 3-bet.
@@ -898,6 +901,13 @@ class AnalyseFlopDecision:
                 if guy_to_right_bet_size and not has_it_been_three_bet:
                     return 'CALL', False
                 else:
+                    # See comment of this batch of code; special case - bot_run7_recent_scenario3
+                    if AMHOF.is_flop2_rainbow and AMHOF.is_flop1_rainbow and ((
+                            AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.flopped_top_two_pair_flop1) or (
+                            AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flopped_top_two_pair_flop2)
+                    ):
+                        return 'BET', False
+
                     # See TO DO above when to continue with 3-bet.
                     # CALLING anything, I if 3-bet sometimes more than one player in pot and pot odds wise I should keep going
                     return 'CALL', False
@@ -1509,6 +1519,17 @@ class AnalyseFlopDecision:
                         if guy_to_right_bet_size and not has_it_been_three_bet:
                             return 'CALL', False
 
+        # bot_run7_recent, I have nut flush draws on both flops (different suit), I have second nut straight one flop.
+        # Other flop nothing is completed, and I have overpair as well.
+        if AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_nut_flush_draw_flop1 and (
+                AMHOF.flopped_second_nut_straight_flop1 or AMHOF.flopped_second_nut_straight_flop2) and (
+                    AMHOF.nothing_completed_flop1 or AMHOF.nothing_completed_flop2):
+            if not guy_to_right_bet_size:
+                return 'BET', False
+            else:
+                # Calling a 3-bet for sure if multi-way, only thing I don't love is if I bet and someone raises,
+                # but equity is still too good to fold.
+                return 'CALL', False
 
         if guy_to_right_bet_size:
             return 'FOLD', False
@@ -1585,7 +1606,7 @@ class AnalyseFlopDecision:
         2) Both flops not completed, and I do not have nuts on either non-completed flops.
         These cover monster_draw, strong_draw, weak_draw, made_hand_but_pot_dominated.
         """
-        
+
         # These are just to say that I have literally anything on one flop of the flops, which could turn
         # into something decent on turn; it is to help situation where I have monster on other board.
         # But if I have literally nothing on one flop, then even monster but non-nutted on other board worth folding
@@ -2057,6 +2078,7 @@ class AnalyseFlopDecision:
                     return 'BET', False
 
         # bot_run42_scenario13_nut_flush_draw different suit on flops with an overpair of aces
+        # bot_run7_recent_scenario2 exactly the same scenario.
         if AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.nothing_completed_flop1 and AMHOF.nothing_completed_flop2:
             if self.num_list.count(14) == 2:
                 if not guy_to_right_bet_size:
