@@ -110,11 +110,12 @@ def get_total_pot_including_bets(image_all_stacks, pot_size):
 	total_pot_size = total_pot_size[:len(total_pot_size) - 1]  # remove \n at the end
 	try:
 		total_pot_size = float(total_pot_size)
+		print(f'total_pot_size looks like {total_pot_size}')
+		logger.info(f'total_pot_size looks like {total_pot_size}')
 		return total_pot_size
 	except:
-		final_total_pot_size = None
-		print(f'final_total_pot_size could not be detected, it looks like {final_total_pot_size}')
-		return final_total_pot_size
+		print(f'total_pot_size could not be detected, it looks like {total_pot_size}')
+		return None
 	# try:
 	# 	total_pot_size = [char for char in total_pot_size if char.isdigit()]
 	# 	final_total_pot_size = ''.join(total_pot_size)  # it is a string here
@@ -239,10 +240,10 @@ def get_stack_sizes_and_pot_size(my_position, big_blind):
 				except:
 					logger.info(f'tried detecting my stack twice, but it does not work, detected as {current_stack}')
 					# raise Exception
-	pot_size = get_pot_size(image_all_stacks, big_blind)
+	pot_size = get_pot_size(image_all_stacks)
 	return stack_tracker, pot_size
 
-def get_pot_size(image_all_stacks, big_blind):
+def get_pot_size(image_all_stacks):
 	"""
 	This function simply returns the size of the pot; post flop it takes a ss of the pot.
 	Pre_flop it will simply sum the action_so_far dictionary values.
@@ -412,7 +413,7 @@ def screenshot_to_float(current_stack):
 	return current_stack
 
 
-def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_run_stacks=None,
+def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=None,
 												  first_time_on_street=False):
 	"""
 	crop_rectangle tuple represents
@@ -518,12 +519,14 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 			current_pos = 1
 
 	if not first_time_on_street:
-		pot_size = get_pot_size(image_all_stacks, big_blind)
+		pot_size = get_pot_size(image_all_stacks)
 		pot_size = adjust_pot_size(stack_tracker, pot_size)
 		total_pot_incl_bets = get_total_pot_including_bets(image_all_stacks, pot_size)
 		print(f'total_pot_incl_bets looks like {total_pot_incl_bets}')
-		is_pot_size_same_as_total_pot_size = True if total_pot_incl_bets == pot_size else False
+		is_pot_size_same_as_total_pot_size = total_pot_incl_bets == pot_size
 	else:
+		# If first time on street, I am running this detection before anyone has acted, so can set pot_size and total_pot_size the
+		# same as it shouldn't be used for anything
 		is_pot_size_same_as_total_pot_size = True
 		pot_size = None
 	return stack_tracker, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size

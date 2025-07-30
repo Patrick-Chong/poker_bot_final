@@ -232,6 +232,9 @@ def are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
         # TODO: if I find any smaller, add it here and change the condition
         print('not check raising bcause pot is big enough I want to win it or build a pot by betting')
         return False
+    if my_SPR_before_any_betting <= 1.99 or higest_SPR_of_other_players_in_pot <= 1.99:
+        print('not check raising bcause my spr or highest SPR of players in pot too low, so just betting')
+        return False
 
     # TODO: consider removing the below, once I have the figure for turn and river where I want to BET rather than check raise
     # ON TURN it is definitely less than 13.5 (was 13.5 changed to 4.5);
@@ -415,24 +418,52 @@ def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn
     If you think about it - doesn't matter if someone BETs or 5 bets, my stack generally should NEVER be 100* smaller
     between my turn and start of street.
     """
-    # VALIDATE THAT STACK SIZES ARE NOT 100X OFF BETWEEN START OF STREET & MY TURN
+    # VALIDATE THAT STACK SIZES ARE NOT 100X OFF BETWEEN START OF STREET & MY TURN;
+
+    # REMINDER: see bot_run8_scenario1 on flop, it went the wrong way by multiplying by 100 when it should have divided by 100.
+    # SO we should compare the stack to other stacks to decide whether to multiply the smaller one by 100 or,
+    # dividing the larger one by 100.
     for pos in stack_tracker_start_of_street:
         if stack_tracker_start_of_street[pos] != 0 and stack_tracker_my_turn[pos] != 0:
             if stack_tracker_start_of_street[pos] > 99 * stack_tracker_my_turn[pos]:
-                print(f'multiplying stack_tracker_my_turn[pos] by 100 as it is 100X less than stack_tracker_start_of_street[pos]'
-                      f'stack_tracker_my_turn[pos] looks like {stack_tracker_my_turn[pos]}, stack_tracker_start_of_street[pos] looks like: {stack_tracker_start_of_street[pos]}')
-                logger.info(f'multiplying stack_tracker_my_turn[pos] by 100 as it is 100X less than stack_tracker_start_of_street[pos]'
-                      f'stack_tracker_my_turn[pos] looks like {stack_tracker_my_turn[pos]}, stack_tracker_start_of_street[pos] looks like: {stack_tracker_start_of_street[pos]}')
-                stack_tracker_my_turn[pos] = stack_tracker_my_turn[pos] * 100
-            if stack_tracker_start_of_street[pos] * 99 <  stack_tracker_my_turn[pos]:
-                print(
-                    f'multiplying stack_tracker_my_turn[pos] by 100 as it is 100X less than stack_tracker_start_of_street[pos]'
-                    f'stack_tracker_my_turn[pos] looks like {stack_tracker_my_turn[pos]}, stack_tracker_start_of_street[pos] looks like: {stack_tracker_start_of_street[pos]}')
-                logger.info(
-                    f'multiplying stack_tracker_start_of_street[pos] by 100 as it is 100X less than stack_tracker_my_turn[pos]'
-                    f'stack_tracker_start_of_street[pos] looks like {stack_tracker_start_of_street[pos]}, stack_tracker_my_turn[pos] looks like: {stack_tracker_my_turn[pos]}')
+                # There is an issue, so print out stack_tracker_my_turn and stack_tracker_start_of_street for debugging
+                print(f'stack_tracker_my_turn looks like {stack_tracker_my_turn}')
+                logger.info(f'stack_tracker_my_turn looks like {stack_tracker_my_turn}')
+                print(f'stack_tracker_start_of_street looks like {stack_tracker_start_of_street}')
+                logger.info(f'stack_tracker_start_of_street looks like {stack_tracker_start_of_street}')
 
-                stack_tracker_start_of_street[pos] = stack_tracker_start_of_street[pos] * 100
+                for pos in stack_tracker_start_of_street:
+                    # Adjust stack_tracker_start_of_street
+                    if stack_tracker_start_of_street[pos] > 99 * stack_tracker_my_turn[pos]:
+                        if any([stack_tracker_start_of_street[pos] > stack * 50 for position, stack in
+                                enumerate(stack_tracker_start_of_street) if stack != 0 and position != pos]):
+                            stack_tracker_start_of_street[pos] = stack_tracker_start_of_street[pos] / 100
+                            print(f'DIVIDING stack_start_of_street of pos {pos} by 100 as it is 100X bigger than my_turn_stack of pos {pos}')
+                            logger.info(f'DIVIDING stack_start_of_street of pos {pos} by 100 as it is 100X bigger than my_turn_stack of pos {pos}')
+
+                    if stack_tracker_start_of_street[pos] * 99 < stack_tracker_my_turn[pos]:
+                        if any([stack_tracker_start_of_street[pos] < (stack_tracker_start_of_street[position] / 50)
+                                for position, stack in enumerate(stack_tracker_start_of_street, 1) if
+                                stack != 0 and position != pos]):
+                            stack_tracker_start_of_street[pos] = stack_tracker_start_of_street[pos] * 100
+                            print(f'MULTIPLYING stack_start_of_street of pos {pos} by 100 as it is 100X smaller than my_turn_stack of pos {pos}')
+                            logger.info(f'MULTIPLYING stack_start_of_street of pos {pos} by 100 as it is 100X smaller than my_turn_stack of pos {pos}')
+
+                    # Adjust stack_tracker_my_turn
+                    if stack_tracker_my_turn[pos] > 99 * stack_tracker_start_of_street[pos]:
+                        if any([stack_tracker_my_turn[pos] > stack * 50 for position, stack in
+                                enumerate(stack_tracker_my_turn) if stack != 0 and position != pos]):
+                            stack_tracker_my_turn[pos] = stack_tracker_my_turn[pos] / 100
+                            print(f'DIVIDING stack_tracker_my_turn of pos {pos} by 100 as it is 100X bigger than stack_start_of_street of pos {pos}')
+                            logger.info(f'DIVIDING stack_tracker_my_turn of pos {pos} by 100 as it is 100X bigger than stack_start_of_street of pos {pos}')
+
+                    if stack_tracker_my_turn[pos] * 99 < stack_tracker_start_of_street[pos]:
+                        if any([stack_tracker_my_turn[pos] < (stack_tracker_my_turn[position] / 50) for
+                                position, stack in enumerate(stack_tracker_my_turn, 1) if
+                                stack != 0 and position != pos]):
+                            stack_tracker_my_turn[pos] = stack_tracker_my_turn[pos] * 100
+                            print(f'MULTIPLYING stack_tracker_my_turn of pos {pos} by 100 as it is 100X bigger than stack_start_of_street of pos {pos}')
+                            logger.info(f'MULTIPLYING stack_tracker_my_turn of pos {pos} by 100 as it is 100X bigger than stack_start_of_street of pos {pos}')
 
     # VALIDATE THAT BOTH STACK TRACKERS ARE OF LENGTH 6
     if len(stack_tracker_start_of_street) != 6 or len(stack_tracker_my_turn) != 6:
@@ -448,7 +479,7 @@ def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn
 def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_information, AMHOF,
                                     hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                     street_we_are_on, stack_tracker_start_of_street):
-    stack_tracker_my_turn_on_flop, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size = get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind)
+    stack_tracker_my_turn_on_flop, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size = get_stack_sizes_and_pot_size_and_fold_tracker(my_position)
     stack_tracker_start_of_street, stack_tracker_my_turn_on_flop = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_flop)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     biggest_bet = max(stack_tracker_start_of_street[opp] - stack_tracker_my_turn_on_flop[opp] for opp in fold_tracker if not fold_tracker[opp])
@@ -548,7 +579,7 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
                                     hand_ratings_turn1_summary, hand_ratings_turn2_summary,
                                     street_we_are_on, stack_tracker_start_of_street):
     pos_of_bettor_on_flop = extra_information.get('pos_of_bettor_on_flop')
-    stack_tracker_my_turn_on_turn, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size = get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind)
+    stack_tracker_my_turn_on_turn, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size = get_stack_sizes_and_pot_size_and_fold_tracker(my_position)
     stack_tracker_start_of_street, stack_tracker_my_turn_on_turn = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_turn)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     biggest_bet = max(stack_tracker_start_of_street[opp] - stack_tracker_my_turn_on_turn[opp] for opp in fold_tracker if not fold_tracker[opp])
@@ -668,7 +699,7 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
                                      hand_ratings_river1_summary, hand_ratings_river2_summary,
                                      street_we_are_on, stack_tracker_start_of_street):
     pos_of_bettor_on_turn = extra_information.get('pos_of_bettor_on_turn')
-    stack_tracker_my_turn_on_river, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size = get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind)
+    stack_tracker_my_turn_on_river, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size = get_stack_sizes_and_pot_size_and_fold_tracker(my_position)
     stack_tracker_start_of_street, stack_tracker_my_turn_on_river = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_river)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     biggest_bet = max(stack_tracker_start_of_street[opp] - stack_tracker_my_turn_on_river[opp] for opp in fold_tracker if not fold_tracker[opp])
@@ -773,7 +804,6 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information,
                                            hand_ratings_board1_summary={}, hand_ratings_board2_summary={},
                                            response_to_three_bet=None, flop_turn_river_cards_board_1=None,
                                            flop_turn_river_cards_board_2=None,
-                                           misdetected_board=False,
                                            my_position=None, num_list=[], suit_list=[]):
     """
     Fill my hand rating before it is my turn to act - I only need to know what is on the flop, turn or river
@@ -812,7 +842,7 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information,
 
     return my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2, \
            hand_ratings_board1_summary, hand_ratings_board2_summary, \
-           flop_turn_river_cards_board_1, flop_turn_river_cards_board_2, street_we_are_on, streets_completed, misdetected_board, \
+           flop_turn_river_cards_board_1, flop_turn_river_cards_board_2, street_we_are_on, streets_completed, \
            AMHOF, AMHOT, AMHOR
 
 
@@ -1030,7 +1060,7 @@ def run_new_hand(extra_information={},
 
             (stack_tracker_start_of_street, pot_size, fold_tracker,
              is_pot_size_same_as_total_pot_size) = get_stack_sizes_and_pot_size_and_fold_tracker(
-                my_position, big_blind, first_run_stacks=first_street_stacks, first_time_on_street=True)
+                my_position, first_run_stacks=first_street_stacks, first_time_on_street=True)
 
             print(f'\nFIRST TIME ON STREET {street_we_are_on} DETAILS:'
                   f'\nfold_tracker looks like: {fold_tracker},'
@@ -1046,16 +1076,16 @@ def run_new_hand(extra_information={},
              my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
             hand_ratings_board1_summary, hand_ratings_board2_summary,
             flop_turn_river_cards_board_1, flop_turn_river_cards_board_2, street_we_are_on,
-            streets_completed, misdetected_board,
+            streets_completed,
             AMHOF, AMHOT, AMHOR) = fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information, AMHOF, AMHOT, AMHOR,
                                                                           num_list=num_list, suit_list=suit_list, my_position=my_position)
 
             print(f'finished filling in my hand rating on street: {street_we_are_on}, waiting for my turn to act.')
-            if misdetected_board:
-                print('####################  BOARD WAS MISDETECTED, FOLDING CURRENT HAND  ###########################')
-                logger.info('####################  BOARD WAS MISDETECTED, FOLDING CURRENT HAND  ###########################')
-                print(f'Misdetected board on street: {determine_on_what_street()}')
-                logger.info(f'Misdetected board on street: {determine_on_what_street()}')
+            # if misdetected_board:
+            #     print('####################  BOARD WAS MISDETECTED, FOLDING CURRENT HAND  ###########################')
+            #     logger.info('####################  BOARD WAS MISDETECTED, FOLDING CURRENT HAND  ###########################')
+            #     print(f'Misdetected board on street: {determine_on_what_street()}')
+            #     logger.info(f'Misdetected board on street: {determine_on_what_street()}')
 
 
 def generate_print_and_log_static_info():
@@ -1095,6 +1125,16 @@ while True:
             click_fold_call_bet('FOLD', 10, 1, {},
                                 it_is_my_turn=False)
 
+        except ValueError:
+            # THIS IS USED TO CAPTURE MISDETECTS; as I want to NOT say anything out loud if board is being run out
+            # and someone is all in, as there is nothing wrong with this.
+            # TODO: think about how to identify if it is a misdetect or someone has gone all in.
+            # I THOUGHT DETECT STACKS, BUT IT WON'T WORK IF SCREEN GOES DARK AS IT DOES WHEN PPL ALL IN.
+            #
+            # SIMPLE WAY I CAN THINK OF IS TO CHECK IF THE SCREEN IS BLACK, WHICH IS WHAT HAPPENS WHEN PPL ARE ALL IN
+            print('we are all in and the board is being run out')
+            logger.info('we are all in and the board is being run out')
+            os.system("we are all in and the board is being run out, REMOVE THIS VOICE NOTE ONCE IT IS WORKING as expected")
         except Exception as err:
             os.system("echo 'An error has been hit, folding hand and re-starting the bot!!'")
             os.system("say 'An error has been hit, folding hand and re-starting the bot!!'")

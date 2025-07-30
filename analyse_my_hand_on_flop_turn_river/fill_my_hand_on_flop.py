@@ -403,9 +403,14 @@ class FlopHelper:
 
 
     def A2345_straight_completed_on_flop(self):
+        """"Came across a scenario where 3 4 5 on flop.
+        Doesn't feel like this is a A 2 3 4 5 straight completion.
+        Let's say 'A' HAS TO BE ON THE FLOP. together with two other cards
+
+        See bot_run7_recent scenario1"""
         A2345_straight_cards = [14, 2, 3, 4, 5]
-        A2345_straight_completed_on_flop1 = True if all([num in A2345_straight_cards for num in self.flop1_nums]) else False
-        A2345_straight_completed_on_flop2 = True if all([num in A2345_straight_cards for num in self.flop2_nums]) else False
+        A2345_straight_completed_on_flop1 = True if all([num in A2345_straight_cards for num in self.flop1_nums]) and 14 in self.flop1_nums else False
+        A2345_straight_completed_on_flop2 = True if all([num in A2345_straight_cards for num in self.flop2_nums]) and 14 in self.flop2_nums else False
         return A2345_straight_completed_on_flop1, A2345_straight_completed_on_flop2
 
     # DRAWS
