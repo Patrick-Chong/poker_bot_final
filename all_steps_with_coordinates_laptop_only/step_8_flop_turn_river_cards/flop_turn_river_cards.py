@@ -216,12 +216,12 @@ class TheFlop:
 
 		# See dr21_detection_test_run_logs
 		if flop1_num[2] in ('=)', '2)', 'o)', 'e)'):
-			print('third flop card detected as =) or 2), setting it to 5 based on previous misdetections')
-			logger.info('third flop card detected as =) or 2) , setting it to 5 based on previous misdetections')
+			print('third flop card detected as something I am mapping to 5')
+			logger.info('third flop card detected as something I am mapping to 5')
 			flop1_num[2] = '5'
 		elif ')' in flop1_num[2]:
-			print('third flop card detected as =) or 2), setting it to 5 based on previous misdetections')
-			logger.info('third flop card detected as =) or 2) , setting it to 5 based on previous misdetections')
+			print('third flop card detected as something I am mapping to 5')
+			logger.info('third flop card detected as something I am mapping to 5')
 			flop1_num[2] = '5'
 		# See latest_br5; few times J detected as 'd'
 		flop1_num = list(map(lambda x: 'J' if x == 'd' else x, flop1_num))
@@ -247,12 +247,12 @@ class TheFlop:
 
 		# See dr21_detection_test_run_logs
 		if flop2_num[2] in ('=)', '2)', 'o)', 'e)'):
-			print('third flop card detected as =) or 2), setting it to 5 based on previous misdetections')
-			logger.info('third flop card detected as =) or 2) , setting it to 5 based on previous misdetections')
+			print('third flop card detected as something I am mapping to 5')
+			logger.info('third flop card detected as something I am mapping to 5')
 			flop2_num[2] = '5'
 		elif ')' in flop2_num[2]:
-			print('third flop card detected as =) or 2), setting it to 5 based on previous misdetections')
-			logger.info('third flop card detected as =) or 2) , setting it to 5 based on previous misdetections')
+			print('third flop card detected as something I am mapping to 5')
+			logger.info('third flop card detected as something I am mapping to 5')
 			flop2_num[2] = '5'
 		flop2_num = list(map(lambda x: 'J' if x == 'd' else x, flop2_num))
 		flop2_num = list(map(lambda x: x.replace('‘', ''), flop2_num))
