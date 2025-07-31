@@ -870,7 +870,6 @@ class AnalyseFlopDecision:
                     # Could make a case for raising OOP, since not great playing OOP for the rest of the hand?
                     return 'CALL', False
 
-
         # bot_run70_scenario1 top set on one toned board + straight draw
         if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flop1_one_toned and AMHOF.flopped_any_straight_draw_flop2 and AMHOF.flopped_any_flush_draw_flop2) or \
             (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.flop2_one_toned and AMHOF.flopped_any_straight_draw_flop1 and AMHOF.flopped_any_flush_draw_flop1):
@@ -1092,6 +1091,8 @@ class AnalyseFlopDecision:
             else:
                 if not has_it_been_three_bet:
                     return 'CALL', False
+
+
 
         # Check/Folding
         if guy_to_right_bet_size:
@@ -1446,7 +1447,6 @@ class AnalyseFlopDecision:
                                      highest_spr_of_bettors_and_callers, lowest_spr_of_bettors_and_callers,
                                      am_i_in_position_to_bettor)
 
-
         # rr1_flop scenario3 inside straight draw to nut straight AKQJ10 nut flush draw, other board top two pair above 10, nothing completed
         if (AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_inside_straight_draw_on_flop1 and AMHOF.flopped_top_two_pair_flop2 and AMHOF.nothing_completed_flop2) or \
                 (AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.flopped_inside_straight_draw_on_flop2 and AMHOF.flopped_top_two_pair_flop1 and AMHOF.nothing_completed_flop1):
@@ -1627,9 +1627,9 @@ class AnalyseFlopDecision:
         number_of_bettors_and_callers = len(pos_of_bettors_and_callers)
         if guy_to_right_bet_size:
             lowest_spr_of_bettors_and_callers = min(
-                SPR_of_table_not_including_me.get(opp) for opp in pos_of_bettors_and_callers)
+                SPR_of_table_not_including_me.get(opp) for opp in pos_of_bettors_and_callers if opp!=my_position)
             highest_spr_of_bettors_and_callers = max(
-                SPR_of_table_not_including_me.get(opp) for opp in pos_of_bettors_and_callers)
+                SPR_of_table_not_including_me.get(opp) for opp in pos_of_bettors_and_callers if opp!=my_position)
 
         # Danger_zone_spr;
         # This is to help with cases where I DO NOT have nutted hand and my hand is potentially dominated
@@ -2202,6 +2202,13 @@ class AnalyseFlopDecision:
               AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.nothing_completed_flop2 and AMHOF.overpair_on_flop2 and (AMHOF.flopped_inside_straight_draw_on_flop1 or AMHOF.flopped_backdoor_some_flush_draw_flop1 and AMHOF.overpair_on_flop1):
                 if number_of_bettors_and_callers >= 2 and guy_to_right_bet_size and not has_it_been_three_bet:
                     return 'CALL', False
+
+        # bot_run7_recent_scenario5 I have top two pair one flop >= 10, I have top pair of aces on
+        # both flops, both flops are rainbow; BET from any position and fold to a raise.
+        if ((AMHOF.flopped_top_two_pair_above_ten_flop1 or AMHOF.flopped_top_two_pair_above_ten_flop2) and 14 in self.num_list and
+                14 in AMHOF.flop1_nums and 14 in AMHOF.flop2_nums and AMHOF.is_flop1_rainbow and AMHOF.is_flop2_rainbow):
+            if not guy_to_right_bet_size:
+                return 'BET', False
 
         # check folding, hand not strong enough
         if not guy_to_right_bet_size:

@@ -523,7 +523,12 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=
 		pot_size = adjust_pot_size(stack_tracker, pot_size)
 		total_pot_incl_bets = get_total_pot_including_bets(image_all_stacks, pot_size)
 		print(f'total_pot_incl_bets looks like {total_pot_incl_bets}')
-		is_pot_size_same_as_total_pot_size = total_pot_incl_bets == pot_size
+		logger.info(f'total_pot_incl_bets looks like {total_pot_incl_bets}')
+		# V IMP NOTE: I am distinguishing between False and None; False means tot_pot was detected and is not the same as pot_size, but None means tot_pot was not detected.
+		if total_pot_incl_bets:  # means total_pot_incl_bets was detected okay
+			is_pot_size_same_as_total_pot_size = total_pot_incl_bets == pot_size
+		else:
+			is_pot_size_same_as_total_pot_size = None
 	else:
 		# If first time on street, I am running this detection before anyone has acted, so can set pot_size and total_pot_size the
 		# same as it shouldn't be used for anything

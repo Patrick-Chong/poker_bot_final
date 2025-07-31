@@ -901,6 +901,26 @@ class AnalyseTurnDecision:
             if guy_to_right_bet_size and not has_it_been_three_bet:
                 return 'CALL', False
 
+        # bot_run_7_recent scenario2 I hit nut straight (closed) on one turn, other turn flush completed
+        # it was checked on flop, and I am OOP; I am SEMI-BLUFFING, fold to ANY raise
+        if (AMHOT.turned_nut_straight_turn1 and AMHOT.open_or_closed_straight_turn1=='C' and AMHOT.did_flush_completed_on_turn2) or \
+                (AMHOT.turned_nut_straight_turn2 and AMHOT.open_or_closed_straight_turn2=='C' and AMHOT.did_flush_completed_on_turn1):
+            if extra_information.get('checked_on_flop') and not guy_to_right_bet_size:
+                return 'BET', False
+
+        # bot_run7_recent scenario3 I had top set on flop and flush completed on turn,
+        # other turn I have nut wrap AKQJ10, and nut flush draw
+        # SPR of others is <= 1.5, even if it was larger I should most definitely CALL a bet, unless it's been 3-bet then
+        # argument for folding is there.
+        if AMHOT.turned_top_set_turn1 and AMHOT.did_flush_completed_on_turn1 and AMHOT.turned_nut_wrap_draw_turn2 and (AMHOT.turned_nut_flush_draw_turn2 or AMHOT.turned_second_nut_flush_draw_turn2) or \
+                AMHOT.turned_top_set_turn2 and AMHOT.did_flush_completed_on_turn2 and AMHOT.turned_nut_wrap_draw_turn1 and (AMHOT.turned_nut_flush_draw_turn1 or AMHOT.turned_second_nut_flush_draw_turn1):
+            if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
+                return 'BET', False
+            else:
+                if guy_to_right_bet_size and not has_it_been_three_bet:
+                    # I have a lot of equity, unless it has been three-bet, I should call
+                    return 'CALL', False
+
         # check/folding
         if not guy_to_right_bet_size:
             return 'CALL', False
@@ -1729,8 +1749,8 @@ class AnalyseTurnDecision:
         higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
         lowest_SPR_of_other_players_in_pot = min([val for val in SPR_of_table_not_including_me.values() if val != 0])
         if guy_to_right_bet_size:
-            lowest_spr_of_bettors_and_callers = min(SPR_of_table_not_including_me.get(opp) for opp in pos_of_bettors_and_callers)
-            highest_spr_of_bettors_and_callers = max(SPR_of_table_not_including_me.get(opp) for opp in pos_of_bettors_and_callers)
+            lowest_spr_of_bettors_and_callers = min(SPR_of_table_not_including_me.get(opp) for opp in pos_of_bettors_and_callers if opp != my_position)
+            highest_spr_of_bettors_and_callers = max(SPR_of_table_not_including_me.get(opp) for opp in pos_of_bettors_and_callers if opp != my_position)
 
         # V IMP - general exploit from turn to river.
         # If straight is made on turn or nut house on turn and someone bets and I am IP to them.

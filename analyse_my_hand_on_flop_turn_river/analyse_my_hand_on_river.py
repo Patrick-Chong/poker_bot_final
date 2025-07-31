@@ -420,7 +420,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         # SPR last guy is 0.5 and first guy is huge
         # I SHOULD BET for value/semi-bluff
         if no_players_in_pot <= 3:
-            if all([1 <= spr or spr >= 3 for spr in SPR_of_table_not_including_me]):
+            if all([1 <= spr or spr >= 3 for spr in SPR_of_table_not_including_me if spr != 0]):
                 # IMPORTANTLY same straights should be on river
                 if AMHOT.turned_some_set_with_something_completed_turn1 and AMHOT.did_straight_complete_on_turn1 and \
                     AMHOT.two_card_combi_completing_straight_on_turn1[0] == AMHOR.two_card_combi_completing_straight_on_river1[0]:
@@ -456,6 +456,17 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     if not guy_to_right_bet_size:
                         return 'BET', False
                     else:
+                        return 'CALL', False
+        # Bot_run7_recent checked until the river full-ring, on river checked to me OOP
+        # I hit second nut house which wasn't there on turn, and flush completed on other river which wasn't there on the turn.
+        # BET and FOLD to any raise
+        if extra_information.get('checked_on_flop') and extra_information.get('checked_on_turn'):
+            if (AMHOR.rivered_second_nut_house_tcp_river1 and AMHOR.did_flush_completed_on_river2) or \
+                    (AMHOR.rivered_second_nut_house_tcp_river2 and AMHOR.did_flush_completed_on_river1):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    if not has_it_been_three_bet:
                         return 'CALL', False
 
         if guy_to_right_bet_size:
@@ -592,9 +603,9 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
 
         if guy_to_right_bet_size:
             lowest_spr_of_bettors_and_callers = min(
-                SPR_of_table_not_including_me.get(opp) for opp in pos_of_bettors_and_callers)
+                SPR_of_table_not_including_me.get(opp) for opp in pos_of_bettors_and_callers if opp!=my_position)
             highest_spr_of_bettors_and_callers = max(
-                SPR_of_table_not_including_me.get(opp) for opp in pos_of_bettors_and_callers)
+                SPR_of_table_not_including_me.get(opp) for opp in pos_of_bettors_and_callers if opp!=my_position)
 
         # V IMP - general exploit;
         # TODO: I added heads up later - I think this is right, but consider

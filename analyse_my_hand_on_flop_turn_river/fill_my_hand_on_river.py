@@ -102,6 +102,12 @@ class FillMyHandOnRiver:
         self.did_i_river_set_on_river1 = False if self.did_i_river_quads_or_house_on_river1 else self.did_i_river_set_on_river1
         self.did_i_river_set_on_river2 = False if self.did_i_river_quads_or_house_on_river2 else self.did_i_river_set_on_river2
 
+        # bot_run7_recent_scenario1
+        # Second nut house tcp
+        self.rivered_second_nut_house_tcp_gen = self.rivered_second_nut_house_tcp()
+        self.rivered_second_nut_house_tcp_river1 = self.rivered_second_nut_house_tcp_gen[0]
+        self.rivered_second_nut_house_tcp_river2 = self.rivered_second_nut_house_tcp_gen[1]
+
         # bot_run75_scenario1
         self.rivered_second_nut_house_with_one_overhouse_avail = self.rivered_second_nut_house_with_one_overhouse_avail_river()
         self.rivered_second_nut_house_with_overhouse_avail_river1 = self.rivered_second_nut_house_with_one_overhouse_avail[0]
@@ -780,7 +786,20 @@ class FillMyHandOnRiver:
                         what_house_did_i_hit_river2 = 'trips'
         
         return what_house_did_i_hit_river1, what_house_did_i_hit_river2
-    
+
+    def rivered_second_nut_house_tcp(self):
+        rivered_second_nut_house_tcp_river1 = False
+        rivered_second_nut_house_tcp_river2 = False
+        river1_nums_set_descending_order = sorted(list(set(self.river1_nums)), reverse=True)
+        river2_nums_set_descending_order = sorted(list(set(self.river2_nums)), reverse=True)
+        if self.did_board_pair_on_river1:
+            if self.river1_nums.count(river1_nums_set_descending_order[0]) >= 2 and river1_nums_set_descending_order[2] in self.num_list:
+                rivered_second_nut_house_tcp_river1 = True
+        if self.did_board_pair_on_river2:
+            if self.river2_nums.count(river2_nums_set_descending_order[0]) >= 2 and river2_nums_set_descending_order[2] in self.num_list:
+                rivered_second_nut_house_tcp_river2 = True
+        return rivered_second_nut_house_tcp_river1, rivered_second_nut_house_tcp_river2
+
     def rivered_second_nut_house_with_one_overhouse_avail_river(self):
         """
         N.B. if board paired and I have second nut house with overhouse avail is meant the first num cannot be paired.
