@@ -39,7 +39,7 @@ def bot_detection(top_left_image_path, top_right_image_path):
         os.system("say 'Bot detection has been hit, please solve the puzzle'")
         logging.error(f'Bot detection has been hit flop_turn_river.py')
         print(f'Bot detection has been hit flop_turn_river.py')
-        raise Exception('Bot detection has been hit in flop_turn_river.py')
+        breakpoint()
 
 
 def click_fold_call_bet(action, my_SPR_before_any_betting, my_position, stack_tracker_my_turn,
