@@ -29,9 +29,10 @@ logger = logging.getLogger('amhof')
 
 
 def calculate_no_players_to_act(fold_tracker, my_position, bet_tracker):
-    """Simply calcs how many players have NOT folded between myself and the button.
+    """Calculates how many players to act ahead of my before action is closed.
+    N.B. it is different when someone BETs vs. no one BETs.
 
-    - If no bets, no_players_to_act_ahead_of_me is number of players between
+    - If no bets, no_players_to_act_ahead_of_me is simply the number of players between
     me and button going clockwise.
 
     - If someone BET, then there is more to the calculation.
@@ -72,9 +73,7 @@ def calculate_no_players_to_act(fold_tracker, my_position, bet_tracker):
             return no_of_players_to_act_ahead_of_me
         else:
             # e.g. I am position 6 and orange is position 2
-            pos_tracker_me_to_orange = my_position + 1
-            if pos_tracker_me_to_orange == 7:
-                pos_tracker_me_to_orange = 1
+            pos_tracker_me_to_orange = my_position
             while pos_tracker_me_to_orange != potential_orange:
                 no_of_players_to_act_ahead_of_me += 1
                 pos_tracker_me_to_orange += 1
@@ -473,6 +472,15 @@ def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn
         logger.info(f'Length of stack_tracker_start_of_street is not 6, it looks like: {stack_tracker_start_of_street}, '
                     f'length of stack_tracker_my_turn is not 6, it looks like: {stack_tracker_my_turn}')
         breakpoint()
+
+    # bot_run7_flop_scenario7 stack_tracker_start_of_street set wrong pos's stack to 0
+    # but stack_tracker_my_turn set the right one to 0
+    # VALIDATE that from start to my turn, the stack CANNOT GO UP IN VALUE!
+    # Otherwise, something has been misdetected.
+    for pos in stack_tracker_start_of_street:
+        if stack_tracker_my_turn[pos] > stack_tracker_start_of_street[pos]:
+            os.system(f"echo 'For position {pos}, their start stack is detected as higher than their my turn stack, this should never happen, please look'")
+            breakpoint()
 
     return stack_tracker_start_of_street, stack_tracker_my_turn
 
@@ -966,7 +974,6 @@ def get_stack_tracker_first_time_on_street(second_attempt=False):
         current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
         # new_im.show()
 
-        # breakpoint()
         if current_stack:
             # Everytime pytesseract is used to read numbers from image, it will add a /n to the end
             current_stack = current_stack[:len(current_stack) - 1]

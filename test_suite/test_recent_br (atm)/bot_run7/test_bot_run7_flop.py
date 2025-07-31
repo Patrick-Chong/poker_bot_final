@@ -313,8 +313,6 @@ class TestScenarios(TestFlopScenarios):
         no_players_in_pot = 5
         my_SPR = 24.11
         my_SPR_before_any_betting = 12.06
-        stack_tracker_start_of_street = {3: 65.1, 4: 120.0, 5: 142.8, 6: 122.4, 1: 192.2, 2: 133.4}
-        stack_tracker_my_turn_on_flop = {3: 65.1, 4: 120.0, 5: 142.8, 6: 122.4, 1: 189.5, 2: 0}
         SPR_of_table_not_including_me = {3: 12.06, 4: 22.22, 5: 26.44, 6: 22.67, 1: 35.59, 2: 24.7}
         am_i_in_position_to_bettor = True
         extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
@@ -338,19 +336,36 @@ class TestScenarios(TestFlopScenarios):
         assert check_raise_hand_condition
 
 
-# bot_run7 53:51
+# bot_run7 53:33
     def test_bot_run_scenario7(self):
         """
-        TODO: finihs above scenairo before moving to this one.
-
         Here I am not sure why I am calling, check why. I should fold.
+
+        Ahh the biggest bet is detected as something tiny.
+
+        stack_tracker_start_of_street of the guy who BET was not detected correctly, or detected as 0.
+
+        IMPORTANT ISSUE DETECTED:
+        - actually it correctly marked position 4 guy as FOLDED.
+        But this translated to setting stack of position 3 to be 0 !
+        And including position 4's stack, which should be 0 instead.
+
+        ACTUALLY! THe above isn't quite right.
+        It is during the detection that it was set to 0, not because of fold_tracker.
+
+        FOUND IT! - I set the stack to 0, if '' is detected or if none of the characters are numeric/numbers.
+        The odd thing is that the number is so long in this case, but anyway.
+        Going forward this case would have been caught, because the person's stack would have gone from
+        0 on first stack to some number on my_turn.
+
+        TODO: - ADDED VALIDATION that no stack can go UP in value between start to my_turn
         """
-        my_position = 1
-        num_list = [14, 11, 10, 8, 7, 6]
-        suit_list = ['S', 'C', 'D', 'H', 'D', 'D']
+        my_position = 5
+        num_list = [14, 9, 8, 4, 3, 3]
+        suit_list = ['S', 'D', 'D', 'H', 'S', 'C']
         big_blind = 0.6
 
-        flop1, flop2 = [[14, 'D'], [11, 'H'], [5, 'S']], [[14, 'C'], [12, 'H'], [6, 'S']]
+        flop1, flop2 = [[13, 'H'], [7, 'D'], [3, 'H']], [[10, 'D'], [9, 'H'], [4, 'S']]
         biggest_bet = 0.0
         pot_size = 6.0
         is_pot_size_same_as_total_pot_size = True

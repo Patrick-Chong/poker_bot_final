@@ -822,7 +822,7 @@ class AnalyseFlopDecision:
                                                   AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                                   my_SPR, my_SPR_before_any_betting, has_it_been_three_bet,
                                                   highest_SPR_of_other_players_in_pot, no_players_in_pot, bet_tracker,
-                                                  am_i_in_position_to_bettor):
+                                                  am_i_in_position_to_bettor, lowest_spr_of_bettors_and_callers, highest_spr_of_bettors_and_callers):
 
         # I have top set nothing complete on both flops
         if AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flopped_top_set_no_made_flush_straight_flop2:
@@ -1092,7 +1092,15 @@ class AnalyseFlopDecision:
                 if not has_it_been_three_bet:
                     return 'CALL', False
 
-
+        # bot_run7 recent top set noth completed one toned straight on this flop.
+        # Other flop straight completed with flush draw, I am blocking the straight with two of the cards in my hand, but this doesn't matter as much
+        # SPR are high, someone bet, I am OOP with 3 other players to act. I should call at least once.
+        # Let's say SPR is at least 10 for myself and bettor to continue
+        if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flop1_one_toned and AMHOF.is_straight_completed_on_flop2) or \
+            (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.flop2_one_toned and AMHOF.is_straight_completed_on_flop1):
+            if guy_to_right_bet_size and not has_it_been_three_bet and my_SPR_before_any_betting >= 10 and lowest_spr_of_bettors_and_callers >= 10:
+                if no_players_to_act_ahead_of_me >= 3:
+                    return 'CALL', False
 
         # Check/Folding
         if guy_to_right_bet_size:
@@ -1701,7 +1709,8 @@ class AnalyseFlopDecision:
                                                                   AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                                                   my_SPR, my_SPR_before_any_betting, has_it_been_three_bet,
                                                                   highest_SPR_of_other_players_in_pot, no_players_in_pot,
-                                                                  bet_tracker, am_i_in_position_to_bettor)
+                                                                  bet_tracker, am_i_in_position_to_bettor,
+                                                                  lowest_spr_of_bettors_and_callers, highest_spr_of_bettors_and_callers)
         
         # Treat nut flush draw with any set separately
         if AMHOF.flopped_any_set_nut_flush_draw_flop1 or AMHOF.flopped_any_set_nut_flush_draw_flop2:
