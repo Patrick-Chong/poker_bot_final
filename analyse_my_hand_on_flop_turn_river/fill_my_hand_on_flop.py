@@ -580,17 +580,17 @@ class FlopHelper:
                 three_card_wrap_combis_on_flop = []
         
         # Nullify SOME draws if straight completed
-        if self.is_straight_completed_on_flop1:
+        if self.is_straight_completed_on_flop1 and three_card_wrap_combis_on_flop1:
             if self.flop1_nums[0] - self.flop1_nums[1] == 1:  # 8 7
                 if self.flop1_nums[1] - self.flop1_nums[2] == 1:  # 6
-                    three_card_wrap_combis_on_flop1 = [three_card_wrap_combis_on_flop1[0]]
+                    three_card_wrap_combis_on_flop1 = [three_card_wrap_combis_on_flop1[0]]  # Needs to be a list of list.
                 elif self.flop1_nums[1] - self.flop1_nums[2] == 2:  # 5
                     three_card_wrap_combis_on_flop1 = three_card_wrap_combis_on_flop1[:2]
                 elif self.flop1_nums[1] - self.flop1_nums[2] == 3:  # 4
                     three_card_wrap_combis_on_flop1 = three_card_wrap_combis_on_flop1[:3]
                 else:
                     three_card_wrap_combis_on_flop1 = []
-        if self.is_straight_completed_on_flop2:
+        if self.is_straight_completed_on_flop2 and three_card_wrap_combis_on_flop2:
             if self.flop2_nums[0] - self.flop2_nums[1] == 1:  # 8 7
                 if self.flop2_nums[1] - self.flop2_nums[2] == 1:  # 6
                     three_card_wrap_combis_on_flop2 = [three_card_wrap_combis_on_flop2[0]]

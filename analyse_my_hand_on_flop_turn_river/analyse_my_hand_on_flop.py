@@ -1,5 +1,7 @@
 import logging
 
+from test_suite.test_analyse_my_hand_on_flop_turn_river.test_fill_my_hand_on_river import guy_to_right_bet_size
+
 logging.basicConfig(filename='test2.txt',
                     filemode='a',
                     format='%(asctime)s, %(message)s',
@@ -965,6 +967,25 @@ class AnalyseFlopDecision:
                                 if AMHOF.flopped_nut_flush_draw_flop2 or AMHOF.flopped_second_nut_flush_draw_flop2:
                                     # Can change it later, but I think call with just flush draw still (change to nut/second nut flush draw?)
                                     return 'CALL', False
+
+        # bot_run12_scenario1 top set with nut flush draw one flop
+        # other flop I have nut straight draw but flush draw on flop but I have ace high blocker - but no straight draw.
+        # I should for sure BET.
+        # DO NOT MOVE this lower, otherwise the code will run through the below scenario
+        # TODO: add some wrap to below, some wrap that is not the worst wrap. I fear 7 8, and I have 4 5 6
+        # TODO: a general idea; split out the worst wrap? , but then again if 7 9 and I have 5 6 8, it doesn't seem that bad.
+        # N.B. TO differentiate between above two, 7 8 will always have more wraps than 7 9
+        if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.nothing_completed_flop2 and AMHOF.flopped_nut_straight_draw_flop2) or \
+            (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.nothing_completed_flop1 and AMHOF.flopped_nut_straight_draw_flop1):
+            if not guy_to_right_bet_size:
+                return 'BET', False
+            else:
+                # I think I am calling no matter what the bet is? my equity is too strong
+                # N.B. if someone does BET if I am OOP to them, I like a raise, otherwise call IP, I make more money that way, esp if board pairs.
+                if not am_i_in_position_to_bettor:
+                    return 'BET', False
+                else:
+                    return 'CALL', False
         
         # top set + weak_draw
         # bot_run13_scenario5 - top_set_noth_complete_and_weaker_draw_ob_both_flops_one_toned
