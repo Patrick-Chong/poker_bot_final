@@ -358,8 +358,8 @@ def back_up_stack_detection(stack_tracker, current_pos, fold_tracker, my_positio
 					try:
 						stack_tracker[current_pos] = float(current_stack)
 					except:
-						print(f'tried detecting stack in pos {current_stack} looks like {current_stack} twice but failed, setting it to 0')
-						logger.info(f'tried detecting stack in pos {current_stack} looks like {current_stack} twice but failed, setting it to 0')
+						print(f'tried detecting stack in pos {current_pos} looks like {current_stack} twice but failed, setting it to 0')
+						logger.info(f'tried detecting stack in pos {current_pos} looks like {current_stack} twice but failed, setting it to 0')
 						raise Exception(f'tried detecting stack in position {current_pos} twice, it looks like this the second time {current_stack}')
 			else:
 				# Note that I set stacks = '' in app.py if an empty is found; i.e. empty seat for example
@@ -534,7 +534,8 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=
 		# same as it shouldn't be used for anything
 		is_pot_size_same_as_total_pot_size = True
 		pot_size = None
-	return stack_tracker, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size
+		total_pot_incl_bets = None
+	return stack_tracker, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size, total_pot_incl_bets
 
 
 # Stack_tracker and pot_size and fold_tracker
