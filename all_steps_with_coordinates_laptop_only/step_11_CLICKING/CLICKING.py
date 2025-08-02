@@ -144,28 +144,22 @@ def click_fold_call_bet(action, my_SPR_before_any_betting, my_position, stack_tr
         time.sleep(1.2)
         pyautogui.moveTo(610, 800)
         time.sleep(1.2)
-        pyautogui.write('9')
         if not any(stack_tracker_my_turn[opp] for opp in stack_tracker_my_turn if not fold_tracker[opp]):
             # IF someone bets and it is less than pot, and your action is BET, it won't click CALL button!
             # TODO: this didn't work because stack_tracker_my_turn not detected correctly;
             # TODO: see dr18 14:39; add more scenarios here until it works!
             pyautogui.moveTo(480, 800)
-            pyautogui.write('9')
             time.sleep(1.2)
-            pyautogui.write('9')
         elif biggest_bet < pot_size:
             # The same scenario as above dr16 10:06
             pyautogui.moveTo(480, 800)
-            pyautogui.write('9')
             time.sleep(1.2)
-            pyautogui.write('9')
         # dr16_turn_scenario1 0:15; if action is BET and guy_to_right_bet_size=True => CLICK on the ALL-IN button (which is where the CALL button is)
         # N.B. initially I thought it might call instead of raise, but it won't, because above it is moving like it is betting first!
         elif guy_to_right_bet_size:
             pyautogui.moveTo(480, 800)
-            pyautogui.write('9')
             time.sleep(1.2)
-            pyautogui.write('9')
+        pyautogui.write('9')
         all_in_checker()
     else:
         print(f'# The action is {action}; BET, CALL or FOLD was not detected for some reason')
