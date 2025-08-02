@@ -42,6 +42,23 @@ def bot_detection(top_left_image_path, top_right_image_path):
         breakpoint()
 
 
+def all_in_checker():
+    """
+    This is to capture instances where we are in the pot and it has gone all in, and the cards are being run out.
+
+    The purpose is to avoid it complaining and saying out loud 'error has been hit, folding hand and moving onto next street'
+    because there has been no error, and we should just wait for next hand.
+
+    N.B. This can only happen if the action is a BET or a CALL.
+
+    All possible scenarios:
+    1) You go all-in yourself,
+    2) Everyone has gone all in (N.B. there may be players behind you not all in yet)
+
+    N.B. this may not capture ALL the scenarios, but will minimise it. And should capture most of it in theory.
+    """
+
+
 def click_fold_call_bet(action, my_SPR_before_any_betting, my_position, stack_tracker_my_turn,
                         check_raise_conditions_met=False, guy_to_right_bet_size=0,
                         expected_street=None, SPR_of_table_not_including_me={}, it_is_my_turn=False,
@@ -117,6 +134,7 @@ def click_fold_call_bet(action, my_SPR_before_any_betting, my_position, stack_tr
         pyautogui.write('9')
         time.sleep(2)
         pyautogui.write('9')
+        all_in_checker()
 
     elif action == 'BET':
         pyautogui.moveTo(610, 800)
@@ -126,28 +144,23 @@ def click_fold_call_bet(action, my_SPR_before_any_betting, my_position, stack_tr
         time.sleep(1.2)
         pyautogui.moveTo(610, 800)
         time.sleep(1.2)
-        pyautogui.write('9')
         if not any(stack_tracker_my_turn[opp] for opp in stack_tracker_my_turn if not fold_tracker[opp]):
             # IF someone bets and it is less than pot, and your action is BET, it won't click CALL button!
             # TODO: this didn't work because stack_tracker_my_turn not detected correctly;
             # TODO: see dr18 14:39; add more scenarios here until it works!
             pyautogui.moveTo(480, 800)
-            pyautogui.write('9')
             time.sleep(1.2)
-            pyautogui.write('9')
         elif biggest_bet < pot_size:
             # The same scenario as above dr16 10:06
             pyautogui.moveTo(480, 800)
-            pyautogui.write('9')
             time.sleep(1.2)
-            pyautogui.write('9')
         # dr16_turn_scenario1 0:15; if action is BET and guy_to_right_bet_size=True => CLICK on the ALL-IN button (which is where the CALL button is)
         # N.B. initially I thought it might call instead of raise, but it won't, because above it is moving like it is betting first!
         elif guy_to_right_bet_size:
             pyautogui.moveTo(480, 800)
-            pyautogui.write('9')
             time.sleep(1.2)
-            pyautogui.write('9')
+        pyautogui.write('9')
+        all_in_checker()
     else:
         print(f'# The action is {action}; BET, CALL or FOLD was not detected for some reason')
         breakpoint()

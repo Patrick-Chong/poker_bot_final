@@ -1,5 +1,7 @@
 import logging
 
+from test_suite.test_analyse_my_hand_on_flop_turn_river.test_fill_my_hand_on_river import guy_to_right_bet_size
+
 logging.basicConfig(filename='test2.txt',
                     filemode='a',
                     format='%(asctime)s, %(message)s',
@@ -166,7 +168,8 @@ class AnalyseFlopDecision:
                              has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor,
                              highest_SPR_of_other_players_in_pot, lowest_SPR_of_other_players_in_pot,
                              bet_tracker, my_position, SPR_of_table_not_including_me,
-                             highest_spr_of_bettors_and_callers, lowest_spr_of_bettors_and_callers):
+                             highest_spr_of_bettors_and_callers, lowest_spr_of_bettors_and_callers,
+                             ):
 
         # Treat nut house separately
         if AMHOF.flopped_nut_house_on_flop1 or AMHOF.flopped_nut_house_on_flop2:
@@ -685,6 +688,15 @@ class AnalyseFlopDecision:
                 return 'CALL', False
             # TODO: add if it's been 3-bet and more than heads up then call or if stacks are shallow?
 
+        # bot_run21 scenario1 I have house overhouse avail, the house is 'completed', i.e. non-paired card is Q or higher
+        # other board is quite dry, nothing completed.
+        # Short stack that I am IP to BET's, it is full ring. The pot is small
+        if (AMHOF.flopped_locked_house_bcp_above_queen_flop1 and AMHOF.nothing_completed_flop2) or \
+            (AMHOF.flopped_locked_house_bcp_above_queen_flop2 and AMHOF.nothing_completed_flop1):
+            if guy_to_right_bet_size and not has_it_been_three_bet:
+                if my_SPR_before_any_betting > 10* highest_spr_of_bettors_and_callers:
+                    return 'CALL', False
+
         # Check/Folding
         if guy_to_right_bet_size:
             return 'FOLD', False
@@ -822,7 +834,7 @@ class AnalyseFlopDecision:
                                                   AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                                   my_SPR, my_SPR_before_any_betting, has_it_been_three_bet,
                                                   highest_SPR_of_other_players_in_pot, no_players_in_pot, bet_tracker,
-                                                  am_i_in_position_to_bettor):
+                                                  am_i_in_position_to_bettor, lowest_spr_of_bettors_and_callers, highest_spr_of_bettors_and_callers):
 
         # I have top set nothing complete on both flops
         if AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flopped_top_set_no_made_flush_straight_flop2:
@@ -965,6 +977,25 @@ class AnalyseFlopDecision:
                                 if AMHOF.flopped_nut_flush_draw_flop2 or AMHOF.flopped_second_nut_flush_draw_flop2:
                                     # Can change it later, but I think call with just flush draw still (change to nut/second nut flush draw?)
                                     return 'CALL', False
+
+        # bot_run12_scenario1 top set with nut flush draw one flop
+        # other flop I have nut straight draw but flush draw on flop but I have ace high blocker - but no straight draw.
+        # I should for sure BET.
+        # DO NOT MOVE this lower, otherwise the code will run through the below scenario
+        # TODO: add some wrap to below, some wrap that is not the worst wrap. I fear 7 8, and I have 4 5 6
+        # TODO: a general idea; split out the worst wrap? , but then again if 7 9 and I have 5 6 8, it doesn't seem that bad.
+        # N.B. TO differentiate between above two, 7 8 will always have more wraps than 7 9
+        if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.nothing_completed_flop2 and AMHOF.flopped_nut_straight_draw_flop2) or \
+            (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.nothing_completed_flop1 and AMHOF.flopped_nut_straight_draw_flop1):
+            if not guy_to_right_bet_size:
+                return 'BET', False
+            else:
+                # I think I am calling no matter what the bet is? my equity is too strong
+                # N.B. if someone does BET if I am OOP to them, I like a raise, otherwise call IP, I make more money that way, esp if board pairs.
+                if not am_i_in_position_to_bettor:
+                    return 'BET', False
+                else:
+                    return 'CALL', False
         
         # top set + weak_draw
         # bot_run13_scenario5 - top_set_noth_complete_and_weaker_draw_ob_both_flops_one_toned
@@ -1092,7 +1123,15 @@ class AnalyseFlopDecision:
                 if not has_it_been_three_bet:
                     return 'CALL', False
 
-
+        # bot_run7 recent top set noth completed one toned straight on this flop.
+        # Other flop straight completed with flush draw, I am blocking the straight with two of the cards in my hand, but this doesn't matter as much
+        # SPR are high, someone bet, I am OOP with 3 other players to act. I should call at least once.
+        # Let's say SPR is at least 10 for myself and bettor to continue
+        if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flop1_one_toned and AMHOF.is_straight_completed_on_flop2) or \
+            (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.flop2_one_toned and AMHOF.is_straight_completed_on_flop1):
+            if guy_to_right_bet_size and not has_it_been_three_bet and my_SPR_before_any_betting >= 10 and lowest_spr_of_bettors_and_callers >= 10:
+                if no_players_to_act_ahead_of_me >= 3:
+                    return 'CALL', False
 
         # Check/Folding
         if guy_to_right_bet_size:
@@ -1686,7 +1725,8 @@ class AnalyseFlopDecision:
                                              has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor,
                                              highest_SPR_of_other_players_in_pot, lowest_SPR_of_other_players_in_pot,
                                              bet_tracker, my_position, SPR_of_table_not_including_me,
-                                             highest_spr_of_bettors_and_callers, lowest_spr_of_bettors_and_callers)
+                                             highest_spr_of_bettors_and_callers, lowest_spr_of_bettors_and_callers,
+                                             )
         # Treat flush completing separately
         if AMHOF.is_flush_completed_on_flop1 or AMHOF.is_flush_completed_on_flop2:
             return self.flush_completed_on_flop(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
@@ -1701,7 +1741,8 @@ class AnalyseFlopDecision:
                                                                   AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                                                   my_SPR, my_SPR_before_any_betting, has_it_been_three_bet,
                                                                   highest_SPR_of_other_players_in_pot, no_players_in_pot,
-                                                                  bet_tracker, am_i_in_position_to_bettor)
+                                                                  bet_tracker, am_i_in_position_to_bettor,
+                                                                  lowest_spr_of_bettors_and_callers, highest_spr_of_bettors_and_callers)
         
         # Treat nut flush draw with any set separately
         if AMHOF.flopped_any_set_nut_flush_draw_flop1 or AMHOF.flopped_any_set_nut_flush_draw_flop2:
@@ -2180,6 +2221,17 @@ class AnalyseFlopDecision:
                 # and this is NOT the right play, better to take free card if checked to you, even if IP
                 if guy_to_right_bet_size and not has_it_been_three_bet:
                     return 'CALL', False
+
+        # bot_run21_recent scenario2 nut flush draw with nut wrap one flop
+        # other flop I have wrap with higher than 10 flush draw
+        # Full-ring I am first to act; I want to build a pot, and I have enough equity to put it in if necessary so defo want to BET.
+        if (AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_nut_wrap_on_any_flop1 and AMHOF.flopped_second_nut_wrap_flop2 and AMHOF.flopped_nut_flush_draw_above_ten_flop2) or \
+                (AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.flopped_nut_wrap_on_any_flop2 and AMHOF.flopped_second_nut_wrap_flop1 and AMHOF.flopped_nut_flush_draw_above_ten_flop1):
+            if not guy_to_right_bet_size:
+                return 'BET', False
+            else:
+                # My equity is too good to fold against any BET.
+                return 'CALL', False
 
         # dr16_scenario1 nut flush draw on one flop, one-toned flush.
         # Other flop open-ended nut straight draw with top pair
