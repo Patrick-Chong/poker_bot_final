@@ -1348,7 +1348,7 @@ class AnalyseTurnDecision:
         # bot_run120_scenario2 checked on flop and checked to me on turn OOP multi-way
         # I have nut straight closed and some flush draw on other turn
         # Nut straight closed is enough to BET
-        if extra_information.get('checked_on_flop') or extra_information('i_bet_on_flop'):
+        if extra_information.get('checked_on_flop') or extra_information.get('i_bet_on_flop'):
             if (AMHOT.turned_nut_straight_turn1 and AMHOT.open_or_closed_straight_turn1=='C' and not AMHOT.did_flush_completed_on_turn2 and not AMHOT.did_board_pair_on_turn2) or \
                     (AMHOT.turned_nut_straight_turn2 and AMHOT.open_or_closed_straight_turn2 == 'C' and not AMHOT.did_flush_completed_on_turn1 and not AMHOT.did_board_pair_on_turn1):
                 if not guy_to_right_bet_size:

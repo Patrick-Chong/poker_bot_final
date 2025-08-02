@@ -838,6 +838,11 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_any_wrap_on_rainbow_flop1 = self.flopped_nut_wrap_on_flop_generator[4]
         self.flopped_any_wrap_on_rainbow_flop2 = self.flopped_nut_wrap_on_flop_generator[5]
 
+        # Flopped second nut wrap on any flop
+        self.flopped_second_nut_wrap_on_any_flop_generator = self.flopped_second_nut_wrap_on_any_flop()
+        self.flopped_second_nut_wrap_flop1 = self.flopped_second_nut_wrap_on_any_flop_generator[0]
+        self.flopped_second_nut_wrap_flop2 = self.flopped_second_nut_wrap_on_any_flop_generator[1]
+
         # Two pair helper
         self.flopped_any_two_pair_generator = self.flopped_any_two_pair()
         self.flopped_any_two_pair_flop1 = self.flopped_any_two_pair_generator[0]
@@ -1242,6 +1247,11 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_locked_nut_house_with_overhouse_avail_flop = self.flopped_locked_nut_house_with_overhouse_avail()
         self.flopped_locked_nut_house_with_overhouse_avail_flop1 = self.flopped_locked_nut_house_with_overhouse_avail_flop[0]
         self.flopped_locked_nut_house_with_overhouse_avail_flop2 = self.flopped_locked_nut_house_with_overhouse_avail_flop[1]
+
+        # Similar to above, but only where non-paired card is 11 or higher, and bcp
+        self.flopped_locked_house_bcp_above_queen_gen = self.flopped_locked_house_bcp_above_queen()
+        self.flopped_locked_house_bcp_above_queen_flop1 = self.flopped_locked_house_bcp_above_queen_gen[0]
+        self.flopped_locked_house_bcp_above_queen_flop2 = self.flopped_locked_house_bcp_above_queen_gen[1]
 
         # trips top card paired non-shared
         self.trips_tcp_not_shared_flop_generator = self.trips_tcp_not_shared_flop()
@@ -1748,6 +1758,11 @@ class FillHandOnFlop(FlopHelper):
         flopped_locked_nut_house_with_overhouse_flop2 = True if self.flopped_house_with_overhouse_avail_flop2 and self.flop2_nums[0] >= 12 else False
         return flopped_locked_nut_house_with_overhouse_flop1, flopped_locked_nut_house_with_overhouse_flop2
 
+    def flopped_locked_house_bcp_above_queen(self):
+        flopped_locked_house_bcp_above_queen_flop1 = True if self.high_or_low_paired_board_flop1=='low' and self.flop1_nums[0] >= 11 and self.flopped_house_with_overhouse_avail_flop1 else False
+        flopped_locked_house_bcp_above_queen_flop2 = True if self.high_or_low_paired_board_flop2=='low' and self.flop2_nums[0] >= 11 and self.flopped_house_with_overhouse_avail_flop2 else False
+        return flopped_locked_house_bcp_above_queen_flop1, flopped_locked_house_bcp_above_queen_flop2
+
     def nut_flush_draw_any_set(self):
         nut_flush_draw_top_set_flop1 = True if self.nut_flush_draw_flop1 and self.flopped_what_set_flop1 == 'top' else False
         nut_flush_draw_top_set_flop2 = True if self.nut_flush_draw_flop2 and self.flopped_what_set_flop2 == 'top' else False
@@ -1914,6 +1929,17 @@ class FillHandOnFlop(FlopHelper):
         return flopped_nut_wrap_on_rainbow_flop1, flopped_nut_wrap_on_rainbow_flop2, \
                flopped_nut_wrap_on_any_flop1, flopped_nut_wrap_on_any_flop2, \
                flopped_any_wrap_on_rainbow_flop1, flopped_any_wrap_on_rainbow_flop2
+
+    def flopped_second_nut_wrap_on_any_flop(self):
+        flopped_second_nut_wrap_on_any_flop1 = False
+        flopped_second_nut_wrap_on_any_flop2 = False
+        if len(self.three_card_wrap_combis_on_flop1) >= 2:
+            if all(card in self.num_list for card in self.three_card_wrap_combis_on_flop1[1]):
+                flopped_second_nut_wrap_on_any_flop1 = True
+        if len(self.three_card_wrap_combis_on_flop2) >= 2:
+            if all(card in self.num_list for card in self.three_card_wrap_combis_on_flop2[1]):
+                flopped_second_nut_wrap_on_any_flop2 = True
+        return flopped_second_nut_wrap_on_any_flop1, flopped_second_nut_wrap_on_any_flop2
 
     def quads_checker(self):
         flopped_quads_flop1 = False

@@ -42,6 +42,23 @@ def bot_detection(top_left_image_path, top_right_image_path):
         breakpoint()
 
 
+def all_in_checker():
+    """
+    This is to capture instances where we are in the pot and it has gone all in, and the cards are being run out.
+
+    The purpose is to avoid it complaining and saying out loud 'error has been hit, folding hand and moving onto next street'
+    because there has been no error, and we should just wait for next hand.
+
+    N.B. This can only happen if the action is a BET or a CALL.
+
+    All possible scenarios:
+    1) You go all-in yourself,
+    2) Everyone has gone all in (N.B. there may be players behind you not all in yet)
+
+    N.B. this may not capture ALL the scenarios, but will minimise it. And should capture most of it in theory.
+    """
+
+
 def click_fold_call_bet(action, my_SPR_before_any_betting, my_position, stack_tracker_my_turn,
                         check_raise_conditions_met=False, guy_to_right_bet_size=0,
                         expected_street=None, SPR_of_table_not_including_me={}, it_is_my_turn=False,
@@ -117,6 +134,7 @@ def click_fold_call_bet(action, my_SPR_before_any_betting, my_position, stack_tr
         pyautogui.write('9')
         time.sleep(2)
         pyautogui.write('9')
+        all_in_checker()
 
     elif action == 'BET':
         pyautogui.moveTo(610, 800)
@@ -148,6 +166,7 @@ def click_fold_call_bet(action, my_SPR_before_any_betting, my_position, stack_tr
             pyautogui.write('9')
             time.sleep(1.2)
             pyautogui.write('9')
+        all_in_checker()
     else:
         print(f'# The action is {action}; BET, CALL or FOLD was not detected for some reason')
         breakpoint()
