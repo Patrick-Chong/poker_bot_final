@@ -808,7 +808,8 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                 if not guy_to_right_bet_size:
                     if no_players_to_act_ahead_of_me == 0:
                         return 'BET', False
-                # TODO: come back to the below; can fold I think
+                # I had a note to remove the below, but should not
+                # See bot_run21_recent scenario1
                 else:
                     if not has_it_been_three_bet and no_players_in_pot == 2:
                         return 'CALL', False
@@ -829,6 +830,9 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                             # Instead I think I should change it such that if there have been no callers
                             # inbetween myself and bettor, then I can call. Otherwise FOLD.
                             # TODO: reconsider, but if last to act, then yes CALL is fine if not 3-bet
+
+                            # YES TO THE ABOVE NOTE, it was writen before, and validated by
+                            # bot_run21_recent_scenario2, I want to play it exactly as described
                             return 'CALL', False
                 # given low SPR, I would call as long as my straight is still there on the turn where I turned a non-nutted straight,
                 if my_SPR_before_any_betting <= 2.5 and (highest_spr_of_bettors_and_callers <= 2.5 or lowest_SPR_of_other_players_in_pot <= 2.5):

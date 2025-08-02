@@ -1525,6 +1525,24 @@ class AnalyseTurnDecision:
                 if not guy_to_right_bet_size and no_players_to_act_ahead_of_me == 0:
                     return 'BET', False
 
+        # BLUFF-CATCHER in some ways, but also equity
+        # bot_run21 scenario2 I have second nut straight from flop (and top set), flop was checked around, it is full-ring and I am last to act.
+        # On other flop/turn I have open-ended straight draw to nut AKQJ10 straight, but also wrap (Q K on turn and I have 11 10 9)
+        # In this situation, as long as other turn is not completed I would call a BET from anyone, especially with top set.
+        if extra_information.get('checked_on_flop'):
+            if (AMHOT.turned_second_nut_straight_turn1 and AMHOF.flopped_second_nut_straight_flop1 and AMHOT.turned_nut_straight_draw_turn2) or \
+                (AMHOT.turned_second_nut_straight_turn2 and AMHOF.flopped_second_nut_straight_flop2 and AMHOT.turned_nut_straight_draw_turn1):
+                if (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot >= 3) or (no_players_in_pot == 2 and no_players_to_act_ahead_of_me== 0):
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+                    else:
+                        if not has_it_been_three_bet and am_i_in_position_to_bettor:
+                            return 'CALL', False
+                # I am OOP, be a bit more careful
+                else:
+                    if guy_to_right_bet_size and not has_it_been_three_bet and am_i_in_position_to_bettor:
+                        return 'CALL', False
+
         if guy_to_right_bet_size:
             return 'FOLD', False
         return 'CALL', False
