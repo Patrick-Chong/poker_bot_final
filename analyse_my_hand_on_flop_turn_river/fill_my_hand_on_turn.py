@@ -396,6 +396,12 @@ class FillMyHandOnTurn:
         self.turned_nut_house_with_overhouse_avail_turn1 = self.turned_any_houses_on_turn_gen[3]
         self.turned_nut_house_with_overhouse_avail_turn2 = self.turned_any_houses_on_turn_gen[11]
 
+        # Don't move this, it referrences directly above
+        # bot_run21_recent, equivalent of flopped_locked_house_bcp_above_queen_gen
+        self.turned_locked_house_bcp_above_queen_gen = self.turned_locked_house_bcp_above_queen()
+        self.turned_locked_house_bcp_above_queen_turn1 = self.turned_locked_house_bcp_above_queen_gen[0]
+        self.turned_locked_house_bcp_above_queen_turn2 = self.turned_locked_house_bcp_above_queen_gen[1]
+
         self.turned_underhouse_turn1 = self.turned_any_houses_on_turn_gen[7]
         self.turned_underhouse_turn2 = self.turned_any_houses_on_turn_gen[15]
 
@@ -1818,6 +1824,11 @@ class FillMyHandOnTurn:
             if self.turn2_nums[2] in self.num_list and self.turn2_nums[3] in self.num_list:
                 turned_second_nut_house_with_one_overhouse_avail_turn2 = True
         return turned_second_nut_house_with_one_overhouse_avail_turn1, turned_second_nut_house_with_one_overhouse_avail_turn2
+
+    def turned_locked_house_bcp_above_queen(self):
+        turned_locked_house_bcp_above_queen_turn1 = True if self.turn1_nums[0] >= 11 and self.turned_nut_house_with_overhouse_avail_turn1 else False
+        turned_locked_house_bcp_above_queen_turn2 = True if self.turn1_nums[0] >= 11 and self.turned_nut_house_with_overhouse_avail_turn2 else False
+        return turned_locked_house_bcp_above_queen_turn1, turned_locked_house_bcp_above_queen_turn2
 
     def turned_trips_non_shared(self):
         """This is if I have trips non-shared, i.e. the other trip card is on the other turn board"""

@@ -691,6 +691,33 @@ class AnalyseTurnDecision:
                 if not guy_to_right_bet_size:
                     return 'BET', False
 
+        # bot_run21_1_recent scenario3, short stack (SPR <1.5) betting and I have nut house with overhouse available, but it is 'complete',
+        # i.e. turned_locked_house_bcp_above_queen_turn1
+        # I should CALL to short stack, but if anyone 3-bets, then FOLD.
+        if AMHOT.turned_locked_house_bcp_above_queen_turn1 or AMHOT.turned_locked_house_bcp_above_queen_turn2:
+            if guy_to_right_bet_size:
+                if highest_spr_of_bettors_and_callers <= 1.5 and not has_it_been_three_bet:
+                    return 'CALL', False
+
+        # bot_run21_1_recent scenario4
+        # I was aggressor on flop, OOP, checked to me, trips one board, and nut flush draw nut wrap on other turn.
+        # SPR btw myself and opp is <= 2.5 -> BET
+        if extra_information.get('i_bet_on_flop'):
+            if (AMHOT.turned_trips_turn1 and AMHOT.turned_nut_flush_draw_turn2 and AMHOT.turned_nut_wrap_draw_turn2) or \
+                    (AMHOT.turned_trips_turn2 and AMHOT.turned_nut_flush_draw_turn1 and AMHOT.turned_nut_wrap_draw_turn1):
+                if my_SPR_before_any_betting <= 2.5 or higest_SPR_of_other_players_in_pot <= 2.5:
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+                    else:
+                        # With these SPR's I am going no where.
+                        return 'CALL', False
+                else:
+                    # SPR is high here so be careful?
+                    # TODO: would I call a three-bet, I think I might, especially if a straight was completed on board where I have nut wrap nut flush draw
+                    # TODO: LIKE IN THIS SCENARIO; A 3 5 Q and I have K J 10 9
+                    if not has_it_been_three_bet:
+                        return 'CALL', False
+
         # dr3_scenario10 bluff catcher, I turned nut straight closed with baby flush redraw, and other turn board paired low and flush completed and I have baby flush
         # SPR of myself and opp who bet are high, like 13+, it was bet but not three bet
         # if (AMHOT.board_paired_turn1_card_on_turn2 and AMHOT.flush_completed_paired_turn1 and AMHOT.turned_nut_straight_turn2 and AMHOT.open_or_closed_straight_turn2=='C')
@@ -1526,7 +1553,7 @@ class AnalyseTurnDecision:
                     return 'BET', False
 
         # BLUFF-CATCHER in some ways, but also equity
-        # bot_run21 scenario2 I have second nut straight from flop (and top set), flop was checked around, it is full-ring and I am last to act.
+        # bot_run21_1 scenario2 I have second nut straight from flop (and top set), flop was checked around, it is full-ring and I am last to act.
         # On other flop/turn I have open-ended straight draw to nut AKQJ10 straight, but also wrap (Q K on turn and I have 11 10 9)
         # In this situation, as long as other turn is not completed I would call a BET from anyone, especially with top set.
         if extra_information.get('checked_on_flop'):
@@ -1724,9 +1751,23 @@ class AnalyseTurnDecision:
                 if not has_it_been_three_bet:
                     return True, 'CALL', False
             else:
-                # TODO: consider adding BET only if in position? if things brick which good chance they will, then what on river?
+                # If I am OOP, if no one bet on the flop, then I think it's okay to BET on the turn.
+                # If there was a bettor on the flop, I prefer calling a BET.
                 if AMHOT.turned_some_wrap_draw_turn1 or AMHOT.turned_some_wrap_draw_turn2 or AMHOT.turned_any_straight_draw_turn1 or AMHOT.turned_any_straight_draw_turn2:
-                    return True, 'BET', False
+                    if (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot >= 3) or (
+                            no_players_in_pot == 2 and no_players_to_act_ahead_of_me == 0):
+                        return True, 'BET', False
+                    if extra_information.get('checked_on_flop'):
+                        return True, 'BET', False
+
+        # VERY SIMILAR TO ABOVE SCENARIO
+        # bot_run21_2_scenario1 nut flush draw both turns, and nut wrap one turn, other
+        # turn I have top two pair above ten.
+        # GET THE MONEY IN.
+        if AMHOT.turned_nut_flush_draw_turn1 and AMHOT.turned_nut_flush_draw_turn2:
+            if (AMHOT.turned_nut_wrap_draw_turn1 and AMHOT.turned_top_two_pair_above_ten_turn2) or (
+                    AMHOT.turned_nut_wrap_draw_turn2 and AMHOT.turned_top_two_pair_above_ten_turn1):
+                return True, 'BET', False
 
         # bot_run42_scenario1 I had nut straight on flop, because second nut straight on turn, opp checked to
         # me and their SPR was 1.2; other board not completed -> BET and get it in.

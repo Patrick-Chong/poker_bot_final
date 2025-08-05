@@ -29,7 +29,7 @@ class TestFlopScenarios:
 class TestScenarios(TestFlopScenarios):
 
     # 8:18
-    # bot_run21 - scenario1_straight_detected_when_board_paired
+    # bot_run21_1 - scenario1_straight_detected_when_board_paired
     def test_bot_run_scenario1(self):
         """
         Some issue with two_card_combis_completing_straight, but fixed now.
@@ -67,7 +67,7 @@ class TestScenarios(TestFlopScenarios):
         assert not check_raise_hand_condition
 
     # 9:59
-    # bot_run21 - scenario2
+    # bot_run21_1 - scenario2
     def test_bot_run_scenario2(self):
         """
         The flopped_top_two_pair_above_ten_flop2 was being misdetected; I forgot to check
@@ -106,7 +106,7 @@ class TestScenarios(TestFlopScenarios):
         assert not check_raise_hand_condition
 
     # 13:54
-    # bot_run21 - scenario3
+    # bot_run21_1 - scenario3
     def test_bot_run_scenario3(self):
         """
 

@@ -688,7 +688,7 @@ class AnalyseFlopDecision:
                 return 'CALL', False
             # TODO: add if it's been 3-bet and more than heads up then call or if stacks are shallow?
 
-        # bot_run21 scenario1 I have house overhouse avail, the house is 'completed', i.e. non-paired card is Q or higher
+        # bot_run21_1_recent scenario1 I have house overhouse avail, the house is 'completed', i.e. non-paired card is Q or higher
         # other board is quite dry, nothing completed.
         # Short stack that I am IP to BET's, it is full ring. The pot is small
         if (AMHOF.flopped_locked_house_bcp_above_queen_flop1 and AMHOF.nothing_completed_flop2) or \
@@ -2222,7 +2222,7 @@ class AnalyseFlopDecision:
                 if guy_to_right_bet_size and not has_it_been_three_bet:
                     return 'CALL', False
 
-        # bot_run21_recent scenario2 nut flush draw with nut wrap one flop
+        # bot_run21_1_recent scenario2 nut flush draw with nut wrap one flop
         # other flop I have wrap with higher than 10 flush draw
         # Full-ring I am first to act; I want to build a pot, and I have enough equity to put it in if necessary so defo want to BET.
         if (AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_nut_wrap_on_any_flop1 and AMHOF.flopped_second_nut_wrap_flop2 and AMHOF.flopped_nut_flush_draw_above_ten_flop2) or \

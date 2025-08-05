@@ -28,64 +28,71 @@ class TestTurnScenarios:
 
 class TestScenarios(TestTurnScenarios):
 
-    # bot_run21 13:29
-    def test_detection_rec_scenario21(self):
-        """
-        Not really a scenario more to keep track of it going all in on the turn, then the bot erroring out.
 
-        It errors out in my_stack on line 61, because it moves onto the next street! and then in the function
-        detect_if_cards_in_hand() it errors out. When trying to check who is left in the hand for fold_tracker.
+    # bot_run21_2_recent 8:18
+    def test_detection_rec_scenario1(self):
         """
-        my_position = 5
-        num_list = [10, 10, 7, 5, 4, 3]
-        suit_list = ['H', 'C', 'S', 'D', 'C', 'S']
+        I called a BET from short stack on the flop.
+        Three of us in the pot; short stack in mid position.
+
+        On the turn I have nut wrap nut flush draw one flop, other flop I have top two pair above ten K Q; and nut flush draw too.
+
+        SPR between myself and other non-short stack is 3.5ish.
+
+        I lead out and the guy jams.
+
+        The contemplation here is if I should lead out.
+        Initially I thought no, but after thinking about it, YES!
+
+        I am never in horrible shape.
+        And turns out I am right, I am drawing his ass out, he too has a draw, but I have a MUCH bigger one with the flush draw and wrap draw.
+
+        I like the lead. ESPECIALLY SINCE THE GUY DIDN'T RAISE ON THE FLOP. ODDS OF HIM HAVING SET ARE LOWER.
+
+        I interrupted it, see if it calls a three-bet, which is what happened in game.
+
+
+        TODO: NOTE! what makes this scenario a bit different is that a short stack BET on the flop.
+        I think it is worth checking this before betting.
+        OR NAH JUST CODE OUT THE CURRENT SCENARIO AND BET, you are never in bad shape.
+
+        You are DOMINATING someone who has a set on the board where you have nut wrap and nut flush draw.
+        Coupled with the fact that having top two on the other board means you are blocking sets.
+        SO if they have it, then it is just a cooler.
+
+        CODING:
+        - Nut flush draw nut wrap one board.
+        - Other board nut flush draw, and top two above ten.
+
+        Otherwise, CALL ANY BET? - I think so, I have too much equity, and again I won't be playing super deep stacked.
+        """
+        my_position = 2
+        num_list = [13, 12, 10, 8, 3, 3]
+        suit_list = ['S', 'S', 'C', 'C', 'S', 'H']
         big_blind = 0.2
 
-        turn1, turn2 = [[12, 'C'], [10, 'D'], [9, 'D'], [9, 'H']], [[10, 'S'], [8, 'C'], [8, 'H'], [6, 'D']]
-
-
-    # bot_run21 5:48
-    def test_detection_rec_scenario2(self):
-        """
-        It was checked on the flop, I have second nut closed straight with top set.
-        Other flop/turn I have open ended straight draw/shit wrap, but drawing to the nuts with the straight draw.
-        It is the AKQJ10 straight, which means I am drawing to the nut straight; usually this wouldn't be the case.
-
-        I am last to act, ful-ring.
-
-        On the turn someone with short stack BET and there is one caller with big stack.
-
-        my_SPR is like 20.
-
-        It is currently folding.
-        """
-        my_position = 6
-        num_list = [11, 11, 10, 9, 7, 7]
-        suit_list = ['S', 'C', 'S', 'H', 'H', 'D']
-        big_blind = 0.2
-
-        turn1, turn2 = [[11, 'H'], [9, 'D'], [8, 'D'], [3, 'S']], [[13, 'H'], [12, 'C'], [5, 'D'], [2, 'S']]
-        biggest_bet = 3.5
-        pot_size = 3.5
-        is_pot_size_same_as_total_pot_size = False
-        guy_to_right_bet_size = True
+        turn1, turn2 = [[13, 'D'], [12, 'H'], [7, 'S'], [2, 'S']], [[14, 'S'], [11, 'H'], [6, 'D'], [4, 'S']]
+        biggest_bet = 0.168
+        pot_size = 16.8
+        guy_to_right_bet_size = False
         has_it_been_three_bet = False
-        fold_tracker = {1: False, 2: True, 3: True, 4: False, 5: True, 6: False}
-        no_players_to_act_ahead_of_me = 4
+        fold_tracker = {3: False, 4: True, 5: False, 6: True, 1: True, 2: False}
+        no_players_to_act_ahead_of_me = 2
         no_players_in_pot = 3
-        my_SPR = 18.83
-        my_SPR_before_any_betting = 18.83
-        stack_tracker_start_of_street = {6: 65.9, 1: 8.9, 2: 0, 3: 48.6, 4: 70.4, 5: 16.1}
-        stack_tracker_my_turn_on_turn = {6: 65.9, 1: 5.4, 2: 0, 3: 0, 4: 66.9, 5: 0}
-        SPR_of_table_not_including_me = {1: 2.54, 2: 0.0, 3: 13.89, 4: 20.11, 5: 4.6}
-        am_i_in_position_to_bettor = True
-        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
-                             'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False,
-                             'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 5}
-        # action_on_turn = FOLD
+        my_SPR = 469.05
+        my_SPR_before_any_betting = 4.69
+        stack_tracker_start_of_street = {2: 78.8, 3: 15.4, 4: 0, 5: 54.2, 6: 0, 1: 0}
+        stack_tracker_my_turn_on_turn = {2: 78.8, 3: 15.4, 4: 0, 5: 54.2, 6: 0, 1: 0}
+        SPR_of_table_not_including_me = {3: 0.92, 4: 0.0, 5: 3.23, 6: 0.0, 1: 0.0}
+        am_i_in_position_to_bettor = False
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': True,
+                             'checked_on_flop': False, 'pos_of_bettor_on_flop': 1, 'i_bet_on_turn': True,
+                             'opp_bet_on_turn': False, 'checked_on_turn': False, 'pos_of_bettor_on_turn': None,
+                             'my_on_river_action': 'FOLD'}
+        # action_on_turn = BET
 
-        bet_tracker = {5: False, 2: False, 4: False, 1: True, 3: False}
-        AMHOF = FillHandOnFlop(num_list, suit_list, [[11, 'H'], [9, 'D'], [8, 'D']], [[13, 'H'], [12, 'C'], [5, 'D']], my_position, extra_information)
+        bet_tracker = {5: False, 2: False, 4: False, 1: False, 3: False}
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[13, 'D'], [12, 'H'], [2, 'S']], [[14, 'S'], [11, 'H'], [4, 'S']], my_position, extra_information)
 
 
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2, extra_information, AMHOF)

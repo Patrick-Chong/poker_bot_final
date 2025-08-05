@@ -809,7 +809,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     if no_players_to_act_ahead_of_me == 0:
                         return 'BET', False
                 # I had a note to remove the below, but should not
-                # See bot_run21_recent scenario1
+                # See bot_run21_1_recent scenario1
                 else:
                     if not has_it_been_three_bet and no_players_in_pot == 2:
                         return 'CALL', False
@@ -832,7 +832,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                             # TODO: reconsider, but if last to act, then yes CALL is fine if not 3-bet
 
                             # YES TO THE ABOVE NOTE, it was writen before, and validated by
-                            # bot_run21_recent_scenario2, I want to play it exactly as described
+                            # bot_run21_1_recent_scenario2, I want to play it exactly as described
                             return 'CALL', False
                 # given low SPR, I would call as long as my straight is still there on the turn where I turned a non-nutted straight,
                 if my_SPR_before_any_betting <= 2.5 and (highest_spr_of_bettors_and_callers <= 2.5 or lowest_SPR_of_other_players_in_pot <= 2.5):
@@ -919,6 +919,13 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     if (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot >= 3) or (
                             no_players_in_pot == 2 and no_players_to_act_ahead_of_me == 0):
                         return 'BET', False
+                    # I am OOP
+                    else:
+                        # bot_run21_1_recent_scenario3 I hit nut straight on the turn I was aggressor, nothing completed on other turn
+                        # On river I am heads up OOP, still have nut straight and other board straight completed.
+                        # I should BET for sure, and fold to a real 3-bet
+                        if no_players_in_pot == 2:
+                            return 'BET', False
                 else:
                     if not has_it_been_three_bet:
                         return 'CALL', False
