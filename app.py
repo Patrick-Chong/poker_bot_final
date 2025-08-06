@@ -404,7 +404,8 @@ def check_real_raise(biggest_bet, pot_size, has_it_been_three_bet):
     return True
 
 
-def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn):
+def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn, my_position,
+                            fold_tracker, second_attempt=False):
     """
     See dr17_scenario2 on turn.
 
@@ -482,6 +483,47 @@ def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn
             os.system(f"echo 'For position {pos}, their start stack is detected as higher than their my turn stack, this should never happen, please look'")
             breakpoint()
 
+    # bot_run21_2_flop_scenario1;
+    # stack_tracker_start_of_street = {3: 91.1, 4: 272.4, 5: 9.7, 6: 37.7, 1: 38.4, 2: 16.8}
+    # stack_tracker_my_turn_on_flop = {3: 91.1, 4: 23.2, 5: 0, 6: 19.7, 1: 0, 2: 0}
+    # is this possible? NO. It is pot limit omaha, how can guy in pos 4 bet over 200?
+    # Solution for now is to retry getting my_turn stack sizes; and re-run this validation one time.
+
+    # TODO: not sure this is the right solution (redetecting stacks my_turn), because is could be start of street that is incorrect?
+    # YES and it is exactly what it is in this scenario.
+    # Right, so I add logic that if the stack in question has an extra digit or two compared to it's stack in my_turn stack,
+    # AND if it has extra digits compare to most other stacks, then you can divide it by however many digits it has extra.
+    for pos in stack_tracker_start_of_street:
+        total_stack_diff_excl_pos = sum(stack_tracker_start_of_street[opos] - stack_tracker_my_turn[opos] for opos in stack_tracker_start_of_street if opos != pos)
+        if stack_tracker_start_of_street[pos] - stack_tracker_my_turn[pos] > 3 * total_stack_diff_excl_pos:
+            print('biggest stack_diff is larger than all stack diffs X3, which cannot happen, re-detecting stack_tracker_my_turn')
+            logger.info('biggest stack_diff is larger than all stack diffs X3, which cannot happen, re-detecting stack_tracker_my_turn')
+
+            stack_tracker_my_turn, _, _, _, _ = get_stack_sizes_and_pot_size_and_fold_tracker(my_position)
+            if not second_attempt:
+                validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn, my_position, fold_tracker, second_attempt=True)
+            else:
+                print(f're-adjusting start of street stack for position {pos}')
+                logger.info(f're-adjusting start of street stack for position {pos}')
+                my_turn_stack_pos = str(stack_tracker_my_turn[pos]).split()[0]
+                start_of_street_stack_pos = str(stack_tracker_start_of_street[pos]).split()[0]
+
+                start_of_street_stacks_in_string = {str(v).split()[0] for v in stack_tracker_start_of_street.values()}
+
+                digit_diff_of_pos = len(start_of_street_stack_pos) - len(my_turn_stack_pos)
+
+                digit_count_stacks_greater_than_equal_to_digit_diff_of_pos = 0
+                for stack in start_of_street_stacks_in_string:
+                    if stack == '0':
+                        continue
+                    if len(start_of_street_stack_pos) - len(stack) >= digit_diff_of_pos:
+                        digit_count_stacks_greater_than_equal_to_digit_diff_of_pos += 1
+
+                # we'll allow one stack at most to be same or larger than the pos stack, if more found then divide pos's stack by the diff in digits
+                if digit_count_stacks_greater_than_equal_to_digit_diff_of_pos <= 1:
+                    divisor = 10 * digit_diff_of_pos
+                    stack_tracker_start_of_street[pos] = stack_tracker_start_of_street[pos] / divisor
+
     return stack_tracker_start_of_street, stack_tracker_my_turn
 
 def pot_size_total_pot_size_not_same_but_biggest_bet_is_zero(stack_tracker_start_of_street, stack_tracker_my_turn,
@@ -509,7 +551,8 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
                                     street_we_are_on, stack_tracker_start_of_street):
     stack_tracker_my_turn_on_flop, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size,\
         total_pot_incl_bets = get_stack_sizes_and_pot_size_and_fold_tracker(my_position)
-    stack_tracker_start_of_street, stack_tracker_my_turn_on_flop = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_flop)
+    stack_tracker_start_of_street, stack_tracker_my_turn_on_flop = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_flop,
+                                                                                           my_position, fold_tracker)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     biggest_bet = max(stack_tracker_start_of_street[opp] - stack_tracker_my_turn_on_flop[opp] for opp in fold_tracker if not fold_tracker[opp])
 
@@ -616,7 +659,8 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
     pos_of_bettor_on_flop = extra_information.get('pos_of_bettor_on_flop')
     stack_tracker_my_turn_on_turn, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size,\
         total_pot_incl_bets= get_stack_sizes_and_pot_size_and_fold_tracker(my_position)
-    stack_tracker_start_of_street, stack_tracker_my_turn_on_turn = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_turn)
+    stack_tracker_start_of_street, stack_tracker_my_turn_on_turn = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_turn,
+                                                                                           my_position, fold_tracker)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     biggest_bet = max(stack_tracker_start_of_street[opp] - stack_tracker_my_turn_on_turn[opp] for opp in fold_tracker if not fold_tracker[opp])
 
@@ -744,7 +788,8 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
     pos_of_bettor_on_turn = extra_information.get('pos_of_bettor_on_turn')
     stack_tracker_my_turn_on_river, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size,\
         total_pot_incl_bets = get_stack_sizes_and_pot_size_and_fold_tracker(my_position)
-    stack_tracker_start_of_street, stack_tracker_my_turn_on_river = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_river)
+    stack_tracker_start_of_street, stack_tracker_my_turn_on_river = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_river,
+                                                                                            my_position, fold_tracker)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     biggest_bet = max(stack_tracker_start_of_street[opp] - stack_tracker_my_turn_on_river[opp] for opp in fold_tracker if not fold_tracker[opp])
 
