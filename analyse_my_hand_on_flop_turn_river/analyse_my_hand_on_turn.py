@@ -1175,7 +1175,7 @@ class AnalyseTurnDecision:
                 # Nicer to call if opp bet on flop; I can rep more if board pairs on nut straight or flush completes!
                 # TODO: TO NOTE!!! if SPR >= 3 and you DO NOT have nut nut, and you are IP facing a BET ALWAYS just call
                 if extra_information.get('opp_bet_on_flop'):
-                    if my_position > pos_of_bettor_on_flop:
+                    if my_position > extra_information.get('pos_of_bettor_on_flop'):
                         if guy_to_right_bet_size:
                             # I make more money calling
                             return 'CALL', False
@@ -1199,7 +1199,7 @@ class AnalyseTurnDecision:
             if hand_ratings_turn1_summary.get('strong_backup_hand'):
                 # TODO: TO NOTE!!! if SPR >= 3 and you DO NOT have nut nut, and you are IP facing a BET ALWAYS just call
                 if extra_information.get('opp_bet_on_flop'):
-                    if my_position > pos_of_bettor_on_flop:
+                    if my_position > extra_information.get('pos_of_bettor_on_flop'):
                         if guy_to_right_bet_size:
                             # I make more money calling
                             return 'CALL', False
@@ -1266,7 +1266,7 @@ class AnalyseTurnDecision:
         # bot_run47_scenario1, especially if nut straight was not there on flop OR flop was checked
         if (straight_completed_on_turn_not_flop1 and AMHOT.turned_nut_wrap_draw_turn2 and AMHOT.turn2_rainbow) or \
             (straight_completed_on_turn_not_flop2 and AMHOT.turned_nut_wrap_draw_turn1 and AMHOT.turn1_rainbow):
-            if guy_to_right_bet_size and my_position > pos_of_bettor_on_flop and my_SPR_before_any_betting >= 3 and higest_SPR_of_other_players_in_pot >= 3:
+            if guy_to_right_bet_size and my_position > extra_information.get('pos_of_bettor_on_flop') and my_SPR_before_any_betting >= 3 and higest_SPR_of_other_players_in_pot >= 3:
                 return 'CALL', True
             return 'BET', True
 
@@ -1282,7 +1282,7 @@ class AnalyseTurnDecision:
         # Since I am getting in make sure flush is above 10.
         if (AMHOT.turned_nut_straight_turn1 and AMHOT.turned_flush_draw_above_ten_turn1 and AMHOF.is_flop2_rainbow and AMHOT.turned_nut_wrap_draw_turn2) or \
                 (AMHOT.turned_nut_straight_turn2 and AMHOT.turned_flush_draw_above_ten_turn2 and AMHOF.is_flop1_rainbow and AMHOT.turned_nut_wrap_draw_turn1):
-            if guy_to_right_bet_size and my_position > pos_of_bettor_on_flop and my_SPR_before_any_betting >= 3 and higest_SPR_of_other_players_in_pot >= 3:
+            if guy_to_right_bet_size and my_position > extra_information.get('pos_of_bettor_on_flop') and my_SPR_before_any_betting >= 3 and higest_SPR_of_other_players_in_pot >= 3:
                 return 'CALL', False
             return 'BET', True
 
@@ -1819,7 +1819,7 @@ class AnalyseTurnDecision:
                 AMHOT.turned_nut_straight_turn2 and AMHOF.flopped_nut_straight_flop2) or \
                 (AMHOT.turned_nut_house_turn1 and AMHOF.flopped_nut_house_on_flop1) or (
                 AMHOT.turned_nut_house_turn2 and AMHOF.flopped_nut_house_on_flop2):
-            if extra_information.get('opp_bet_on_flop') and pos_of_bettor_on_flop < my_position:
+            if extra_information.get('opp_bet_on_flop') and extra_information.get('pos_of_bettor_on_flop') < my_position:
                 if not guy_to_right_bet_size:
                     return 'BET', False
 

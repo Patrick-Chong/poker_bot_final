@@ -384,9 +384,9 @@ class FlopHelper:
         all_two_card_straight_completing_combi_on_flop2 = temp2
 
         # CAVEAT to open or closed; see function comments
-        if is_straight_completed_on_flop1 and self.flop1_nums[0] >= 9:
+        if is_straight_completed_on_flop1 and self.flop1_nums[0] >= 12:
             open_or_closed_straight_flop1 = 'C'
-        if is_straight_completed_on_flop2 and self.flop2_nums[0] >= 9:
+        if is_straight_completed_on_flop2 and self.flop2_nums[0] >= 12:
             open_or_closed_straight_flop2 = 'C'
 
         # Nullification, if flush on board (board can't be paired if straight is possible)
