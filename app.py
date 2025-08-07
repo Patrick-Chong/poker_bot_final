@@ -28,22 +28,27 @@ logging.basicConfig(filename='test2.txt',
 logger = logging.getLogger('amhof')
 
 
-def calculate_no_players_to_act(fold_tracker, my_position, bet_tracker):
+def calculate_no_players_to_act(fold_tracker, my_position, bet_tracker,
+                                stack_tracker_start_of_street, stack_tracker_my_turn):
     """Calculates how many players to act ahead of my before action is closed.
-    N.B. it is different when someone BETs vs. no one BETs.
+    N.B. it is different if someone BETs vs. no one BETs.
 
     - If no bets, no_players_to_act_ahead_of_me is simply the number of players between
     me and button going clockwise.
 
-    - If someone BET, then there is more to the calculation.
-    Need to add all those that have checked between the button and the person who BET!
+    - If someone BET (not 3-bet just BET), then:
     To calculate no_players_to_act_ahead_of_me:
-        Find first player who bet going anti-clockwise from my_position.
-        Then no_players_to_act_ahead_of_me are the number of players between me and the guy going clockwise!
-        All the players who have not folded.
+        Find first player who bet going ANTI-CLOCKWISE from my_position.
+        Then no_players_to_act_ahead_of_me are the number of players between me and the guy going CLOCKWISE
+        who have not folded and checked/not acted, i.e. their stacks are still the same from start of street to my_turn stack.
+
+    TODO: (for now calculate everything as though it has not been 3-bet but only BET)
+    - If someone 3-bet, then this needs further calculation.
+
+    FOR GOOD VISUALISATION, SEE BOT_RUN22_1 RECENT 15:31; THIS IS FOR JUST A BET, BUT YOU CAN IMAGINE 3-BET.
     """
     no_of_players_to_act_ahead_of_me = 0
-    # If not one BET
+    # If no one BET
     if not any(bet_tracker[opp] for opp in bet_tracker):
         if my_position == 6:
             return 0
@@ -64,23 +69,20 @@ def calculate_no_players_to_act(fold_tracker, my_position, bet_tracker):
             potential_orange -= 1
             if potential_orange == 0:
                 potential_orange = 6
-        # potential_orange points to the position of player with orange plaque going anti-clockwise form me
-        if my_position < potential_orange:
-            positions_between_me_and_orange = [i for i in range(my_position + 1, potential_orange)]
-            for position in positions_between_me_and_orange:
-                if not fold_tracker[position]:
-                    no_of_players_to_act_ahead_of_me += 1
-            return no_of_players_to_act_ahead_of_me
-        else:
-            # e.g. I am position 6 and orange is position 2
-            pos_tracker_me_to_orange = my_position
-            while pos_tracker_me_to_orange != potential_orange:
-                no_of_players_to_act_ahead_of_me += 1
-                pos_tracker_me_to_orange += 1
-                if pos_tracker_me_to_orange == 7:
-                    pos_tracker_me_to_orange = 1
 
-            return no_of_players_to_act_ahead_of_me
+        # potential_orange points to the position of player directly behind me who has BET
+        # To calculate no_players_to_act_ahead_of_me, find no. players between me and potential_orange who have checked (i.e. stacks not changed)
+        pos = my_position + 1
+        if pos == 7:
+            pos = 1
+        while pos != potential_orange:
+            if not fold_tracker[pos] and stack_tracker_start_of_street[pos] == stack_tracker_my_turn[pos]:
+                no_of_players_to_act_ahead_of_me += 1
+            pos += 1
+            if pos == 7:
+                pos = 1
+
+    return no_of_players_to_act_ahead_of_me
 
 
 def am_i_in_position_to_bettor_calculator(bet_tracker, guy_to_right_bet_size, my_position=None):
@@ -567,6 +569,7 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
 
     bet_tracker = {opp:False for opp in fold_tracker if not fold_tracker[opp]}
     if not is_pot_size_same_as_total_pot_size:
+        # if total_pot_incl_bets is not same as pot_size or not detected, then calculate bet_tracker
         bet_tracker = {opp:True if stack_tracker_start_of_street[opp] - stack_tracker_my_turn_on_flop[opp] else False for opp in stack_tracker_my_turn_on_flop if opp != my_position}
 
     # Below can easily be calculated by comparing stack sizes as described above
@@ -584,7 +587,7 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
     my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me = my_SPR_calculator(stack_tracker_start_of_street, pot_size, biggest_bet,
                                                                                          my_position=my_position)
 
-    no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position, bet_tracker)
+    no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position, bet_tracker, stack_tracker_start_of_street, stack_tracker_my_turn_on_flop)
 
     AFD = AnalyseFlopDecision(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind)
     action_on_flop, check_raise_hand_condition = AFD.analyse_action_on_flop(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
@@ -615,6 +618,7 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
     extra_information['checked_on_flop'] = True if (not guy_to_right_bet_size and action_on_flop == 'CALL') else False
     extra_information['pos_of_bettor_on_flop'] = pos_of_bettor
     logger.info(f'\nbiggest_bet = {biggest_bet} '
+                f'\nbet_tracker = {bet_tracker} '
         f'\npot_size = {pot_size} '
                 f'\nis_pot_size_same_as_total_pot_size = {is_pot_size_same_as_total_pot_size} '
                 f'\nguy_to_right_bet_size = {guy_to_right_bet_size} '
@@ -632,6 +636,7 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
                 f'\n # action_on_flop = {action_on_flop}')
 
     print(      f'\nbiggest_bet = {biggest_bet} '
+                f'\nbet_tracker = {bet_tracker} '
                 f'\npot_size = {pot_size} '
                 f'\nis_pot_size_same_as_total_pot_size = {is_pot_size_same_as_total_pot_size} '
                 f'\nguy_to_right_bet_size = {guy_to_right_bet_size} '
@@ -691,7 +696,7 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
                                                                                          pot_size, biggest_bet,
                                                                                          my_position=my_position)
 
-    no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position, bet_tracker)
+    no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position, bet_tracker, stack_tracker_start_of_street, stack_tracker_my_turn_on_turn)
 
     ATD = AnalyseTurnDecision(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind)
     action_on_turn, check_raise_hand_condition = ATD.analyse_action_on_turn(hand_ratings_turn1_summary, hand_ratings_turn2_summary,
@@ -744,6 +749,7 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
     extra_information['checked_on_turn'] = True if not guy_to_right_bet_size and action_on_turn == 'CALL' else False
     extra_information['pos_of_bettor_on_turn'] = pos_of_bettor
     logger.info(f'\nbiggest_bet = {biggest_bet} '
+                f'\nbet_tracker = {bet_tracker} '
         f'\npot_size = {pot_size} '
                 f'\nis_pot_size_same_as_total_pot_size = {is_pot_size_same_as_total_pot_size} '
                 f'\nguy_to_right_bet_size = {guy_to_right_bet_size} '
@@ -760,6 +766,7 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
                 f'\nextra_information = {extra_information}'
                 f'\n # action_on_turn = {action_on_turn}')
     print(f'\nbiggest_bet = {biggest_bet} '
+          f'\nbet_tracker = {bet_tracker} '
           f'\npot_size = {pot_size} '
           f'\nis_pot_size_same_as_total_pot_size = {is_pot_size_same_as_total_pot_size} '
           f'\nguy_to_right_bet_size = {guy_to_right_bet_size} '
@@ -818,7 +825,7 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
                                                                                          pot_size, biggest_bet,
                                                                                          my_position=my_position)
 
-    no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position, bet_tracker)
+    no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position, bet_tracker, stack_tracker_start_of_street, stack_tracker_my_turn_on_river)
     ARD = AnalyseRiverDecision(guy_to_right_bet_size, pot_size, num_list, suit_list, river1, river2,
                                AMHOF, AMHOT, AMHOR)
 
@@ -856,6 +863,7 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
 
     extra_information['my_on_river_action'] = action_on_river
     logger.info(f'\nbiggest_bet = {biggest_bet} '
+                f'\nbet_tracker = {bet_tracker} '
         f'\npot_size = {pot_size} '
                 f'\nis_pot_size_same_as_total_pot_size = {is_pot_size_same_as_total_pot_size} '
                 f'\nguy_to_right_bet_size = {guy_to_right_bet_size} '
@@ -872,6 +880,7 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
                 f'\nextra_information = {extra_information}'
                 f'\n # action_on_river = {action_on_river}')
     print(f'\nbiggest_bet = {biggest_bet} '
+          f'\nbet_tracker = {bet_tracker} '
           f'\npot_size = {pot_size} '
           f'\nis_pot_size_same_as_total_pot_size = {is_pot_size_same_as_total_pot_size} '
           f'\nguy_to_right_bet_size = {guy_to_right_bet_size} '

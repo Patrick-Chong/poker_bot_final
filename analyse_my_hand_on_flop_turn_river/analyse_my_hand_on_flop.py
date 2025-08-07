@@ -1130,7 +1130,7 @@ class AnalyseFlopDecision:
         if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flop1_one_toned and AMHOF.is_straight_completed_on_flop2) or \
             (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.flop2_one_toned and AMHOF.is_straight_completed_on_flop1):
             if guy_to_right_bet_size and not has_it_been_three_bet and my_SPR_before_any_betting >= 10 and lowest_spr_of_bettors_and_callers >= 10:
-                if no_players_to_act_ahead_of_me >= 3:
+                if no_players_in_pot >= 3:
                     return 'CALL', False
 
         # Check/Folding
