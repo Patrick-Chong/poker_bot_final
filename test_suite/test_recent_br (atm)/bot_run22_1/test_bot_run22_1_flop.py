@@ -76,3 +76,51 @@ class TestScenarios(TestFlopScenarios):
         breakpoint()
         assert action_on_flop == 'CALL'
         assert check_raise_hand_condition
+
+
+# bot_run22_1 37:16
+    def test_bot_run_scenario2(self):
+        """
+        I have top set tcp with 4 overcards.
+
+        Other flop I have trips bcp with 4 overcards too.
+
+        Only trips on both flops.
+
+        Someone bet and I am IP to them.
+
+        it's folding....
+        """
+        my_position = 5
+        num_list = [14, 13, 12, 11, 7, 3]
+        suit_list = ['D', 'H', 'C', 'S', 'D', 'H']
+        big_blind = 0.4
+
+        flop1, flop2 =[[9, 'C'], [3, 'S'], [3, 'C']], [[13, 'D'], [13, 'C'], [8, 'D']]
+        biggest_bet = 10.8
+        pot_size = 10.8
+        guy_to_right_bet_size = True
+        has_it_been_three_bet = False
+        no_players_to_act_ahead_of_me = 2
+        no_players_in_pot = 4
+        my_SPR = 2.5
+        my_SPR_before_any_betting = 5
+        SPR_of_table_not_including_me = {3: 0, 4: 0, 6: 21, 1: 2.2, 2:5}
+        am_i_in_position_to_bettor = True
+        extra_information = {'my_on_flop_action': 'None', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
+                             'checked_on_flop': False, 'pos_of_bettor_on_flop': 2, 'i_bet_on_turn': False,
+                             'opp_bet_on_turn': True, 'checked_on_turn': False}
+        # action_on_flop = FOLD
+        bet_tracker = {1: False, 3: False, 2: True, 4: False, 6: False}
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list, flop1, flop2, my_position, extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet,
+                                                                       no_players_in_pot, SPR_of_table_not_including_me,
+                                                                       am_i_in_position_to_bettor, bet_tracker)
+        breakpoint()
+        assert action_on_flop == 'CALL'
+        assert check_raise_hand_condition

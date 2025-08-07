@@ -291,6 +291,17 @@ class AnalyseFlopDecision:
                 return 'CALL', False
         # Same as above but 3 overcards;
 
+
+        # bot_run22_1_scenario2_ I have trips tcp 4 overs, and other board trips 4 overs bcp.
+        # It's BET but not 3-bet. I should definitely call at least once regardless of SPR (it is roughly 5 SPR between us)
+        # I think the trips bcp, no need overs, is enough to continue codewise. Can change it later.
+        # TODO: enough to get it in? I prefer call but I would get it in, especially if hu.
+        # Nahh play equity, call is better if no need to go in; you could have a better hand (made house).
+        if (AMHOF.flopped_trips_tcp_four_more_overcards_flop1 and AMHOF.flopped_trips_flop2) or \
+                (AMHOF.flopped_trips_tcp_four_more_overcards_flop2 and AMHOF.flopped_trips_flop1):
+            if guy_to_right_bet_size and not has_it_been_three_bet:
+                return 'CALL', False
+
         # Same as above; 4 or more overcard tcp trips one flop
         # Other one nut wrap any flush draw, or 10 or higher flush draw and any wrap nothing completed OR nut wrap on rainbow
         # BET -> GET IT IN

@@ -1335,6 +1335,12 @@ class FillMyHandOnTurn:
                 open_or_closed_straight_turn1 = 'C'
             if self.turn1_nums[1] - self.turn1_nums[2] == 1 and self.turn1_nums[2] - self.turn1_nums[3] == 2:
                 open_or_closed_straight_turn1 = 'O'
+        if not open_or_closed_straight_turn1:
+            # special case for A 2 3 4 5 straight!
+            # Adding A 2 4 (with 4th card at least 4 gaps away from the 4)
+            if self.turn1_nums[0] == 14 and self.turn1_nums[1] - self.turn1_nums[2] >= 4 and self.turn1_nums[2] == 4 and self.turn1_nums[3] == 2:
+                open_or_closed_straight_turn1 = 'C'
+
         # same as above but for turn2
         if self.turn2_nums[0] - self.turn2_nums[1] == 1 and self.turn2_nums[1] - self.turn2_nums[2] == 1:
             open_or_closed_straight_turn2 = 'C'
@@ -1358,6 +1364,11 @@ class FillMyHandOnTurn:
                 open_or_closed_straight_turn2 = 'C'
             if self.turn2_nums[1] - self.turn2_nums[2] == 1 and self.turn2_nums[2] - self.turn2_nums[3] == 2:
                 open_or_closed_straight_turn2 = 'O'
+        if not open_or_closed_straight_turn2:
+            # special case for A 2 3 4 5 straight!
+            # Adding A 2 4 (with 4th card at least 4 gaps away from the 4)
+            if self.turn2_nums[0] == 14 and self.turn2_nums[1] - self.turn2_nums[2] >= 4 and self.turn2_nums[2] == 4 and self.turn2_nums[3] == 2:
+                open_or_closed_straight_turn2 = 'C'
 
         return open_or_closed_straight_turn1, open_or_closed_straight_turn2
 

@@ -731,7 +731,8 @@ class AnalyseTurnDecision:
                                      hand_ratings_board1_summary, hand_ratings_board2_summary,
                                      hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
                                      my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet, SPR_of_table_not_including_me,
-                                     higest_SPR_of_other_players_in_pot, am_i_in_position_to_bettor, lowest_SPR_of_other_players_in_pot):
+                                     higest_SPR_of_other_players_in_pot, am_i_in_position_to_bettor, lowest_SPR_of_other_players_in_pot,
+                                     lowest_spr_of_bettors_and_callers, highest_spr_of_bettors_and_callers):
 
         # bot_run47_scenario4 hit second nut flush on both boards, checked on flop, call a bet on turn and river
         # as long as it has NOT been 3-bet
@@ -930,10 +931,22 @@ class AnalyseTurnDecision:
 
         # bot_run_7_recent scenario2 I hit nut straight (closed) on one turn, other turn flush completed
         # it was checked on flop, and I am OOP; I am SEMI-BLUFFING, fold to ANY raise
+        # TODO: remove this? or make it tighten in a lot of ways, would I do this FULL RING OOP WITH ANY SPR?
         if (AMHOT.turned_nut_straight_turn1 and AMHOT.open_or_closed_straight_turn1=='C' and AMHOT.did_flush_completed_on_turn2) or \
                 (AMHOT.turned_nut_straight_turn2 and AMHOT.open_or_closed_straight_turn2=='C' and AMHOT.did_flush_completed_on_turn1):
             if extra_information.get('checked_on_flop') and not guy_to_right_bet_size:
                 return 'BET', False
+
+        # bot_run22_1_scenario1 very similar to the above, which I need to change/add thing to
+        # checked on flop, I hit closed nut straight one turn, other one flush completed but I have set.
+        # Everyone in post has SPR >= 3; I should CALL a bet, and if still nut straight on river shove/call off
+        if (AMHOT.turned_nut_straight_turn1 and AMHOT.open_or_closed_straight_turn1=='C' and AMHOT.did_flush_completed_on_turn2 and AMHOT.turned_some_set_turn2) or \
+                (AMHOT.turned_nut_straight_turn2 and AMHOT.open_or_closed_straight_turn2=='C' and AMHOT.did_flush_completed_on_turn1 and AMHOT.turned_some_set_turn1):
+            # TODO: think about adding if last or second last to bet is acting? because that means most of people checked/so unlikely to have nut flush?
+            # But maybe no need to add this, just food for thought.
+            if guy_to_right_bet_size and not has_it_been_three_bet:
+                if my_SPR_before_any_betting >= 3 and lowest_spr_of_bettors_and_callers >= 3:
+                    return 'CALL', False
 
         # bot_run7_recent scenario3 I had top set on flop and flush completed on turn,
         # other turn I have nut wrap AKQJ10, and nut flush draw
@@ -1916,7 +1929,8 @@ class AnalyseTurnDecision:
                                                      hand_ratings_turn1_summary, hand_ratings_turn2_summary,
                                                      hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
                                                      my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet, SPR_of_table_not_including_me,
-                                                     higest_SPR_of_other_players_in_pot, am_i_in_position_to_bettor, lowest_SPR_of_other_players_in_pot)
+                                                     higest_SPR_of_other_players_in_pot, am_i_in_position_to_bettor, lowest_SPR_of_other_players_in_pot,
+                                                     lowest_spr_of_bettors_and_callers, highest_spr_of_bettors_and_callers)
         # Treat top set nothing complete separately
         if AMHOT.turned_top_set_nothing_completed_turn1 or AMHOT.turned_top_set_nothing_completed_turn2:
             return self.turned_top_set_nothing_completed_on_a_turn(no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, hand_ratings_turn1_summary, hand_ratings_turn2_summary,
