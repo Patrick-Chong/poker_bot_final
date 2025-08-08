@@ -340,7 +340,7 @@ class AnalyseFlopDecision:
                 return 'CALL', False
             return 'BET', True
         # Not a real scenario, but follow on from above, if I had straight draw on rainbow flop, I would call 3-bet too.
-        if (AMHOF.flopped_trips_tcp_four_more_overcards_flop1 and AMHOF.flopped_any_straight_or_wrap_draw_flop2 and AMHOF.is_flop1_rainbow2) or \
+        if (AMHOF.flopped_trips_tcp_four_more_overcards_flop1 and AMHOF.flopped_any_straight_or_wrap_draw_flop2 and AMHOF.is_flop2_rainbow) or \
                 (AMHOF.flopped_trips_tcp_four_more_overcards_flop2 and AMHOF.flopped_any_straight_or_wrap_draw_flop1 and AMHOF.is_flop1_rainbow):
             # Not folding even to 3-bet, happy to get it in equity wise
             if guy_to_right_bet_size and am_i_in_position_to_bettor:
@@ -2272,6 +2272,16 @@ class AnalyseFlopDecision:
                 14 in AMHOF.flop1_nums and 14 in AMHOF.flop2_nums and AMHOF.is_flop1_rainbow and AMHOF.is_flop2_rainbow):
             if not guy_to_right_bet_size:
                 return 'BET', False
+
+        # bot_run23_recent_scenario1 bottom set on a one-toned straight board,
+        # other flop is dry and I have top pair
+        # I am IN POSITION
+        if (AMHOF.flopped_what_set_flop1 and AMHOF.flop1_one_toned and AMHOF.is_flop1_rainbow and AMHOF.flopped_top_pair_on_dry_flop2 and (14 in AMHOF.flop2_nums or 13 in AMHOF.flop2_nums)) or \
+                (AMHOF.flopped_what_set_flop2 and AMHOF.flop2_one_toned and AMHOF.is_flop2_rainbow and AMHOF.flopped_top_pair_on_dry_flop1 and (14 in AMHOF.flop1_nums or 13 in AMHOF.flop1_nums)):
+            if (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot >= 3) or (no_players_in_pot == 2 and no_players_to_act_ahead_of_me== 0):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+            # TODO: not so keen on continuing if someone bets, my hand isn't strong. THINK about it.
 
         # check folding, hand not strong enough
         if not guy_to_right_bet_size:
