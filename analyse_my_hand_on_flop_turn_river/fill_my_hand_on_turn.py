@@ -225,9 +225,9 @@ class FillMyHandOnTurn:
         self.turned_any_straight_draw_turn2 = self.turned_straight_draw_turn_gen[3]
         
         # bot_run40_scenario4: two inside straight draws to nuts = straight draw!
-        # self.turned_two_inside_straight_draw_turn_gen = self.turned_two_inside_straight_draw_turn()
-        # self.turned_nut_straight_draw_turn1 = True if self.turned_two_inside_straight_draw_turn_gen[0] else self.turned_nut_straight_draw_turn1
-        # self.turned_nut_straight_draw_turn2 = True if self.turned_two_inside_straight_draw_turn_gen[1] else self.turned_nut_straight_draw_turn2
+        self.turned_two_inside_straight_draw_turn_gen = self.turned_two_inside_straight_draw_turn()
+        self.turned_nut_straight_draw_turn1 = True if self.turned_two_inside_straight_draw_turn_gen[0] else self.turned_nut_straight_draw_turn1
+        self.turned_nut_straight_draw_turn2 = True if self.turned_two_inside_straight_draw_turn_gen[1] else self.turned_nut_straight_draw_turn2
         #
 
         # WEAKER DRAW (flush OR straight draw)    - REMINDER: THIS NEEDS TO BE FIRST BECAUSE OTHER FUNCTIONS CALL ON THESE FUNCTIONS
@@ -374,6 +374,9 @@ class FillMyHandOnTurn:
         # or if no one bet or I bet on flop; this would be much stronger.
         self.turned_trips_turn1 = self.turned_any_houses_on_turn_gen[6]
         self.turned_trips_turn2 = self.turned_any_houses_on_turn_gen[14]
+
+        self.tcp_turn1 = True if self.turn1_nums[0] == self.turn1_nums[1] else False
+        self.tcp_turn2 = True if self.turn2_nums[0] == self.turn2_nums[1] else False
 
         self.turned_trips_tcp_with_overcards_on_turn = self.turned_trips_tcp_with_overcards()
         self.turned_trips_tcp_with_overcards_turn1 = self.turned_trips_tcp_with_overcards_on_turn[0]
@@ -1321,9 +1324,9 @@ class FillMyHandOnTurn:
             open_or_closed_straight_turn1 = 'C'
         if self.turn1_nums[0] - self.turn1_nums[1] == 2 and self.turn1_nums[1] - self.turn1_nums[2] == 1:
             open_or_closed_straight_turn1 = 'C'
-        if self.turn1_nums[0] - self.turn1_nums[1] == 1 and self.turn1_nums[1] - self.turn1_nums[2] == 2:
+        if self.turn1_nums[0] - self.turn1_nums[1] == 1 and self.turn1_nums[1] - self.turn1_nums[2] == 3:  # 10 9 6
             open_or_closed_straight_turn1 = 'O'
-        if not open_or_closed_straight_turn1:
+        if not open_or_closed_straight_turn1 and self.turn1_nums[0] - self.turn1_nums[1] >= 4:
             # second three cards turn1
             if self.turn1_nums[1] - self.turn1_nums[2] == 1 and self.turn1_nums[2] - self.turn1_nums[3] == 1:
                 open_or_closed_straight_turn1 = 'C'
@@ -1333,7 +1336,7 @@ class FillMyHandOnTurn:
                 open_or_closed_straight_turn1 = 'C'
             if self.turn1_nums[1] - self.turn1_nums[2] == 2 and self.turn1_nums[2] - self.turn1_nums[3] == 1:
                 open_or_closed_straight_turn1 = 'C'
-            if self.turn1_nums[1] - self.turn1_nums[2] == 1 and self.turn1_nums[2] - self.turn1_nums[3] == 2:
+            if self.turn1_nums[1] - self.turn1_nums[2] == 1 and self.turn1_nums[2] - self.turn1_nums[3] == 3:  # 10 9 6
                 open_or_closed_straight_turn1 = 'O'
         if not open_or_closed_straight_turn1:
             # special case for A 2 3 4 5 straight!
@@ -1350,9 +1353,9 @@ class FillMyHandOnTurn:
             open_or_closed_straight_turn2 = 'C'
         if self.turn2_nums[0] - self.turn2_nums[1] == 2 and self.turn2_nums[1] - self.turn2_nums[2] == 1:
             open_or_closed_straight_turn2 = 'C'
-        if self.turn2_nums[0] - self.turn2_nums[1] == 1 and self.turn2_nums[1] - self.turn2_nums[2] == 2:
+        if self.turn2_nums[0] - self.turn2_nums[1] == 1 and self.turn2_nums[1] - self.turn2_nums[2] == 3:  # 10 9 6
             open_or_closed_straight_turn2 = 'O'
-        if not open_or_closed_straight_turn2:
+        if not open_or_closed_straight_turn2 and self.turn2_nums[0] - self.turn2_nums[1] >= 4:
             # second three cards turn1
             if self.turn2_nums[1] - self.turn2_nums[2] == 1 and self.turn2_nums[2] - self.turn2_nums[3] == 1:
                 open_or_closed_straight_turn2 = 'C'
@@ -1362,7 +1365,7 @@ class FillMyHandOnTurn:
                 open_or_closed_straight_turn2 = 'C'
             if self.turn2_nums[1] - self.turn2_nums[2] == 2 and self.turn2_nums[2] - self.turn2_nums[3] == 1:
                 open_or_closed_straight_turn2 = 'C'
-            if self.turn2_nums[1] - self.turn2_nums[2] == 1 and self.turn2_nums[2] - self.turn2_nums[3] == 2:
+            if self.turn2_nums[1] - self.turn2_nums[2] == 1 and self.turn2_nums[2] - self.turn2_nums[3] == 3:  # 10 9 6
                 open_or_closed_straight_turn2 = 'O'
         if not open_or_closed_straight_turn2:
             # special case for A 2 3 4 5 straight!

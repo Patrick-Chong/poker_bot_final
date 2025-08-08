@@ -509,6 +509,15 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     if not guy_to_right_bet_size and my_SPR_before_any_betting >= 2 and higest_SPR_of_other_players_in_pot >= 2:
                         return 'BET', False
 
+        # bot_run23_recent scenario1, unusual straight completed (or any straight completed) and I have nut straight.
+        # other river flush completed, checked to me and I am last to act; SHOULD BET.
+        if (AMHOR.did_i_river_straight_on_river1=='nut_straight' and AMHOR.did_flush_completed_on_river2) or \
+                (AMHOR.did_i_river_straight_on_river2=='nut_straight' and AMHOR.did_flush_completed_on_river1):
+            if not guy_to_right_bet_size and no_players_to_act_ahead_of_me <= 1:
+                return 'BET', False
+            # TODO; think about if no one bet to you and you are OOP? OR if someone bets, want to call? more likely they have
+            # straight than the flush, but if I don't have flush, then I odds are I am getting rolled, so realise equity and check.
+
         # check/fold - I don't have a strong enough hand
         if not guy_to_right_bet_size:
             return 'CALL', False

@@ -528,6 +528,33 @@ class AnalyseTurnDecision:
         # semi-bluffs
         ######################
 
+        # bot_run23_recent_scenario4 checked on flop, I hit trips on turn (non-tcp),
+        # and have nut open-ended straight draw on rainbow flop IP or OOP, if non-rainbow then IP
+        # if top two pair above ten
+        # N.B. GENERAL NOTE - I much prefer to be the aggressor rather than the caller, so if someone bet before, FOLD I think.
+        # There are better spots.
+        if extra_information.get('checked_on_flop'):
+            if AMHOT.turned_trips_turn1 and AMHOT.turn1_nums[0] != AMHOT.turn1_nums[1]:
+                if AMHOT.turned_nut_straight_draw_turn2 or AMHOT.turned_top_two_pair_above_ten_turn2:
+                    if (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot >= 3) or (
+                            no_players_in_pot == 2 and no_players_to_act_ahead_of_me == 0):
+                        if not guy_to_right_bet_size:
+                            return 'BET', False
+                    else:
+                        if AMHOF.rainbow_flop2:
+                            if not guy_to_right_bet_size:
+                                return 'BET', False
+            if AMHOT.turned_trips_turn2 and AMHOT.turn2_nums[0] != AMHOT.turn2_nums[1]:
+                if AMHOT.turned_nut_straight_draw_turn1 or AMHOT.turned_top_two_pair_above_ten_turn1:
+                    if (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot >= 3) or (
+                            no_players_in_pot == 2 and no_players_to_act_ahead_of_me == 0):
+                        if not guy_to_right_bet_size:
+                            return 'BET', False
+                    else:
+                        if AMHOF.rainbow_flop1:
+                            if not guy_to_right_bet_size:
+                                return 'BET', False
+
         # General SEMI bluff; one board paired where I have nothing but have something decent on other turn,
         # like a strong draw or something made strong
         # As usual I would SEMI-bluff if at most 3 players in pot, and I am second last or last to act
@@ -717,6 +744,19 @@ class AnalyseTurnDecision:
                     # TODO: LIKE IN THIS SCENARIO; A 3 5 Q and I have K J 10 9
                     if not has_it_been_three_bet:
                         return 'CALL', False
+
+        # bot_run23_recent scenario5 I have nut straight on flop and turn, and nut flush draw too on turn.
+        # Other board tcp paired on flop and on turn, and nothing changed on the turn,
+        # i.e. on the paired board, the fourth card was less than or equal to the non-paired card on the flop
+        # I should BET from any position and FOLD to a raise.
+        if (AMHOF.flopped_nut_straight_flop1 and AMHOT.turned_nut_straight_turn1 and AMHOT.turned_nut_flush_draw_turn1 and
+            AMHOF.is_board_paired_on_flop2 and AMHOT.tcp_turn2 and AMHOT.turn2_nums[3] <= AMHOF.flop2_nums[2]) or \
+              (AMHOF.flopped_nut_straight_flop2 and AMHOT.turned_nut_straight_turn2 and AMHOT.turned_nut_flush_draw_turn2 and
+            AMHOF.is_board_paired_on_flop1 and AMHOT.tcp_turn1 and AMHOT.turn1_nums[3] <= AMHOF.flop1_nums[2]):
+            if not guy_to_right_bet_size:
+                return 'BET', False
+            # TODO: consider adding if someone BET, if I am in position to them I think worth a call.
+
 
         # dr3_scenario10 bluff catcher, I turned nut straight closed with baby flush redraw, and other turn board paired low and flush completed and I have baby flush
         # SPR of myself and opp who bet are high, like 13+, it was bet but not three bet
@@ -1582,6 +1622,33 @@ class AnalyseTurnDecision:
                 else:
                     if guy_to_right_bet_size and not has_it_been_three_bet and am_i_in_position_to_bettor:
                         return 'CALL', False
+
+        # bot_run23_scenario1 open straight completed on rainbow turn, I have open-ended nut straight draw.
+        # Other turn I have three pairs (not top pair) with baby flush.
+        # SPR's are quite high and we are short-handed 3-ways.
+        # my spr is about 9, but can code about 6 for a call.
+        if (AMHOT.open_or_closed_straight_turn1=='O' and AMHOT.turned_nut_straight_draw_turn1 and AMHOT.turn1_rainbow and
+                AMHOT.any_two_pair_in_my_hand_turn2 and AMHOT.turned_some_flush_draw_on_turn2) or \
+            (AMHOT.open_or_closed_straight_turn2=='O' and AMHOT.turned_nut_straight_draw_turn2 and AMHOT.turn2_rainbow and
+                AMHOT.any_two_pair_in_my_hand_turn1 and AMHOT.turned_some_flush_draw_on_turn1):
+            if my_SPR_before_any_betting >= 6 and no_players_in_pot <= 3: # no need to check other's SPR as long as mine is high enough?
+                if guy_to_right_bet_size and not has_it_been_three_bet:
+                    return 'CALL', False
+        # Exactly same as above, but I have nut wrap instead of just flush draw!
+        if (AMHOT.open_or_closed_straight_turn1=='O' and AMHOT.turned_nut_wrap_draw_turn1 and AMHOT.turn1_rainbow and
+                AMHOT.any_two_pair_in_my_hand_turn2 and AMHOT.turned_some_flush_draw_on_turn2) or \
+            (AMHOT.open_or_closed_straight_turn2=='O' and AMHOT.turned_nut_wrap_draw_turn2 and AMHOT.turn2_rainbow and
+                AMHOT.any_two_pair_in_my_hand_turn1 and AMHOT.turned_some_flush_draw_on_turn1):
+            if my_SPR_before_any_betting >= 6: # no need to check other's SPR as long as mine is high enough?
+                if guy_to_right_bet_size and not has_it_been_three_bet:
+                    return 'CALL', False
+
+        # bot_run23_recent_scenario3 nothing completed either flop, I have top two K Q with second nut flush draw
+        # Other turn is rainbow, and I have two inside straight draws (or let's say top two above 10).
+        # say my spr is >= 10
+        # if AMHOT.turned_top_two_turn1 and AMHOT.any_two_pair_with_A_K_top_pair_turn1 and AMHOT.turned_top_two_pair_above_ten_turn1 and AMHOT.turned_nut_flush_above_ten_turn1:
+        #     if AMHOT.turned
+
 
         if guy_to_right_bet_size:
             return 'FOLD', False

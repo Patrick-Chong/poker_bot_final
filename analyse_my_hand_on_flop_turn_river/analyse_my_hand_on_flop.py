@@ -1228,6 +1228,30 @@ class AnalyseFlopDecision:
         Because if it was completed, it would have been picked up in a function higher up than this.
         """
 
+        # dr17_scenario1 nut straight closed with 10 or higher flush draw one flop.
+        # Other I have open-ended straight draw on rainbow flop
+        if (AMHOF.flopped_nut_straight_flop1 and AMHOF.open_or_closed_straight_flop1 == 'C' and
+            AMHOF.flopped_nut_flush_draw_above_ten_flop1 and AMHOF.flopped_any_straight_draw_flop2 and
+            AMHOF.is_flop2_rainbow) or \
+                (AMHOF.flopped_nut_straight_flop2 and AMHOF.open_or_closed_straight_flop2 == 'C' and
+                 AMHOF.flopped_nut_flush_draw_above_ten_flop2 and AMHOF.flopped_any_straight_draw_flop1 and
+                 AMHOF.is_flop1_rainbow):
+            if my_SPR_before_any_betting <= 6 or highest_SPR_of_other_players_in_pot <= 6 or highest_spr_of_bettors_and_callers <= 6:
+                return 'BET', True
+
+        # VERY SIMILAR TO ABOVE BUT BIT DIFFERENT
+        # bot_run23_scenario2 both flops rainbow I have nut straight closed on flop other i have
+        # nut open-ended straight draw and overpair
+        if (AMHOF.flopped_nut_straight_flop1 and AMHOF.open_or_closed_straight_flop1 == 'C' and
+            AMHOF.is_flop1_rainbow and AMHOF.is_flop2_rainbow and AMHOF.flopped_nut_straight_draw_flop2 and AMHOF.overpair_on_flop2) or \
+                (AMHOF.flopped_nut_straight_flop2 and AMHOF.open_or_closed_straight_flop2 == 'C' and
+                 AMHOF.is_flop2_rainbow and AMHOF.is_flop1_rainbow and AMHOF.flopped_nut_straight_draw_flop1 and AMHOF.overpair_on_flop1):
+            if not guy_to_right_bet_size:
+                return 'BET', False
+            else:
+                # I would call even a 3-bet. Too much equity :)
+                return 'CALL', False
+
         # Bot_run41_scenario1 - nut straight one flop, and overpair with (two) inside straight draws on other flop; I am IP
         # If both boards rainbow -> GET IT ALL IN ; even if nut straight is open
         if (AMHOF.flopped_nut_straight_flop1 and AMHOF.flopped_inside_straight_draw_on_flop2 and AMHOF.overpair_on_flop2) or \
@@ -1432,17 +1456,6 @@ class AnalyseFlopDecision:
                 else:
                     if not has_it_been_three_bet:
                         return 'CALL', False
-
-        # dr17_scenario1 nut straight closed with 10 or higher flush draw one flop.
-        # Other I have open-ended straight draw on rainbow flop
-        if (AMHOF.flopped_nut_straight_flop1 and AMHOF.open_or_closed_straight_flop1=='C' and
-            AMHOF.flopped_nut_flush_draw_above_ten_flop1 and AMHOF.flopped_any_straight_draw_flop2 and
-            AMHOF.is_flop2_rainbow) or \
-            (AMHOF.flopped_nut_straight_flop2 and AMHOF.open_or_closed_straight_flop2 == 'C' and
-             AMHOF.flopped_nut_flush_draw_above_ten_flop2 and AMHOF.flopped_any_straight_draw_flop1 and
-             AMHOF.is_flop1_rainbow):
-            if my_SPR_before_any_betting <= 6 or highest_SPR_of_other_players_in_pot <= 6 or highest_spr_of_bettors_and_callers <= 6:
-                return 'BET', True
 
         if guy_to_right_bet_size:
             return 'FOLD', False

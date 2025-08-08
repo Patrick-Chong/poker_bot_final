@@ -28,7 +28,7 @@ class TestFlopScenarios:
 
 class TestScenarios(TestFlopScenarios):
 
-    # bot_run22_1 15:31
+    # bot_run23 15:31
     def test_bot_run_scenario1(self):
         """
         I have bottom set on a one-toned straight flop.
@@ -83,3 +83,48 @@ class TestScenarios(TestFlopScenarios):
         breakpoint()
         assert action_on_flop == 'CALL'
         assert check_raise_hand_condition
+
+# bot_run23 19:04
+    def test_bot_run_scenario2(self):
+        """
+        I have nut straight closed on rainbow flop, other flop I have open-ended nut straight draw with overpair
+        on rainbow flop.
+        I am OOP, I should BET regardless, and call any BET also.
+
+        It's checking at the moment - should defo BET.
+
+
+        """
+        my_position = 3
+        num_list = [13, 13, 8, 6, 5, 3]
+        suit_list = ['H', 'C', 'C', 'D', 'S', 'C']
+        big_blind = 0.1
+
+        flop1, flop2 =[[7, 'H'], [5, 'D'], [2, 'C']], [[4, 'D'], [3, 'S'], [2, 'H']]
+        biggest_bet = 0.0
+        pot_size = 1.8
+        guy_to_right_bet_size = True
+        has_it_been_three_bet = True
+        no_players_to_act_ahead_of_me = 3
+        no_players_in_pot = 6
+        my_SPR = 12
+        my_SPR_before_any_betting = 12
+        am_i_in_position_to_bettor = False
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
+                             'checked_on_flop': True, 'pos_of_bettor_on_flop': None}
+        SPR_of_table_not_including_me = {1: 0.0, 2: 12.0, 4: 8.88, 5: 13.6, 6: 14.72}
+        # action_on_flop = CALL
+        bet_tracker = { 3: False, 1: True, 4: False, 6: False, 2: False}
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list, flop1, flop2, my_position, extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet,
+                                                                       no_players_in_pot, SPR_of_table_not_including_me,
+                                                                       am_i_in_position_to_bettor, bet_tracker)
+        breakpoint()
+        assert action_on_flop == 'CALL'
+        assert check_raise_hand_condition
+
