@@ -102,6 +102,8 @@ class TestScenarios(TestFlopScenarios):
         I am aggressor, I should shove river, or at least call his bet given spr...
 
         If he was aggressor on the turn, then it is a different story.
+
+        We are heads up as well!
         """
         my_position = 2
         num_list = [12, 11, 10, 6, 5, 4]
@@ -127,11 +129,65 @@ class TestScenarios(TestFlopScenarios):
                              'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 3,
                              'my_on_river_action': 'FOLD'}
         # action_on_river = FOLD
-        bet_tracker = {3: False, 5: False, 6: False, 2: False, 1: False}
+        bet_tracker = {3: False, 5: True, 6: False, 2: False, 1: False}
 
         flop1, flop2 = [[14, 'D'], [12, 'D'], [9, 'C']], [[14, 'H'], [6, 'D'], [3, 'H']]
         turn1, turn2 = [[14, 'D'], [12, 'D'], [10, 'H'], [9, 'C']], [[14, 'H'], [6, 'D'], [4, 'C'], [3, 'H']]
         river1, river2 = [[14, 'D'], [12, 'D'], [10, 'H'], [9, 'C'], [7, 'S']], [[14, 'H'], [6, 'D'], [4, 'C'], [3, 'H'], [2, 'D']]
+
+        pos_of_bettor_on_turn = None
+        hand_ratings_river1, hand_ratings_river2, hand_ratings_river1_summary, hand_ratings_river2_summary = self.set_up_fill_river_ratings(num_list, suit_list, river1, river2, my_position, extra_information)
+
+        action_on_river, check_raise_hand_condition = self.analyse_river(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                                                                         hand_ratings_river1, hand_ratings_river2, hand_ratings_river1_summary, hand_ratings_river2_summary,
+                                                                         extra_information, no_players_to_act_ahead_of_me, my_SPR,
+                                                                         my_SPR_before_any_betting, has_it_been_three_bet,
+                                                                         no_players_in_pot, river1, river2, fold_tracker,
+                                                                         flop1, flop2, turn1, turn2, SPR_of_table_not_including_me, am_i_in_position_to_bettor,
+                                                                         pos_of_bettor_on_turn, bet_tracker)
+        breakpoint()
+        assert action_on_river == 'BET'
+        assert not check_raise_hand_condition
+
+
+# bot_run23_recent 25:33
+    def test_detection_rec_scenario3(self):
+        """
+        Continuation from scenario6 on the turn.
+
+        I was aggressor all the way, it is heads up and I am in position and it is checked to me on the river,
+        and SPR is around 0.8 for both of us.
+
+        On the turn, I have top two pair above 10 one turn with second nut flush draw, on rivered nothing changed and nothing completed still.
+        Other turn straight completed, but I do not have the straight I just had second nut flush draw.
+
+        I should BET on the flop in all cases. And consider folding to real 3-bet. Other I am calling off. My top two pair is too strong.
+        """
+        my_position = 5
+        num_list = [13, 12, 12, 10, 9, 8]
+        suit_list = ['D', 'C', 'D', 'H', 'S', 'H']
+        big_blind = 0.1
+
+        biggest_bet = 0
+        pot_size = 16.2
+        guy_to_right_bet_size = False
+        has_it_been_three_bet = False
+        fold_tracker = {3: True, 4: True, 5: False, 6: False, 1: True, 2: True}
+        no_players_to_act_ahead_of_me = 0
+        no_players_in_pot = 2
+        my_SPR = 0.8
+        my_SPR_before_any_betting = 0.8
+        SPR_of_table_not_including_me = {3:0, 4: 0.8, 6: 0.0, 1: 0.0, 2:0}
+        am_i_in_position_to_bettor = False
+        extra_information = {'my_on_flop_action': 'BET', 'i_bet_on_flop': True, 'opp_bet_on_flop': False,
+                             'checked_on_flop': False, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': True,
+                             'opp_bet_on_turn': False, 'checked_on_turn': False, 'pos_of_bettor_on_turn': None,
+                             'my_on_river_action': 'CALL'}
+        bet_tracker = {3: False, 5: True, 6: False, 2: False, 1: False}
+
+        flop1, flop2 = [[13, 'H'], [10, 'D'], [8, 'S']], [[9, 'D'], [6, 'H'], [4, 'D']]
+        turn1, turn2 = [[13, 'H'], [10, 'D'], [8, 'S'], [3, 'D']], [[9, 'D'], [6, 'H'], [5, 'C'], [4, 'D']]
+        river1, river2 = [[13, 'H'], [10, 'D'], [8, 'S'], [3, 'D'], [2, 'S']], [[9, 'D'], [6, 'H'], [5, 'C'], [4, 'D'], [2, 'C']]
 
         pos_of_bettor_on_turn = None
         hand_ratings_river1, hand_ratings_river2, hand_ratings_river1_summary, hand_ratings_river2_summary = self.set_up_fill_river_ratings(num_list, suit_list, river1, river2, my_position, extra_information)

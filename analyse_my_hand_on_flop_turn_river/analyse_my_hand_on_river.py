@@ -806,7 +806,6 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     if not has_it_been_three_bet:
                         return 'CALL', False
 
-
         # bot_run40_scenario4 straight completed on river checked through, nothing changed on that straight board, and was BET
         # See bot_run test function description, but we won't call if there is an Ace on the river
         # later: bot_run83_scenario1 I bet on turn with nut straight and flush completed on other turn.
@@ -963,6 +962,30 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                 return 'CALL', False
             elif no_players_to_act_ahead_of_me == 0 and not guy_to_right_bet_size:
                 return 'BET', False
+
+        # bot_run32_scenario3 I was aggressor on turn heads up, straight completed on one turn and I just have second nut flush draw on that turn
+        # other turn I have top two pair above 10, and second nut flush draw.
+        # Nothing changed on the river, SPR <= 1 for both of us, checked to me.
+        # I should 100% BET.
+        # TODO: Add a attribute to say same straight that was completed on the turn was completed on the river (i.e. nothing changed).
+        if extra_information.get('checked_on_turn') or extra_information.get('i_bet_on_turn'):
+            if no_players_in_pot == 2:
+                if my_SPR_before_any_betting <= 1 or higest_SPR_of_other_players_in_pot <= 1:
+                    if (AMHOR.did_i_river_top_two_pair_nothing_complete_river1 and AMHOT.turned_top_two_pair_with_A_or_K_as_top_pair_turn1 and
+                        AMHOT.did_straight_complete_on_turn2 and AMHOR.did_straight_complete_on_river2) or \
+                        (AMHOR.did_i_river_top_two_pair_nothing_complete_river2 and AMHOT.turned_top_two_pair_with_A_or_K_as_top_pair_turn2 and
+                        AMHOT.did_straight_complete_on_turn1 and AMHOR.did_straight_complete_on_river1):
+                        return 'BET', False
+                # If SPR is higher, than BET if I am IP and it is checked to me, otherwise check/call? TODO: I have not added this last part
+                # fold to any real raise.
+                else:
+                    if no_players_to_act_ahead_of_me == 0 and not guy_to_right_bet_size:
+                        return 'BET', False
+
+        # bot_run23_scenario2 I have second nut straight on the river,
+        # I was aggressor on turn, and same straight was completed on the turn (but I didn't have straight- yes it's posdible).
+        # SPR is < 1 for opp and around 1.3 for me. It is heads up, I should just lead out or check call.
+
 
         # TODO: one big consideration is if nuts changed on the river and you are hu or even not and it is checked to you
         #TODO: ESPECIALLY HEADS UP

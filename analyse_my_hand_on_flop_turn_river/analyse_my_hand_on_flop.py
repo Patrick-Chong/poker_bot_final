@@ -1594,6 +1594,8 @@ class AnalyseFlopDecision:
                 # but equity is still too good to fold.
                 return 'CALL', False
 
+        # bot_run23_recent scenario4
+
         if guy_to_right_bet_size:
             return 'FOLD', False
         else:
@@ -1718,7 +1720,7 @@ class AnalyseFlopDecision:
                 logger.info(f'my_SPR_before_any_betting inside function looks like {my_SPR_before_any_betting}')
                 logger.info(f'highest_SPR_of_other_players_in_pot inside function looks like {highest_SPR_of_other_players_in_pot}')
                 return 'BET', False
-        
+
         # absolute nuts
         # N.B. Second argument returned is whether to check-raise
         if hand_ratings_flop1_summary.get('made_hand_wont_change') or hand_ratings_flop2_summary.get('made_hand_wont_change'):
@@ -1806,7 +1808,6 @@ class AnalyseFlopDecision:
         Should be only BETTING strong ones, and only IN POSITION. 
         Continue aggression on turn if you miss but board completes, and SPR permits
         """
-
         # made_hand_unlikely_to_change + anything (except weak_draw, then call a BET or BET if checked to me)-> BET GET IT IN.
         if hand_ratings_flop1_summary.get('made_hand_unlikely_to_change') and any([hand_ratings_flop2_summary.get('made_nuts_but_likely_to_change'),
                                                                                    hand_ratings_flop2_summary.get('made_hand_but_pot_dominated'),  # consider removing?
@@ -2295,6 +2296,19 @@ class AnalyseFlopDecision:
                 if not guy_to_right_bet_size:
                     return 'BET', False
             # TODO: not so keen on continuing if someone bets, my hand isn't strong. THINK about it.
+
+        # bot_run23_recent_scenario3; top two pair above 10 on rainbow flop (top pait is A or K).
+        # Other flop I have second nut flush draw with overpair and inside straight draw to nut straight.
+        # SPR >= 12; I am IP to bettor. Or IP in general.
+        if (AMHOF.flopped_top_two_pair_above_ten_flop1 and AMHOF.is_flop1_rainbow and (14 in AMHOF.flop1_nums or 13 in AMHOF.flop1_nums) and
+                AMHOF.flopped_second_nut_flush_draw_flop2 and AMHOF.overpair_on_flop2 and AMHOF.flopped_inside_straight_draw_on_flop2) or \
+            (AMHOF.flopped_top_two_pair_above_ten_flop2 and AMHOF.is_flop2_rainbow and (14 in AMHOF.flop2_nums or 13 in AMHOF.flop2_nums) and
+             AMHOF.flopped_second_nut_flush_draw_flop1 and AMHOF.overpair_on_flop1 and AMHOF.flopped_inside_straight_draw_on_flop1):
+            if my_SPR_before_any_betting >= 12 and (am_i_in_position_to_bettor or (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot >= 3) or (no_players_in_pot == 2 and no_players_to_act_ahead_of_me== 0)):
+                if guy_to_right_bet_size and not has_it_been_three_bet:
+                    return 'CALL', False
+                elif not guy_to_right_bet_size:
+                    return 'BET', False
 
         # check folding, hand not strong enough
         if not guy_to_right_bet_size:

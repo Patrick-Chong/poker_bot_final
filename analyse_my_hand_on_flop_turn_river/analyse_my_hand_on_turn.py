@@ -758,6 +758,20 @@ class AnalyseTurnDecision:
             # TODO: consider adding if someone BET, if I am in position to them I think worth a call.
 
 
+        # Trips tcp against opp with shallow stack
+        # bot_run23_scenario7; I have trips tcp with 4 or more overs, opp who bet's stack is <= 1 SPR; my_spr_before_betting is like 10, i.e.he's a short stack.
+        # Other turn nothing completed, I have weak straight draw to non-nuts.
+        if highest_spr_of_bettors_and_callers <= 1 and my_SPR_before_any_betting >= 4:
+            if AMHOT.turned_trips_tcp_with_four_or_more_overcards_turn1 or AMHOT.turned_trips_tcp_with_four_or_more_overcards_turn2:
+                if guy_to_right_bet_size and not has_it_been_three_bet:
+                    return 'CALL', False
+            elif (AMHOT.turned_trips_tcp_with_three_or_more_overcards_turn1 and AMHOT.nothing_completed_turn2) or \
+                    (AMHOT.turned_trips_tcp_with_four_or_more_overcards_turn2 and AMHOT.nothing_completed_turn1):
+                if guy_to_right_bet_size and not has_it_been_three_bet:
+                    return 'CALL', False
+        # Exact same scenario as above, but SPR of opp is higher
+        # TODO: add this scenario, not sure as of now, don't mind folding actually, as good chance opp has house
+
         # dr3_scenario10 bluff catcher, I turned nut straight closed with baby flush redraw, and other turn board paired low and flush completed and I have baby flush
         # SPR of myself and opp who bet are high, like 13+, it was bet but not three bet
         # if (AMHOT.board_paired_turn1_card_on_turn2 and AMHOT.flush_completed_paired_turn1 and AMHOT.turned_nut_straight_turn2 and AMHOT.open_or_closed_straight_turn2=='C')
@@ -1460,13 +1474,13 @@ class AnalyseTurnDecision:
         # I have set with some flush draw (non-obv str8 completed) one turn, other turn I turned some straight nut flush draw
         # TODO: if it is multi-way getting it in is not so ideal as I have a draw on both turns potentially, but heads up for sure get it in
         # OR if I am in position and it is checked to me then BET.
-        # AFTER THE ABOVE, another scenario dr17 scenario4; top set on flop became second set nothign completed on turn
+        # AFTER THE ABOVE, another scenario dr17 scenario4; top set on flop became second set nothing completed on turn
         # hit second nut straight on other board with second nut flush draw. SPR opp 3.1, mine is about 10 -> SHOULD DEFO BET and it is.
         if extra_information.get('i_bet_on_flop'):
             if (AMHOT.not_obvious_straight_completed_on_turn1 and AMHOT.turned_some_set_turn1 and AMHOT.turned_some_flush_draw_on_turn1 and
-                AMHOT.turned_some_straight_turn2 and AMHOT.turned_nut_flush_draw_turn2 or AMHOT.turned_second_nut_flush_draw_turn2) or \
+                AMHOT.turned_some_straight_turn2 and AMHOT.turned_second_nut_flush_draw_turn2) or \
                 (AMHOT.not_obvious_straight_completed_on_turn2 and AMHOT.turned_some_set_turn2 and AMHOT.turned_some_flush_draw_on_turn2 and
-                 AMHOT.turned_some_straight_turn1 and AMHOT.turned_nut_flush_draw_turn1 or AMHOT.turned_second_nut_flush_draw_turn1):
+                 AMHOT.turned_some_straight_turn1 and AMHOT.turned_second_nut_flush_draw_turn1):
                 if no_players_in_pot == 2:
                     if not guy_to_right_bet_size:
                         return 'BET', False
@@ -1494,6 +1508,23 @@ class AnalyseTurnDecision:
                     # in case of raise. For now call.
                     if not has_it_been_three_bet:
                         return 'CALL', False
+
+        # bot_run23_scenario6 I was aggressor on flop heads up, checked to me on turn.
+        # I had top two pair on flop and still on turn (above 10, A or K as top card) with second nut flush draw; same on turn
+        # on other flop non-obv straight completed, and I now have second nut flus draw and inside straight draw to the nuts on that turn.
+        # SPR is just above 3 for both of us -> BET
+        # N.B. afterwards I'm not sure if non-obvious straihgt completed; it's weird it is obvious but it's not at the same time, so leave this condition out.
+        if extra_information.get('i_bet_on_flop') or extra_information.get('checked_on_flop'):
+            if (AMHOT.turned_top_two_pair_with_A_or_K_as_top_pair_turn1 and AMHOT.turned_second_nut_flush_draw_turn1 and
+                AMHOT.turned_inside_straight_draw_turn2 and AMHOT.turned_second_nut_flush_draw_turn2) or \
+                (AMHOT.turned_top_two_pair_with_A_or_K_as_top_pair_turn2 and AMHOT.turned_second_nut_flush_draw_turn2 and
+                 AMHOT.turned_inside_straight_draw_turn1 and AMHOT.turned_second_nut_flush_draw_turn1):
+                if no_players_in_pot == 2 and no_players_to_act_ahead_of_me == 0:
+                    if my_SPR_before_any_betting >= 2.5 and higest_SPR_of_other_players_in_pot >= 2.5:
+                        if not guy_to_right_bet_size:
+                            return 'BET', False
+                        # TODO: not sure if he bets if I should continue. Shallower SPR yes? With SPR of 3 and straight completed and he's betting he has to have nut straight
+                        # And SPR of 3 is enough to FOLD (I think)
 
         # bot_run60_scenario3 - very important to read test function description;
         # if I have nut CLOSED straight on flop, and then some straight on turn, the straight

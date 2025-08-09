@@ -175,6 +175,9 @@ class FillMyHandOnTurn:
         self.turned_top_two_pair_above_ten_turn1 = self.turned_top_two_pair_above_ten[0]
         self.turned_top_two_pair_above_ten_turn2 = self.turned_top_two_pair_above_ten[1]
 
+        self.turned_top_two_pair_with_A_or_K_as_top_pair_turn1 = True if self.turned_top_two_pair_turn1 and self.any_two_pair_with_A_K_top_pair_turn1 else False
+        self.turned_top_two_pair_with_A_or_K_as_top_pair_turn2 = True if self.turned_top_two_pair_turn2 and self.any_two_pair_with_A_K_top_pair_turn2 else False
+
         # top two pair or two pair with top pair on straight completed board
         # important to differentiate to the above, because in the above I've assumed
         # nothing is completed on the board!
@@ -385,6 +388,10 @@ class FillMyHandOnTurn:
         self.turned_trips_tcp_with_three_or_more_overcards = self.turned_trips_tcp_with_three_or_more_overcards_turn()
         self.turned_trips_tcp_with_three_or_more_overcards_turn1 = self.turned_trips_tcp_with_three_or_more_overcards[0]
         self.turned_trips_tcp_with_three_or_more_overcards_turn2 = self.turned_trips_tcp_with_three_or_more_overcards[1]
+
+        self.turned_trips_tcp_with_four_or_more_overcards_gen = self.turned_trips_tcp_with_four_or_more_overcards()
+        self.turned_trips_tcp_with_four_or_more_overcards_turn1 = self.turned_trips_tcp_with_four_or_more_overcards_gen[0]
+        self.turned_trips_tcp_with_four_or_more_overcards_turn2 = self.turned_trips_tcp_with_four_or_more_overcards_gen[1]
 
         # turned trips non-shared
         self.turned_trips_non_shared_gen = self.turned_trips_non_shared()
@@ -2492,6 +2499,13 @@ class FillMyHandOnTurn:
         turned_trips_tcp_with_three_or_more_overcards_turn1 = True if self.turned_trips_tcp_with_overcards_turn1 and sum(num for num in self.num_list if num > self.turn1_nums[2]) >= 3 else False
         turned_trips_tcp_with_three_or_more_overcards_turn2 = True if self.turned_trips_tcp_with_overcards_turn2 and sum(num for num in self.num_list if num > self.turn2_nums[2]) >= 3 else False
         return turned_trips_tcp_with_three_or_more_overcards_turn1, turned_trips_tcp_with_three_or_more_overcards_turn2
+
+    def turned_trips_tcp_with_four_or_more_overcards(self):
+        turned_trips_tcp_with_four_or_more_overcards_turn1 = True if self.turned_trips_tcp_with_overcards_turn1 and sum(
+            num for num in self.num_list if num > self.turn1_nums[2]) >= 4 else False
+        turned_trips_tcp_with_four_or_more_overcards_turn2 = True if self.turned_trips_tcp_with_overcards_turn2 and sum(
+            num for num in self.num_list if num > self.turn2_nums[2]) >= 4 else False
+        return turned_trips_tcp_with_four_or_more_overcards_turn1, turned_trips_tcp_with_four_or_more_overcards_turn2
 
     def turned_set_with_something_completed(self):
         turned_top_set_with_something_completed_turn1 = False
