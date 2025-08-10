@@ -1594,7 +1594,17 @@ class AnalyseFlopDecision:
                 # but equity is still too good to fold.
                 return 'CALL', False
 
-        # bot_run23_recent scenario4
+        # bot_run23_recent scenario4 I have second nut straight on a closed rainbow flop;
+        # other flop I have AKQJ10 wrap but there is a flush draw on flop that I do not have
+        # N.B. Some food for thought; I like this BET because I am in position so even if someone calls I have advantage
+        # going into future streets, so make it strict that I am last to act.
+        if (AMHOF.flopped_second_nut_straight_flop1 and AMHOF.is_flop1_rainbow and AMHOF.open_or_closed_straight_flop1=='C' and \
+            AMHOF.nut_AKQJ10_straight_non_rainbow_flop2_no_flush_redraw) or \
+            (AMHOF.flopped_second_nut_straight_flop2 and AMHOF.is_flop2_rainbow and AMHOF.open_or_closed_straight_flop2=='C' and \
+            AMHOF.nut_AKQJ10_straight_non_rainbow_flop1_no_flush_redraw):
+            if no_players_to_act_ahead_of_me == 0:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
 
         if guy_to_right_bet_size:
             return 'FOLD', False
@@ -2309,6 +2319,16 @@ class AnalyseFlopDecision:
                     return 'CALL', False
                 elif not guy_to_right_bet_size:
                     return 'BET', False
+
+
+        if (AMHOF.is_flop1_rainbow and AMHOF.flop1_one_toned and AMHOF.flopped_top_pair_with_4_overcards_do_not_complete_straight_flop1 and hand_ratings_flop2_summary.get('monster_draw')) or \
+              (AMHOF.is_flop2_rainbow and AMHOF.flop2_one_toned and AMHOF.flopped_top_pair_with_4_overcards_do_not_complete_straight_flop2 and hand_ratings_flop1_summary.get('monster_draw')):
+            if not guy_to_right_bet_size:
+                return 'BET', False
+            else:
+                # TODO consider 3 -bet I think I have too much equity to fold?
+                if not has_it_been_three_bet:
+                    return 'CALL', False
 
         # check folding, hand not strong enough
         if not guy_to_right_bet_size:

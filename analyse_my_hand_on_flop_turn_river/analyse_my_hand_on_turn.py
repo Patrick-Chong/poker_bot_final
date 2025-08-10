@@ -761,16 +761,17 @@ class AnalyseTurnDecision:
         # Trips tcp against opp with shallow stack
         # bot_run23_scenario7; I have trips tcp with 4 or more overs, opp who bet's stack is <= 1 SPR; my_spr_before_betting is like 10, i.e.he's a short stack.
         # Other turn nothing completed, I have weak straight draw to non-nuts.
-        if highest_spr_of_bettors_and_callers <= 1 and my_SPR_before_any_betting >= 4:
-            if AMHOT.turned_trips_tcp_with_four_or_more_overcards_turn1 or AMHOT.turned_trips_tcp_with_four_or_more_overcards_turn2:
-                if guy_to_right_bet_size and not has_it_been_three_bet:
-                    return 'CALL', False
-            elif (AMHOT.turned_trips_tcp_with_three_or_more_overcards_turn1 and AMHOT.nothing_completed_turn2) or \
-                    (AMHOT.turned_trips_tcp_with_four_or_more_overcards_turn2 and AMHOT.nothing_completed_turn1):
-                if guy_to_right_bet_size and not has_it_been_three_bet:
-                    return 'CALL', False
-        # Exact same scenario as above, but SPR of opp is higher
-        # TODO: add this scenario, not sure as of now, don't mind folding actually, as good chance opp has house
+        if guy_to_right_bet_size:
+            if highest_spr_of_bettors_and_callers <= 1 and my_SPR_before_any_betting >= 4:
+                if AMHOT.turned_trips_tcp_with_four_or_more_overcards_turn1 or AMHOT.turned_trips_tcp_with_four_or_more_overcards_turn2:
+                    if guy_to_right_bet_size and not has_it_been_three_bet:
+                        return 'CALL', False
+                elif (AMHOT.turned_trips_tcp_with_three_or_more_overcards_turn1 and AMHOT.nothing_completed_turn2) or \
+                        (AMHOT.turned_trips_tcp_with_four_or_more_overcards_turn2 and AMHOT.nothing_completed_turn1):
+                    if guy_to_right_bet_size and not has_it_been_three_bet:
+                        return 'CALL', False
+            # Exact same scenario as above, but SPR of opp is higher
+            # TODO: add this scenario, not sure as of now, don't mind folding actually, as good chance opp has house
 
         # dr3_scenario10 bluff catcher, I turned nut straight closed with baby flush redraw, and other turn board paired low and flush completed and I have baby flush
         # SPR of myself and opp who bet are high, like 13+, it was bet but not three bet
@@ -1344,6 +1345,17 @@ class AnalyseTurnDecision:
         if (straight_completed_on_turn_not_flop1 and AMHOT.open_or_closed_straight_turn1=='C' and AMHOT.turned_some_flush_draw_on_turn2 and AMHOT.turned_some_set_turn2) or \
                 (straight_completed_on_turn_not_flop2 and AMHOT.open_or_closed_straight_turn2 == 'C' and AMHOT.turned_some_flush_draw_on_turn1 and AMHOT.turned_some_set_turn1):
             return 'BET', False
+
+        # bot_run32_recent_scenario8 hit AKQJ10 nut straight on turn wasn't there on flop; and nut flush draw.
+        # other turn straight completed where I have higher than 10 flush draw (and inside straight draw to the nuts)
+        if not AMHOF.is_straight_completed_on_flop1 and not AMHOF.is_straight_completed_on_flop2:
+            if (AMHOT.AKQJ10_nut_straight_in_my_hand_turn1 and AMHOT.turned_nut_flush_draw_turn1 and AMHOT.turned_nut_flush_above_ten_turn2) or \
+                (AMHOT.AKQJ10_nut_straight_in_my_hand_turn2 and AMHOT.turned_nut_flush_draw_turn2 and AMHOT.turned_nut_flush_above_ten_turn1):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    # Don't think I'm ever folding?
+                    return 'CALL', False
 
         # bot_run110_scenario3 nut straight closed with flush redraw, and other board I have wrap (flop was rainbow but turn not so much)
         # Since I am getting in make sure flush is above 10.

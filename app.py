@@ -483,6 +483,8 @@ def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn
     # Otherwise, something has been misdetected.
     for pos in stack_tracker_start_of_street:
         if stack_tracker_my_turn[pos] > stack_tracker_start_of_street[pos]:
+            print(f'stack_tracker_my_turn looks like {stack_tracker_my_turn}')
+            print(f'stack_tracker_start_of_street looks like {stack_tracker_start_of_street}')
             os.system(f"echo 'For position {pos}, their start stack is detected as higher than their my turn stack, this should never happen, please look'")
             breakpoint()
 

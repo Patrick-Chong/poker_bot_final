@@ -1166,6 +1166,10 @@ class FillHandOnFlop(FlopHelper):
         self.nut_flush_draw_two_pair_with_top_pair_flop1 = True if self.flopped_two_pair_with_top_pair_flop1 and self.nut_flush_draw_flop1 else False
         self.nut_flush_draw_two_pair_with_top_pair_flop2 = True if self.flopped_two_pair_with_top_pair_flop2 and self.nut_flush_draw_flop2 else False
 
+        # See bot_run23_recent_scenario5
+        self.flopped_top_pair_with_4_overcards_do_not_complete_straight = self.flopped_top_pair_with_4_overcards_do_not_complete_straight()
+        self.flopped_top_pair_with_4_overcards_do_not_complete_straight_flop1 = self.flopped_top_pair_with_4_overcards_do_not_complete_straight[0]
+        self.flopped_top_pair_with_4_overcards_do_not_complete_straight_flop2 = self.flopped_top_pair_with_4_overcards_do_not_complete_straight[1]
 
         # Flopped made flushes
         self.how_nutted_is_my_flush_generator = self.how_nutted_is_my_flush()
@@ -1828,6 +1832,24 @@ class FillHandOnFlop(FlopHelper):
                 if 14 in self.flop2_nums and 13 in self.flop2_nums:
                     one_pair_ace_and_king_flop2_no_three_bet_pre_flop = True
         return one_pair_ace_and_king_flop1_no_three_bet_pre_flop, one_pair_ace_and_king_flop2_no_three_bet_pre_flop
+
+    def flopped_top_pair_with_4_overcards_do_not_complete_straight(self):
+        """
+        This is a special case where I have top pair in my hand, and there is a straight draw with
+        the other two lower cards, e.g. Q 3 2, and I have 4 or more overcards to the 3 2 that DO NOT complete
+        the straight, and let's say DO NOT create more straights**
+        So let's say that last bit that the difference is more than 3 spaces away.
+        """
+        flopped_top_pair_with_4_overcards_do_not_complete_straight_flop1 = False
+        flopped_top_pair_with_4_overcards_do_not_complete_straight_flop2 = False
+        if self.flop1_nums[0] - self.flop1_nums[1] >= 5 and self.flop1_nums[0] in self.num_list:
+            if len([num for num in self.num_list if num > self.flop1_nums[1] + 3]) >= 4:
+                flopped_top_pair_with_4_overcards_do_not_complete_straight_flop1 = True
+        if self.flop2_nums[0] - self.flop2_nums[1] >= 5 and self.flop2_nums[0] in self.num_list:
+            if len([num for num in self.num_list if num > self.flop2_nums[1] + 3]) >= 4:
+                flopped_top_pair_with_4_overcards_do_not_complete_straight_flop2 = True
+        return flopped_top_pair_with_4_overcards_do_not_complete_straight_flop1, flopped_top_pair_with_4_overcards_do_not_complete_straight_flop2
+
 
     def flopped_house_with_overhouse_avail(self):
         """

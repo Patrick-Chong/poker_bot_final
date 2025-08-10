@@ -244,3 +244,121 @@ class TestScenarios(TestFlopScenarios):
         breakpoint()
         assert action_on_flop == 'CALL'
         assert check_raise_hand_condition
+
+# bot_run23 36:16
+    def test_bot_run_scenario5(self):
+        """
+        It is full-ring and I am OOP.
+
+        Checked to me, and I have nut flush draw with two inside straight draws to the nuts one flop.
+        If you think about it, it is like nut wrap nut flush draw in a sense! But maybe slightly weaker.
+
+        Other flop is dryish- one-toned straight, and I have top pair; with lots of overpairs to the cards on the flop.
+        (I have two backdoor flushes too! Which is quite crucial)
+
+        I Should bet to raise amount in pot.
+
+        Code around the nut flush draw and two inside straight draws to the nuts.
+        (Or rate it monster_draw- ahh yes it is already rated monster).
+
+        May need to create a new attribute for it. No need, it's rated monster already.
+
+        So what's missing is the other flop;
+        Code up: top pair, one-toned straight draw; where straight draw is with lower cards, i.e. space between first two flop cards is let's say 5.
+        Then code up either:
+        - I have at least 4 overcards to the smaller cards, which DO NOT complete the straight
+        OR
+        - two backdoor flush draws
+        """
+        my_position = 2
+        num_list = [14, 12, 9, 8, 7, 6]
+        suit_list = ['H', 'S', 'H', 'S', 'D', 'C']
+        big_blind = 0.1
+
+        flop1, flop2 = [[12, 'H'], [3, 'C'], [2, 'S']], [[11, 'H'], [10, 'D'], [2, 'H']]
+        biggest_bet = 0.0
+        pot_size = 1.8
+        guy_to_right_bet_size = False
+        has_it_been_three_bet = False
+        fold_tracker = {3: False, 4: False, 5: False, 6: False, 1: False, 2: False}
+        no_players_to_act_ahead_of_me = 4
+        no_players_in_pot = 6
+        my_SPR = 12.5
+        my_SPR_before_any_betting = 12.5
+        stack_tracker_start_of_street = {2: 22.5, 3: 30.8, 4: 12.3, 5: 12.6, 6: 8.1, 1: 4.2}
+        stack_tracker_my_turn_on_flop = {2: 22.5, 3: 30.8, 4: 12.3, 5: 12.6, 6: 8.1, 1: 4.2}
+        SPR_of_table_not_including_me = {3: 17.11, 4: 6.83, 5: 7.0, 6: 4.5, 1: 2.33}
+        am_i_in_position_to_bettor = False
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
+                             'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False,
+                             'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 6}
+        # action_on_flop = CALL
+        bet_tracker = {5: False, 1: False, 4: False, 6: False, 2: False}
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list,
+                                                                                                        suit_list,
+                                                                                                        flop1, flop2,
+                                                                                                        my_position,
+                                                                                                        extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position,
+                                                                       num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary,
+                                                                       hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information, no_players_to_act_ahead_of_me,
+                                                                       my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet,
+                                                                       no_players_in_pot, SPR_of_table_not_including_me,
+                                                                       am_i_in_position_to_bettor, bet_tracker)
+        breakpoint()
+        assert action_on_flop == 'CALL'
+        assert check_raise_hand_condition
+
+
+# bot_run23 46:17
+    def test_bot_run_scenario6(self):
+        """
+        Flow issue! I think this is a very good example of how it can get into that weird state where it just lags out.
+        TODO:
+        """
+        my_position = 3
+        num_list = [10, 9, 8, 7, 6, 2]
+        suit_list = ['C', 'D', 'S', 'H', 'S', 'D']
+        big_blind = 0.1
+
+        flop1, flop2 = [[10, 'S'], [7, 'C'], [5, 'H']], [[12, 'D'], [8, 'D'], [8, 'C']]
+        biggest_bet = 4.5
+        pot_size = 90.0
+        guy_to_right_bet_size = True
+        has_it_been_three_bet = False
+        fold_tracker = {4: False, 5: True, 6: True, 1: False, 2: True, 3: False}
+        no_players_to_act_ahead_of_me = 4
+        no_players_in_pot = 3
+        my_SPR = 4.96
+        my_SPR_before_any_betting = 5
+        SPR_of_table_not_including_me = {4: 36, 5: 14, 6: 14, 1: 9, 2: 0.05}
+        am_i_in_position_to_bettor = False
+        extra_information = {'my_on_flop_action': 'BET', 'i_bet_on_flop': True, 'opp_bet_on_flop': False,
+                             'checked_on_flop': False, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False,
+                             'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 6}
+        # action_on_flop = BET
+        bet_tracker = {5: False, 1: True, 4: True, 6: False, 2: False}
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list,
+                                                                                                        suit_list,
+                                                                                                        flop1, flop2,
+                                                                                                        my_position,
+                                                                                                        extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position,
+                                                                       num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary,
+                                                                       hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information, no_players_to_act_ahead_of_me,
+                                                                       my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet,
+                                                                       no_players_in_pot, SPR_of_table_not_including_me,
+                                                                       am_i_in_position_to_bettor, bet_tracker)
+        breakpoint()
+        assert action_on_flop == 'CALL'
+        assert check_raise_hand_condition

@@ -1394,29 +1394,23 @@ class FillMyHandOnTurn:
         two_cards_completing_AKQJ10_straight_turn2 = []
         AKQJ10_nums_turn1 = [14, 13, 12, 11, 10]
         AKQJ10_nums_turn2 = [14, 13, 12, 11, 10]
-        if self.turn1_nums[0] in AKQJ10_nums_turn1:
-            AKQJ10_nums_turn1.remove(self.turn1_nums[0])
-        if self.turn1_nums[1] in AKQJ10_nums_turn1:
-            AKQJ10_nums_turn1.remove(self.turn1_nums[1])
-        if self.turn1_nums[2] in AKQJ10_nums_turn1:
-            AKQJ10_nums_turn1.remove(self.turn1_nums[2])
-        if len(AKQJ10_nums_turn1) == 2:
-            two_cards_completing_AKQJ10_straight_turn1 = [AKQJ10_nums_turn1]
-        if self.turn2_nums[0] in AKQJ10_nums_turn2:
-            AKQJ10_nums_turn2.remove(self.turn2_nums[0])
-        if self.turn2_nums[1] in AKQJ10_nums_turn2:
-            AKQJ10_nums_turn2.remove(self.turn2_nums[1])
-        if self.turn2_nums[2] in AKQJ10_nums_turn2:
-            AKQJ10_nums_turn2.remove(self.turn2_nums[2])
-        if len(AKQJ10_nums_turn1) == 2:
-            two_cards_completing_AKQJ10_straight_turn2 = [AKQJ10_nums_turn2]
+        turn1_nums_set_ten_above = list(set(num for num in self.turn1_nums if num >= 10))
+        turn2_nums_set_ten_above = list(set(num for num in self.turn2_nums if num >= 10))
+        turn1_nums_AKQJ10_count = len([num for num in turn1_nums_set_ten_above if num in AKQJ10_nums_turn1])
+        turn2_nums_AKQJ10_count = len([num for num in turn2_nums_set_ten_above if num in AKQJ10_nums_turn2])
 
-        # Nullifying
-        if self.did_board_pair_on_turn1 or self.did_flush_completed_on_turn1:
-            two_cards_completing_AKQJ10_straight_turn1 = []
-        if self.did_board_pair_on_turn2 or self.did_flush_completed_on_turn2:
-            two_cards_completing_AKQJ10_straight_turn2 = []
-
+        if turn1_nums_AKQJ10_count == 3:
+            two_cards_completing_AKQJ10_straight_turn1 = [[num for num in AKQJ10_nums_turn1 if num not in turn1_nums_set_ten_above]]
+        if turn2_nums_AKQJ10_count == 3:
+            two_cards_completing_AKQJ10_straight_turn2 = [[num for num in AKQJ10_nums_turn2 if num not in turn2_nums_set_ten_above]]
+        if turn1_nums_AKQJ10_count == 4:
+            gap_num = [num for num in AKQJ10_nums_turn1 if num not in turn1_nums_set_ten_above][0]
+            for num in turn1_nums_set_ten_above:
+                two_cards_completing_AKQJ10_straight_turn1.append([gap_num, num])
+        if turn2_nums_AKQJ10_count == 4:
+            gap_num = [num for num in AKQJ10_nums_turn2 if num not in turn2_nums_set_ten_above][0]
+            for num in turn2_nums_set_ten_above:
+                two_cards_completing_AKQJ10_straight_turn2.append([gap_num, num])
         return two_cards_completing_AKQJ10_straight_turn1, two_cards_completing_AKQJ10_straight_turn2
 
     def not_obvious_straight_completed_on_turn(self, AMHOF):
@@ -2103,13 +2097,18 @@ class FillMyHandOnTurn:
         # N.B. Nullification is done when generating the two card completing combis, so no need to do it here
         AKQJ10_nut_straight_in_my_hand_turn1 = False
         AKQJ10_nut_straight_in_my_hand_turn2 = False
-
         if self.two_cards_completing_AKQJ10_straight_turn1:
             if any(all(card in self.num_list for card in two_card_combi) for two_card_combi in self.two_cards_completing_AKQJ10_straight_turn1):
                 AKQJ10_nut_straight_in_my_hand_turn1 = True
         if self.two_cards_completing_AKQJ10_straight_turn2:
             if any(all(card in self.num_list for card in two_card_combi) for two_card_combi in self.two_cards_completing_AKQJ10_straight_turn2):
                 AKQJ10_nut_straight_in_my_hand_turn2 = True
+
+        # Nullifying
+        if self.did_board_pair_on_turn1 or self.did_flush_completed_on_turn1:
+            AKQJ10_nut_straight_in_my_hand_turn1 = False
+        if self.did_board_pair_on_turn2 or self.did_flush_completed_on_turn2:
+            AKQJ10_nut_straight_in_my_hand_turn2 = False
 
         return AKQJ10_nut_straight_in_my_hand_turn1, AKQJ10_nut_straight_in_my_hand_turn2
 
