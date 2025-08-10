@@ -315,11 +315,75 @@ class TestScenarios(TestFlopScenarios):
         assert check_raise_hand_condition
 
 
-# bot_run23 46:17
+# bot_run23 46:56
     def test_bot_run_scenario6(self):
         """
         Flow issue! I think this is a very good example of how it can get into that weird state where it just lags out.
-        TODO:
+
+        TODO:  VERY VERY VERY IMPORTANT;
+        TODO:  LOOK AT THIS SCENARIO AND THE ONE AFTER THIS (SCENARIO7) SAME FLOW ISSUE!!
+        TODO:  NOTICED THE SIMILARITY!!!!
+
+        TODO: both of them get stuck right after it prints 'Real bet detected'
+
+        TODO: found the issue... it is stuck in the while lop in am_i_in_position_to_bettor_calculator
+
+        TODO: it's because when someone min bets 0.1 for example, I think because I am round it, it doesn't come up in
+        # bet_tracker!  which is causes the infinite loop!
+
+        TODO: Solution is to round stack_tackers to 2 dp, rather than 1 dp.
+
+
+        TODO: MAKE CHANGES IN screenshot_to_float, which is where the stacks are being set
+        DONE - corrected it, it is right at the end of the function; I've tested it too :)
+        """
+        my_position = 3
+        num_list = [10, 9, 8, 7, 6, 2]
+        suit_list = ['C', 'D', 'S', 'H', 'S', 'D']
+        big_blind = 0.1
+
+        flop1, flop2 = [[10, 'S'], [7, 'C'], [5, 'H']], [[12, 'D'], [8, 'D'], [8, 'C']]
+        biggest_bet = 4.5
+        pot_size = 90.0
+        guy_to_right_bet_size = True
+        has_it_been_three_bet = False
+        fold_tracker = {4: False, 5: True, 6: True, 1: False, 2: True, 3: False}
+        no_players_to_act_ahead_of_me = 4
+        no_players_in_pot = 3
+        my_SPR = 4.96
+        my_SPR_before_any_betting = 5
+        SPR_of_table_not_including_me = {4: 36, 5: 14, 6: 14, 1: 9, 2: 0.05}
+        am_i_in_position_to_bettor = False
+        extra_information = {'my_on_flop_action': 'BET', 'i_bet_on_flop': True, 'opp_bet_on_flop': False,
+                             'checked_on_flop': False, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False,
+                             'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 6}
+        # action_on_flop = BET
+        bet_tracker = {5: False, 1: True, 4: True, 6: False, 2: False}
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list,
+                                                                                                        suit_list,
+                                                                                                        flop1, flop2,
+                                                                                                        my_position,
+                                                                                                        extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position,
+                                                                       num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary,
+                                                                       hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information, no_players_to_act_ahead_of_me,
+                                                                       my_SPR,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet,
+                                                                       no_players_in_pot, SPR_of_table_not_including_me,
+                                                                       am_i_in_position_to_bettor, bet_tracker)
+        breakpoint()
+        assert action_on_flop == 'CALL'
+        assert check_raise_hand_condition
+
+# bot_run23 48:18
+    def test_bot_run_scenario7(self):
+        """
+        ANOTHER FLOW ISSUE
+
         """
         my_position = 3
         num_list = [10, 9, 8, 7, 6, 2]

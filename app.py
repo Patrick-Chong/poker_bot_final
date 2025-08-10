@@ -105,7 +105,7 @@ def am_i_in_position_to_bettor_calculator(bet_tracker, guy_to_right_bet_size, my
     this function is to check if I am in position, then I am betting. So if no one has bet,
     return False.
     """
-    if guy_to_right_bet_size:
+    if any(bet_tracker[opp] for opp in bet_tracker):
         potential_orange = my_position -1
         if potential_orange == 0:
             potential_orange = 6
@@ -113,12 +113,18 @@ def am_i_in_position_to_bettor_calculator(bet_tracker, guy_to_right_bet_size, my
             potential_orange -= 1
             if potential_orange == 0:
                 potential_orange = 6
-        # potential_orange points to the position of the first orange
-        # plaque found going anti-clockwise
+        # potential_orange points to the position of first orange going anti-clockwise
         if potential_orange > my_position:
             return False, potential_orange
         else:
             return True, potential_orange
+    else:
+        print(f'bet_tracker looks like: {bet_tracker}')
+        logger.info(f'bet_tracker looks like: {bet_tracker}')
+        os.system(
+            f"echo 'Someone bet, but inside am I in position calculator no bets in bet_tracker'")
+        os.system(
+            "say 'Someone bet, but inside am I in position calculator no bets in bet_tracker'")
     return False, None
 
 
@@ -263,16 +269,22 @@ def are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
 
 def check_real_bet(biggest_bet, pot_size, stack_tracker_my_turn,
                    hand_ratings_board1_summary, hand_ratings_board2_summary, my_position,
-                   street_we_are_on,
+                   street_we_are_on, total_pot_incl_bets=None,
                    AMHOF=None, AMHOT=None, AMHOR=None):
     """This function will check if someone bet < 30% pot, as I will treat this as a check.
        It will account for the fact that if others called behind the bet.
     """
     if stack_tracker_my_turn.get(my_position) <= 0.20 * pot_size:
+        print(f'My stack is less than 20% of the pot, never FOLDING.')
         logger.info(f'My stack is less than 20% of the pot, never FOLDING.')
-        # by treating it as a Fake bet it will call if someone bets
-        #TODO: change False to True, just like below changing it for testing
+        # *****BY treating it as a Fake bet it will call if someone bets
         return False
+    if total_pot_incl_bets:
+        total_bets_so_far = total_pot_incl_bets - pot_size
+        if total_bets_so_far < 0.3 * pot_size:
+            print('Fake bet detected, total_bets is less than a third of pot_size')
+            logger.info('Fake bet detected, total_bets is less than a third of pot_size')
+            return False
 
     # If anyone BET, check if it is 'real'
     if biggest_bet:
@@ -486,6 +498,7 @@ def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn
             print(f'stack_tracker_my_turn looks like {stack_tracker_my_turn}')
             print(f'stack_tracker_start_of_street looks like {stack_tracker_start_of_street}')
             os.system(f"echo 'For position {pos}, their start stack is detected as higher than their my turn stack, this should never happen, please look'")
+            os.system("say 'For position {pos}, their start stack is detected as higher than their my turn stack, this should never happen, please look'")
             breakpoint()
 
     # bot_run21_2_flop_scenario1;
@@ -542,6 +555,7 @@ def pot_size_total_pot_size_not_same_but_biggest_bet_is_zero(stack_tracker_start
     print('detected total pot size not same as pot size, but biggest bet is zero, so something has gone wrong, setting biggest bet to pot size')
     logger.info('detected total pot size not same as pot size, but biggest bet is zero, so something has gone wrong, setting biggest bet to pot size')
     os.system("echo 'PLEASE LOOK, detected total pot size not same as pot size, but biggest bet is zero, so something has gone wrong, setting biggest bet to pot size'")
+    os.system("say 'PLEASE LOOK, detected total pot size not same as pot size, but biggest bet is zero, so something has gone wrong, setting biggest bet to pot size'")
     print(f'stack_tracker_start_of_street looks like: {stack_tracker_start_of_street}')
     print(f'stack_tracker_my_turn_on_flop looks like: {stack_tracker_my_turn}')
     print(f'pot_size looks like: {pot_size}')
@@ -578,7 +592,7 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
     # Below can easily be calculated by comparing stack sizes as described above
     guy_to_right_bet_size = check_real_bet(biggest_bet, pot_size, stack_tracker_my_turn_on_flop,
                                            hand_ratings_flop1_summary, hand_ratings_flop2_summary, my_position,
-                                           street_we_are_on, AMHOF=AMHOF)
+                                           street_we_are_on, total_pot_incl_bets=total_pot_incl_bets, AMHOF=AMHOF)
     guy_to_right_bet_size = False if is_pot_size_same_as_total_pot_size else guy_to_right_bet_size
     has_it_been_three_bet = True if check_real_three_bet(biggest_bet, pot_size) else False
 
@@ -686,7 +700,7 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
     # Below can easily be calculated by comparing stack sizes as described above
     guy_to_right_bet_size = check_real_bet(biggest_bet, pot_size, stack_tracker_my_turn_on_turn,
                                            hand_ratings_turn1_summary, hand_ratings_turn2_summary, my_position,
-                                           street_we_are_on, AMHOT=AMHOT)
+                                           street_we_are_on, total_pot_incl_bets=total_pot_incl_bets, AMHOT=AMHOT)
     guy_to_right_bet_size = False if is_pot_size_same_as_total_pot_size else guy_to_right_bet_size
     has_it_been_three_bet = True if check_real_three_bet(biggest_bet, pot_size) else False
 
@@ -817,7 +831,7 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
     # Below can easily be calculated by comparing stack sizes as described above
     guy_to_right_bet_size = check_real_bet(biggest_bet, pot_size, stack_tracker_my_turn_on_river,
                                            hand_ratings_river1_summary, hand_ratings_river2_summary, my_position,
-                                           street_we_are_on, AMHOR=AMHOR)
+                                           street_we_are_on, total_pot_incl_bets=total_pot_incl_bets,AMHOR=AMHOR)
     guy_to_right_bet_size = False if is_pot_size_same_as_total_pot_size else guy_to_right_bet_size
     has_it_been_three_bet = True if check_real_three_bet(biggest_bet, pot_size) else False
 

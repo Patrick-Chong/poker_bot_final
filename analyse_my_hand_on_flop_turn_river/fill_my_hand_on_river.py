@@ -92,6 +92,10 @@ class FillMyHandOnRiver:
 
         self.did_i_river_flush_on_river1, self.did_i_river_flush_on_river2 = self.did_i_river_flush_on_river()
 
+        self.no_flush_completed_with_board_pair_on_river_gen = self.no_flush_completed_with_board_pair_on_river()
+        self.no_flush_completed_with_board_pair_on_river1 = self.no_flush_completed_with_board_pair_on_river_gen[0]
+        self.no_flush_completed_with_board_pair_on_river2 = self.no_flush_completed_with_board_pair_on_river_gen[1]
+
         self.did_i_river_straight_on_river1, self.did_i_river_straight_on_river2 = self.did_i_river_straight_on_river()
         self.rivered_second_nut_straight_gen = self.rivered_second_nut_straight()
         self.rivered_second_nut_straight_river1 = self.rivered_second_nut_straight_gen[0]
@@ -855,6 +859,19 @@ class FillMyHandOnRiver:
         did_i_river_any_flush_river1 = False if self.did_board_pair_on_river1 else did_i_river_any_flush_river1
         did_i_river_any_flush_river2 = False if self.did_board_pair_on_river2 else did_i_river_any_flush_river2
         return did_i_river_any_flush_river1, did_i_river_any_flush_river2
+
+    def no_flush_completed_with_board_pair_on_river(self):
+        no_flush_completed_with_board_pair_on_river1 = False
+        no_flush_completed_with_board_pair_on_river2 = False
+        if self.did_board_pair_on_river1:
+            suit_count_river1 = Counter(self.river1_suit)
+            if not any(suit_count > 2 for suit_count in suit_count_river1.values()):
+                no_flush_completed_with_board_pair_on_river1 = True
+        if self.did_board_pair_on_river2:
+            suit_count_river2 = Counter(self.river2_suit)
+            if not any(suit_count > 2 for suit_count in suit_count_river2.values()):
+                no_flush_completed_with_board_pair_on_river2 = True
+        return no_flush_completed_with_board_pair_on_river1, no_flush_completed_with_board_pair_on_river2
 
     def did_i_river_straight_on_river(self):
         """

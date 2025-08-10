@@ -1346,11 +1346,11 @@ class AnalyseTurnDecision:
                 (straight_completed_on_turn_not_flop2 and AMHOT.open_or_closed_straight_turn2 == 'C' and AMHOT.turned_some_flush_draw_on_turn1 and AMHOT.turned_some_set_turn1):
             return 'BET', False
 
-        # bot_run32_recent_scenario8 hit AKQJ10 nut straight on turn wasn't there on flop; and nut flush draw.
+        # bot_run23_recent_scenario8 hit AKQJ10 nut straight on turn wasn't there on flop; and nut flush draw.
         # other turn straight completed where I have higher than 10 flush draw (and inside straight draw to the nuts)
         if not AMHOF.is_straight_completed_on_flop1 and not AMHOF.is_straight_completed_on_flop2:
-            if (AMHOT.AKQJ10_nut_straight_in_my_hand_turn1 and AMHOT.turned_nut_flush_draw_turn1 and AMHOT.turned_nut_flush_above_ten_turn2) or \
-                (AMHOT.AKQJ10_nut_straight_in_my_hand_turn2 and AMHOT.turned_nut_flush_draw_turn2 and AMHOT.turned_nut_flush_above_ten_turn1):
+            if (AMHOT.AKQJ10_nut_straight_in_my_hand_turn1 and AMHOT.turned_nut_flush_draw_turn1 and AMHOT.turned_flush_draw_above_ten_turn2) or \
+                (AMHOT.AKQJ10_nut_straight_in_my_hand_turn2 and AMHOT.turned_nut_flush_draw_turn2 and AMHOT.turned_flush_draw_above_ten_turn1):
                 if not guy_to_right_bet_size:
                     return 'BET', False
                 else:

@@ -469,6 +469,21 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     if not has_it_been_three_bet:
                         return 'CALL', False
 
+        # bot_run23 recent scenario24, heads up, I had nut straight on turn and board paired on river,
+        # other river I had second nut flush draw and it completed on river.
+        # SPR between myself and opp is < 1. SHOULD BET AND GET IT IN FOR SURE in any circumstances
+        # N.B. in real scenario it was full ring, and I should defo fold.
+        if (AMHOT.turned_nut_straight_turn1 and AMHOR.did_board_pair_on_river1 and AMHOR.no_flush_completed_with_board_pair_on_river1 and
+                AMHOT.turned_second_nut_flush_draw_turn2 and  AMHOR.did_i_river_flush_on_river2 == 'some') or \
+            (AMHOT.turned_nut_straight_turn2 and AMHOR.did_board_pair_on_river2 and AMHOR.no_flush_completed_with_board_pair_on_river2 and
+                AMHOT.turned_second_nut_flush_draw_turn1 and AMHOR.did_i_river_flush_on_river1 == 'some'):
+            if no_players_in_pot == 2:
+                if my_SPR_before_any_betting <= 1 or highest_SPR_of_other_players_in_pot <= 1:
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+                    else:
+                        return 'CALL', False
+
         if guy_to_right_bet_size:
             return 'FOLD', False
         else:

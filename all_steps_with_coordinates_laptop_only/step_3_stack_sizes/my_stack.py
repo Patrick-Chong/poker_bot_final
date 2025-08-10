@@ -116,132 +116,7 @@ def get_total_pot_including_bets(image_all_stacks, pot_size):
 	except:
 		print(f'total_pot_size could not be detected, it looks like {total_pot_size}')
 		return None
-	# try:
-	# 	total_pot_size = [char for char in total_pot_size if char.isdigit()]
-	# 	final_total_pot_size = ''.join(total_pot_size)  # it is a string here
-	# 	if final_total_pot_size:
-	# 		if final_total_pot_size[0] == '0' and len(final_total_pot_size) >= 2:
-	# 			return float(final_total_pot_size[0] + '.' + final_total_pot_size[1:])
-	#
-	# 	# TODO: monitor: I am going to assume that decimal place is always detected.
-	# 	# If not, then need to think of a way around knowing when it is actually there and when it is not.
-	# 	if '.' in pot_size:
-	# 		if len(final_total_pot_size) == 3:
-	# 			return float(final_total_pot_size[0] + '.' + final_total_pot_size[1:])
-	# 		elif len(final_total_pot_size) == 4:
-	# 			return float(final_total_pot_size[:2] + '.' + final_total_pot_size[2:])
-	# 		elif len(final_total_pot_size) == 5:
-	# 			return float(final_total_pot_size[:3] + '.' + final_total_pot_size[3:])
-	# 		else:
-	# 			print(f'More than 5 digits detected for final_total_pot_size, final_total_pot_size looks like {final_total_pot_size}')
-	# 			raise Exception(
-	# 				f'More than 5 digits detected for final_total_pot_size, final_total_pot_size looks like {final_total_pot_size}')
-	# except:
-	# 	final_total_pot_size = None
-	# 	print(f'final_total_pot_size could not be detected, it looks like {final_total_pot_size}')
-	# 	return final_total_pot_size
 
-
-def get_stack_sizes_and_pot_size(my_position, big_blind):
-	"""
-	crop_rectangle tuple represents
-	(LEFT, UPPER, RIGHT, LOWER).
-	"""
-	stack_tracker = dict()
-	# App coordinates
-
-	big_ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png", region=(
-		565, 448, 800, 982))
-	# big_ss.show()
-
-	# Grab stacks from each position in the ss
-	image_all_stacks = Image.open(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png")
-	# (LEFT, UPPER, RIGHT, LOWER).
-	stack_segments = [(300, 940,388, 964),
-					  (16, 641,108, 671),
-					  (54, 242,150, 275),
-					  (306, 18,382, 40),
-					  (549, 242,622, 275),
-					  (582, 641,675, 671),
-					  ]
-	current_pos = my_position
-	for pos, stack_position in enumerate(stack_segments, 1):
-		# if pos == 4:
-		# start with my stack and go round clockwise
-		cropped_im = image_all_stacks.crop(stack_position)
-		# cropped_im.show()
-		# breakpoint()
-		cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png")
-		cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png"
-		new_im = Image.open(cropped_im_path)
-		current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
-		# breakpoint()
-		# Usually current_stack looks like 10.01/n, and the /n is the last char and counts as one char.
-		if current_stack:
-			current_stack = current_stack[:len(current_stack)-1]
-		else:
-			current_stack = 0
-		# start by filling in my stack, for first loop where pos=1
-		stack_tracker[current_pos] = current_stack
-		current_pos += 1  # moving current_pos clockwise starting from my position
-		current_pos = current_pos % 7
-
-		# To adjust for the fact that modulo has 0 but my positions start from 1
-		if current_pos == 0:
-			current_pos = 1
-
-	valid_numbers_and_decimals = '1234567890.'
-	# Cleaning up the stack sizes, they will be floats after the clean
-	for key in stack_tracker:
-		if not all([num in valid_numbers_and_decimals for num in stack_tracker[key]]):
-			# seat is empty, so set stack to 0
-			stack_tracker[key] = 0
-			continue
-		stack = stack_tracker.get(key)
-		hand = ''
-		for num in stack:
-			if num == '.' or num == '':
-				# this is if someone has gone all in, their stack will be 0.
-				pass
-			else:
-				try:
-					int(num)
-					hand = hand + num
-				except:
-					pass
-
-		# If no decimals detected in someone's stack then it is a whole number
-		hand = hand[:len(hand)-2] + '.' + hand[len(hand)-2:] if '.' in stack else hand
-
-		try:
-			stack_tracker[key] = float(hand)
-		except:
-			try:
-				# REMINDER: WHEN THIS SCRIPT IS RUN IN ISOLATION, I.E. NOT PART OF THE BOT the below will set every stack
-				# that cannot be detected (i.e. an empty seat) it will set it to the value of an existing stack that is
-				# in the hand.
-				# But when running real thing - we consider people who have folded and set their stack to 0.
-
-				# N.B. sometimes for some reason the below breaks with: - ValueError: could not convert string to float: 'KYA}\n'
-				# SO I AM ADDING SOMETHING NEW BELOW: WHICH IS TO TRY DETECT IT A SECOND TIME!
-				stack_tracker[key] = float(stack_tracker[my_position])
-			except:
-				# TRY detecting my hand one more time
-				# my stack
-				stack1 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack1.png", region=(
-					875, 1383, 77, 30))
-				im = Image.open(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack1.png")
-				new_im = im.resize((100, 45))
-				current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
-
-				stack_tracker[key] = current_stack
-				try:
-					stack_tracker[key] = float(stack_tracker[my_position])
-				except:
-					logger.info(f'tried detecting my stack twice, but it does not work, detected as {current_stack}')
-					# raise Exception
-	pot_size = get_pot_size(image_all_stacks)
-	return stack_tracker, pot_size
 
 def get_pot_size(image_all_stacks):
 	"""
@@ -375,7 +250,10 @@ def back_up_stack_detection(stack_tracker, current_pos, fold_tracker, my_positio
 
 def screenshot_to_float(current_stack):
 	"""Code below was in the main get_stack_sizes_and_pot_size_and_fold_tracker
-	function, but moving it out to make things clearer."""
+	function, but moving it out to make things clearer.
+
+	Food for thought: ignore the '.' and place it myself after collecting all the digits?
+	"""
 
 	# Very often a weird char is detected in stack, but the numbers are all correct,
 	# so what I'll do is keep all the numbers and remove everything else, and
@@ -409,7 +287,7 @@ def screenshot_to_float(current_stack):
 			current_stack = temp_stack[0] + '.' + temp_stack[1:3]
 	if '.' in current_stack:
 		decimal_index = current_stack.index('.')
-		current_stack = current_stack[:decimal_index + 2]
+		current_stack = current_stack[:decimal_index + 3]
 	return current_stack
 
 
