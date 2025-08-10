@@ -1145,7 +1145,9 @@ class AnalyseFlopDecision:
                 if no_players_in_pot >= 3:
                     return 'CALL', False
         # bot_run24_recent scenario1 top set noth completed one-toned straight,
-        # other flop closed straight completed (rainbow flop) and I am blocking two of the cards
+        # other flop closed straight completed (rainbow flop) and I am blocking two of the straight completing cards, and I have
+        # a straight draw; 8 8 7 in my hand and 9 7 6 on flop
+
 
         # Check/Folding
         if guy_to_right_bet_size:

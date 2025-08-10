@@ -539,8 +539,9 @@ def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn
 
                 # we'll allow one stack at most to be same or larger than the pos stack, if more found then divide pos's stack by the diff in digits
                 if digit_count_stacks_greater_than_equal_to_digit_diff_of_pos <= 1:
-                    divisor = 10 * digit_diff_of_pos
-                    stack_tracker_start_of_street[pos] = stack_tracker_start_of_street[pos] / divisor
+                    if digit_diff_of_pos:
+                        divisor = 10 * digit_diff_of_pos
+                        stack_tracker_start_of_street[pos] = stack_tracker_start_of_street[pos] / divisor
 
     return stack_tracker_start_of_street, stack_tracker_my_turn
 

@@ -41,6 +41,9 @@ class TestScenarios(TestFlopScenarios):
         Or just code the betting for now, can deal with raises later when we hit that scenario.
 
         In this case I bet manually and everyone folded.
+
+        CODING:
+        - Creating new flop attribute where I am blocking the straight completing cards.
         """
         my_position = 1
         num_list = [14, 11, 11, 8, 8, 7]
