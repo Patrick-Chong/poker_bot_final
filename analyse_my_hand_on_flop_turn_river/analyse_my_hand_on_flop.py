@@ -1135,7 +1135,8 @@ class AnalyseFlopDecision:
                     return 'CALL', False
 
         # bot_run7 recent top set noth completed one toned straight on this flop.
-        # Other flop straight completed with flush draw, I am blocking the straight with two of the cards in my hand, but this doesn't matter as much
+        # Other flop straight completed with flush draw, I am blocking the straight with two of the cards in my hand,
+        # but this doesn't matter as much
         # SPR are high, someone bet, I am OOP with 3 other players to act. I should call at least once.
         # Let's say SPR is at least 10 for myself and bettor to continue
         if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flop1_one_toned and AMHOF.is_straight_completed_on_flop2) or \
@@ -1143,6 +1144,8 @@ class AnalyseFlopDecision:
             if guy_to_right_bet_size and not has_it_been_three_bet and my_SPR_before_any_betting >= 10 and lowest_spr_of_bettors_and_callers >= 10:
                 if no_players_in_pot >= 3:
                     return 'CALL', False
+        # bot_run24_recent scenario1 top set noth completed one-toned straight,
+        # other flop closed straight completed (rainbow flop) and I am blocking two of the cards
 
         # Check/Folding
         if guy_to_right_bet_size:
