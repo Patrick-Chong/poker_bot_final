@@ -419,7 +419,7 @@ def check_real_raise(biggest_bet, pot_size, has_it_been_three_bet):
 
 
 def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn, my_position,
-                            fold_tracker, second_attempt=False):
+                            fold_tracker, second_attempt=False, total_pot_incl_bets=0):
     """
     See dr17_scenario2 on turn.
 
@@ -519,7 +519,7 @@ def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn
 
             stack_tracker_my_turn, _, _, _, _ = get_stack_sizes_and_pot_size_and_fold_tracker(my_position)
             if not second_attempt:
-                validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn, my_position, fold_tracker, second_attempt=True)
+                validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn, my_position, fold_tracker, second_attempt=True, total_pot_incl_bets=0)
             else:
                 print(f're-adjusting start of street stack for position {pos}')
                 logger.info(f're-adjusting start of street stack for position {pos}')
@@ -542,6 +542,16 @@ def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn
                     if digit_diff_of_pos:
                         divisor = 10 * digit_diff_of_pos
                         stack_tracker_start_of_street[pos] = stack_tracker_start_of_street[pos] / divisor
+
+    # bot_run24_recent 24:20
+    # if someone has gone all in, but total_pot_incl_bets is not at least more than their all-in, something is not right
+    # TODO: I couldn't figure out why the stack was being set to 0, even though they have not folded, which is why I am adding this for now
+    if total_pot_size_incl_bets:
+        for pos in fold_tracker:
+            if not fold_tracker[pos] and stack_tracker_my_turn[pos] == 0 and stack_tracker_start_of_street[pos] != 0:
+                if total_pot_size_incl_bets < (stack_tracker_my_turn[pos] - stack_tracker_start_of_street[pos]):
+                    os.system(f"echo 'Someone has gone all in, but total_pot_incl_bets is not at least more than their all-in, PLEASE LOOK'")
+                    os.system("say 'Someone has gone all in, but total_pot_incl_bets is not at least more than their all-in, PLEASE LOOK'")
 
     return stack_tracker_start_of_street, stack_tracker_my_turn
 
@@ -572,20 +582,24 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
     stack_tracker_my_turn_on_flop, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size,\
         total_pot_incl_bets = get_stack_sizes_and_pot_size_and_fold_tracker(my_position)
     stack_tracker_start_of_street, stack_tracker_my_turn_on_flop = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_flop,
-                                                                                           my_position, fold_tracker)
+                                                                                           my_position, fold_tracker, total_pot_incl_bets=total_pot_incl_bets)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     biggest_bet = max(stack_tracker_start_of_street[opp] - stack_tracker_my_turn_on_flop[opp] for opp in fold_tracker if not fold_tracker[opp])
+
+    # dr18_8:51 see logs; often pot is detected as 100X less than it is
+    pot_size = pot_size * 100 if (pot_size < 1 and big_blind > 0.1) else pot_size
+    if total_pot_incl_bets:
+        pot_size = pot_size * 100 if total_pot_incl_bets == pot_size * 100 else pot_size
+        if pot_size > total_pot_incl_bets:
+            os.system("echo 'pot size is greater than total pot size, dividing pot size by 100'")
+            os.system("say 'pot size is greater than total pot size, dividing pot size by 100'")
+            pot_size = pot_size / 100
 
     # See bot_run7_recent 30:33
     if is_pot_size_same_as_total_pot_size is False and not biggest_bet:
         pot_size_total_pot_size_not_same_but_biggest_bet_is_zero(
             stack_tracker_start_of_street, stack_tracker_my_turn_on_flop, pot_size, total_pot_incl_bets)
         biggest_bet = pot_size
-
-    # dr18_8:51 see logs; often pot is detected as 100X less than it is
-    pot_size = pot_size * 100 if (((pot_size*10 < biggest_bet) and big_blind > 0.1) or pot_size < 1) else pot_size
-    if total_pot_incl_bets:
-        pot_size = pot_size * 100 if total_pot_incl_bets == pot_size*100 else pot_size
 
     bet_tracker = {opp:False for opp in fold_tracker if not fold_tracker[opp]}
     if not is_pot_size_same_as_total_pot_size:
@@ -685,9 +699,17 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
     stack_tracker_my_turn_on_turn, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size,\
         total_pot_incl_bets= get_stack_sizes_and_pot_size_and_fold_tracker(my_position)
     stack_tracker_start_of_street, stack_tracker_my_turn_on_turn = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_turn,
-                                                                                           my_position, fold_tracker)
+                                                                                           my_position, fold_tracker, total_pot_incl_bets=total_pot_incl_bets)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     biggest_bet = max(stack_tracker_start_of_street[opp] - stack_tracker_my_turn_on_turn[opp] for opp in fold_tracker if not fold_tracker[opp])
+
+    pot_size = pot_size * 100 if (pot_size < 1 and big_blind > 0.1) else pot_size
+    if total_pot_incl_bets:
+        pot_size = pot_size * 100 if total_pot_incl_bets == pot_size * 100 else pot_size
+        if pot_size > total_pot_incl_bets:
+            os.system("echo 'pot size is greater than total pot size, dividing pot size by 100'")
+            os.system("say 'pot size is greater than total pot size, dividing pot size by 100'")
+            pot_size = pot_size / 100
 
     # See bot_run7_recent 30:33
     if is_pot_size_same_as_total_pot_size is False and not biggest_bet:
@@ -696,9 +718,6 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
         biggest_bet = pot_size
 
     bet_tracker = {opp: False for opp in fold_tracker if not fold_tracker[opp]}
-    pot_size = pot_size * 100 if (((pot_size * 10 < biggest_bet) and big_blind > 0.1) or pot_size < 1) else pot_size
-    if total_pot_incl_bets:
-        pot_size = pot_size * 100 if total_pot_incl_bets == pot_size * 100 else pot_size
     if not is_pot_size_same_as_total_pot_size:
         bet_tracker = {opp: True if stack_tracker_start_of_street[opp] - stack_tracker_my_turn_on_turn[opp] else False for opp in stack_tracker_my_turn_on_turn if opp != my_position}
 
@@ -818,7 +837,7 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
     stack_tracker_my_turn_on_river, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size,\
         total_pot_incl_bets = get_stack_sizes_and_pot_size_and_fold_tracker(my_position)
     stack_tracker_start_of_street, stack_tracker_my_turn_on_river = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_river,
-                                                                                            my_position, fold_tracker)
+                                                                                            my_position, fold_tracker, total_pot_incl_bets=total_pot_incl_bets)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     biggest_bet = max(stack_tracker_start_of_street[opp] - stack_tracker_my_turn_on_river[opp] for opp in fold_tracker if not fold_tracker[opp])
 
@@ -828,9 +847,13 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
                                                                  pot_size, total_pot_incl_bets)
         biggest_bet = pot_size
 
-    pot_size = pot_size * 100 if (((pot_size * 10 < biggest_bet) and big_blind > 0.1) or pot_size < 1) else pot_size
+    pot_size = pot_size * 100 if (pot_size < 1 and big_blind > 0.1) else pot_size
     if total_pot_incl_bets:
         pot_size = pot_size * 100 if total_pot_incl_bets == pot_size * 100 else pot_size
+        if pot_size > total_pot_incl_bets:
+            os.system("echo 'pot size is greater than total pot size, dividing pot size by 100'")
+            os.system("say 'pot size is greater than total pot size, dividing pot size by 100'")
+            pot_size = pot_size / 100
     bet_tracker = {opp: False for opp in fold_tracker if not fold_tracker[opp]}
     if not is_pot_size_same_as_total_pot_size:
         bet_tracker = {opp: True if stack_tracker_start_of_street[opp] - stack_tracker_my_turn_on_river[opp] else False for opp in stack_tracker_my_turn_on_river if opp != my_position}

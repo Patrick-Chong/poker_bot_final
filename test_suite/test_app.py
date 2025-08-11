@@ -1,10 +1,9 @@
 import pytest, unittest, mock
 from mock import patch
-from all_steps_with_coordinates_laptop_only.step_5_how_muchbet_and_in_pot.pot_size_and_action_behind import PotSizeAndActionBehindMe
 from app import (are_check_raise_conditions_met, go_to_the_right_street,
                                  fill_my_hand_rating_on_flop_turn_river, run_new_hand, analyse_current_street,
                                  calculate_no_players_to_act, am_i_in_position_to_bettor_calculator, my_SPR_calculator,
-                                 check_real_bet, run_this_on_the_flop_app_dot_py)
+                                 check_real_bet, run_this_on_the_flop_app_dot_py, validate_stack_trackers)
 
 ############################### (R)!!!!!!!!!!!
 """
@@ -12,6 +11,36 @@ Note when running unit test on app.py you need to comment out the while loop at
 the bottom of the page of it will free, because it's a "while True" statement. 
 """
 ###############################
+
+
+
+def test_validate_stack_trackers_valid():
+    stack_start = {1: 100, 2: 200, 3: 150, 4: 120, 5: 80, 6: 90}
+    stack_turn = {1: 90, 2: 180, 3: 140, 4: 110, 5: 70, 6: 80}
+    my_position = 1
+    fold_tracker = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False}
+    result_start, result_turn = validate_stack_trackers(stack_start, stack_turn, my_position, fold_tracker)
+    assert result_start == stack_start
+    assert result_turn == stack_turn
+
+def test_validate_stack_trackers_invalid_length():
+    stack_start = {1: 100, 2: 200}
+    stack_turn = {1: 90, 2: 180}
+    my_position = 1
+    fold_tracker = {1: False, 2: False}
+    with pytest.raises(Exception):
+        validate_stack_trackers(stack_start, stack_turn, my_position, fold_tracker)
+
+
+
+
+
+
+
+
+
+
+
 
 # default values that don't matter but need to be passed to some functions as args
 pot_size = 20

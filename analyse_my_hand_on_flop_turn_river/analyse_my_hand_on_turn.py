@@ -1,6 +1,5 @@
 import logging
 
-from test_suite.test_analyse_my_hand_on_flop_turn_river.test_analyse_my_hand_on_river import has_it_been_three_bet
 
 logging.basicConfig(filename='test2.txt',
                     filemode='a',
@@ -1686,12 +1685,26 @@ class AnalyseTurnDecision:
                 if guy_to_right_bet_size and not has_it_been_three_bet:
                     return 'CALL', False
 
+
+        # bot_run24_recent scenario2 nut flush draw both flops, and open-ended nut straight draw on of the turn.
+        # Calling regardless of SPR? - I have 37%ish equity; in this scenario it has been 3-bet.
+        if AMHOT.turned_nut_flush_draw_turn1 and AMHOT.turned_nut_flush_draw_turn2 and \
+                (AMHOT.turned_nut_straight_draw_turn1 or AMHOT.turned_nut_straight_draw_turn2):
+            if guy_to_right_bet_size:
+                return 'CALL', False
+            else:
+                # Checked on flop or I am IP, and it was checked to me
+                if extra_information.get('checked_on_flop') or (
+                        (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot >= 3) or (
+                        no_players_in_pot == 2 and no_players_to_act_ahead_of_me== 0)):
+                    return 'BET', False
+
+
         # bot_run23_recent_scenario3 nothing completed either flop, I have top two K Q with second nut flush draw
         # Other turn is rainbow, and I have two inside straight draws (or let's say top two above 10).
         # say my spr is >= 10
         # if AMHOT.turned_top_two_turn1 and AMHOT.any_two_pair_with_A_K_top_pair_turn1 and AMHOT.turned_top_two_pair_above_ten_turn1 and AMHOT.turned_nut_flush_above_ten_turn1:
         #     if AMHOT.turned
-
 
         if guy_to_right_bet_size:
             return 'FOLD', False
@@ -1926,6 +1939,7 @@ class AnalyseTurnDecision:
 
         pos_of_last_bettor = max(opp for opp in bet_tracker if bet_tracker[opp])
         """
+
         lowest_spr_of_bettors_and_callers, highest_spr_of_bettors_and_callers = None, None
         pos_of_bettors_and_callers = [opp for opp in bet_tracker if bet_tracker[opp]]
         higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
