@@ -433,12 +433,10 @@ def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn
     If you think about it - doesn't matter if someone BETs or 5 bets, my stack generally should NEVER be 100* smaller
     between my turn and start of street.
     """
-    for pos in stack_tracker_start_of_street:
-        print(f'pos{pos} stack_tracker_start_of_street is {stack_tracker_start_of_street[pos]}')
-        logger.info(f'stack_tracker_start_of_street looks like {stack_tracker_start_of_street[pos]}')
-    for pos in stack_tracker_my_turn:
-        print(f'pos{pos} stack_tracker_my_turn_on_flop is {stack_tracker_my_turn[pos]}')
-        logger.info(f'stack_tracker_my_turn looks like {stack_tracker_my_turn[pos]}')
+    print(f'stack_tracker_start_of_street is: {stack_tracker_start_of_street}')
+    logger.info(f'stack_tracker_start_of_street is: {stack_tracker_start_of_street}')
+    print(f'stack_tracker_my_turn is: {stack_tracker_my_turn}')
+    logger.info(f'stack_tracker_my_turn is: {stack_tracker_my_turn}')
 
     # REMINDER: see bot_run8_scenario1 on flop, it went the wrong way by multiplying by 100 when it should have divided by 100.
     # SO we should compare the stack to other stacks to decide whether to multiply the smaller one by 100 or,
@@ -503,6 +501,17 @@ def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn
                     os.system(
                         f"say 'Player in position {pos} has gone all in, but total_pot_incl_bets is not at least more than their all-in, setting"
                         f"their my turn stack to start of street stack.'")
+
+            # One of the latest bot_runs; start stack is 0, they have not folded then my turn stack is non-0,
+            # set start stack to my turn stack, and make noise to alert of this
+            if not fold_tracker[pos] and stack_tracker_start_of_street[pos] == 0 and stack_tracker_my_turn[pos] != 0:
+                stack_tracker_start_of_street[pos] = stack_tracker_my_turn[pos]
+                os.system(
+                    f"echo 'Player in position {pos} has not folded, but their start of street stack is 0 and their my turn stack is non zero, "
+                    f"setting their start stack to my turn stack.'")
+                os.system(
+                    f"echo 'Player in position {pos} has not folded, but their start of street stack is 0 and their my turn stack is non zero, "
+                    f"setting their start stack to my turn stack.'")
 
     # bot_run7_flop_scenario7 stack_tracker_start_of_street set wrong pos's stack to 0
     # but stack_tracker_my_turn set the right one to 0
