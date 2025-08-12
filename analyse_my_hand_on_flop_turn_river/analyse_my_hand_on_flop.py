@@ -1241,6 +1241,17 @@ class AnalyseFlopDecision:
                 if guy_to_right_bet_size and not has_it_been_three_bet:
                     return 'CALL', False
 
+        # bot_run20_scenario3 nut flush draw bottom set on one flop, other flop I have top two pair (AK), but coding wise say top two pair with A.
+        # nothing completed on either flops, and I am IP to bettor. Our SPR's are high, like 15+ high, but codewise say 7
+        if (AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_what_set_flop1 and AMHOF.top_two_pair_with_ace_or_king_flop2) or \
+                (AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.flopped_what_set_flop2 and AMHOF.top_two_pair_with_ace_or_king_flop1):
+            if my_SPR_before_any_betting >= 7 and am_i_in_position_to_bettor:
+                if guy_to_right_bet_size and not has_it_been_three_bet:
+                    return 'CALL', False
+                if no_players_to_act_ahead_of_me == 0:
+                    if not guy_to_right_bet_size and my_SPR_before_any_betting >= 7:
+                        return 'BET', False
+
         # Check/Folding
         if guy_to_right_bet_size:
             return 'FOLD', False
@@ -2352,7 +2363,7 @@ class AnalyseFlopDecision:
                 elif not guy_to_right_bet_size:
                     return 'BET', False
 
-
+        # ADD WHAT SCENARIO?
         if (AMHOF.is_flop1_rainbow and AMHOF.flop1_one_toned and AMHOF.flopped_top_pair_with_4_overcards_do_not_complete_straight_flop1 and hand_ratings_flop2_summary.get('monster_draw')) or \
               (AMHOF.is_flop2_rainbow and AMHOF.flop2_one_toned and AMHOF.flopped_top_pair_with_4_overcards_do_not_complete_straight_flop2 and hand_ratings_flop1_summary.get('monster_draw')):
             if not guy_to_right_bet_size:
@@ -2361,6 +2372,21 @@ class AnalyseFlopDecision:
                 # TODO consider 3 -bet I think I have too much equity to fold?
                 if not has_it_been_three_bet:
                     return 'CALL', False
+
+        # bot_run20_scenario2 rainbow both flops, top two pair one flop other flop nut straight draw.
+        # two backdoor flush draws across both flops
+        # I am in position to bettor and our SPR >= 7.
+        # CALL a bet.
+        if AMHOF.is_flop1_rainbow and AMHOF.is_flop2_rainbow:
+            if (AMHOF.flopped_two_backdoor_flush_draws_flop1 or AMHOF.flopped_two_backdoor_flush_draws_flop2 or (AMHOF.flopped_backdoor_some_flush_draw_flop1 and AMHOF.flopped_backdoor_some_flush_draw_flop2)):
+                if (AMHOF.flopped_top_two_pair_flop1 and AMHOF.flopped_nut_straight_draw_flop2) or \
+                        (AMHOF.flopped_top_two_pair_flop2 and AMHOF.flopped_nut_straight_draw_flop1):
+                    if my_SPR_before_any_betting >= 7 and am_i_in_position_to_bettor:
+                        if guy_to_right_bet_size and not has_it_been_three_bet:
+                            return 'CALL', False
+                    if no_players_to_act_ahead_of_me ==0:
+                        if not guy_to_right_bet_size and my_SPR_before_any_betting >= 7:
+                            return 'BET', False
 
         # check folding, hand not strong enough
         if not guy_to_right_bet_size:

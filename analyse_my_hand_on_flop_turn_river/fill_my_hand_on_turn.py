@@ -1496,8 +1496,12 @@ class FillMyHandOnTurn:
                 not_obvious_straight_completed_on_turn2 = True
 
         # SCENARIO 3
-
-
+        if AMHOF.flop1_nums[0] == 14 and any(num >= 10 for num in AMHOF.flop1_nums if num != 14) and any(num < 10 for num in AMHOF.flop1_nums):
+            if sum(num >= 10 for num in self.turn1_nums) == 3:
+                not_obvious_straight_completed_on_turn1 = True
+        if AMHOF.flop2_nums[0] == 14 and any(num >= 10 for num in AMHOF.flop2_nums if num != 14) and any(num < 10 for num in AMHOF.flop2_nums):
+            if sum(num >= 10 for num in self.turn2_nums) == 3:
+                not_obvious_straight_completed_on_turn2 = True
 
         return not_obvious_straight_completed_on_turn1, not_obvious_straight_completed_on_turn2
 
@@ -2531,9 +2535,11 @@ class FillMyHandOnTurn:
         turned_non_shared_nut_house_on_turn1 = False
         turned_non_shared_nut_house_on_turn2 = False
         if self.turn1_nums.count(self.turn1_nums[0]) == 2 and self.turn1_nums[0] in self.turn2_nums and self.turn1_nums[0] in self.num_list:
-            turned_non_shared_nut_house_on_turn1 = True
+            if self.turn1_nums[2] in self.num_list or self.turn1_nums[3] in self.num_list:
+                turned_non_shared_nut_house_on_turn1 = True
         if self.turn2_nums.count(self.turn2_nums[0]) == 2 and self.turn2_nums[0] in self.turn1_nums and self.turn2_nums[0] in self.num_list:
-            turned_non_shared_nut_house_on_turn2 = True
+            if self.turn2_nums[2] in self.num_list or self.turn2_nums[3] in self.num_list:
+                turned_non_shared_nut_house_on_turn2 = True
         return turned_non_shared_nut_house_on_turn1, turned_non_shared_nut_house_on_turn2
 
     def turned_trips_tcp_with_overcards(self):
