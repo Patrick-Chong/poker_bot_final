@@ -318,6 +318,7 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=
 		# breakpoint()
 		# (LEFT, UPPER, RIGHT, LOWER).
 		# TODO: 4.84 was 484, but after adjusting it detected '.'
+		# Below stack_segments detects my stack first and then goes clockwise
 		stack_segments = [(285, 993, 390, 1026),
 						  (0, 690, 93, 721),
 						  (47, 283, 143, 308),

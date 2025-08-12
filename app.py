@@ -5,6 +5,7 @@ from all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_ri
 from all_steps_with_coordinates_laptop_only.step_3_stack_sizes.my_stack import get_stack_sizes_and_pot_size_and_fold_tracker
 from all_steps_with_coordinates_laptop_only.step_7_detect_whos_turn_to_act.whos_turn_to_act import is_it_my_turn_to_act
 from all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards import TheFlop, TheTurn, TheRiver
+from all_steps_with_coordinates_laptop_only.step_10_chips_detection.chips_detection import detect_chips_in_front_of_players
 from all_steps_with_coordinates_laptop_only.step_11_CLICKING.CLICKING import click_fold_call_bet
 
 from analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop import FillHandOnFlop
@@ -16,6 +17,7 @@ from analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_river import AnalyseR
 
 import sys, pytesseract, os, pyautogui
 from PIL import Image
+
 
 
 import time
@@ -595,8 +597,20 @@ def pot_size_total_pot_size_not_same_but_biggest_bet_is_zero(stack_tracker_start
 def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_information, AMHOF,
                                     hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                     street_we_are_on, stack_tracker_start_of_street):
+
+    # Before running my turn stack, check if anyone bet
+    chips_detection = detect_chips_in_front_of_players(my_position)
+
+    # Below will need to change, only need to capture the people who have bet's stack
+    # and not everyone's
+
+    # Then need to adjust validate stacks, because now we don't have all the stacks and only those
+    # who have bet, but then do we even need it?; I think need to adjust validation to
+    # account for the fact that we are only capturing stacks of those who have BET.
+
     stack_tracker_my_turn_on_flop, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size,\
         total_pot_incl_bets = get_stack_sizes_and_pot_size_and_fold_tracker(my_position)
+
     stack_tracker_start_of_street, stack_tracker_my_turn_on_flop = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_flop,
                                                                                            my_position, fold_tracker, total_pot_incl_bets=total_pot_incl_bets)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
