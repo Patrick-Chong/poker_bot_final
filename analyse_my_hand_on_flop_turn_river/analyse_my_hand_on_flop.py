@@ -854,14 +854,34 @@ class AnalyseFlopDecision:
         # top set + something strong rated
         if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and any([hand_ratings_flop2_summary.get('made_hand_unlikely_to_change'),
                                                                        hand_ratings_flop2_summary.get('made_nuts_but_likely_to_change'),
-                                                                       hand_ratings_flop2_summary.get('monster_draw'),
-                                                                       hand_ratings_flop2_summary.get('strong_draw')])) or \
+                                                                       hand_ratings_flop2_summary.get('monster_draw')
+                                                                       ])) or \
             (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and any([hand_ratings_flop1_summary.get('made_hand_unlikely_to_change'),
                                                                          hand_ratings_flop1_summary.get('made_nuts_but_likely_to_change'),
-                                                                         hand_ratings_flop1_summary.get('monster_draw'),
-                                                                         hand_ratings_flop1_summary.get('strong_draw')])):
+                                                                         hand_ratings_flop1_summary.get('monster_draw')])):
             # I have nut nut basically so get as much money in as possible
             return 'BET', True
+
+        # Continuation from above; it used to be part of above which is okay, but I like playing more streets rather than getting it in
+        # bot_run20_scenario1 top set no made flush or straight, other flop I have nut flush draw and inside straight draw (but straight completed)
+        if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and hand_ratings_flop2_summary.get('strong_draw')):
+            # Initially I was splittnig it up according to if set flop was draw heavy, but I prefer if I am IP to bettor
+            if guy_to_right_bet_size:
+                if am_i_in_position_to_bettor:
+                    return 'CALL', False
+                else:
+                    return 'BET', False
+            else:
+                return 'BET', True
+        if (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and hand_ratings_flop1_summary.get('strong_draw')):
+            if guy_to_right_bet_size:
+                if am_i_in_position_to_bettor:
+                    return 'CALL', False
+                else:
+                    return 'BET', False
+            else:
+                return 'BET', True
+
 
         # dr3_scenario1 'top' set noth completed one flop, and either rainbow flop or (any flush draw or straight draw)
         # other flop nut flush draw and backdoor flush draw of other suit or backdoor wrap.
@@ -1147,7 +1167,12 @@ class AnalyseFlopDecision:
         # bot_run24_recent scenario1 top set noth completed one-toned straight,
         # other flop closed straight completed (rainbow flop) and I am blocking two of the straight completing cards, and I have
         # a straight draw; 8 8 7 in my hand and 9 7 6 on flop
-
+        if (AMHOF.flopped_non_nutted_straight_draw_on_straight_completed_flop1 and AMHOF.two_straight_blockers_flop1 and AMHOF.is_flop1_rainbow and
+                AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.is_flop2_rainbow) or \
+            (AMHOF.flopped_non_nutted_straight_draw_on_straight_completed_flop2 and AMHOF.two_straight_blockers_flop2 and AMHOF.is_flop2_rainbow and
+                AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.is_flop1_rainbow):
+            if not guy_to_right_bet_size:
+                return 'BET', False
 
         # Check/Folding
         if guy_to_right_bet_size:
@@ -1732,8 +1757,10 @@ class AnalyseFlopDecision:
         if my_SPR_before_any_betting <= 1 or highest_SPR_of_other_players_in_pot <= 1:
             if any(hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop1_summary if rated != 'weak_draw') or \
                     any(hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary if rated != 'weak_draw'):
-                logger.info(f'my_SPR_before_any_betting inside function looks like {my_SPR_before_any_betting}')
-                logger.info(f'highest_SPR_of_other_players_in_pot inside function looks like {highest_SPR_of_other_players_in_pot}')
+                logger.info(f'my_SPR_before_any_betting or highest_SPR_of_other_players_in_pot is less than 1 and I have something'
+                            f'rated, so going all in regardless ')
+                print(f'my_SPR_before_any_betting or highest_SPR_of_other_players_in_pot is less than 1 and I have something'
+                            f'rated, so going all in regardless ')
                 return 'BET', False
 
         # absolute nuts
