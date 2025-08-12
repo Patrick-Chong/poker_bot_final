@@ -651,6 +651,7 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
     extra_information['opp_bet_on_flop'] = True if (guy_to_right_bet_size and action_on_flop == 'CALL') else False
     extra_information['checked_on_flop'] = True if (not guy_to_right_bet_size and action_on_flop == 'CALL') else False
     extra_information['pos_of_bettor_on_flop'] = pos_of_bettor
+    logger.info('##### FLOP ANALYSIS RESULTS #####')
     logger.info(f'\nbiggest_bet = {biggest_bet} '
                 f'\nbet_tracker = {bet_tracker} '
         f'\npot_size = {pot_size} '
@@ -789,6 +790,7 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
     extra_information['opp_bet_on_turn'] = True if guy_to_right_bet_size else False
     extra_information['checked_on_turn'] = True if not guy_to_right_bet_size and action_on_turn == 'CALL' else False
     extra_information['pos_of_bettor_on_turn'] = pos_of_bettor
+    logger.info('##### TURN ANALYSIS RESULTS #####')
     logger.info(f'\nbiggest_bet = {biggest_bet} '
                 f'\nbet_tracker = {bet_tracker} '
         f'\npot_size = {pot_size} '
@@ -909,6 +911,7 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
                         biggest_bet=biggest_bet, pot_size=pot_size, fold_tracker=fold_tracker)
 
     extra_information['my_on_river_action'] = action_on_river
+    logger.info('##### RIVER ANALYSIS RESULTS #####')
     logger.info(f'\nbiggest_bet = {biggest_bet} '
                 f'\nbet_tracker = {bet_tracker} '
         f'\npot_size = {pot_size} '

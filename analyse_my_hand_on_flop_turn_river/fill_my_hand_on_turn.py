@@ -231,7 +231,11 @@ class FillMyHandOnTurn:
         self.turned_two_inside_straight_draw_turn_gen = self.turned_two_inside_straight_draw_turn()
         self.turned_nut_straight_draw_turn1 = True if self.turned_two_inside_straight_draw_turn_gen[0] else self.turned_nut_straight_draw_turn1
         self.turned_nut_straight_draw_turn2 = True if self.turned_two_inside_straight_draw_turn_gen[1] else self.turned_nut_straight_draw_turn2
-        #
+
+        # two straight blockers in my hand, e.g. K 10 9, and I have Q Q in my hand
+        self.turned_two_straight_blockers_in_my_hand_gen = self.turned_two_straight_blockers_in_my_hand()
+        self.turned_two_straight_blockers_in_my_hand_turn1 = self.turned_two_straight_blockers_in_my_hand_gen[0]
+        self.turned_two_straight_blockers_in_my_hand_turn2 = self.turned_two_straight_blockers_in_my_hand_gen[1]
 
         # WEAKER DRAW (flush OR straight draw)    - REMINDER: THIS NEEDS TO BE FIRST BECAUSE OTHER FUNCTIONS CALL ON THESE FUNCTIONS
         # 1) any wrap
@@ -1036,6 +1040,30 @@ class FillMyHandOnTurn:
                 if len(set(top_five_turn_and_top_five_num | top_five_num_list_and_top_five_num)) >= 4:
                     inside_straight_draws_turn2 += 1
         return inside_straight_draws_turn1 >= 2, inside_straight_draws_turn2 >= 2
+
+    def turned_two_straight_blockers_in_my_hand(self):
+        """
+        Inspiration is bot_run20_recent_scenario1
+
+        Return True if I have two straight blockers in my hand.
+
+        e.g. K 10 9 and I have Q Q.
+
+        TODO: can also add one gapper like on flop.
+        e.g. if 9 7 6, then 8 is the blocker.
+        """
+        two_straight_blockers_turn1 = False
+        two_straight_blockers_turn2 = False
+
+        if self.turn1_nums[0] - self.turn1_nums[1] == 3 and self.turn1_nums[1] - self.turn1_nums[2] == 1:
+            # 10 8 7 on flop, and I have two 9's in my hand
+            if (self.num_list.count(self.turn1_nums[0] - 1) >= 2) or (self.num_list.count(self.turn1_nums[0] - 2) >= 2):
+                two_straight_blockers_turn1 = True
+        if self.turn2_nums[0] - self.turn2_nums[1] == 3 and self.turn2_nums[1] - self.turn2_nums[2] == 1:
+            # 10 8 7 on flop, and I have two 9's in my hand
+            if (self.num_list.count(self.turn2_nums[0] - 1) >= 2) or (self.num_list.count(self.turn2_nums[0] - 2) >= 2):
+                two_straight_blockers_turn2 = True
+        return two_straight_blockers_turn1, two_straight_blockers_turn2
 
     def flush_completed_on_turn(self):
         """

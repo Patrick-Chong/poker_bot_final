@@ -21,7 +21,7 @@ class TestFlopScenarios:
         action_on_flop, check_raise_hand_condition = AFD.analyse_action_on_flop(hand_ratings_board1_summary, hand_ratings_board2_summary,
                                                                                 AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                                                                 my_SPR, my_SPR_before_any_betting, extra_information,
-                                                                                has_it_been_three_bet, SPR_of_table, my_position, player_plaques,
+                                                                                has_it_been_three_bet, SPR_of_table, my_position,
                                                                                 no_players_in_pot, pot_size, total_pot_including_bets,
                                                                                 am_i_in_position_to_bettor)
 

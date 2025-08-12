@@ -1700,6 +1700,15 @@ class AnalyseTurnDecision:
                     return 'BET', False
 
 
+        # bot_run20_recent_scenario1 I have nut flush draw inside straight draw (and am blocking two of the straight completing cards).
+        # Other turn I had top set on flop, and some straight completed on turn.
+        # I was aggressor on flop.
+        # (N.B. IMPORTANT, I am only looking at the first 3 cards to make the straight, if it's lower 3 it won't be covered here)
+        # in this way I check and ensure same nut straight on flop and turn, which is important.
+        # If heads up and SPR >= 2 for both myself and opp -> BET.
+        # if (AMHOT.turned_nut_flush_draw_turn1 and AMHOT.turned_inside_straight_draw_turn1 and AMHOT.turned_two_straight_blockers_in_my_hand_turn1 and
+        #     AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOT.
+
         # bot_run23_recent_scenario3 nothing completed either flop, I have top two K Q with second nut flush draw
         # Other turn is rainbow, and I have two inside straight draws (or let's say top two above 10).
         # say my spr is >= 10
