@@ -1451,6 +1451,11 @@ class FillMyHandOnTurn:
 
         # TODO: DEFINITELY WORTH CHECKING THAT THE STRAIGHTS ON THE RIVER ARE NOTTTT THE SAME BECAUSE IT COULD BE DISASTER THEN.
 
+        (SCENARIO 3) - bot_run20_recent scenario1
+        A Q 2 on flop, then J on turn.
+
+        I would say, and AKQJ10 where there is an Ace and another card on the flop, and turn completed the straight.
+        TODO: come back to see if this works in scenarios.
         """
         not_obvious_straight_completed_on_turn1 = False
         not_obvious_straight_completed_on_turn2 = False
@@ -1473,6 +1478,10 @@ class FillMyHandOnTurn:
         if AMHOF.flop2_nums[0] - AMHOF.flop2_nums[1] >= 3 and AMHOF.flop2_nums[1] - AMHOF.flop2_nums[2] == 2:
             if self.turn2_nums[1] == AMHOF.flop2_nums[1] + 1:
                 not_obvious_straight_completed_on_turn2 = True
+
+        # SCENARIO 3
+
+
 
         return not_obvious_straight_completed_on_turn1, not_obvious_straight_completed_on_turn2
 

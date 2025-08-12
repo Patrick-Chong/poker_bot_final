@@ -433,7 +433,12 @@ def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn
     If you think about it - doesn't matter if someone BETs or 5 bets, my stack generally should NEVER be 100* smaller
     between my turn and start of street.
     """
-    # VALIDATE THAT STACK SIZES ARE NOT 100X OFF BETWEEN START OF STREET & MY TURN;
+    for pos in stack_tracker_start_of_street:
+        print(f'pos{pos} stack_tracker_start_of_street is {stack_tracker_start_of_street[pos]}')
+        logger.info(f'stack_tracker_start_of_street looks like {stack_tracker_start_of_street[pos]}')
+    for pos in stack_tracker_my_turn:
+        print(f'pos{pos} stack_tracker_my_turn_on_flop is {stack_tracker_my_turn[pos]}')
+        logger.info(f'stack_tracker_my_turn looks like {stack_tracker_my_turn[pos]}')
 
     # REMINDER: see bot_run8_scenario1 on flop, it went the wrong way by multiplying by 100 when it should have divided by 100.
     # SO we should compare the stack to other stacks to decide whether to multiply the smaller one by 100 or,
@@ -441,13 +446,6 @@ def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn
     for pos in stack_tracker_start_of_street:
         if stack_tracker_start_of_street[pos] != 0 and stack_tracker_my_turn[pos] != 0:
             if stack_tracker_start_of_street[pos] > 99 * stack_tracker_my_turn[pos]:
-                # There is an issue, so print out stack_tracker_my_turn and stack_tracker_start_of_street for debugging
-                print('Issue in validate_stack_trackers function:')
-                print(f'stack_tracker_my_turn looks like {stack_tracker_my_turn}')
-                logger.info(f'stack_tracker_my_turn looks like {stack_tracker_my_turn}')
-                print(f'stack_tracker_start_of_street looks like {stack_tracker_start_of_street}')
-                logger.info(f'stack_tracker_start_of_street looks like {stack_tracker_start_of_street}')
-
                 for pos in stack_tracker_start_of_street:
                     # Adjust stack_tracker_start_of_street
                     if stack_tracker_start_of_street[pos] > 99 * stack_tracker_my_turn[pos]:
@@ -489,16 +487,29 @@ def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn
                     f'length of stack_tracker_my_turn is not 6, it looks like: {stack_tracker_my_turn}')
         breakpoint()
 
+    # bot_run24_recent 24:20
+    # if someone has gone all in, but total_pot_incl_bets is not at least more than their all-in, something is not right
+    # TODO: I couldn't figure out why the stack was being set to 0, even though they have not folded, which is why I am adding this for now
+    # This comes up quite often, I think the patch for now is to set their my_turn stack to what it is start of street.
+    if total_pot_incl_bets:
+        for pos in fold_tracker:
+            if not fold_tracker[pos] and stack_tracker_my_turn[pos] == 0 and stack_tracker_start_of_street[
+                pos] != 0:
+                if total_pot_incl_bets < (stack_tracker_my_turn[pos] - stack_tracker_start_of_street[pos]):
+                    stack_tracker_my_turn[pos] = stack_tracker_start_of_street[pos]
+                    os.system(
+                        f"echo 'Player in position {pos} has gone all in, but total_pot_incl_bets is not at least more than their all-in, setting"
+                        f"their my turn stack to start of street stack.'")
+                    os.system(
+                        f"say 'Player in position {pos} has gone all in, but total_pot_incl_bets is not at least more than their all-in, setting"
+                        f"their my turn stack to start of street stack.'")
+
     # bot_run7_flop_scenario7 stack_tracker_start_of_street set wrong pos's stack to 0
     # but stack_tracker_my_turn set the right one to 0
     # VALIDATE that from start to my turn, the stack CANNOT GO UP IN VALUE!
     # Otherwise, something has been misdetected.
     for pos in stack_tracker_start_of_street:
         if stack_tracker_my_turn[pos] > stack_tracker_start_of_street[pos]:
-            print(f'stack_tracker_my_turn looks like {stack_tracker_my_turn}')
-            print(f'stack_tracker_start_of_street looks like {stack_tracker_start_of_street}')
-            logger.info(f'stack_tracker_my_turn looks like {stack_tracker_my_turn}')
-            logger.info(f'stack_tracker_start_of_street looks like {stack_tracker_start_of_street}')
             os.system(f"echo 'For position {pos}, their start stack is detected as higher than their my turn stack, this should never happen, please look'")
             os.system(f"say 'For position {pos}, their start stack is detected as higher than their my turn stack, this should never happen, please look'")
             breakpoint()
@@ -545,15 +556,6 @@ def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn
                         divisor = 10 * digit_diff_of_pos
                         stack_tracker_start_of_street[pos] = stack_tracker_start_of_street[pos] / divisor
 
-    # bot_run24_recent 24:20
-    # if someone has gone all in, but total_pot_incl_bets is not at least more than their all-in, something is not right
-    # TODO: I couldn't figure out why the stack was being set to 0, even though they have not folded, which is why I am adding this for now
-    if total_pot_size_incl_bets:
-        for pos in fold_tracker:
-            if not fold_tracker[pos] and stack_tracker_my_turn[pos] == 0 and stack_tracker_start_of_street[pos] != 0:
-                if total_pot_size_incl_bets < (stack_tracker_my_turn[pos] - stack_tracker_start_of_street[pos]):
-                    os.system(f"echo 'Someone has gone all in, but total_pot_incl_bets is not at least more than their all-in, PLEASE LOOK'")
-                    os.system("say 'Someone has gone all in, but total_pot_incl_bets is not at least more than their all-in, PLEASE LOOK'")
 
     return stack_tracker_start_of_street, stack_tracker_my_turn
 
@@ -665,8 +667,6 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
                 f'\nno_players_in_pot = {no_players_in_pot} '
                 f'\nmy_SPR = {my_SPR} '
                 f'\nmy_SPR_before_any_betting = {my_SPR_before_any_betting} '
-                f'\nstack_tracker_start_of_street = {stack_tracker_start_of_street} '
-                f'\nstack_tracker_my_turn_on_flop = {stack_tracker_my_turn_on_flop} '
                 f'\nSPR_of_table_not_including_me ={SPR_of_table_not_including_me} '
                 f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
                 f'\nextra_information = {extra_information}'
@@ -688,8 +688,6 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
                 f'\n # action_on_flop = {action_on_flop}')
     for pos in SPR_of_table_not_including_me:
         print(f'pos{pos} SPR_of_table is {SPR_of_table_not_including_me[pos]} ')
-    for pos in stack_tracker_my_turn_on_flop:
-        print(f'pos{pos} stack_tracker_my_turn_on_flop is {stack_tracker_my_turn_on_flop[pos]}')
     for pos in bet_tracker:
         print(f'pos{pos} bet_tracker is {bet_tracker[pos]}')
     return action_on_flop, extra_information, stack_tracker_my_turn_on_flop
