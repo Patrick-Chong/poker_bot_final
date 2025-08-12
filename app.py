@@ -535,36 +535,39 @@ def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn
     # AND if it has extra digits compare to most other stacks, then you can divide it by however many digits it has extra.
     for pos in stack_tracker_start_of_street:
         total_stack_diff_excl_pos = sum(stack_tracker_start_of_street[opos] - stack_tracker_my_turn[opos] for opos in stack_tracker_start_of_street if opos != pos)
-        if stack_tracker_start_of_street[pos] - stack_tracker_my_turn[pos] > 3 * total_stack_diff_excl_pos:
-            print('biggest stack_diff is larger than all stack diffs X3, which cannot happen, re-detecting stack_tracker_my_turn')
-            logger.info('biggest stack_diff is larger than all stack diffs X3, which cannot happen, re-detecting stack_tracker_my_turn')
+        if total_stack_diff_excl_pos:  # could be 0 if only one bettor! So it doesn't work then
+            if stack_tracker_start_of_street[pos] - stack_tracker_my_turn[pos] > 3 * total_stack_diff_excl_pos:
+                print(f'total_stack_diff_excl_pos looks like:{total_stack_diff_excl_pos}')
+                logger.info(f'total_stack_diff_excl_pos looks like:{total_stack_diff_excl_pos}')
 
-            stack_tracker_my_turn, _, _, _, _ = get_stack_sizes_and_pot_size_and_fold_tracker(my_position)
-            if not second_attempt:
-                validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn, my_position, fold_tracker, second_attempt=True, total_pot_incl_bets=0)
-            else:
-                print(f're-adjusting start of street stack for position {pos}')
-                logger.info(f're-adjusting start of street stack for position {pos}')
-                my_turn_stack_pos = str(stack_tracker_my_turn[pos]).split()[0]
-                start_of_street_stack_pos = str(stack_tracker_start_of_street[pos]).split()[0]
+                print('biggest stack_diff is larger than all stack diffs X3, which cannot happen, re-detecting stack_tracker_my_turn')
+                logger.info('biggest stack_diff is larger than all stack diffs X3, which cannot happen, re-detecting stack_tracker_my_turn')
 
-                start_of_street_stacks_in_string = {str(v).split()[0] for v in stack_tracker_start_of_street.values()}
+                stack_tracker_my_turn, _, _, _, _ = get_stack_sizes_and_pot_size_and_fold_tracker(my_position)
+                if not second_attempt:
+                    validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn, my_position, fold_tracker, second_attempt=True, total_pot_incl_bets=0)
+                else:
+                    print(f're-adjusting start of street stack for position {pos} to be its my turn street')
+                    logger.info(f're-adjusting start of street stack for position {pos} to be its my turn stree')
+                    my_turn_stack_pos = str(stack_tracker_my_turn[pos]).split()[0]
+                    start_of_street_stack_pos = str(stack_tracker_start_of_street[pos]).split()[0]
 
-                digit_diff_of_pos = len(start_of_street_stack_pos) - len(my_turn_stack_pos)
+                    start_of_street_stacks_in_string = {str(v).split()[0] for v in stack_tracker_start_of_street.values()}
 
-                digit_count_stacks_greater_than_equal_to_digit_diff_of_pos = 0
-                for stack in start_of_street_stacks_in_string:
-                    if stack == '0':
-                        continue
-                    if len(start_of_street_stack_pos) - len(stack) >= digit_diff_of_pos:
-                        digit_count_stacks_greater_than_equal_to_digit_diff_of_pos += 1
+                    digit_diff_of_pos = len(start_of_street_stack_pos) - len(my_turn_stack_pos)
 
-                # we'll allow one stack at most to be same or larger than the pos stack, if more found then divide pos's stack by the diff in digits
-                if digit_count_stacks_greater_than_equal_to_digit_diff_of_pos <= 1:
-                    if digit_diff_of_pos:
-                        divisor = 10 * digit_diff_of_pos
-                        stack_tracker_start_of_street[pos] = stack_tracker_start_of_street[pos] / divisor
+                    digit_count_stacks_greater_than_equal_to_digit_diff_of_pos = 0
+                    for stack in start_of_street_stacks_in_string:
+                        if stack == '0':
+                            continue
+                        if len(start_of_street_stack_pos) - len(stack) >= digit_diff_of_pos:
+                            digit_count_stacks_greater_than_equal_to_digit_diff_of_pos += 1
 
+                    # we'll allow one stack at most to be same or larger than the pos stack, if more found then divide pos's stack by the diff in digits
+                    if digit_count_stacks_greater_than_equal_to_digit_diff_of_pos <= 1:
+                        if digit_diff_of_pos:
+                            divisor = 10 * digit_diff_of_pos
+                            stack_tracker_start_of_street[pos] = stack_tracker_start_of_street[pos] / divisor
 
     return stack_tracker_start_of_street, stack_tracker_my_turn
 

@@ -19,8 +19,8 @@ def all_in_detected():
 	"""
 	This function will return True if the all in is detected, and False otherwise.
 	"""
-	print('We are in an all in situation, card is being misdetected as expected, nothing to do, move to next hand after this')
-	logger.info('We are in an all in situation, card is being misdetected as expected, nothing to do, move to next hand after this')
+	# print('We are in an all in situation, card is being misdetected as expected, nothing to do, move to next hand after this')
+	# logger.info('We are in an all in situation, card is being misdetected as expected, nothing to do, move to next hand after this')
 	# TODO: below is all ChatGPT code, I have not tested it yet
 	# all_in_button = pyautogui.locateOnScreen(f"{sys.path[0]}/photo_dump/all_in_button.png", confidence=0.8)
 	# if all_in_button:

@@ -371,9 +371,6 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=
 					current_stack = ''.join(current_stack)
 					stack_tracker[current_pos] = float(current_stack)
 				else:
-					print(f'current_stack of non-folded player in pos {current_pos} is: {current_stack}')
-					logger.info(f'current_stack of non-folded player in pos {current_pos} is: {current_stack}')
-
 					current_stack = screenshot_to_float(current_stack)
 
 					try:
