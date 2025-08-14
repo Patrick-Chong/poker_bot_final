@@ -268,14 +268,14 @@ def are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
     return False
 
 
-def check_real_bet(biggest_bet, pot_size, stack_tracker_my_turn,
+def check_real_bet(biggest_bet, pot_size, stack_tracker_start_of_street,
                    hand_ratings_board1_summary, hand_ratings_board2_summary, my_position,
                    street_we_are_on, total_pot_incl_bets=None,
                    AMHOF=None, AMHOT=None, AMHOR=None):
     """This function will check if someone bet < 30% pot, as I will treat this as a check.
        It will account for the fact that if others called behind the bet.
     """
-    if stack_tracker_my_turn.get(my_position) <= 0.20 * pot_size:
+    if stack_tracker_start_of_street.get(my_position) <= 0.20 * pot_size:
         print(f'My stack is less than 20% of the pot, never FOLDING.')
         logger.info(f'My stack is less than 20% of the pot, never FOLDING.')
         # *****BY treating it as a Fake bet it will call if someone bets
@@ -314,12 +314,6 @@ def check_real_bet(biggest_bet, pot_size, stack_tracker_my_turn,
             print('Fake bet detected and either I have something rated or nothing completed, so continue')
             logger.info('Fake bet detected and either I have something rated or nothing completed, so continue')
             return False
-    return False
-
-
-def check_real_three_bet(biggest_bet, pot_size):
-    if biggest_bet >= 2.5 * pot_size:
-        return True
     return False
 
 
@@ -434,6 +428,8 @@ def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn
     If you think about it - doesn't matter if someone BETs or 5 bets, my stack generally should NEVER be 100* smaller
     between my turn and start of street.
     """
+    if not stack_tracker_my_turn:  # it is empty when no one bets, so nothing to validate
+        return stack_tracker_start_of_street, stack_tracker_my_turn
     print(f'stack_tracker_start_of_street is: {stack_tracker_start_of_street}')
     logger.info(f'stack_tracker_start_of_street is: {stack_tracker_start_of_street}')
     print(f'stack_tracker_my_turn is: {stack_tracker_my_turn}')
@@ -572,26 +568,23 @@ def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn
 
     return stack_tracker_start_of_street, stack_tracker_my_turn
 
-def pot_size_total_pot_size_not_same_but_biggest_bet_is_zero(stack_tracker_start_of_street, stack_tracker_my_turn,
-                                                             pot_size, total_pot_incl_bets):
-    """
-    if is_pot_size_same_as_total_pot_size is False and not biggest_bet; it means something has gone wrong with biggest_bet
-    most likely.
-    Note that is_pot_size_same_as_total_pot_size is None means total_pot_size was not detected. But if is_pot_size_same_as_total_pot_size is False,
-    it means total_pot_size was detected, but it is not the same as pot_size.
-    """
-    print('detected total pot size not same as pot size, but biggest bet is zero, so something has gone wrong, setting biggest bet to pot size')
-    logger.info('detected total pot size not same as pot size, but biggest bet is zero, so something has gone wrong, setting biggest bet to pot size')
-    os.system("echo 'PLEASE LOOK, detected total pot size not same as pot size, but biggest bet is zero, so something has gone wrong, setting biggest bet to pot size'")
-    os.system("say 'PLEASE LOOK, detected total pot size not same as pot size, but biggest bet is zero, so something has gone wrong, setting biggest bet to pot size'")
-    print(f'stack_tracker_start_of_street looks like: {stack_tracker_start_of_street}')
-    print(f'stack_tracker_my_turn_on_flop looks like: {stack_tracker_my_turn}')
-    print(f'pot_size looks like: {pot_size}')
-    print(f'total_pot_incl_bets looks like: {total_pot_incl_bets}')
-    logger.info(f'stack_tracker_start_of_street looks like: {stack_tracker_start_of_street}')
-    logger.info(f'stack_tracker_my_turn_on_flop looks like: {stack_tracker_my_turn}')
-    logger.info(f'pot_size looks like: {pot_size}')
-    logger.info(f'total_pot_incl_bets looks like: {total_pot_incl_bets}')
+
+def biggest_bet_calculation(total_pot_incl_bets, pot_size, chips_detection):
+    """Returns the biggest_bet and has_it_been_three_bet."""
+    total_bet = total_pot_incl_bets - pot_size
+    no_players_who_bet_or_call = sum(bet for bet in chips_detection.values() if bet)
+    each_plyr_potential_bet = total_bet / no_players_who_bet_or_call
+
+    if each_plyr_potential_bet <= pot_size:
+        return pot_size, False
+    else:
+        total_bet_if_everyone_pot_bets = pot_size * no_players_who_bet_or_call
+        excess_bet_over_pot_size_bet = total_pot_incl_bets - total_bet_if_everyone_pot_bets
+        if excess_bet_over_pot_size_bet >= 2 * pot_size:  # could change this to 2.5 or 1.5?
+            return pot_size + excess_bet_over_pot_size_bet, True
+        else:
+            return pot_size + excess_bet_over_pot_size_bet, False
+
 
 def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_information, AMHOF,
                                     hand_ratings_flop1_summary, hand_ratings_flop2_summary,
@@ -600,31 +593,25 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
     # Before running my turn stack, check if anyone bet
     chips_detection = detect_chips_in_front_of_players(my_position)
 
-    # Below will need to change, only need to capture the people who have bet's stack
-    # and not everyone's
-
     # Then need to adjust validate stacks, because now we don't have all the stacks and only those
     # who have bet, but then do we even need it?; I think need to adjust validation to
     # account for the fact that we are only capturing stacks of those who have BET.
-    stack_tracker_my_turn_on_flop, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size,\
-        total_pot_incl_bets = get_stack_sizes_and_pot_size_and_fold_tracker(my_position)
+    stack_tracker_my_turn_on_flop, pot_size, fold_tracker, total_pot_incl_bets = get_stack_sizes_and_pot_size_and_fold_tracker(my_position, chips_detection=chips_detection)
 
     stack_tracker_start_of_street, stack_tracker_my_turn_on_flop = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_flop,
                                                                                            my_position, fold_tracker, total_pot_incl_bets=total_pot_incl_bets)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
 
-    guy_to_right_bet_size, has_it_been_three_bet = False, False
-
     # We can skip a lot of the detection if no one bet!
+    biggest_bet = 0
+    guy_to_right_bet_size, has_it_been_three_bet = False, False
     if any(chips_detection.values()):
-        biggest_bet = biggest_bet_calculation()
+        biggest_bet, has_it_been_three_bet = biggest_bet_calculation(total_pot_incl_bets, pot_size, chips_detection)
 
         # Below can easily be calculated by comparing stack sizes as described above
-        guy_to_right_bet_size = check_real_bet(biggest_bet, pot_size, stack_tracker_my_turn_on_flop,
+        guy_to_right_bet_size = check_real_bet(biggest_bet, pot_size, stack_tracker_start_of_street,
                                                hand_ratings_flop1_summary, hand_ratings_flop2_summary, my_position,
                                                street_we_are_on, total_pot_incl_bets=total_pot_incl_bets, AMHOF=AMHOF)
-        guy_to_right_bet_size = False if is_pot_size_same_as_total_pot_size else guy_to_right_bet_size
-        has_it_been_three_bet = True if check_real_three_bet(biggest_bet, pot_size) else False
 
     # dr18_8:51 see logs; often pot is detected as 100X less than it is
     pot_size = pot_size * 100 if (pot_size < 1 and big_blind > 0.1) else pot_size
@@ -634,13 +621,6 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
             os.system("echo 'pot size is greater than total pot size, dividing pot size by 100'")
             os.system("say 'pot size is greater than total pot size, dividing pot size by 100'")
             pot_size = pot_size / 100
-
-    # See bot_run7_recent 30:33
-    if is_pot_size_same_as_total_pot_size is False and not biggest_bet:
-        pot_size_total_pot_size_not_same_but_biggest_bet_is_zero(
-            stack_tracker_start_of_street, stack_tracker_my_turn_on_flop, pot_size, total_pot_incl_bets)
-        biggest_bet = pot_size
-
 
     # Returning pos_of_bettor from this function- it will return a value only if someone bets, then on next street you have
     # more info on whether this person bets again - this is extremely handy if you are in position to them!
@@ -671,7 +651,7 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
                                                                'flop', check_raise_hand_condition, SPR_of_table_not_including_me,
                                                                 big_blind, no_players_in_pot)
 
-    click_fold_call_bet(action_on_flop, my_SPR_before_any_betting, my_position, stack_tracker_my_turn_on_flop, check_raise_conditions_met=check_raise_conditions,
+    click_fold_call_bet(action_on_flop, chips_detection, my_position, has_it_been_three_bet, check_raise_conditions_met=check_raise_conditions,
                         guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
                         SPR_of_table_not_including_me=SPR_of_table_not_including_me, it_is_my_turn=True,
                         biggest_bet=biggest_bet, pot_size=pot_size, fold_tracker=fold_tracker)
@@ -682,10 +662,10 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
     extra_information['checked_on_flop'] = True if (not guy_to_right_bet_size and action_on_flop == 'CALL') else False
     extra_information['pos_of_bettor_on_flop'] = pos_of_bettor
     logger.info('##### FLOP ANALYSIS RESULTS #####')
-    logger.info(f'\nbiggest_bet = {biggest_bet} '
+    logger.info(f'\npot_size = {pot_size} '
+                f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
+                f'\nbiggest_bet = {biggest_bet} '
                 f'\nchips_detection = {chips_detection} '
-        f'\npot_size = {pot_size} '
-                f'\nis_pot_size_same_as_total_pot_size = {is_pot_size_same_as_total_pot_size} '
                 f'\nguy_to_right_bet_size = {guy_to_right_bet_size} '
                 f'\nhas_it_been_three_bet = {has_it_been_three_bet} '
                 f'\nfold_tracker = {fold_tracker} '
@@ -697,21 +677,20 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
                 f'\nextra_information = {extra_information}'
                 f'\n # action_on_flop = {action_on_flop}')
 
-    print(      f'\nbiggest_bet = {biggest_bet} '
+    print(      f'\npot_size = {pot_size} '
+                f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
+                f'\nbiggest_bet = {biggest_bet} '
                 f'\nchips_detection = {chips_detection} '
-                f'\npot_size = {pot_size} '
-                f'\nis_pot_size_same_as_total_pot_size = {is_pot_size_same_as_total_pot_size} '
                 f'\nguy_to_right_bet_size = {guy_to_right_bet_size} '
                 f'\nhas_it_been_three_bet = {has_it_been_three_bet} '
-                # f'\nfold_tracker = {fold_tracker} '
-                # f'\nno_players_to_act_ahead_of_me = {no_players_to_act_ahead_of_me} '
-                # f'\nno_players_in_pot = {no_players_in_pot} '
+                f'\nfold_tracker = {fold_tracker} '
+                f'\nno_players_to_act_ahead_of_me = {no_players_to_act_ahead_of_me} '
+                f'\nno_players_in_pot = {no_players_in_pot} '
                 f'\nmy_SPR_before_any_betting = {my_SPR_before_any_betting} '
+                f'\nSPR_of_table_not_including_me ={SPR_of_table_not_including_me} '
                 f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
                 f'\nextra_information = {extra_information}'
                 f'\n # action_on_flop = {action_on_flop}')
-    for pos in SPR_of_table_not_including_me:
-        print(f'pos{pos} SPR_of_table is {SPR_of_table_not_including_me[pos]} ')
     return action_on_flop, extra_information, stack_tracker_my_turn_on_flop
 
 
@@ -722,12 +701,19 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
     chips_detection = detect_chips_in_front_of_players(my_position)
 
     pos_of_bettor_on_flop = extra_information.get('pos_of_bettor_on_flop')
-    stack_tracker_my_turn_on_turn, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size,\
-        total_pot_incl_bets= get_stack_sizes_and_pot_size_and_fold_tracker(my_position)
+    stack_tracker_my_turn_on_turn, pot_size, fold_tracker, total_pot_incl_bets= get_stack_sizes_and_pot_size_and_fold_tracker(
+        my_position, chips_detection=chips_detection)
     stack_tracker_start_of_street, stack_tracker_my_turn_on_turn = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_turn,
                                                                                            my_position, fold_tracker, total_pot_incl_bets=total_pot_incl_bets)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
-    biggest_bet = max(stack_tracker_start_of_street[opp] - stack_tracker_my_turn_on_turn[opp] for opp in fold_tracker if not fold_tracker[opp])
+    biggest_bet = 0
+    guy_to_right_bet_size, has_it_been_three_bet = False, False
+    if any(chips_detection.values()):
+        biggest_bet, has_it_been_three_bet = biggest_bet_calculation(total_pot_incl_bets, pot_size, chips_detection)
+
+        guy_to_right_bet_size = check_real_bet(biggest_bet, pot_size, stack_tracker_start_of_street,
+                                               hand_ratings_turn1_summary, hand_ratings_turn2_summary, my_position,
+                                               street_we_are_on, total_pot_incl_bets=total_pot_incl_bets, AMHOT=AMHOT)
 
     pot_size = pot_size * 100 if (pot_size < 1 and big_blind > 0.1) else pot_size
     if total_pot_incl_bets:
@@ -736,20 +722,6 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
             os.system("echo 'pot size is greater than total pot size, dividing pot size by 100'")
             os.system("say 'pot size is greater than total pot size, dividing pot size by 100'")
             pot_size = pot_size / 100
-
-    # See bot_run7_recent 30:33
-    if is_pot_size_same_as_total_pot_size is False and not biggest_bet:
-        pot_size_total_pot_size_not_same_but_biggest_bet_is_zero(stack_tracker_start_of_street,
-                                                                 stack_tracker_my_turn_on_turn,
-                                                                 pot_size, total_pot_incl_bets)
-        biggest_bet = pot_size
-
-    # Below can easily be calculated by comparing stack sizes as described above
-    guy_to_right_bet_size = check_real_bet(biggest_bet, pot_size, stack_tracker_my_turn_on_turn,
-                                           hand_ratings_turn1_summary, hand_ratings_turn2_summary, my_position,
-                                           street_we_are_on, total_pot_incl_bets=total_pot_incl_bets, AMHOT=AMHOT)
-    guy_to_right_bet_size = False if is_pot_size_same_as_total_pot_size else guy_to_right_bet_size
-    has_it_been_three_bet = True if check_real_three_bet(biggest_bet, pot_size) else False
 
     # Returning pos_of_bettor from this function- it will return a value only if someone bets, then on next street you have
     # more info on whether this person bets again - this is extremely handy if you are in position to them!
@@ -802,7 +774,7 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
             logger.info('SPR between myself and opponent is <= 1, and I bet on flop, so going all in on turn regardless of my hand')
             action_on_turn = 'BET'
 
-    click_fold_call_bet(action_on_turn, my_SPR_before_any_betting, my_position, stack_tracker_my_turn_on_turn,
+    click_fold_call_bet(action_on_turn, chips_detection, my_position, has_it_been_three_bet,
                         check_raise_conditions_met=check_raise_conditions,
                         guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
                         SPR_of_table_not_including_me=SPR_of_table_not_including_me, it_is_my_turn=True,
@@ -813,39 +785,38 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
     extra_information['checked_on_turn'] = True if not guy_to_right_bet_size and action_on_turn == 'CALL' else False
     extra_information['pos_of_bettor_on_turn'] = pos_of_bettor
     logger.info('##### TURN ANALYSIS RESULTS #####')
-    logger.info(f'\nbiggest_bet = {biggest_bet} '
+    logger.info(f'\npot_size = {pot_size} '
+                f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
+                f'\nbiggest_bet = {biggest_bet} '
                 f'\nchips_detection = {chips_detection} '
-        f'\npot_size = {pot_size} '
-                f'\nis_pot_size_same_as_total_pot_size = {is_pot_size_same_as_total_pot_size} '
                 f'\nguy_to_right_bet_size = {guy_to_right_bet_size} '
                 f'\nhas_it_been_three_bet = {has_it_been_three_bet} '
                 f'\nfold_tracker = {fold_tracker} '
                 f'\nno_players_to_act_ahead_of_me = {no_players_to_act_ahead_of_me} '
                 f'\nno_players_in_pot = {no_players_in_pot} '
                 f'\nmy_SPR_before_any_betting = {my_SPR_before_any_betting} '
+                f'\nSPR_of_table_not_including_me ={SPR_of_table_not_including_me} '
                 f'\nstack_tracker_start_of_street = {stack_tracker_start_of_street} '
                 f'\nstack_tracker_my_turn_on_turn = {stack_tracker_my_turn_on_turn} '
-                f'\nSPR_of_table_not_including_me ={SPR_of_table_not_including_me} '
                 f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
                 f'\nextra_information = {extra_information}'
                 f'\n # action_on_turn = {action_on_turn}')
-    print(f'\nbiggest_bet = {biggest_bet} '
+    print(f'\npot_size = {pot_size} '
+          f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
+          f'\nbiggest_bet = {biggest_bet} '
           f'\nchips_detection = {chips_detection} '
-          f'\npot_size = {pot_size} '
-          f'\nis_pot_size_same_as_total_pot_size = {is_pot_size_same_as_total_pot_size} '
           f'\nguy_to_right_bet_size = {guy_to_right_bet_size} '
           f'\nhas_it_been_three_bet = {has_it_been_three_bet} '
-          # f'\nfold_tracker = {fold_tracker} '
-          # f'\nno_players_to_act_ahead_of_me = {no_players_to_act_ahead_of_me} '
-          # f'\nno_players_in_pot = {no_players_in_pot} '
+          f'\nfold_tracker = {fold_tracker} '
+          f'\nno_players_to_act_ahead_of_me = {no_players_to_act_ahead_of_me} '
+          f'\nno_players_in_pot = {no_players_in_pot} '
           f'\nmy_SPR_before_any_betting = {my_SPR_before_any_betting} '
+          f'\nSPR_of_table_not_including_me ={SPR_of_table_not_including_me} '
+          f'\nstack_tracker_start_of_street = {stack_tracker_start_of_street} '
+          f'\nstack_tracker_my_turn_on_turn = {stack_tracker_my_turn_on_turn} '
           f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
           f'\nextra_information = {extra_information}'
-          f'\n # action_on_turn = {action_on_turn}')
-    for pos in SPR_of_table_not_including_me:
-        print(f'pos{pos} SPR_of_table is {SPR_of_table_not_including_me[pos]} ')
-    for pos in stack_tracker_my_turn_on_turn:
-        print(f'pos{pos} stack_tracker_my_turn_on_turn is {stack_tracker_my_turn_on_turn[pos]}')
+          f'\n action_on_turn = {action_on_turn}')
     return action_on_turn, extra_information, stack_tracker_my_turn_on_turn
 
 
@@ -857,22 +828,22 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
     chips_detection = detect_chips_in_front_of_players(my_position)
 
     pos_of_bettor_on_turn = extra_information.get('pos_of_bettor_on_turn')
-    stack_tracker_my_turn_on_river, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size,\
-        total_pot_incl_bets = get_stack_sizes_and_pot_size_and_fold_tracker(my_position)
+    stack_tracker_my_turn_on_river, pot_size, fold_tracker, total_pot_incl_bets = get_stack_sizes_and_pot_size_and_fold_tracker(my_position, chips_detection=chips_detection)
     stack_tracker_start_of_street, stack_tracker_my_turn_on_river = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_river,
                                                                                             my_position, fold_tracker, total_pot_incl_bets=total_pot_incl_bets)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
-    biggest_bet = max(stack_tracker_start_of_street[opp] - stack_tracker_my_turn_on_river[opp] for opp in fold_tracker if not fold_tracker[opp])
+    biggest_bet = 0
+    guy_to_right_bet_size, has_it_been_three_bet = False, False
+    if any(chips_detection.values()):
+        biggest_bet, has_it_been_three_bet = biggest_bet_calculation(total_pot_incl_bets, pot_size, chips_detection)
+
+        guy_to_right_bet_size = check_real_bet(biggest_bet, pot_size, stack_tracker_start_of_street,
+                                               my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, my_position,
+                                               street_we_are_on, total_pot_incl_bets=total_pot_incl_bets, AMHOT=AMHOT)
 
     pot_size = pot_size * 100 if (((pot_size * 10 < biggest_bet) and big_blind > 0.1) or pot_size < 1) else pot_size
     if total_pot_incl_bets:
         pot_size = pot_size * 100 if total_pot_incl_bets == pot_size * 100 else pot_size
-
-    # See bot_run7_recent 30:33
-    if is_pot_size_same_as_total_pot_size is False and not biggest_bet:
-        pot_size_total_pot_size_not_same_but_biggest_bet_is_zero(stack_tracker_start_of_street, stack_tracker_my_turn_on_river,
-                                                                 pot_size, total_pot_incl_bets)
-        biggest_bet = pot_size
 
     pot_size = pot_size * 100 if (pot_size < 1 and big_blind > 0.1) else pot_size
     if total_pot_incl_bets:
@@ -881,13 +852,6 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
             os.system("echo 'pot size is greater than total pot size, dividing pot size by 100'")
             os.system("say 'pot size is greater than total pot size, dividing pot size by 100'")
             pot_size = pot_size / 100
-
-    # Below can easily be calculated by comparing stack sizes as described above
-    guy_to_right_bet_size = check_real_bet(biggest_bet, pot_size, stack_tracker_my_turn_on_river,
-                                           hand_ratings_river1_summary, hand_ratings_river2_summary, my_position,
-                                           street_we_are_on, total_pot_incl_bets=total_pot_incl_bets,AMHOR=AMHOR)
-    guy_to_right_bet_size = False if is_pot_size_same_as_total_pot_size else guy_to_right_bet_size
-    has_it_been_three_bet = True if check_real_three_bet(biggest_bet, pot_size) else False
 
     am_i_in_position_to_bettor, pos_of_bettor = False, None
     if guy_to_right_bet_size:
@@ -926,7 +890,7 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
 
     print(f'action_on_river looks like {action_on_river}')
 
-    click_fold_call_bet(action_on_river, my_SPR_before_any_betting, my_position, stack_tracker_my_turn_on_river,
+    click_fold_call_bet(action_on_river, chips_detection, my_position, has_it_been_three_bet,
                         check_raise_conditions_met=check_raise_conditions,
                         guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
                         SPR_of_table_not_including_me=SPR_of_table_not_including_me, it_is_my_turn=True,
@@ -934,39 +898,38 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
 
     extra_information['my_on_river_action'] = action_on_river
     logger.info('##### RIVER ANALYSIS RESULTS #####')
-    logger.info(f'\nbiggest_bet = {biggest_bet} '
+    logger.info(f'\npot_size = {pot_size} '
+                f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
+                f'\nbiggest_bet = {biggest_bet} '
                 f'\nchips_detection = {chips_detection} '
-        f'\npot_size = {pot_size} '
-                f'\nis_pot_size_same_as_total_pot_size = {is_pot_size_same_as_total_pot_size} '
                 f'\nguy_to_right_bet_size = {guy_to_right_bet_size} '
                 f'\nhas_it_been_three_bet = {has_it_been_three_bet} '
                 f'\nfold_tracker = {fold_tracker} '
                 f'\nno_players_to_act_ahead_of_me = {no_players_to_act_ahead_of_me} '
                 f'\nno_players_in_pot = {no_players_in_pot} '
                 f'\nmy_SPR_before_any_betting = {my_SPR_before_any_betting} '
+                f'\nSPR_of_table_not_including_me ={SPR_of_table_not_including_me} '
                 f'\nstack_tracker_start_of_street = {stack_tracker_start_of_street} '
                 f'\nstack_tracker_my_turn_on_river = {stack_tracker_my_turn_on_river} '
-                f'\nSPR_of_table_not_including_me ={SPR_of_table_not_including_me} '
                 f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
                 f'\nextra_information = {extra_information}'
-                f'\n # action_on_river = {action_on_river}')
-    print(f'\nbiggest_bet = {biggest_bet} '
+                f'\naction_on_river = {action_on_river}')
+    print(f'\npot_size = {pot_size} '
+          f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
+          f'\nbiggest_bet = {biggest_bet} '
           f'\nchips_detection = {chips_detection} '
-          f'\npot_size = {pot_size} '
-          f'\nis_pot_size_same_as_total_pot_size = {is_pot_size_same_as_total_pot_size} '
           f'\nguy_to_right_bet_size = {guy_to_right_bet_size} '
           f'\nhas_it_been_three_bet = {has_it_been_three_bet} '
-          # f'\nfold_tracker = {fold_tracker} '
-          # f'\nno_players_to_act_ahead_of_me = {no_players_to_act_ahead_of_me} '
-          # f'\nno_players_in_pot = {no_players_in_pot} '
+          f'\nfold_tracker = {fold_tracker} '
+          f'\nno_players_to_act_ahead_of_me = {no_players_to_act_ahead_of_me} '
+          f'\nno_players_in_pot = {no_players_in_pot} '
           f'\nmy_SPR_before_any_betting = {my_SPR_before_any_betting} '
+          f'\nSPR_of_table_not_including_me ={SPR_of_table_not_including_me} '
+          f'\nstack_tracker_start_of_street = {stack_tracker_start_of_street} '
+          f'\nstack_tracker_my_turn_on_river = {stack_tracker_my_turn_on_river} '
           f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
           f'\nextra_information = {extra_information}'
-          f'\n # action_on_river = {action_on_river}')
-    for pos in SPR_of_table_not_including_me:
-        print(f'pos{pos} SPR_of_table is {SPR_of_table_not_including_me[pos]} ')
-    for pos in stack_tracker_my_turn_on_river:
-        print(f'pos{pos} stack_tracker_my_turn_on_river is {stack_tracker_my_turn_on_river[pos]}')
+          f'\naction_on_river = {action_on_river}')
     return action_on_river, extra_information, stack_tracker_my_turn_on_river
 
 
@@ -1151,11 +1114,12 @@ def get_stack_tracker_first_time_on_street(second_attempt=False):
                       f'like this the second time: {first_street_stacks}, raising exception')
                 raise Exception(f'tried to detect first_street_stacks twice but could not, looks '
                                 f'like this the second time: {first_street_stacks}, raising exception')
-    # this is already printed in my_stack, called first_run_stack, it is passed from here to there directly.
     if len(first_street_stacks) != 6:
         print(f'first_street_stacks in app.py does not have 6 items, looks like {first_street_stacks}')
         logger.info(f'first_street_stacks in app.py does not have 6 items, looks like {first_street_stacks}')
         breakpoint()
+    print(f'first_street_stacks looks like: {first_street_stacks}')
+    logger.info(f'first_street_stacks looks like: {first_street_stacks}')
     return first_street_stacks
 
 
@@ -1229,8 +1193,7 @@ def run_new_hand(extra_information={},
             # static information; running all the coordinates scripts
             my_position, num_list, suit_list = generate_print_and_log_static_info()
 
-            (stack_tracker_start_of_street, pot_size, fold_tracker,
-             is_pot_size_same_as_total_pot_size, total_pot_incl_bets) = get_stack_sizes_and_pot_size_and_fold_tracker(
+            stack_tracker_start_of_street, pot_size, fold_tracker, total_pot_incl_bets = get_stack_sizes_and_pot_size_and_fold_tracker(
                 my_position, first_run_stacks=first_street_stacks, first_time_on_street=True)
 
             print(f'\nFIRST TIME ON STREET {street_we_are_on} DETAILS:'

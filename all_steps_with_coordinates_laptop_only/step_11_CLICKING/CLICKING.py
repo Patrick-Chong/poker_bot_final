@@ -59,7 +59,7 @@ def all_in_checker():
     """
 
 
-def click_fold_call_bet(action, my_SPR_before_any_betting, my_position, stack_tracker_my_turn,
+def click_fold_call_bet(action, chips_detection, my_position, has_it_been_three_bet,
                         check_raise_conditions_met=False, guy_to_right_bet_size=0,
                         expected_street=None, SPR_of_table_not_including_me={}, it_is_my_turn=False,
                         biggest_bet=0, pot_size=0, fold_tracker={}):
@@ -144,10 +144,7 @@ def click_fold_call_bet(action, my_SPR_before_any_betting, my_position, stack_tr
         time.sleep(1.2)
         pyautogui.moveTo(610, 800)
         time.sleep(1.2)
-        if not any(stack_tracker_my_turn[opp] for opp in stack_tracker_my_turn if not fold_tracker[opp]):
-            # IF someone bets and it is less than pot, and your action is BET, it won't click CALL button!
-            # TODO: this didn't work because stack_tracker_my_turn not detected correctly;
-            # TODO: see dr18 14:39; add more scenarios here until it works!
+        if all(spr <= 1 for spr in SPR_of_table_not_including_me.values()) or has_it_been_three_bet or chips_detection.get(my_position):
             pyautogui.moveTo(480, 800)
             time.sleep(1.2)
         elif biggest_bet < pot_size:

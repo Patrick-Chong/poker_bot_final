@@ -1,4 +1,7 @@
 import os, pytesseract, pyautogui, logging
+
+from test_suite.test_app import stack_tracker
+
 logging.getLogger('PIL').setLevel(logging.ERROR)
 import sys
 from PIL import Image, ImageChops
@@ -177,14 +180,14 @@ def get_pot_size(image_all_stacks):
 
 
 def adjust_pot_size(stack_tracker, pot_size):
-	"""Often the '.' is missed when detecting pot size, so compare it against stacks - it shoukd never be
-	more than any stack, and if it is, check if it is bigger than 10x a few of the stacks, if so
-	then divide it by 100."""
-	pot_bigger_than_stack_count = any([stack for stack in stack_tracker if pot_size > stack * 10])
-	if pot_bigger_than_stack_count:
-		return pot_size / 100
-	else:
-		return pot_size
+    """Often the '.' is missed when detecting pot size, so compare it against stacks - it should never be
+    more than any stack, and if it is, check if it is bigger than 10x a few of the stacks, if so
+    then divide it by 100."""
+    if stack_tracker:
+        pot_bigger_than_stack_count = any([stack for stack in stack_tracker if pot_size > stack * 10])
+        if pot_bigger_than_stack_count:
+            return pot_size / 100
+    return pot_size
 
 
 def back_up_stack_detection(stack_tracker, current_pos, fold_tracker, my_position):
@@ -291,9 +294,9 @@ def screenshot_to_float(current_stack):
 	return current_stack
 
 
-def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=None,
-												  first_time_on_street=False):
-	"""
+def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=None, first_time_on_street=False,
+                                                  chips_detection={}):
+    """
 	crop_rectangle tuple represents
 	(LEFT, UPPER, RIGHT, LOWER).
 
@@ -303,115 +306,103 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=
 
 	As a reminder, everytime you use pytesseract to read numbers from image, it will add a /n to the end of the string.
 	"""
-	fold_tracker = detect_if_cards_in_hand(my_position)
-	stack_tracker = dict()
+    fold_tracker = detect_if_cards_in_hand(my_position)
+    stack_tracker = dict()
+    someone_bet = True if any(bet for bet in chips_detection.values() if bet) else False
 
-	# When first_run_stacks is passed into this function, it looks like;
-	# first_run_stacks = ['88.54', '27.66', '69.55', '68.99', '37.24', '27.50']
+    # When first_run_stacks is passed into this function, it looks like;
+    # first_run_stacks = ['88.54', '27.66', '69.55', '68.99', '37.24', '27.50']
 
-	# We ENTER HERE IF it is MY TURN TO ACT and we grab stacks, NNNOOOTTT when it is first time we are on street
-	if not first_run_stacks:
-		first_run_stacks = []
-		image_all_stacks = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png",
-						region=(600, 448, 810, 1030))
-		# image_all_stacks.show()
-		# breakpoint()
-		# (LEFT, UPPER, RIGHT, LOWER).
-		# TODO: 4.84 was 484, but after adjusting it detected '.'
-		# Below stack_segments detects my stack first and then goes clockwise
-		stack_segments = [(285, 993, 390, 1026),
-						  (0, 690, 93, 721),
-						  (47, 283, 143, 308),
-						  (299, 40, 382, 69),
-						  (546, 283, 630, 309),
-						  (584, 690, 689, 721),
-						  ]
-		for pos, stack_position in enumerate(stack_segments, 1):
-			# if pos == 1:
-				# start with my stack and go round clockwise
-			cropped_im = image_all_stacks.crop(stack_position)
+    image_all_stacks = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png",
+                                            region=(600, 448, 810, 1030))
 
-			cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png")
-			# cropped_im.show()
-			cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png"
-			im = Image.open(cropped_im_path)
-			new_im = im.resize((140, 45))
-			# new_im.show()
-			current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
-			current_stack = current_stack[:len(current_stack) - 1]
-			first_run_stacks.append(current_stack)
-		print(f'first_run_stacks from MY TURN TO ACT looks like:\n'
-			  f'{first_run_stacks}')
-		logger.info(f'first_run_stacks from MY TURN TO ACT looks like:\n'
-			  		f'{first_run_stacks}')
-	else:
-		# N.B. printing below because I couldn't figure out why
-		# stack_tracker_start_of_street looks like: {1: 310.6, 2: 115.5, 3: 143.2, 4: 120.4, 5: 150.8}
-		# Wasn't filling ALL THE POSITIONS, position 6 in the above example
-		print(f'first_run_stacks from FIRST TIME ON STREET looks like:\n'
-			  f'{first_run_stacks}')
-		logger.info(f'first_run_stacks from FIRST TIME ON STREET looks like:\n'
-			  f'{first_run_stacks}')
+    # We ENTER HERE IF it is MY TURN TO ACT and we grab stacks, **NOT** when it is first time we are on street
+    if not first_run_stacks and someone_bet:
+        first_run_stacks = []
 
-	# first_run_stacks is a list where I append each stack starting from mind going clockwise
-	current_pos = my_position
-	for current_stack in first_run_stacks:
-		# fold_tracker has pos 1 to 6, but first_run_stacks worth with indexes, so the adjustment is;
-		# fold_tracker_pos = current_pos + 1 if current_pos < 6 else 1
-		if fold_tracker[current_pos]:
-			stack_tracker[current_pos] = 0
-		else:
-			if current_stack:
-				one_to_nine_string_and_dec = '1234567890.'
-				# Edge case, people with 0 in stack because they've gone all in seems to be detected as (@) always
-				if ('@' in current_stack) or (('(' and ')') in current_stack) or (not current_stack):
-					stack_tracker[current_pos] = 0
-				# sometimes it detects extra stuff like '_99.92&'
-				elif not all([char in one_to_nine_string_and_dec for char in current_stack]) and any([char in one_to_nine_string_and_dec for char in current_stack]):
-					current_stack = [char for char in current_stack if char in one_to_nine_string_and_dec]
-					current_stack = ''.join(current_stack)
-					stack_tracker[current_pos] = float(current_stack)
-				else:
-					current_stack = screenshot_to_float(current_stack)
+        # image_all_stacks.show()
+        # breakpoint()
+        # (LEFT, UPPER, RIGHT, LOWER).
+        # TODO: 4.84 was 484, but after adjusting it detected '.'
+        # Below stack_segments detects my stack first and then goes clockwise
+        stack_segments = [(285, 993, 390, 1026),
+                          (0, 690, 93, 721),
+                          (47, 283, 143, 308),
+                          (299, 40, 382, 69),
+                          (546, 283, 630, 309),
+                          (584, 690, 689, 721),
+                          ]
+        for pos, stack_position in enumerate(stack_segments, 1):
+            # if pos == 1:
+                # start with my stack and go round clockwise
+            cropped_im = image_all_stacks.crop(stack_position)
 
-					try:
-						stack_tracker[current_pos] = float(current_stack)
-					except:
-						# Try detecting stacks a second time
-						print(f'stack in pos {current_pos} could not be detected, looks like {current_stack},'
-							  f'trying to detect it a second time')
-						logger.info(f'stack in pos {current_pos} could not be detected, looks like {current_stack},'
-									f'trying to detect it a second time')
+            cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png")
+            # cropped_im.show()
+            cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png"
+            im = Image.open(cropped_im_path)
+            new_im = im.resize((140, 45))
+            # new_im.show()
+            current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
+            current_stack = current_stack[:len(current_stack) - 1]
+            first_run_stacks.append(current_stack)
+        print(f'stacks from MY TURN TO ACT looks like:\n'
+              f'{first_run_stacks}')
+        logger.info(f'stacks from MY TURN TO ACT looks like:\n'
+                    f'{first_run_stacks}')
 
-						# Below we try to detect all the stacks again, so after finished if it worked, break out of the for loop we are in
-						stack_tracker = back_up_stack_detection(stack_tracker, current_pos, fold_tracker, my_position)
-						break
-			else:
-				stack_tracker[current_pos] = 0
+    # first_run_stacks is a list where I append each stack starting from mind going clockwise
+    current_pos = my_position
+    for current_stack in first_run_stacks:
+        # fold_tracker has pos 1 to 6, but first_run_stacks worth with indexes, so the adjustment is;
+        # fold_tracker_pos = current_pos + 1 if current_pos < 6 else 1
+        if fold_tracker[current_pos]:
+            stack_tracker[current_pos] = 0
+        else:
+            if current_stack:
+                one_to_nine_string_and_dec = '1234567890.'
+                # Edge case, people with 0 in stack because they've gone all in seems to be detected as (@) always
+                if ('@' in current_stack) or (('(' and ')') in current_stack) or (not current_stack):
+                    stack_tracker[current_pos] = 0
+                # sometimes it detects extra stuff like '_99.92&'
+                elif not all([char in one_to_nine_string_and_dec for char in current_stack]) and any([char in one_to_nine_string_and_dec for char in current_stack]):
+                    current_stack = [char for char in current_stack if char in one_to_nine_string_and_dec]
+                    current_stack = ''.join(current_stack)
+                    stack_tracker[current_pos] = float(current_stack)
+                else:
+                    current_stack = screenshot_to_float(current_stack)
 
-		current_pos += 1  # moving current_pos clockwise starting from my position (as this is how the screenshot collects stacks!)
-		current_pos = current_pos % 7
-		if current_pos == 0:
-			current_pos = 1
+                    try:
+                        stack_tracker[current_pos] = float(current_stack)
+                    except:
+                        # Try detecting stacks a second time
+                        print(f'stack in pos {current_pos} could not be detected, looks like {current_stack},'
+                              f'trying to detect it a second time')
+                        logger.info(f'stack in pos {current_pos} could not be detected, looks like {current_stack},'
+                                    f'trying to detect it a second time')
 
-	if not first_time_on_street:
-		pot_size = get_pot_size(image_all_stacks)
-		pot_size = adjust_pot_size(stack_tracker, pot_size)
-		total_pot_incl_bets = get_total_pot_including_bets(image_all_stacks, pot_size)
-		print(f'total_pot_incl_bets looks like {total_pot_incl_bets}')
-		logger.info(f'total_pot_incl_bets looks like {total_pot_incl_bets}')
-		# V IMP NOTE: I am distinguishing between False and None; False means tot_pot was detected and is not the same as pot_size, but None means tot_pot was not detected.
-		if total_pot_incl_bets:  # means total_pot_incl_bets was detected okay
-			is_pot_size_same_as_total_pot_size = total_pot_incl_bets == pot_size
-		else:
-			is_pot_size_same_as_total_pot_size = None
-	else:
-		# If first time on street, I am running this detection before anyone has acted, so can set pot_size and total_pot_size the
-		# same as it shouldn't be used for anything
-		is_pot_size_same_as_total_pot_size = True
-		pot_size = None
-		total_pot_incl_bets = None
-	return stack_tracker, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size, total_pot_incl_bets
+                        # Below we try to detect all the stacks again, so after finished if it worked, break out of the for loop we are in
+                        stack_tracker = back_up_stack_detection(stack_tracker, current_pos, fold_tracker, my_position)
+                        break
+            else:
+                stack_tracker[current_pos] = 0
+
+        current_pos += 1  # moving current_pos clockwise starting from my position (as this is how the screenshot collects stacks!)
+        current_pos = current_pos % 7
+        if current_pos == 0:
+            current_pos = 1
+
+    if not first_time_on_street:
+        pot_size = get_pot_size(image_all_stacks)
+        pot_size = adjust_pot_size(stack_tracker, pot_size)
+        total_pot_incl_bets = get_total_pot_including_bets(image_all_stacks, pot_size)
+
+    else:
+        # If first time on street, I am running this detection before anyone has acted, so can set pot_size and total_pot_size the
+        # same as it shouldn't be used for anything
+        pot_size = None
+        total_pot_incl_bets = None
+    return stack_tracker, pot_size, fold_tracker, total_pot_incl_bets
 
 
 # Stack_tracker and pot_size and fold_tracker
@@ -490,7 +481,7 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=
 # 					# when filling in the stacks of each player later
 # 					current_stack = ''
 # 				first_street_stacks.append(current_stack)
-# 			stack_tracker_start_of_street, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size = get_stack_sizes_and_pot_size_and_fold_tracker(
+# 			stack_tracker_start_of_street, pot_size, fold_tracker = get_stack_sizes_and_pot_size_and_fold_tracker(
 # 				1, 3, first_run_stacks=first_street_stacks, first_time_on_street=True)
 # 			for stack in stack_tracker_start_of_street:
 # 				print(f'stack {stack} in stack_tracker_start_of_street looks like {stack_tracker_start_of_street[stack]}')
@@ -508,10 +499,9 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=
 # 					# 	print('moving on to next street')
 # 					# 	break
 #
-# 					stack_tracker_my_turn_on_flop, pot_size, fold_tracker, is_pot_size_same_as_total_pot_size = get_stack_sizes_and_pot_size_and_fold_tracker(my_position, 1)
+# 					stack_tracker_my_turn_on_flop, pot_size, fold_tracker = get_stack_sizes_and_pot_size_and_fold_tracker(my_position, 1)
 #
 # 					print(f'\npot_size = {pot_size} '
-# 						  f'\nis_pot_size_same_as_total_pot_size = {is_pot_size_same_as_total_pot_size} '
 # 						  f'\nfold_tracker = {fold_tracker}')
 # 					for pos in stack_tracker_my_turn_on_flop:
 # 						print(f'\npos {pos} stack_tracker_my_turn_on_flop has stack_size {stack_tracker_my_turn_on_flop[pos]}')
