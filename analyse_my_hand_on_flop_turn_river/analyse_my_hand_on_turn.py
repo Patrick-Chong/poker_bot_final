@@ -23,7 +23,7 @@ class AnalyseTurnDecision:
 
     def turned_nut_house_on_a_turn(self, no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, hand_ratings_board1_summary,
                                    hand_ratings_board2_summary, hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT,
-                                   my_SPR, my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet,
+                                   my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet,
                                    higest_SPR_of_other_players_in_pot, am_i_in_position_to_bettor):
 
         # We are in this function because I have nut house on at least one board
@@ -125,7 +125,7 @@ class AnalyseTurnDecision:
 
     def board_paired_on_turn(self, no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, hand_ratings_turn1_summary,
                              hand_ratings_turn2_summary, hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF,
-                             AMHOT, my_SPR, my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet,
+                             AMHOT, my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet,
                              turned_something_weak_turn1, turned_something_weak_turn2, am_i_in_position_to_bettor,
                              higest_SPR_of_other_players_in_pot, highest_spr_of_bettors_and_callers, lowest_spr_of_bettors_and_callers,
                              SPR_of_table_not_including_me):
@@ -160,7 +160,7 @@ class AnalyseTurnDecision:
                                                    hand_ratings_turn2_summary,
                                                    hit_anything_hand_ratings_turn1,
                                                    hit_anything_hand_ratings_turn2,
-                                                   AMHOF, AMHOT, my_SPR, my_SPR_before_any_betting,
+                                                   AMHOF, AMHOT, my_SPR_before_any_betting,
                                                    no_players_in_pot,
                                                    has_it_been_three_bet, higest_SPR_of_other_players_in_pot,
                                                    am_i_in_position_to_bettor)
@@ -796,7 +796,7 @@ class AnalyseTurnDecision:
 
     def flush_completed_on_turn_play(self, no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size,
                                      hand_ratings_board1_summary, hand_ratings_board2_summary,
-                                     hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
+                                     hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT,
                                      my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet, SPR_of_table_not_including_me,
                                      higest_SPR_of_other_players_in_pot, am_i_in_position_to_bettor, lowest_SPR_of_other_players_in_pot,
                                      lowest_spr_of_bettors_and_callers, highest_spr_of_bettors_and_callers):
@@ -1035,9 +1035,9 @@ class AnalyseTurnDecision:
 
     def turned_top_set_nothing_completed_on_a_turn(self, no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size,
                                                    hand_ratings_board1_summary, hand_ratings_board2_summary,
-                                                   hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
+                                                   hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT,
                                                    my_SPR_before_any_betting, no_players_in_pot, SPR_of_table_not_including_me,
-                                                   higest_SPR_of_other_players_in_pot, am_i_in_position_to_bettor, bet_tracker, my_position,
+                                                   higest_SPR_of_other_players_in_pot, am_i_in_position_to_bettor, chips_detection, my_position,
                                                    has_it_been_three_bet):
 
         # if we are in here, it means I have top_set_nothing_complete on at least one turn
@@ -1220,7 +1220,7 @@ class AnalyseTurnDecision:
         # Then call if it has not been 3-bet.
         if AMHOT.turned_top_set_nothing_completed_turn1 or AMHOT.turned_top_set_nothing_completed_turn2:
             if guy_to_right_bet_size and not has_it_been_three_bet and my_SPR_before_any_betting >= 3 and higest_SPR_of_other_players_in_pot >= 3:
-                if sum(bet_tracker[opp] for opp in bet_tracker if opp != my_position) >= 2:
+                if sum(chips_detection[opp] for opp in chips_detection if opp != my_position) >= 2:
                     return 'CALL', False
 
         if not guy_to_right_bet_size:
@@ -1229,7 +1229,7 @@ class AnalyseTurnDecision:
 
     def turned_nut_straight_on_a_turn(self, no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size,
                                       hand_ratings_turn1_summary, hand_ratings_turn2_summary,
-                                      hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
+                                      hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT,
                                       my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet, am_i_in_position_to_bettor,
                                       higest_SPR_of_other_players_in_pot, pos_of_bettor_on_flop, my_position):
 
@@ -1489,10 +1489,10 @@ class AnalyseTurnDecision:
     def straight_completed_on_turn_analysis(self, no_players_to_act_ahead_of_me, extra_information,
                                             guy_to_right_bet_size, hand_ratings_turn1_summary,
                                             hand_ratings_turn2_summary, hit_anything_hand_ratings_turn1,
-                                            hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
+                                            hit_anything_hand_ratings_turn2, AMHOF, AMHOT,
                                             my_SPR_before_any_betting, no_players_in_pot,
                                             has_it_been_three_bet, am_i_in_position_to_bettor,
-                                            higest_SPR_of_other_players_in_pot, lowest_SPR_of_other_players_in_pot, bet_tracker, my_position,
+                                            higest_SPR_of_other_players_in_pot, lowest_SPR_of_other_players_in_pot, chips_detection, my_position,
                                             lowest_spr_of_bettors_and_callers=None, highest_spr_of_bettors_and_callers=None):
 
         # bot_run47_scenario9 SPR <= 2.5; I was aggressor on flop
@@ -1523,7 +1523,7 @@ class AnalyseTurnDecision:
                     else:
                         if not has_it_been_three_bet and am_i_in_position_to_bettor:
                             return 'CALL', False
-                        if sum(bet_tracker[opp] for opp in bet_tracker if opp != my_position) >= 2:
+                        if sum(chips_detection[opp] for opp in chips_detection if opp != my_position) >= 2:
                             return 'CALL', False
                         # Do I ever fold to just a BET? Don't think so
                         if not has_it_been_three_bet:
@@ -1741,7 +1741,7 @@ class AnalyseTurnDecision:
 
     def stack_strat_on_turn(self, AMHOF, AMHOT, guy_to_right_bet_size, has_it_been_three_bet, extra_information,
                             SPR_of_table_not_including_me, my_SPR_before_any_betting, no_players_to_act_ahead_of_me,
-                            higest_SPR_of_other_players_in_pot, no_players_in_pot, bet_tracker, my_position):
+                            higest_SPR_of_other_players_in_pot, no_players_in_pot, chips_detection, my_position):
         """See test_suite/test_stack_strat_on_turn for all scenarios.
             N.B. The majority of scenarios below I have strong equity but NOT have the nuts! - very strong draw only, so better
             to be aggro and continue in position only."""
@@ -1875,7 +1875,7 @@ class AnalyseTurnDecision:
                         return True, 'CALL', False
                     else:
                         # Continue only if more than one player in pot
-                        if sum(bet_tracker[opp] for opp in bet_tracker if opp != my_position) >= 2:
+                        if sum(chips_detection[opp] for opp in chips_detection if opp != my_position) >= 2:
                             return True, 'CALL', False
 
         # test5 top set some flush on straight completed turn
@@ -1902,7 +1902,7 @@ class AnalyseTurnDecision:
                         return True, 'CALL', False
                     else:
                         # Continue only if more than one player in pot
-                        if sum(bet_tracker[opp] for opp in bet_tracker if opp != my_position) >= 2:
+                        if sum(chips_detection[opp] for opp in chips_detection if opp != my_position) >= 2:
                             return True, 'CALL', False
             # Better to take free card OOP
         
@@ -1955,21 +1955,14 @@ class AnalyseTurnDecision:
         return False, 'filler', False
 
     def analyse_action_on_turn(self, hand_ratings_turn1_summary, hand_ratings_turn2_summary, extra_information,
-                               AMHOF, AMHOT, my_SPR, my_SPR_before_any_betting, no_players_to_act_ahead_of_me,
+                               AMHOF, AMHOT, my_SPR_before_any_betting, no_players_to_act_ahead_of_me,
                                guy_to_right_bet_size, has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor,
-                               SPR_of_table_not_including_me, pos_of_bettor_on_flop, my_position, bet_tracker):
+                               SPR_of_table_not_including_me, pos_of_bettor_on_flop, my_position, chips_detection):
         """
-        N.B. bet_tracker looks like:
-        bet_tracker = {opp: True if stack_tracker_start_of_street[opp] - stack_tracker_my_turn_on_turn[opp] else False for opp in
-                   stack_tracker_my_turn_on_turn}
-
-        To get the last player who bet (will be the one who bet and has highest position)
-
-        pos_of_last_bettor = max(opp for opp in bet_tracker if bet_tracker[opp])
         """
 
         lowest_spr_of_bettors_and_callers, highest_spr_of_bettors_and_callers = None, None
-        pos_of_bettors_and_callers = [opp for opp in bet_tracker if bet_tracker[opp]]
+        pos_of_bettors_and_callers = [opp for opp in chips_detection if chips_detection[opp]]
         higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
         lowest_SPR_of_other_players_in_pot = min([val for val in SPR_of_table_not_including_me.values() if val != 0])
         if guy_to_right_bet_size:
@@ -2047,7 +2040,7 @@ class AnalyseTurnDecision:
                                                                                      my_SPR_before_any_betting,
                                                                                      no_players_to_act_ahead_of_me,
                                                                                      higest_SPR_of_other_players_in_pot,
-                                                                                     no_players_in_pot, bet_tracker, my_position)
+                                                                                     no_players_in_pot, chips_detection, my_position)
         if stack_strat_cond_met:
             return action_on_turn, check_raise
 
@@ -2071,28 +2064,28 @@ class AnalyseTurnDecision:
         # if board pairs, very binary so treat it separately;
         if AMHOT.did_board_pair_on_turn1 or AMHOT.did_board_pair_on_turn2:
             return self.board_paired_on_turn(no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, hand_ratings_turn1_summary, hand_ratings_turn2_summary,
-                                             hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR, my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet,
+                                             hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet,
                                              turned_something_weak_turn1, turned_something_weak_turn2, am_i_in_position_to_bettor, higest_SPR_of_other_players_in_pot,
                                              highest_spr_of_bettors_and_callers, lowest_spr_of_bettors_and_callers, SPR_of_table_not_including_me)
         # if flush completes, very binary so treat it separately;
         if AMHOT.did_flush_completed_on_turn1 or AMHOT.did_flush_completed_on_turn2:
             return self.flush_completed_on_turn_play(no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size,
                                                      hand_ratings_turn1_summary, hand_ratings_turn2_summary,
-                                                     hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
+                                                     hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT,
                                                      my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet, SPR_of_table_not_including_me,
                                                      higest_SPR_of_other_players_in_pot, am_i_in_position_to_bettor, lowest_SPR_of_other_players_in_pot,
                                                      lowest_spr_of_bettors_and_callers, highest_spr_of_bettors_and_callers)
         # Treat top set nothing complete separately
         if AMHOT.turned_top_set_nothing_completed_turn1 or AMHOT.turned_top_set_nothing_completed_turn2:
             return self.turned_top_set_nothing_completed_on_a_turn(no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, hand_ratings_turn1_summary, hand_ratings_turn2_summary,
-                                                                   hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
+                                                                   hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT,
                                                                    my_SPR_before_any_betting, no_players_in_pot, SPR_of_table_not_including_me,
-                                                                   higest_SPR_of_other_players_in_pot, am_i_in_position_to_bettor,  bet_tracker, my_position,
+                                                                   higest_SPR_of_other_players_in_pot, am_i_in_position_to_bettor,  chips_detection, my_position,
                                                                    has_it_been_three_bet)
         # Treat Straight completed on turn separately
         if AMHOT.turned_nut_straight_turn1 or AMHOT.turned_nut_straight_turn2:
             return self.turned_nut_straight_on_a_turn(no_players_to_act_ahead_of_me, extra_information, guy_to_right_bet_size, hand_ratings_turn1_summary,
-                                                      hand_ratings_turn2_summary, hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
+                                                      hand_ratings_turn2_summary, hit_anything_hand_ratings_turn1, hit_anything_hand_ratings_turn2, AMHOF, AMHOT,
                                                       my_SPR_before_any_betting, no_players_in_pot, has_it_been_three_bet, am_i_in_position_to_bettor,
                                                       higest_SPR_of_other_players_in_pot, pos_of_bettor_on_flop, my_position)
 
@@ -2101,10 +2094,10 @@ class AnalyseTurnDecision:
             return self.straight_completed_on_turn_analysis(no_players_to_act_ahead_of_me, extra_information,
                                                             guy_to_right_bet_size, hand_ratings_turn1_summary,
                                                             hand_ratings_turn2_summary, hit_anything_hand_ratings_turn1,
-                                                            hit_anything_hand_ratings_turn2, AMHOF, AMHOT, my_SPR,
+                                                            hit_anything_hand_ratings_turn2, AMHOF, AMHOT,
                                                             my_SPR_before_any_betting, no_players_in_pot,
                                                             has_it_been_three_bet, am_i_in_position_to_bettor,
-                                                            higest_SPR_of_other_players_in_pot, lowest_SPR_of_other_players_in_pot, bet_tracker, my_position,
+                                                            higest_SPR_of_other_players_in_pot, lowest_SPR_of_other_players_in_pot, chips_detection, my_position,
                                                             lowest_spr_of_bettors_and_callers=lowest_spr_of_bettors_and_callers,
                                                             highest_spr_of_bettors_and_callers=highest_spr_of_bettors_and_callers)
 
@@ -2133,7 +2126,7 @@ class AnalyseTurnDecision:
         # Need to have more than one player to make the call worth it!
         if AMHOT.turned_nut_flush_draw_turn1 and AMHOT.turned_nut_flush_draw_turn2:
             if guy_to_right_bet_size and not has_it_been_three_bet:
-                if sum(bet_tracker[opp] for opp in bet_tracker if opp != my_position) >= 2:
+                if sum(chips_detection[opp] for opp in chips_detection if opp != my_position) >= 2:
                     return 'CALL', False
 
         
@@ -2169,7 +2162,7 @@ class AnalyseTurnDecision:
                     # take free card for sure if OOP, only call under very strict conditions; there are much better spots.
                     # I'm actually leaning towards fold here
                     if not has_it_been_three_bet and no_players_to_act_ahead_of_me == 0: # I am closing the action
-                        if sum(bet_tracker[opp] for opp in bet_tracker if opp != my_position) >= 2:
+                        if sum(chips_detection[opp] for opp in chips_detection if opp != my_position) >= 2:
                             if my_SPR_before_any_betting >= 6 and lowest_spr_of_bettors_and_callers >= 6:
                                 return 'CALL', False
 
@@ -2197,7 +2190,7 @@ class AnalyseTurnDecision:
                 else:
                     # take free card for sure if OOP
                     if not has_it_been_three_bet and no_players_to_act_ahead_of_me == 0:  # I am closing the action
-                        if sum(bet_tracker[opp] for opp in bet_tracker if opp != my_position) >= 2:
+                        if sum(chips_detection[opp] for opp in chips_detection if opp != my_position) >= 2:
                             if my_SPR_before_any_betting >= 4 and lowest_spr_of_bettors_and_callers >= 4:
                                 return 'CALL', False
 

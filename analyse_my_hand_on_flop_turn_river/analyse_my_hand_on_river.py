@@ -590,8 +590,8 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                                       hand_ratings_river1, hand_ratings_river2,
                                       hand_ratings_river1_summary, hand_ratings_river2_summary,
                                       has_it_been_three_bet, no_players_in_pot,
-                                      my_SPR, my_SPR_before_any_betting, SPR_of_table_not_including_me,
-                                      am_i_in_position_to_bettor, pos_of_bettor_on_turn, bet_tracker):
+                                      my_SPR_before_any_betting, SPR_of_table_not_including_me,
+                                      am_i_in_position_to_bettor, pos_of_bettor_on_turn, chips_detection):
         """
         1) Non-shared nuts
             - nut flush
@@ -621,7 +621,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         some flush or straight and it was e.g. checked around on turn, then I know chances are my made hand is good.
         """
         lowest_spr_of_bettors_and_callers, highest_spr_of_bettors_and_callers = None, None
-        pos_of_bettors_and_callers = [opp for opp in bet_tracker if bet_tracker[opp]]
+        pos_of_bettors_and_callers = [opp for opp in chips_detection if chips_detection[opp]]
         higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
         lowest_SPR_of_other_players_in_pot = min([spr for spr in SPR_of_table_not_including_me.values() if spr != 0])
 

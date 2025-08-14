@@ -23,7 +23,7 @@ class AnalyseFlopDecision:
 
     def flopped_nut_house(self, hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                           AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                          my_SPR, extra_information, flopped_something_weak_flop1, flopped_something_weak_flop2,
+                          extra_information, flopped_something_weak_flop1, flopped_something_weak_flop2,
                           has_it_been_three_bet, no_players_in_pot, my_SPR_before_any_betting, highest_SPR_of_other_players_in_pot):
 
         # rr1_flop scenario6 I have nut house (tcp) non-shared in position to bettor, if others behind me
@@ -141,11 +141,11 @@ class AnalyseFlopDecision:
 
     def low_spr_strat_on_flop(self, hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                               AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                              my_SPR, my_SPR_before_any_betting, extra_information,
+                              my_SPR_before_any_betting, extra_information,
                               flopped_something_weak_flop1, flopped_something_weak_flop2,
                               has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor,
                               highest_SPR_of_other_players_in_pot, lowest_SPR_of_other_players_in_pot,
-                              bet_tracker, my_position, SPR_of_table_not_including_me,
+                              chips_detection, my_position, SPR_of_table_not_including_me,
                               highest_spr_of_bettors_and_callers, lowest_spr_of_bettors_and_callers):
 
         # NOTE: WE ARE IN THIS FUNCTION if my_SPR_before_any_bet or the highest_SPR_of_opp in pot is <= 4.5
@@ -163,11 +163,11 @@ class AnalyseFlopDecision:
 
     def board_paired_on_flop(self, hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                              AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                             my_SPR, my_SPR_before_any_betting, extra_information,
+                             my_SPR_before_any_betting, extra_information,
                              flopped_something_weak_flop1, flopped_something_weak_flop2,
                              has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor,
                              highest_SPR_of_other_players_in_pot, lowest_SPR_of_other_players_in_pot,
-                             bet_tracker, my_position, SPR_of_table_not_including_me,
+                             chips_detection, my_position, SPR_of_table_not_including_me,
                              highest_spr_of_bettors_and_callers, lowest_spr_of_bettors_and_callers,
                              ):
 
@@ -175,7 +175,7 @@ class AnalyseFlopDecision:
         if AMHOF.flopped_nut_house_on_flop1 or AMHOF.flopped_nut_house_on_flop2:
             return self.flopped_nut_house(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                           AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                                          my_SPR, extra_information, flopped_something_weak_flop1, flopped_something_weak_flop2,
+                                          extra_information, flopped_something_weak_flop1, flopped_something_weak_flop2,
                                           has_it_been_three_bet, no_players_in_pot, my_SPR_before_any_betting, highest_SPR_of_other_players_in_pot)
 
         # if SPR is <= 1; if I have any sort of house or trips -> BET and get it in
@@ -510,7 +510,7 @@ class AnalyseFlopDecision:
         # bot_run41_scenario5 I have nut flush, other flop paired two people showing interest and highest SPR <= 5 between me and opps
         if (AMHOF.flopped_nut_flush_flop1 and AMHOF.is_board_paired_on_flop2) or (AMHOF.flopped_nut_flush_flop2 and AMHOF.is_board_paired_on_flop1):
             if my_SPR_before_any_betting <= 5 or highest_SPR_of_other_players_in_pot <= 5:
-                if sum(bet_tracker[opp] for opp in bet_tracker if opp != my_position) >= 2:
+                if sum(chips_detection[opp] for opp in chips_detection if opp != my_position) >= 2:
                     return 'BET', False
                 else:
                     if guy_to_right_bet_size and not has_it_been_three_bet:
@@ -567,7 +567,7 @@ class AnalyseFlopDecision:
                 (AMHOF.flopped_nut_flush_flop2 and (any([hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop1_summary]) or AMHOF.nothing_completed_flop1)):
             if guy_to_right_bet_size and not has_it_been_three_bet:
                 if (highest_spr_of_bettors_and_callers >= 3.5 or lowest_spr_of_bettors_and_callers >= 3.5) and my_SPR_before_any_betting >= 3.5:
-                    if sum(bet_tracker[bet] for bet in bet_tracker) >= 2:
+                    if sum(chips_detection[bet] for bet in chips_detection) >= 2:
                         return 'BET', False
 
         # SEMI-bluffing
@@ -578,7 +578,7 @@ class AnalyseFlopDecision:
             (AMHOF.is_board_paired_on_flop2 and AMHOF.flopped_top_set_no_made_flush_straight_flop1):
             if guy_to_right_bet_size and not has_it_been_three_bet:
                 if (highest_spr_of_bettors_and_callers >= 3.5 or lowest_spr_of_bettors_and_callers >= 3.5) and my_SPR_before_any_betting >= 3.5:
-                    if sum(bet_tracker[bet] for bet in bet_tracker) >= 2:
+                    if sum(chips_detection[bet] for bet in chips_detection) >= 2:
                         return 'CALL', False
 
         # Similar to the above, but difference is that the board is low-card paired and checked to me in position
@@ -716,7 +716,7 @@ class AnalyseFlopDecision:
 
     def flush_completed_on_flop(self, hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                 AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                                my_SPR, my_SPR_before_any_betting, extra_information, has_it_been_three_bet,
+                                my_SPR_before_any_betting, extra_information, has_it_been_three_bet,
                                 danger_zone_spr, no_players_in_pot, highest_SPR_of_other_players_in_pot,
                                 lowest_SPR_of_other_players_in_pot):
         """In this function no need to consider any combinations of board pairing,
@@ -843,8 +843,8 @@ class AnalyseFlopDecision:
 
     def flopped_top_set_no_made_straight_or_flush(self, hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                                   AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                                                  my_SPR, my_SPR_before_any_betting, has_it_been_three_bet,
-                                                  highest_SPR_of_other_players_in_pot, no_players_in_pot, bet_tracker,
+                                                  my_SPR_before_any_betting, has_it_been_three_bet,
+                                                  highest_SPR_of_other_players_in_pot, no_players_in_pot, chips_detection,
                                                   am_i_in_position_to_bettor, lowest_spr_of_bettors_and_callers, highest_spr_of_bettors_and_callers):
 
         # I have top set nothing complete on both flops
@@ -1084,7 +1084,7 @@ class AnalyseFlopDecision:
                 # dr3_Scenario7 top set noth complete; not much on other, inside straight draw to nuts but there's flush draw which I dont have. Both boards draw heavy.
                 # But SPR permits.
                 # In scenario I wrote have SPR at least 8, but I think as long as it hasn't been 3-bet I'd call.
-                if not has_it_been_three_bet and (am_i_in_position_to_bettor or sum(bet_tracker[bet] for bet in bet_tracker) >= 2):
+                if not has_it_been_three_bet and (am_i_in_position_to_bettor or sum(chips_detection[bet] for bet in chips_detection) >= 2):
                     return 'CALL', False
 
         # bot_run43_scenario1 top set one-toned flop, other flop dry, nothing completed and I have top pair or overpair
@@ -1182,7 +1182,7 @@ class AnalyseFlopDecision:
 
     def flopped_any_set_nut_flush_draw_flop(self, hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                             AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                                            my_SPR, my_SPR_before_any_betting, has_it_been_three_bet,
+                                            my_SPR_before_any_betting, has_it_been_three_bet,
                                             flopped_something_weak_flop1, flopped_something_weak_flop2,
                                             highest_SPR_of_other_players_in_pot, no_players_in_pot,
                                             am_i_in_position_to_bettor):
@@ -1260,7 +1260,7 @@ class AnalyseFlopDecision:
 
     def flopped_nut_straight_on_flop(self, hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                      AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                                     my_SPR, my_SPR_before_any_betting, has_it_been_three_bet,
+                                     my_SPR_before_any_betting, has_it_been_three_bet,
                                      flopped_something_weak_flop1, flopped_something_weak_flop2,
                                      highest_SPR_of_other_players_in_pot, no_players_in_pot,
                                      am_i_in_position_to_bettor, highest_spr_of_bettors_and_callers):
@@ -1505,7 +1505,7 @@ class AnalyseFlopDecision:
 
     def A2345_straight_completed_on_flop(self, hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                          AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                                         my_SPR, my_SPR_before_any_betting, has_it_been_three_bet,
+                                         my_SPR_before_any_betting, has_it_been_three_bet,
                                          flopped_something_weak_flop1, flopped_something_weak_flop2,
                                          higest_SPR_of_other_players_in_pot, no_players_in_pot,
                                          highest_spr_of_bettors_and_callers, lowest_spr_of_bettors_and_callers,
@@ -1536,7 +1536,7 @@ class AnalyseFlopDecision:
 
     def straight_completed_on_flop(self, hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                      AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                                     my_SPR, my_SPR_before_any_betting, has_it_been_three_bet,
+                                     my_SPR_before_any_betting, has_it_been_three_bet,
                                      flopped_something_weak_flop1, flopped_something_weak_flop2,
                                      higest_SPR_of_other_players_in_pot, no_players_in_pot,
                                      highest_spr_of_bettors_and_callers, lowest_spr_of_bettors_and_callers,
@@ -1545,7 +1545,7 @@ class AnalyseFlopDecision:
         if AMHOF.A2345_straight_completed_flop1 or AMHOF.A2345_straight_completed_flop2:
             return self.A2345_straight_completed_on_flop(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                      AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                                     my_SPR, my_SPR_before_any_betting, has_it_been_three_bet,
+                                     my_SPR_before_any_betting, has_it_been_three_bet,
                                      flopped_something_weak_flop1, flopped_something_weak_flop2,
                                      higest_SPR_of_other_players_in_pot, no_players_in_pot,
                                      highest_spr_of_bettors_and_callers, lowest_spr_of_bettors_and_callers,
@@ -1708,8 +1708,8 @@ class AnalyseFlopDecision:
 
     def analyse_action_on_flop(self, hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                               my_SPR, my_SPR_before_any_betting, extra_information, has_it_been_three_bet,
-                               SPR_of_table_not_including_me, my_position, bet_tracker, no_players_in_pot,
+                               my_SPR_before_any_betting, extra_information, has_it_been_three_bet,
+                               SPR_of_table_not_including_me, my_position, chips_detection, no_players_in_pot,
                                pot_size, am_i_in_position_to_bettor):
         """
         In this function, I analyse the strength of my hand and return the appropriate play.
@@ -1737,7 +1737,7 @@ class AnalyseFlopDecision:
         # highest_SPR_of_other_players_in_pot use this and my_SPR_before_betting to make better decisions
         # As opp's SPR could be < 1, not just my SPR.
         lowest_spr_of_bettors_and_callers, highest_spr_of_bettors_and_callers = None, None
-        pos_of_bettors_and_callers = [opp for opp in bet_tracker if bet_tracker[opp] if opp != my_position]
+        pos_of_bettors_and_callers = [opp for opp in chips_detection if chips_detection[opp] if opp != my_position]
         highest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
         lowest_SPR_of_other_players_in_pot = min([val for val in SPR_of_table_not_including_me.values() if val != 0])
         number_of_bettors_and_callers = len(pos_of_bettors_and_callers)
@@ -1784,11 +1784,11 @@ class AnalyseFlopDecision:
         if my_SPR_before_any_betting <= 4.5 or highest_SPR_of_other_players_in_pot <= 4.5:
             low_spr_strat_met, action_on_flop, check_raise = self.low_spr_strat_on_flop(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                                                                         AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                                                                                        my_SPR, my_SPR_before_any_betting, extra_information,
+                                                                                        my_SPR_before_any_betting, extra_information,
                                                                                         flopped_something_weak_flop1, flopped_something_weak_flop2,
                                                                                         has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor,
                                                                                         highest_SPR_of_other_players_in_pot, lowest_SPR_of_other_players_in_pot,
-                                                                                        bet_tracker, my_position, SPR_of_table_not_including_me,
+                                                                                        chips_detection, my_position, SPR_of_table_not_including_me,
                                                                                         highest_spr_of_bettors_and_callers, lowest_spr_of_bettors_and_callers)
             if low_spr_strat_met:
                 return action_on_flop, check_raise
@@ -1799,18 +1799,18 @@ class AnalyseFlopDecision:
         if AMHOF.is_board_paired_on_flop1 or AMHOF.is_board_paired_on_flop2:
             return self.board_paired_on_flop(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                              AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                                             my_SPR, my_SPR_before_any_betting, extra_information,
+                                             my_SPR_before_any_betting, extra_information,
                                              flopped_something_weak_flop1, flopped_something_weak_flop2,
                                              has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor,
                                              highest_SPR_of_other_players_in_pot, lowest_SPR_of_other_players_in_pot,
-                                             bet_tracker, my_position, SPR_of_table_not_including_me,
+                                             chips_detection, my_position, SPR_of_table_not_including_me,
                                              highest_spr_of_bettors_and_callers, lowest_spr_of_bettors_and_callers,
                                              )
         # Treat flush completing separately
         if AMHOF.is_flush_completed_on_flop1 or AMHOF.is_flush_completed_on_flop2:
             return self.flush_completed_on_flop(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                                 AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                                                my_SPR, my_SPR_before_any_betting, extra_information, has_it_been_three_bet,
+                                                my_SPR_before_any_betting, extra_information, has_it_been_three_bet,
                                                 danger_zone_spr, no_players_in_pot, highest_SPR_of_other_players_in_pot,
                                                 lowest_SPR_of_other_players_in_pot)
 
@@ -1818,16 +1818,16 @@ class AnalyseFlopDecision:
         if AMHOF.flopped_top_set_no_made_flush_straight_flop1 or AMHOF.flopped_top_set_no_made_flush_straight_flop2:
             return self.flopped_top_set_no_made_straight_or_flush(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                                                   AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                                                                  my_SPR, my_SPR_before_any_betting, has_it_been_three_bet,
+                                                                  my_SPR_before_any_betting, has_it_been_three_bet,
                                                                   highest_SPR_of_other_players_in_pot, no_players_in_pot,
-                                                                  bet_tracker, am_i_in_position_to_bettor,
+                                                                  chips_detection, am_i_in_position_to_bettor,
                                                                   lowest_spr_of_bettors_and_callers, highest_spr_of_bettors_and_callers)
         
         # Treat nut flush draw with any set separately
         if AMHOF.flopped_any_set_nut_flush_draw_flop1 or AMHOF.flopped_any_set_nut_flush_draw_flop2:
             return self.flopped_any_set_nut_flush_draw_flop(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                                             AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                                                            my_SPR, my_SPR_before_any_betting, has_it_been_three_bet,
+                                                            my_SPR_before_any_betting, has_it_been_three_bet,
                                                             flopped_something_weak_flop1, flopped_something_weak_flop2,
                                                             highest_SPR_of_other_players_in_pot, no_players_in_pot,
                                                             am_i_in_position_to_bettor)
@@ -1836,7 +1836,7 @@ class AnalyseFlopDecision:
         if AMHOF.flopped_nut_straight_flop1 or AMHOF.flopped_nut_straight_flop2:
             return self.flopped_nut_straight_on_flop(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                                    AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                                                   my_SPR, my_SPR_before_any_betting, has_it_been_three_bet,
+                                                   my_SPR_before_any_betting, has_it_been_three_bet,
                                                    flopped_something_weak_flop1, flopped_something_weak_flop2,
                                                    highest_SPR_of_other_players_in_pot, no_players_in_pot,
                                                    am_i_in_position_to_bettor, highest_spr_of_bettors_and_callers)
@@ -1845,7 +1845,7 @@ class AnalyseFlopDecision:
         if AMHOF.is_straight_completed_on_flop1 or AMHOF.is_straight_completed_on_flop2:
             return self.straight_completed_on_flop(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                                    AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                                                   my_SPR, my_SPR_before_any_betting, has_it_been_three_bet,
+                                                   my_SPR_before_any_betting, has_it_been_three_bet,
                                                    flopped_something_weak_flop1, flopped_something_weak_flop2,
                                                    highest_SPR_of_other_players_in_pot, no_players_in_pot,
                                                    highest_spr_of_bettors_and_callers, lowest_spr_of_bettors_and_callers,
@@ -2162,7 +2162,7 @@ class AnalyseFlopDecision:
             if my_SPR_before_any_betting >= 9 and highest_SPR_of_other_players_in_pot >= 9:
                 if guy_to_right_bet_size and not has_it_been_three_bet:
                     # At least one caller to the BET apart from me
-                    if sum(bet_tracker[opp] for opp in bet_tracker if opp != my_position) >= 2:
+                    if sum(chips_detection[opp] for opp in chips_detection if opp != my_position) >= 2:
                         return 'CALL', False
 
         # bot_run63_scenario4 similar to above but someone bet, it is my turn to act and lots of players behind me who checked or are yet to act
@@ -2173,7 +2173,7 @@ class AnalyseFlopDecision:
             if my_SPR_before_any_betting >= 4 and highest_SPR_of_other_players_in_pot >= 4:
                 if guy_to_right_bet_size and not has_it_been_three_bet:
                     # At least one caller to the BET apart from me
-                    if sum(bet_tracker[opp] for opp in bet_tracker if opp != my_position) >= 2:
+                    if sum(chips_detection[opp] for opp in chips_detection if opp != my_position) >= 2:
                         return 'CALl', False
 
         # bot_run41_scenario4 AK top two pair with nut flush draw, I am OOP, but highest SPR <= 5, other flop nothing completed
