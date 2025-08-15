@@ -514,11 +514,6 @@ def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn
     # but stack_tracker_my_turn set the right one to 0
     # VALIDATE that from start to my turn, the stack CANNOT GO UP IN VALUE!
     # Otherwise, something has been misdetected.
-    for pos in stack_tracker_start_of_street:
-        if stack_tracker_my_turn[pos] > stack_tracker_start_of_street[pos]:
-            os.system(f"echo 'For position {pos}, their start stack is detected as higher than their my turn stack, this should never happen, please look'")
-            os.system(f"say 'For position {pos}, their start stack is detected as higher than their my turn stack, this should never happen, please look'")
-            breakpoint()
 
     # bot_run21_2_flop_scenario1;
     # stack_tracker_start_of_street = {3: 91.1, 4: 272.4, 5: 9.7, 6: 37.7, 1: 38.4, 2: 16.8}
@@ -526,45 +521,11 @@ def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn
     # is this possible? NO. It is pot limit omaha, how can guy in pos 4 bet over 200?
     # Solution for now is to retry getting my_turn stack sizes; and re-run this validation one time.
 
-    # TODO: not sure this is the right solution (redetecting stacks my_turn), because is could be start of street that is incorrect?
-    # YES and it is exactly what it is in this scenario.
-    # Right, so I add logic that if the stack in question has an extra digit or two compared to it's stack in my_turn stack,
-    # AND if it has extra digits compare to most other stacks, then you can divide it by however many digits it has extra.
-    for pos in stack_tracker_start_of_street:
-        total_stack_diff_excl_pos = sum(stack_tracker_start_of_street[opos] - stack_tracker_my_turn[opos] for opos in stack_tracker_start_of_street if opos != pos)
-        if total_stack_diff_excl_pos:  # could be 0 if only one bettor! So it doesn't work then
-            if stack_tracker_start_of_street[pos] - stack_tracker_my_turn[pos] > 3 * total_stack_diff_excl_pos:
-                print(f'total_stack_diff_excl_pos looks like:{total_stack_diff_excl_pos}')
-                logger.info(f'total_stack_diff_excl_pos looks like:{total_stack_diff_excl_pos}')
+    #N.B. there was a bunch of code that corrected the above scenario (position 4).
+    # But in my mind worst case it means position 4 just has a massive SPR, which is never a bad thing
+    # however! - if it is detected as something tiny, then it is an issue.
+    # Something to monitor
 
-                print('biggest stack_diff is larger than all stack diffs X3, which cannot happen, re-detecting stack_tracker_my_turn')
-                logger.info('biggest stack_diff is larger than all stack diffs X3, which cannot happen, re-detecting stack_tracker_my_turn')
-
-                stack_tracker_my_turn, _, _, _, _ = get_stack_sizes_and_pot_size_and_fold_tracker(my_position)
-                if not second_attempt:
-                    validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn, my_position, fold_tracker, second_attempt=True, total_pot_incl_bets=0)
-                else:
-                    print(f're-adjusting start of street stack for position {pos} to be its my turn street')
-                    logger.info(f're-adjusting start of street stack for position {pos} to be its my turn stree')
-                    my_turn_stack_pos = str(stack_tracker_my_turn[pos]).split()[0]
-                    start_of_street_stack_pos = str(stack_tracker_start_of_street[pos]).split()[0]
-
-                    start_of_street_stacks_in_string = {str(v).split()[0] for v in stack_tracker_start_of_street.values()}
-
-                    digit_diff_of_pos = len(start_of_street_stack_pos) - len(my_turn_stack_pos)
-
-                    digit_count_stacks_greater_than_equal_to_digit_diff_of_pos = 0
-                    for stack in start_of_street_stacks_in_string:
-                        if stack == '0':
-                            continue
-                        if len(start_of_street_stack_pos) - len(stack) >= digit_diff_of_pos:
-                            digit_count_stacks_greater_than_equal_to_digit_diff_of_pos += 1
-
-                    # we'll allow one stack at most to be same or larger than the pos stack, if more found then divide pos's stack by the diff in digits
-                    if digit_count_stacks_greater_than_equal_to_digit_diff_of_pos <= 1:
-                        if digit_diff_of_pos:
-                            divisor = 10 * digit_diff_of_pos
-                            stack_tracker_start_of_street[pos] = stack_tracker_start_of_street[pos] / divisor
 
     return stack_tracker_start_of_street, stack_tracker_my_turn
 

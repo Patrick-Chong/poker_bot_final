@@ -73,12 +73,12 @@ def detect_chips_in_front_of_players(my_position):
     pos6_path = f"{sys.path[0]}/photo_dump/pos6.png"
     pos_path = [pos1_path, pos2_path, pos3_path, pos4_path, pos5_path, pos6_path]
 
-    pos1.show()
-    pos2.show()
-    pos3.show()
-    pos4.show()
-    pos5.show()
-    pos6.show()
+    # pos1.show()
+    # pos2.show()
+    # pos3.show()
+    # pos4.show()
+    # pos5.show()
+    # pos6.show()
 
     # for debugging single path
     # pos_path = [pos4_path]
