@@ -4,7 +4,7 @@ from all_steps_with_coordinates_laptop_only.step_2_my_hand.generate_num_and_suit
 num_list, suit_list = generate_num_list_from_my_hand()
 print(num_list, suit_list)
 #
-# from all_steps_with_coordinates_laptop_only.step_3_stack_sizes.my_stack import get_stack_sizes
+# from all_steps_with_coordinates_laptop_only.step_3_stack_and_pot_sizes.my_stack import get_stack_sizes
 # print(get_stack_sizes(4, {1: False, 2: False, 3: False, 4: False, 5: False, 6: False}, 6))
 #
 # from all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river import FlopTurnRiver

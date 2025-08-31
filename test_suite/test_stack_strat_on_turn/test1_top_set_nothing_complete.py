@@ -73,7 +73,7 @@ class TestScenarios(TestTurnScenarios):
         so  NO NEED TO CONSIDER ANY OF the scenarios, because in this case I am NOT calling any bets, only:
         1) betting myself or;
         2) check raising.
-        and that is considered downstream in are_check_raise_conditions_met in app.py
+        and that is considered downstream in are_check_raise_conditions_met in app_new.py
 
         ******* Here, all we need to test is that action_on_turn = BET, and check_raise = True!
         That's it. *********

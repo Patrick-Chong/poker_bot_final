@@ -585,7 +585,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
             return 'CALL', False
 
 
-    def analyse_my_hand_against_river(self, fold_tracker, my_position, guy_to_right_bet_size, extra_information,
+    def analyse_my_hand_against_river(self, my_position, guy_to_right_bet_size, extra_information,
                                       AMHOF, AMHOT, AMHOR, no_players_to_act_ahead_of_me,
                                       hand_ratings_river1, hand_ratings_river2,
                                       hand_ratings_river1_summary, hand_ratings_river2_summary,
@@ -997,10 +997,18 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     if no_players_to_act_ahead_of_me == 0 and not guy_to_right_bet_size:
                         return 'BET', False
 
-        # bot_run23_scenario2 I have second nut straight on the river,
-        # I was aggressor on turn, and same straight was completed on the turn (but I didn't have straight- yes it's posdible).
-        # SPR is < 1 for opp and around 1.3 for me. It is heads up, I should just lead out or check call.
 
+        # new_coord_bot_run1_river_scenario1
+        # I was aggressor on turn and we are heads up and I am IP on river checked to me.
+        # The straight on the turn still the nuts.
+        # on the other turn where I had top two pair with lots of wrap/flush draws
+        # a straight completed on that board (this is inconsequential).
+        # I should BET, and fold to any raise.
+        if extra_information.get('i_bet_on_turn') and no_players_in_pot == 2:
+            if (AMHOT.did_straight_complete_on_turn1 and AMHOR.did_straight_complete_on_river1 and AMHOT.turned_top_two_pair_turn2) or \
+                    (AMHOT.did_straight_complete_on_turn2 and AMHOR.did_straight_complete_on_river2 and AMHOT.turned_top_two_pair_turn1):
+                if no_players_to_act_ahead_of_me == 0 and not guy_to_right_bet_size:
+                    return 'BET', False
 
         # TODO: one big consideration is if nuts changed on the river and you are hu or even not and it is checked to you
         #TODO: ESPECIALLY HEADS UP

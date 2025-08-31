@@ -1647,6 +1647,18 @@ class AnalyseFlopDecision:
                 if not guy_to_right_bet_size:
                     return 'BET', False
 
+        # Semi-bluff IP;
+        # new_coord_bot_run1
+        # Closed straight with flush draw on one flop, which I have nothing on
+        # Other flop I have top two pair with AKQJ10 wrap on rainbow flop.
+        # Checked to me in position full ring -> I SHOULD BET
+        if (AMHOF.is_straight_completed_on_flop1 and AMHOF.is_flush_draw_on_flop1 and AMHOF.flopped_top_two_pair_above_ten_flop2 and AMHOF.flopped_nut_wrap_on_rainbow_flop2) or \
+                (AMHOF.is_straight_completed_on_flop2 and AMHOF.is_flush_draw_on_flop2 and AMHOF.flopped_top_two_pair_above_ten_flop1 and AMHOF.flopped_nut_wrap_on_rainbow_flop1):
+            if (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot >= 3) or (
+                    no_players_in_pot == 2 and no_players_to_act_ahead_of_me == 0):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+
         if guy_to_right_bet_size:
             return 'FOLD', False
         else:

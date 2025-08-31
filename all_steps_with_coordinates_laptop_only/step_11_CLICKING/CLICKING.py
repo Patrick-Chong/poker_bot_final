@@ -98,7 +98,7 @@ def click_fold_call_bet(action, chips_detection, my_position, has_it_been_three_
             time.sleep(1)
 
         # Check if someone has BET, if they have, then FOLD. Otherwise, CALL/CHECK
-        from all_steps_with_coordinates_laptop_only.step_3_stack_sizes.my_stack import get_stack_sizes_and_pot_size_and_fold_tracker
+        from all_steps_with_coordinates_laptop_only.step_3_stack_and_pot_sizes.my_stack import get_stack_sizes_and_pot_size_and_fold_tracker
         (stack_tracker_start_of_street, pot_size, fold_tracker,
          is_pot_size_same_as_total_pot_size, total_pot_incl_bets) = get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=None,
 												                                             first_time_on_street=False)

@@ -2,7 +2,7 @@ from all_steps_with_coordinates_laptop_only.step_1_my_button.my_button import ta
 from all_steps_with_coordinates_laptop_only.step_2_my_hand.is_my_hand_folded import check_if_my_cards_are_live
 from all_steps_with_coordinates_laptop_only.step_2_my_hand.generate_num_and_suit_list import generate_num_list_from_my_hand
 from all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river import determine_on_what_street
-from all_steps_with_coordinates_laptop_only.step_3_stack_sizes.my_stack import get_stack_sizes_and_pot_size_and_fold_tracker
+from all_steps_with_coordinates_laptop_only.step_3_stack_and_pot_sizes.my_stack import get_stack_sizes_and_pot_size_and_fold_tracker
 from all_steps_with_coordinates_laptop_only.step_7_detect_whos_turn_to_act.whos_turn_to_act import is_it_my_turn_to_act
 from all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards import TheFlop, TheTurn, TheRiver
 from all_steps_with_coordinates_laptop_only.step_10_chips_detection.chips_detection import detect_chips_in_front_of_players
@@ -333,7 +333,7 @@ def go_to_the_right_street(my_position, num_list, suit_list, action, street_we_a
     elif street_we_are_on == 'on_turn':
         print('Running analysis on_turn to see what action to take')
         if not AMHOT:
-            print('broke in app.py like 100 running turn analysis without filling in my turn hand ratings??? ')
+            print('broke in app_new.py like 100 running turn analysis without filling in my turn hand ratings??? ')
         action, extra_information, stack_tracker_my_turn = run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list,
                                                                             extra_information, AMHOF, AMHOT,
                                                                             hand_ratings_board1_summary, hand_ratings_board2_summary,
@@ -826,7 +826,7 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
                                AMHOF, AMHOT, AMHOR)
 
     # exploiting inside the analyse function because my hand rating is computed in there
-    action_on_river, check_raise_hand_condition = ARD.analyse_my_hand_against_river(fold_tracker, my_position,
+    action_on_river, check_raise_hand_condition = ARD.analyse_my_hand_against_river(my_position,
                                                         guy_to_right_bet_size, extra_information,
                                                         AMHOF, AMHOT, AMHOR,
                                                         no_players_to_act_ahead_of_me,
@@ -952,7 +952,7 @@ def check_if_previous_street_detected(street_to_num_mapper, streets_completed, s
 
 
 def analyse_current_street(my_position, num_list, suit_list, streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
-                           my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
+                           my_hand_rating_made_on_board2,
                            hand_ratings_board1_summary, hand_ratings_board2_summary,
                            flop_turn_river_cards_board_1, flop_turn_river_cards_board_2,
                            street_to_num_mapper, AMHOF, AMHOT, AMHOR, stack_tracker_start_of_street):
@@ -1076,8 +1076,8 @@ def get_stack_tracker_first_time_on_street(second_attempt=False):
                 raise Exception(f'tried to detect first_street_stacks twice but could not, looks '
                                 f'like this the second time: {first_street_stacks}, raising exception')
     if len(first_street_stacks) != 6:
-        print(f'first_street_stacks in app.py does not have 6 items, looks like {first_street_stacks}')
-        logger.info(f'first_street_stacks in app.py does not have 6 items, looks like {first_street_stacks}')
+        print(f'first_street_stacks in app_new.py does not have 6 items, looks like {first_street_stacks}')
+        logger.info(f'first_street_stacks in app_new.py does not have 6 items, looks like {first_street_stacks}')
         breakpoint()
     print(f'first_street_stacks looks like: {first_street_stacks}')
     logger.info(f'first_street_stacks looks like: {first_street_stacks}')
@@ -1123,8 +1123,7 @@ def run_new_hand(extra_information={},
 
             if is_it_my_turn_to_act():
                 action, extra_information, end_hand_reason = analyse_current_street(my_position, num_list, suit_list, streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
-                                                                                   my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
-                                                                                   hand_ratings_board1_summary, hand_ratings_board2_summary,
+                                                                                   my_hand_rating_made_on_board2, hand_ratings_board1_summary, hand_ratings_board2_summary,
                                                                                    flop_turn_river_cards_board_1, flop_turn_river_cards_board_2, street_to_num_mapper,
                                                                                    AMHOF, AMHOT, AMHOR, stack_tracker_start_of_street)
                 # N.B. For pot_size anf stack_tracker in argument above this line should always be filled,
