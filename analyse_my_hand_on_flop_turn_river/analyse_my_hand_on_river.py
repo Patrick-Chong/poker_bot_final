@@ -190,16 +190,16 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
             if AMHOR.did_i_river_quads_or_house_on_river1 in ('nut_house_with_overhouse_avail', 'nut_house', 'overhouse') or AMHOR.did_i_river_quads_or_house_on_river2 in ('nut_house_with_overhouse_avail', 'nut_house', 'overhouse'):
                 return 'BET', False
 
+        # dr18_scenario2 I have nut flush -> BET
+        if AMHOR.did_i_river_flush_on_river1 == 'nut' or AMHOR.did_i_river_flush_on_river2 == 'nut':
+            return 'BET', False
+
         # Overhouse - don't go all in unless something strong on other river OR I have the nut overhouse, so only losing to quads; this would be an acceptable cooler.
         # N.B. Because there could be another overhouse bigger than mine!
         if AMHOR.did_i_river_quads_or_house_on_river1 == 'overhouse' or AMHOR.did_i_river_quads_or_house_on_river2 == 'overhouse':
             return self.overhouse_on_river_play(AMHOR, AMHOT, hand_ratings_river1_summary, hand_ratings_river2_summary,
                                                 guy_to_right_bet_size, extra_information, has_it_been_three_bet,
                                                 highest_SPR_of_other_players_in_pot, my_SPR_before_any_betting)
-
-        # dr18_scenario2 I have nut flush -> BET
-        if AMHOR.did_i_river_flush_on_river1 == 'nut' or AMHOR.did_i_river_flush_on_river2 == 'nut':
-            return 'BET', False
 
         # If I make some house on the river that was not there on turn, and I am IP, checked to me -> BET
         if (AMHOR.did_i_river_quads_or_house_on_river1 and not AMHOT.did_board_pair_on_turn1) or \

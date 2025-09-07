@@ -89,6 +89,14 @@ class AnalyseFlopDecision:
             'made_hand_unlikely_to_change', 'made_hand_but_pot_dominated', 'strong_draw', 'monster_draw'])):
             return 'BET', True
 
+        # new_bot_run2_scenario1 scenario1 nut house one flop other flop straight/wrap draw with flush draw
+        # or straight/wrap draw with two pair or better
+        # Do not move this down, it was flowing through the weak_draw below code; but straight + flush draw other flop should get it in
+        # in these circumstances.
+        if (AMHOF.flopped_nut_house_on_flop1 and (AMHOF.flopped_any_flush_draw_flop2 and (AMHOF.flopped_any_straight_or_wrap_draw_flop2 or AMHOF.flopped_any_two_pair_flop2 or AMHOF.flopped_what_set_flop2))) or \
+              (AMHOF.flopped_nut_house_on_flop2 and (AMHOF.flopped_any_flush_draw_flop1 and (AMHOF.flopped_any_straight_or_wrap_draw_flop1 or AMHOF.flopped_any_two_pair_flop1 or AMHOF.flopped_what_set_flop1))):
+            return 'BET', False
+
         # bot_run40_scenario5
         # Nut house + weaker draw on other flop
         if AMHOF.flopped_nut_house_on_flop1 and hand_ratings_flop2_summary.get('weak_draw') or \
@@ -1173,6 +1181,15 @@ class AnalyseFlopDecision:
                 AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.is_flop1_rainbow):
             if not guy_to_right_bet_size:
                 return 'BET', False
+
+        # new_bot_run_2_scenario2 top set one flop dry board, middle set other board rainbow
+        # it has been 3-bet, I should call or get it in for sure.
+        # The thing is that where I have middle set (kings) there is an ace.
+        # But if someone has aces then so be it, just a cooler. I need to continue or get it in. Especially since the flop where I have top set is dry;
+        # in code say if it is rainbow -> CALL three bet or get it in
+        if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.is_flop1_rainbow and AMHOF.flopped_what_set_flop2=='middle' and AMHOF.is_flop2_rainbow) or \
+            (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.is_flop2_rainbow and AMHOF.flopped_what_set_flop1=='middle' and AMHOF.is_flop1_rainbow):
+            return 'BET', False
 
         # Check/Folding
         if guy_to_right_bet_size:
@@ -2338,6 +2355,17 @@ class AnalyseFlopDecision:
                             # If I had backdoor wraps, which I do in this case, just need to code it out in fill_my_hand...
                             # I have two backdoor wraps in fact, one is nut one non-nutted, then get it in.
                             return 'CALL', False
+
+        # new_bot_run1_scenario1; very similar to above but flop where I have nut flush draw is not two-toned, but it's kinda one; Q 5 3
+        # I have nut flush draw and one overpair one flop and other one I have wrap with top pair and it is rainbow (non-nutted wrap, weakest one in fact)
+        # Checked to me in position; BET
+        if (AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.overpair_on_flop1 and AMHOF.is_flop2_rainbow and AMHOF.flopped_any_straight_or_wrap_draw_flop2 and (AMHOF.flop2_nums[0] in self.num_list or AMHOF.flopped_any_two_pair_flop2)) or \
+                (AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.overpair_on_flop2 and AMHOF.is_flop1_rainbow and AMHOF.flopped_any_straight_or_wrap_draw_flop1 and (AMHOF.flop1_nums[0] in self.num_list or AMHOF.flopped_any_two_pair_flop1)):
+                if (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot >= 3) or (
+                        no_players_in_pot == 2 and no_players_to_act_ahead_of_me == 0):
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+
         # bot_run6 scenario3 flopped nut flush draw with (two) overpair(s) on one flop, other flop nothing completed
         # Two players at least shown interest, it's been BET but not three-bet, so I can call
         if AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.nothing_completed_flop1 and AMHOF.overpair_on_flop1 and (AMHOF.flopped_inside_straight_draw_on_flop2 or AMHOF.flopped_backdoor_some_flush_draw_flop2 and AMHOF.overpair_on_flop2) or \

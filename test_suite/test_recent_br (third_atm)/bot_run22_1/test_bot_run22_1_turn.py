@@ -47,7 +47,7 @@ class TestScenarios(TestTurnScenarios):
 
         If heads up on river and SPR <= 1 -> Then I believe it bets if I still have nut straight one board, which is what I want :)
 
-        It is folding atm.
+        It is folding test_new_bot_run (atm).
         """
 
         my_position = 1

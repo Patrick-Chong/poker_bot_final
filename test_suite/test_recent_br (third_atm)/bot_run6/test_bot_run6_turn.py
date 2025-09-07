@@ -94,7 +94,7 @@ class TestScenarios(TestTurnScenarios):
 
         We are heads up from flop and I am in position, and it is checked to me on the turn.
 
-        It is checking atm. Should defo bet and get it in.
+        It is checking test_new_bot_run (atm). Should defo bet and get it in.
 
         CORRECTION: MY SPR IS 1.54;
 

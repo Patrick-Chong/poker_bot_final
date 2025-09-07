@@ -134,7 +134,6 @@ class AnalyseTurnDecision:
         Note the best hand I have in this function is mediocre like trips, underhouse, second/third nut house.
         If I had any of the nutted houses, it is dealt with before this function overhouse, quads, etc.
         """
-
         # N.B. in app_new.py on_turn analysis I have generic if SPRs <= 1 and I have anything rated and I was aggressor on flop -> BET
         if extra_information.get('checked_on_flop') and my_SPR_before_any_betting <= 1 or higest_SPR_of_other_players_in_pot <= 1:
             # made_hand_but_pot_dominated contains all weaker houses
@@ -785,6 +784,21 @@ class AnalyseTurnDecision:
             # Exact same scenario as above, but SPR of opp is higher
             # TODO: add this scenario, not sure as of now, don't mind folding actually, as good chance opp has house
 
+
+        # SEMI-BLUFF;
+        # new_bot_run_2_scenario1 checked on flop, we are 3-handed I am OOP.
+        # On turn I hit nut house with overhouse avail, and other turn straight completed.
+        # I should BET, and fold to any raise with a decent stack or get it in with someone <= 2.5 SPR.
+        if extra_information.get('checked_on_flop') and no_players_in_pot <= 3:
+            if AMHOT.turned_nut_house_with_overhouse_avail_turn1 or AMHOT.turned_nut_house_with_overhouse_avail_turn2:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    if highest_spr_of_bettors_and_callers <= 2.5 and not has_it_been_three_bet:
+                        # TODO: rethink; this I wanted to add to cover scenario where I bet and someone with SPR <= 2.5 raises all in.
+                        # but this will also be hit if someone bets before me with <= 2.5 SPR and I will raise it in, which isn't terrible given flop action.
+                        return 'BET', False
+
         # dr3_scenario10 bluff catcher, I turned nut straight closed with baby flush redraw, and other turn board paired low and flush completed and I have baby flush
         # SPR of myself and opp who bet are high, like 13+, it was bet but not three bet
         # if (AMHOT.board_paired_turn1_card_on_turn2 and AMHOT.flush_completed_paired_turn1 and AMHOT.turned_nut_straight_turn2 and AMHOT.open_or_closed_straight_turn2=='C')
@@ -1223,6 +1237,18 @@ class AnalyseTurnDecision:
             if guy_to_right_bet_size and not has_it_been_three_bet and my_SPR_before_any_betting >= 3 and higest_SPR_of_other_players_in_pot >= 3:
                 if sum(chips_detection[opp] for opp in chips_detection if opp != my_position) >= 2:
                     return 'CALL', False
+
+        # SEMI-BLUFF
+        # new_bot_run3_scenario1 top set nothing completed one turn and nut flush draw, other turn straight completed
+        # other turn doesn't really matter actually in this case.
+        # heads up and it is checked to me and SPR <= 2.5 between us -> BET
+        # and GET IT IN if raised
+        if (AMHOT.turned_top_set_nothing_completed_turn1 and (AMHOT.turned_nut_flush_draw_turn1 or AMHOT.turn1_rainbow) or \
+            (AMHOT.turned_top_set_nothing_completed_turn2 and (AMHOT.turned_nut_flush_draw_turn2 or AMHOT.turn2_rainbow))):
+            if my_SPR_before_any_betting <= 2.5 or higest_SPR_of_other_players_in_pot <= 2.5:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+
 
         if not guy_to_right_bet_size:
             return 'CALL', False
@@ -2033,6 +2059,7 @@ class AnalyseTurnDecision:
                                             ])
         if hand_ratings_turn1_summary.get('absolute_nuts') or hand_ratings_turn2_summary.get('absolute_nuts'):
             # TODO: come back here when other scenarios are hit that run through here :)
+            # TODO: on paired board if I have nut flush on other board it is running through here****
             # N.B. if there are people behind, worth calling to get more peeps in the pot?
             # Weighing that up with getting it in with someone who is on a draw and misses and you stack them... hmmmm
             # Or if you don't have anything on other board.

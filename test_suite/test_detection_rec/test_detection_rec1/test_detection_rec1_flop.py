@@ -579,7 +579,7 @@ class TestScenarios(TestFlopScenarios):
     def test_bot_run_scenario11(self):
         """
         I will change it so that a 3-gapper is NOT considered a tone.
-        e.g. Q 8 2 will be DRY, and NOT one-toned. I believe it is one-toned atm. Nope it was always dry.
+        e.g. Q 8 2 will be DRY, and NOT one-toned. I believe it is one-toned test_new_bot_run (atm). Nope it was always dry.
 
         JJ7 and Q82
 
