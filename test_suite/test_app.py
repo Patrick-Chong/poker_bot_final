@@ -196,7 +196,7 @@ class GoToRightStreetTest(unittest.TestCase):
                                                  None, None, 'pre_flop_play', {'pre_flop_play': True, 'on_flop': False, 'on_turn': False, 'on_river': False, 'first_run': True},
                                                  False, None, None, None)),
     ])
-@mock.patch('all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river.FlopTurnRiver.determine_on_what_street')
+@mock.patch('all_steps_with_coordinates_new_laptop.step_4_determine_street.flop_turn_river.FlopTurnRiver.determine_on_what_street')
 def test_fill_my_hand_rating_pre_flop(mock_determine_on_what_street,
                                       street_we_are_on, extra_information, AMHOF, AMHOT, AMHOR,expected):
     """"
@@ -224,7 +224,7 @@ def test_fill_my_hand_rating_pre_flop(mock_determine_on_what_street,
                                                             False, 'to_be_replaced', None, None)),
     ])
 @mock.patch('app.TheFlop')
-@mock.patch('all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river.FlopTurnRiver.determine_on_what_street')
+@mock.patch('all_steps_with_coordinates_new_laptop.step_4_determine_street.flop_turn_river.FlopTurnRiver.determine_on_what_street')
 def test_fill_my_hand_rating_on_flop(mock_determine_on_what_street, mock_TheFlop,
                                      street_we_are_on, extra_information, AMHOF, AMHOT, AMHOR,
                                      organise_flop_return_val,expected):
@@ -265,7 +265,7 @@ def test_fill_my_hand_rating_on_flop(mock_determine_on_what_street, mock_TheFlop
                                                        False, None, 'to_be_replaced', None)),
     ])
 @mock.patch('app.TheTurn')
-@mock.patch('all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river.FlopTurnRiver.determine_on_what_street')
+@mock.patch('all_steps_with_coordinates_new_laptop.step_4_determine_street.flop_turn_river.FlopTurnRiver.determine_on_what_street')
 def test_fill_my_hand_rating_on_turn(mock_determine_on_what_street, mock_TheTurn,
                                      street_we_are_on, extra_information, AMHOF, AMHOT, AMHOR,
                                      organise_turn_return_val,expected):
@@ -307,7 +307,7 @@ def test_fill_my_hand_rating_on_turn(mock_determine_on_what_street, mock_TheTurn
                                                        False, None, None, 'to_be_replaced')),
     ])
 @mock.patch('app.TheRiver')
-@mock.patch('all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river.FlopTurnRiver.determine_on_what_street')
+@mock.patch('all_steps_with_coordinates_new_laptop.step_4_determine_street.flop_turn_river.FlopTurnRiver.determine_on_what_street')
 def test_fill_my_hand_rating_on_river(mock_determine_on_what_street, mock_TheRiver,
                                      street_we_are_on, extra_information, AMHOF, AMHOT, AMHOR,
                                      organise_river_return_val,expected):
@@ -362,8 +362,8 @@ def test_fill_my_hand_rating_on_river(mock_determine_on_what_street, mock_TheRiv
 @mock.patch('app.click_fold_call_bet')
 @mock.patch('app.go_to_the_right_street')
 @mock.patch('app.check_pre_flop_edge_case')
-@mock.patch('all_steps_with_coordinates_laptop_only.step_7_detect_whos_turn_to_act.whos_turn_to_act.IsItMyTurnToAct.is_it_my_turn_to_act')
-@mock.patch('all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river.FlopTurnRiver.determine_on_what_street')
+@mock.patch('all_steps_with_coordinates_new_laptop.step_7_detect_whos_turn_to_act.whos_turn_to_act.IsItMyTurnToAct.is_it_my_turn_to_act')
+@mock.patch('all_steps_with_coordinates_new_laptop.step_4_determine_street.flop_turn_river.FlopTurnRiver.determine_on_what_street')
 def test_analyse_current_street(mock_determine_on_what_street, mock_is_it_my_turn_to_act, mock_check_pre_flop_edge_case,
                                 mock_go_to_the_right_street, mock_click_fold_call_bet,
                                 streets_we_are_on, street_we_are_on, streets_completed, is_it_my_turn_to_act,
@@ -394,7 +394,7 @@ def test_analyse_current_street(mock_determine_on_what_street, mock_is_it_my_tur
 @mock.patch('app.click_fold_call_bet')
 @mock.patch('app.fill_my_hand_rating_on_flop_turn_river')
 @mock.patch('app.analyse_current_street')
-@mock.patch('all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river.FlopTurnRiver.determine_on_what_street')
+@mock.patch('all_steps_with_coordinates_new_laptop.step_4_determine_street.flop_turn_river.FlopTurnRiver.determine_on_what_street')
 def test_run_new_hand_first_time_on_pre_flop_misdetected_hand(mock_determine_on_what_street, mock_analyse_current_street, mock_fill_pre_flop, mock_click_fold_call_bet,
                                              streets_we_are_on, streets_completed, pre_flop_edge_case, expected):
 
@@ -433,8 +433,8 @@ def test_run_new_hand_first_time_on_pre_flop_misdetected_hand(mock_determine_on_
 @mock.patch('app.fill_my_hand_rating_on_flop_turn_river')
 @mock.patch('app.analyse_current_street')
 @mock.patch('app.check_pre_flop_edge_case')
-@mock.patch('all_steps_with_coordinates_laptop_only.step_7_detect_whos_turn_to_act.whos_turn_to_act.IsItMyTurnToAct.is_it_my_turn_to_act')
-@mock.patch('all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river.FlopTurnRiver.determine_on_what_street')
+@mock.patch('all_steps_with_coordinates_new_laptop.step_7_detect_whos_turn_to_act.whos_turn_to_act.IsItMyTurnToAct.is_it_my_turn_to_act')
+@mock.patch('all_steps_with_coordinates_new_laptop.step_4_determine_street.flop_turn_river.FlopTurnRiver.determine_on_what_street')
 def test_run_new_hand_pre_flop_hands_filled(mock_determine_on_what_street, mock_is_it_my_turn_to_act,
                                             mock_check_pre_flop_edge_case, mock_analyse_current_street,
                                             mock_fill_my_hand_rating_on_flop_turn_river, mock_click_fold_call_bet,
@@ -459,8 +459,8 @@ def test_run_new_hand_pre_flop_hands_filled(mock_determine_on_what_street, mock_
 @mock.patch('app.fill_my_hand_rating_on_flop_turn_river')
 @mock.patch('app.analyse_current_street')
 @mock.patch('app.check_pre_flop_edge_case')
-@mock.patch('all_steps_with_coordinates_laptop_only.step_7_detect_whos_turn_to_act.whos_turn_to_act.IsItMyTurnToAct.is_it_my_turn_to_act')
-@mock.patch('all_steps_with_coordinates_laptop_only.step_4_determine_street.flop_turn_river.FlopTurnRiver.determine_on_what_street')
+@mock.patch('all_steps_with_coordinates_new_laptop.step_7_detect_whos_turn_to_act.whos_turn_to_act.IsItMyTurnToAct.is_it_my_turn_to_act')
+@mock.patch('all_steps_with_coordinates_new_laptop.step_4_determine_street.flop_turn_river.FlopTurnRiver.determine_on_what_street')
 def test_run_new_hand_previous_street_detected(mock_determine_on_what_street, mock_is_it_my_turn_to_act,
                                                mock_check_pre_flop_edge_case, mock_analyse_current_street,
                                                mock_fill_my_hand_rating_on_flop_turn_river,

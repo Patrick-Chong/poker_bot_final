@@ -4,7 +4,7 @@ In this test package I will write unit tests to make sure that all the functions
 Also, I will test how long it takes to run each of the classes- as timing is crucial when running the bot in real time.
 """
 import mock, pytest
-from all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards import TheFlop
+from all_steps_with_coordinates_new_laptop.step_8_flop_turn_river_cards.flop_turn_river_cards import TheFlop
 
 
 class TestTheFlop:
@@ -25,7 +25,7 @@ class TestTheFlop:
     @mock.patch('analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop.FlopHelper.made_flush_on_flop')
     @mock.patch('analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop.FlopHelper.is_any_board_paired_on_flop')
     # note that the line directly below this comment is to mock out the screenshot taking of the flop; so it will appear quite often.
-    @mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
+    @mock.patch('all_steps_with_coordinates_new_laptop.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit')
     def test_organise_flop(self, mock_detect_turn_nums_and_suit, mock_is_any_board_paired_on_flop, mock_made_flush_on_flop, mock_made_straight_on_flop,
                            mock_flush_draw_on_flop, mock_wrap_draw_on_flop, detect_flop_nums_and_suit_return_value, expected):
         mock_detect_turn_nums_and_suit.return_value = detect_flop_nums_and_suit_return_value

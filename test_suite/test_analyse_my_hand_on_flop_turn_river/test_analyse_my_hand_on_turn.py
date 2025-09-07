@@ -117,7 +117,7 @@ class TestAnalyseTurnDecision:
                                                         no_players_to_act_ahead_of_me,guy_to_right_bet_size,
                                                         my_SPR,my_SPR_before_any_betting,no_players_in_pot, extra_information,
                                                         expected):
-        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
+        with mock.patch('all_steps_with_coordinates_new_laptop.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
             atd = AnalyseTurnDecision(guy_to_right_bet_size,pot_size,
                                       my_position, num_list, suit_list, big_blind)
             AMHOT.turned_top_set_nothing_completed_turn1 = turned_top_set_nothing_completed_turn1
@@ -196,7 +196,7 @@ class TestAnalyseTurnDecision:
                                         did_straight_complete_on_turn2, nothing_completed_turn1, nothing_completed_turn2,
                                         no_players_to_act_ahead_of_me, guy_to_right_bet_size, my_SPR, my_SPR_before_any_betting,
                                         no_players_in_pot, extra_information, has_it_been_three_bet, expected):
-        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
+        with mock.patch('all_steps_with_coordinates_new_laptop.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
             atd = AnalyseTurnDecision(guy_to_right_bet_size,pot_size,
                                       my_position, num_list, suit_list, big_blind)
 
@@ -294,7 +294,7 @@ class TestAnalyseTurnDecision:
                              no_players_in_pot,
                              extra_information,has_it_been_three_bet,
                              expected):
-        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
+        with mock.patch('all_steps_with_coordinates_new_laptop.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
             atd = AnalyseTurnDecision(guy_to_right_bet_size,pot_size,
                                       my_position, num_list, suit_list, big_blind)
 
@@ -363,7 +363,7 @@ class TestAnalyseTurnDecision:
                                           no_players_in_pot,
                                           extra_information,has_it_been_three_bet,
                                           expected):
-        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
+        with mock.patch('all_steps_with_coordinates_new_laptop.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
             atd = AnalyseTurnDecision(guy_to_right_bet_size,pot_size,
                                       my_position, num_list, suit_list, big_blind)
 
@@ -474,7 +474,7 @@ class TestAnalyseTurnDecision:
                                                            no_players_in_pot, am_i_in_position_to_bettor,
                                                            extra_information,has_it_been_three_bet,
                                                            expected):
-        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
+        with mock.patch('all_steps_with_coordinates_new_laptop.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
             atd = AnalyseTurnDecision(guy_to_right_bet_size,pot_size,
                                       my_position, num_list, suit_list, big_blind)
 
@@ -605,7 +605,7 @@ class TestAnalyseTurnDecision:
                                                            no_players_in_pot, am_i_in_position_to_bettor,
                                                            extra_information,has_it_been_three_bet,
                                                            expected):
-        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
+        with mock.patch('all_steps_with_coordinates_new_laptop.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
             atd = AnalyseTurnDecision(guy_to_right_bet_size,pot_size,
                                       my_position, num_list, suit_list, big_blind)
 
@@ -787,7 +787,7 @@ class TestAnalyseTurnDecision:
                                                                            no_players_in_pot, am_i_in_position_to_bettor,
                                                                            extra_information,has_it_been_three_bet,
                                                                            expected):
-        with mock.patch('all_steps_with_coordinates_laptop_only.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
+        with mock.patch('all_steps_with_coordinates_new_laptop.step_8_flop_turn_river_cards.flop_turn_river_cards.TheFlop.detect_flop_nums_and_suit', return_value=([[10, 'H'], [8, 'C'], [14, 'D']], [[10, 'H'], [8, 'C'], [12, 'D']])):
             atd = AnalyseTurnDecision(guy_to_right_bet_size,pot_size,
                                       my_position, num_list, suit_list, big_blind)
 
