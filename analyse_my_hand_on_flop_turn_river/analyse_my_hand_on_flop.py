@@ -347,9 +347,13 @@ class AnalyseFlopDecision:
                 # if OOP then just get it in, equity I am doing just fine
                 return 'CALL', False
             return 'BET', True
-        # Not a real scenario, but follow on from above, if I had straight draw on rainbow flop, I would call 3-bet too.
+        # 1) Not a real scenario, but follow on from above, if I had straight draw on rainbow flop, I would call 3-bet too.
+        # 2) new_bot_run8_scenario1; exactly this scenario was hit, but I have middle wrap (i.e. not the worst one)
+        # The takeaway is that if SPR <= 4, then just get it in.
         if (AMHOF.flopped_trips_tcp_four_more_overcards_flop1 and AMHOF.flopped_any_straight_or_wrap_draw_flop2 and AMHOF.is_flop2_rainbow) or \
                 (AMHOF.flopped_trips_tcp_four_more_overcards_flop2 and AMHOF.flopped_any_straight_or_wrap_draw_flop1 and AMHOF.is_flop1_rainbow):
+            if my_SPR_before_any_betting <= 4 or highest_spr_of_bettors_and_callers <= 4:
+                return 'BET', False
             # Not folding even to 3-bet, happy to get it in equity wise
             if guy_to_right_bet_size and am_i_in_position_to_bettor:
                 return 'CALL', False

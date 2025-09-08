@@ -542,6 +542,7 @@ def biggest_bet_calculation(total_pot_incl_bets, pot_size, chips_detection):
         total_bet_if_everyone_pot_bets = pot_size * no_players_who_bet_or_call
         excess_bet_over_pot_size_bet = total_pot_incl_bets - total_bet_if_everyone_pot_bets
         if excess_bet_over_pot_size_bet >= 2 * pot_size:  # could change this to 2.5 or 1.5?
+            logger.info(f'excess_bet_over_pot_size_bet looks like: {excess_bet_over_pot_size_bet}')
             return pot_size + excess_bet_over_pot_size_bet, True
         else:
             return pot_size + excess_bet_over_pot_size_bet, False

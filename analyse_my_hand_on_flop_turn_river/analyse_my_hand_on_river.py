@@ -484,6 +484,16 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     else:
                         return 'CALL', False
 
+        # new_bot_run1_scenario1 checked on turn and I made nut straight on the river,
+        # I have nothing on the other board; someone bet but not 3-bet I should for sure call.
+        # FOLD to any raise but one BET I should call.
+        if extra_information.get('checked_on_turn'):
+            if (AMHOR.did_i_river_straight_on_river1=='nut_straight' and not AMHOT.turned_nut_straight_turn1) or \
+                    (AMHOR.did_i_river_straight_on_river2=='nut_straight' and not AMHOT.turned_nut_straight_turn2):
+                if guy_to_right_bet_size and not has_it_been_three_bet:
+                    return 'CALL', False
+
+
         if guy_to_right_bet_size:
             return 'FOLD', False
         else:
