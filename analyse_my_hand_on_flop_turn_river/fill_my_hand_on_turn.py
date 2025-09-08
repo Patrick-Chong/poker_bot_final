@@ -409,6 +409,11 @@ class FillMyHandOnTurn:
         self.turned_trips_non_shared_tcp_turn1 = self.turned_trips_non_shared_gen[0]
         self.turned_trips_non_shared_tcp_turn2 = self.turned_trips_non_shared_gen[1]
 
+        # turned trips non-shared non-tcp
+        self.turned_trips_non_shared_non_tcp_gen = self.turned_trips_non_shared_non_tcp()
+        self.turned_trips_non_shared_non_tcp_turn1 = self.turned_trips_non_shared_non_tcp_gen[0]
+        self.turned_trips_non_shared_non_tcp_turn2 = self.turned_trips_non_shared_non_tcp_gen[1]
+
         # MADE HAND POTENTIALLY DOMINATED
         # 1) house with overhouse avail
         # 2) underhouse
@@ -797,9 +802,9 @@ class FillMyHandOnTurn:
 
         (R)!!! A note as reminder and TO DO.
         In this function, simply collect all 2 card combis that make the straight draw.
-        DO NOT NULLIFY here. NULLIFY in functions where I say I have flopped striaght completed for example.
+        DO NOT NULLIFY here. NULLIFY in functions where I say I have flopped straight completed for example.
 
-        TO DO: Where I have used this function or two_card_straight_combi's as a point to nullify.
+        # TO DO: Where I have used this function or two_card_straight_combi's as a point to nullify.
         Change that, I know I have used it in some places.
            """
         two_card_turn1_straight_draw_combis = []
@@ -867,6 +872,13 @@ class FillMyHandOnTurn:
                 else:
                     two_card_turn2_straight_draw_combis = []
 
+        # Edge case if K J on board, and one combi is 14, 12, remove it; it is not straight draw but inside straight draw
+        # that I capture elsewhere; can just check if [[14, 12], [12, 10]] are the first two combis; if you think about it this covers it
+        if two_card_turn1_straight_draw_combis[0] == [14, 12] and two_card_turn1_straight_draw_combis[1] == [12, 10]:
+            two_card_turn1_straight_draw_combis = two_card_turn1_straight_draw_combis[1:]
+        if two_card_turn2_straight_draw_combis[0] == [14, 12] and two_card_turn2_straight_draw_combis[1] == [12, 10]:
+            two_card_turn2_straight_draw_combis = two_card_turn2_straight_draw_combis[1:]
+
         # Remove any combis where num is > 14 or < 1
         valid_nums_range = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
         final_two_card_turn1_straight_draw_combis = []
@@ -877,7 +889,6 @@ class FillMyHandOnTurn:
         for combi in two_card_turn2_straight_draw_combis:
             if all(num in valid_nums_range for num in combi):
                 final_two_card_turn2_straight_draw_combis.append(combi)
-
 
         # if 14 is in two_card_turn1_straight_draw_combis or two_card_turn2_straight_draw_combis; need to adjust
         # at the moment, e.g. if 13 12 on the turn, then it will be 14, 11; but this isn't right
@@ -975,7 +986,6 @@ class FillMyHandOnTurn:
                 if all(num in self.num_list for num in combi):
                     turned_any_straight_draw_turn2 = True
                     break
-
         # Nullify if I have the nut straight
         if self.turned_nut_straight_turn1:
             turned_nut_straight_draw_turn1 = False
@@ -1910,8 +1920,20 @@ class FillMyHandOnTurn:
             turned_trips_non_shared_top_card_paired_turn1 = True
         if self.turned_trips_turn2 and self.board_pair_top_card_turn2 and self.turn2_nums[0] in self.turn1_nums:
             turned_trips_non_shared_top_card_paired_turn2 = True
-        
         return turned_trips_non_shared_top_card_paired_turn1, turned_trips_non_shared_top_card_paired_turn2
+
+    def turned_trips_non_shared_non_tcp(self):
+        turned_trips_non_shared_non_top_card_paired_turn1 = False
+        turned_trips_non_shared_non_top_card_paired_turn2 = False
+        if (self.turn1_nums.count(self.turn1_nums[1]) == 2 and self.turn1_nums[1] in self.turn2_nums) or \
+            (self.turn1_nums.count(self.turn1_nums[2]) == 2 and self.turn1_nums[2] in self.turn2_nums) or \
+                (self.turn1_nums.count(self.turn1_nums[3]) == 2 and self.turn1_nums[3] in self.turn2_nums):
+            turned_trips_non_shared_non_top_card_paired_turn1 = True
+        if (self.turn2_nums.count(self.turn2_nums[1]) == 2 and self.turn2_nums[1] in self.turn1_nums) or \
+                (self.turn2_nums.count(self.turn2_nums[2]) == 2 and self.turn2_nums[2] in self.turn1_nums) or \
+                (self.turn2_nums.count(self.turn2_nums[3]) == 2 and self.turn2_nums[3] in self.turn1_nums):
+            turned_trips_non_shared_non_top_card_paired_turn2 = True
+        return turned_trips_non_shared_non_top_card_paired_turn1, turned_trips_non_shared_non_top_card_paired_turn2
 
     def did_i_turn_any_flush(self):
         """

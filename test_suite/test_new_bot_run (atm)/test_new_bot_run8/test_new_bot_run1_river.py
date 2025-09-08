@@ -48,7 +48,10 @@ class TestScenarios(TestFlopScenarios):
         Three-bet was detected when it wasn't, but even if it was just BET bot is folding.
         Changing it so that I call a bet.
 
-        TODO: need to figure out why 3-bet is detected; something in the calculation not quite right.
+        TODO: MONITOR
+        Can't quite figure out how 3-bet was detected; when I plug in all the other details into the function
+        it says it is not 3-bet.
+        I've added more logging when next 3-bet is detected so I can see why it is calculating it as 3-bet.
         """
         my_position = 6
         num_list = [14, 13, 11, 9, 8, 6]
@@ -57,11 +60,9 @@ class TestScenarios(TestFlopScenarios):
 
         pot_size = 12.6
         total_pot_incl_bets = 25.2
-        biggest_bet = 25.2
         chips_detection = {6: False, 1: False, 2: True, 3: False, 4: False, 5: False}
         guy_to_right_bet_size = True
         has_it_been_three_bet = False
-        fold_tracker = {1: False, 2: False, 3: True, 4: True, 5: True, 6: False}
         no_players_to_act_ahead_of_me = 1
         no_players_in_pot = 3
         my_SPR_before_any_betting = 6.03

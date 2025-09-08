@@ -950,8 +950,8 @@ class FillHandOnFlop(FlopHelper):
 
         # flopped 10 high flush draw
         self.flopped_flush_draw_ten_high_at_least = self.flopped_flush_draw_ten_high_at_least_flop()
-        self.flopped_nut_flush_draw_above_ten_flop1 = self.flopped_flush_draw_ten_high_at_least[0]
-        self.flopped_nut_flush_draw_above_ten_flop2 = self.flopped_flush_draw_ten_high_at_least[1]
+        self.flopped_flush_draw_above_ten_flop1 = self.flopped_flush_draw_ten_high_at_least[0]
+        self.flopped_flush_draw_above_ten_flop2 = self.flopped_flush_draw_ten_high_at_least[1]
         # ten or higher flush draw on board paired flop:
         self.flopped_flush_draw_above_ten_with_board_pair_flop1 = self.flopped_flush_draw_ten_high_at_least[2]
         self.flopped_flush_draw_above_ten_with_board_pair_flop2 = self.flopped_flush_draw_ten_high_at_least[3]
@@ -1044,11 +1044,11 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_second_nut_flush_draw_and_inside_straight_draw_flop1 = True if self.flopped_second_nut_flush_draw_flop1 and self.flopped_inside_straight_draw_on_flop1 else False
         self.flopped_second_nut_flush_draw_and_inside_straight_draw_flop2 = True if self.flopped_second_nut_flush_draw_flop2 and self.flopped_inside_straight_draw_on_flop2 else False
 
-        self.flopped_inside_straight_draw_with_flush_draw_above_ten_flop1 = True if self.flopped_inside_straight_draw_on_flop1 and self.flopped_nut_flush_draw_above_ten_flop1 else False
-        self.flopped_inside_straight_draw_with_flush_draw_above_ten_flop2 = True if self.flopped_inside_straight_draw_on_flop2 and self.flopped_nut_flush_draw_above_ten_flop2 else False
+        self.flopped_inside_straight_draw_with_flush_draw_above_ten_flop1 = True if self.flopped_inside_straight_draw_on_flop1 and self.flopped_flush_draw_above_ten_flop1 else False
+        self.flopped_inside_straight_draw_with_flush_draw_above_ten_flop2 = True if self.flopped_inside_straight_draw_on_flop2 and self.flopped_flush_draw_above_ten_flop2 else False
 
-        self.flopped_non_nut_straight_draw_on_straight_complete_flop_with_flush_draw_above_ten_flop1 = True if self.flopped_nut_flush_draw_above_ten_flop1 and self.flopped_non_nutted_straight_draw_on_straight_completed_flop1 else False
-        self.flopped_non_nut_straight_draw_on_straight_complete_flop_with_flush_draw_above_ten_flop2 = True if self.flopped_nut_flush_draw_above_ten_flop2 and self.flopped_non_nutted_straight_draw_on_straight_completed_flop2 else False
+        self.flopped_non_nut_straight_draw_on_straight_complete_flop_with_flush_draw_above_ten_flop1 = True if self.flopped_flush_draw_above_ten_flop1 and self.flopped_non_nutted_straight_draw_on_straight_completed_flop1 else False
+        self.flopped_non_nut_straight_draw_on_straight_complete_flop_with_flush_draw_above_ten_flop2 = True if self.flopped_flush_draw_above_ten_flop2 and self.flopped_non_nutted_straight_draw_on_straight_completed_flop2 else False
         
 
         self.flopped_second_nut_flush_draw_one_toned_flush_backdoor_wrap = self.flopped_second_nut_flush_draw_one_toned_flush_backdoor_wrap_flop()

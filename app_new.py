@@ -542,7 +542,13 @@ def biggest_bet_calculation(total_pot_incl_bets, pot_size, chips_detection):
         total_bet_if_everyone_pot_bets = pot_size * no_players_who_bet_or_call
         excess_bet_over_pot_size_bet = total_pot_incl_bets - total_bet_if_everyone_pot_bets
         if excess_bet_over_pot_size_bet >= 2 * pot_size:  # could change this to 2.5 or 1.5?
-            logger.info(f'excess_bet_over_pot_size_bet looks like: {excess_bet_over_pot_size_bet}')
+            logger.info(f'##### THREE BET DETECTED, HERE ARE THE DETAILS########')
+            logger.info(f'excess_bet_over_pot_size_bet = {excess_bet_over_pot_size_bet}')
+            logger.info(f'total_pot_incl_bets = {total_pot_incl_bets}')
+            logger.info(f'total_bet_if_everyone_pot_bets = {total_bet_if_everyone_pot_bets}')
+            logger.info(f'no_players_who_bet_or_call = {no_players_who_bet_or_call}')
+            logger.info(f'pot_size = {pot_size}')
+            logger.info('####################################################')
             return pot_size + excess_bet_over_pot_size_bet, True
         else:
             return pot_size + excess_bet_over_pot_size_bet, False
