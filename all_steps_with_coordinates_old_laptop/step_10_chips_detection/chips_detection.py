@@ -47,29 +47,29 @@ def detect_chips_in_front_of_players(my_position):
     """
     chips_detection = dict()
 
-    # my position
+    # my stack
     pos1 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/with_chips.png", region=(
-        798, 1252, 33, 30))
+        892, 1093, 34, 30))
     pos1_path = f"{sys.path[0]}/photo_dump/with_chips.png"
-    # guy one to my left
+    # guy two to my left
     pos2 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos2.png", region=(
-        681, 1111, 33, 30))
+        728, 1033, 31, 30))
     pos2_path = f"{sys.path[0]}/photo_dump/pos2.png"
     # guy two to my left
     pos3 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos3.png", region=(
-        723, 712, 33, 30))
+        767, 643, 30, 26))
     pos3_path = f"{sys.path[0]}/photo_dump/pos3.png"
     # guy top of screen
     pos4 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos4.png", region=(
-        830, 480, 33, 30))
+        983, 447, 29, 26))
     pos4_path = f"{sys.path[0]}/photo_dump/pos4.png"
     # guy top of screen + 1
     pos5 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos5.png", region=(
-        1067, 712, 33, 30))
+        1023, 644, 33, 25))
     pos5_path = f"{sys.path[0]}/photo_dump/pos5.png"
     # guy top of screen + 2
     pos6 = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/pos6.png", region=(
-        1109, 1111, 33, 30))
+        1063, 1035, 33, 29))
     pos6_path = f"{sys.path[0]}/photo_dump/pos6.png"
     pos_path = [pos1_path, pos2_path, pos3_path, pos4_path, pos5_path, pos6_path]
 
@@ -101,4 +101,4 @@ def detect_chips_in_front_of_players(my_position):
     return chips_detection
 
 
-print(detect_chips_in_front_of_players(6))
+# print(detect_chips_in_front_of_players(1))
