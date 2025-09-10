@@ -182,21 +182,23 @@ class TheFlop:
 
 		# REAL APP COORDINATES
 		pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_flop1.png", region=(
-			706, 777, 227, 32))
+			685, 746, 220, 27))
 		pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_flop2.png", region=(
-			714, 898, 223, 29))
+			692, 860, 213, 28))
 		image_of_flop1_cards = Image.open(f"{sys.path[0]}/photo_dump/ss_of_flop1.png")
 		image_of_flop2_cards = Image.open(f"{sys.path[0]}/photo_dump/ss_of_flop2.png")
 		# image_of_flop1_cards.show()
 		# image_of_flop2_cards.show()
 
 		# Get the three individual nums and suits from the TWO separate flop cards
-		crop_coordinates_of_flop1_cards = [(1, 0, 28, 70),
-										   (96, 3, 125, 67),
-										   (195, 3, 222, 65)]
-		crop_coordinates_of_flop2_cards = [(0, 1, 29, 44),
-										   (94, 0, 122, 44),
-										   (189, 1, 218, 62)]
+		crop_coordinates_of_flop1_cards = \
+			[(1, 0, 29, 70),
+		   (94, 0, 125, 67),
+		   (187, 0, 222, 65)]
+		crop_coordinates_of_flop2_cards = \
+			[(0, 1, 29, 46),
+		   (90, 0, 122, 46),
+		   (180, 0, 217, 64)]
 		two_flop_coordinates = [crop_coordinates_of_flop1_cards, crop_coordinates_of_flop2_cards]
 		for pos, curr_flop in enumerate(two_flop_coordinates):
 			for flop_coord in curr_flop:
@@ -323,9 +325,9 @@ class TheTurn(TheFlop):
 		(LEFT, UPPER, RIGHT, LOWER)
 		"""
 		turn1_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_turn1.png", region=(
-			999, 780, 29, 33))
+			969, 743, 28, 31))
 		turn2_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_turn2.png", region=(
-			996, 900, 29, 31))
+			966, 858, 28, 31))
 		turn1_image_path = f"{sys.path[0]}/photo_dump/ss_of_turn1.png"
 		turn2_image_path = f"{sys.path[0]}/photo_dump/ss_of_turn2.png"
 		# turn1_image.show()
@@ -423,9 +425,9 @@ class TheRiver(TheTurn):
 		(LEFT, UPPER, RIGHT, LOWER)
 		"""
 		river1_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_river1.png", region=(
-			1098, 779, 26, 32))
+			1062, 742, 28, 33))
 		river2_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_river2.png", region=(
-			1092, 900, 28, 31))
+			1057, 859, 28, 30))
 		river1_image_path = f"{sys.path[0]}/photo_dump/ss_of_river1.png"
 		river2_image_path = f"{sys.path[0]}/photo_dump/ss_of_river2.png"
 		# river1_image.show()

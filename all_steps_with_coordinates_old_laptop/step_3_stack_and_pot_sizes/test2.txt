@@ -80,3 +80,161 @@
 2025-07-26,15:25:19, current_stack of non-folded player in pos 2 is: 100.67
 2025-07-26,15:25:19, current_stack of non-folded player in pos 3 is: 78.40
 2025-07-26,15:25:19, current_stack of non-folded player in pos 4 is: 17
+2025-09-09,12:21:17, stacks from MY TURN TO ACT looks like:
+['ir One Pa', ', \\', '', '', '|', 'ms']
+2025-09-09,12:21:17, stack in pos 5 could not be detected, looks like ir One Pa,trying to detect it a second time
+2025-09-09,12:21:36, stacks from MY TURN TO ACT looks like:
+['']
+2025-09-09,12:21:50, stacks from MY TURN TO ACT looks like:
+['[w“so.so J']
+2025-09-09,12:22:06, stacks from MY TURN TO ACT looks like:
+['— 37.200 —\n|']
+2025-09-09,12:22:20, stacks from MY TURN TO ACT looks like:
+['i | Pelt eTiwo Pal']
+2025-09-09,12:22:20, stack in pos 5 could not be detected, looks like i | Pelt eTiwo Pal,trying to detect it a second time
+2025-09-09,12:22:37, stacks from MY TURN TO ACT looks like:
+['39.50\n|']
+2025-09-09,12:22:51, stacks from MY TURN TO ACT looks like:
+['Pair Two P:']
+2025-09-09,12:22:51, stack in pos 5 could not be detected, looks like Pair Two P:,trying to detect it a second time
+2025-09-09,12:23:02, stacks from MY TURN TO ACT looks like:
+['3Sseo.5soO\nete TWweo']
+2025-09-09,12:23:14, stacks from MY TURN TO ACT looks like:
+['']
+2025-09-09,12:23:33, stacks from MY TURN TO ACT looks like:
+['39.70']
+2025-09-09,12:23:43, stacks from MY TURN TO ACT looks like:
+['39.70']
+2025-09-09,12:23:56, stacks from MY TURN TO ACT looks like:
+['39.70']
+2025-09-09,12:24:19, stacks from MY TURN TO ACT looks like:
+['9.20\nrn']
+2025-09-09,12:24:39, stacks from MY TURN TO ACT looks like:
+['8.58\ni ~t']
+2025-09-09,12:24:46, stacks from MY TURN TO ACT looks like:
+['3s.55\nTo:']
+2025-09-09,12:24:57, stacks from MY TURN TO ACT looks like:
+['s.55\n, =']
+2025-09-09,12:25:13, stacks from MY TURN TO ACT looks like:
+['s.15\n, =']
+2025-09-09,12:25:47, stacks from MY TURN TO ACT looks like:
+['18.Ss1']
+2025-09-09,12:25:55, stacks from MY TURN TO ACT looks like:
+['18.61']
+2025-09-09,12:26:08, stacks from MY TURN TO ACT looks like:
+['']
+2025-09-09,12:26:18, stacks from MY TURN TO ACT looks like:
+['ee']
+2025-09-09,12:26:18, stack in pos 5 could not be detected, looks like ee,trying to detect it a second time
+2025-09-09,12:26:29, stacks from MY TURN TO ACT looks like:
+['2470s']
+2025-09-09,12:26:41, stacks from MY TURN TO ACT looks like:
+['24.70 :']
+2025-09-09,12:26:54, stacks from MY TURN TO ACT looks like:
+['24.70']
+2025-09-09,12:27:06, stacks from MY TURN TO ACT looks like:
+['24.70']
+2025-09-09,12:27:18, stacks from MY TURN TO ACT looks like:
+['24.45']
+2025-09-09,12:27:30, stacks from MY TURN TO ACT looks like:
+['24.45']
+2025-09-09,12:27:39, stacks from MY TURN TO ACT looks like:
+['24.45']
+2025-09-09,12:27:48, stacks from MY TURN TO ACT looks like:
+['24.45']
+2025-09-09,12:27:56, stacks from MY TURN TO ACT looks like:
+['24.45']
+2025-09-09,12:28:09, stacks from MY TURN TO ACT looks like:
+['\\']
+2025-09-09,12:28:09, stack in pos 5 could not be detected, looks like \,trying to detect it a second time
+2025-09-09,12:28:18, stacks from MY TURN TO ACT looks like:
+['14.27\n\\']
+2025-09-09,12:28:33, stacks from MY TURN TO ACT looks like:
+['14,27 y']
+2025-09-09,12:28:55, stacks from MY TURN TO ACT looks like:
+['14.27']
+2025-09-09,12:29:10, stacks from MY TURN TO ACT looks like:
+['13.87']
+2025-09-09,12:29:29, stacks from MY TURN TO ACT looks like:
+['V.SU\n4 y a']
+2025-09-09,12:29:50, stacks from MY TURN TO ACT looks like:
+['8.90']
+2025-09-09,12:30:09, stacks from MY TURN TO ACT looks like:
+['8.90']
+2025-09-09,12:30:22, stacks from MY TURN TO ACT looks like:
+['8.60']
+2025-09-09,12:30:30, stacks from MY TURN TO ACT looks like:
+['8.40']
+2025-09-09,12:30:37, stacks from MY TURN TO ACT looks like:
+['8.40']
+2025-09-09,12:30:45, stacks from MY TURN TO ACT looks like:
+['39.70']
+2025-09-09,12:30:51, stacks from MY TURN TO ACT looks like:
+['\\']
+2025-09-09,12:30:51, stack in pos 5 could not be detected, looks like \,trying to detect it a second time
+2025-09-09,12:30:57, stacks from MY TURN TO ACT looks like:
+['o-VU']
+2025-09-09,12:30:57, stack in pos 5 could not be detected, looks like o-VU,trying to detect it a second time
+2025-09-09,12:31:27, stacks from MY TURN TO ACT looks like:
+['e-uU']
+2025-09-09,12:31:27, stack in pos 5 could not be detected, looks like e-uU,trying to detect it a second time
+2025-09-09,12:31:43, stacks from MY TURN TO ACT looks like:
+['._—']
+2025-09-09,12:31:54, stacks from MY TURN TO ACT looks like:
+['12-5SD>\n_']
+2025-09-09,12:32:02, stacks from MY TURN TO ACT looks like:
+['25>\n-']
+2025-09-09,12:32:22, stacks from MY TURN TO ACT looks like:
+['12.55\nis']
+2025-09-09,12:33:55, stacks from MY TURN TO ACT looks like:
+['12.35\nis']
+2025-09-09,12:34:11, stacks from MY TURN TO ACT looks like:
+['12.35']
+2025-09-09,12:34:20, stacks from MY TURN TO ACT looks like:
+['11.75']
+2025-09-09,12:34:30, stacks from MY TURN TO ACT looks like:
+['11.75']
+2025-09-09,12:34:39, stacks from MY TURN TO ACT looks like:
+['11.75']
+2025-09-09,12:34:48, stacks from MY TURN TO ACT looks like:
+['22.58']
+2025-09-09,12:35:02, stacks from MY TURN TO ACT looks like:
+['15.5€']
+2025-09-09,12:35:13, stacks from MY TURN TO ACT looks like:
+['29.1€']
+2025-09-09,12:35:23, stacks from MY TURN TO ACT looks like:
+['28.16']
+2025-09-09,12:35:37, stacks from MY TURN TO ACT looks like:
+['28.16']
+2025-09-09,12:35:56, stacks from MY TURN TO ACT looks like:
+['37.56']
+2025-09-09,12:36:10, stacks from MY TURN TO ACT looks like:
+['37.16']
+2025-09-09,12:36:26, stacks from MY TURN TO ACT looks like:
+['3716']
+2025-09-09,12:36:39, stacks from MY TURN TO ACT looks like:
+['37.16']
+2025-09-09,12:37:03, stacks from MY TURN TO ACT looks like:
+['11.10']
+2025-09-09,12:37:14, stacks from MY TURN TO ACT looks like:
+['11.10']
+2025-09-09,12:37:25, stacks from MY TURN TO ACT looks like:
+['11.10']
+2025-09-09,12:37:44, stacks from MY TURN TO ACT looks like:
+['7.40']
+2025-09-09,12:37:53, stacks from MY TURN TO ACT looks like:
+['39.40']
+2025-09-09,12:38:05, stacks from MY TURN TO ACT looks like:
+['39.40']
+2025-09-09,12:38:20, stacks from MY TURN TO ACT looks like:
+['20.76']
+2025-09-09,12:38:32, stacks from MY TURN TO ACT looks like:
+['20.76']
+2025-09-09,12:38:51, stacks from MY TURN TO ACT looks like:
+['41.88']
+2025-09-09,12:39:22, stacks from MY TURN TO ACT looks like:
+['39.20', '', '24.78', '', '9.70', '2']
+2025-09-09,12:39:32, stacks from MY TURN TO ACT looks like:
+['35.20', '', '20.78', '41.88', '9.70', '2']
+2025-09-09,12:40:50, stacks from MY TURN TO ACT looks like:
+['51.20', '24.20', '17.98', '39.08', '6.90', '']

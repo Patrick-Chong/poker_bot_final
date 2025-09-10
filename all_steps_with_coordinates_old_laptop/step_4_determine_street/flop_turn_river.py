@@ -20,11 +20,13 @@ def determine_on_what_street():
 	# image.show()
 
 	image_of_flop_turn_river_cards = Image.open(f"{sys.path[0]}/photo_dump/flop.png")
-	# Note below coordinates represent river, turn, flop
-	crop_flop_turn_river = [(370, 1, 400, 300), (270, 1, 310, 53), (180, 20, 220, 200)]
+	# Note below coordinates represent river, turn, flop IN THAT ORDER!
+	crop_flop_turn_river = [(330, 20, 360, 200),
+							(240, 1, 270, 53),
+							(170, 1, 200, 300)]
 	# crop_flop_turn_river = [(340, 1, 400, 300)]  # river
 	for pos, crop_coord in enumerate(crop_flop_turn_river):
-		# if pos == 1:
+
 		cropped_image = image_of_flop_turn_river_cards.crop(crop_coord)
 		# cropped_image.show()
 		if check_card(cropped_image):
@@ -71,4 +73,4 @@ def check_card(screenshot_of_card):
 		return True
 
 
-# print(determine_on_what_street())
+print(determine_on_what_street())
