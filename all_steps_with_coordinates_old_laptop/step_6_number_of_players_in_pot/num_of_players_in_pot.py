@@ -34,19 +34,22 @@ def detect_if_cards_in_hand(my_position):
 	"""
 	# App coordinates
 	big_ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/big_ss.png",
-								  region=(545, 375, 815, 1030))
+								  region=(530, 370, 810, 1030))
 	# big_ss.show()
 	# breakpoint()
 
-	# Grab stacks from each position in the ssAdd commentMore actions
+	# Grab stacks from each position
 	image_all_stacks = Image.open(f"{sys.path[0]}/photo_dump/big_ss.png")
 	# (LEFT, UPPER, RIGHT, LOWER).
 
-	stack_segments = [(0, 661, 80, 717),
-					  (48, 256, 125, 318),
-					  (415, 20, 493, 80),
-					  (661, 258, 741, 312),
-					  (715, 660, 790, 720),
+	# each segment points to the card in the players' hands
+	# STARTING WITH GUY TO MY LEFT (my hand at the end of this
+	# function is always set as False)
+	stack_segments = [(0, 545, 76, 600),
+					  (47, 154, 120, 204),
+					  (398, 3, 472, 60),
+					  (635, 231, 713, 287),
+					  (685, 622, 760, 680),
 					  ]
 	image_paths = []
 	for pos, image_segment in enumerate(stack_segments, 1):
@@ -91,5 +94,4 @@ def detect_if_cards_in_hand(my_position):
 	return fold_tracker
 
 
-# print(f"fold_tracker is"
-# 	  f"{detect_if_cards_in_hand(3)}")
+# print(f"fold_tracker = {detect_if_cards_in_hand(3)}")

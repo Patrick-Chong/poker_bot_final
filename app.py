@@ -333,7 +333,7 @@ def go_to_the_right_street(my_position, num_list, suit_list, action, street_we_a
     elif street_we_are_on == 'on_turn':
         print('Running analysis on_turn to see what action to take')
         if not AMHOT:
-            print('broke in app_new.py like 100 running turn analysis without filling in my turn hand ratings??? ')
+            print('broke in app.py like 100 running turn analysis without filling in my turn hand ratings??? ')
         action, extra_information, stack_tracker_my_turn = run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list,
                                                                             extra_information, AMHOF, AMHOT,
                                                                             hand_ratings_board1_summary, hand_ratings_board2_summary,
@@ -1020,12 +1020,12 @@ def get_stack_tracker_first_time_on_street(second_attempt=False):
 
     big_ss = 'big_ss' if not second_attempt else 'big_ss_back_up'
 
-    stack_segments = [(285, 993, 390, 1026),
-                      (0, 690, 93, 721),
-                      (47, 283, 143, 309),
-                      (299, 40, 382, 69),
-                      (546, 283, 630, 309),
-                      (584, 690, 689, 721),
+    stack_segments = [(278, 934, 362, 965),
+                      (0, 644, 78, 670),
+                      (47, 248, 118, 273),
+                      (286, 14, 358, 39),
+                      (526, 248, 598, 273),
+                      (572, 643, 647, 672),
                       ]
     image_all_stacks = Image.open(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/{big_ss}.png")
     for pos, stack_position in enumerate(stack_segments, 1):
@@ -1083,8 +1083,8 @@ def get_stack_tracker_first_time_on_street(second_attempt=False):
                 raise Exception(f'tried to detect first_street_stacks twice but could not, looks '
                                 f'like this the second time: {first_street_stacks}, raising exception')
     if len(first_street_stacks) != 6:
-        print(f'first_street_stacks in app_new.py does not have 6 items, looks like {first_street_stacks}')
-        logger.info(f'first_street_stacks in app_new.py does not have 6 items, looks like {first_street_stacks}')
+        print(f'first_street_stacks in app.py does not have 6 items, looks like {first_street_stacks}')
+        logger.info(f'first_street_stacks in app.py does not have 6 items, looks like {first_street_stacks}')
         breakpoint()
     print(f'first_street_stacks looks like: {first_street_stacks}')
     logger.info(f'first_street_stacks looks like: {first_street_stacks}')
@@ -1150,11 +1150,11 @@ def run_new_hand(extra_information={},
 
             # FIRST DETECTION OF STACK_TRACKER
             big_ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png",
-                                          region=(600, 448, 810, 1030))
+                                          region=(588, 448, 810, 1030))
             time.sleep(0.1)
             # Take a second ss in case one of stacks cannot be detected in first ss
             big_ss_back_up = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss_back_up.png",
-                                                  region=(600, 448, 810, 1030))
+                                                  region=(588, 448, 810, 1030))
             first_street_stacks = get_stack_tracker_first_time_on_street()
 
             # static information; running all the coordinates scripts

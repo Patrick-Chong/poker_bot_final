@@ -238,7 +238,7 @@ def back_up_stack_detection(stack_tracker, current_pos, fold_tracker, my_positio
 						logger.info(f'tried detecting stack in pos {current_pos} looks like {current_stack} twice but failed, setting it to 0')
 						raise Exception(f'tried detecting stack in position {current_pos} twice, it looks like this the second time {current_stack}')
 			else:
-				# Note that I set stacks = '' in app_new.py if an empty is found; i.e. empty seat for example
+				# Note that I set stacks = '' in app.py if an empty is found; i.e. empty seat for example
 				# So set the stack to 0 here
 				stack_tracker[current_pos] = 0
 		current_pos += 1  # moving current_pos clockwise starting from my position (as this is how the screenshot collects stacks!)
@@ -312,7 +312,7 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=
 	# first_run_stacks = ['88.54', '27.66', '69.55', '68.99', '37.24', '27.50']
 
 	image_all_stacks = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png",
-											region=(600, 448, 810, 1030))
+											region=(588, 448, 810, 1030))
 	# image_all_stacks.show()
 	# We ENTER HERE IF it is MY TURN TO ACT and we grab stacks, **NOT** when it is first time we are on street
 	if not first_run_stacks and someone_bet:
@@ -322,20 +322,20 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=
 		# (LEFT, UPPER, RIGHT, LOWER).
 		# TODO: 4.84 was 484, but after adjusting it detected '.'
 		# Below stack_segments detects my stack first and then goes clockwise
-		stack_segments = [(285, 993, 390, 1026),
-						  (0, 690, 93, 721),
-						  (47, 283, 143, 308),
-						  (299, 40, 382, 69),
-						  (546, 283, 630, 309),
-						  (584, 690, 689, 721),
+		stack_segments = [(278, 934, 362, 965),
+						  (0, 644, 78, 670),
+						  (47, 248, 118, 273),
+						  (286, 14, 358, 39),
+						  (526, 248, 598, 273),
+						  (572, 643, 647, 672),
 						  ]
 		for pos, stack_position in enumerate(stack_segments, 1):
-			# if pos == 1:
-				# start with my stack and go round clockwise
+			# if pos == 4:
+			# start with my stack and go round clockwise
 			cropped_im = image_all_stacks.crop(stack_position)
 
 			cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png")
-			cropped_im.show()
+			# cropped_im.show()
 			cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png"
 			im = Image.open(cropped_im_path)
 			new_im = im.resize((140, 45))
@@ -404,105 +404,6 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=
 
 
 # Stack_tracker and pot_size and fold_tracker
-print(get_stack_sizes_and_pot_size_and_fold_tracker(5, 0.4))
+print(get_stack_sizes_and_pot_size_and_fold_tracker(5, chips_detection={1:True}))
 
 
-######  Test to get stack detection right #######
-
-# def fill_my_hand_rating_on_flop_turn_river(streets_completed):
-#     """
-#     Fill my hand rating before it is my turn to act - I only need to know what is on the flop, turn or river
-#     to fill this in. So it doesn't need to be my turn to act to run this!
-#     """
-#     street_we_are_on = determine_on_what_street()
-#     streets_completed[street_we_are_on] = True
-#
-#     return streets_completed
-#
-# from all_steps_with_coordinates_new_laptop.step_4_determine_street.flop_turn_river import determine_on_what_street
-# from all_steps_with_coordinates_new_laptop.step_1_my_button.my_button import take_ss_and_determine_position
-# from all_steps_with_coordinates_new_laptop.step_7_detect_whos_turn_to_act.whos_turn_to_act import is_it_my_turn_to_act
-# from all_steps_with_coordinates_new_laptop.step_2_my_hand.is_my_hand_folded import check_if_my_cards_are_live
-# import time
-#
-# streets_completed = dict()
-# street_to_num_mapper = {'first_run': -1, 'pre_flop_play': 0, 'on_flop': 1, 'on_turn': 2, 'on_river': 3}
-# while True:
-# 	if check_if_my_cards_are_live():
-# 		# For each hand, we are inside this while loop
-# 		action = None
-# 		street_we_are_on = determine_on_what_street()
-# 		while street_we_are_on not in ('on_flop', 'on_turn', 'on_river'):
-# 			street_we_are_on = determine_on_what_street()
-# 			time.sleep(0.5)
-#
-# 		# latest_street = max(street_to_num_mapper[street] for street in streets_completed if streets_completed[street])
-#
-# 		# We run through here if it is our first time on this street
-# 		if not streets_completed.get(street_we_are_on):
-#
-# 			# HERE IS WHERE YOU NEED TO TAKE SS OF STACKS AND OTHER STUFF
-# 			# Detect pot_size when we are first time on a street.
-# 			# Start by generating the static information; run all the coordinates scripts
-# 			first_street_stacks = []
-# 			big_ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png",
-# 										  region=(600, 448, 810, 1030))
-# 			# big_ss.show()
-# 			# breakpoint()
-# 			# (LEFT, UPPER, RIGHT, LOWER).
-# 			stack_segments = [(285, 993, 390, 1026),
-# 							  (0, 690, 93, 721),
-# 							  (47, 283, 143, 309),
-# 							  (299, 40, 382, 70),
-# 							  (546, 283, 630, 309),
-# 							  (584, 690, 689, 721),
-# 							  ]
-# 			image_all_stacks = Image.open(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png")
-# 			for pos, stack_position in enumerate(stack_segments, 1):
-# 				# if pos == 1:
-# 				# start with my stack and go round clockwise
-# 				cropped_im = image_all_stacks.crop(stack_position)
-# 				# cropped_im.show()
-#
-# 				cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png")
-# 				cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png"
-# 				im = Image.open(cropped_im_path)
-# 				new_im = im.resize((140, 45))
-# 				current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
-#
-# 				# breakpoint()
-# 				# Usually current_stack looks like 10.01/n, and the /n is the last char and counts as one char.
-# 				if current_stack:
-# 					current_stack = current_stack[:len(current_stack) - 1]
-# 				else:
-# 					# Need to fill each place in current stack with something because I rely on it
-# 					# when filling in the stacks of each player later
-# 					current_stack = ''
-# 				first_street_stacks.append(current_stack)
-# 			stack_tracker_start_of_street, pot_size, fold_tracker = get_stack_sizes_and_pot_size_and_fold_tracker(
-# 				1, 3, first_run_stacks=first_street_stacks, first_time_on_street=True)
-# 			for stack in stack_tracker_start_of_street:
-# 				print(f'stack {stack} in stack_tracker_start_of_street looks like {stack_tracker_start_of_street[stack]}')
-#
-# 			streets_completed =	fill_my_hand_rating_on_flop_turn_river(streets_completed)
-#
-# 		if streets_completed.get(street_we_are_on):
-# 			while streets_completed[street_we_are_on]:
-#
-# 				if is_it_my_turn_to_act():
-# 					my_position = take_ss_and_determine_position()
-# 					# We are on the next street
-# 					street_we_are_on = determine_on_what_street()
-# 					# if street_to_num_mapper[street_we_are_on] > latest_street:
-# 					# 	print('moving on to next street')
-# 					# 	break
-#
-# 					stack_tracker_my_turn_on_flop, pot_size, fold_tracker = get_stack_sizes_and_pot_size_and_fold_tracker(my_position, 1)
-#
-# 					print(f'\npot_size = {pot_size} '
-# 						  f'\nfold_tracker = {fold_tracker}')
-# 					for pos in stack_tracker_my_turn_on_flop:
-# 						print(f'\npos {pos} stack_tracker_my_turn_on_flop has stack_size {stack_tracker_my_turn_on_flop[pos]}')
-#
-# 	else:
-# 		time.sleep(2)
