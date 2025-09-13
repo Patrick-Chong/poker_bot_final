@@ -709,7 +709,7 @@ class FillMyHandOnRiver:
                                     break
                             if not what_house_did_i_hit_river1:
                                 if num in self.num_list and any(numb in self.num_list for numb in paired_cards_on_river2):
-                                    what_house_did_i_hit_river2 = 'some_house'
+                                    what_house_did_i_hit_river1 = 'some_house'
                         if not what_house_did_i_hit_river1 or what_house_did_i_hit_river1 == 'some_house':
                             if paired_cards_on_river1[0] in self.num_list and unpaired_cards_on_river1[0] in self.num_list:
                                 what_house_did_i_hit_river1 = 'nut_house_with_overhouse_avail'
@@ -741,7 +741,6 @@ class FillMyHandOnRiver:
                     what_house_did_i_hit_river2 = 'quads'
                 elif self.river2_nums.count(card) == 3 and card in self.num_list:
                     what_house_did_i_hit_river2 = 'quads'
-
             # If I did not hit quads
             if not what_house_did_i_hit_river2:
                 # check for nut house / any house (top card paired)

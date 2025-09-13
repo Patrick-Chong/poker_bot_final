@@ -830,7 +830,7 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_nut_flush_draw_flop2 = self.flopped_nut_flush_draw_generator[1]
 
         # Flopped Nut wrap helper
-        self.flopped_nut_wrap_on_flop_generator = self.flopped_nut_wrap_on_rainbow_board()
+        self.flopped_nut_wrap_on_flop_generator = self.flopped_nut_wrap_on_flop()
         self.flopped_nut_wrap_on_rainbow_flop1 = self.flopped_nut_wrap_on_flop_generator[0]
         self.flopped_nut_wrap_on_rainbow_flop2 = self.flopped_nut_wrap_on_flop_generator[1]
         self.flopped_nut_wrap_on_any_flop1 = self.flopped_nut_wrap_on_flop_generator[2]
@@ -1921,10 +1921,10 @@ class FillHandOnFlop(FlopHelper):
             flopped_nut_flush_draw_top_two_higher_than_ten_or_top_two_with_ace_flop2 = True
         return flopped_nut_flush_draw_top_two_higher_than_ten_or_top_two_with_ace_flop1, flopped_nut_flush_draw_top_two_higher_than_ten_or_top_two_with_ace_flop2
 
-    def flopped_nut_wrap_on_rainbow_board(self):
+    def flopped_nut_wrap_on_flop(self):
         """
         Returns if I flopped;
-        flopped_nut_wrap_on_rainbow_board_flop
+        flopped_nut_wrap_on_flop_flop
         flopped_nut_wrap_on_non_rainbow_board_flop
         flopped_any_wrap_on_rainbow_board_flop
         """
@@ -1951,6 +1951,14 @@ class FillHandOnFlop(FlopHelper):
             elif len(self.three_card_wrap_combis_on_flop2) >= 2:
                 if any(all(card in self.num_list for card in wrap) for wrap in self.three_card_wrap_combis_on_flop2):
                     flopped_any_wrap_on_rainbow_flop2 = True if self.is_flop2_rainbow else False
+
+        # Special case; see new_bot_run4 scenario2; If I have second nut wrap and the first two nums are 4 away from each other
+        # mark it as though I have nut wrap
+        # e.g. A 10 7 on the flop and I have J 9 8; I would play in real life like I had the nut wrap or treat it so
+        if len(self.three_card_wrap_combis_on_flop1) >= 2 and not flopped_nut_wrap_on_any_flop1:
+            flopped_nut_wrap_on_any_flop1 = True if all(num in self.num_list for num in self.three_card_wrap_combis_on_flop1[1]) and self.flop1_nums[0]-self.flop1_nums[1] == 4 else False
+        if len(self.three_card_wrap_combis_on_flop2) >= 2 and not flopped_nut_wrap_on_any_flop2:
+            flopped_nut_wrap_on_any_flop2 = True if all(num in self.num_list for num in self.three_card_wrap_combis_on_flop2[1]) and self.flop2_nums[0]-self.flop2_nums[1] == 4 else False
 
         return flopped_nut_wrap_on_rainbow_flop1, flopped_nut_wrap_on_rainbow_flop2, \
                flopped_nut_wrap_on_any_flop1, flopped_nut_wrap_on_any_flop2, \
@@ -3171,6 +3179,15 @@ class FillHandOnFlop(FlopHelper):
             first_gap_nums = [self.flop2_nums[0]-1, self.flop2_nums[0]-2, self.flop2_nums[0]-3]
             second_gap_nums = [self.flop2_nums[1]-1, self.flop2_nums[1]-2, self.flop2_nums[1]-3]
             if sum(num in self.num_list for num in first_gap_nums) >= 2 and sum(num in self.num_list for num in second_gap_nums) >= 2:
+                flopped_nut_straight_draw_flop2 = True
+
+        # Unorthodox nut straight draw; see new_bot_run4_scenario3
+        # 10 9 5 on flop, and I have K Q 9 8 7; so 6 or J gives me nut straight
+        if self.flop1_nums[0] - self.flop1_nums[1] == 1 and self.flop1_nums[1] - self.flop1_nums[2] >= 4 and self.flop1_nums[0] + 3 <= 14:
+            if self.flop1_nums[0] + 3 in self.num_list and self.flop1_nums[0] + 2 in self.num_list and self.flop1_nums[1] - 1 in self.num_list and self.flop1_nums[1] - 2 in self.num_list:
+                flopped_nut_straight_draw_flop1 = True
+        if self.flop2_nums[0] - self.flop2_nums[1] == 1 and self.flop2_nums[1] - self.flop2_nums[2] >= 4 and self.flop2_nums[0] + 3 <= 14:
+            if self.flop2_nums[0] + 3 in self.num_list and self.flop2_nums[0] + 2 in self.num_list and self.flop2_nums[1] - 1 in self.num_list and self.flop2_nums[1] - 2 in self.num_list:
                 flopped_nut_straight_draw_flop2 = True
 
         if self.is_flush_completed_on_flop1 or self.is_board_paired_on_flop1:

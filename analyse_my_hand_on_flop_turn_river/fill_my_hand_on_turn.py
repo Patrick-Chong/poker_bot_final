@@ -874,10 +874,11 @@ class FillMyHandOnTurn:
 
         # Edge case if K J on board, and one combi is 14, 12, remove it; it is not straight draw but inside straight draw
         # that I capture elsewhere; can just check if [[14, 12], [12, 10]] are the first two combis; if you think about it this covers it
-        if two_card_turn1_straight_draw_combis[0] == [14, 12] and two_card_turn1_straight_draw_combis[1] == [12, 10]:
-            two_card_turn1_straight_draw_combis = two_card_turn1_straight_draw_combis[1:]
-        if two_card_turn2_straight_draw_combis[0] == [14, 12] and two_card_turn2_straight_draw_combis[1] == [12, 10]:
-            two_card_turn2_straight_draw_combis = two_card_turn2_straight_draw_combis[1:]
+        if len(two_card_turn1_straight_draw_combis) >= 2:
+            if two_card_turn1_straight_draw_combis[0] == [14, 12] and two_card_turn1_straight_draw_combis[1] == [12, 10]:
+                two_card_turn1_straight_draw_combis = two_card_turn1_straight_draw_combis[1:]
+            if two_card_turn2_straight_draw_combis[0] == [14, 12] and two_card_turn2_straight_draw_combis[1] == [12, 10]:
+                two_card_turn2_straight_draw_combis = two_card_turn2_straight_draw_combis[1:]
 
         # Remove any combis where num is > 14 or < 1
         valid_nums_range = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
@@ -2098,14 +2099,13 @@ class FillMyHandOnTurn:
         turn2_top_pair_with_another_pair_in_my_hand = True if any(card in self.num_list for card in turn2_nums[1:]) and self.turn2_nums[0] in self.num_list else False
 
         # Nullify two pair if board is paired or flush completed or straight completed
-        if self.did_board_pair_on_turn1 or self.did_flush_completed_on_turn1 or self.did_straight_complete_on_turn1:
-            turn1_top_two_pair_in_my_hand = False
-            turn1_top_pair_with_another_pair_in_my_hand = False
-        if self.did_board_pair_on_turn2 or self.did_flush_completed_on_turn2 or self.did_straight_complete_on_turn2:
-            turn2_top_two_pair_in_my_hand = False
-            turn2_top_pair_with_another_pair_in_my_hand = False
-        # turn1_top_pair_with_another_pair_in_my_hand = False if turn1_top_two_pair_in_my_hand else turn1_top_pair_with_another_pair_in_my_hand
-        # turn2_top_pair_with_another_pair_in_my_hand = False if turn2_top_two_pair_in_my_hand else turn2_top_pair_with_another_pair_in_my_hand
+        # TODO: nullifying because I don't think I want to nullify; in the analysis I do tend to check that nothing completed**
+        # if self.did_board_pair_on_turn1 or self.did_flush_completed_on_turn1 or self.did_straight_complete_on_turn1:
+        #     turn1_top_two_pair_in_my_hand = False
+        #     turn1_top_pair_with_another_pair_in_my_hand = False
+        # if self.did_board_pair_on_turn2 or self.did_flush_completed_on_turn2 or self.did_straight_complete_on_turn2:
+        #     turn2_top_two_pair_in_my_hand = False
+        #     turn2_top_pair_with_another_pair_in_my_hand = False
         return turn1_top_two_pair_in_my_hand, turn2_top_two_pair_in_my_hand, turn1_top_pair_with_another_pair_in_my_hand, turn2_top_pair_with_another_pair_in_my_hand
 
     def turned_top_two_pair_above_ten_turn(self):

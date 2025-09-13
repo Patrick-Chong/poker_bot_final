@@ -493,6 +493,12 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                 if guy_to_right_bet_size and not has_it_been_three_bet:
                     return 'CALL', False
 
+        # new_bot_run4_scenario1 heads up I am OOP, I was aggressor on turn, I hit nut house with overhouse on river.
+        # Other board (doesn't matter cos I won't code it for now), but straigh completed on turn and paired on river.
+        if extra_information.get('i_bet_on_turn') and no_players_in_pot == 2:
+            if not guy_to_right_bet_size:
+                if AMHOR.did_i_river_quads_or_house_on_river1 == 'nut_house_with_overhouse_avail' or AMHOR.did_i_river_quads_or_house_on_river2 == 'nut_house_with_overhouse_avail':
+                    return 'BET', False
 
         if guy_to_right_bet_size:
             return 'FOLD', False

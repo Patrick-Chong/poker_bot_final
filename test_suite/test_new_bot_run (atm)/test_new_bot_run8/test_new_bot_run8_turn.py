@@ -217,32 +217,42 @@ class TestScenarios(TestTurnScenarios):
 
         Full-ring it was checked on the flop and I and last to act and it is checked to me on the turn.
         I should 100% BET.
+
+        CODEWISE:
+        I think the best way to code it is to say, if checked on the flop and turn, and I am IP.
+        non-top card paired on one turn, and I have trips on that turn.
+        And the non-paired card, two of them are on the other turn.
+        Then BET.
+
+        TODO: Consider adding that I have overpair on other board? Because then even if someone has me beat
+        on that board where I have trips, I am likely good on the other board.
         """
         my_position = 6
-        num_list = [13, 12, 12, 12, 10, 9]
-        suit_list = ['C', 'S', 'H', 'D', 'H', 'S']
+        num_list = [14, 14, 8, 7, 5, 3]
+        suit_list = ['S', 'H', 'S', 'D', 'H', 'C']
         big_blind = 0.6
 
-        turn1, turn2 = [[13, 'S'], [11, 'H'], [4, 'C'], [3, 'H']], [[11, 'C'], [8, 'D'], [3, 'C'], [2, 'S']]
-        pot_size = 13.5
-        total_pot_incl_bets = 13.5
+        turn1, turn2 = [[13, 'H'], [7, 'H'], [7, 'S'], [6, 'S']], [[13, 'C'], [13, 'S'], [12, 'D'], [12, 'H']]
+        pot_size = 4.5
+        total_pot_incl_bets = 4.5
         chips_detection = {6: False, 1: False, 2: False, 3: False, 4: False, 5: False}
         guy_to_right_bet_size = False
         has_it_been_three_bet = False
         fold_tracker = {1: False, 2: False, 3: False, 4: True, 5: False, 6: False}
         no_players_to_act_ahead_of_me = 0
         no_players_in_pot = 5
-        my_SPR_before_any_betting = 5.76
-        SPR_of_table_not_including_me = {1: 13.11, 2: 5.83, 3: 7.43, 4: 0.0, 5: 2.1}
-        stack_tracker_start_of_street = {6: 77.8, 1: 176.98, 2: 78.65, 3: 100.28, 4: 0, 5: 28.41}
+        my_SPR_before_any_betting = 15.65
+        SPR_of_table_not_including_me = {1: 39.67, 2: 22.75, 3: 0.0, 4: 0.0, 5: 10.24}
+        stack_tracker_start_of_street = {6: 70.42, 1: 178.5, 2: 102.38, 3: 0, 4: 0, 5: 46.1}
         stack_tracker_my_turn_on_turn = {}
         am_i_in_position_to_bettor = False
         extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
                              'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False,
-                             'opp_bet_on_turn': False, 'checked_on_turn': True, 'pos_of_bettor_on_turn': None}
+                             'opp_bet_on_turn': False, 'checked_on_turn': True, 'pos_of_bettor_on_turn': None,
+                             'my_on_river_action': 'FOLD'}
         # action_on_turn = CALL
 
-        AMHOF = FillHandOnFlop(num_list, suit_list, [[13, 'S'], [11, 'H'], [3, 'H']], [[8, 'D'], [3, 'C'], [2, 'S']], my_position, extra_information)
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[13, 'H'], [7, 'H'], [6, 'S']], [[13, 'C'], [12, 'D'], [12, 'H']], my_position, extra_information)
 
 
         hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
