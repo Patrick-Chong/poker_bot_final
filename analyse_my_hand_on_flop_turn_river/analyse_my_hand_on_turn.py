@@ -1568,14 +1568,14 @@ class AnalyseTurnDecision:
             return 'CALL', False
         return 'FOLD', False
 
-    def straight_completed_on_turn_analysis(self, no_players_to_act_ahead_of_me, extra_information,
-                                            guy_to_right_bet_size, hand_ratings_turn1_summary,
-                                            hand_ratings_turn2_summary, hit_anything_hand_ratings_turn1,
-                                            hit_anything_hand_ratings_turn2, AMHOF, AMHOT,
-                                            my_SPR_before_any_betting, no_players_in_pot,
-                                            has_it_been_three_bet, am_i_in_position_to_bettor,
-                                            higest_SPR_of_other_players_in_pot, lowest_SPR_of_other_players_in_pot, chips_detection, my_position,
-                                            lowest_spr_of_bettors_and_callers=None, highest_spr_of_bettors_and_callers=None):
+    def straight_completed_on_turn(self, no_players_to_act_ahead_of_me, extra_information,
+                                    guy_to_right_bet_size, hand_ratings_turn1_summary,
+                                    hand_ratings_turn2_summary, hit_anything_hand_ratings_turn1,
+                                    hit_anything_hand_ratings_turn2, AMHOF, AMHOT,
+                                    my_SPR_before_any_betting, no_players_in_pot,
+                                    has_it_been_three_bet, am_i_in_position_to_bettor,
+                                    higest_SPR_of_other_players_in_pot, lowest_SPR_of_other_players_in_pot, chips_detection, my_position,
+                                    lowest_spr_of_bettors_and_callers=None, highest_spr_of_bettors_and_callers=None):
 
         # bot_run47_scenario9 SPR <= 2.5; I was aggressor on flop
         # I have set with some flush draw (non-obv str8 completed) one turn, other turn I turned some straight nut flush draw
@@ -1781,7 +1781,6 @@ class AnalyseTurnDecision:
                 if guy_to_right_bet_size and not has_it_been_three_bet:
                     return 'CALL', False
 
-
         # bot_run24_recent scenario2 nut flush draw both flops, and open-ended nut straight draw on of the turn.
         # Calling regardless of SPR? - I have 37%ish equity; in this scenario it has been 3-bet.
         if AMHOT.turned_nut_flush_draw_turn1 and AMHOT.turned_nut_flush_draw_turn2 and \
@@ -1796,7 +1795,7 @@ class AnalyseTurnDecision:
                     return 'BET', False
 
 
-        # bot_run20_recent_scenario1 I have nut flush draw inside straight draw (and am blocking two of the straight completing cards).
+        # bot_run20_recent_scenario1 nut flush draw inside straight draw (and am blocking two of the straight completing cards).
         # Other turn I had top set on flop, and some straight completed on turn.
         # I was aggressor on flop.
         # (N.B. IMPORTANT, I am only looking at the first 3 cards to make the straight, if it's lower 3 it won't be covered here)
@@ -1847,6 +1846,17 @@ class AnalyseTurnDecision:
                             (AMHOT.did_straight_complete_on_turn2 and not AMHOF.is_straight_completed_on_flop2):
                             if not guy_to_right_bet_size:
                                 return 'BET', False
+
+        # new_bot_run5_scenario1 I am OOP heads up
+        # I had top set on the flop, which is second set on turn nothing completed.
+        # Other board I had inside-straight draw on a closed straight completed board (I'm blocking two straight nums)
+        # I was aggressor on flop, and SPR of 2.5 on the turn -> BET.
+        # TODO: (Don't think SPR matters? - if I get raised then I can consider folding); add later if we come to this
+        if extra_information.get('i_bet_on_flop') and no_players_in_pot == 2:
+            if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOT.nothing_completed_turn1 and AMHOF.is_straight_completed_on_flop2 and AMHOT.did_straight_complete_on_turn2) or \
+               (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOT.nothing_completed_turn2 and AMHOF.is_straight_completed_on_flop1 and AMHOT.did_straight_complete_on_turn1):
+               if not guy_to_right_bet_size:
+                   return 'BET', False
 
         if guy_to_right_bet_size:
             return 'FOLD', False
@@ -2187,18 +2197,18 @@ class AnalyseTurnDecision:
 
         # Treat straight completing on turn separately (I may not have NUT straight, if I did it would go into function above)
         if AMHOT.did_straight_complete_on_turn1 or AMHOT.did_straight_complete_on_turn2:
-            return self.straight_completed_on_turn_analysis(no_players_to_act_ahead_of_me, extra_information,
-                                                            guy_to_right_bet_size, hand_ratings_turn1_summary,
-                                                            hand_ratings_turn2_summary,
-                                                            hit_anything_hand_ratings_turn1,
-                                                            hit_anything_hand_ratings_turn2, AMHOF, AMHOT,
-                                                            my_SPR_before_any_betting, no_players_in_pot,
-                                                            has_it_been_three_bet, am_i_in_position_to_bettor,
-                                                            higest_SPR_of_other_players_in_pot,
-                                                            lowest_SPR_of_other_players_in_pot, chips_detection,
-                                                            my_position,
-                                                            lowest_spr_of_bettors_and_callers=lowest_spr_of_bettors_and_callers,
-                                                            highest_spr_of_bettors_and_callers=highest_spr_of_bettors_and_callers)
+            return self.straight_completed_on_turn(no_players_to_act_ahead_of_me, extra_information,
+                                                    guy_to_right_bet_size, hand_ratings_turn1_summary,
+                                                    hand_ratings_turn2_summary,
+                                                    hit_anything_hand_ratings_turn1,
+                                                    hit_anything_hand_ratings_turn2, AMHOF, AMHOT,
+                                                    my_SPR_before_any_betting, no_players_in_pot,
+                                                    has_it_been_three_bet, am_i_in_position_to_bettor,
+                                                    higest_SPR_of_other_players_in_pot,
+                                                    lowest_SPR_of_other_players_in_pot, chips_detection,
+                                                    my_position,
+                                                    lowest_spr_of_bettors_and_callers=lowest_spr_of_bettors_and_callers,
+                                                    highest_spr_of_bettors_and_callers=highest_spr_of_bettors_and_callers)
 
         # Treat top set nothing complete separately
         if AMHOT.turned_top_set_nothing_completed_turn1 or AMHOT.turned_top_set_nothing_completed_turn2:
