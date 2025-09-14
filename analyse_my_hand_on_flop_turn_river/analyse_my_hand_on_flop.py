@@ -737,6 +737,7 @@ class AnalyseFlopDecision:
             - flush completed
             - straight completed
         """
+
         # I have SECOND nut flush and something decent on other board
         if AMHOF.how_nutted_is_my_flush_flop1 == 'second' and any([
                          hand_ratings_flop2_summary.get('made_hand_unlikely_to_change'),
