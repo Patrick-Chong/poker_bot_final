@@ -96,6 +96,9 @@ class TestScenarios(TestFlopScenarios):
         I say semi-bluff but it is a he has it or he doesn't situation.
 
         Nope it's checking.
+
+        # TODO: in this case the other paired flop where I have nothing on is highly paired K Q Q, which makes it even more of a 'scarier'
+        Consider adding something like if other board is paired above 10 or something; i.e. the NON-PAIRED card.
         """
         my_position = 6
         num_list = [14,11, 7, 7, 4, 3]

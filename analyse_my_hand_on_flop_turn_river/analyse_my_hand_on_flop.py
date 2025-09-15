@@ -720,6 +720,17 @@ class AnalyseFlopDecision:
                 if my_SPR_before_any_betting > 10* highest_spr_of_bettors_and_callers:
                     return 'CALL', False
 
+        # new_bot_run5_scenario2 both boards paired one top card one bottom card;
+        # I have trips tcp with one overcard but this isn't as relevant.
+        # This is a semi-bluff; we are heads up and I am IP and checked to me -> BET
+        # TODO: in this case the other paired flop where I have nothing on is highly paired K Q Q,
+        #  which makes it even more of a 'scarier' or you have it or you don't type situation.
+        if AMHOF.is_board_paired_on_flop1 and AMHOF.is_board_paired_on_flop2:
+            if AMHOF.flopped_trips_tcp_flop1 or AMHOF.flopped_trips_tcp_flop2:
+                if no_players_in_pot == 2 and no_players_to_act_ahead_of_me == 0:
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+
         # Check/Folding
         if guy_to_right_bet_size:
             return 'FOLD', False
