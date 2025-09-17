@@ -290,8 +290,8 @@ def check_real_bet(biggest_bet, pot_size, stack_tracker_start_of_street,
     # If anyone BET, check if it is 'real'
     if biggest_bet:
         if biggest_bet > 0.3 * pot_size:
-            print('# Real bet detected')
-            logger.info('# Real bet detected')
+            print(f'Real bet detected on {street_we_are_on}')
+            logger.info(f'Real bet detected on {street_we_are_on}')
             return True
         else:
             # Bet is less than 30% of the pot, so check if I have anything rated to continue
@@ -537,7 +537,7 @@ def biggest_bet_calculation(total_pot_incl_bets, pot_size, chips_detection):
     each_plyr_potential_bet = total_bet / no_players_who_bet_or_call
 
     if each_plyr_potential_bet <= pot_size:
-        return pot_size, False
+        return each_plyr_potential_bet, False
     else:
         total_bet_if_everyone_pot_bets = pot_size * no_players_who_bet_or_call
         excess_bet_over_pot_size_bet = total_pot_incl_bets - total_bet_if_everyone_pot_bets

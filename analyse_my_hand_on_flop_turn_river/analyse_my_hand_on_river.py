@@ -659,6 +659,14 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                         if not guy_to_right_bet_size:
                             return 'BET', False
 
+        # new_bot_run9_1_scenario3 I have nut straight on turn and it was checked full-ring.
+        # I still have nut straight on river, regardless of other board I should call a bet, and fold to any raise
+        if extra_information.get('checked_on_turn'):
+            if (AMHOT.turned_nut_straight_turn1 and AMHOR.did_i_river_straight_on_river1=='nut_straight') or \
+                (AMHOT.turned_nut_straight_turn2 and AMHOR.did_i_river_straight_on_river2=='nut_straight'):
+                if guy_to_right_bet_size and not has_it_been_three_bet:
+                    return 'CALL', False
+
         # TODO: to add bot_run41_scenario1 straight completed on turn, board paired on river and I hit some house
 
         # was bet into me on turn, and checked to me on river

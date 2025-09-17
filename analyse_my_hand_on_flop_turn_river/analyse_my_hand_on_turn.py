@@ -794,6 +794,25 @@ class AnalyseTurnDecision:
             # Exact same scenario as above, but SPR of opp is higher
             # TODO: add this scenario, not sure as of now, don't mind folding actually, as good chance opp has house
 
+        # Extremely similar to the above, but my SPR is <= 1.5 in this case
+        # I suppose above checking my SPR >= 4 is to make sure pot isn't huge?
+        # N.B. if I bet on the flop likely I have something on other board too, and SPR is too shallow to do anything else
+        if extra_information.get('i_bet_on_flop') and my_SPR_before_any_betting <= 1.5:
+            if AMHOT.turned_trips_tcp_with_four_or_more_overcards_turn1 or AMHOT.turned_trips_tcp_with_four_or_more_overcards_turn2:
+                return 'BET', False
+
+        # Similar to the above, in that person betting is short-stacked
+        # new_bot_run9_1_scenario4 I have trips tcp with 4 overcards one flop and still on turn
+        # Other flop I have top two pair, and have nut house with overhouse avail on the turn
+        # 3 of us in the pot, I am never folding anymore.
+        # N.B. One guy is all in on the turn with 2/3 of the pot in his stack, I am in the middle of both
+        # and guy to act behind me has bigger stack; I am < 2.5 SPR on turn -> GET IT IN.
+        # I am never folding unless we are very deep which won't happen
+        if (AMHOT.turned_nut_house_with_overhouse_avail_turn1 and not AMHOF.is_board_paired_on_flop1 and AMHOT.turned_trips_tcp_with_three_or_more_overcards_turn2) or \
+                (AMHOT.turned_nut_house_with_overhouse_avail_turn2 and not AMHOF.is_board_paired_on_flop2 and AMHOT.turned_trips_tcp_with_three_or_more_overcards_turn1):
+            if my_SPR_before_any_betting <= 2.5 or higest_SPR_of_other_players_in_pot <= 2.5:
+                # Too shallow to do anything else my hand is strong, and winning on one board in a lot of cases
+                return 'BET', False
 
         # SEMI-BLUFF;
         # new_bot_run_2_scenario1 checked on flop, we are 3-handed I am OOP.
@@ -829,7 +848,7 @@ class AnalyseTurnDecision:
                 if not guy_to_right_bet_size:
                     return 'BET', False
 
-        # new_bot_run9_scenario3 I bet on flop with nut straight closed and nothing on other flop.
+        # new_bot_run9_1_scenario3 I bet on flop with nut straight closed and nothing on other flop.
         # On turn we are heads up and I am IP.
         # On turn flush completed on board where I had straight and I don't have flush,
         # other turn board paired and i have nothing either; I have 2.1 SPR and opp 2.8SPR.
@@ -841,8 +860,19 @@ class AnalyseTurnDecision:
                     if not guy_to_right_bet_size:
                         return 'BET', False
 
-        # new_bot_run9_scenario4 
-
+        # new_bot_run9_1_scenario5 non-top card paired one turn and one of the cards of the paired is
+        # on the other turn; i.e. so only one left out there.
+        # Other turn nothing completed, and I have any flush above ten or any straight draw.
+        # I am last to act full-ring and checked to me on flop and turn
+        if extra_information.get('checked_on_flop') and not guy_to_right_bet_size:
+            if (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot >= 3) or (
+                    no_players_in_pot == 2 and no_players_to_act_ahead_of_me == 0):
+                if (AMHOT.did_board_pair_on_turn1 and not AMHOT.board_pair_top_card_turn1 and AMHOT.board_paired_turn1_card_on_turn2 and \
+                        (AMHOT.turned_flush_draw_above_ten_turn2 or AMHOT.turned_any_straight_draw_turn2)) or \
+                    (AMHOT.did_board_pair_on_turn2 and not AMHOT.board_pair_top_card_turn2 and AMHOT.board_paired_turn2_card_on_turn1 and \
+                        (AMHOT.turned_flush_draw_above_ten_turn1 or AMHOT.turned_any_straight_draw_turn1)):
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
 
         # dr3_scenario10 bluff catcher, I turned nut straight closed with baby flush redraw, and other turn board paired low and flush completed and I have baby flush
         # SPR of myself and opp who bet are high, like 13+, it was bet but not three bet
@@ -2176,6 +2206,7 @@ class AnalyseTurnDecision:
                                             AMHOT.turned_some_set_turn2, AMHOT.turned_any_straight_draw_turn2,
                                             AMHOT.turned_some_wrap_draw_turn2, AMHOT.turned_non_nut_straight_draw_on_straight_completed_turn2,
                                             ])
+
         if hand_ratings_turn1_summary.get('absolute_nuts') or hand_ratings_turn2_summary.get('absolute_nuts'):
             # TODO: come back here when other scenarios are hit that run through here :)
             # TODO: on paired board if I have nut flush on other board it is running through here****
