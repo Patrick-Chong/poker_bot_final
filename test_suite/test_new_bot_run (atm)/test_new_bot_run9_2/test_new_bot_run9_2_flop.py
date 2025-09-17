@@ -132,3 +132,23 @@ class TestScenarios(TestFlopScenarios):
         breakpoint()
         assert action_on_flop == 'BET'
         assert not check_raise_hand_condition
+
+
+    # scenario3 33:15
+    def test_bot_run_scenario3(self):
+        """
+        Come back to this.
+
+        I folded to a guy who bet who i am IP to.
+
+        I don't hate the fold but in real life I would call at least once I reckon.
+
+        I have trips tcp with 4 overcards.
+        Other board paired low card I don't have anything.
+
+        SPR of me is 6 and opp is a bit higher
+
+        Since I am IP, if I hit nut house on turn and he checks then I get it in.
+        Or he might even have trips on other board, and nuts on other board more likely to change
+        as the nums are smaller, and it is bcp.
+        """

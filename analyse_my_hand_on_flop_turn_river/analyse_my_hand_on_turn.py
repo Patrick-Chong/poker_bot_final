@@ -801,6 +801,19 @@ class AnalyseTurnDecision:
             if AMHOT.turned_trips_tcp_with_four_or_more_overcards_turn1 or AMHOT.turned_trips_tcp_with_four_or_more_overcards_turn2:
                 return 'BET', False
 
+        # new_bot_run9_2_scenario2 and checked on the flop full ring, I am in middle position
+        # I have middle set on flop and turn nothing completed.
+        # other turn I turned trips tcp with 4 overcards,
+        # checked to me -> BET
+        if extra_information.get('checked_on_flop') or extra_information.get('i_bet_on_flop'):
+            if (AMHOT.turned_trips_tcp_with_four_or_more_overcards_turn1 and AMHOT.turned_some_set_turn2) or \
+                    (AMHOT.turned_trips_tcp_with_four_or_more_overcards_turn2 and AMHOT.turned_some_set_turn1):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    # I have too much equity to fold I believe
+                    return 'CALL', False
+
         # Similar to the above, in that person betting is short-stacked
         # new_bot_run9_1_scenario4 I have trips tcp with 4 overcards one flop and still on turn
         # Other flop I have top two pair, and have nut house with overhouse avail on the turn
