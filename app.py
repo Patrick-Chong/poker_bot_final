@@ -1020,19 +1020,20 @@ def get_stack_tracker_first_time_on_street(second_attempt=False):
 
     big_ss = 'big_ss' if not second_attempt else 'big_ss_back_up'
 
-    stack_segments = [(278, 934, 362, 965),
-                      (0, 644, 78, 670),
-                      (47, 248, 118, 273),
-                      (286, 14, 358, 39),
-                      (526, 248, 598, 273),
-                      (572, 643, 647, 672),
+    # (LEFT, UPPER, RIGHT, LOWER).
+    stack_segments = [(299, 993, 394, 1026),
+                      (10, 690, 94, 721),
+                      (59, 283, 144, 308),
+                      (309, 40, 392, 69),
+                      (563, 283, 640, 309),
+                      (598, 690, 693, 721),
                       ]
     image_all_stacks = Image.open(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/{big_ss}.png")
     for pos, stack_position in enumerate(stack_segments, 1):
         # if pos == 1:
         # start with my stack and go round clockwise
         cropped_im = image_all_stacks.crop(stack_position)
-        # cropped_im.show()
+        cropped_im.show()
 
         cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png")
         cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png"
@@ -1151,6 +1152,7 @@ def run_new_hand(extra_information={},
             # FIRST DETECTION OF STACK_TRACKER
             big_ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png",
                                           region=(588, 448, 810, 1030))
+            # big_ss.show()
             time.sleep(0.1)
             # Take a second ss in case one of stacks cannot be detected in first ss
             big_ss_back_up = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss_back_up.png",

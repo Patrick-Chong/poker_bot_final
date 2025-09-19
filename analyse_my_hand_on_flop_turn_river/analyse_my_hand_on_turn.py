@@ -520,6 +520,22 @@ class AnalyseTurnDecision:
                         if not guy_to_right_bet_size:
                                 return 'BET', False
 
+        # new_bot_run9_2_scenario3 similar to above but instead of trips I have some set, and
+        # same as above I have nut house with over-house avail.
+        # I was aggressor on the flop (with top set)
+        if extra_information.get('i_bet_on_flop') or extra_information.get('checked_on_flop'):
+            if (AMHOT.turned_nut_house_with_overhouse_avail_turn1 and AMHOT.turned_some_set_turn2) or \
+                (AMHOT.turned_nut_house_with_overhouse_avail_turn2 and AMHOT.turned_some_set_turn1):
+                if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
+                    return 'BET', False
+                if (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot >= 3) or (
+                        no_players_in_pot == 2 and no_players_to_act_ahead_of_me == 0):
+                    if not guy_to_right_bet_size:
+                        return 'BET', True
+                    else:
+                        if not has_it_been_three_bet:
+                            return 'CALL', False
+
         # bot_run73 hit second nut house (tcp), other turn was completed from flop (flush completed)
         # checked on flop. I am OOP. I should BET and fold to any raise.
         # And check call a BET on the river
@@ -813,6 +829,12 @@ class AnalyseTurnDecision:
                 else:
                     # I have too much equity to fold I believe
                     return 'CALL', False
+
+        # SEMI-BLUFFish
+        # new_bot_run9_2_scenario4 checked to me on flop and turn full-ring I am OOP
+        # I have trips tcp on flop and turn, and other turn non-tcp on turn that wasn't paired on flop
+        # BET
+        # if AMHOF.flopped_trip
 
         # Similar to the above, in that person betting is short-stacked
         # new_bot_run9_1_scenario4 I have trips tcp with 4 overcards one flop and still on turn
