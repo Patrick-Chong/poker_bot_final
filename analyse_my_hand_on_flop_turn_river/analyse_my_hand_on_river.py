@@ -424,12 +424,12 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                 # IMPORTANTLY same straights should be on river
                 if AMHOT.turned_some_set_with_something_completed_turn1 and AMHOT.did_straight_complete_on_turn1 and \
                     AMHOT.two_card_combi_completing_straight_on_turn1[0] == AMHOR.two_card_combi_completing_straight_on_river1[0]:
-                    if AMHOT.did_straight_complete_on_turn2 and AMHOR.did_i_river_quads_or_house_on_river2 == 'trips':
+                    if AMHOT.did_straight_complete_on_turn2 and AMHOR.did_i_river_quads_or_house_on_river2 in ('trips_tcp' or 'trips_bcp'):
                         if not guy_to_right_bet_size:
                             return 'BET', False
                 if AMHOT.turned_some_set_with_something_completed_turn2 and AMHOT.did_straight_complete_on_turn2 and \
                     AMHOT.two_card_combi_completing_straight_on_turn2[0] == AMHOR.two_card_combi_completing_straight_on_river2[0]:
-                    if AMHOT.did_straight_complete_on_turn1 and AMHOR.did_i_river_quads_or_house_on_river1 == 'trips':
+                    if AMHOT.did_straight_complete_on_turn1 and AMHOR.did_i_river_quads_or_house_on_river1 in ('trips_tcp' or 'trips_bcp'):
                         if not guy_to_right_bet_size:
                             return 'BET', False
 
@@ -448,9 +448,9 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         # I should for sure BET or CALL a BET, given SPR  definitely BET.
         # Importantly, no flush completed on the river where I have nut straight.
         if (AMHOT.turned_nut_straight_turn1 and AMHOR.did_board_pair_on_river1 and all(AMHOR.river1_suit.count(suit) <= 2 for suit in AMHOR.river1_suit) and
-                AMHOR.did_i_river_quads_or_house_on_river2 == 'trips' and all([self.river2_suit.count(suit) <= 2 for suit in self.river2_suit])) or \
+                AMHOR.did_i_river_quads_or_house_on_river2 in ('trips_tcp' or 'trips_bcp') and all([self.river2_suit.count(suit) <= 2 for suit in self.river2_suit])) or \
             (AMHOT.turned_nut_straight_turn2 and AMHOR.did_board_pair_on_river2 and all(AMHOR.river2_suit.count(suit) <= 2 for suit in AMHOR.river2_suit) and
-                AMHOR.did_i_river_quads_or_house_on_river1 == 'trips' and all([self.river1_suit.count(suit) <= 2 for suit in self.river1_suit])):
+                AMHOR.did_i_river_quads_or_house_on_river1 in ('trips_tcp' or 'trips_bcp') and all([self.river1_suit.count(suit) <= 2 for suit in self.river1_suit])):
             if no_players_in_pot == 2:
                 if my_SPR_before_any_betting <= 1 or highest_SPR_of_other_players_in_pot <= 1:
                     if not guy_to_right_bet_size:
@@ -499,6 +499,13 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
             if not guy_to_right_bet_size:
                 if AMHOR.did_i_river_quads_or_house_on_river1 == 'nut_house_with_overhouse_avail' or AMHOR.did_i_river_quads_or_house_on_river2 == 'nut_house_with_overhouse_avail':
                     return 'BET', False
+
+        # new_bot_run5_scenario1 I have trips tcp double paired board on one river
+        # other river paired too I have straight on it.
+        # Checked on turn and river to me; (doesn't matter what position I am in and how many players)
+        # EITHER both rivers no flush completed (even though board paired), OR board where I have trips tcp is double paired
+        if extra_information.get('checked_on_turn') and not guy_to_right_bet_size:
+            if (AMHOR.did_i_river_quads_or_house_on_river1=='trips_tcp' and AMHOR.did_board_pair_on_river2 )
 
         if guy_to_right_bet_size:
             return 'FOLD', False
@@ -808,11 +815,13 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         # From running bot - if I hit any house/trips on BOTH RIVERS, at least call if not bet myself!
         if any([hand_ratings_river1['sth_strong_nothing_completed_on_river']['any_set_nothing_complete'] or
                 hand_ratings_river1['sth_strong_nothing_completed_on_river']['top_two_pair_nothing_complete'] or
-                hand_ratings_river1['sth_strong_completed_on_river']['trips'] or
+                hand_ratings_river1['sth_strong_completed_on_river']['trips_bcp'] or
+                hand_ratings_river1['sth_strong_completed_on_river']['trips_tcp'] or
                 hand_ratings_river1['sth_strong_completed_on_river']['some_house']]) and \
             any([hand_ratings_river2['sth_strong_nothing_completed_on_river']['any_set_nothing_complete'] or
                 hand_ratings_river2['sth_strong_nothing_completed_on_river']['top_two_pair_nothing_complete'] or
-                hand_ratings_river2['sth_strong_completed_on_river']['trips'] or
+                hand_ratings_river2['sth_strong_completed_on_river']['trips_bcp'] or
+                 hand_ratings_river2['sth_strong_completed_on_river']['trips_tcp'] or
                 hand_ratings_river2['sth_strong_completed_on_river']['some_house']]):
             if extra_information.get('i_bet_on_turn') or extra_information.get('checked_on_turn'):
                 # TODO: maybe: ADD too if more than one person called, then lean towards folding if I have trips

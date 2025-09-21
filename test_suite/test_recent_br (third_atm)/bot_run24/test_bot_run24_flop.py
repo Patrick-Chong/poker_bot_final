@@ -44,7 +44,7 @@ class TestScenarios(TestFlopScenarios):
 
         CODING:
         - Creating new flop attribute where I am blocking the straight completing cards.
-        See two_straight_blockers_flop1
+        See two_straight_blockers_in_my_hand_flop1
         """
         my_position = 1
         num_list = [14, 11, 11, 8, 8, 7]

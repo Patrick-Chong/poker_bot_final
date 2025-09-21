@@ -1012,6 +1012,7 @@ class FillHandOnFlop(FlopHelper):
 
         # Special case - straight draw on straight completed flop
         # e.g. 2 5 6, and i have 7 8
+        # Checked that if I have 2 3 in my hand it won't cound.
         self.flopped_any_straight_draw_on_straight_completed_flop_gen = self.flopped_any_straight_draw_on_straight_completed_flop()
         self.flopped_any_straight_draw_straight_completed_flop1 = self.flopped_any_straight_draw_on_straight_completed_flop_gen[0]
         self.flopped_any_straight_draw_straight_completed_flop2 = self.flopped_any_straight_draw_on_straight_completed_flop_gen[1]
@@ -1029,8 +1030,8 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_non_nutted_straight_draw_on_straight_completed_flop2 = self.flopped_non_nutted_straight_draw_on_straight_completed_flop_gen[1]
 
         self.two_straight_blockers_flop_gen = self.two_straight_blockers_flop()
-        self.two_straight_blockers_flop1 = self.two_straight_blockers_flop_gen[0]
-        self.two_straight_blockers_flop2 = self.two_straight_blockers_flop_gen[1]
+        self.two_straight_blockers_in_my_hand_flop1 = self.two_straight_blockers_flop_gen[0]
+        self.two_straight_blockers_in_my_hand_flop2 = self.two_straight_blockers_flop_gen[1]
 
         self.open_ended_straight_flop1_non_rainbow = self.any_straight_or_wrap_draw_in_my_hand_generator[0]
         self.open_ended_straight_flop2_non_rainbow = self.any_straight_or_wrap_draw_in_my_hand_generator[1]
@@ -1206,6 +1207,10 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_bare_ace_flush_complete_flop1 = self.flopped_bare_ace_flush_complete_gen[0]
         self.flopped_bare_ace_flush_complete_flop2 = self.flopped_bare_ace_flush_complete_gen[1]
 
+        self.flopped_bare_ace_flush_draw_gen = self.flopped_bare_ace_flush_draw()
+        self.flopped_bare_ace_flush_draw_flop1 = self.flopped_bare_ace_flush_draw_gen[0]
+        self.flopped_bare_ace_flush_draw_flop2 = self.flopped_bare_ace_flush_draw_gen[1]
+
         self.flopped_second_nut_flush_draw_with_two_pair_with_top_pair_flop1 = True if self.flopped_second_nut_flush_draw_flop1 and self.flopped_two_pair_with_top_pair_flop1 else False
         self.flopped_second_nut_flush_draw_with_two_pair_with_top_pair_flop2 = True if self.flopped_second_nut_flush_draw_flop2 and self.flopped_two_pair_with_top_pair_flop2 else False
 
@@ -1301,7 +1306,6 @@ class FillHandOnFlop(FlopHelper):
         self.nut_house_not_shared_generator = self.nut_house_not_shared()
         self.nut_house_not_shared_flop1 = self.nut_house_not_shared_generator[0]
         self.nut_house_not_shared_flop2 = self.nut_house_not_shared_generator[1]
-
 
 
         # Flopped Nut Straights
@@ -2915,27 +2919,42 @@ class FillHandOnFlop(FlopHelper):
         Return True if I have two straight blockers in my hand.
 
         e.g. 8 8 7 in my hand and flop is 9 7 6.
+
+
+        LATER on added (from new_bot_run5_scenario7).
+        7 6 3 on the flop, and I have 5 5 in my hadn, and actually there is a 5 on the other board too.
         """
-        two_straight_blockers_flop1 = False
-        two_straight_blockers_flop2 = False
+        two_straight_blockers_in_my_hand_flop1 = False
+        two_straight_blockers_in_my_hand_flop2 = False
 
         if self.flop1_nums[0] - self.flop1_nums[1] == 2 and self.flop1_nums[1] - self.flop1_nums[2] == 1:
             # 10 8 7 on flop, and I have two 9's in my hand
             if self.num_list.count(self.flop1_nums[1] + 1) >= 2:
-                two_straight_blockers_flop1 = True
+                two_straight_blockers_in_my_hand_flop1 = True
         if self.flop2_nums[0] - self.flop2_nums[1] == 2 and self.flop2_nums[1] - self.flop2_nums[2] == 1:
             # 10 8 7 on flop, and I have two 9's in my hand
             if self.num_list.count(self.flop2_nums[1] + 1) >= 2:
-                two_straight_blockers_flop2 = True
+                two_straight_blockers_in_my_hand_flop2 = True
         if self.flop1_nums[0] - self.flop1_nums[1] == 1 and self.flop1_nums[1] - self.flop1_nums[2] == 2:
             # 10 9 7 on flop, and I have two 8's in my hand
             if self.num_list.count(self.flop1_nums[1] - 1) >= 2:
-                two_straight_blockers_flop1 = True
+                two_straight_blockers_in_my_hand_flop1 = True
         if self.flop2_nums[0] - self.flop2_nums[1] == 1 and self.flop2_nums[1] - self.flop2_nums[2] == 2:
             # 10 9 7 on flop, and I have two 8's in my hand
             if self.num_list.count(self.flop2_nums[1] - 1) >= 2:
-                two_straight_blockers_flop2 = True
-        return two_straight_blockers_flop1, two_straight_blockers_flop2
+                two_straight_blockers_in_my_hand_flop2 = True
+
+        # see comments, this was added later
+        if self.flop1_nums[0] - self.flop1_nums[1] == 1 and self.flop1_nums[1] - self.flop1_nums[2] == 3:
+            # 7 6 3 on flop and 5 5 in my hand
+            if self.num_list.count(self.flop1_nums[1] - 1) >= 2 or self.num_list.count(self.flop1_nums[1] - 2) >= 2:
+                two_straight_blockers_in_my_hand_flop1 = True
+        if self.flop2_nums[0] - self.flop2_nums[1] == 1 and self.flop2_nums[1] - self.flop2_nums[2] == 3:
+            # 7 6 3 on flop and 5 5 in my hand
+            if self.num_list.count(self.flop2_nums[1] - 1) >= 2 or self.num_list.count(self.flop2_nums[1] - 2) >= 2:
+                two_straight_blockers_in_my_hand_flop2 = True
+
+        return two_straight_blockers_in_my_hand_flop1, two_straight_blockers_in_my_hand_flop2
 
     def flopped_backdoor_wrap_on_flop(self):
         """
@@ -3446,6 +3465,26 @@ class FillHandOnFlop(FlopHelper):
         if [self.nut_flush_nums_flop2, self.nut_flush_suit_flop2] in my_hand and self.suit_list.count(self.nut_flush_suit_flop2) == 1:
             flopped_bare_ace_flush_complete_flop2 = True
         return flopped_bare_ace_flush_complete_flop1, flopped_bare_ace_flush_complete_flop2
+
+    def flopped_bare_ace_flush_draw(self):
+        flopped_bare_ace_flush_draw_flop1 = False
+        flopped_bare_ace_flush_draw_flop2 = False
+
+        if self.nut_flush_draw_suit_on_flop1 and 14 in self.num_list:
+            ace_indices = [i for i, num in enumerate(self.num_list) if num == 14]
+            for idx in ace_indices:
+                if self.suit_list[idx] == self.nut_flush_draw_suit_on_flop1 and self.suit_list.count(
+                        self.nut_flush_draw_suit_on_flop1) == 1:
+                    flopped_bare_ace_flush_draw_flop1 = True
+
+        if self.nut_flush_draw_suit_on_flop2 and 14 in self.num_list:
+            ace_indices = [i for i, num in enumerate(self.num_list) if num == 14]
+            for idx in ace_indices:
+                if self.suit_list[idx] == self.nut_flush_draw_suit_on_flop2 and self.suit_list.count(
+                        self.nut_flush_draw_suit_on_flop2) == 1:
+                    flopped_bare_ace_flush_draw_flop2 = True
+
+        return flopped_bare_ace_flush_draw_flop1, flopped_bare_ace_flush_draw_flop2
 
     def flopped_any_flush(self):
         flopped_any_flush_flop1 = False

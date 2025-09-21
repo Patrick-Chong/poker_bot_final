@@ -1231,9 +1231,9 @@ class AnalyseFlopDecision:
         # bot_run24_recent scenario1 top set noth completed one-toned straight,
         # other flop closed straight completed (rainbow flop) and I am blocking two of the straight completing cards, and I have
         # a straight draw; 8 8 7 in my hand and 9 7 6 on flop
-        if (AMHOF.flopped_non_nutted_straight_draw_on_straight_completed_flop1 and AMHOF.two_straight_blockers_flop1 and AMHOF.is_flop1_rainbow and
+        if (AMHOF.flopped_non_nutted_straight_draw_on_straight_completed_flop1 and AMHOF.two_straight_blockers_in_my_hand_flop1 and AMHOF.is_flop1_rainbow and
                 AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.is_flop2_rainbow) or \
-            (AMHOF.flopped_non_nutted_straight_draw_on_straight_completed_flop2 and AMHOF.two_straight_blockers_flop2 and AMHOF.is_flop2_rainbow and
+            (AMHOF.flopped_non_nutted_straight_draw_on_straight_completed_flop2 and AMHOF.two_straight_blockers_in_my_hand_flop2 and AMHOF.is_flop2_rainbow and
                 AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.is_flop1_rainbow):
             if not guy_to_right_bet_size:
                 return 'BET', False
@@ -1752,6 +1752,22 @@ class AnalyseFlopDecision:
         if no_players_in_pot <= 3 and no_players_to_act_ahead_of_me == 0:
             if (AMHOF.is_flop1_rainbow and AMHOF.flopped_second_nut_straight_flop1 and AMHOF.flop2_nums[0] == 14 and AMHOF.dry_flop2) or \
                 (AMHOF.is_flop2_rainbow and AMHOF.flopped_second_nut_straight_flop2 and AMHOF.flop1_nums[0] == 14 and AMHOF.dry_flop1):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+
+        # new_bot_run5_scenario7;
+        # full ring I am last to act checked to me
+        # straight completed (open) and I have two blockers in my hand and there is a third one on the other flop;
+        # And I have middle set on the other flop, which is one-toned flush draw.
+        # The flop where straight completed; either it is rainbow, I have bare ace flush draw blocker or I have a higher straight draw
+        if (AMHOF.is_straight_completed_on_flop1 and AMHOF.two_straight_blockers_in_my_hand_flop1 and (
+                AMHOF.is_flop1_rainbow or AMHOF.flopped_bare_ace_flush_complete_flop1 or AMHOF.flopped_any_straight_draw_straight_completed_flop1) and
+            AMHOF.flopped_what_set_flop2 and AMHOF.flop2_one_toned) or \
+           (AMHOF.is_straight_completed_on_flop2 and AMHOF.two_straight_blockers_in_my_hand_flop2 and (
+                AMHOF.is_flop2_rainbow or AMHOF.flopped_bare_ace_flush_complete_flop2 or AMHOF.flopped_any_straight_draw_straight_completed_flop2) and
+            AMHOF.flopped_what_set_flop1 and AMHOF.flop1_one_toned):
+            if (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot >= 3) or (
+                    no_players_in_pot == 2 and no_players_to_act_ahead_of_me == 0):
                 if not guy_to_right_bet_size:
                     return 'BET', False
 

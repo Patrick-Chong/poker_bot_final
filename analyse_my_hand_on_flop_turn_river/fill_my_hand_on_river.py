@@ -138,6 +138,19 @@ class FillMyHandOnRiver:
         self.rivered_nut_house_non_shared_river1 = self.rivered_nut_house_non_shared_generator[0]
         self.rivered_nut_house_non_shared_river2 = self.rivered_nut_house_non_shared_generator[1]
 
+        # new_bot_run5_scenario1 inspiration
+        # TODO: have a think; I am not nullifying if flush completed with board pair; but I do nullify if I have the flush**
+        #   I believe this is okay to do and won't lead to anything unexpected
+        # TODO: same for straight completed;
+        #   THE ONLY ISSUE I COULD THINK OF IS IF E.G. IN MY ANALYSIS LOGIC I CHECK IF STRAIGHT COMPLETED, AND E.G. I HAVE A SET BUT THEN FLUSH AND BOARD IS PAIRED
+        #   then this is pretty off.
+
+        # TODO: N.B. BUT BEFORE I WROTE THE ABOVE, IT WAS LIKE THIS ALREADY, I.E. I WASN'T NULLIFYING STRAIGHT COMPLETED WITH BOARD PAIR OR FLUSH COMPLETE
+        #   AND I WASN'T NULLIFYING FLUSH COMPLETE WITH BOARD PAIR
+
+        # rivered straight on board paired river
+
+
     def my_hand_ratings_on_both_rivers(self):
         """
         N.B. The way I structured it, I don't have access to the TURN stuff here, only in the river analysis.
@@ -188,7 +201,8 @@ class FillMyHandOnRiver:
         # sth_strong_nothing_completed_on_river or sth_strong_completed_on_river
         hand_ratings_river1['sth_strong_nothing_completed_on_river']['any_set_nothing_complete'] = True if self.did_i_river_set_nothing_complete_river1 else False
         hand_ratings_river1['sth_strong_nothing_completed_on_river']['top_two_pair_nothing_complete'] = self.did_i_river_top_two_pair_nothing_complete_river1
-        hand_ratings_river1['sth_strong_completed_on_river']['trips'] = True if self.did_i_river_quads_or_house_on_river1 == 'trips' else False
+        hand_ratings_river1['sth_strong_completed_on_river']['trips_tcp'] = True if self.did_i_river_quads_or_house_on_river1 == 'trips_tcp' else False
+        hand_ratings_river1['sth_strong_completed_on_river']['trips_bcp'] = True if self.did_i_river_quads_or_house_on_river1 == 'trips_bcp' else False
         hand_ratings_river1['sth_strong_completed_on_river']['nut_house_with_overhouse_avail'] = True if self.did_i_river_quads_or_house_on_river1 == 'nut_house_with_overhouse_avail' else False
         hand_ratings_river1['sth_strong_completed_on_river']['some_house'] = True if self.did_i_river_quads_or_house_on_river1 == 'some_house' else False
         hand_ratings_river1['sth_strong_completed_on_river']['some_flush_made_on_river'] = True if self.did_i_river_flush_on_river1 else False
@@ -197,7 +211,8 @@ class FillMyHandOnRiver:
         # sth_strong_nothing_completed_on_river or sth_strong_completed_on_river
         hand_ratings_river2['sth_strong_nothing_completed_on_river']['any_set_nothing_complete'] = True if self.did_i_river_set_nothing_complete_river2 else False
         hand_ratings_river2['sth_strong_nothing_completed_on_river']['top_two_pair_nothing_complete'] = self.did_i_river_top_two_pair_nothing_complete_river2
-        hand_ratings_river2['sth_strong_completed_on_river']['trips'] = True if self.did_i_river_quads_or_house_on_river2 == 'trips' else False
+        hand_ratings_river2['sth_strong_completed_on_river']['trips_tcp'] = True if self.did_i_river_quads_or_house_on_river2 == 'trips_tcp' else False
+        hand_ratings_river2['sth_strong_completed_on_river']['trips_bcp'] = True if self.did_i_river_quads_or_house_on_river2 == 'trips_bcp' else False
         hand_ratings_river2['sth_strong_completed_on_river']['nut_house_with_overhouse_avail'] = True if self.did_i_river_quads_or_house_on_river2 == 'nut_house_with_overhouse_avail' else False
         
         hand_ratings_river2['sth_strong_completed_on_river']['some_house'] = True if self.did_i_river_quads_or_house_on_river2 == 'some_house' else False
@@ -655,6 +670,25 @@ class FillMyHandOnRiver:
 
         return top_two_pair_river1, top_two_pair_river2, two_pair_with_top_pair_river1, two_pair_with_top_pair_river2
 
+    def check_top_or_bottom_card_paired_on_river(self, paired_card_in_my_hand, river_nums):
+        """
+        Check if the paired card on the river is the top card or bottom card.
+
+        One caveat to consider, say e.g.
+        Q Q x x x
+        Q 10 10 3 3
+        And I have 10 on other board, then it is trips tcp.
+        """
+        river_nums_set_sorted = sorted(set(river_nums), reverse=True)
+        if paired_card_in_my_hand == river_nums_set_sorted[0]:
+            return 'top'
+        elif paired_card_in_my_hand == river_nums_set_sorted[1]:
+            num_count_on_both_rivers = self.river1_nums.count(river_nums_set_sorted[0]) + self.river2_nums.count(river_nums_set_sorted[0])
+            if num_count_on_both_rivers >= 3 and river_nums.count(river_nums_set_sorted[0]) == 1:
+                return 'top'
+        return 'bottom'
+
+
     def did_i_river_quads_or_house_on_river(self):
         """
         Check to see if I have
@@ -730,7 +764,11 @@ class FillMyHandOnRiver:
                 # or paired card on river matches any card in my hand
                 for card in paired_cards_on_river1:
                     if card in self.num_list:
-                        what_house_did_i_hit_river1 = 'trips'
+                        top_or_bottom_paired = self.check_top_or_bottom_card_paired_on_river(card, self.river1_nums)
+                        if top_or_bottom_paired == 'bottom':
+                            what_house_did_i_hit_river1 = 'trips_bcp'
+                        else:
+                            what_house_did_i_hit_river1 = 'trips_tcp'
         
         # river 2
         # check for quads
@@ -786,7 +824,11 @@ class FillMyHandOnRiver:
                 # or paired card on river matches any card in my hand
                 for card in paired_cards_on_river2:
                     if card in self.num_list:
-                        what_house_did_i_hit_river2 = 'trips'
+                        top_or_bottom_paired = self.check_top_or_bottom_card_paired_on_river(card, self.river1_nums)
+                        if top_or_bottom_paired == 'bottom':
+                            what_house_did_i_hit_river2 = 'trips_bcp'
+                        else:
+                            what_house_did_i_hit_river2 = 'trips_tcp'
         
         return what_house_did_i_hit_river1, what_house_did_i_hit_river2
 
