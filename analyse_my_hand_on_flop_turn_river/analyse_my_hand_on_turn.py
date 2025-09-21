@@ -134,7 +134,7 @@ class AnalyseTurnDecision:
         Note the best hand I have in this function is mediocre like trips, underhouse, second/third nut house.
         If I had any of the nutted houses, it is dealt with before this function overhouse, quads, etc.
         """
-        # N.B. in app.py on_turn analysis I have generic if SPRs <= 1 and I have anything rated and I was aggressor on flop -> BET
+        # N.B. in app_new.py on_turn analysis I have generic if SPRs <= 1 and I have anything rated and I was aggressor on flop -> BET
         if extra_information.get('checked_on_flop') and (my_SPR_before_any_betting <= 1 or higest_SPR_of_other_players_in_pot <= 1):
             # made_hand_but_pot_dominated contains all weaker houses
             if hand_ratings_turn1_summary.get('made_hand_but_pot_dominated') or hand_ratings_turn2_summary.get('made_hand_but_pot_dominated') or \
@@ -657,7 +657,7 @@ class AnalyseTurnDecision:
                 if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
                     return 'BET', False
                 # Add here if I bet and someone raises and SPR <= 2 or 2.5 then go with it
-                # TODO: check that above is covered, I believe it is; in app.py if someone 'min' raises
+                # TODO: check that above is covered, I believe it is; in app_new.py if someone 'min' raises
 
         # bot_run119_scenario2 checked on flop I have trips tcp on one turn
         # other turn I have top set with flush draw (code without flush draw too) where straight is completed.

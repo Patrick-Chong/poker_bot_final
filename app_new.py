@@ -333,7 +333,7 @@ def go_to_the_right_street(my_position, num_list, suit_list, action, street_we_a
     elif street_we_are_on == 'on_turn':
         print('Running analysis on_turn to see what action to take')
         if not AMHOT:
-            print('broke in app.py like 100 running turn analysis without filling in my turn hand ratings??? ')
+            print('broke in app_new.py like 100 running turn analysis without filling in my turn hand ratings??? ')
         action, extra_information, stack_tracker_my_turn = run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list,
                                                                             extra_information, AMHOF, AMHOT,
                                                                             hand_ratings_board1_summary, hand_ratings_board2_summary,
@@ -1033,7 +1033,7 @@ def get_stack_tracker_first_time_on_street(second_attempt=False):
         # if pos == 1:
         # start with my stack and go round clockwise
         cropped_im = image_all_stacks.crop(stack_position)
-        cropped_im.show()
+        # cropped_im.show()
 
         cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png")
         cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png"
@@ -1084,8 +1084,8 @@ def get_stack_tracker_first_time_on_street(second_attempt=False):
                 raise Exception(f'tried to detect first_street_stacks twice but could not, looks '
                                 f'like this the second time: {first_street_stacks}, raising exception')
     if len(first_street_stacks) != 6:
-        print(f'first_street_stacks in app.py does not have 6 items, looks like {first_street_stacks}')
-        logger.info(f'first_street_stacks in app.py does not have 6 items, looks like {first_street_stacks}')
+        print(f'first_street_stacks in app_new.py does not have 6 items, looks like {first_street_stacks}')
+        logger.info(f'first_street_stacks in app_new.py does not have 6 items, looks like {first_street_stacks}')
         breakpoint()
     print(f'first_street_stacks looks like: {first_street_stacks}')
     logger.info(f'first_street_stacks looks like: {first_street_stacks}')
