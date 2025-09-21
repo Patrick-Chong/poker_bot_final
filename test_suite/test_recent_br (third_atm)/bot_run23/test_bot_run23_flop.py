@@ -132,7 +132,7 @@ class TestScenarios(TestFlopScenarios):
     def test_bot_run_scenario3(self):
         """
         I am betting in this case because of the issue where pot_size was X100 because it is < 1, but in bb 0.1 game it
-        is usually < 0.1 the pot, so I have corrected this in app_old.py.
+        is usually < 0.1 the pot, so I have corrected this in app.py.
 
         But I should be calling a bet even if SPR's were higher, because I would in real play.
 

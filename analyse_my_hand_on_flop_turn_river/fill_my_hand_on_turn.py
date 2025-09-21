@@ -638,142 +638,33 @@ class FillMyHandOnTurn:
         if self.did_board_pair_on_turn2:
             paired_num_turn2 = [num for num in self.turn2_nums if self.turn2_nums.count(num)>=2]
             if any(num in self.turn1_nums for num in paired_num_turn2):
-                board_paired_turn1_card_on_turn2 = True
+                board_paired_turn2_card_on_turn1 = True
 
         return board_paired_turn1_card_on_turn2, board_paired_turn2_card_on_turn1
 
     def two_card_straight_flush_combis_on_turn_generator(self):
-        """
-        Returns all two card combis that make a straight flush on turn.
-        Two big things to consider:
-        1)
-        Exactly the same as on the flop, but one tiny consideration is to look
-        at the 4th card on the turn and see if it coincides with any of the straight flush cards.
-        e.g. if looking at first three turn cards, and straight flush combi is [[8, 'S'], [7, 'S']],
-             but [7, 'S'] is the turn card, then need to do [[8, 'S'], [6, 'S']].
-        The fact that everythign is sorted should help big time; lets us consider first 3 cards then second 3 cards.
-
-        2)
-        One thing I didn't consider with comparing first to third and second to fourth is that other combis can exist,
-        especially if the board is paired.
-        Better approach is to gather all the nums with the same suit (this guarantees no pairs),
-        then check those 3 cards at a time.
-
-        Start with a count of suits, if any suit count >= 3, then look at its nums.
-        n.b. THERE CAN ONLY BE ONE OF SUCH SUIT! - IF THERE IS ONE.
-        """
-        suit_counter_turn1 = Counter(self.turn1_suit)  # Counter({'C': 2, 'S': 1, 'H': 1})
-        suit_counter_turn2 = Counter(self.turn2_suit)
-        flush_suit_turn1 = None
-        flush_suit_turn2 = None
-
-        for suit in suit_counter_turn1:
-            if suit_counter_turn1[suit] >= 3:
-                flush_suit_turn1 = suit
-        for suit in suit_counter_turn2:
-            if suit_counter_turn2[suit] >= 3:
-                flush_suit_turn2 = suit
+        def find_two_missing_straight_flush(nums, suit):
+            combis = []
+            nums_set = set(nums)
+            for start in range(14, 4, -1):
+                straight = set(range(start, start - 5, -1))
+                missing = straight - nums_set
+                if len(missing) == 2 and len(straight & nums_set) == 3:
+                    missing_nums = sorted(missing, reverse=True)
+                    combis.append([[missing_nums[0], suit], [missing_nums[1], suit]])
+            return combis
 
         two_card_straight_flush_combis_on_turn = []
 
-        if self.did_flush_completed_on_turn1:
-            if self.turn1_nums:
-                for i in range(3):  # consider first to third cards on turn then second to fourth card
-                    # No need to consider paired cards, because turn1_nums and turn2_nums consist of card of the same suit only
-                    if i == 0:
-                        highest_turn_num = self.turn1_nums[0]
-                        lowest_turn_num = self.turn1_nums[2]
-                        # check all suits are the same for the three card combi about to be considered
-                        if not all(suit==self.turn1_suit[0] for suit in self.turn1_suit[:3]):
-                            continue
-                    elif i == 1 and len(self.turn1_nums) == 4:
-                        highest_turn_num = self.turn1_nums[1]
-                        lowest_turn_num = self.turn1_nums[3]
-                        if not all(suit==self.turn1_suit[1] for suit in self.turn1_suit[1:4]):
-                            continue
-                    else:
-                        break
+        for suit in set(self.turn1_suit):
+            nums = [num for num, s in zip(self.turn1_nums, self.turn1_suit) if s == suit]
+            if len(nums) >= 2:
+                two_card_straight_flush_combis_on_turn += find_two_missing_straight_flush(nums, suit)
 
-                    # Check for straight flush combis
-                    if highest_turn_num - lowest_turn_num > 4:
-                        # no straight flush, cards are too far apart
-                        pass
-                    else:
-                        # one gapper 9 7 6
-                        if highest_turn_num - lowest_turn_num == 3:
-                            gap_card = None
-                            for gap in range(lowest_turn_num, highest_turn_num + 1):
-                                if gap not in self.turn1_nums:
-                                    gap_card = gap
-                                    break
-                            # 10, 8
-                            two_card_straight_flush_combis_on_turn.append([[highest_turn_num + 1, flush_suit_turn1], [gap_card, flush_suit_turn1]])
-                            # 8 5
-                            two_card_straight_flush_combis_on_turn.append([[gap_card, flush_suit_turn1], [lowest_turn_num - 1, flush_suit_turn1]])
-
-                        # two gapper 9 6 5
-                        if highest_turn_num - lowest_turn_num == 4:
-                            two_straight_num_card = []  # 7 8
-                            for gap in range(lowest_turn_num, highest_turn_num):
-                                if gap not in self.turn1_nums:
-                                    two_straight_num_card.append(gap)
-                            two_straight_num_card = two_straight_num_card
-                            two_card_straight_flush_combis_on_turn.append([[two_straight_num_card[1], flush_suit_turn1], [two_straight_num_card[0], flush_suit_turn1]])
-
-                        # no gapper 9 8 7
-                        if highest_turn_num - lowest_turn_num == 2:
-                            two_card_straight_flush_combis_on_turn.append([[highest_turn_num+2, flush_suit_turn1], [highest_turn_num+1, flush_suit_turn1]])
-                            two_card_straight_flush_combis_on_turn.append([[highest_turn_num+1, flush_suit_turn1], [lowest_turn_num-1, flush_suit_turn1]])
-                            two_card_straight_flush_combis_on_turn.append([[lowest_turn_num-1, flush_suit_turn1], [lowest_turn_num-2, flush_suit_turn1]])
-
-        if self.did_flush_completed_on_turn2:
-            if self.turn2_nums:
-                for i in range(3):  # consider first to third cards on turn then second to fourth card
-                    if i == 0:
-                        highest_turn_num = self.turn2_nums[0]
-                        lowest_turn_num = self.turn2_nums[2]
-                        # check all suits are the same for the three card combi about to be considered
-                        if not all(suit == self.turn2_nums[0] for suit in self.turn2_nums[:3]):
-                            continue
-                    elif i == 1 and len(self.turn2_nums) == 4:
-                        highest_turn_num = self.turn2_nums[1]
-                        lowest_turn_num = self.turn2_nums[3]
-                        if not all(suit == self.turn2_nums[1] for suit in self.turn2_nums[1:4]):
-                            continue
-                    else:
-                        break
-
-                    # Check for straight flush combis
-                    if highest_turn_num - lowest_turn_num > 4:
-                        # no straight flush, cards are too far apart
-                        pass
-                    else:
-                        # one gapper 9 7 6
-                        if highest_turn_num - lowest_turn_num == 3:
-                            gap_card = None
-                            for gap in range(lowest_turn_num, highest_turn_num + 1):
-                                if gap not in self.turn1_nums:
-                                    gap_card = gap
-                                    break
-                            # 10, 8
-                            two_card_straight_flush_combis_on_turn.append([[highest_turn_num + 1, flush_suit_turn2], [gap_card, flush_suit_turn2]])
-                            # 8 5
-                            two_card_straight_flush_combis_on_turn.append([[gap_card, flush_suit_turn2], [lowest_turn_num - 1, flush_suit_turn2]])
-
-                        # two gapper 9 6 5
-                        if highest_turn_num - lowest_turn_num == 4:
-                            two_straight_num_card = []  # 7 8
-                            for gap in range(lowest_turn_num, highest_turn_num):
-                                if gap not in self.turn1_nums:
-                                    two_straight_num_card.append(gap)
-                            two_straight_num_card = two_straight_num_card
-                            two_card_straight_flush_combis_on_turn.append([[two_straight_num_card[1], flush_suit_turn2], [two_straight_num_card[0], flush_suit_turn2]])
-
-                        # no gapper 9 8 7
-                        if highest_turn_num - lowest_turn_num == 2:
-                            two_card_straight_flush_combis_on_turn.append([[highest_turn_num+2, flush_suit_turn2], [highest_turn_num+1, flush_suit_turn2]])
-                            two_card_straight_flush_combis_on_turn.append([[highest_turn_num+1, flush_suit_turn2], [lowest_turn_num-1, flush_suit_turn2]])
-                            two_card_straight_flush_combis_on_turn.append([[lowest_turn_num-1, flush_suit_turn2], [lowest_turn_num-2, flush_suit_turn2]])
+        for suit in set(self.turn2_suit):
+            nums = [num for num, s in zip(self.turn2_nums, self.turn2_suit) if s == suit]
+            if len(nums) >= 2:
+                two_card_straight_flush_combis_on_turn += find_two_missing_straight_flush(nums, suit)
 
         return two_card_straight_flush_combis_on_turn
 

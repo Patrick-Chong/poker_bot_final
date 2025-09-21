@@ -1,13 +1,26 @@
 import pytest, unittest, mock
 from mock import patch
+
 from app_old import (are_check_raise_conditions_met, go_to_the_right_street,
                      fill_my_hand_rating_on_flop_turn_river, run_new_hand, analyse_current_street,
                      calculate_no_players_to_act, am_i_in_position_to_bettor_calculator, my_SPR_calculator,
                      check_real_bet, run_this_on_the_flop_app_dot_py, validate_stack_trackers)
 
+from app_new import (are_check_raise_conditions_met, go_to_the_right_street,
+                     fill_my_hand_rating_on_flop_turn_river, run_new_hand, analyse_current_street,
+                     calculate_no_players_to_act, am_i_in_position_to_bettor_calculator, my_SPR_calculator,
+                     check_real_bet, run_this_on_the_flop_app_dot_py, validate_stack_trackers)
+
+
 ############################### (R)!!!!!!!!!!!
 """
+<<<<<<< HEAD
 Note when running unit test on app_old.py you need to comment out the while loop at 
+||||||| e8ffbae
+Note when running unit test on app.py you need to comment out the while loop at 
+=======
+Note when running unit test on app_new.py you need to comment out the while loop at 
+>>>>>>> 263bd42b1f11efc33f0a503ac82d15ac77356462
 the bottom of the page of it will free, because it's a "while True" statement. 
 """
 ###############################

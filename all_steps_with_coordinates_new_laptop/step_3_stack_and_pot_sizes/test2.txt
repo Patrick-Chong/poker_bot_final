@@ -80,3 +80,9 @@
 2025-07-26,15:25:19, current_stack of non-folded player in pos 2 is: 100.67
 2025-07-26,15:25:19, current_stack of non-folded player in pos 3 is: 78.40
 2025-07-26,15:25:19, current_stack of non-folded player in pos 4 is: 17
+2025-09-18,20:11:01, total_pot_size looks like 12.0
+2025-09-18,20:11:34, total_pot_size looks like 36.0
+2025-09-19,10:54:54, total_pot_size looks like 98.15
+2025-09-19,10:55:37, stacks from MY TURN TO ACT looks like:
+['39.40', '21.73', '| |', '126.06', '76.31', '']
+2025-09-19,10:55:37, total_pot_size looks like 2.4

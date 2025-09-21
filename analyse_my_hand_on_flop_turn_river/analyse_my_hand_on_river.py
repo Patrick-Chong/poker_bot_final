@@ -647,6 +647,10 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
             highest_spr_of_bettors_and_callers = max(
                 SPR_of_table_not_including_me.get(opp) for opp in pos_of_bettors_and_callers if opp!=my_position)
 
+        # non-shared nuts on one river
+        if hand_ratings_river1_summary.get('non_shared_nuts') or hand_ratings_river2_summary.get('non_shared_nuts'):
+            return 'BET', True
+
         # V IMP - general exploit;
         # TODO: I added heads up later - I think this is right, but consider
         # If straight is made on turn or nut house on turn and someone bets and I am IP to them.
@@ -658,6 +662,14 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     if no_players_in_pot == 2:
                         if not guy_to_right_bet_size:
                             return 'BET', False
+
+        # new_bot_run9_1_scenario3 I have nut straight on turn and it was checked full-ring.
+        # I still have nut straight on river, regardless of other board I should call a bet, and fold to any raise
+        if extra_information.get('checked_on_turn'):
+            if (AMHOT.turned_nut_straight_turn1 and AMHOR.did_i_river_straight_on_river1=='nut_straight') or \
+                (AMHOT.turned_nut_straight_turn2 and AMHOR.did_i_river_straight_on_river2=='nut_straight'):
+                if guy_to_right_bet_size and not has_it_been_three_bet:
+                    return 'CALL', False
 
         # TODO: to add bot_run41_scenario1 straight completed on turn, board paired on river and I hit some house
 
@@ -677,10 +689,6 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                                             extra_information, has_it_been_three_bet, no_players_to_act_ahead_of_me,
                                             higest_SPR_of_other_players_in_pot, my_SPR_before_any_betting,
                                             no_players_in_pot)
-
-        # non-shared nuts on one river
-        if hand_ratings_river1_summary.get('non_shared_nuts') or hand_ratings_river2_summary.get('non_shared_nuts'):
-            return 'BET', True
 
         # shared nuts on one board and SPR <= 1 on river
         if hand_ratings_river1_summary.get('shared_nuts') or hand_ratings_river2_summary.get('shared_nuts'):

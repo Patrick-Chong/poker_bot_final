@@ -338,6 +338,21 @@ class AnalyseFlopDecision:
                 if my_SPR_before_any_betting >= 4 and lowest_spr_of_bettors_and_callers >= 4:
                     return 'CALL', False
 
+        # new_bot_run9_1_scenario2 trips 4 overcards, and other board one-toned straight, and I have two pair with top pair above 10
+        # full-ring checked to me; I should BET for sure
+        # Call a bet if I am IP to bettor or raise if I am OOP to bettor
+        if (AMHOF.flopped_trips_tcp_four_more_overcards_flop1 and AMHOF.flopped_two_pair_with_top_pair_flop2 and AMHOF.flop2_nums[0] >= 10 and AMHOF.flop2_one_toned) or \
+                (AMHOF.flopped_trips_tcp_four_more_overcards_flop2 and AMHOF.flopped_two_pair_with_top_pair_flop1 and AMHOF.flop1_nums[0] >= 10 and AMHOF.flop1_one_toned):
+            if not guy_to_right_bet_size:
+                return 'BET', False
+            else:
+                if am_i_in_position_to_bettor:
+                    return 'CALL', False
+                else:
+                    if not has_it_been_three_bet:
+                        # I don't mind a call if it's been 3-bet, I am not folding too much equity I believe
+                        return 'BET', False
+
         # dr17_scenario3 identical to the above, but on non-paired flop I have inside straight draw and two
         # backdoor flush draws; OR code out
         if (AMHOF.flopped_trips_tcp_four_more_overcards_flop1 and AMHOF.flopped_two_backdoor_flush_draws_flop2 and AMHOF.flopped_inside_straight_draw_on_flop2 and AMHOF.is_flop2_rainbow) or \
@@ -739,6 +754,15 @@ class AnalyseFlopDecision:
                 if no_players_in_pot == 2 and no_players_to_act_ahead_of_me == 0:
                     if not guy_to_right_bet_size:
                         return 'BET', False
+
+        # new_bot_run9_2_scenario2 second nut flush last to act full-ring.
+        # other flop is paired (tcp) but I have nothing.
+        # Checked to me -> BET and fold to any raise
+        if (AMHOF.flopped_second_nut_flush_flop1 and AMHOF.is_board_paired_on_flop2) or \
+            (AMHOF.flopped_second_nut_flush_flop2 and AMHOF.is_board_paired_on_flop1):
+            if no_players_to_act_ahead_of_me == 0:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
 
         # Check/Folding
         if guy_to_right_bet_size:
@@ -2530,6 +2554,16 @@ class AnalyseFlopDecision:
             if no_players_in_pot <= 3 and no_players_to_act_ahead_of_me <= 1:
                 if not guy_to_right_bet_size:
                     return 'BET', False
+
+        # new_bot_run9_2_scenario1
+        # nut flush draw one flop one-toned flush, other flop I have second nut flush draw with inside straight draw
+        if (AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flop1_one_toned and AMHOF.flop1_nums[0] in self.num_list and
+            AMHOF.flopped_second_nut_flush_draw_flop2 and (AMHOF.flopped_inside_straight_draw_on_flop2 or AMHOF.flopped_any_straight_or_wrap_draw_flop2)) or \
+              (AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.flop2_one_toned and AMHOF.flop2_nums[0] in self.num_list and
+                AMHOF.flopped_second_nut_flush_draw_flop1 and (AMHOF.flopped_inside_straight_draw_on_flop1 or AMHOF.flopped_any_straight_or_wrap_draw_flop1)):
+                 if my_SPR_before_any_betting <= 6 or highest_SPR_of_other_players_in_pot <= 6:
+                     if not guy_to_right_bet_size:
+                         return 'BET', False
 
         # check folding, hand not strong enough
         if not guy_to_right_bet_size:

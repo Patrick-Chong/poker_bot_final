@@ -96,7 +96,13 @@ class TestScenarios(TestFlopScenarios):
         """
         Another flow issues - biggest_bet was detected as 23.3, it's because first time stacks was like 23.3,
         and by the time it is mu turn stack, stack is 0.
+<<<<<<< HEAD
         But in app_old.py I calculate biggest_bet by filtering out players who have folded.
+||||||| e8ffbae
+        But in app.py I calculate biggest_bet by filtering out players who have folded.
+=======
+        But in app_new.py I calculate biggest_bet by filtering out players who have folded.
+>>>>>>> 263bd42b1f11efc33f0a503ac82d15ac77356462
 
         So how/why??
 

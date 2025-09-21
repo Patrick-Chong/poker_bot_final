@@ -36,7 +36,13 @@ class TestScenarios(TestTurnScenarios):
         It is because pot_size was being misdetected and it is wayyyy bigger than total_pot_incl_bet.
         And so guy_to_right_bet_size is set to 0, since it uses pot_size to calculate if
         a real bet has been made.
+<<<<<<< HEAD
         But I've added something now in app_old.py if pot_size < total_pot_incl_bet -> set guy_to_right_bet_size=pot_size
+||||||| e8ffbae
+        But I've added something now in app.py if pot_size < total_pot_incl_bet -> set guy_to_right_bet_size=pot_size
+=======
+        But I've added something now in app_new.py if pot_size < total_pot_incl_bet -> set guy_to_right_bet_size=pot_size
+>>>>>>> 263bd42b1f11efc33f0a503ac82d15ac77356462
 
         Hold on, no the above isn't the issue, because guy_to_right_bet_size=pot_size is detected!.
 
@@ -45,7 +51,13 @@ class TestScenarios(TestTurnScenarios):
         I'm not sure if my code change was in effect when this bot_run was run, but I think so....
 
         ADDING:
+<<<<<<< HEAD
         - in app_old.py i've added that if pot_size > big_blind * 100 * 6, then ALERT say something and fold.
+||||||| e8ffbae
+        - in app.py i've added that if pot_size > big_blind * 100 * 6, then ALERT say something and fold.
+=======
+        - in app_new.py i've added that if pot_size > big_blind * 100 * 6, then ALERT say something and fold.
+>>>>>>> 263bd42b1f11efc33f0a503ac82d15ac77356462
         # cases with something weak.
         """
         my_position = 4

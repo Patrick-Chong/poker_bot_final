@@ -290,8 +290,8 @@ def check_real_bet(biggest_bet, pot_size, stack_tracker_start_of_street,
     # If anyone BET, check if it is 'real'
     if biggest_bet:
         if biggest_bet > 0.3 * pot_size:
-            print('# Real bet detected')
-            logger.info('# Real bet detected')
+            print(f'Real bet detected on {street_we_are_on}')
+            logger.info(f'Real bet detected on {street_we_are_on}')
             return True
         else:
             # Bet is less than 30% of the pot, so check if I have anything rated to continue
@@ -333,7 +333,13 @@ def go_to_the_right_street(my_position, num_list, suit_list, action, street_we_a
     elif street_we_are_on == 'on_turn':
         print('Running analysis on_turn to see what action to take')
         if not AMHOT:
+<<<<<<<< HEAD:app_old.py
             print('broke in app_old.py like 100 running turn analysis without filling in my turn hand ratings??? ')
+|||||||| e8ffbae:app.py
+            print('broke in app.py like 100 running turn analysis without filling in my turn hand ratings??? ')
+========
+            print('broke in app_new.py like 100 running turn analysis without filling in my turn hand ratings??? ')
+>>>>>>>> 263bd42b1f11efc33f0a503ac82d15ac77356462:app_new.py
         action, extra_information, stack_tracker_my_turn = run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list,
                                                                             extra_information, AMHOF, AMHOT,
                                                                             hand_ratings_board1_summary, hand_ratings_board2_summary,
@@ -537,7 +543,7 @@ def biggest_bet_calculation(total_pot_incl_bets, pot_size, chips_detection):
     each_plyr_potential_bet = total_bet / no_players_who_bet_or_call
 
     if each_plyr_potential_bet <= pot_size:
-        return pot_size, False
+        return each_plyr_potential_bet, False
     else:
         total_bet_if_everyone_pot_bets = pot_size * no_players_who_bet_or_call
         excess_bet_over_pot_size_bet = total_pot_incl_bets - total_bet_if_everyone_pot_bets
@@ -1020,12 +1026,13 @@ def get_stack_tracker_first_time_on_street(second_attempt=False):
 
     big_ss = 'big_ss' if not second_attempt else 'big_ss_back_up'
 
-    stack_segments = [(278, 934, 362, 965),
-                      (0, 644, 78, 670),
-                      (47, 248, 118, 273),
-                      (286, 14, 358, 39),
-                      (526, 248, 598, 273),
-                      (572, 643, 647, 672),
+    # (LEFT, UPPER, RIGHT, LOWER).
+    stack_segments = [(299, 993, 394, 1026),
+                      (10, 690, 94, 721),
+                      (59, 283, 144, 308),
+                      (309, 40, 392, 69),
+                      (563, 283, 640, 309),
+                      (598, 690, 693, 721),
                       ]
     image_all_stacks = Image.open(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/{big_ss}.png")
     for pos, stack_position in enumerate(stack_segments, 1):
@@ -1083,8 +1090,16 @@ def get_stack_tracker_first_time_on_street(second_attempt=False):
                 raise Exception(f'tried to detect first_street_stacks twice but could not, looks '
                                 f'like this the second time: {first_street_stacks}, raising exception')
     if len(first_street_stacks) != 6:
+<<<<<<<< HEAD:app_old.py
         print(f'first_street_stacks in app_old.py does not have 6 items, looks like {first_street_stacks}')
         logger.info(f'first_street_stacks in app_old.py does not have 6 items, looks like {first_street_stacks}')
+|||||||| e8ffbae:app.py
+        print(f'first_street_stacks in app.py does not have 6 items, looks like {first_street_stacks}')
+        logger.info(f'first_street_stacks in app.py does not have 6 items, looks like {first_street_stacks}')
+========
+        print(f'first_street_stacks in app_new.py does not have 6 items, looks like {first_street_stacks}')
+        logger.info(f'first_street_stacks in app_new.py does not have 6 items, looks like {first_street_stacks}')
+>>>>>>>> 263bd42b1f11efc33f0a503ac82d15ac77356462:app_new.py
         breakpoint()
     print(f'first_street_stacks looks like: {first_street_stacks}')
     logger.info(f'first_street_stacks looks like: {first_street_stacks}')
@@ -1151,6 +1166,7 @@ def run_new_hand(extra_information={},
             # FIRST DETECTION OF STACK_TRACKER
             big_ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png",
                                           region=(588, 448, 810, 1030))
+            # big_ss.show()
             time.sleep(0.1)
             # Take a second ss in case one of stacks cannot be detected in first ss
             big_ss_back_up = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss_back_up.png",
