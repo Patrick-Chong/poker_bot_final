@@ -108,7 +108,7 @@ class TestScenarios(TestTurnScenarios):
         it is detected as 176.6.
         This is dangerous because I play very aggro getting it in if my stack is low.
 
-        I am adding the function validate_stack_trackers() to app.py for every street.
+        I am adding the function validate_stack_trackers() to app_old.py for every street.
         """
         return 'nothing to do, was stack misdetected see function notes '
 

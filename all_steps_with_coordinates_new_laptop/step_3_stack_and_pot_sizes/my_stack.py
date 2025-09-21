@@ -238,7 +238,7 @@ def back_up_stack_detection(stack_tracker, current_pos, fold_tracker, my_positio
 						logger.info(f'tried detecting stack in pos {current_pos} looks like {current_stack} twice but failed, setting it to 0')
 						raise Exception(f'tried detecting stack in position {current_pos} twice, it looks like this the second time {current_stack}')
 			else:
-				# Note that I set stacks = '' in app.py if an empty is found; i.e. empty seat for example
+				# Note that I set stacks = '' in app_old.py if an empty is found; i.e. empty seat for example
 				# So set the stack to 0 here
 				stack_tracker[current_pos] = 0
 		current_pos += 1  # moving current_pos clockwise starting from my position (as this is how the screenshot collects stacks!)

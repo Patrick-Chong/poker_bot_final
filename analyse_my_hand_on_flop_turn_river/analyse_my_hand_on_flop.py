@@ -552,6 +552,15 @@ class AnalyseFlopDecision:
                     if not guy_to_right_bet_size:
                         return 'BET', False
 
+        # SEMI-BLUFF (heads up)
+        # new_bot_run5_scenario3 same as the above basically but top card paired instead of bottom card paired
+        # And we are heads up checked to me; I have monster draw on the other flop, but nothing on the paired.
+        if ((hand_ratings_flop1_summary.get('monster_draw') or hand_ratings_flop1_summary.get('made_nuts_but_likely_to_change')) and AMHOF.is_board_paired_on_flop2) or \
+                ((hand_ratings_flop2_summary.get('monster_draw') or hand_ratings_flop2_summary.get('made_nuts_but_likely_to_change')) and AMHOF.is_board_paired_on_flop1):
+            if no_players_in_pot == 2 and no_players_to_act_ahead_of_me == 0:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+
         # SEMI-BLUFF
         # bot_run12 - scenario4_trips_under_card_paired_with_three_or_more_over-cards_nothing_complete_ob
         # bot_run28_scenario5 trips with 3 over-cards and nothing much on ob
@@ -1712,6 +1721,16 @@ class AnalyseFlopDecision:
                 if am_i_in_position_to_bettor:
                     return 'CALL', False
 
+        # new_bot_run5_scenario5; short handed I am last to act
+        # One flop is dry with ace (I don't have anything on that flop)
+        # Other flop is rainbow, and I have second nut straight
+        # Checked to me -> BET
+        if no_players_in_pot <= 3 and no_players_to_act_ahead_of_me == 0:
+            if (AMHOF.is_flop1_rainbow and AMHOF.flopped_second_nut_straight_flop1 and AMHOF.flop2_nums[0] == 14 and AMHOF.dry_flop2) or \
+                (AMHOF.is_flop2_rainbow and AMHOF.flopped_second_nut_straight_flop2 and AMHOF.flop1_nums[0] == 14 and AMHOF.dry_flop1):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+
         if guy_to_right_bet_size:
             return 'FOLD', False
         else:
@@ -1740,6 +1759,8 @@ class AnalyseFlopDecision:
                     # get it in since I am OOP?
                     logger.info(f'betting from inside function something_made_with_weaker_draw_ob_play')
                     return 'BET', False
+
+
         if not guy_to_right_bet_size:
             return 'CALL', False
         else:
@@ -2076,6 +2097,19 @@ class AnalyseFlopDecision:
                 # Equity wise it is not super super good, depending on what the other board rating is
                 if guy_to_right_bet_size and not has_it_been_three_bet:
                     if my_SPR_before_any_betting >= 10 and highest_SPR_of_other_players_in_pot >= 10:
+                        return 'CALL', False
+
+        # new_bot_run5_scenario4 similar to above
+        # We are 3-ways (short-handed), I have AKQJ10 wrap with Q high (above 10) flush draw
+        # Other flop is one-toned flush draw and I have top pair above 10
+        # Checked to me and I am last to act -> BET
+        if (AMHOF.AKQJ10_wrap_flop1 and AMHOF.flopped_flush_draw_above_ten_flop1 and AMHOF.flop2_one_toned and AMHOF.is_flush_draw_on_flop2 and AMHOF.flop2_nums[0] in self.num_list) or \
+                (AMHOF.AKQJ10_wrap_flop2 and AMHOF.flopped_flush_draw_above_ten_flop2 and AMHOF.flop1_one_toned and AMHOF.is_flush_draw_on_flop1 and AMHOF.flop1_nums[0] in self.num_list):
+            if no_players_in_pot <= 3 and no_players_to_act_ahead_of_me == 0:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    if not has_it_been_three_bet:
                         return 'CALL', False
 
         # monster_draw + low_SPR
@@ -2488,6 +2522,14 @@ class AnalyseFlopDecision:
                     if no_players_to_act_ahead_of_me ==0:
                         if not guy_to_right_bet_size and my_SPR_before_any_betting >= 7:
                             return 'BET', False
+
+        # new_bot_run5_scenario6 second nut wrap, but it makes the nut wrap with lowest card on rainbow flop
+        # Other flop one toned-flush draw, I have top two pair and the top pair is K
+        if (AMHOF.flopped_second_nut_wrap_making_nut_wrap_with_lowest_flop1 and AMHOF.is_flop1_rainbow and AMHOF.top_two_pair_with_ace_or_king_flop2 or \
+                (AMHOF.flopped_second_nut_wrap_making_nut_wrap_with_lowest_flop2 and AMHOF.is_flop2_rainbow and AMHOF.top_two_pair_with_ace_or_king_flop1)):
+            if no_players_in_pot <= 3 and no_players_to_act_ahead_of_me <= 1:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
 
         # check folding, hand not strong enough
         if not guy_to_right_bet_size:

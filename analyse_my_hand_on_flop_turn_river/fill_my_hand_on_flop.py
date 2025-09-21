@@ -843,6 +843,12 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_second_nut_wrap_flop1 = self.flopped_second_nut_wrap_on_any_flop_generator[0]
         self.flopped_second_nut_wrap_flop2 = self.flopped_second_nut_wrap_on_any_flop_generator[1]
 
+        # Flopped second nut wrap that makes nut wrap with third flop num
+        # Inspired by new_bot_run5_scenario6
+        self.flopped_second_nut_wrap_making_nut_wrap_with_lowest_flop_num_gen = self.flopped_second_nut_wrap_making_nut_wrap_with_lowest_flop_num()
+        self.flopped_second_nut_wrap_making_nut_wrap_with_lowest_flop1 = self.flopped_second_nut_wrap_making_nut_wrap_with_lowest_flop_num_gen[0]
+        self.flopped_second_nut_wrap_making_nut_wrap_with_lowest_flop2 = self.flopped_second_nut_wrap_making_nut_wrap_with_lowest_flop_num_gen[1]
+
         # Two pair helper
         self.flopped_any_two_pair_generator = self.flopped_any_two_pair()
         self.flopped_any_two_pair_flop1 = self.flopped_any_two_pair_generator[0]
@@ -1974,6 +1980,18 @@ class FillHandOnFlop(FlopHelper):
             if all(card in self.num_list for card in self.three_card_wrap_combis_on_flop2[1]):
                 flopped_second_nut_wrap_on_any_flop2 = True
         return flopped_second_nut_wrap_on_any_flop1, flopped_second_nut_wrap_on_any_flop2
+
+    def flopped_second_nut_wrap_making_nut_wrap_with_lowest_flop_num(self):
+        """
+        e.g. J 8 6 and I have 10 9 8 7
+        """
+        flopped_second_nut_wrap_making_nut_wrap_with_lowest_flop1 = False
+        flopped_second_nut_wrap_making_nut_wrap_with_lowest_flop2 = False
+        if self.flopped_second_nut_wrap_flop1 and self.flop1_nums[0] - self.flop1_nums[1] == 3 and self.flop1_nums[1] - self.flop1_nums[2] == 2:
+            flopped_second_nut_wrap_making_nut_wrap_with_lowest_flop1 = True
+        if self.flopped_second_nut_wrap_flop2 and self.flop2_nums[0] - self.flop2_nums[1] == 3 and self.flop2_nums[1] - self.flop2_nums[2] == 2:
+            flopped_second_nut_wrap_making_nut_wrap_with_lowest_flop2 = True
+        return flopped_second_nut_wrap_making_nut_wrap_with_lowest_flop1, flopped_second_nut_wrap_making_nut_wrap_with_lowest_flop2
 
     def quads_checker(self):
         flopped_quads_flop1 = False
