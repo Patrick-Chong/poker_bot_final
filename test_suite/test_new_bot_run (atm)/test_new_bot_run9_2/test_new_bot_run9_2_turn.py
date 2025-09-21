@@ -200,7 +200,12 @@ class TestScenarios(TestTurnScenarios):
         - other board paired on turn wasn't paired on flop; let's say non-tcp.
         - Checked to me on flop and turn and no one bet -> BET.
 
-        TODO: Next one after adding this is flop 54:08
+        - The important thing is that nothing changed on the board that was paired on flop
+        where I have 4 or more overs.
+        Because if a higher non-paired card hit, someone may have a house!
+        So check that it is lower or the same as the non-paired card on flop.
+
+        This play is more towards semi-bluffing
         """
         my_position = 3
         num_list = [14, 12, 12, 10, 7, 5]
@@ -228,6 +233,63 @@ class TestScenarios(TestTurnScenarios):
                              'my_on_river_action': 'CALL'}
 
         AMHOF = FillHandOnFlop(num_list, suit_list, [[12, 'D'], [8, 'H'], [3, 'S']], [[10, 'H'], [6, 'C'], [5, 'D']], my_position, extra_information)
+
+
+        hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
+
+        action_on_turn, check_raise_hand_condition = self.analyse_turn(
+            guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+             hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT,
+             extra_information, no_players_to_act_ahead_of_me,
+             my_SPR_before_any_betting, has_it_been_three_bet,
+             no_players_in_pot, am_i_in_position_to_bettor, AMHOF, SPR_of_table_not_including_me,
+             extra_information.get('pos_of_bettor_on_flop'), chips_detection)
+        breakpoint()
+        assert action_on_turn == 'BET'
+        assert not check_raise_hand_condition
+
+# scenario4 59:56
+    def test_new_bot_run_scenario5(self):
+        """
+        I am not in pot, but it is heads up from flop to turn, and very instructive.
+        Play and SPR wise, I want to make sure this is covered.
+
+        You are playing as though you are n3nrkru
+
+        IT IS HEADS UP and you are in position, someone OOP to you BET on the flop and you called.
+
+        On the flop two closed straights completed, one with flush draw.
+        The flush draw completed on the turn, and the aggressor on the flop checked.
+
+        SPR is 2 for both players, thereabouts; checked to you, you should 100% BET.
+
+        I don't know either of their hands, but you can make it up; say you has straight on
+        the board where flush completed; it doesn't really matter, you will bet regardless of
+        your hand! - this is purely based on how OPP played.
+
+        N.B. It is important that straight is still complete on other turn, because it makes
+        things more definite. e.g. if it paired and opp has trips, he may continue.
+        My AIM of betting here is to get him to fold.
+        """
+        my_position = 3
+        num_list = [14, 6, 6, 5, 5, 2]
+        suit_list = ['C', 'C', 'C', 'C', 'C', 'C']
+        big_blind = 0.2
+
+        turn1, turn2 = [[8, 'S'], [4, 'H'], [3, 'S'], [2, 'S']], [[9, 'C'], [7, 'S'], [6, 'H'], [4, 'C']]
+        pot_size = 15.6
+        chips_detection = {3: False, 4: False, 5: False, 6: False, 1: False, 2: False}
+        guy_to_right_bet_size = False
+        has_it_been_three_bet = False
+        no_players_to_act_ahead_of_me = 0
+        no_players_in_pot = 2
+        my_SPR_before_any_betting = 2
+        SPR_of_table_not_including_me = {4: 0.0, 5: 0.0, 6: 4.65, 1: 0.0, 2: 0.0}
+        am_i_in_position_to_bettor = False
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': True,
+                             'checked_on_flop': False, 'pos_of_bettor_on_flop': None}
+
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[4, 'H'], [3, 'S'], [2, 'S']], [[9, 'C'], [7, 'S'], [6, 'H']], my_position, extra_information)
 
 
         hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2, extra_information, AMHOF)

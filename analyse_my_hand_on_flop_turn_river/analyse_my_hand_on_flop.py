@@ -764,6 +764,21 @@ class AnalyseFlopDecision:
                 if not guy_to_right_bet_size:
                     return 'BET', False
 
+        # new_bot_run9_2_scenario3
+        # full-ring I am last to act (or importantly in position to bettor)
+        # I have trips tcp with 4 or more overs on one flop
+        # other flop paired bcp and non-paired card is low (below 7)
+        # SPR between me and bettor is >= 6
+        # CALL the bet.
+        if (AMHOF.flopped_trips_tcp_four_more_overcards_flop1 and AMHOF.high_or_low_paired_board_flop2=='low' and AMHOF.flop2_nums[2] <= 7) or \
+            (AMHOF.flopped_trips_tcp_four_more_overcards_flop2 and AMHOF.high_or_low_paired_board_flop1=='low' and AMHOF.flop1_nums[2] <= 7):
+            if guy_to_right_bet_size:
+                if am_i_in_position_to_bettor and not has_it_been_three_bet:
+                    return 'CALL', False
+            else:
+                if no_players_to_act_ahead_of_me == 0:
+                    return 'BET', False
+
         # Check/Folding
         if guy_to_right_bet_size:
             return 'FOLD', False
@@ -919,27 +934,6 @@ class AnalyseFlopDecision:
             # I have nut nut basically so get as much money in as possible
             return 'BET', True
 
-        # Continuation from above; it used to be part of above which is okay, but I like playing more streets rather than getting it in
-        # bot_run20_scenario1 top set no made flush or straight, other flop I have nut flush draw and inside straight draw (but straight completed)
-        if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and hand_ratings_flop2_summary.get('strong_draw')):
-            # Initially I was splittnig it up according to if set flop was draw heavy, but I prefer if I am IP to bettor
-            if guy_to_right_bet_size:
-                if am_i_in_position_to_bettor:
-                    return 'CALL', False
-                else:
-                    return 'BET', False
-            else:
-                return 'BET', True
-        if (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and hand_ratings_flop1_summary.get('strong_draw')):
-            if guy_to_right_bet_size:
-                if am_i_in_position_to_bettor:
-                    return 'CALL', False
-                else:
-                    return 'BET', False
-            else:
-                return 'BET', True
-
-
         # dr3_scenario1 'top' set noth completed one flop, and either rainbow flop or (any flush draw or straight draw)
         # other flop nut flush draw and backdoor flush draw of other suit or backdoor wrap.
         # GET IT IN, enough equity for sure
@@ -1091,7 +1085,12 @@ class AnalyseFlopDecision:
                     return 'BET', False
                 else:
                     return 'CALL', False
-        
+
+
+        # top set (dry board top set kings) + strong draw (second nut flush draw with open ended straight draw);
+        # also flowing through directly below this
+        # new_bot_run9_2_scenario4
+
         # top set + weak_draw
         # bot_run13_scenario5 - top_set_noth_complete_and_weaker_draw_ob_both_flops_one_toned
         # dr17_scenario2 top set nothing compl, both flops rainbow, other flop straight completed but I have higher straight draw.
@@ -1246,6 +1245,27 @@ class AnalyseFlopDecision:
         if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.is_flop1_rainbow and AMHOF.flopped_what_set_flop2=='middle' and AMHOF.is_flop2_rainbow) or \
             (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.is_flop2_rainbow and AMHOF.flopped_what_set_flop1=='middle' and AMHOF.is_flop1_rainbow):
             return 'BET', False
+
+        # This was higher up, but getting in the way of some plays where I'd get it in, so moving this down
+        # Continuation from above; it used to be part of above which is okay, but I like playing more streets rather than getting it in
+        # bot_run20_scenario1 top set no made flush or straight, other flop I have nut flush draw and inside straight draw (but straight completed)
+        if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and hand_ratings_flop2_summary.get('strong_draw')):
+            # Initially I was splitting it up according to if set flop was draw heavy, but I prefer if I am IP to bettor
+            if guy_to_right_bet_size:
+                if am_i_in_position_to_bettor:
+                    return 'CALL', False
+                else:
+                    return 'BET', False
+            else:
+                return 'BET', True
+        if (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and hand_ratings_flop1_summary.get('strong_draw')):
+            if guy_to_right_bet_size:
+                if am_i_in_position_to_bettor:
+                    return 'CALL', False
+                else:
+                    return 'BET', False
+            else:
+                return 'BET', True
 
         # Check/Folding
         if guy_to_right_bet_size:

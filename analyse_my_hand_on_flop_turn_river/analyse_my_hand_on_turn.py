@@ -921,8 +921,21 @@ class AnalyseTurnDecision:
             if no_players_in_pot == 2 and extra_information.get('checked_on_flop'):
                 return 'BET', False
 
-        # new_bot_run9_scenario4
-
+        # new_bot_run9_2_scenario4
+        # I have trips tcp 4 or more overs from flop and nothing changed on turn
+        # (i.e. the non-paired card on turn was smaller than or equal to flop one)
+        # other turn non-top card paired.
+        # checked on flop and checked to me on turn, any position any num. of players
+        # Betting more as a SEMI-bluff
+        if extra_information.get('checked_on_flop'):
+            if (AMHOT.turned_trips_tcp_with_four_or_more_overcards_turn1 and AMHOF.flopped_trips_tcp_three_more_overcards_flop1 and
+                ((turn_num < AMHOT.flop1_nums[2] for turn_num in AMHOT.turn1_nums if turn_num not in AMHOT.flop1_nums) or AMHOT.turn1_nums[2] == AMHOT.turn1_nums[3]) and
+                not AMHOT.board_pair_top_card_turn2) or \
+                (AMHOT.turned_trips_tcp_with_four_or_more_overcards_turn2 and AMHOF.flopped_trips_tcp_three_more_overcards_flop2 and
+                ((turn_num < AMHOT.flop2_nums[2] for turn_num in AMHOT.turn2_nums if turn_num not in AMHOT.flop2_nums) or AMHOT.turn2_nums[2] == AMHOT.turn2_nums[3]) and
+                not AMHOT.board_pair_top_card_turn1):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
 
         # new_bot_run9_1_scenario5 non-top card paired one turn and one of the cards of the paired is
         # on the other turn; i.e. so only one left out there.
@@ -1215,6 +1228,21 @@ class AnalyseTurnDecision:
                 (AMHOT.turned_nut_flush_above_ten_turn2 and AMHOT.turned_some_set_turn1 and (AMHOT.turn1_rainbow or (AMHOT.turned_some_flush_draw_on_turn1))):
                 if not guy_to_right_bet_size:
                     return 'BET', False
+
+        # new_bot_run9_2_scenario5;
+        # Both flops straight completed closed, opponent bet on turn I am in position to him,
+        # on the turn we are heads up with SPR of around 2;
+        # flush completes on turn and opponent checks; regardless of my hand I am betting.
+        # Given SPR and how it was played opponent would BET if he had nut straight on the other turn.
+        # MY HAND DOESN't MATTER IN THIS SCENARIO
+        if extra_information.get('opp_bet_on_flop') and no_players_in_pot == 2 and no_players_to_act_ahead_of_me == 0:
+            if my_SPR_before_any_betting >= 2 and higest_SPR_of_other_players_in_pot >= 2:
+                if (AMHOF.is_straight_completed_on_flop1 and AMHOF.is_straight_completed_on_flop2 and
+                        ((AMHOT.did_flush_completed_on_turn1 and AMHOT.did_straight_complete_on_turn2) or
+                         AMHOT.did_flush_completed_on_turn2 and AMHOT.did_straight_complete_on_turn1)):
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+
 
         # check/folding
         if not guy_to_right_bet_size:
