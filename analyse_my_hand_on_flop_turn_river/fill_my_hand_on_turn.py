@@ -175,6 +175,11 @@ class FillMyHandOnTurn:
         self.turned_top_two_pair_above_ten_turn1 = self.turned_top_two_pair_above_ten[0]
         self.turned_top_two_pair_above_ten_turn2 = self.turned_top_two_pair_above_ten[1]
 
+        # I.e. so not wrap draw possible with top two nums
+        self.turned_top_two_pair_first_two_nums_more_than_four_apart_gen = self.turned_top_two_pair_first_two_nums_more_than_four_apart_turn()
+        self.turned_top_two_pair_first_two_nums_more_than_four_apart_turn1 = self.turned_top_two_pair_first_two_nums_more_than_four_apart_gen[0]
+        self.turned_top_two_pair_first_two_nums_more_than_four_apart_turn2 = self.turned_top_two_pair_first_two_nums_more_than_four_apart_gen[1]
+
         self.turned_top_two_pair_with_A_or_K_as_top_pair_turn1 = True if self.turned_top_two_pair_turn1 and self.any_two_pair_with_A_K_top_pair_turn1 else False
         self.turned_top_two_pair_with_A_or_K_as_top_pair_turn2 = True if self.turned_top_two_pair_turn2 and self.any_two_pair_with_A_K_top_pair_turn2 else False
 
@@ -2026,6 +2031,11 @@ class FillMyHandOnTurn:
         turned_top_two_pair_above_ten_turn1 = True if self.turned_top_two_pair_turn1 and self.turn1_nums[0] in nums_above_ten and self.turn1_nums[1] in nums_above_ten else False
         turned_top_two_pair_above_ten_turn2 = True if self.turned_top_two_pair_turn2 and self.turn2_nums[0] in nums_above_ten and self.turn2_nums[1] in nums_above_ten else False
         return turned_top_two_pair_above_ten_turn1, turned_top_two_pair_above_ten_turn2
+
+    def turned_top_two_pair_first_two_nums_more_than_four_apart_turn(self):
+        turned_top_two_pair_first_two_nums_more_than_four_apart_turn1 = True if self.turned_top_two_pair_turn1 and (self.turn1_nums[0] - self.turn1_nums[1]) >= 4 else False
+        turned_top_two_pair_first_two_nums_more_than_four_apart_turn2 = True if self.turned_top_two_pair_turn2 and (self.turn2_nums[0] - self.turn2_nums[1]) >= 4 else False
+        return turned_top_two_pair_first_two_nums_more_than_four_apart_turn1, turned_top_two_pair_first_two_nums_more_than_four_apart_turn2
 
     def top_two_pair_straight_compl(self):
         """This is to differentiate from the above function, where I assumed/nullify top two pair or

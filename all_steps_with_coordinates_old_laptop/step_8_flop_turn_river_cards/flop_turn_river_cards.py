@@ -363,11 +363,13 @@ class TheTurn(TheFlop):
 			if all_in_detected():
 				raise ValueError('We are in an all in situation, card is being misdetected as expected, nothing to do, move to next hand after this')
 			else:
+				turn1_image.show()
 				raise Exception(f'misdetected turn1_num when trying to correct numbers: turn1_num looks like: {turn1_num}')
 		if misdetected_turn_num2:
 			if all_in_detected():
 				raise ValueError('We are in an all in situation, card is being misdetected as expected, nothing to do, move to next hand after this')
 			else:
+				turn2_image.show()
 				raise Exception(f'misdetected turn2_num when trying to correct numbers: turn2_num looks like: {turn2_num}')
 
 		# convert the turn num to number if it is a face card
@@ -382,11 +384,13 @@ class TheTurn(TheFlop):
 			if all_in_detected():
 				raise ValueError('We are in an all in situation, card is being misdetected as expected, nothing to do, move to next hand after this')
 			else:
+				turn1_image.show()
 				raise Exception(f'misdetected turn1_num when trying to correct numbers: turn1_num looks like: {turn1_num}')
 		if misdetected_turn_num2:
 			if all_in_detected():
 				raise ValueError('We are in an all in situation, card is being misdetected as expected, nothing to do, move to next hand after this')
 			else:
+				turn2_image.show()
 				raise Exception(f'misdetected turn2_num when trying to correct numbers: turn2_num looks like: {turn2_num}')
 
 		return turn1_card, turn2_card
@@ -463,16 +467,20 @@ class TheRiver(TheTurn):
 		river1_num, misdetected_river1 = TheFlop.number_corrector(river1_num)
 		river2_num, misdetected_river2 = TheFlop.number_corrector(river2_num)
 		if misdetected_river1:
+			river1_image.show()
 			raise Exception(f'misdetected river1_num when trying to correct numbers: river1_num looks like: {river1_num}')
 		if misdetected_river2:
+			river2_image.show()
 			raise Exception(f'misdetected river2_num when trying to correct numbers: river2_num looks like: {river2_num}')
 
 		# convert the river num to number if it is a face card
 		river1_num, misdetected_river1_num = self.convert_j_q_k_a(river1_num)
 		river2_num, misdetected_river2_num = self.convert_j_q_k_a(river2_num)
 		if misdetected_river1_num:
+			river1_image.show()
 			raise Exception(f'misdetected river1_num when trying to convert AKQJ to nums: river1_num looks like: {river1_num}')
 		if misdetected_river2_num:
+			river2_image.show()
 			raise Exception(f'misdetected river2_num when trying to convert AKQJ to nums: river2_num looks like: {river2_num}')
 
 		river1_num = int(river1_num)

@@ -506,6 +506,125 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         # if extra_information.get('checked_on_turn') and not guy_to_right_bet_size:
         #     if (AMHOR.did_i_river_quads_or_house_on_river1=='trips_tcp' and AMHOR.did_board_pair_on_river2 )
 
+        # new_bot_run12 scenario1 heads up on the river (I am OOP)
+        # opp bet on the flop or turn, it was board paired tcp, and on the river a higher non-paired card came in and I have
+        # nut house with overhouse avail.
+        # Going to cover a few scenarios; look at test function comment.
+        if no_players_in_pot == 2:
+            if no_players_to_act_ahead_of_me == 0:  # in position
+                # trips tcp on turn1 and overcard hit on river, which filled me up with house with overhouse avail
+                if AMHOT.tcp_turn1 and AMHOR.did_i_river_quads_or_house_on_river1 == 'nut_house_with_overhouse_avail' and AMHOR.river1_nums[0] > AMHOR.river1_nums[1]:
+                    # if other board nuts changed on the river; (particularly flush completed or board paired)
+                    if (AMHOR.did_board_pair_on_river2 and not AMHOT.did_board_pair_on_turn2) or (AMHOR.did_flush_completed_on_river2 and not AMHOT.did_flush_completed_on_turn2):
+                        if not guy_to_right_bet_size:
+                            return 'BET', False
+                        else:
+                            if not has_it_been_three_bet:
+                                # If it has been 3-bet dangerous, better to fold unless I have something decent on non-paired board
+                                # as 99% of the time the guy will have nuts on one of the boards
+                                return 'CALL', False
+                    # if flush completed or board paired on the turn already
+                    if (AMHOR.did_board_pair_on_river2 and AMHOT.did_board_pair_on_turn2) or (AMHOR.did_flush_completed_on_river2 and AMHOT.did_flush_completed_on_turn2):
+                        if extra_information.get('checked_on_turn'):
+                            if not guy_to_right_bet_size:
+                                return 'BET', False
+                            else:
+                                if not has_it_been_three_bet:
+                                    # I am likely getting rolled if it has been 3-bet
+                                    return 'CALL', False
+
+                    # no board pair or flush completed on the river on non-paired board
+                    if not AMHOR.did_board_pair_on_river2 and not AMHOR.did_flush_completed_on_river2:
+                        if not guy_to_right_bet_size:
+                            return 'BET', False
+                        else:
+                            if not has_it_been_three_bet:
+                                return 'CALL', False
+
+            else:  # I am OOP
+                # trips tcp on turn1 and overcard hit on river, which filled me up with house with overhouse avail
+                if AMHOT.tcp_turn1 and AMHOR.did_i_river_quads_or_house_on_river1 == 'nut_house_with_overhouse_avail' and \
+                        AMHOR.river1_nums[0] > AMHOR.river1_nums[1]:
+                    # if other board nuts changed on the river; (particularly flush completed or board paired)
+                    if (AMHOR.did_board_pair_on_river2 and not AMHOT.did_board_pair_on_turn2) or (
+                            AMHOR.did_flush_completed_on_river2 and not AMHOT.did_flush_completed_on_turn2):
+                        if not guy_to_right_bet_size:
+                            # Worth betting since unlikely opp has nuts on both! So will be hard to raise.
+                            return 'BET', False
+                    # if flush completed or board paired on the turn already
+                    if (AMHOR.did_board_pair_on_river2 and AMHOT.did_board_pair_on_turn2) or (
+                            AMHOR.did_flush_completed_on_river2 and AMHOT.did_flush_completed_on_turn2):
+                        if extra_information.get('checked_on_turn'):
+                            if not guy_to_right_bet_size:
+                                return 'BET', False
+                            else:
+                                if not has_it_been_three_bet:
+                                    # TODO: consider calling if I have something decent on other board; as opp could also have hit nut house with overhouse avail
+                                    # and if he has overhouse then it is just a cooler.
+                                    return 'CALL', False
+
+                    # no board pair or flush completed on the river on non-paired board
+                    if not AMHOR.did_board_pair_on_river2 and not AMHOR.did_flush_completed_on_river2:
+                        if guy_to_right_bet_size:
+                            return 'CALL', False
+
+            # Same as above but rivers switched
+            if AMHOT.tcp_turn2 and AMHOR.did_i_river_quads_or_house_on_river2 == 'nut_house_with_overhouse_avail' and AMHOR.river2_nums[0] > AMHOR.river2_nums[1]:
+                # if other board nuts changed on the river; (particularly flush completed or board paired)
+                if (AMHOR.did_board_pair_on_river1 and not AMHOT.did_board_pair_on_turn1) or (AMHOR.did_flush_completed_on_river1 and not AMHOT.did_flush_completed_on_turn1):
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+                    else:
+                        if not has_it_been_three_bet:
+                            # If it has been 3-bet dangerous, better to fold unless I have something decent on non-paired board
+                            # as 99% of the time the guy will have nuts on one of the boards
+                            return 'CALL', False
+                # if flush completed or board paired on the turn already
+                if (AMHOR.did_board_pair_on_river1 and AMHOT.did_board_pair_on_turn1) or (AMHOR.did_flush_completed_on_river1 and AMHOT.did_flush_completed_on_turn1):
+                    if extra_information.get('checked_on_turn'):
+                        if not guy_to_right_bet_size:
+                            return 'BET', False
+                        else:
+                            if not has_it_been_three_bet:
+                                # I am likely getting rolled if it has been 3-bet
+                                return 'CALL', False
+
+                # no board pair or flush completed on the river on non-paired board
+                if not AMHOR.did_board_pair_on_river1 and not AMHOR.did_flush_completed_on_river1:
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+                    else:
+                        if not has_it_been_three_bet:
+                            return 'CALL', False
+
+        else:  # I am OOP
+            # trips tcp on turn1 and overcard hit on river, which filled me up with house with overhouse avail
+            if AMHOT.tcp_turn2 and AMHOR.did_i_river_quads_or_house_on_river2 == 'nut_house_with_overhouse_avail' and \
+                    AMHOR.river1_nums[0] > AMHOR.river1_nums[1]:
+                # if other board nuts changed on the river; (particularly flush completed or board paired)
+                if (AMHOR.did_board_pair_on_river1 and not AMHOT.did_board_pair_on_turn1) or (
+                        AMHOR.did_flush_completed_on_river1 and not AMHOT.did_flush_completed_on_turn1):
+                    if not guy_to_right_bet_size:
+                        # Worth betting since unlikely opp has nuts on both! So will be hard to raise.
+                        return 'BET', False
+                # if flush completed or board paired on the turn already
+                if (AMHOR.did_board_pair_on_river1 and AMHOT.did_board_pair_on_turn1) or (
+                        AMHOR.did_flush_completed_on_river1 and AMHOT.did_flush_completed_on_turn1):
+                    if extra_information.get('checked_on_turn'):
+                        if not guy_to_right_bet_size:
+                            return 'BET', False
+                        else:
+                            if not has_it_been_three_bet:
+                                # TODO: consider calling if I have something decent on other board; as opp could also have hit nut house with overhouse avail
+                                # and if he has overhouse then it is just a cooler.
+                                return 'CALL', False
+
+                # no board pair or flush completed on the river on non-paired board
+                if not AMHOR.did_board_pair_on_river1 and not AMHOR.did_flush_completed_on_river1:
+                    if guy_to_right_bet_size:
+                        return 'CALL', False
+
+
         if guy_to_right_bet_size:
             return 'FOLD', False
         else:
