@@ -181,7 +181,8 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
     def board_paired_on_river_play(self, AMHOF, AMHOR, AMHOT, hand_ratings_river1_summary, hand_ratings_river2_summary,
                                    guy_to_right_bet_size, extra_information, has_it_been_three_bet, no_players_to_act_ahead_of_me,
                                    highest_SPR_of_other_players_in_pot, my_SPR_before_any_betting, no_players_in_pot,
-                                   am_i_in_position_to_bettor, lowest_SPR_of_other_players_in_pot, higest_SPR_of_other_players_in_pot, SPR_of_table_not_including_me,
+                                   am_i_in_position_to_bettor, lowest_SPR_of_other_players_in_pot, higest_SPR_of_other_players_in_pot,
+                                   SPR_of_table_not_including_me, in_position,
                                    lowest_spr_of_bettors_and_callers=None, highest_spr_of_bettors_and_callers=None):
 
         # Any decent house that I have on either rivers, if SPR <= 1, then get it in
@@ -264,8 +265,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
             if highest_SPR_of_other_players_in_pot <= 1 or my_SPR_before_any_betting <= 1:
                 return 'BET', False
             if not extra_information.get('opp_bet_on_turn'):
-                if (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot >= 3) or (
-                        no_players_in_pot == 2 and no_players_to_act_ahead_of_me == 0):
+                if in_position:
                     if not guy_to_right_bet_size:
                         return 'BET', False
 
@@ -408,8 +408,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         if extra_information.get('checked_on_flop') and extra_information.get('checked_on_turn'):
             if (AMHOR.did_i_river_quads_or_house_on_river1 and not AMHOT.did_board_pair_on_turn1) or \
                     (AMHOR.did_i_river_quads_or_house_on_river2 and not AMHOT.did_board_pair_on_turn2):
-                if (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot >= 3) or (
-                        no_players_in_pot == 2 and no_players_to_act_ahead_of_me == 0):
+                if in_position:
                     if not guy_to_right_bet_size:
                         return 'BET', False
 
@@ -504,8 +503,8 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         # other river paired too I have straight on it.
         # Checked on turn and river to me; (doesn't matter what position I am in and how many players)
         # EITHER both rivers no flush completed (even though board paired), OR board where I have trips tcp is double paired
-        if extra_information.get('checked_on_turn') and not guy_to_right_bet_size:
-            if (AMHOR.did_i_river_quads_or_house_on_river1=='trips_tcp' and AMHOR.did_board_pair_on_river2 )
+        # if extra_information.get('checked_on_turn') and not guy_to_right_bet_size:
+        #     if (AMHOR.did_i_river_quads_or_house_on_river1=='trips_tcp' and AMHOR.did_board_pair_on_river2 )
 
         if guy_to_right_bet_size:
             return 'FOLD', False
@@ -515,8 +514,8 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
     def flush_on_river_play(self, AMHOF, AMHOR, AMHOT, hand_ratings_river1_summary,
                             hand_ratings_river2_summary, guy_to_right_bet_size,
                             extra_information, has_it_been_three_bet, no_players_to_act_ahead_of_me,
-                            higest_SPR_of_other_players_in_pot, my_SPR_before_any_betting, no_players_in_pot
-                            ):
+                            higest_SPR_of_other_players_in_pot, my_SPR_before_any_betting, no_players_in_pot,
+                            in_position):
 
         if self.did_i_river_flush_on_river1 == 'nut' or self.did_i_river_flush_on_river2 == 'nut':
             return 'BET', False
@@ -527,8 +526,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                 (AMHOR.rivered_second_nut_flush_river2 and not AMHOT.did_flush_completed_on_turn2 and AMHOT.turned_some_set_turn1 and AMHOR.did_straight_complete_on_river1):
                 if guy_to_right_bet_size and no_players_to_act_ahead_of_me == 0 and not has_it_been_three_bet:
                     return 'CALL', False
-                if (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot >= 3) or (
-                        no_players_in_pot == 2 and no_players_to_act_ahead_of_me == 0):
+                if in_position:
                     if not guy_to_right_bet_size:
                         return 'BET', False
 
@@ -654,6 +652,9 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
             highest_spr_of_bettors_and_callers = max(
                 SPR_of_table_not_including_me.get(opp) for opp in pos_of_bettors_and_callers if opp!=my_position)
 
+        in_position = True if (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot >= 3) or (
+                no_players_in_pot == 2 and no_players_to_act_ahead_of_me == 0) else False
+
         # non-shared nuts on one river
         if hand_ratings_river1_summary.get('non_shared_nuts') or hand_ratings_river2_summary.get('non_shared_nuts'):
             return 'BET', True
@@ -686,7 +687,8 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                                                     guy_to_right_bet_size, extra_information, has_it_been_three_bet,
                                                     no_players_to_act_ahead_of_me, higest_SPR_of_other_players_in_pot,
                                                     my_SPR_before_any_betting, no_players_in_pot, am_i_in_position_to_bettor, lowest_SPR_of_other_players_in_pot,
-                                                    higest_SPR_of_other_players_in_pot, SPR_of_table_not_including_me, lowest_spr_of_bettors_and_callers=lowest_spr_of_bettors_and_callers,
+                                                    higest_SPR_of_other_players_in_pot, SPR_of_table_not_including_me, in_position,
+                                                   lowest_spr_of_bettors_and_callers=lowest_spr_of_bettors_and_callers,
                                                     highest_spr_of_bettors_and_callers=highest_spr_of_bettors_and_callers)
 
         # if flush completed on river
@@ -695,7 +697,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                                             hand_ratings_river2_summary, guy_to_right_bet_size,
                                             extra_information, has_it_been_three_bet, no_players_to_act_ahead_of_me,
                                             higest_SPR_of_other_players_in_pot, my_SPR_before_any_betting,
-                                            no_players_in_pot)
+                                            no_players_in_pot, in_position)
 
         # shared nuts on one board and SPR <= 1 on river
         if hand_ratings_river1_summary.get('shared_nuts') or hand_ratings_river2_summary.get('shared_nuts'):
@@ -703,8 +705,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                 # SPR too shallow to do anything but get it in
                 return 'BET', False
             if extra_information.get('checked_on_flop') or extra_information.get('i_bet_on_flop'):
-                if (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot >= 3) or (
-                        no_players_in_pot == 2 and no_players_to_act_ahead_of_me == 0):
+                if in_position:
                     if not guy_to_right_bet_size:
                         return 'BET', False
                     else:
@@ -825,8 +826,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                 hand_ratings_river2['sth_strong_completed_on_river']['some_house']]):
             if extra_information.get('i_bet_on_turn') or extra_information.get('checked_on_turn'):
                 # TODO: maybe: ADD too if more than one person called, then lean towards folding if I have trips
-                if (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot >= 3) or (
-                        no_players_in_pot == 2 and no_players_to_act_ahead_of_me == 0):
+                if in_position:
                     if not guy_to_right_bet_size:
                         return 'BET', False
                     else:

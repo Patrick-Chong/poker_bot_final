@@ -65,7 +65,7 @@ class TheFlop:
 		valid_nums = {'1', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'}
 		corrector = {'T': '7', '1': '10', 'v': '7', 'g': '9', 'c': '9', 'S': '6', 'f': '9', 'a': '7', '&': '8',
 					 'i': '6', 'Ty': '7', 're':'7', 'v4':'7', 'V4':'7', 've':'7', 'if':'7'}
-		# flop
+		# for flop only
 		if isinstance(num_list_or_turn_or_river_num, list):
 			for pos, i in enumerate(num_list_or_turn_or_river_num):
 				if i not in valid_nums:
@@ -75,7 +75,7 @@ class TheFlop:
 						if i not in valid_nums:
 							misdetected_board = True
 							break
-		# turn and river card
+		# for turn and river cards
 		else:
 			if num_list_or_turn_or_river_num in corrector:
 				num_list_or_turn_or_river_num = corrector[num_list_or_turn_or_river_num]
@@ -361,11 +361,13 @@ class TheTurn(TheFlop):
 			if all_in_detected():
 				raise ValueError('We are in an all in situation, card is being misdetected as expected, nothing to do, move to next hand after this')
 			else:
+				turn1_image.show()
 				raise Exception(f'misdetected turn1_num when trying to correct numbers: turn1_num looks like: {turn1_num}')
 		if misdetected_turn_num2:
 			if all_in_detected():
 				raise ValueError('We are in an all in situation, card is being misdetected as expected, nothing to do, move to next hand after this')
 			else:
+				turn2_image.show()
 				raise Exception(f'misdetected turn2_num when trying to correct numbers: turn2_num looks like: {turn2_num}')
 
 		# convert the turn num to number if it is a face card
@@ -380,11 +382,13 @@ class TheTurn(TheFlop):
 			if all_in_detected():
 				raise ValueError('We are in an all in situation, card is being misdetected as expected, nothing to do, move to next hand after this')
 			else:
+				turn1_image.show()
 				raise Exception(f'misdetected turn1_num when trying to correct numbers: turn1_num looks like: {turn1_num}')
 		if misdetected_turn_num2:
 			if all_in_detected():
 				raise ValueError('We are in an all in situation, card is being misdetected as expected, nothing to do, move to next hand after this')
 			else:
+				turn2_image.show()
 				raise Exception(f'misdetected turn2_num when trying to correct numbers: turn2_num looks like: {turn2_num}')
 
 		return turn1_card, turn2_card
@@ -461,16 +465,20 @@ class TheRiver(TheTurn):
 		river1_num, misdetected_river1 = TheFlop.number_corrector(river1_num)
 		river2_num, misdetected_river2 = TheFlop.number_corrector(river2_num)
 		if misdetected_river1:
+			river1_image.show()
 			raise Exception(f'misdetected river1_num when trying to correct numbers: river1_num looks like: {river1_num}')
 		if misdetected_river2:
-			raise Exception(f'misdetected river2_num when trying to correct numbers: river2_num looks like: {river2_num}')
+			river2_image.show()
+			raise Exception(f'misdeteected river2_num when trying to correct numbers: river2_num looks like: {river2_num}')
 
 		# convert the river num to number if it is a face card
 		river1_num, misdetected_river1_num = self.convert_j_q_k_a(river1_num)
 		river2_num, misdetected_river2_num = self.convert_j_q_k_a(river2_num)
 		if misdetected_river1_num:
+			river1_image.show()
 			raise Exception(f'misdetected river1_num when trying to convert AKQJ to nums: river1_num looks like: {river1_num}')
 		if misdetected_river2_num:
+			river2_image.show()
 			raise Exception(f'misdetected river2_num when trying to convert AKQJ to nums: river2_num looks like: {river2_num}')
 
 		river1_num = int(river1_num)
