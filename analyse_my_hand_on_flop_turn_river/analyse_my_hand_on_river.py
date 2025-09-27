@@ -18,7 +18,7 @@ logger = logging.getLogger('amhof')
 class AnalyseRiverDecision(FillMyHandOnRiver):
 
     def __init__(self, guy_to_right_bet_size, pot_size, num_list, suit_list, river1, river2, AMHOF, AMHOT, AMHOR):
-        FillMyHandOnRiver.__init__(self, num_list, suit_list, river1, river2)
+        FillMyHandOnRiver.__init__(self, num_list, suit_list, river1, river2, AMHOT, AMHOF)
         self.num_list = num_list
         self.suit_list = suit_list
         self.pot_size = pot_size
@@ -499,12 +499,35 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                 if AMHOR.did_i_river_quads_or_house_on_river1 == 'nut_house_with_overhouse_avail' or AMHOR.did_i_river_quads_or_house_on_river2 == 'nut_house_with_overhouse_avail':
                     return 'BET', False
 
-        # new_bot_run5_scenario1 I have trips tcp double paired board on one river
-        # other river paired too I have straight on it.
-        # Checked on turn and river to me; (doesn't matter what position I am in and how many players)
-        # EITHER both rivers no flush completed (even though board paired), OR board where I have trips tcp is double paired
-        # if extra_information.get('checked_on_turn') and not guy_to_right_bet_size:
-        #     if (AMHOR.did_i_river_quads_or_house_on_river1=='trips_tcp' and AMHOR.did_board_pair_on_river2 )
+        # new_bot_run5_scenario1 I have trips tcp with ace on one turn it is double paired the turn
+        # On river a higher card comes where there is another one of these cards on the other river (Q in this case)
+        # And othe river nothing changed from turn.
+        # And it was checked on the flop and turn.
+        if extra_information.get('checked_on_flop') and extra_information.get('checked_on_turn'):
+            if (AMHOT.turned_trips_tcp_with_overcards_turn1 and len(set(AMHOT.turn1_nums)) == 2 and (14 in self.num_list) and
+                    any(num in AMHOR.river2_nums and AMHOR.river1_nums.count(num) == 1 for num in AMHOR.river1_nums) and AMHOR.nothing_changed_btw_turn_and_river2):
+                if no_players_in_pot <= 3:
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+                else:
+                    # if full-ring than only bet if I have anything on the other river; even if something like flush or straight
+                    # on a board paired river
+                    # TODO: add more to this; like straight complete on board paired or anything weaker
+                    if AMHOR.rivered_what_flush_on_board_paired_river2 and AMHOT.did_board_pair_on_turn2:
+                        if not guy_to_right_bet_size:
+                            return 'BET', False
+            # flip rivers around
+            if (AMHOT.turned_trips_tcp_with_overcards_turn2 and len(set(AMHOT.turn2_nums)) == 2 and (14 in self.num_list) and
+                any(num in AMHOR.river1_nums and AMHOR.river2_nums.count(num) == 1 for num in AMHOR.river2_nums) and AMHOR.nothing_changed_btw_turn_and_river1):
+                if no_players_in_pot <= 3:
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+                else:
+                    # if full-ring than only bet if I have anything on the other river; even if something like flush or straight
+                    # on a board paired river
+                    if AMHOR.rivered_what_flush_on_board_paired_river1 and AMHOT.did_board_pair_on_turn1:
+                        if not guy_to_right_bet_size:
+                            return 'BET', False
 
         # new_bot_run12 scenario1 heads up on the river (I am OOP)
         # opp bet on the flop or turn, it was board paired tcp, and on the river a higher non-paired card came in and I have

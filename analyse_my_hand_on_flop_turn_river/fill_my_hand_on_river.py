@@ -22,10 +22,13 @@ logger = logging.getLogger('amhof')
 
 
 class FillMyHandOnRiver:
-    def __init__(self, num_list, suit_list, river1, river2):
+    def __init__(self, num_list, suit_list, river1, river2, AMHOT, AMHOF):
         # As a learning point, the order that you initialize attribute matters; you cannot reference an attribute inside another if you have not initialized it.
         self.num_list = num_list
         self.suit_list = suit_list
+
+        self.AMHOT = AMHOT
+        self.AMHOF = AMHOF
 
         self.river1 = river1
         self.river2 = river2
@@ -137,6 +140,19 @@ class FillMyHandOnRiver:
         self.rivered_nut_house_non_shared_generator = self.rivered_nut_house_non_shared()
         self.rivered_nut_house_non_shared_river1 = self.rivered_nut_house_non_shared_generator[0]
         self.rivered_nut_house_non_shared_river2 = self.rivered_nut_house_non_shared_generator[1]
+
+        # nothing changed between turn and river; i.e. if flush completed on turn then flush still complete on river
+        # TODO: caveat for checking straight completed; a higher straight could have completed!
+        #   could solve this by checking straight completing cards; and if the nut straight pair is the same
+        self.nothing_changed_btw_turn_and_river_generator = self.nothing_changed_btw_turn_and_river()
+        self.nothing_changed_btw_turn_and_river1 = self.nothing_changed_btw_turn_and_river_generator[0]
+        self.nothing_changed_btw_turn_and_river2 = self.nothing_changed_btw_turn_and_river_generator[1]
+
+        # Can be 'baby', 'ten_or_above', 'nut', None
+        self.rivered_what_flush_on_board_paired_river_gen = self.rivered_what_flush_on_board_paired_river()
+        self.rivered_what_flush_on_board_paired_river1 = self.rivered_what_flush_on_board_paired_river_gen[0]
+        self.rivered_what_flush_on_board_paired_river2 = self.rivered_what_flush_on_board_paired_river_gen[1]
+
 
         # new_bot_run5_scenario1 inspiration
         # TODO: have a think; I am not nullifying if flush completed with board pair; but I do nullify if I have the flush**
@@ -1024,3 +1040,56 @@ class FillMyHandOnRiver:
             if any(card in self.num_list for card in self.river2_nums[2:]):
                 nut_house_non_shared_river2 = True
         return nut_house_non_shared_river1, nut_house_non_shared_river2
+
+    def nothing_changed_btw_turn_and_river(self):
+        nothing_changed_btw_turn_and_river1 = False
+        nothing_changed_btw_turn_and_river2 = False
+        if (self.AMHOT.did_flush_completed_on_turn1 and self.did_flush_completed_on_river1) or \
+                (self.AMHOT.did_board_pair_on_turn1 and self.did_board_pair_on_river1) or self.nothing_completed_river1:
+            nothing_changed_btw_turn_and_river1 = True
+        if self.two_card_combi_completing_straight_on_river1 and self.AMHOT.two_card_combi_completing_straight_on_turn1:
+            if self.two_card_combi_completing_straight_on_river1[0] == self.AMHOT.two_card_combi_completing_straight_on_turn1[0]:
+                nothing_changed_btw_turn_and_river1 = True
+        if (self.AMHOT.did_flush_completed_on_turn2 and self.did_flush_completed_on_river2) or \
+                (self.AMHOT.did_board_pair_on_turn2 and self.did_board_pair_on_river2) or self.nothing_completed_river2:
+            nothing_changed_btw_turn_and_river2 = True
+        if self.two_card_combi_completing_straight_on_river2 and self.AMHOT.two_card_combi_completing_straight_on_turn2:
+            if self.two_card_combi_completing_straight_on_river2[0] == self.AMHOT.two_card_combi_completing_straight_on_turn2[0]:
+                nothing_changed_btw_turn_and_river2 = True
+        return nothing_changed_btw_turn_and_river1, nothing_changed_btw_turn_and_river2
+
+    def rivered_what_flush_on_board_paired_river(self):
+        rivered_what_flush_on_board_paired_river1, rivered_what_flush_on_board_paired_river2 = False, False
+        num_of_flush_suit_river1, num_of_flush_suit_river2 = None, None
+        if self.did_flush_completed_on_river1:
+            suit_counter = Counter(self.river1_suit)
+            flush_suit = next((suit for suit, count in suit_counter.items() if count >= 3), None)
+            suit_counter = Counter(self.suit_list)
+            for suit, count in suit_counter.items():
+                if count > 2 and suit == flush_suit:
+                    first_index_river1 = self.suit_list.index(suit)
+                    num_of_flush_suit_river1 = self.num_list[first_index_river1]
+        if self.did_flush_completed_on_river2:
+            suit_counter = Counter(self.river2_suit)
+            flush_suit = next((suit for suit, count in suit_counter.items() if count >= 3), None)
+            suit_counter = Counter(self.suit_list)
+            for suit, count in suit_counter.items():
+                if count > 2 and suit == flush_suit:
+                    first_index_river2 = self.suit_list.index(suit)
+                    num_of_flush_suit_river2 = self.num_list[first_index_river2]
+
+        if self.did_board_pair_on_river1 and num_of_flush_suit_river1:
+            if num_of_flush_suit_river1 < 10:
+                rivered_what_flush_on_board_paired_river1 = 'baby'
+            elif num_of_flush_suit_river1 >= 10:
+                rivered_what_flush_on_board_paired_river1 = 'ten_or_above'
+            elif num_of_flush_suit_river1 == 14:
+                rivered_what_flush_on_board_paired_river1 = 'nut'
+        if self.did_board_pair_on_river2 and num_of_flush_suit_river2:
+            if num_of_flush_suit_river2 < 10:
+                rivered_what_flush_on_board_paired_river2 = 'baby'
+            elif num_of_flush_suit_river2 >= 10:
+                rivered_what_flush_on_board_paired_river2 = 'ten_or_above'
+            elif num_of_flush_suit_river2 == 14:
+                rivered_what_flush_on_board_paired_river2 = 'nut'
+        return rivered_what_flush_on_board_paired_river1, rivered_what_flush_on_board_paired_river2
