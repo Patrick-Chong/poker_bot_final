@@ -1257,6 +1257,7 @@ class AnalyseFlopDecision:
             else:
                 return 'BET', True
 
+
         # Check/Folding
         if guy_to_right_bet_size:
             return 'FOLD', False
