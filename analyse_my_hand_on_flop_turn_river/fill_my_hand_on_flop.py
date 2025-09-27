@@ -132,6 +132,10 @@ class FlopHelper:
         self.flop1_one_toned = self.one_toned_flop_generator[0]
         self.flop2_one_toned = self.one_toned_flop_generator[1]
 
+        # new_bot_run14_scenario13; but came across it a few times before
+        # e.g. J 6 3 rainbow; where two gapper between bottom two cards; it is rated one_toned but it is 'weaker' one toned?
+        # TODO: ADD IT LATER, maybe no need
+
         # Inspiration from bot_run110_scenario1
         # If one-toned straight, check if the two straight draw cards are between first or second two
         # If second two and I have two pair with top pair or just top pair, my hand is stronger than if straight draw was with first two cards
@@ -1551,6 +1555,7 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop1_made['made_nuts_but_likely_to_change']['nut_AKQJ10_straight_non_rainbow_flop1_no_flush_redraw'] = self.nut_AKQJ10_straight_non_rainbow_flop1_no_flush_redraw
         hand_ratings_flop1_made['made_nuts_but_likely_to_change']['flopped_nut_house_on_flop1'] = self.flopped_nut_house_on_flop1
         hand_ratings_flop1_made['made_nuts_but_likely_to_change']['flopped_nut_straight_on_open_or_non_rainbow_flop1'] = self.flopped_nut_straight_on_open_or_non_rainbow_flop1
+
         # flop2
         hand_ratings_flop2_made['made_nuts_but_likely_to_change']['top_set_two_toned_flop2'] = self.top_set_two_toned_flop2
         hand_ratings_flop2_made['made_nuts_but_likely_to_change']['nut_straight_closed_non_rainbow_flop2_no_flush_redraw'] = self.nut_straight_closed_non_rainbow_flop2_no_flush_redraw
