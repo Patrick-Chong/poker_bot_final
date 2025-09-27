@@ -1032,6 +1032,8 @@ class FillHandOnFlop(FlopHelper):
         self.two_straight_blockers_flop_gen = self.two_straight_blockers_flop()
         self.two_straight_blockers_in_my_hand_flop1 = self.two_straight_blockers_flop_gen[0]
         self.two_straight_blockers_in_my_hand_flop2 = self.two_straight_blockers_flop_gen[1]
+        self.two_straight_blockers_num_flop1 = self.two_straight_blockers_flop_gen[2]
+        self.two_straight_blockers_num_flop2 = self.two_straight_blockers_flop_gen[3]
 
         self.open_ended_straight_flop1_non_rainbow = self.any_straight_or_wrap_draw_in_my_hand_generator[0]
         self.open_ended_straight_flop2_non_rainbow = self.any_straight_or_wrap_draw_in_my_hand_generator[1]
@@ -2926,35 +2928,65 @@ class FillHandOnFlop(FlopHelper):
         """
         two_straight_blockers_in_my_hand_flop1 = False
         two_straight_blockers_in_my_hand_flop2 = False
+        num_blocker_flop1 = None
+        num_blocker_flop2 = None
 
         if self.flop1_nums[0] - self.flop1_nums[1] == 2 and self.flop1_nums[1] - self.flop1_nums[2] == 1:
             # 10 8 7 on flop, and I have two 9's in my hand
             if self.num_list.count(self.flop1_nums[1] + 1) >= 2:
                 two_straight_blockers_in_my_hand_flop1 = True
+                num_blocker_flop1 = self.flop1_nums[1] + 1
         if self.flop2_nums[0] - self.flop2_nums[1] == 2 and self.flop2_nums[1] - self.flop2_nums[2] == 1:
             # 10 8 7 on flop, and I have two 9's in my hand
             if self.num_list.count(self.flop2_nums[1] + 1) >= 2:
                 two_straight_blockers_in_my_hand_flop2 = True
+                num_blocker_flop2 = self.flop2_nums[1] + 1
         if self.flop1_nums[0] - self.flop1_nums[1] == 1 and self.flop1_nums[1] - self.flop1_nums[2] == 2:
             # 10 9 7 on flop, and I have two 8's in my hand
             if self.num_list.count(self.flop1_nums[1] - 1) >= 2:
                 two_straight_blockers_in_my_hand_flop1 = True
+                num_blocker_flop1 = self.flop1_nums[1] - 1
         if self.flop2_nums[0] - self.flop2_nums[1] == 1 and self.flop2_nums[1] - self.flop2_nums[2] == 2:
             # 10 9 7 on flop, and I have two 8's in my hand
             if self.num_list.count(self.flop2_nums[1] - 1) >= 2:
                 two_straight_blockers_in_my_hand_flop2 = True
+                num_blocker_flop2 = self.flop2_nums[1] - 1
 
         # see comments, this was added later
         if self.flop1_nums[0] - self.flop1_nums[1] == 1 and self.flop1_nums[1] - self.flop1_nums[2] == 3:
             # 7 6 3 on flop and 5 5 in my hand
-            if self.num_list.count(self.flop1_nums[1] - 1) >= 2 or self.num_list.count(self.flop1_nums[1] - 2) >= 2:
+            if self.num_list.count(self.flop1_nums[1] - 1) >= 2:
                 two_straight_blockers_in_my_hand_flop1 = True
+                num_blocker_flop1 = self.flop1_nums[1] - 1
+            if  self.num_list.count(self.flop1_nums[1] - 2) >= 2:
+                two_straight_blockers_in_my_hand_flop1 = True
+                num_blocker_flop1 = self.flop1_nums[1] - 2
         if self.flop2_nums[0] - self.flop2_nums[1] == 1 and self.flop2_nums[1] - self.flop2_nums[2] == 3:
             # 7 6 3 on flop and 5 5 in my hand
-            if self.num_list.count(self.flop2_nums[1] - 1) >= 2 or self.num_list.count(self.flop2_nums[1] - 2) >= 2:
+            if self.num_list.count(self.flop2_nums[1] - 1) >= 2:
                 two_straight_blockers_in_my_hand_flop2 = True
+                num_blocker_flop2 = self.flop2_nums[1] - 1
+            if self.num_list.count(self.flop2_nums[1] - 2) >= 2:
+                num_blocker_flop2 = self.flop2_nums[1] - 2
 
-        return two_straight_blockers_in_my_hand_flop1, two_straight_blockers_in_my_hand_flop2
+        # see comments, this was added even later than above
+        if self.flop1_nums[0] - self.flop1_nums[1] == 3 and self.flop1_nums[1] - self.flop1_nums[2] == 1:
+            # 14 11 10 and 13 13 in my hand
+            if self.num_list.count(self.flop1_nums[0] - 1) >= 2:
+                two_straight_blockers_in_my_hand_flop1 = True
+                num_blocker_flop1 = self.flop1_nums[0] - 1
+            if self.num_list.count(self.flop1_nums[0] - 2) >= 2:
+                two_straight_blockers_in_my_hand_flop1 = True
+                num_blocker_flop1 = self.flop1_nums[0] - 2
+        if self.flop2_nums[0] - self.flop2_nums[1] == 3 and self.flop2_nums[1] - self.flop2_nums[2] == 1:
+            # 14 11 10 and 13 13 in my hand
+            if self.num_list.count(self.flop2_nums[0] - 1) >= 2:
+                two_straight_blockers_in_my_hand_flop2 = True
+                num_blocker_flop2 = self.flop2_nums[0] - 1
+            if self.num_list.count(self.flop2_nums[0] - 2) >= 2:
+                num_blocker_flop2 = self.flop2_nums[0] - 2
+
+        return two_straight_blockers_in_my_hand_flop1, two_straight_blockers_in_my_hand_flop2, num_blocker_flop1, num_blocker_flop2
 
     def flopped_backdoor_wrap_on_flop(self):
         """

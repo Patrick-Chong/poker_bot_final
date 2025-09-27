@@ -1690,8 +1690,12 @@ class AnalyseTurnDecision:
         # new_bot_run4_scenario1 turned nut straight on turn wasn't there on flop
         # flop checked around. Other turn nothing completed and I have two pair with top pair.
         # N.B. there are better spots for raising a BET, so just call. Initially I was going to raise here
-        if (not AMHOF.is_straight_completed_on_flop1 and AMHOT.turned_nut_straight_turn1 and AMHOT.turned_two_pair_with_top_pair_turn2) or \
-            (not AMHOF.is_straight_completed_on_flop2 and AMHOT.turned_nut_straight_turn2 and AMHOT.turned_two_pair_with_top_pair_turn1):
+        # TODO: exact same scenario new_bot_run14_scenario1; note that the turned_two_pair_with_top_pair_turn is True even if
+        #   a straight is completed on that turn! But I suppose the check on the flop helps. In this scenario the straight does indeed complete
+        #   to add more about what I had on flop; I had top pair that was on both flops and nothing completed on flops.
+        #   CONSIDER SPLITTING OUT THE BELOW? ; I started but goes too deep into the weeds.
+        if (not AMHOF.is_straight_completed_on_flop1 and AMHOT.turned_nut_straight_turn1 and AMHOT.open_or_closed_straight_turn1=='C' and AMHOT.turned_two_pair_with_top_pair_turn2) or \
+            (not AMHOF.is_straight_completed_on_flop2 and AMHOT.turned_nut_straight_turn2 and AMHOT.open_or_closed_straight_turn2=='C' and AMHOT.turned_two_pair_with_top_pair_turn1):
             if extra_information.get('checked_on_flop'):
                 if am_i_in_position_to_bettor:
                     if not has_it_been_three_bet:

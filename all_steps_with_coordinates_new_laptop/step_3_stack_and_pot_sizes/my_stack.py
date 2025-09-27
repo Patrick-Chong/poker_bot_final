@@ -90,7 +90,7 @@ def detect_if_cards_in_hand(my_position):
 	return fold_tracker
 
 
-def get_total_pot_including_bets(image_all_stacks, pot_size):
+def get_total_pot_including_bets(image_all_stacks):
 	"""
 		crop_rectangle tuple represents
 		(LEFT, UPPER, RIGHT, LOWER).
@@ -177,15 +177,19 @@ def get_pot_size(image_all_stacks):
 		return float(final_pot_size)
 
 
-def adjust_pot_size(stack_tracker, pot_size):
-    """Often the '.' is missed when detecting pot size, so compare it against stacks - it should never be
-    more than any stack, and if it is, check if it is bigger than 10x a few of the stacks, if so
-    then divide it by 100."""
-    if stack_tracker:
-        pot_bigger_than_stack_count = any([stack for stack in stack_tracker if pot_size > stack * 10])
-        if pot_bigger_than_stack_count:
-            return pot_size / 100
-    return pot_size
+def adjust_pot_size(stack_tracker, pot_size, total_pot_incl_bets):
+	"""Often the '.' is missed when detecting pot size, so compare it against stacks - it should never be
+	more than any stack, and if it is, check if it is bigger than 10x a few of the stacks, if so
+	then divide it by 100."""
+	if stack_tracker:
+		pot_bigger_than_stack_count = any([stack for stack in stack_tracker if pot_size > stack * 10])
+		if pot_bigger_than_stack_count:
+			return pot_size / 100
+
+	# see new_bot_run14_scenario3
+	if pot_size*80 <= total_pot_incl_bets:
+		pot_size = pot_size * 100
+	return pot_size
 
 
 def back_up_stack_detection(stack_tracker, current_pos, fold_tracker, my_position):
@@ -393,8 +397,8 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=
 
 	if not first_time_on_street:
 		pot_size = get_pot_size(image_all_stacks)
-		pot_size = adjust_pot_size(stack_tracker, pot_size)
-		total_pot_incl_bets = get_total_pot_including_bets(image_all_stacks, pot_size)
+		total_pot_incl_bets = get_total_pot_including_bets(image_all_stacks)
+		pot_size = adjust_pot_size(stack_tracker, pot_size, total_pot_incl_bets)
 
 	else:
 		# If first time on street, I am running this detection before anyone has acted, so can set pot_size and total_pot_size the

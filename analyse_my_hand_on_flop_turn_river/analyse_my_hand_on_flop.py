@@ -1258,6 +1258,14 @@ class AnalyseFlopDecision:
                 return 'BET', True
 
 
+        # new_bot_run13_scenario1 catch all;
+        # if top set nothing completed one flop, other flop nothing completed but I don't have much
+        # I should call at least once to see what happens on turn.
+        if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.nothing_completed_flop2) or \
+            (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.nothing_completed_flop1):
+            if guy_to_right_bet_size and not has_it_been_three_bet:
+                return 'BET', False
+
         # Check/Folding
         if guy_to_right_bet_size:
             return 'FOLD', False
@@ -1453,17 +1461,53 @@ class AnalyseFlopDecision:
 
         # bot_run70 scenario2 nut straight on rainbow flop with wrap redraw on
         # other flop straight completed but I have top two pair and flush draw (weak)
-        if (AMHOF.flopped_nut_straight_with_nut_wrap_redraw_rainbow_flop1 and AMHOF.flopped_top_two_pair_on_straight_completed_flop2 and AMHOF.flopped_any_flush_draw_flop2 and AMHOF.is_straight_completed_on_flop2) or \
-                (AMHOF.flopped_nut_straight_with_nut_wrap_redraw_rainbow_flop2 and AMHOF.flopped_top_two_pair_on_straight_completed_flop1 and AMHOF.flopped_any_flush_draw_flop1 and AMHOF.is_straight_completed_on_flop1):
-            if in_position:
+        # Going to combine above with new_bot_run14_scenario2;
+        # Where I have same nut straight with straight redraw on rainbow but on other
+        # flop I have nut straight draw on rainbow flop.
+        if AMHOF.flopped_nut_straight_with_nut_wrap_redraw_rainbow_flop1:
+            # new_bot_run_scenario14
+            if AMHOF.flopped_nut_straight_draw_flop2 and AMHOF.is_flop2_rainbow:
                 if not guy_to_right_bet_size:
                     return 'BET', False
                 else:
-                    if not has_it_been_three_bet:
+                    if am_i_in_position_to_bettor:
                         return 'CALL', False
-            else:
-                if guy_to_right_bet_size and not has_it_been_three_bet:
-                    return 'CALL', False
+                    else:
+                        return 'BET', False
+            # bot_run70_scenario2
+            if hand_ratings_flop2_summary.get('weak_draw') or flopped_something_weak_flop2 or AMHOF.nothing_completed_flop2:
+                if in_position:
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+                    else:
+                        if not has_it_been_three_bet:
+                            return 'CALL', False
+                else:
+                    if guy_to_right_bet_size and not has_it_been_three_bet:
+                        return 'CALL', False
+        # Same as above but switched flops around
+        if AMHOF.flopped_nut_straight_with_nut_wrap_redraw_rainbow_flop2:
+            # new_bot_run_scenario14
+            if AMHOF.flopped_nut_straight_draw_flop1 and AMHOF.is_flop1_rainbow:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    if am_i_in_position_to_bettor:
+                        return 'CALL', False
+                    else:
+                        return 'BET', False
+            # bot_run70_scenario2
+            if hand_ratings_flop1_summary.get('weak_draw') or flopped_something_weak_flop1 or AMHOF.nothing_completed_flop1:
+                if in_position:
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+                    else:
+                        if not has_it_been_three_bet:
+                            return 'CALL', False
+                else:
+                    if guy_to_right_bet_size and not has_it_been_three_bet:
+                        return 'CALL', False
+
 
         # bot_run46_scenario3 nut straight one flop, other board straight completed I don't have it but
         # I have straight draw. See the whole scenario I would have scooped!
@@ -1587,7 +1631,7 @@ class AnalyseFlopDecision:
                                          flopped_something_weak_flop1, flopped_something_weak_flop2,
                                          higest_SPR_of_other_players_in_pot, no_players_in_pot,
                                          highest_spr_of_bettors_and_callers, lowest_spr_of_bettors_and_callers,
-                                         am_i_in_position_to_bettor):
+                                         am_i_in_position_to_bettor, in_position):
         # dr16_scenario2 I don't have A2345 straight but inside straight to nut straight, ace pair (important) and second nut flush draw
         # other flop I have top two pair on rainbow flop, nothing completed
         # full-ring I am IP, checked to me -> BET
@@ -1627,7 +1671,7 @@ class AnalyseFlopDecision:
                                      flopped_something_weak_flop1, flopped_something_weak_flop2,
                                      higest_SPR_of_other_players_in_pot, no_players_in_pot,
                                      highest_spr_of_bettors_and_callers, lowest_spr_of_bettors_and_callers,
-                                     am_i_in_position_to_bettor)
+                                     am_i_in_position_to_bettor, in_position)
 
         # rr1_flop scenario3 inside straight draw to nut straight AKQJ10 nut flush draw, other board top two pair above 10, nothing completed
         if (AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_inside_straight_draw_on_flop1 and AMHOF.flopped_top_two_pair_flop2 and AMHOF.nothing_completed_flop2) or \
@@ -1771,6 +1815,20 @@ class AnalyseFlopDecision:
             if in_position:
                 if not guy_to_right_bet_size:
                     return 'BET', False
+
+        # new_bot_run14_scenario4; top set one-toned flush draw flop
+        # other flop closed straight completed and 3 straight completing cards accounted for with my set.
+        # but codewise I have nut flush draw.
+        # BET from any position if checked to me and CALL ANY BET.
+        if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flop1_one_toned and AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.two_straight_blockers_num_flop2) or \
+              (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.flop2_one_toned and AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.two_straight_blockers_num_flop1):
+            if not guy_to_right_bet_size:
+                return 'BET', False
+            else:
+                # Don't really want to get it in, unless it is multi-way
+                # TODO: add getting it in if it is multi-way, then my equity is huge.
+                # if heads up prefer seeing next streets.
+                return 'CALL', False
 
         if guy_to_right_bet_size:
             return 'FOLD', False
