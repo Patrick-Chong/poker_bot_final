@@ -939,7 +939,7 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information,
         TR = TheRiver()
         river1, river2 = TR.organise_river()
         flop_turn_river_cards_board_1, flop_turn_river_cards_board_2 = river1, river2
-        AMHOR = FillMyHandOnRiver(num_list, suit_list, river1, river2)
+        AMHOR = FillMyHandOnRiver(num_list, suit_list, river1, river2, AMHOT, AMHOF)
         (my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
          hand_ratings_board1_summary, hand_ratings_board2_summary) = AMHOR.my_hand_ratings_on_both_rivers()
 
