@@ -47,17 +47,15 @@ class FillMyHandOnTurn:
         self.second_nut_flush_nums_turn1 = self.flush_complete_on_turn[6]
         self.second_nut_flush_nums_turn2 = self.flush_complete_on_turn[7]
 
-        # Did flush completed on board paired turn
-        self.flush_completed_paired_turn_gen = self.flush_completed_paired_turn()
-        self.flush_completed_paired_turn1 = self.flush_completed_paired_turn_gen[0]
-        self.flush_completed_paired_turn2 = self.flush_completed_paired_turn_gen[1]
-
         # Did straight complete
         self.any_straight_completed_on_turn_generator = self.any_straight_completed_on_turn()
         self.did_straight_complete_on_turn1 = self.any_straight_completed_on_turn_generator[0]
         self.two_card_combi_completing_straight_on_turn1 = self.any_straight_completed_on_turn_generator[1]
         self.did_straight_complete_on_turn2 = self.any_straight_completed_on_turn_generator[2]
         self.two_card_combi_completing_straight_on_turn2 = self.any_straight_completed_on_turn_generator[3]
+        self.two_card_combi_completing_straight_board_paired_turn1 = self.any_straight_completed_on_turn_generator[4]
+        self.two_card_combi_completing_straight_board_paired_turn2 = self.any_straight_completed_on_turn_generator[5]
+
 
         self.two_cards_completing_AKQJ10_straight_turn_generator = self.two_cards_completing_AKQJ10_straight_turn()
         self.two_cards_completing_AKQJ10_straight_turn1 = self.two_cards_completing_AKQJ10_straight_turn_generator[0]
@@ -198,7 +196,6 @@ class FillMyHandOnTurn:
         self.AKQJ10_nut_straight_in_my_hand_turn1 = self.AKQJ10_nut_straight_in_my_hand_turn_generator[0]
         self.AKQJ10_nut_straight_in_my_hand_turn2 = self.AKQJ10_nut_straight_in_my_hand_turn_generator[1]
 
-        
         # Inside straight draw helper 
         self.turned_inside_straight_draw_gen = self.turned_inside_straight_draw()
         self.turned_inside_straight_draw_turn1 = self.turned_inside_straight_draw_gen[0]
@@ -451,10 +448,26 @@ class FillMyHandOnTurn:
         self.turned_straight_draw_two_pair_with_top_pair_open_straight_complete_checked_on_flop_gen = self.turned_straight_draw_two_pair_with_top_pair_open_straight_complete_checked_on_flop()
         self.turned_straight_draw_two_pair_with_top_pair_open_straight_complete_checked_on_flop_turn1 = self.turned_straight_draw_two_pair_with_top_pair_open_straight_complete_checked_on_flop_gen[0]
         self.turned_straight_draw_two_pair_with_top_pair_open_straight_complete_checked_on_flop_turn2 = self.turned_straight_draw_two_pair_with_top_pair_open_straight_complete_checked_on_flop_gen[1]
-        
+
+        # overpair
+        self.turned_overpair_to_any_turn_gen = self.turned_overpair_to_any_turn()
+        self.turned_overpair_to_any_turn1 = self.turned_any_houses_on_turn_gen[0]
+        self.turned_overpair_to_any_turn2 = self.turned_any_houses_on_turn_gen[1]
+
+        # Did flush completed on board paired turn
+        self.flush_completed_paired_turn_gen = self.flush_completed_paired_turn()
+        self.flush_completed_paired_turn1 = self.flush_completed_paired_turn_gen[0]
+        self.flush_completed_paired_turn2 = self.flush_completed_paired_turn_gen[1]
+        self.turned_flush_on_board_paired_turn1 = self.flush_completed_paired_turn_gen[2]
+        self.turned_flush_on_board_paired_turn2 = self.flush_completed_paired_turn_gen[3]
+
+        # Did straight completed on board paired turn
+        self.straight_completed_paired_turn_gen = self.straight_completed_paired_turn()
+        self.turned_straight_on_board_paired_turn1 = self.straight_completed_paired_turn_gen[0]
+        self.turned_straight_on_board_paired_turn2 = self.straight_completed_paired_turn_gen[1]
+
+
     def my_hand_ratings_on_both_turns(self):
-        """
-        """
         hand_ratings_turn1_made = dict()
         hand_ratings_turn2_made = dict()
         hand_ratings_turn1_draw = dict()
@@ -1096,8 +1109,28 @@ class FillMyHandOnTurn:
         suit_counter_turn1 = Counter(self.turn1_suit)  # Counter({'C': 2, 'S': 1, 'H': 1})
         suit_counter_turn2 = Counter(self.turn2_suit)  # Counter({'C': 2, 'S': 1, 'H': 1})
         flush_completed_paired_turn1 = True if self.did_board_pair_on_turn1 and any(suit_counter_turn1[suit] >= 3 for suit in suit_counter_turn1) else False
-        flush_completed_paired_turn2 = True if self.did_board_pair_on_turn1 and any(suit_counter_turn1[suit] >= 3 for suit in suit_counter_turn1) else False
-        return flush_completed_paired_turn1, flush_completed_paired_turn2
+        flush_completed_paired_turn2 = True if self.did_board_pair_on_turn1 and any(suit_counter_turn2[suit] >= 3 for suit in suit_counter_turn2) else False
+        flush_suit_turn1 = [suit for suit in suit_counter_turn1 if suit_counter_turn1[suit] >= 3]
+        flush_suit_turn2 = [suit for suit in suit_counter_turn2 if suit_counter_turn2[suit] >= 3]
+        turned_flush_on_board_paired_turn1 = True if flush_suit_turn1 and self.suit_list.count(flush_suit_turn1[0]) >= 2 else False
+        turned_flush_on_board_paired_turn2 = True if flush_suit_turn2 and self.suit_list.count(flush_suit_turn2[0]) >= 2 else False
+        return flush_completed_paired_turn1, flush_completed_paired_turn2, turned_flush_on_board_paired_turn1, turned_flush_on_board_paired_turn2
+
+    def straight_completed_paired_turn(self):
+        straight_completed_paired_turn1 = False
+        straight_completed_paired_turn2 = False
+
+        if self.did_board_pair_on_turn1:
+            if any(all(num in self.num_list for num in pair) for pair in self.two_card_combi_completing_straight_board_paired_turn1):
+                straight_completed_paired_turn1 = True
+        if self.did_board_pair_on_turn2:
+            if any(all(num in self.num_list for num in pair) for pair in self.two_card_combi_completing_straight_board_paired_turn2):
+                straight_completed_paired_turn2 = True
+
+        # Nullify is flush completed on paired board
+        # TODO: I think okay not to nullify? If I do want to can nullify with flush_completed_paired_turn
+
+        return straight_completed_paired_turn1, straight_completed_paired_turn2
 
     def turned_nut_flush_above_ten_turn(self):
         turned_nut_flush_above_ten_turn1 = False
@@ -1260,8 +1293,12 @@ class FillMyHandOnTurn:
                 two_card_straight_completing_combis_turn2.append(combi)
         two_card_straight_completing_combis_turn1 = sorted(two_card_straight_completing_combis_turn1, reverse=True)
         two_card_straight_completing_combis_turn2 = sorted(two_card_straight_completing_combis_turn2, reverse=True)
+
+        # to help with other scenarios
+        two_card_straight_completing_combis_board_paired_turn1 = two_card_straight_completing_combis_turn1
+        two_card_straight_completing_combis_board_paired_turn2 = two_card_straight_completing_combis_turn2
+
         # Nullification
-        
         if self.did_board_pair_on_turn1 or self.did_flush_completed_on_turn1:
             did_straight_complete_on_turn1 = False
             two_card_straight_completing_combis_turn1 = []
@@ -1275,7 +1312,8 @@ class FillMyHandOnTurn:
             self.turn2_nums.remove(1)
 
         return (did_straight_complete_on_turn1, two_card_straight_completing_combis_turn1,
-                did_straight_complete_on_turn2, two_card_straight_completing_combis_turn2)
+                did_straight_complete_on_turn2, two_card_straight_completing_combis_turn2,
+                two_card_straight_completing_combis_board_paired_turn1, two_card_straight_completing_combis_board_paired_turn2)
 
     def open_or_closed_straight_turn(self):
         """
@@ -2546,8 +2584,16 @@ class FillMyHandOnTurn:
             turned_straight_draw_two_pair_with_top_pair_open_straight_complete_checked_on_flop_turn1 = True
         if self.turned_any_straight_draw_turn2 and self.turned_two_pair_with_top_pair_regardless_of_straight_compl_turn2 and self.did_straight_complete_on_turn2 and self.extra_information.get('checked_on_flop'):
             turned_straight_draw_two_pair_with_top_pair_open_straight_complete_checked_on_flop_turn2 = True
-        
         return turned_straight_draw_two_pair_with_top_pair_open_straight_complete_checked_on_flop_turn1, turned_straight_draw_two_pair_with_top_pair_open_straight_complete_checked_on_flop_turn2
+
+    def turned_overpair_to_any_turn(self):
+        # Find pairs in your hand
+        pairs = [num for num in set(self.num_list) if self.num_list.count(num) == 2]
+        # Check if any pair is higher than all turn cards
+        turned_overpair_to_any_turn1 = True if any(num > self.turn1_nums[0] for num in pairs) else False
+        turned_overpair_to_any_turn2 = True if any(num > self.turn2_nums[0] for num in pairs) else False
+        return turned_overpair_to_any_turn1, turned_overpair_to_any_turn2
+
 
     def turned_nut_flush_draw_any_wrap(self):
         turned_nut_flush_draw_any_wrap_turn1 = True if self.turned_nut_flush_draw_turn1 and self.turned_some_wrap_draw_turn1 else False

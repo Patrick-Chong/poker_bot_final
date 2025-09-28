@@ -87,7 +87,6 @@ class TestScenarios(TestTurnScenarios):
 # scenario1 12:20
     def test_new_bot_run_scenario2(self):
         """
-        TODO: add below it has not been added
         One turn top card paired and I hit nut house, and the unpaired card is
         also on the other turn.
 
@@ -117,7 +116,7 @@ class TestScenarios(TestTurnScenarios):
 
         CODEWISE:
         - Right code the above that I hit nut house on turn neither boards was paired on the flop.
-        - And on other board I have overpair / straight draw / flush draw on board paired turn.
+        - And on other board I have overpair / straight / flush or draws on board paired turn.
         - And that the non-paired card is on the other turn.
         THEN GET IT IN!
         TODO: should add a ceiling; if SPR is >= some large amount, then not sure if you should raise,

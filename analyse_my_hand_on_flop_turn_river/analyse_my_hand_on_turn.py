@@ -32,6 +32,19 @@ class AnalyseTurnDecision:
         if my_SPR_before_any_betting <= 2 or higest_SPR_of_other_players_in_pot <= 2:
             return 'BET', True
 
+        # new_bot_run14_scenario2 I have nut house one turn; non-paired card on other board too.
+        # both turns paired and were not paired on the flop,
+        # on other flop I have overpair, or straight draw or flush draw; anything really.
+        if (AMHOT.turned_nut_house_turn1 and AMHOT.turn1_nums[2] in AMHOT.turn2_nums and (
+                AMHOT.turned_flush_on_board_paired_turn2 or AMHOT.turned_overpair_to_any_turn2
+                or AMHOT.turned_straight_on_board_paired_turn2)) or \
+                (AMHOT.turned_nut_house_turn2 and AMHOT.turn2_nums[2] in AMHOT.turn1_nums and
+                 (AMHOT.turned_flush_on_board_paired_turn1 or AMHOT.turned_overpair_to_any_turn1
+                  or AMHOT.turned_straight_on_board_paired_turn1)):
+            if not AMHOF.is_board_paired_on_flop1 and not AMHOF.is_board_paired_on_flop2:
+                # TODO: consider changing later, but I think okay for now
+                return 'BET', False
+
         # I have nut house one turn and something rated on other
         if (AMHOT.turned_nut_house_turn1 and any([hand_ratings_turn2_summary.get('strong_backup_hand'),
                                                  hand_ratings_turn2_summary.get('made_hand_but_pot_dominated'),
@@ -120,11 +133,6 @@ class AnalyseTurnDecision:
                 # even 3-bet I am calling
                 # TODO: If it has been three-bet and I have nothing on other board, fold? or check flop action to decide
                 return 'CALL', False
-
-
-        # new_bot_run14_scenario2 I have nut house one turn; non-paired card on other board too.
-        # both turns paired and were not paired on the flop
-
 
 
         if not guy_to_right_bet_size:
