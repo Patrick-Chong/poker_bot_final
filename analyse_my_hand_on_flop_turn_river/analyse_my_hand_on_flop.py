@@ -44,7 +44,6 @@ class AnalyseFlopDecision:
             else:
                 return 'BET', False
 
-
         # bot_run63_scenario2 flopped nut 'locked' house on one of the flops
         # bot_run60_scenario7 I have lots of backdoors and flush draw on other flop -> GET IT IN
         # LOCKED nut house (where paired card is 10 or higher and non-paired 9 or higher) and nothing completed other board
@@ -96,6 +95,16 @@ class AnalyseFlopDecision:
         # in these circumstances.
         if (AMHOF.flopped_nut_house_on_flop1 and (AMHOF.flopped_any_flush_draw_flop2 and (AMHOF.flopped_any_straight_or_wrap_draw_flop2 or AMHOF.flopped_any_two_pair_flop2 or AMHOF.flopped_what_set_flop2))) or \
               (AMHOF.flopped_nut_house_on_flop2 and (AMHOF.flopped_any_flush_draw_flop1 and (AMHOF.flopped_any_straight_or_wrap_draw_flop1 or AMHOF.flopped_any_two_pair_flop1 or AMHOF.flopped_what_set_flop1))):
+            return 'BET', False
+
+        # It was flowing through directly below this;
+        # new_bot_run14 scenario16;
+        # nut house with top pair, open-ended straight draw on rainbow flop and two cards above 10, and ACE in my hand
+        # GET IT IN.
+        if (AMHOF.flopped_nut_house_on_flop1 and AMHOF.is_flop2_rainbow and AMHOF.flopped_any_straight_or_wrap_draw_flop2 and
+             sum(num >= 10 for num in self.num_list) >= 2 and 14 in self.num_list and AMHOF.flop2_nums[0] in self.num_list and AMHOF.nothing_completed_flop2) or \
+              (AMHOF.flopped_nut_house_on_flop2 and AMHOF.is_flop1_rainbow and AMHOF.flopped_any_straight_or_wrap_draw_flop1 and
+                sum(num >= 10 for num in self.num_list) >= 2 and 14 in self.num_list and AMHOF.flop1_nums[0] in self.num_list and AMHOF.nothing_completed_flop1):
             return 'BET', False
 
         # bot_run40_scenario5

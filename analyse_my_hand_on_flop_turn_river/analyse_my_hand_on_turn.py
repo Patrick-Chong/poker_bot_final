@@ -32,6 +32,19 @@ class AnalyseTurnDecision:
         if my_SPR_before_any_betting <= 2 or higest_SPR_of_other_players_in_pot <= 2:
             return 'BET', True
 
+        # new_bot_run14_scenario2 I have nut house one turn; non-paired card on other board too.
+        # both turns paired and were not paired on the flop,
+        # on other flop I have overpair, or straight draw or flush draw; anything really.
+        if (AMHOT.turned_nut_house_turn1 and AMHOT.turn1_nums[2] in AMHOT.turn2_nums and (
+                AMHOT.turned_flush_on_board_paired_turn2 or AMHOT.turned_overpair_to_any_turn2
+                or AMHOT.turned_straight_on_board_paired_turn2)) or \
+                (AMHOT.turned_nut_house_turn2 and AMHOT.turn2_nums[2] in AMHOT.turn1_nums and
+                 (AMHOT.turned_flush_on_board_paired_turn1 or AMHOT.turned_overpair_to_any_turn1
+                  or AMHOT.turned_straight_on_board_paired_turn1)):
+            if not AMHOF.is_board_paired_on_flop1 and not AMHOF.is_board_paired_on_flop2:
+                # TODO: consider changing later, but I think okay for now
+                return 'BET', False
+
         # I have nut house one turn and something rated on other
         if (AMHOT.turned_nut_house_turn1 and any([hand_ratings_turn2_summary.get('strong_backup_hand'),
                                                  hand_ratings_turn2_summary.get('made_hand_but_pot_dominated'),
@@ -120,6 +133,7 @@ class AnalyseTurnDecision:
                 # even 3-bet I am calling
                 # TODO: If it has been three-bet and I have nothing on other board, fold? or check flop action to decide
                 return 'CALL', False
+
 
         if not guy_to_right_bet_size:
             return 'CALL', False
@@ -2020,6 +2034,28 @@ class AnalyseTurnDecision:
                 if not guy_to_right_bet_size:
                     return 'BET', False
 
+        # new_bot_run15_scenario4 We are short-handed (but with my SPR <=1.5 I would play like this with full-ring)
+        # I was aggressor on flop with second set (K), on the turn I have nut flush draw too, but
+        # code up rainbow turn.
+        # Other flop and turn I have open-ended straight draw on straight completed flop.
+        # I am last to act.
+        # TODO: later consider if SPR is higher, there is definitely argument for checking IP
+        # because if you get check raised, you are in trouble; unless you have open-ended
+        # straight draw with some flush draw on other turn, then don't mind
+        if extra_information.get('i_bet_on_flop'):
+            if (AMHOF.flopped_what_set_flop1=='middle' and AMHOT.turned_some_set_turn1 and AMHOF.flopped_any_straight_draw_straight_completed_flop2) or \
+                (AMHOF.flopped_what_set_flop2=='middle' and AMHOT.turned_some_set_turn2 and AMHOF.flopped_any_straight_draw_straight_completed_flop1):
+                if my_SPR_before_any_betting <= 2 or higest_SPR_of_other_players_in_pot <= 2:
+                    # SPR too low to do anything else
+                    return 'BET', False
+                if no_players_to_act_ahead_of_me == 0:
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+                    # TODO: come back higher SPR what to do, not so obvious and more things to consider
+                    # else:
+                    #     if not has_it_been_three_bet:
+                    #         return 'CALL', False
+
         if guy_to_right_bet_size:
             return 'FOLD', False
         return 'CALL', False
@@ -2331,7 +2367,6 @@ class AnalyseTurnDecision:
                                         hand_ratings_turn1_summary.get('stronger_draw'),
                                         hand_ratings_turn1_summary.get('shared_nuts')]) or AMHOT.turned_two_pair_with_top_pair_turn1:
                                     return 'BET', False
-        
 
         if hand_ratings_turn1_summary.get('absolute_nuts') or hand_ratings_turn2_summary.get('absolute_nuts'):
             # TODO: come back here when other scenarios are hit that run through here :)

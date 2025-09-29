@@ -300,10 +300,13 @@ class TestScenarios(TestFlopScenarios):
     # scenario6 14:41
     def test_bot_run_scenario6(self):
         """
-        TODO: below has NOT been done, remove this note once done
+        TODO: come back, still can't figure out why it is.
         9.6 in pot and someone bet 3 and it was considered a real bet?
 
         Nothing seems to be misdetected from logs but look again
+
+        But logs also doesn't say FAKE BET.
+        It has guy_to_right_bet_size = True
         """
         my_position = 1
         num_list = [13, 13, 9, 3, 2, 2]
@@ -344,6 +347,8 @@ class TestScenarios(TestFlopScenarios):
 # scenario6 17:56
     def test_bot_run_scenario7(self):
         """
+        TODO: nothing to do for now, see next time if I should fold this instead; I think
+            it's just a cooler if someone has Kings.
         TODO: come back to this scenario, I should have let it run out...
         Here both flops has a king on them and both have diamond flush draw; I do not have the diamond flush draw at all.
 
@@ -372,7 +377,7 @@ class TestScenarios(TestFlopScenarios):
         THEN AGAIN, isn't there more combos of the guy having two pair with top pair? - I think so.
 
         TODO: come back to this scenario, I should have let it run out... instead of interfering
-            See my note above about guy having two pair with top pair, I am in PRETTY good share against this.
+            See my note above about guy having two pair with top pair, I am in PRETTY good shape against this.
 
 
         I want to add folding if it's been 3-bet but again guy could have two pair with top pair...
@@ -532,8 +537,6 @@ class TestScenarios(TestFlopScenarios):
 # scenario10 28:07
     def test_bot_run_scenario10(self):
         """
-        TODO: look at turn and river of this scenario too, interesting.
-
         I have second set on a dry-ish board A K 4; I have K K in my hand (K K K) actually.
 
         Other flop is 6 5 2 rainbow and I have 7 8 .
@@ -642,6 +645,7 @@ class TestScenarios(TestFlopScenarios):
         """
         MAYBE NOTHING TO DO, BUT SEEMS A SHAME FOLDING THIS HAND WHEN just over 1/3 was bet.
 
+        TODO: nothing to do for now, I think it's okay to fold, you need to draw the line somewhere.
         TODO: come back, for now not sure how to adjust it other than riasing 1/3 to like 1/3.555 or something silly like that.
             leave it for now.
         """
@@ -799,11 +803,65 @@ class TestScenarios(TestFlopScenarios):
 
         Yepp it is calling.
 
-        TODO: come back; worth getting it in because I have two backdoor nut flush draws!!! And lots of overs and AKQJ10 wrap draw, and overpair.
 
+        CODE UP:
+        - Get it in if I have nut house with 4 overs and other flop rainbow and;
+        - I have top pair with 3 cards 10 or higher, with the ACE (the ace is important for the trips board and this board)
+        - Or I have two pair with top pair with 2 cards above 10
+        - Or top pair open-ended straight draw with 2 cards above 10
+        Important thing is that I have high cards above 10.
+        Any set I think it is getting it in anyway. YEPP
+
+        SEE SCENARIO BELOW ADDING A NEW ONE.
         """
         my_position = 5
         num_list = [14, 14, 13, 11, 10, 2]
+        suit_list = ['C', 'D', 'D', 'S', 'C', 'S']
+        big_blind = 0.4
+
+        flop1, flop2 = [[10, 'H'], [8, 'C'], [5, 'D']], [[13, 'H'], [13, 'S'], [2, 'C']]
+        pot_size = 9.0
+        chips_detection = {5: False, 6: False, 1: False, 2: True, 3: False, 4: False}
+        guy_to_right_bet_size = True
+        has_it_been_three_bet = False
+        no_players_to_act_ahead_of_me = 1
+        no_players_in_pot = 3
+        my_SPR_before_any_betting = 7.75
+        SPR_of_table_not_including_me = {6: 0.0, 1: 6.78, 2: 11.08, 3: 7.7, 4: 8147.44}
+        am_i_in_position_to_bettor = True
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': True,
+                             'checked_on_flop': False, 'pos_of_bettor_on_flop': 2}
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list,
+                                                                                                        suit_list,
+                                                                                                        flop1, flop2,
+                                                                                                        my_position,
+                                                                                                        extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position,
+                                                                       num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary,
+                                                                       hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information, no_players_to_act_ahead_of_me,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet,
+                                                                       no_players_in_pot, SPR_of_table_not_including_me,
+                                                                       am_i_in_position_to_bettor, chips_detection)
+        breakpoint()
+        assert action_on_flop == 'BET'
+        assert not check_raise_hand_condition
+
+# scenario16 45:40
+    def test_bot_run_scenario16(self):
+        """
+        See scenario 15 above comments.
+
+        I have nut house one flop, and other flop;
+        top pair with open-ended straight draw on rainbow flow.
+        Crucially I have 14 in my hand.
+        And two cards over 10
+        """
+        my_position = 5
+        num_list = [14, 13, 10, 9, 7, 2]
         suit_list = ['C', 'D', 'D', 'S', 'C', 'S']
         big_blind = 0.4
 
