@@ -135,6 +135,7 @@ class FlopHelper:
         # new_bot_run14_scenario13; but came across it a few times before
         # e.g. J 6 3 rainbow; where two gapper between bottom two cards; it is rated one_toned but it is 'weaker' one toned?
         # TODO: ADD IT LATER, maybe no need
+        #   Deifnitely worht adding, see latest bot run where my hand is Q Q 9 9 6 4 will be new_bot_run15
 
         # Inspiration from bot_run110_scenario1
         # If one-toned straight, check if the two straight draw cards are between first or second two
