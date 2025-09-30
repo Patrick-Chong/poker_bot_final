@@ -229,27 +229,45 @@ class TestScenarios(TestFlopScenarios):
 # scenario3 36:33
     def test_bot_run_scenario4(self):
         """
-        TODO: add the timestamp, I have not added it.
-            below is a copy and paste from previous scenario above
-
         I should be calling given SPR and my hand.
+
+        I have top set one board it is one-toned straight , other board bottom card paired.
+        I have two overpairs to the board.
+
+        my_spr is 4.5
+
+        Two players in pot and I am IP to both of them.
+        It's been bet but not 3-bet. I shoudl call.
+        (Doesn't matter but their SPR is 2 and 3).
+
+        CODEWISE:
+        - I have top set on one-toned straight board, other board is paired and I have two overpairs.
+        - My spr is >= 3.5
+        - It's been bet but not 3-bet
+        - There are EITHER two players already interested (i.e. one bet and a call). or two players to act after me.
+        OR
+        - Non-paired card on board paired flop is < 7, and I am IP to bettor.
+        THEN CALL.
         """
         my_position = 4
-        num_list = [14, 14, 6, 4, 3, 2]
-        suit_list = ['S', 'D', 'D', 'S', 'S', 'S']
-        big_blind = 0.4
+        num_list = [14, 12, 12, 10, 10, 7]
+        suit_list = ['C', 'S', 'H', 'H', 'D', 'C']
+        big_blind = 0.2
 
-        flop1, flop2 = [[9, 'C'], [6, 'H'], [4, 'C']], [[14, 'H'], [12, 'C'], [8, 'D']]
-        pot_size = 7.2
-        chips_detection = {3: True, 5: False, 6: False, 1: False, 2: False}
+        flop1, flop2 = [[5, 'S'], [4, 'H'], [4, 'C']], [[12, 'C'], [6, 'S'], [5, 'D']]
+        pot_size = 4.8
+        chips_detection = {4: False, 5: False, 6: False, 1: False, 2: True, 3: True}
         guy_to_right_bet_size = True
         has_it_been_three_bet = False
         no_players_to_act_ahead_of_me = 3
-        no_players_in_pot = 5
-        my_SPR_before_any_betting = 12
-        SPR_of_table_not_including_me = {3: 8, 5: 16.15, 6: 21.37, 1: 0.0, 2: 20.81}
-        am_i_in_position_to_bettor = False
-        extra_information = {}
+        no_players_in_pot = 6
+        my_SPR_before_any_betting = 5.67
+        SPR_of_table_not_including_me = {5: 2.31, 6: 3.5, 1: 9.3, 2: 2.2, 3: 3.19}
+        am_i_in_position_to_bettor = True
+        extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
+                             'checked_on_flop': False, 'pos_of_bettor_on_flop': 3, 'i_bet_on_turn': False,
+                             'opp_bet_on_turn': False, 'checked_on_turn': True, 'pos_of_bettor_on_turn': None,
+                             'my_on_river_action': 'FOLD'}
 
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list,
                                                                                                         flop1, flop2,
@@ -269,13 +287,16 @@ class TestScenarios(TestFlopScenarios):
         assert not check_raise_hand_condition
 
 
-# scenario5 51:32
+# scenario5 51:12
     def test_bot_run_scenario5(self):
         """
-        TODO: add the timestamp, I have not added it.
-            below is a copy and paste from previous scenario above
+        Consider calling? I don't have much on other board.
 
-        COnsider calling? I don't have much on other board.
+        I have top set one board, one-toned straight rainbow. Other flop overcards to my cards.
+        I have inside nut straight draw, but that's it. No backdoors even.
+
+        TODO: come back to this scenario, I think only call if more players in the pot, heads up I'm not in good share on other board
+            just getting free rolled.
         """
         my_position = 4
         num_list = [14, 14, 6, 4, 3, 2]
@@ -315,53 +336,14 @@ class TestScenarios(TestFlopScenarios):
 # scenario6 57:32
     def test_bot_run_scenario6(self):
         """
-        TODO: add the timestamp, I have not added it.
-            below is a copy and paste from previous scenario above
+        I am second last to act in full-ring game (IP).
 
-        SHould defo bet IP.
-        """
-        my_position = 4
-        num_list = [14, 14, 6, 4, 3, 2]
-        suit_list = ['S', 'D', 'D', 'S', 'S', 'S']
-        big_blind = 0.4
+        I have bottom set (7's) one flop; it is rainbow one-toned straight.
 
-        flop1, flop2 = [[9, 'C'], [6, 'H'], [4, 'C']], [[14, 'H'], [12, 'C'], [8, 'D']]
-        pot_size = 7.2
-        chips_detection = {3: True, 5: False, 6: False, 1: False, 2: False}
-        guy_to_right_bet_size = True
-        has_it_been_three_bet = False
-        no_players_to_act_ahead_of_me = 3
-        no_players_in_pot = 5
-        my_SPR_before_any_betting = 12
-        SPR_of_table_not_including_me = {3: 8, 5: 16.15, 6: 21.37, 1: 0.0, 2: 20.81}
-        am_i_in_position_to_bettor = False
-        extra_information = {}
+        Other board I Have second nut flush draw. inside straight to non-nut straight draw.
 
-        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list,
-                                                                                                        flop1, flop2,
-                                                                                                        my_position,
-                                                                                                        extra_information)
-
-        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position,
-                                                                       num_list, suit_list, big_blind,
-                                                                       hand_ratings_board1_summary,
-                                                                       hand_ratings_board2_summary, AMHOF,
-                                                                       extra_information, no_players_to_act_ahead_of_me,
-                                                                       my_SPR_before_any_betting, has_it_been_three_bet,
-                                                                       no_players_in_pot, SPR_of_table_not_including_me,
-                                                                       am_i_in_position_to_bettor, chips_detection)
-        breakpoint()
-        assert action_on_flop == 'BET'
-        assert not check_raise_hand_condition
-
-
-# scenario7 58:42 / 59:08
-    def test_bot_run_scenario7(self):
-        """
-        TODO: add the timestamp, I have not added it.
-            below is a copy and paste from previous scenario above
-
-        SHould defo bet IP.
+        TODO: come back, consider this scenario again. Right now I don't hate the check/fold.
+            it's just not that strong a hand and I can't see it playing well in future streets.
         """
         my_position = 4
         num_list = [14, 14, 6, 4, 3, 2]
@@ -401,11 +383,17 @@ class TestScenarios(TestFlopScenarios):
 # scenario8 1:05:34
     def test_bot_run_scenario8(self):
         """
-        TODO: add the timestamp, I have not added it.
-            below is a copy and paste from previous scenario above
+        Nut flush draw on both flops; both straight completed, and I have second nut straight on one flop.
+        Should CALL or BET for sure.
 
-        Nut flush draw on both flops; both completed, and I have second nut straight on one flop.
-        SHould CALL or BET for sure.
+        Should keep calling as long as SPR >= 3 imo, or board pairs.
+
+
+        CODEWISE:
+        - Nut flush draw (different flush draws) on both flops;
+        - CALL as long as SPR >= 3 between myself and opp.
+
+        - Or if opp's lowest SPR <= 2.5 on the flop, then call regardless, too much equity! 
         """
         my_position = 4
         num_list = [14, 14, 6, 4, 3, 2]

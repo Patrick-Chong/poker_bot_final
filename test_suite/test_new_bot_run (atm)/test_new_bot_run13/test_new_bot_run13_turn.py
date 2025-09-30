@@ -178,3 +178,57 @@ class TestScenarios(TestTurnScenarios):
         breakpoint()
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition
+
+
+# scenario7 58:42 / 59:08
+    def test_bot_run_scenario7(self):
+        """
+        TODO: add the timestamp, I have not added it.
+            below is a copy and paste from previous scenario above
+
+        SHould defo bet IP.
+        """
+        my_position = 4
+        num_list = [13, 10, 9, 8, 4, 2]
+        suit_list = ['C', 'H', 'H', 'S', 'C', 'D']
+        big_blind = 0.2
+
+        turn1, turn2 = [[11, 'C'], [10, 'D'], [7, 'H'], [2, 'C']], [[12, 'S'], [10, 'S'], [6, 'C'], [5, 'D']]
+        pot_size = 1.8
+        total_pot_incl_bets = 1.8
+        biggest_bet = 0
+        chips_detection = {4: False, 5: False, 6: False, 1: False, 2: False, 3: False}
+        guy_to_right_bet_size = False
+        has_it_been_three_bet = False
+        fold_tracker = {5: False, 6: False, 1: False, 2: False, 3: False, 4: False}
+        no_players_to_act_ahead_of_me = 2
+        no_players_in_pot = 6
+        my_SPR_before_any_betting = 16.5
+        SPR_of_table_not_including_me = {5: 21.83, 6: 19.08, 1: 34.3, 2: 15.76, 3: 33.72}
+        stack_tracker_start_of_street = {4: 29.7, 5: 39.3, 6: 34.35, 1: 61.74, 2: 28.37, 3: 60.7}
+        stack_tracker_my_turn_on_turn = {}
+        am_i_in_position_to_bettor = False
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
+                             'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False,
+                             'opp_bet_on_turn': False, 'checked_on_turn': True, 'pos_of_bettor_on_turn': None}
+        # action_on_turn = CALL
+
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[11, 'C'], [7, 'H'], [2, 'C']], [[12, 'S'], [10, 'S'], [6, 'C']],
+                               my_position, extra_information)
+
+        hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list,
+                                                                                                      suit_list, turn1,
+                                                                                                      turn2,
+                                                                                                      extra_information,
+                                                                                                      AMHOF)
+
+        action_on_turn, check_raise_hand_condition = self.analyse_turn(
+            guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+            hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT,
+            extra_information, no_players_to_act_ahead_of_me,
+            my_SPR_before_any_betting, has_it_been_three_bet,
+            no_players_in_pot, am_i_in_position_to_bettor, AMHOF, SPR_of_table_not_including_me,
+            extra_information.get('pos_of_bettor_on_flop'), chips_detection)
+        breakpoint()
+        assert action_on_turn == 'BET'
+        assert not check_raise_hand_condition
