@@ -1320,7 +1320,23 @@ class AnalyseFlopDecision:
         if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.nothing_completed_flop2) or \
             (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.nothing_completed_flop1):
             if guy_to_right_bet_size and not has_it_been_three_bet:
+                return 'CALL', False
+
+        # new_bot_run13_scenario1 flopped top set one toned flush flop
+        # other flop I have an overpair to the rainbow flop; two backdoor flush draw and one backdoor wrap;
+        # code that if I have any two of them, including overpair, then BET / CALL a bet.
+        if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flop1_one_toned and
+                ([AMHOF.overpair_on_flop2, AMHOF.flopped_backdoor_wrap_on_flop2, AMHOF.flopped_backdoor_some_flush_draw_flop2,
+         ].count(True) >= 2 or AMHOF.flopped_two_backdoor_flush_draws_flop2)) or \
+           (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.flop2_one_toned and
+                ([AMHOF.overpair_on_flop1, AMHOF.flopped_backdoor_wrap_on_flop1, AMHOF.flopped_backdoor_some_flush_draw_flop1,
+         ].count(True) >= 2 or AMHOF.flopped_two_backdoor_flush_draws_flop1)):
+            if not guy_to_right_bet_size:
                 return 'BET', False
+            else:
+                if not has_it_been_three_bet:
+                    return 'CALL', False
+
 
         # Check/Folding
         if guy_to_right_bet_size:

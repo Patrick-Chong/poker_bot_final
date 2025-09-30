@@ -33,32 +33,37 @@ class TestScenarios(TestFlopScenarios):
     # scenario1 3:14
     def test_bot_run_scenario1(self):
         """
-        TODO: add the timestamp, I have not added it.
-            below is a copy and paste from previous scenario above
-
         Full-ring I am OOP.
 
         I have top set on one-toned flush flop.
-        Other flop nothing com0pelted rianbow, and I have overpair.
+        Other flop nothing completed, and I have overpair; it is rainbow, and low cards.
+        (I have two backdoor flush draw and backdoor wrap)
 
         I think given high SPR I should bet to see where I am, but bet for sure.
-        """
-        my_position = 4
-        num_list = [14, 14, 6, 4, 3, 2]
-        suit_list = ['S', 'D', 'D', 'S', 'S', 'S']
-        big_blind = 0.4
 
-        flop1, flop2 = [[9, 'C'], [6, 'H'], [4, 'C']], [[14, 'H'], [12, 'C'], [8, 'D']]
-        pot_size = 7.2
-        chips_detection = {3: True, 5: False, 6: False, 1: False, 2: False}
+        Codewise:
+        - top set on one-toned flush board and other board rainbow with any two backdoor flush/wrap draws/overpair;
+        since a board pair would not be terrible.
+        No one bet before you -> BET, or CALL a bet.
+        """
+        my_position = 2
+        num_list = [12, 10, 10, 9, 5, 2]
+        suit_list = ['C', 'H', 'C', 'D', 'C', 'H']
+        big_blind = 0.2
+
+        flop1, flop2 = [[8, 'S'], [3, 'H'], [2, 'C']], [[10, 'S'], [7, 'D'], [3, 'S']]
+        pot_size = 2.4
+        chips_detection = {2: False, 3: True, 4: False, 5: False, 6: False, 1: False}
         guy_to_right_bet_size = True
         has_it_been_three_bet = False
-        no_players_to_act_ahead_of_me = 3
-        no_players_in_pot = 5
-        my_SPR_before_any_betting = 12
-        SPR_of_table_not_including_me = {3: 8, 5: 16.15, 6: 21.37, 1: 0.0, 2: 20.81}
+        no_players_to_act_ahead_of_me = 4
+        no_players_in_pot = 6
+        my_SPR_before_any_betting = 11.67
+        SPR_of_table_not_including_me = {3: 17.97, 4: 12.54, 5: 5.6, 6: 4.67, 1: 11.23}
         am_i_in_position_to_bettor = False
-        extra_information = {}
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
+                             'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False,
+                             'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 2}
 
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list,
                                                                                                         flop1, flop2,
