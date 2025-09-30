@@ -25,7 +25,7 @@ class AnalyseFlopDecision:
                           AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                           extra_information, flopped_something_weak_flop1, flopped_something_weak_flop2,
                           has_it_been_three_bet, no_players_in_pot, my_SPR_before_any_betting,
-                          highest_SPR_of_other_players_in_pot, in_position):
+                          highest_SPR_of_other_players_in_pot, in_position, highest_spr_of_bettors_and_callers):
 
         # rr1_flop scenario6 I have nut house (tcp) non-shared in position to bettor, if others behind me
         # should just call rather than raise, you want more players in!
@@ -118,6 +118,17 @@ class AnalyseFlopDecision:
             # Then betting on the turn if I still have nut house- if I do then get it in, otherwise consider folding
             return 'CALL', True
 
+        # new_bot_run13_scenario2; it was running through code directly below this;
+        # I have nut house with 4 or more overs;
+        # other flop is rainbow, and I have two pair with top pair, and top pair is ace
+        # SPR between myself and opp who bet is <= 7.5
+        if (AMHOF.flopped_nut_house_on_flop1 and sum(num >= AMHOF.flop1_nums[2] for num in self.num_list) >= 4 and
+                self.num_list[0] == 14 and AMHOF.flopped_two_pair_with_top_pair_flop2 and AMHOF.is_flop2_rainbow) or \
+              (AMHOF.flopped_nut_house_on_flop2 and sum(num >= AMHOF.flop2_nums[2] for num in self.num_list) >= 4 and
+                self.num_list[0] == 14 and AMHOF.flopped_two_pair_with_top_pair_flop1 and AMHOF.is_flop1_rainbow):
+            if my_SPR_before_any_betting <= 7 or highest_spr_of_bettors_and_callers <= 7:
+                return 'BET', False
+
         # Nut house + nothing completed on other flop and I have nothing on other flop
         if (AMHOF.flopped_nut_house_on_flop1 and AMHOF.nothing_completed_flop2) or \
                 (AMHOF.flopped_nut_house_on_flop2 and AMHOF.nothing_completed_flop1):
@@ -195,7 +206,7 @@ class AnalyseFlopDecision:
                                           AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                           extra_information, flopped_something_weak_flop1, flopped_something_weak_flop2,
                                           has_it_been_three_bet, no_players_in_pot, my_SPR_before_any_betting,
-                                          highest_SPR_of_other_players_in_pot, in_position)
+                                          highest_SPR_of_other_players_in_pot, in_position, highest_spr_of_bettors_and_callers)
 
         # if SPR is <= 1; if I have any sort of house or trips -> BET and get it in
         if my_SPR_before_any_betting <= 1.5 or highest_SPR_of_other_players_in_pot <= 1.5:
@@ -1322,6 +1333,26 @@ class AnalyseFlopDecision:
             if guy_to_right_bet_size and not has_it_been_three_bet:
                 return 'BET', False
 
+        # new_bot_run13_scenario3 same flush draw on both flops, and I have baby flush draw
+        # I have top set on one flop that is one toned flush
+        # Other flop I have inside straight draw; any straight draw will do
+        # I am third last to act in a 6-person pot
+        # my SPR is 9, but code 7, no one bet, so BET, if someone bet and not 3-bet then call.
+        if AMHOF.flopped_any_flush_draw_flop1 and AMHOF.flopped_any_flush_draw_flop2 and [
+            self.nut_flush_draw_nums_on_flop1, self.nut_flush_draw_suit_on_flop1] == [
+            self.nut_flush_draw_nums_on_flop2, self.nut_flush_draw_suit_on_flop2]:
+            if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flop1_one_toned and (
+                    AMHOF.flopped_inside_straight_draw_on_flop2 or AMHOF.flopped_any_straight_or_wrap_draw_flop2)) or \
+                (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.flop2_one_toned and (
+                        AMHOF.flopped_inside_straight_draw_on_flop1 or AMHOF.flopped_any_straight_or_wrap_draw_flop1)):
+                if in_position or no_players_in_pot == 6 and no_players_to_act_ahead_of_me <= 2:
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+                    else:
+                        if not has_it_been_three_bet:
+                            return 'CALL', False
+
+
         # Check/Folding
         if guy_to_right_bet_size:
             return 'FOLD', False
@@ -1997,9 +2028,9 @@ class AnalyseFlopDecision:
         number_of_bettors_and_callers = len(pos_of_bettors_and_callers)
         if guy_to_right_bet_size:
             lowest_spr_of_bettors_and_callers = min(
-                SPR_of_table_not_including_me.get(opp) for opp in pos_of_bettors_and_callers if opp!=my_position)
+                SPR_of_table_not_including_me.get(opp) for opp in pos_of_bettors_and_callers if opp!=my_position and chips_detection[opp])
             highest_spr_of_bettors_and_callers = max(
-                SPR_of_table_not_including_me.get(opp) for opp in pos_of_bettors_and_callers if opp!=my_position)
+                SPR_of_table_not_including_me.get(opp) for opp in pos_of_bettors_and_callers if opp!=my_position and chips_detection[opp])
 
         # Danger_zone_spr;
         # This is to help with cases where I DO NOT have nutted hand and my hand is potentially dominated

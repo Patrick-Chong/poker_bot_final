@@ -2099,8 +2099,6 @@ class FillHandOnFlop(FlopHelper):
         flopped_any_wrap_non_dominated_on_rainbow_flop2 = False if not self.is_flop2_rainbow else flopped_any_wrap_non_dominated_on_rainbow_flop2
         return flopped_any_wrap_non_dominated_on_rainbow_flop1, flopped_any_wrap_non_dominated_on_rainbow_flop2
 
-        
-
     def nut_flush_draw_both_flops(self):
         """
         Returns True if I have the nut flush draw on both boards and neither board is paired.
