@@ -427,7 +427,7 @@ class TheRiver(TheTurn):
 		(LEFT, UPPER, RIGHT, LOWER)
 		"""
 		river1_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_river1.png", region=(
-			1098, 780, 26, 32))
+			1097, 781, 26, 32))
 		river2_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_river2.png", region=(
 			1092, 900, 28, 31))
 		river1_image_path = f"{sys.path[0]}/photo_dump/ss_of_river1.png"
