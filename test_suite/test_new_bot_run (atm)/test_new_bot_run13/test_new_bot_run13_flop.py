@@ -393,24 +393,28 @@ class TestScenarios(TestFlopScenarios):
         - Nut flush draw (different flush draws) on both flops;
         - CALL as long as SPR >= 3 between myself and opp.
 
-        - Or if opp's lowest SPR <= 2.5 on the flop, then call regardless, too much equity! 
+        - Or if opp's lowest SPR <= 2.5 on the flop, then call regardless, too much equity!
         """
-        my_position = 4
-        num_list = [14, 14, 6, 4, 3, 2]
-        suit_list = ['S', 'D', 'D', 'S', 'S', 'S']
-        big_blind = 0.4
+        my_position = 3
+        num_list = [14, 14, 13, 10, 4, 2]
+        suit_list = ['S', 'C', 'H', 'H', 'C', 'S']
+        big_blind = 0.2
 
-        flop1, flop2 = [[9, 'C'], [6, 'H'], [4, 'C']], [[14, 'H'], [12, 'C'], [8, 'D']]
-        pot_size = 7.2
-        chips_detection = {3: True, 5: False, 6: False, 1: False, 2: False}
+        flop1, flop2 = [[6, 'C'], [5, 'H'], [3, 'C']], [[7, 'S'], [6, 'S'], [3, 'D']]
+        pot_size = 1.0
+        chips_detection = {3: False, 4: False, 5: False, 6: True, 1: False, 2: False}
         guy_to_right_bet_size = True
         has_it_been_three_bet = False
-        no_players_to_act_ahead_of_me = 3
-        no_players_in_pot = 5
-        my_SPR_before_any_betting = 12
-        SPR_of_table_not_including_me = {3: 8, 5: 16.15, 6: 21.37, 1: 0.0, 2: 20.81}
+        no_players_to_act_ahead_of_me = 1
+        no_players_in_pot = 3
+        my_SPR_before_any_betting = 76.42
+        SPR_of_table_not_including_me = {4: 0.0, 5: 13.4, 6: 32.32, 1: 8.2, 2: 0.0}
         am_i_in_position_to_bettor = False
-        extra_information = {}
+        extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
+                             'checked_on_flop': False, 'pos_of_bettor_on_flop': 6, 'i_bet_on_turn': True,
+                             'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 1,
+                             'my_on_river_action': 'CALL'}
+        # action_on_flop = FOLD
 
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list,
                                                                                                         flop1, flop2,

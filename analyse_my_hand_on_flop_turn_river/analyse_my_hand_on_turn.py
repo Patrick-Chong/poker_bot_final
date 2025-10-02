@@ -2224,7 +2224,7 @@ class AnalyseTurnDecision:
                         if sum(chips_detection[opp] for opp in chips_detection if opp != my_position) >= 2:
                             return True, 'CALL', False
             # Better to take free card OOP
-        
+        breakpoint()
         # Bot_run41_scenario1; same nut flush draw both turns, set as well on one
         if AMHOT.turned_nut_flush_draw_turn1 and AMHOT.turned_nut_flush_draw_turn2:
             if guy_to_right_bet_size:

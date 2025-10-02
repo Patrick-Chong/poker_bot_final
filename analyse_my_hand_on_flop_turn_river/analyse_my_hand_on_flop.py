@@ -830,7 +830,6 @@ class AnalyseFlopDecision:
                         if not has_it_been_three_bet:
                             return 'CALL', False
 
-
         # Check/Folding
         if guy_to_right_bet_size:
             return 'FOLD', False
@@ -1965,6 +1964,14 @@ class AnalyseFlopDecision:
                     # TODO: add some method do determine how much behind I have then fold if it is >= 2
                     #   otherwise call.
                     return 'FOLD', False
+
+        # new_bot_run13_scenario8 nut flush draw on both flops, and second nut straight,
+        # but just code both nut flush draws; as long as SPR >= 4, keep calling because you have enough equity
+        # if drawing to nut flush on BOTH boards.
+        if (AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_nut_flush_draw_flop2):
+            if my_SPR_before_any_betting >= 3.5:
+                if guy_to_right_bet_size and not has_it_been_three_bet:
+                    return 'CALL', False
 
         if guy_to_right_bet_size:
             return 'FOLD', False
