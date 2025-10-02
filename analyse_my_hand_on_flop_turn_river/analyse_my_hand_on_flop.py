@@ -811,6 +811,26 @@ class AnalyseFlopDecision:
                 if no_players_to_act_ahead_of_me == 0:
                     return 'BET', False
 
+        # new_bot_run13_scenario4 flopped top set one toned flop;
+        # other flop bottom card paired and I have two overpairs.
+        # it's been BET but no 3-bet and EITHER
+        # two players already in pot OR two left to act behind me.
+        # OR I am hu with opp and non-paired card is < 7.
+        if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flop1_one_toned and
+                AMHOF.high_or_low_paired_board_flop2=='low' and AMHOF.flopped_two_overpairs_on_flop2) or \
+            (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.flop2_one_toned and
+                AMHOF.high_or_low_paired_board_flop1=='low' and AMHOF.flopped_two_overpairs_on_flop1):
+            if guy_to_right_bet_size and my_SPR_before_any_betting >= 3:
+                if list(chips_detection.values()).count(True) >= 2 or no_players_to_act_ahead_of_me >= 2:
+                    if not has_it_been_three_bet:
+                        return 'CALL', False
+                elif am_i_in_position_to_bettor:
+                    if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flop2_nums[2] < 7) or \
+                        (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.flop1_nums[2] < 7):
+                        if not has_it_been_three_bet:
+                            return 'CALL', False
+
+
         # Check/Folding
         if guy_to_right_bet_size:
             return 'FOLD', False
