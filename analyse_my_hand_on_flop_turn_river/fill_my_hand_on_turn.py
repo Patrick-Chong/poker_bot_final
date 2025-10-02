@@ -466,6 +466,9 @@ class FillMyHandOnTurn:
         self.turned_straight_on_board_paired_turn1 = self.straight_completed_paired_turn_gen[0]
         self.turned_straight_on_board_paired_turn2 = self.straight_completed_paired_turn_gen[1]
 
+        # Nums that complete nut straight on both turns are different
+        self.nums_completing_nut_straight_on_turns_different = self.nums_completing_nut_straight_on_turns_different_gen()
+
 
     def my_hand_ratings_on_both_turns(self):
         hand_ratings_turn1_made = dict()
@@ -1131,6 +1134,14 @@ class FillMyHandOnTurn:
         # TODO: I think okay not to nullify? If I do want to can nullify with flush_completed_paired_turn
 
         return straight_completed_paired_turn1, straight_completed_paired_turn2
+
+    def nums_completing_nut_straight_on_turns_different_gen(self):
+        if self.two_card_combi_completing_straight_on_turn1 and self.two_card_combi_completing_straight_on_turn2:
+            if self.two_card_combi_completing_straight_on_turn1[0] == self.two_card_combi_completing_straight_on_turn2[0]:
+                return False
+            else:
+                return True
+        return None
 
     def turned_nut_flush_above_ten_turn(self):
         turned_nut_flush_above_ten_turn1 = False

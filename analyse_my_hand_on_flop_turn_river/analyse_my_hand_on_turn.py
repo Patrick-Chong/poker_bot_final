@@ -1610,12 +1610,13 @@ class AnalyseTurnDecision:
         # new_bot_run13_scenario7; AKQJ10 straight, other turn straight completed on turn and I have set.
         # neither straights were completed on the flop, and it was checked round on the flop.
         # highest SPR is 5; I should get it in, because if I call, it leaves SPR <= 1 on the river.
-        # TODO: before uncommenting the above check that the straights complete with different cards!
-        # if extra_information.get('checked_on_flop') and not AMHOF.is_straight_completed_on_flop1 and not AMHOF.is_straight_completed_on_flop2:
-        #     if (AMHOT.turned_nut_straight_turn1 and AMHOT.turned_some_set_turn2 and not AMHOT.did_flush_completed_on_turn2) or \
-        #         (AMHOT.turned_nut_straight_turn2 and AMHOT.turned_some_set_turn1 and not AMHOT.did_flush_completed_on_turn1):
-        #         if higest_SPR_of_other_players_in_pot <= 6.5 or my_SPR_before_any_betting <= 6.5:
-        #             return 'BET', True
+        if extra_information.get('checked_on_flop') and not AMHOF.is_straight_completed_on_flop1 and not AMHOF.is_straight_completed_on_flop2:
+            if (AMHOT.turned_nut_straight_turn1 and AMHOT.turned_some_set_turn2 and not AMHOT.did_flush_completed_on_turn2) or \
+                (AMHOT.turned_nut_straight_turn2 and AMHOT.turned_some_set_turn1 and not AMHOT.did_flush_completed_on_turn1):
+                # Check nut straights are different
+                if AMHOT.nums_completing_nut_straight_on_turns_different:
+                    if higest_SPR_of_other_players_in_pot <= 6.5 or my_SPR_before_any_betting <= 6.5:
+                        return 'BET', True
 
         # same as above nut straight MADE ON TURN, but with weaker draw
         if (straight_completed_on_turn_not_flop1 and hand_ratings_turn2_summary.get('weaker_draw')) or \

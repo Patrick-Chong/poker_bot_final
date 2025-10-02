@@ -194,12 +194,13 @@ class TestScenarios(TestTurnScenarios):
         Given how ti was played.
         It was checked on the flop too.
 
-        TODO: one thing worth checking is that the other straight that completed DOES NOT
+        TODO: (DONEEEEEE)
+            one thing worth checking is that the other straight that completed DOES NOT
             share any straight completing cards with the AKQJ10 straight that I hit, because
             that makes it likely for other person to have both straights;
             but then again the SPR is 'low' enough to just get it in.
 
-            I've commented out the code for now until I add that check**
+            DONE: see nums_completing_nut_straight_on_turns_different
         """
         my_position = 4
         num_list = [14, 11, 11, 7, 7, 6]
@@ -208,8 +209,6 @@ class TestScenarios(TestTurnScenarios):
 
         turn1, turn2 = [[13, 'S'], [12, 'H'], [10, 'D'], [7, 'S']], [[14, 'H'], [9, 'S'], [7, 'D'], [6, 'H']]
         pot_size = 4.8
-        total_pot_incl_bets = 9.6
-        biggest_bet = 4.8
         chips_detection = {4: False, 5: False, 6: False, 1: True, 2: False, 3: False}
         guy_to_right_bet_size = True
         has_it_been_three_bet = False
@@ -280,6 +279,57 @@ class TestScenarios(TestTurnScenarios):
         # action_on_turn = CALL
 
         AMHOF = FillHandOnFlop(num_list, suit_list, [[6, 'C'], [5, 'H'], [3, 'C']], [[7, 'S'], [6, 'S'], [3, 'D']],
+                               my_position, extra_information)
+
+        hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list,
+                                                                                                      suit_list, turn1,
+                                                                                                      turn2,
+                                                                                                      extra_information,
+                                                                                                      AMHOF)
+
+        action_on_turn, check_raise_hand_condition = self.analyse_turn(
+            guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+            hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT,
+            extra_information, no_players_to_act_ahead_of_me,
+            my_SPR_before_any_betting, has_it_been_three_bet,
+            no_players_in_pot, am_i_in_position_to_bettor, AMHOF, SPR_of_table_not_including_me,
+            extra_information.get('pos_of_bettor_on_flop'), chips_detection)
+        breakpoint()
+        assert action_on_turn == 'BET'
+        assert not check_raise_hand_condition
+
+
+# scenario new bot run 22 - emergency; check the logs later
+    def test_bot_run_scenario9(self):
+        """
+        Was checked on the flop, on the turn I don't have much but boards are completed and someone bets and I am raising??
+
+        It's folding... not sure what it was doing betting in real game???
+
+        TODO: it will be new bot run 22
+        Check the logs later. V IMP, I would have lose a lot if it played through.
+
+        Only thing I can think of is that the program ran slowly and it got the BET from the flop??
+        """
+        my_position = 4
+        num_list = [14, 13, 13, 11, 9, 8]
+        suit_list = ['H', 'C', 'D', 'H', 'H', 'C']
+        big_blind = 1
+
+        turn1, turn2 = [[11, 'D'], [10, 'D'], [8, 'D'], [6, 'C']], [[11, 'C'], [9, 'S'], [3, 'S'], [2, 'S']]
+        pot_size = 30
+        chips_detection = {4: False, 5: False, 6: True, 1: True, 2: False, 3: False}
+        guy_to_right_bet_size = True
+        has_it_been_three_bet = False
+        no_players_to_act_ahead_of_me = 2
+        no_players_in_pot = 6
+        my_SPR_before_any_betting = 6.5
+        SPR_of_table_not_including_me = {5: 21.83, 6: 19.08, 1: 34.3, 2: 15.76, 3: 33.72}
+        am_i_in_position_to_bettor = True
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
+                             'checked_on_flop': True, 'pos_of_bettor_on_flop': None}
+
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[11, 'D'], [10, 'D'], [6, 'C']], [[11, 'C'], [3, 'S'], [2, 'S']],
                                my_position, extra_information)
 
         hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list,
