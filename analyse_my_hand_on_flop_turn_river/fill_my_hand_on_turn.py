@@ -1948,7 +1948,6 @@ class FillMyHandOnTurn:
     def turned_second_nut_straight_turn(self):
         turned_second_nut_straight_turn1 = False
         turned_second_nut_straight_turn2 = False
-
         if len(self.two_card_combi_completing_straight_on_turn1) >= 2:
             if all(card in self.num_list for card in self.two_card_combi_completing_straight_on_turn1[1]):
                 turned_second_nut_straight_turn1 = True
@@ -2542,10 +2541,14 @@ class FillMyHandOnTurn:
         return turned_trips_tcp_with_three_or_more_overcards_turn1, turned_trips_tcp_with_three_or_more_overcards_turn2
 
     def turned_trips_tcp_with_four_or_more_overcards(self):
-        turned_trips_tcp_with_four_or_more_overcards_turn1 = True if self.turned_trips_tcp_with_overcards_turn1 and sum(
-            num for num in self.num_list if num > self.turn1_nums[2]) >= 4 else False
-        turned_trips_tcp_with_four_or_more_overcards_turn2 = True if self.turned_trips_tcp_with_overcards_turn2 and sum(
-            num for num in self.num_list if num > self.turn2_nums[2]) >= 4 else False
+        """
+        What I did later was remove the trips card; because if it is tcp of course one of the overcards
+        will be the trips card, which should not count.
+        """
+        num_list_without_trips_card_turn1 = [num for num in self.num_list if num != self.turn1_nums[0]]
+        num_list_without_trips_card_turn2 = [num for num in self.num_list if num != self.turn2_nums[0]]
+        turned_trips_tcp_with_four_or_more_overcards_turn1 = True if self.turned_trips_tcp_with_overcards_turn1 and num_list_without_trips_card_turn1.count(num for num in self.num_list if num > self.turn1_nums[2]) >= 4 else False
+        turned_trips_tcp_with_four_or_more_overcards_turn2 = True if self.turned_trips_tcp_with_overcards_turn2 and num_list_without_trips_card_turn2.count(num for num in self.num_list if num > self.turn2_nums[2]) >= 4 else False
         return turned_trips_tcp_with_four_or_more_overcards_turn1, turned_trips_tcp_with_four_or_more_overcards_turn2
 
     def turned_set_with_something_completed(self):

@@ -961,6 +961,15 @@ class AnalyseTurnDecision:
             if in_position and not guy_to_right_bet_size and extra_information.get('checked_on_flop'):
                 return 'BET', False
 
+        # new_bot_run13_scenario1 quite a specific scenario, but important
+        # It is a follow on from the flop; where I have nut house one flop and other one I have two pair with top pair and top pair is ace,
+        # nothing completed and rainbow flop.
+        # On the turn whatever happens lowest SPR between myself and opp is <= 2 ->BET and get it in.
+        if my_SPR_before_any_betting <= 2 or higest_SPR_of_other_players_in_pot <= 2:
+            if (AMHOF.flopped_nut_house_on_flop1 and AMHOF.flopped_two_pair_with_top_pair_flop2 and AMHOF.is_flop2_rainbow and AMHOF.nothing_completed_flop2) or \
+                (AMHOF.flopped_nut_house_on_flop2 and AMHOF.flopped_two_pair_with_top_pair_flop1 and AMHOF.is_flop1_rainbow and AMHOF.nothing_completed_flop1):
+                return 'BET', False
+
         # Check folding, my hand is not strong enough
         if not guy_to_right_bet_size:
             return 'CALL', False
@@ -1598,6 +1607,16 @@ class AnalyseTurnDecision:
                 return 'CALL', False
             return 'BET', True
 
+        # new_bot_run13_scenario7; AKQJ10 straight, other turn straight completed on turn and I have set.
+        # neither straights were completed on the flop, and it was checked round on the flop.
+        # highest SPR is 5; I should get it in, because if I call, it leaves SPR <= 1 on the river.
+        # TODO: before uncommenting the above check that the straights complete with different cards!
+        # if extra_information.get('checked_on_flop') and not AMHOF.is_straight_completed_on_flop1 and not AMHOF.is_straight_completed_on_flop2:
+        #     if (AMHOT.turned_nut_straight_turn1 and AMHOT.turned_some_set_turn2 and not AMHOT.did_flush_completed_on_turn2) or \
+        #         (AMHOT.turned_nut_straight_turn2 and AMHOT.turned_some_set_turn1 and not AMHOT.did_flush_completed_on_turn1):
+        #         if higest_SPR_of_other_players_in_pot <= 6.5 or my_SPR_before_any_betting <= 6.5:
+        #             return 'BET', True
+
         # same as above nut straight MADE ON TURN, but with weaker draw
         if (straight_completed_on_turn_not_flop1 and hand_ratings_turn2_summary.get('weaker_draw')) or \
                 (straight_completed_on_turn_not_flop2 and hand_ratings_turn1_summary.get('weaker_draw')):
@@ -2073,13 +2092,18 @@ class AnalyseTurnDecision:
         # I BET on flop, and I am OOP heads up on turn, SPR is 6 btw myself and opp; should BET or check raise.
         # I prefer BET for some reason, but can change later on
         # I'm writing it so that I can add more hands here later in similar situation where top set on flop but second set on turn
-
         if AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOT.nothing_completed_turn1:
             if AMHOT.turned_nut_straight_draw_turn2 and AMHOT.turned_flush_draw_above_ten_turn2:
-                return True, 'BET', True
+                return False, 'BET', True
+
+        # HELL YES; the below was added for dr18 above.
+        # new_bot_run13_scenario3; I think need to be careful with this because someone legit could turn a higher set; so need to confine this to 'lower' SPR
+        # Say 3?
+        # TODO check the dr18 scenario SPR is also <= 3
         if AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOT.nothing_completed_turn2:
             if AMHOT.turned_nut_straight_draw_turn1 and AMHOT.turned_flush_draw_above_ten_turn1:
-                return True, 'BET', True
+                if my_SPR_before_any_betting <= 3 or higest_SPR_of_other_players_in_pot <= 3:
+                    return False, 'BET', True
 
         # bot_run25_scenario2_on_turn top_set_turn1 nothing complete with flush and straight draw other turn
         # N.B. if I have middle set with top card blocker, I code it as top set!
@@ -2223,8 +2247,7 @@ class AnalyseTurnDecision:
                         # Continue only if more than one player in pot
                         if sum(chips_detection[opp] for opp in chips_detection if opp != my_position) >= 2:
                             return True, 'CALL', False
-            # Better to take free card OOP
-        breakpoint()
+
         # Bot_run41_scenario1; same nut flush draw both turns, set as well on one
         if AMHOT.turned_nut_flush_draw_turn1 and AMHOT.turned_nut_flush_draw_turn2:
             if guy_to_right_bet_size:
