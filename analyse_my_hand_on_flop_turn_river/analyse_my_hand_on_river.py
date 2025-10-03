@@ -714,6 +714,10 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
             elif self.num_list.count(self.river1_nums[0]) >= 2:
                 # If I have the nut overhouse ; only losing to quads
                 return 'BET', True
+            # new_bot_run13_scenario2 ; checked on flop and turn
+            if extra_information.get('checked_on_flop') and extra_information.get('checked_on_turn'):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
             else:
                 # bot_run41_scenario1
                 if not guy_to_right_bet_size:
@@ -1076,9 +1080,9 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         # if I hit some straight vs. if I did not.
         if no_players_in_pot <= 3 and no_players_to_act_ahead_of_me <= 1:
             if extra_information.get('checked_on_turn'):
-                if (AMHOT.did_flush_completed_on_turn1 and AMHOR.did_flush_completed_on_river1 and AMHOR.rivered_flush_draw_above_ten_turn1 and
+                if (AMHOT.did_flush_completed_on_turn1 and AMHOR.did_flush_completed_on_river1 and AMHOR.rivered_flush_above_ten_turn1 and
                     AMHOR.nothing_completed_river2) or \
-                    (AMHOT.did_flush_completed_on_turn2 and AMHOR.did_flush_completed_on_river2 and AMHOR.rivered_flush_draw_above_ten_turn2 and
+                    (AMHOT.did_flush_completed_on_turn2 and AMHOR.did_flush_completed_on_river2 and AMHOR.rivered_flush_above_ten_turn2 and
                      AMHOR.nothing_completed_river1):
                     if not guy_to_right_bet_size:
                         return 'BET', False
@@ -1088,7 +1092,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         if no_players_in_pot <= 3:
             if extra_information.get('checked_on_turn'):
                 # river 1
-                if (AMHOT.did_flush_completed_on_turn1 and AMHOR.did_flush_completed_on_river1 and AMHOR.rivered_flush_draw_above_ten_turn1 and
+                if (AMHOT.did_flush_completed_on_turn1 and AMHOR.did_flush_completed_on_river1 and AMHOR.rivered_flush_above_ten_turn1 and
                         (self.not_obvious_straight_completed_on_river2 or AMHOT.did_straight_complete_on_turn2)):
                     if guy_to_right_bet_size:
                         if not has_it_been_three_bet:
@@ -1098,7 +1102,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     else:
                         return 'BET', False
                 # river2
-                if (AMHOT.did_flush_completed_on_turn2 and AMHOR.did_flush_completed_on_river2 and AMHOR.rivered_flush_draw_above_ten_turn2 and
+                if (AMHOT.did_flush_completed_on_turn2 and AMHOR.did_flush_completed_on_river2 and AMHOR.rivered_flush_above_ten_turn2 and
                         (self.not_obvious_straight_completed_on_river1 or AMHOT.did_straight_complete_on_turn1)):
                     if guy_to_right_bet_size:
                         if not has_it_been_three_bet:

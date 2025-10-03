@@ -65,9 +65,9 @@ class FillMyHandOnRiver:
         self.rivered_second_nut_flush_river2 = self.rivered_second_nut_flush_river[1]
 
         # ten high flush at least
-        self.rivered_flush_draw_above_ten = self.rivered_flush_draw_above_ten_river()
-        self.rivered_flush_draw_above_ten_turn1 = self.rivered_flush_draw_above_ten[0]
-        self.rivered_flush_draw_above_ten_turn2 = self.rivered_flush_draw_above_ten[1]
+        self.rivered_flush_above_ten = self.rivered_flush_above_ten_river()
+        self.rivered_flush_above_ten_turn1 = self.rivered_flush_above_ten[0]
+        self.rivered_flush_above_ten_turn2 = self.rivered_flush_above_ten[1]
 
         # Did straight complete
         self.any_straight_completed_on_river_generator = self.any_straight_completed_on_river()
@@ -227,8 +227,8 @@ class FillMyHandOnRiver:
         # sth_strong_nothing_completed_on_river or sth_strong_completed_on_river
         hand_ratings_river2['sth_strong_nothing_completed_on_river']['any_set_nothing_complete'] = True if self.did_i_river_set_nothing_complete_river2 else False
         hand_ratings_river2['sth_strong_nothing_completed_on_river']['top_two_pair_nothing_complete'] = self.did_i_river_top_two_pair_nothing_complete_river2
-        hand_ratings_river2['sth_strong_completed_on_river']['trips_tcp'] = True if self.did_i_river_quads_or_house_on_river2 == 'trips_tcp' else False
-        hand_ratings_river2['sth_strong_completed_on_river']['trips_bcp'] = True if self.did_i_river_quads_or_house_on_river2 == 'trips_bcp' else False
+        hand_ratings_river2['sth_strong_completed_on_river']['trips_tcp_no_flush_complete'] = True if self.did_i_river_quads_or_house_on_river2 == 'trips_tcp' and not self.did_flush_completed_on_river2 else False
+        hand_ratings_river2['sth_strong_completed_on_river']['trips_bcp_no_flush_complete'] = True if self.did_i_river_quads_or_house_on_river2 == 'trips_bcp' and not self.did_flush_completed_on_river2 else False
         hand_ratings_river2['sth_strong_completed_on_river']['nut_house_with_overhouse_avail'] = True if self.did_i_river_quads_or_house_on_river2 == 'nut_house_with_overhouse_avail' else False
         
         hand_ratings_river2['sth_strong_completed_on_river']['some_house'] = True if self.did_i_river_quads_or_house_on_river2 == 'some_house' else False
@@ -246,7 +246,6 @@ class FillMyHandOnRiver:
 
         hand_ratings_river2_summary['non_shared_nuts'] = True if any([card for card in hand_ratings_river2['non_shared_nuts'].values()]) else False
         hand_ratings_river2_summary['shared_nuts'] = True if any([card for card in hand_ratings_river2['shared_nuts'].values()]) else False
-        breakpoint()
         hand_ratings_river2_summary['sth_strong_nothing_completed_on_river'] = True if any([card for card in hand_ratings_river2['sth_strong_nothing_completed_on_river'].values()]) else False
         hand_ratings_river2_summary['sth_strong_completed_on_river'] = True if any([card for card in hand_ratings_river2['sth_strong_completed_on_river'].values()]) else False
 
@@ -363,9 +362,9 @@ class FillMyHandOnRiver:
 
         return rivered_second_nut_flush_on_river1, rivered_second_nut_flush_on_river2
 
-    def rivered_flush_draw_above_ten_river(self):
-        rivered_flush_draw_above_ten_turn1 = False
-        rivered_flush_draw_above_ten_turn2 = False
+    def rivered_flush_above_ten_river(self):
+        rivered_flush_above_ten_turn1 = False
+        rivered_flush_above_ten_turn2 = False
         num_of_my_flush_river1 = 0
         num_of_my_flush_river2 = 0
         if self.did_flush_completed_on_river1 and self.nut_flush_suit_river1 in self.suit_list:
@@ -373,11 +372,11 @@ class FillMyHandOnRiver:
         if self.did_flush_completed_on_river2 and self.nut_flush_suit_river2 in self.suit_list:
             num_of_my_flush_river2 = self.num_list[self.suit_list.index(self.nut_flush_suit_river2)]
         if num_of_my_flush_river1 >= 10:
-            rivered_flush_draw_above_ten_turn1 = True
+            rivered_flush_above_ten_turn1 = True
         if num_of_my_flush_river2 >= 10:
-            rivered_flush_draw_above_ten_turn2 = True
+            rivered_flush_above_ten_turn2 = True
 
-        return rivered_flush_draw_above_ten_turn1, rivered_flush_draw_above_ten_turn2
+        return rivered_flush_above_ten_turn1, rivered_flush_above_ten_turn2
 
 
     def any_straight_completed_on_river(self):
@@ -841,7 +840,7 @@ class FillMyHandOnRiver:
                 # or paired card on river matches any card in my hand
                 for card in paired_cards_on_river2:
                     if card in self.num_list:
-                        top_or_bottom_paired = self.check_top_or_bottom_card_paired_on_river(card, self.river1_nums)
+                        top_or_bottom_paired = self.check_top_or_bottom_card_paired_on_river(card, self.river2_nums)
                         if top_or_bottom_paired == 'bottom':
                             what_house_did_i_hit_river2 = 'trips_bcp'
                         else:

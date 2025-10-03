@@ -64,6 +64,8 @@ class TestScenarios(TestFlopScenarios):
         so change that rating, shouldn't be rated IMO.
 
         FOR NOW CAN JUST CHANGE IT SO FLUSH COMPLETED AND I HAVE TRIPS DON'T RATE IT.
+
+        Can SEMI-BLUFF with it, this code path is equity betting/raising which shouldn't be.
         """
         my_position = 4
         num_list = [14, 8, 7, 7, 3, 3]
