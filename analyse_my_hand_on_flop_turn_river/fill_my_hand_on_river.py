@@ -246,7 +246,6 @@ class FillMyHandOnRiver:
 
         hand_ratings_river2_summary['non_shared_nuts'] = True if any([card for card in hand_ratings_river2['non_shared_nuts'].values()]) else False
         hand_ratings_river2_summary['shared_nuts'] = True if any([card for card in hand_ratings_river2['shared_nuts'].values()]) else False
-        breakpoint()
         hand_ratings_river2_summary['sth_strong_nothing_completed_on_river'] = True if any([card for card in hand_ratings_river2['sth_strong_nothing_completed_on_river'].values()]) else False
         hand_ratings_river2_summary['sth_strong_completed_on_river'] = True if any([card for card in hand_ratings_river2['sth_strong_completed_on_river'].values()]) else False
 

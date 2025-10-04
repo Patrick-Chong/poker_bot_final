@@ -467,7 +467,13 @@ class TheRiver(TheTurn):
 		if misdetected_river1:
 			river1_image.show()
 			raise Exception(f'misdetected river1_num when trying to correct numbers: river1_num looks like: {river1_num}')
-		if misdetected_river2:
+
+		if misdetected_river2 and river2_suit == 'C':
+			# twice 9 of 'C' misdetected on second river nums, so set it
+			river2_num = '9'
+			os.system("echo 'Misdetected second river nums, it is a club, setting it to 9 of clubs'")
+			os.system("say 'Misdetected second river nums, it is a club, setting it to 9 of clubs'")
+		elif misdetected_river2:
 			river2_image.show()
 			raise Exception(f'misdeteected river2_num when trying to correct numbers: river2_num looks like: {river2_num}')
 

@@ -951,13 +951,12 @@ class AnalyseTurnDecision:
                         return 'BET', False
 
         # SEMI-BLUFF / equity
-        # new_bot_run12_scenario5 one turn I have tripcs bcp, and an ace or king non-paired card
+        # new_bot_run12_scenario5 one turn I have trips bcp, and an ace or king non-paired card
         # Other board I have something rated or two pair with top pair
-        # Checked on the flop and on the turn to me, and I am IP -> BET
         if (AMHOT.did_board_pair_on_turn1 and not AMHOT.board_pair_top_card_turn1 and AMHOT.turn1_nums[0] in (14, 13) and AMHOT.turned_trips_turn1 and
-            AMHOT.turned_two_pair_with_top_pair_turn2 or any(hand_ratings_turn2_summary[rated] for rated in hand_ratings_turn2_summary)) or \
+                (AMHOT.turned_two_pair_with_top_pair_turn2 or any(hand_ratings_turn2_summary[rated] for rated in hand_ratings_turn2_summary))) or \
               (AMHOT.did_board_pair_on_turn2 and not AMHOT.board_pair_top_card_turn2 and AMHOT.turn2_nums[0] in (14, 13) and AMHOT.turned_trips_turn2 and
-            AMHOT.turned_two_pair_with_top_pair_turn1 or any(hand_ratings_turn1_summary[rated] for rated in hand_ratings_turn1_summary)):
+               (AMHOT.turned_two_pair_with_top_pair_turn1 or any(hand_ratings_turn1_summary[rated] for rated in hand_ratings_turn1_summary))):
             if in_position and not guy_to_right_bet_size and extra_information.get('checked_on_flop'):
                 return 'BET', False
 
