@@ -884,6 +884,8 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_set_generator = self.helper_set_checker()
         self.flopped_what_set_flop1 = self.flopped_set_generator[0]
         self.flopped_what_set_flop2 = self.flopped_set_generator[1]
+        self.num_of_set_flopped_flop1 = self.flopped_set_generator[2]
+        self.num_of_set_flopped_flop2 = self.flopped_set_generator[3]
 
         # Top set nothing completed helper
         self.top_set_no_made_flush_straight_generator = self.top_set_no_made_flush_straight_checker()
@@ -1214,9 +1216,9 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_bare_ace_flush_complete_flop1 = self.flopped_bare_ace_flush_complete_gen[0]
         self.flopped_bare_ace_flush_complete_flop2 = self.flopped_bare_ace_flush_complete_gen[1]
 
-        self.flopped_bare_ace_flush_draw_gen = self.flopped_bare_ace_flush_draw()
-        self.flopped_bare_ace_flush_draw_flop1 = self.flopped_bare_ace_flush_draw_gen[0]
-        self.flopped_bare_ace_flush_draw_flop2 = self.flopped_bare_ace_flush_draw_gen[1]
+        self.flopped_nut_flush_blocker_gen = self.flopped_nut_flush_blocker()
+        self.flopped_nut_flush_blocker_flop1 = self.flopped_nut_flush_blocker_gen[0]
+        self.flopped_nut_flush_blocker_flop2 = self.flopped_nut_flush_blocker_gen[1]
 
         self.flopped_second_nut_flush_draw_with_two_pair_with_top_pair_flop1 = True if self.flopped_second_nut_flush_draw_flop1 and self.flopped_two_pair_with_top_pair_flop1 else False
         self.flopped_second_nut_flush_draw_with_two_pair_with_top_pair_flop2 = True if self.flopped_second_nut_flush_draw_flop2 and self.flopped_two_pair_with_top_pair_flop2 else False
@@ -1295,8 +1297,8 @@ class FillHandOnFlop(FlopHelper):
 
         # trips bottom card paired
         self.trips_bcp_generator = self.trips_bcp()
-        self.trips_bcp_flop1 = self.trips_bcp_generator[0]
-        self.trips_bcp_flop2 = self.trips_bcp_generator[1]
+        self.flopped_trips_bcp_flop1 = self.trips_bcp_generator[0]
+        self.flopped_trips_bcp_flop2 = self.trips_bcp_generator[1]
 
         # nut house with overhouse avail
         self.flopped_house_with_overhouse_avail_flop1 = self.flopped_house_with_overhouse_avail_generator[0]
@@ -1701,6 +1703,8 @@ class FillHandOnFlop(FlopHelper):
         """
         flopped_what_set_flop1 = None
         flopped_what_set_flop2 = None
+        num_of_set_flopped_flop1 = None
+        num_of_set_flopped_flop2 = None
         if self.num_list.count(self.flop1_nums[0]) >= 2:
             flopped_what_set_flop1 = 'top'
         # I have middle set with top set blocker -> rating my hand top set
@@ -1708,21 +1712,26 @@ class FillHandOnFlop(FlopHelper):
         # It's a cooler if they have top set on both; equally/more likely they have top pair on both!
         elif self.num_list.count(self.flop1_nums[1]) >= 2 and ((self.flop1_nums[0] in self.num_list) or self.flop1_nums[0] == self.flop2_nums[0]):
             flopped_what_set_flop1 = 'top'
+            num_of_set_flopped_flop1 = self.flop1_nums[1]
         elif self.num_list.count(self.flop1_nums[1]) >= 2:
             flopped_what_set_flop1 = 'middle'
+            num_of_set_flopped_flop1 = self.flop1_nums[1]
         elif self.num_list.count(self.flop1_nums[2]) >= 2:
             flopped_what_set_flop1 = 'bottom'
+            num_of_set_flopped_flop1 = self.flop1_nums[2]
         if self.num_list.count(self.flop2_nums[0]) >= 2:
             flopped_what_set_flop2 = 'top'
+            num_of_set_flopped_flop2 = self.flop2_nums[0]
         # I have middle set with top set blocker -> rating my hand top set
         elif self.num_list.count(self.flop2_nums[1]) >= 2 and ((self.flop2_nums[0] in self.num_list) or self.flop1_nums[0] == self.flop2_nums[0]):
             flopped_what_set_flop2 = 'top'
+            num_of_set_flopped_flop2 = self.flop2_nums[1]
         elif self.num_list.count(self.flop2_nums[1]) >= 2:
             flopped_what_set_flop2 = 'middle'
+            num_of_set_flopped_flop2 = self.flop2_nums[1]
         elif self.num_list.count(self.flop2_nums[2]) >= 2:
             flopped_what_set_flop2 = 'bottom'
-
-        
+            num_of_set_flopped_flop2 = self.flop2_nums[2]
 
         # Special case - if I have AKK in my hand and on the flop there is AKx
         # I will consider this top set
@@ -1739,7 +1748,8 @@ class FillHandOnFlop(FlopHelper):
         if self.is_board_paired_on_flop2:
             flopped_what_set_flop2 = None
 
-        return flopped_what_set_flop1, flopped_what_set_flop2
+        return (flopped_what_set_flop1, flopped_what_set_flop2,
+                num_of_set_flopped_flop1, num_of_set_flopped_flop2)
 
     def over_house_check(self):
         """
@@ -3502,25 +3512,15 @@ class FillHandOnFlop(FlopHelper):
             flopped_bare_ace_flush_complete_flop2 = True
         return flopped_bare_ace_flush_complete_flop1, flopped_bare_ace_flush_complete_flop2
 
-    def flopped_bare_ace_flush_draw(self):
-        flopped_bare_ace_flush_draw_flop1 = False
-        flopped_bare_ace_flush_draw_flop2 = False
+    def flopped_nut_flush_blocker(self):
+        flopped_nut_flush_blocker_flop1 = False
+        flopped_nut_flush_blocker_flop2 = False
+        if (self.nut_flush_nums_flop1, self.nut_flush_suit_flop1) in list(zip(self.num_list, self.suit_list)):
+            flopped_nut_flush_blocker_flop1 = True
+        if (self.nut_flush_nums_flop2, self.nut_flush_suit_flop2) in list(zip(self.num_list, self.suit_list)):
+            flopped_nut_flush_blocker_flop2 = True
 
-        if self.nut_flush_draw_suit_on_flop1 and 14 in self.num_list:
-            ace_indices = [i for i, num in enumerate(self.num_list) if num == 14]
-            for idx in ace_indices:
-                if self.suit_list[idx] == self.nut_flush_draw_suit_on_flop1 and self.suit_list.count(
-                        self.nut_flush_draw_suit_on_flop1) == 1:
-                    flopped_bare_ace_flush_draw_flop1 = True
-
-        if self.nut_flush_draw_suit_on_flop2 and 14 in self.num_list:
-            ace_indices = [i for i, num in enumerate(self.num_list) if num == 14]
-            for idx in ace_indices:
-                if self.suit_list[idx] == self.nut_flush_draw_suit_on_flop2 and self.suit_list.count(
-                        self.nut_flush_draw_suit_on_flop2) == 1:
-                    flopped_bare_ace_flush_draw_flop2 = True
-
-        return flopped_bare_ace_flush_draw_flop1, flopped_bare_ace_flush_draw_flop2
+        return flopped_nut_flush_blocker_flop1, flopped_nut_flush_blocker_flop2
 
     def flopped_any_flush(self):
         flopped_any_flush_flop1 = False

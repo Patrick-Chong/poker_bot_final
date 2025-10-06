@@ -33,12 +33,13 @@ class TestScenarios(TestFlopScenarios):
     # scenario1 14:48
     def test_bot_run_scenario1(self):
         """
-        TODO: haven't changed the below it is from another bot run.
-
         Should call multiple people and I have top set on one board. And SPR >= 4
         Other flop NOT completed***
 
         Don't want to be getting rolled.
+
+        Should check that SPR is also >= 4]
+
         """
         my_position = 3
         num_list = [13, 13, 11, 8, 7, 6]
@@ -81,12 +82,12 @@ class TestScenarios(TestFlopScenarios):
 # scenario1 28:19
     def test_bot_run_scenario2(self):
         """
-        TODO: haven't changed the below it is from another bot run.
-
         Both flops bcp, one is pretty closed (Q J J) and that is the one I have trips bcp,
         but I don't have house.
 
         I am last to act checked to me, should BET as semi bluff.
+
+        Check SPR >= 4
         """
         my_position = 6
         num_list = [13, 11, 10, 9, 6, 2]
@@ -133,12 +134,11 @@ class TestScenarios(TestFlopScenarios):
     # scenario3 35:20
     def test_bot_run_scenario3(self):
         """
-        TODO: haven't changed the below it is from another bot run.
+        I am last to act, my middle set is blocking other flop's closed straight completed.
+        Board where I have set nothing is completed; say it's flush draw flop and I have flush draw
+        or rainbow.
 
-        I am last to act, my set is blocking a closed straight completed flop.
-        Board where I have set nothing is completed;
-
-        Checked to me, BET.
+        Checked to me, IP, BET.
         """
         my_position = 6
         num_list = [9, 8, 6, 6, 4, 2]
@@ -185,11 +185,10 @@ class TestScenarios(TestFlopScenarios):
 # scenario4 37:27
     def test_bot_run_scenario4(self):
         """
-        TODO: haven't changed the below it is from another bot run.
-
         I am IP (second last to act in this case) full ring.
 
-        Trips one flop, other one I have nut flush blocker; checked to me -> BET.
+        Trips 3 or more overs, other one I have nut flush blocker flush completed;
+        checked to me -> BET.
         """
         my_position = 5
         num_list = [13, 10, 10, 9, 8, 7]
@@ -236,8 +235,6 @@ class TestScenarios(TestFlopScenarios):
 # scenario4 40:59
     def test_bot_run_scenario5(self):
         """
-        TODO: haven't changed the below it is from another bot run.
-
         Top set one board (it is one-toned ish?) K Q 3 with two hearts.
 
         Other flop I have nut straight on rainbow flop.
@@ -245,6 +242,15 @@ class TestScenarios(TestFlopScenarios):
 
         Should get it in for sure.
 
+        CODEWISE:
+        - Top set nothing completed
+        - Other flop open-ended_straight draw on rainbow flop.
+
+        BET and be willing to get it in multi-way.
+        Heads up if raised I think call once? But would you fold any turns? No. So get it in.
+
+        N.B. the code flows through A2345 straight completed.
+        So I am going to add the above towards the top of the overall flop analysis function.
         """
         my_position = 3
         num_list = [13, 13, 9, 7, 6, 5]
@@ -291,8 +297,7 @@ class TestScenarios(TestFlopScenarios):
 # scenario6 49:39
     def test_bot_run_scenario6(self):
         """
-        TODO: haven't changed the below it is from another bot run.
-
+        TODO: still need to add below to analysis
         CODEWISE:
         - A2345 straight one board (closed), with two pair with top air ace of course.
         It does have a flush draw that I do not have.
@@ -300,9 +305,13 @@ class TestScenarios(TestFlopScenarios):
         Other flop I have nut A2345 wrap, with baby flush draw.
         I also have two pair with top pair.
 
-        I think what makes this hand quite strong is that I have two pair with top pair with Ace.
-
+        I think what makes this hand quite strong is that I have two-pair with top pair with Ace.
         But even without it, I should BET IP for sure.
+
+
+        TODO: I'll introduce a low cards nut wrap for this scenario as I've come across it a few times now;
+            e.g. A Q 4; and I have 2 3 5 ; the nut wrap atm would be K J 10.
+            But so would 2 3 5; but the latter isn't currently recognised as nut wrap, so I'll create a new attribute
         """
         my_position = 3
         num_list = [14, 9, 5, 4, 3, 2]

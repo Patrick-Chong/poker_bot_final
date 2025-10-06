@@ -219,7 +219,7 @@ class AnalyseFlopDecision:
                 AMHOF.flopped_locked_nut_house_on_flop1, AMHOF.flopped_locked_nut_house_on_flop2,
                 AMHOF.trips_tcp_not_shared_flop1, AMHOF.trips_tcp_not_shared_flop2,
                 AMHOF.trips_bcp_not_shared_flop1, AMHOF.trips_bcp_not_shared_flop2,
-                AMHOF.trips_bcp_flop1, AMHOF.trips_bcp_flop2
+                AMHOF.flopped_trips_bcp_flop1, AMHOF.flopped_trips_bcp_flop2
             ]):
                 return 'BET', False
 
@@ -829,6 +829,24 @@ class AnalyseFlopDecision:
                         (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.flop1_nums[2] < 7):
                         if not has_it_been_three_bet:
                             return 'CALL', False
+
+        # new_bot_run_scenario2 trips bcp both flops, the one I have trips on is closed,
+        # i.e. non-paired card is 10 or higher
+        # do only if last to act, be a bit tighter since if someone IP to you can make it difficult
+        if (AMHOF.flopped_trips_bcp_flop1 and AMHOF.flop1_nums[0] >= 11 and AMHOF.flop2_nums[1]==AMHOF.flop2_nums[2]) or \
+            (AMHOF.flopped_trips_bcp_flop2 and AMHOF.flop2_nums[0] >= 11 and AMHOF.flop1_nums[1]==AMHOF.flop1_nums[2]):
+            if no_players_to_act_ahead_of_me == 0:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+
+        # new_bot_run_scenario4 trips tcp three or more overs
+        # other flop flush completed, and I have nut flush blocker.
+        # TODO: can add more scenarios later if opp bets and I am IP to them worth calling if SPR permits
+        if (AMHOF.flopped_trips_tcp_three_more_overcards_flop1 and AMHOF.flopped_nut_flush_blocker_flop2) or \
+            (AMHOF.flopped_trips_tcp_three_more_overcards_flop2 and AMHOF.flopped_nut_flush_blocker_flop1):
+            if in_position:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
 
         # Check/Folding
         if guy_to_right_bet_size:
@@ -1783,7 +1801,7 @@ class AnalyseFlopDecision:
                                      higest_SPR_of_other_players_in_pot, no_players_in_pot,
                                      highest_spr_of_bettors_and_callers, lowest_spr_of_bettors_and_callers,
                                      am_i_in_position_to_bettor, number_of_bettors_and_callers,
-                                     in_position):
+                                     in_position, chips_detection):
 
         if AMHOF.A2345_straight_completed_flop1 or AMHOF.A2345_straight_completed_flop2:
             return self.A2345_straight_completed_on_flop(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
@@ -1973,6 +1991,28 @@ class AnalyseFlopDecision:
                 if guy_to_right_bet_size and not has_it_been_three_bet:
                     return 'CALL', False
 
+        # new_bot_run23_scenario1
+        # top set on straight completed board, other board not completed
+        # I have open-ended straight draw on other non-rainbow flop.
+        # two players are least in pot and SPR >= 4.
+        # let's say other flop nothing completed.
+        if (AMHOF.flopped_what_set_flop1=='top' and AMHOF.is_straight_completed_on_flop1 and AMHOF.nothing_completed_flop2) or \
+              (AMHOF.flopped_what_set_flop2=='top' and AMHOF.is_straight_completed_on_flop2 and AMHOF.nothing_completed_flop1):
+            if my_SPR_before_any_betting >= 4 and highest_spr_of_bettors_and_callers >= 4:
+                if guy_to_right_bet_size and not has_it_been_three_bet:
+                    if no_players_to_act_ahead_of_me >= 2 or [bet for bet in chips_detection.values()].count(True) >= 2:
+                        return 'CALL', False
+
+        # new_bot_run23_scenario3
+        # middle or top set, which blocks nut closed straight other flop
+        # flop where I have set either rainbow or flush draw flop and I have flush draw
+        # do this IP, and SPR >= 4
+        if (AMHOF.flopped_what_set_flop1 in ('top', 'middle') and AMHOF.is_straight_completed_on_flop2 and AMHOF.num_of_set_flopped_flop1 in AMHOF.two_card_combis_that_complete_the_straight_on_flop2[0]) or \
+            (AMHOF.flopped_what_set_flop2 in ('top', 'middle') and AMHOF.is_straight_completed_on_flop1 and AMHOF.num_of_set_flopped_flop2 in AMHOF.two_card_combis_that_complete_the_straight_on_flop1[0]):
+            if in_position:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+
         if guy_to_right_bet_size:
             return 'FOLD', False
         else:
@@ -2125,6 +2165,12 @@ class AnalyseFlopDecision:
             if low_spr_strat_met:
                 return action_on_flop, check_raise
 
+
+        # This can come in a variety of forms, so adding it here but can move it into the functions later if you want
+        if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flopped_nut_straight_draw_flop2 and AMHOF.is_flop2_rainbow) or \
+                (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.flopped_nut_straight_draw_flop1 and AMHOF.is_flop1_rainbow):
+            return 'BET', True
+
         # Don't change the below order of function for complete boards; the more 'complete' stuff should come first.
         # Because it definitely matters more in some sense.
         # Treat board pairing separately
@@ -2166,7 +2212,7 @@ class AnalyseFlopDecision:
                                                    highest_spr_of_bettors_and_callers,
                                                    lowest_spr_of_bettors_and_callers,
                                                    am_i_in_position_to_bettor, number_of_bettors_and_callers,
-                                                   in_position)
+                                                   in_position, chips_detection)
 
         # Treat top set nothing completed separately
         if AMHOF.flopped_top_set_no_made_flush_straight_flop1 or AMHOF.flopped_top_set_no_made_flush_straight_flop2:
