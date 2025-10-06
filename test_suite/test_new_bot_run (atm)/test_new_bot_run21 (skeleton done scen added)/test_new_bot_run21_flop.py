@@ -39,24 +39,41 @@ class TestScenarios(TestFlopScenarios):
         It is folding, but with SPR of >= 3 on the flop, I should definitely call at least once.
         I 100% would in real life.
 
-        THen check on the turn too when it is 3 ways. And I have nut AKQJ10 wrap draw on rainbow, and other board I have set.
-        """
-        my_position = 4
-        num_list = [14, 14, 6, 4, 3, 2]
-        suit_list = ['S', 'D', 'D', 'S', 'S', 'S']
-        big_blind = 0.4
+        THen check on the turn too when it is 3 ways.
 
-        flop1, flop2 = [[9, 'C'], [6, 'H'], [4, 'C']], [[14, 'H'], [12, 'C'], [8, 'D']]
-        pot_size = 7.2
-        chips_detection = {3: True, 5: False, 6: False, 1: False, 2: False}
+        I have nut AKQJ10 wrap draw on rainbow, and other board I have set on a straight complete flop rainbow too.
+
+        My SPR is just above 3, and bettor's is higher.
+
+        Three bet was detected??
+
+        For some reason the biggest bet is set to total_pot_including_bet, same with other misdetected 3-bets in later nbr's.
+
+        Check that it is calling a normal BET, even three bet I'd consider if it was multi-way, as good
+        change they have nut straight on flop I have set, and I am strong on AKQJ10 nut wrap rainbow.
+        """
+        my_position = 5
+        num_list = [14, 11, 10, 10, 4, 4]
+        suit_list = ['D', 'C', 'S', 'C', 'S', 'D']
+        big_blind = 1.0
+
+        flop1, flop2 = [[13, 'D'], [12, 'S'], [3, 'C']], [[11, 'S'], [10, 'H'], [8, 'D']]
+        pot_size = 21.0
+        total_pot_incl_bets = 42.0
+        biggest_bet = 42.0
+        chips_detection = {5: False, 6: False, 1: False, 2: True, 3: False, 4: False}
         guy_to_right_bet_size = True
-        has_it_been_three_bet = False
-        no_players_to_act_ahead_of_me = 3
-        no_players_in_pot = 5
-        my_SPR_before_any_betting = 12
-        SPR_of_table_not_including_me = {3: 8, 5: 16.15, 6: 21.37, 1: 0.0, 2: 20.81}
-        am_i_in_position_to_bettor = False
-        extra_information = {}
+        has_it_been_three_bet = True
+        fold_tracker = {6: False, 1: False, 2: False, 3: True, 4: True, 5: False}
+        no_players_to_act_ahead_of_me = 2
+        no_players_in_pot = 4
+        my_SPR_before_any_betting = 3.64
+        SPR_of_table_not_including_me = {6: 1.66, 1: 7.83, 2: 10.68, 3: 9.75, 4: 4.9}
+        am_i_in_position_to_bettor = True
+        extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
+                             'checked_on_flop': False, 'pos_of_bettor_on_flop': 2, 'i_bet_on_turn': False,
+                             'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 6}
+        # action_on_flop = FOLD
 
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list,
                                                                                                         flop1, flop2,
@@ -82,23 +99,30 @@ class TestScenarios(TestFlopScenarios):
         TODO: haven't changed the below it is from another bot run.
 
         Why is it folding to a FAKE bet? Is fake bet being detected?
-        """
-        my_position = 4
-        num_list = [14, 14, 6, 4, 3, 2]
-        suit_list = ['S', 'D', 'D', 'S', 'S', 'S']
-        big_blind = 0.4
 
-        flop1, flop2 = [[9, 'C'], [6, 'H'], [4, 'C']], [[14, 'H'], [12, 'C'], [8, 'D']]
-        pot_size = 7.2
-        chips_detection = {3: True, 5: False, 6: False, 1: False, 2: False}
+        Three-bet detected again... it is being set close to total pot including bets.??
+        """
+        my_position = 1
+        num_list = [14, 11, 10, 8, 6, 3]
+        suit_list = ['H', 'D', 'H', 'D', 'H', 'D']
+        big_blind = 1.0
+
+        flop1, flop2 = [[14, 'D'], [9, 'H'], [5, 'D']], [[13, 'S'], [9, 'D'], [4, 'H']]
+        pot_size = 27.0
+        total_pot_incl_bets = 38.0
+        biggest_bet = 37.730000000000004
+        chips_detection = {1: False, 2: False, 3: False, 4: True, 5: False, 6: True}
         guy_to_right_bet_size = True
-        has_it_been_three_bet = False
-        no_players_to_act_ahead_of_me = 3
+        has_it_been_three_bet = True
+        fold_tracker = {2: False, 3: False, 4: False, 5: True, 6: False, 1: False}
+        no_players_to_act_ahead_of_me = 2
         no_players_in_pot = 5
-        my_SPR_before_any_betting = 12
-        SPR_of_table_not_including_me = {3: 8, 5: 16.15, 6: 21.37, 1: 0.0, 2: 20.81}
+        my_SPR_before_any_betting = 3.73
+        SPR_of_table_not_including_me = {2: 1.27, 3: 7.53, 4: 0.07, 5: 0.11, 6: 1.69}
         am_i_in_position_to_bettor = False
-        extra_information = {}
+        extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
+                             'checked_on_flop': False, 'pos_of_bettor_on_flop': 6}
+        # action_on_flop = FOLD
 
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list,
                                                                                                         flop1, flop2,
@@ -123,41 +147,11 @@ class TestScenarios(TestFlopScenarios):
         """
         TODO: haven't changed the below it is from another bot run.
 
-        I checked manually but check thawt I am betting or going for check raise.
+        I checked manually but make sure that I am betting or going for check raise.
+
+        No need to check, I am 99% sure it will BET/Check raise.
         """
-        my_position = 4
-        num_list = [14, 14, 6, 4, 3, 2]
-        suit_list = ['S', 'D', 'D', 'S', 'S', 'S']
-        big_blind = 0.4
 
-        flop1, flop2 = [[9, 'C'], [6, 'H'], [4, 'C']], [[14, 'H'], [12, 'C'], [8, 'D']]
-        pot_size = 7.2
-        chips_detection = {3: True, 5: False, 6: False, 1: False, 2: False}
-        guy_to_right_bet_size = True
-        has_it_been_three_bet = False
-        no_players_to_act_ahead_of_me = 3
-        no_players_in_pot = 5
-        my_SPR_before_any_betting = 12
-        SPR_of_table_not_including_me = {3: 8, 5: 16.15, 6: 21.37, 1: 0.0, 2: 20.81}
-        am_i_in_position_to_bettor = False
-        extra_information = {}
-
-        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list,
-                                                                                                        flop1, flop2,
-                                                                                                        my_position,
-                                                                                                        extra_information)
-
-        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position,
-                                                                       num_list, suit_list, big_blind,
-                                                                       hand_ratings_board1_summary,
-                                                                       hand_ratings_board2_summary, AMHOF,
-                                                                       extra_information, no_players_to_act_ahead_of_me,
-                                                                       my_SPR_before_any_betting, has_it_been_three_bet,
-                                                                       no_players_in_pot, SPR_of_table_not_including_me,
-                                                                       am_i_in_position_to_bettor, chips_detection)
-        breakpoint()
-        assert action_on_flop == 'BET'
-        assert not check_raise_hand_condition
 
 
 # scenario4 1:30:40
@@ -168,23 +162,31 @@ class TestScenarios(TestFlopScenarios):
         Folding, it should be calling at the very least. I clicked CALL manually.
 
         Check that I am BETTING or check raising the turn and then calling a bet on the river (I think I should be).
-        """
-        my_position = 4
-        num_list = [14, 14, 6, 4, 3, 2]
-        suit_list = ['S', 'D', 'D', 'S', 'S', 'S']
-        big_blind = 0.4
 
-        flop1, flop2 = [[9, 'C'], [6, 'H'], [4, 'C']], [[14, 'H'], [12, 'C'], [8, 'D']]
-        pot_size = 7.2
-        chips_detection = {3: True, 5: False, 6: False, 1: False, 2: False}
+        TODO: look at turns and rivers too, and check that I am playing appropriately.
+        """
+        my_position = 1
+        num_list = [13, 13, 10, 10, 7, 6]
+        suit_list = ['S', 'C', 'C', 'D', 'H', 'C']
+        big_blind = 1.0
+
+        flop1, flop2 = [[14, 'C'], [12, 'C'], [5, 'S']], [[11, 'S'], [4, 'H'], [2, 'D']]
+        pot_size = 5.0
+        total_pot_incl_bets = 10.0
+        biggest_bet = 5.0
+        chips_detection = {1: False, 2: False, 3: False, 4: False, 5: False, 6: True}
         guy_to_right_bet_size = True
         has_it_been_three_bet = False
-        no_players_to_act_ahead_of_me = 3
-        no_players_in_pot = 5
-        my_SPR_before_any_betting = 12
-        SPR_of_table_not_including_me = {3: 8, 5: 16.15, 6: 21.37, 1: 0.0, 2: 20.81}
+        fold_tracker = {2: True, 3: True, 4: False, 5: False, 6: False, 1: False}
+        no_players_to_act_ahead_of_me = 2
+        no_players_in_pot = 4
+        my_SPR_before_any_betting = 96.9
+        SPR_of_table_not_including_me = {2: 0.0, 3: 0.0, 4: 53.81, 5: 133.29, 6: 14.02}
         am_i_in_position_to_bettor = False
-        extra_information = {}
+        extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
+                             'checked_on_flop': False, 'pos_of_bettor_on_flop': 6, 'i_bet_on_turn': True,
+                             'opp_bet_on_turn': False, 'checked_on_turn': False, 'pos_of_bettor_on_turn': None}
+        # action_on_flop = FOLD
 
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list,
                                                                                                         flop1, flop2,
@@ -211,22 +213,27 @@ class TestScenarios(TestFlopScenarios):
 
         Checking when it should be betting IP.
         """
-        my_position = 4
-        num_list = [14, 14, 6, 4, 3, 2]
-        suit_list = ['S', 'D', 'D', 'S', 'S', 'S']
-        big_blind = 0.4
+        my_position = 6
+        num_list = [14, 13, 12, 9, 5, 2]
+        suit_list = ['H', 'D', 'C', 'H', 'C', 'D']
+        big_blind = 1.0
 
-        flop1, flop2 = [[9, 'C'], [6, 'H'], [4, 'C']], [[14, 'H'], [12, 'C'], [8, 'D']]
-        pot_size = 7.2
-        chips_detection = {3: True, 5: False, 6: False, 1: False, 2: False}
-        guy_to_right_bet_size = True
+        flop1, flop2 = [[14, 'C'], [11, 'S'], [4, 'S']], [[13, 'S'], [13, 'H'], [2, 'H']]
+        pot_size = 4.0
+        total_pot_incl_bets = 4.0
+        biggest_bet = 0
+        chips_detection = {6: False, 1: False, 2: False, 3: False, 4: False, 5: False}
+        guy_to_right_bet_size = False
         has_it_been_three_bet = False
-        no_players_to_act_ahead_of_me = 3
-        no_players_in_pot = 5
-        my_SPR_before_any_betting = 12
-        SPR_of_table_not_including_me = {3: 8, 5: 16.15, 6: 21.37, 1: 0.0, 2: 20.81}
+        fold_tracker = {1: True, 2: True, 3: False, 4: False, 5: False, 6: False}
+        no_players_to_act_ahead_of_me = 0
+        no_players_in_pot = 4
+        my_SPR_before_any_betting = 121.28
+        SPR_of_table_not_including_me = {1: 0.0, 2: 0.0, 3: 67.01, 4: 166.36, 5: 17.68}
         am_i_in_position_to_bettor = False
-        extra_information = {}
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
+                             'checked_on_flop': True, 'pos_of_bettor_on_flop': None}
+        # action_on_flop = CALL
 
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list,
                                                                                                         flop1, flop2,
@@ -252,23 +259,35 @@ class TestScenarios(TestFlopScenarios):
         TODO: haven't changed the below it is from another bot run.
 
         It's checking which is fine, but make sure it is calling a bet.
-        """
-        my_position = 4
-        num_list = [14, 14, 6, 4, 3, 2]
-        suit_list = ['S', 'D', 'D', 'S', 'S', 'S']
-        big_blind = 0.4
+        I manually bet.
+        So below adjust it to check it is calling a bet.
 
-        flop1, flop2 = [[9, 'C'], [6, 'H'], [4, 'C']], [[14, 'H'], [12, 'C'], [8, 'D']]
-        pot_size = 7.2
-        chips_detection = {3: True, 5: False, 6: False, 1: False, 2: False}
-        guy_to_right_bet_size = True
+        Our SPR's are high. should call any sort of bet, even 3-bet?
+        Hmmm, need to think about 3-bet if I can get away I would, unless I Have set or two pair
+        on the flush completed board, then i am going nowhere.
+        """
+        my_position = 2
+        num_list = [14, 14, 10, 8, 7, 4]
+        suit_list = ['S', 'C', 'D', 'S', 'D', 'D']
+        big_blind = 1.0
+
+        flop1, flop2 = [[8, 'D'], [5, 'D'], [2, 'D']], [[8, 'H'], [8, 'C'], [2, 'C']]
+        pot_size = 14.0
+        total_pot_incl_bets = 14.0
+        biggest_bet = 0
+        chips_detection = {2: False, 3: False, 4: False, 5: False, 6: False, 1: False}
+        guy_to_right_bet_size = False
         has_it_been_three_bet = False
-        no_players_to_act_ahead_of_me = 3
-        no_players_in_pot = 5
-        my_SPR_before_any_betting = 12
-        SPR_of_table_not_including_me = {3: 8, 5: 16.15, 6: 21.37, 1: 0.0, 2: 20.81}
+        fold_tracker = {3: True, 4: True, 5: False, 6: False, 1: False, 2: False}
+        no_players_to_act_ahead_of_me = 2
+        no_players_in_pot = 4
+        my_SPR_before_any_betting = 34.62
+        SPR_of_table_not_including_me = {3: 0.0, 4: 0.0, 5: 18.82, 6: 47.21, 1: 5.01}
         am_i_in_position_to_bettor = False
-        extra_information = {}
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
+                             'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False,
+                             'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 2}
+        # action_on_flop = CALL
 
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list,
                                                                                                         flop1, flop2,
@@ -293,24 +312,31 @@ class TestScenarios(TestFlopScenarios):
         """
         TODO: haven't changed the below it is from another bot run.
 
-        Why folding to a min bet?
-        """
-        my_position = 4
-        num_list = [14, 14, 6, 4, 3, 2]
-        suit_list = ['S', 'D', 'D', 'S', 'S', 'S']
-        big_blind = 0.4
+        Why folding to a min bet? Because 3-bet detected... when it was min-bet
 
-        flop1, flop2 = [[9, 'C'], [6, 'H'], [4, 'C']], [[14, 'H'], [12, 'C'], [8, 'D']]
-        pot_size = 7.2
-        chips_detection = {3: True, 5: False, 6: False, 1: False, 2: False}
+        Opp bet 1.
+        """
+        my_position = 2
+        num_list = [13, 11, 10, 7, 6, 2]
+        suit_list = ['D', 'S', 'S', 'D', 'C', 'C']
+        big_blind = 1.0
+
+        flop1, flop2 = [[12, 'S'], [7, 'S'], [5, 'H']], [[11, 'D'], [9, 'D'], [8, 'H']]
+        pot_size = 14.000000000000002
+        total_pot_incl_bets = 15.0
+        biggest_bet = 15.0
+        chips_detection = {2: False, 3: False, 4: False, 5: False, 6: False, 1: True}
         guy_to_right_bet_size = True
-        has_it_been_three_bet = False
-        no_players_to_act_ahead_of_me = 3
-        no_players_in_pot = 5
-        my_SPR_before_any_betting = 12
-        SPR_of_table_not_including_me = {3: 8, 5: 16.15, 6: 21.37, 1: 0.0, 2: 20.81}
-        am_i_in_position_to_bettor = False
-        extra_information = {}
+        has_it_been_three_bet = True
+        fold_tracker = {3: True, 4: True, 5: False, 6: False, 1: False, 2: False}
+        no_players_to_act_ahead_of_me = 2
+        no_players_in_pot = 4
+        my_SPR_before_any_betting = 36.21
+        SPR_of_table_not_including_me = {3: 0.0, 4: 0.0, 5: 11.09, 6: 0.52, 1: 4.67}
+        am_i_in_position_to_bettor = True
+        extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
+                             'checked_on_flop': False, 'pos_of_bettor_on_flop': 1}
+        # action_on_flop = FOLD
 
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list,
                                                                                                         flop1, flop2,

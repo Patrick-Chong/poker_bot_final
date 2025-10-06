@@ -40,7 +40,10 @@ class TestScenarios(TestFlopScenarios):
     # scenario1 15:02
     def test_bot_run_scenario1(self):
         """
-        TODO: not added yet below is from annother bot run.
+        TODO: not added yet below is from another bot run.
+
+        TODO: the time above is not right, find the scenario, it is a VERY good one.
+            that I should incorporate in my play as a bluff.
 
         NOTHING TO ADD, but maybe. See the situation where the last guy to acts on the river
         after nuts change BETs and get's others to fold.
@@ -99,34 +102,46 @@ class TestScenarios(TestFlopScenarios):
 # scenario1 34:43
     def test_bot_run_scenario2(self):
         """
-        TODO: not added yet below is from annother bot run.
+        TODO: not added yet below is from another bot run.
 
         Look from turn to river then SPR.
 
-        Heads up, think about what opp could be calling with. ANd you have double flush on river.
-        """
-        my_position = 1
-        num_list = [13, 12, 9, 8, 5, 4]
-        suit_list = ['D', 'D', 'H', 'D', 'D', 'C']
-        big_blind = 1
+        Heads up, think about what opp could be calling with.
+        And you have double flush on river.
 
-        pot_size = 18
-        chips_detection = {6: False, 1: False, 2: False, 3: False, 4: False, 5: False}
+        CODEWISE:
+        - on turn straights completed on both flops, and myself or opp was aggressor.
+        - and we are heads up on the river, and BOTH flushes complete,
+        and I have two flushes
+        - SPR <= 1.5 between myself and opp -> BET
+        """
+        my_position = 3
+        num_list = [12, 10, 9, 7, 4, 2]
+        suit_list = ['S', 'D', 'H', 'S', 'C', 'H']
+        big_blind = 1.0
+
+        pot_size = 54.0
+        total_pot_incl_bets = 54.0
+        biggest_bet = 0
+        chips_detection = {3: False, 4: False, 5: False, 6: False, 1: False, 2: False}
         guy_to_right_bet_size = False
         has_it_been_three_bet = False
+        fold_tracker = {4: True, 5: False, 6: True, 1: True, 2: True, 3: False}
         no_players_to_act_ahead_of_me = 1
         no_players_in_pot = 2
-        my_SPR_before_any_betting = 13
-        SPR_of_table_not_including_me = {6:0, 2: 0.0, 3: 0.0, 4: 0.0, 5:15}
+        my_SPR_before_any_betting = 1.23
+        SPR_of_table_not_including_me = {4: 0.0, 5: 4.08, 6: 0.0, 1: 0.0, 2: 0.0}
+        stack_tracker_start_of_street = {3: 66.5, 4: 0, 5: 220.07, 6: 0, 1: 0, 2: 0}
+        stack_tracker_my_turn_on_river = {}
         am_i_in_position_to_bettor = False
-        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': True,
-                             'checked_on_flop': False, 'pos_of_bettor_on_flop': 5, 'i_bet_on_turn': False,
-                             'opp_bet_on_turn': False, 'checked_on_turn': False, 'pos_of_bettor_on_turn': None}
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
+                             'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': True,
+                             'opp_bet_on_turn': False, 'checked_on_turn': False, 'pos_of_bettor_on_turn': None,
+                             'my_on_river_action': 'CALL'}
 
-
-        flop1, flop2 = [[14, 'S'], [11, 'D'], [3, 'S']], [[8, 'H'], [8, 'C'], [5, 'H']]
-        turn1, turn2 = [[14, 'S'], [11, 'D'], [4, 'H'], [3, 'S']], [[8, 'H'], [8, 'C'], [7, 'D'], [5, 'H']]
-        river1, river2 = [[14, 'S'], [13, 'C'], [11, 'D'], [4, 'H'], [3, 'S']], [[12, 'C'], [8, 'H'], [8, 'C'], [7, 'D'], [5, 'H']]
+        flop1, flop2 = [[9, 'C'], [6, 'S'], [5, 'H']], [[11, 'H'], [8, 'D'], [6, 'C']]
+        turn1, turn2 = [[10, 'S'], [9, 'C'], [6, 'S'], [5, 'H']], [[11, 'H'], [8, 'D'], [7, 'H'], [6, 'C']]
+        river1, river2 = [[10, 'S'], [9, 'C'], [6, 'S'], [5, 'H'], [3, 'S']], [[13, 'H'], [11, 'H'], [8, 'D'], [7, 'H'], [6, 'C']]
 
         pos_of_bettor_on_turn = None
         hand_ratings_river1, hand_ratings_river2, hand_ratings_river1_summary, hand_ratings_river2_summary = self.set_up_fill_river_ratings(

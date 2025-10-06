@@ -40,37 +40,52 @@ class TestScenarios(TestFlopScenarios):
     # scenario1 15:02
     def test_bot_run_scenario1(self):
         """
-        TODO: not added yet below is from annother bot run.
+        TODO: not added yet below is from another bot run.
 
         SHOULD BET heads up as a bluff if you look a his hand and how it was played, and the flushes completing.
 
         If he had a flush I really don't think he would check!
+        (Crucially the Ace of diamonds hit on the river)
+
+        I bet on the turn.
 
         N.B. on the turn straight completed; often when people have nut straight OOP they call bets.
         So when nuts change and it is checked to you, and SPR permits, you should BET if you don't have much.
-        """
-        my_position = 1
-        num_list = [13, 12, 9, 8, 5, 4]
-        suit_list = ['D', 'D', 'H', 'D', 'D', 'C']
-        big_blind = 1
 
-        pot_size = 18
+        Should BET the pot here.
+
+        CODEWISE:
+        - Heads up, I bet on turn
+        - straights were completed on turn.
+        - On river BOTH flush draws (same one) completed on the river.
+        Checked to me, SPR in this case is around 2 for me and more for opp, I would say SPR >= 1 pot it?
+
+        Can consider checking if I have straight for example? Or still just bet, I have top two one river
+        no straights completed, other one I have non-nut straight.
+        Of course both same flushes completed, crucially with Ace of D on river, and K of D was on flop.
+        """
+        my_position = 5
+        num_list = [14, 13, 9, 8, 7, 5]
+        suit_list = ['S', 'S', 'D', 'H', 'C', 'H']
+        big_blind = 1.0
+
+        pot_size = 84
         chips_detection = {6: False, 1: False, 2: False, 3: False, 4: False, 5: False}
         guy_to_right_bet_size = False
         has_it_been_three_bet = False
-        no_players_to_act_ahead_of_me = 1
+        no_players_to_act_ahead_of_me = 0
         no_players_in_pot = 2
-        my_SPR_before_any_betting = 13
-        SPR_of_table_not_including_me = {6:0, 2: 0.0, 3: 0.0, 4: 0.0, 5:15}
+        my_SPR_before_any_betting = 2
+        SPR_of_table_not_including_me = {6:0, 2: 0.0, 3: 0.0, 4: 5}
         am_i_in_position_to_bettor = False
         extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': True,
-                             'checked_on_flop': False, 'pos_of_bettor_on_flop': 5, 'i_bet_on_turn': False,
-                             'opp_bet_on_turn': False, 'checked_on_turn': False, 'pos_of_bettor_on_turn': None}
+                             'checked_on_flop': False, 'pos_of_bettor_on_flop': 5, 'i_bet_on_turn': True,
+                             'opp_bet_on_turn': False, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 5}
 
 
-        flop1, flop2 = [[14, 'S'], [11, 'D'], [3, 'S']], [[8, 'H'], [8, 'C'], [5, 'H']]
-        turn1, turn2 = [[14, 'S'], [11, 'D'], [4, 'H'], [3, 'S']], [[8, 'H'], [8, 'C'], [7, 'D'], [5, 'H']]
-        river1, river2 = [[14, 'S'], [13, 'C'], [11, 'D'], [4, 'H'], [3, 'S']], [[12, 'C'], [8, 'H'], [8, 'C'], [7, 'D'], [5, 'H']]
+        flop1, flop2 = [[12, 'S'], [10, 'D'], [6, 'D']], [[13, 'D'], [7, 'S'], [6, 'S']]
+        turn1, turn2 = [[12, 'S'], [10, 'D'], [9, 'H'], [6, 'D']], [[13, 'D'], [7, 'S'], [6, 'S'], [2, 'D']]
+        river1, river2 = [[12, 'S'], [10, 'D'], [9, 'H'], [7, 'D'], [6, 'D']], [[14, 'D'], [13, 'D'], [7, 'S'], [6, 'S'], [2, 'D']]
 
         pos_of_bettor_on_turn = None
         hand_ratings_river1, hand_ratings_river2, hand_ratings_river1_summary, hand_ratings_river2_summary = self.set_up_fill_river_ratings(
