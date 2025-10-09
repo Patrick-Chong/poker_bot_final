@@ -725,7 +725,7 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
                                                                                          pot_size, biggest_bet,
                                                                                          my_position=my_position)
 
-    no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position, chips_detection)
+    no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position, chips_detection, guy_to_right_bet_size)
 
     ATD = AnalyseTurnDecision(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind)
     action_on_turn, check_raise_hand_condition = ATD.analyse_action_on_turn(hand_ratings_turn1_summary, hand_ratings_turn2_summary,
@@ -854,7 +854,7 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
                                                                                          pot_size, biggest_bet,
                                                                                          my_position=my_position)
 
-    no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position, chips_detection)
+    no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position, chips_detection, guy_to_right_bet_size)
     ARD = AnalyseRiverDecision(guy_to_right_bet_size, pot_size, num_list, suit_list, river1, river2,
                                AMHOF, AMHOT, AMHOR)
 
