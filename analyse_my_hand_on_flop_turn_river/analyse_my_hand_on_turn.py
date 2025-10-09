@@ -216,6 +216,8 @@ class AnalyseTurnDecision:
                     if my_SPR_before_any_betting >= 12 and not guy_to_right_bet_size:
                         return 'BET', False
 
+        # TODO: come back to the below later on; I considered removing this general code
+        # TODO: see new_bot_run21_scenario1 where it went through this code and BET when I prefer a CALL.
         # I am IP
         if in_position:
             if extra_information.get('checked_on_flop') or extra_information.get('i_bet_on_flop'):
@@ -941,6 +943,9 @@ class AnalyseTurnDecision:
         # on the other turn; i.e. so only one left out there.
         # Other turn nothing completed, and I have any flush above ten or any straight draw.
         # I am last to act full-ring and checked to me on flop and turn
+        # new_bot_run21_scenario3 flowed through the below code because it says in_position rather than last to act.
+        # to be fair it worked! So let's keep it :)
+        # TODO: consider making this <= 4 players in pot? Can leave for now
         if extra_information.get('checked_on_flop') and not guy_to_right_bet_size:
             if in_position:
                 if (AMHOT.did_board_pair_on_turn1 and not AMHOT.board_pair_top_card_turn1 and AMHOT.board_paired_turn1_card_on_turn2 and \
@@ -986,6 +991,13 @@ class AnalyseTurnDecision:
                     if 3.5 <= my_SPR_before_any_betting <= 6 or all(3.5 <= spr <= 6 for spr in SPR_of_table_not_including_me.values() if spr):
                         return 'BET', False
 
+        # new_bot_run21_scenario4;
+        # trips tcp on the flop, and I hit nut house with overhouse on turn (this is 99% of the time the nuts)
+        # Other turn I hit nut straight
+        # I should 100% be getting this in no matter what.
+        if (AMHOF.high_or_low_paired_board_flop1=='high' and AMHOT.turned_nut_house_with_overhouse_avail_turn1 and AMHOT.turned_nut_straight_turn2) or \
+            (AMHOF.high_or_low_paired_board_flop2=='high' and AMHOT.turned_nut_house_with_overhouse_avail_turn2 and AMHOT.turned_nut_straight_turn1):
+            return 'BET', True
 
         # Check folding, my hand is not strong enough
         if not guy_to_right_bet_size:

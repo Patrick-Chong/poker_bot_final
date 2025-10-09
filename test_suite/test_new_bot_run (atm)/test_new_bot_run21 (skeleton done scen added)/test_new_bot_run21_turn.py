@@ -31,15 +31,27 @@ class TestScenarios(TestTurnScenarios):
     # scenario1 26:34
     def test_new_bot_run_scenario1(self):
         """
-        TODO: haven't changed the below it is from another bot run.
-
         Interesting turn play, BOT is betting but I stopped it manually.
 
-        Have a think, I reckon checking is still better given SPR? Since someone can
-        raise you all in and you DO NOT have the nuts. Someone can have K of clubs
-        But the question is that if someone bets what will you do? CALL? yes, I think
+        After a think, given SPR is around 3 (in code >= 3).
+        ONLY BET if I am LAST to act.
+        Because someone could have called flop with nut flush.
 
-        OR if river bricks what will you do if you bet turn and opp is IP to you?
+        And only call off/bet river if I hit the nuts on at least one river.
+
+        I am commenting out a big chunk of the 'general' code.
+        I don't remember my code running through that anytime recently.
+        And I don't agree with quite a lot of the plays.
+
+        N.B. Adding a scenario just below this to check that I do CALL a bet, if my SPR >= 3.
+        I would defo call in real life.
+
+        TODO: on second thought I actually don't hate the BET, sure someone could have called with a flush draw. but at
+            the same time others could have called with trips? And given how it was played I don't believe anyone had nut flush
+
+            ****THE THING I LIKE ABOUT THIS GENERAL CODE IS THAT IT IS TAKING INITIATIVE, SO IT WILL BET ONLY IF IT HAS BEEN
+            CHECKED TO ME, IT WON'T CALL A BET I BELIEVE, LIKE IN THIS SCNEARIO****
+            EVEN THOUGH IN THIS PARTICULAR CASE I LIKE A CALL IF SPR >= 2.5
         """
         my_position = 2
         num_list = [13, 12, 11, 11, 9, 5]
@@ -81,16 +93,69 @@ class TestScenarios(TestTurnScenarios):
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition
 
+    # scenario1_2 26:34
+    def test_new_bot_run_scenario1_2(self):
+        """
+        TODO: add the below, not added yet. 
+        See scenario1 above, it is another version of the same scenario if I was facing a BET.
+
+        Say my SPR >= 2.5
+        """
+        my_position = 2
+        num_list = [13, 12, 11, 11, 9, 5]
+        suit_list = ['S', 'D', 'H', 'D', 'C', 'H']
+        big_blind = 1.0
+
+        turn1, turn2 = [[12, 'C'], [11, 'C'], [7, 'H'], [4, 'C']], [[13, 'H'], [13, 'D'], [10, 'S'], [6, 'C']]
+        pot_size = 25.0
+        total_pot_incl_bets = 25.0
+        biggest_bet = 0
+        chips_detection = {2: False, 3: False, 4: True, 5: False, 6: False, 1: False}
+        guy_to_right_bet_size = True
+        has_it_been_three_bet = False
+        fold_tracker = {3: True, 4: False, 5: True, 6: True, 1: False, 2: False}
+        no_players_to_act_ahead_of_me = 1
+        no_players_in_pot = 3
+        my_SPR_before_any_betting = 2.9
+        SPR_of_table_not_including_me = {3: 0.0, 4: 5.83, 5: 0.0, 6: 0.0, 1: 7.0}
+        stack_tracker_start_of_street = {2: 72.5, 3: 0, 4: 145.82, 5: 0, 6: 0, 1: 174.88}
+        stack_tracker_my_turn_on_turn = {}
+        am_i_in_position_to_bettor = False
+        extra_information = {'my_on_flop_action': 'BET', 'i_bet_on_flop': True, 'opp_bet_on_flop': False,
+                             'checked_on_flop': False, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': True,
+                             'opp_bet_on_turn': False, 'checked_on_turn': False, 'pos_of_bettor_on_turn': None}
+        # action_on_turn = BET
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[11, 'C'], [7, 'H'], [4, 'C']],
+                               [[13, 'H'], [13, 'D'], [10, 'S']], my_position, extra_information)
+
+        hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list,
+                                                                                                      suit_list,
+                                                                                                      turn1, turn2,
+                                                                                                      extra_information,
+                                                                                                      AMHOF)
+
+        action_on_turn, check_raise_hand_condition = self.analyse_turn(
+            guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+            hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT,
+            extra_information, no_players_to_act_ahead_of_me,
+            my_SPR_before_any_betting, has_it_been_three_bet,
+            no_players_in_pot, am_i_in_position_to_bettor, AMHOF, SPR_of_table_not_including_me,
+            extra_information.get('pos_of_bettor_on_flop'), chips_detection)
+        breakpoint()
+        assert action_on_turn == 'BET'
+        assert not check_raise_hand_condition
+
 
     # scenario2 45:47
     def test_new_bot_run_scenario2(self):
         """
-        TODO: haven't changed the below it is from another bot run.
 
+        TODO Haven't address the below
         Checking an overhouse on the turn??
 
-        Ahh it misdetected 7 of Spades for 4 of Spades...
+        TODO: Ahh it misdetected 7 of Spades for 4 of Spades...
         On turn2,
+
         TODO: show() turn2 and see if it looks good.
         """
         my_position = 5
@@ -137,11 +202,14 @@ class TestScenarios(TestTurnScenarios):
     # scenario3 1:29:22
     def test_new_bot_run_scenario3(self):
         """
-        TODO: haven't changed the below it is from another bot run.
-
         Why am I betting this? SEMI-BLUFF?
         It was checked on the flop so I don't hate it. But don't love it at the same time.
         Check why.
+
+        YEP SEMI-BLUFFING: where e.g. 4 4 turn paired and another 4 is on other turn, so only one 4 left out there.
+        And I have something on other non-paired turn, and I am IP checked to me.
+
+        And it was checked on the flop.
         """
         my_position = 3
         num_list = [13, 12, 10, 9, 8, 8]
@@ -188,10 +256,9 @@ class TestScenarios(TestTurnScenarios):
 # scenario4 1:47:00
     def test_new_bot_run_scenario4(self):
         """
-        TODO: haven't changed the below it is from another bot run.
-
-        Why is it checking the turn?? I have nut straight and nut house bcp with overhouse
-        avail, but on flop it was trips tcp.
+        Why is it checking the turn?? I have nut straight (with overhouse avail) HOWEVER
+        it was tcp on the flop.
+        And I have nut house on the other turn.
 
         Yepp nothing misdetected and it is not check raising.
 
