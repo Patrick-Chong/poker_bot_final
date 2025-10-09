@@ -696,6 +696,19 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
             # TODO; think about if no one bet to you and you are OOP? OR if someone bets, want to call? more likely they have
             # straight than the flush, but if I don't have flush, then I odds are I am getting rolled, so realise equity and check.
 
+        # new_bot_run22_scenario1 straights completed on turn, and myself or opp bet
+        # on the river both flushes completed; OF THE SAME SUIT
+        # I am IP to opp heads up and it is checked to me.
+        # SPR > 1 then I SHOULD BET as BLUFF
+        if no_players_in_pot == 2 and in_position:
+            if ((AMHOT.did_straight_complete_on_turn1 or AMHOT.did_straight_complete_on_turn2) and
+                AMHOR.did_flush_completed_on_river1 and AMHOR.did_flush_completed_on_river2 and
+                self.nut_flush_suit_river1 == self.nut_flush_suit_river2):
+                if extra_information.get('i_bet_on_turn') or extra_information.get('opp_bet_on_turn'):
+                    if not guy_to_right_bet_size:
+                        if my_SPR_before_any_betting > 1 and higest_SPR_of_other_players_in_pot > 1:
+                            return 'BET', False
+
         # check/fold - I don't have a strong enough hand
         if not guy_to_right_bet_size:
             return 'CALL', False
