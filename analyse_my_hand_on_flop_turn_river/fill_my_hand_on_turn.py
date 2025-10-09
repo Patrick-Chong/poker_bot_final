@@ -241,6 +241,12 @@ class FillMyHandOnTurn:
         self.straight_blocker_num_in_my_hand_turn1 = self.turned_two_straight_blockers_in_my_hand_gen[2]
         self.straight_blocker_num_in_my_hand_turn2 = self.turned_two_straight_blockers_in_my_hand_gen[3]
 
+        # two NUT straight num blockers accounts for
+        # e.g. Q 10 9 6, and either K K or J J accounted for by being in my hand / on other turn
+        self.two_nut_straight_blockers_accounted_for_gen = self.two_nut_straight_blockers_accounted_for()
+        self.two_nut_straight_blockers_accounted_for_turn1 = self.two_nut_straight_blockers_accounted_for_gen[0]
+        self.two_nut_straight_blockers_accounted_for_turn2 = self.two_nut_straight_blockers_accounted_for_gen[1]
+
         # three straight blockers accounted for e.g. K 10 9, and I have Q Q in my hand and Q on the other turn
         self.three_straight_blockers_accounted_for_turn1 = True if self.straight_blocker_num_in_my_hand_turn1 in self.turn2_nums else False
         self.three_straight_blockers_accounted_for_turn2 = True if self.straight_blocker_num_in_my_hand_turn2 in self.turn1_nums else False
@@ -987,14 +993,16 @@ class FillMyHandOnTurn:
 
         new_bot_run5 scenario6
         Also can be no gappers like 11 10 9, and two of the cards K K in my hand.
+
+        TODO: replace the below by simply checking two_straight_completing_combis?
         """
         two_straight_blockers_turn1 = False
         two_straight_blockers_turn2 = False
         straight_blocker_card_in_my_hand_turn1 = None
         straight_blocker_card_in_my_hand_turn2 = None
 
+        # 10 8 7 on flop, and I have two 9's in my hand
         if self.turn1_nums[0] - self.turn1_nums[1] == 3 and self.turn1_nums[1] - self.turn1_nums[2] == 1:
-            # 10 8 7 on flop, and I have two 9's in my hand
             if self.num_list.count(self.turn1_nums[0] - 1) >= 2:
                 two_straight_blockers_turn1 = True
                 straight_blocker_card_in_my_hand_turn1 = self.turn1_nums[0] - 1
@@ -1009,8 +1017,8 @@ class FillMyHandOnTurn:
                 two_straight_blockers_turn2 = True
                 straight_blocker_card_in_my_hand_turn2 = self.turn1_nums[0] - 2
 
+        # 11 10 9
         if self.turn1_nums[0] - self.turn1_nums[1] == 1 and self.turn1_nums[1] - self.turn1_nums[2] == 1:
-            # 11 10 9
             if self.num_list.count(self.turn1_nums[0] + 1) >= 2:
                 two_straight_blockers_turn1 = True
                 straight_blocker_card_in_my_hand_turn1 = self.turn1_nums[0] + 1
@@ -1024,7 +1032,43 @@ class FillMyHandOnTurn:
                 two_straight_blockers_turn2 = True
                 straight_blocker_card_in_my_hand_turn2 = self.turn2_nums[0] + 2
 
+        # 10 7 6
+        if self.turn1_nums[0] - self.turn1_nums[1] == 3 and self.turn1_nums[1] - self.turn1_nums[2] == 1:
+            if self.num_list.count(self.turn1_nums[0] - 1) >= 2:
+                two_straight_blockers_turn1 = True
+                straight_blocker_card_in_my_hand_turn1 = self.turn1_nums[0] - 1
+            elif self.num_list.count(self.turn1_nums[0] - 2) >= 2:
+                two_straight_blockers_turn1 = True
+                straight_blocker_card_in_my_hand_turn1 = self.turn1_nums[0] - 2
+        if self.turn2_nums[0] - self.turn2_nums[1] == 3 and self.turn2_nums[1] - self.turn2_nums[2] == 1:
+            if self.num_list.count(self.turn2_nums[0] - 1) >= 2:
+                two_straight_blockers_turn2 = True
+                straight_blocker_card_in_my_hand_turn2 = self.turn2_nums[0] - 1
+            elif self.num_list.count(self.turn2_nums[0] - 2) >= 2:
+                two_straight_blockers_turn2 = True
+                straight_blocker_card_in_my_hand_turn2 = self.turn2_nums[0] - 2
+
         return two_straight_blockers_turn1, two_straight_blockers_turn2, straight_blocker_card_in_my_hand_turn1, straight_blocker_card_in_my_hand_turn2
+
+    def two_nut_straight_blockers_accounted_for(self):
+        two_nut_straight_blockers_accounted_for_turn1 = False
+        two_nut_straight_blockers_accounted_for_turn2 = False
+        if self.two_card_combi_completing_straight_on_turn1:
+            two_nut_straight_blockers_accounted_for_turn1 = True if \
+            (self.num_list.count(self.two_card_combi_completing_straight_on_turn1[0][0]) +
+             self.turn2_nums.count(self.two_card_combi_completing_straight_on_turn1[0][0]) >= 2) or \
+            (self.num_list.count(self.two_card_combi_completing_straight_on_turn1[0][1]) +
+             self.turn2_nums.count(self.two_card_combi_completing_straight_on_turn1[0][1]) >= 2) else False
+
+        if self.two_card_combi_completing_straight_on_turn2:
+            two_nut_straight_blockers_accounted_for_turn2 = True if \
+            (self.num_list.count(self.two_card_combi_completing_straight_on_turn2[0][0]) +
+             self.turn1_nums.count(self.two_card_combi_completing_straight_on_turn2[0][0]) >= 2) or \
+            (self.num_list.count(self.two_card_combi_completing_straight_on_turn2[0][1]) +
+             self.turn1_nums.count(self.two_card_combi_completing_straight_on_turn2[0][1]) >= 2) else False
+
+        return two_nut_straight_blockers_accounted_for_turn1, two_nut_straight_blockers_accounted_for_turn2
+
 
     def flush_completed_on_turn(self):
         """

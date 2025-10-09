@@ -447,9 +447,9 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         # I should for sure BET or CALL a BET, given SPR  definitely BET.
         # Importantly, no flush completed on the river where I have nut straight.
         if (AMHOT.turned_nut_straight_turn1 and AMHOR.did_board_pair_on_river1 and all(AMHOR.river1_suit.count(suit) <= 2 for suit in AMHOR.river1_suit) and
-                AMHOR.did_i_river_quads_or_house_on_river2 in ('trips_tcp' or 'trips_bcp') and all([self.river2_suit.count(suit) <= 2 for suit in self.river2_suit])) or \
+                AMHOR.did_i_river_quads_or_house_on_river2 and AMHOR.did_i_river_quads_or_house_on_river2 in ('trips_tcp' or 'trips_bcp') and all([self.river2_suit.count(suit) <= 2 for suit in self.river2_suit])) or \
             (AMHOT.turned_nut_straight_turn2 and AMHOR.did_board_pair_on_river2 and all(AMHOR.river2_suit.count(suit) <= 2 for suit in AMHOR.river2_suit) and
-                AMHOR.did_i_river_quads_or_house_on_river1 in ('trips_tcp' or 'trips_bcp') and all([self.river1_suit.count(suit) <= 2 for suit in self.river1_suit])):
+                AMHOR.did_i_river_quads_or_house_on_river1 and AMHOR.did_i_river_quads_or_house_on_river1 in ('trips_tcp' or 'trips_bcp') and all([self.river1_suit.count(suit) <= 2 for suit in self.river1_suit])):
             if no_players_in_pot == 2:
                 if my_SPR_before_any_betting <= 1 or highest_SPR_of_other_players_in_pot <= 1:
                     if not guy_to_right_bet_size:
@@ -695,6 +695,19 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                 return 'BET', False
             # TODO; think about if no one bet to you and you are OOP? OR if someone bets, want to call? more likely they have
             # straight than the flush, but if I don't have flush, then I odds are I am getting rolled, so realise equity and check.
+
+        # new_bot_run22_scenario1 straights completed on turn, and myself or opp bet
+        # on the river both flushes completed; OF THE SAME SUIT
+        # I am IP to opp heads up and it is checked to me.
+        # SPR > 1 then I SHOULD BET as BLUFF
+        if no_players_in_pot == 2 and in_position:
+            if ((AMHOT.did_straight_complete_on_turn1 or AMHOT.did_straight_complete_on_turn2) and
+                AMHOR.did_flush_completed_on_river1 and AMHOR.did_flush_completed_on_river2 and
+                self.nut_flush_suit_river1 == self.nut_flush_suit_river2):
+                if extra_information.get('i_bet_on_turn') or extra_information.get('opp_bet_on_turn'):
+                    if not guy_to_right_bet_size:
+                        if my_SPR_before_any_betting > 1 and higest_SPR_of_other_players_in_pot > 1:
+                            return 'BET', False
 
         # check/fold - I don't have a strong enough hand
         if not guy_to_right_bet_size:
