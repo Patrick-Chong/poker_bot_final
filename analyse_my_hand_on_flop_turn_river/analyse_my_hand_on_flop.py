@@ -116,7 +116,8 @@ class AnalyseFlopDecision:
             # Opp may not have nut house
             # Had this as BET initially, I prefer check calling or letting it check through
             # Then betting on the turn if I still have nut house- if I do then get it in, otherwise consider folding
-            return 'CALL', True
+            if guy_to_right_bet_size:
+                return 'CALL', True
 
         # new_bot_run13_scenario2; it was running through code directly below this;
         # I have nut house with 4 or more overs;
@@ -373,6 +374,18 @@ class AnalyseFlopDecision:
             else:
                 if not has_it_been_three_bet and am_i_in_position_to_bettor:
                     # N.B. If OOP, my hand isn't super strong, if 3-bet I am likely no good, so fold, I think.
+                    return 'CALL', False
+
+        # new_bot_run21_scenario6; trips tcp with 4 or more over, other flop flush completed and I have 10 or higher made flush
+        # I reckon I should CALL at least one bet, and if I hit nut house on turn, then happy to get it in
+        if (AMHOF.flopped_trips_tcp_four_more_overcards_flop1 and AMHOF.is_flush_completed_on_flop2 and AMHOF.flopped_flush_above_ten_flop2) or \
+                (AMHOF.flopped_trips_tcp_four_more_overcards_flop2 and AMHOF.is_flush_completed_on_flop1 and AMHOF.flopped_flush_above_ten_flop1):
+            if in_position:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+            if guy_to_right_bet_size:
+                # N.B. just by checking singular BET it won't be huge, you know it.
+                if not has_it_been_three_bet:
                     return 'CALL', False
 
         # new_bot_run9_1_scenario2 trips 4 overcards, and other board one-toned straight, and I have two pair with top pair above 10
@@ -2050,6 +2063,27 @@ class AnalyseFlopDecision:
                 if no_players_to_act_ahead_of_me >= 2 or [bet for bet in chips_detection.values()].count(True) >= 2:
                     return 'CALL', False
 
+        # new_bot_run21 scenario1
+        # Both flops rainbow.
+        # one flop straight completed, I have middle set and backdoor nut flush draw (but just code middle or top set)
+        # Other flop I have AKQJ10 wrap and two backdoor flushes with one nut backdoor flush, other higher than 10, but don't need to code backdoor for now
+        if AMHOF.is_flop1_rainbow and AMHOF.is_flop2_rainbow:
+            if (AMHOF.is_straight_completed_on_flop1 and AMHOF.flopped_what_set_flop1 in ('top', 'middle') and AMHOF.AKQJ10_wrap_flop2) or \
+                (AMHOF.is_straight_completed_on_flop2 and AMHOF.flopped_what_set_flop2 in ('top', 'middle') and AMHOF.AKQJ10_wrap_flop1):
+                if in_position:
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+                    else:
+                        # TODO: if it has been 3-bet and multi-way or even heads up I think I would call? Depending on SPR or even not
+                        # come back when I hit this scenario in the future.
+                        if not has_it_been_three_bet:
+                            return 'CALL', False
+                else:
+                    # TODO: consider 3-bet if I hit this scenario in the future
+                    if guy_to_right_bet_size and not has_it_been_three_bet:
+                        return 'CALL', False
+
+
         if guy_to_right_bet_size:
             return 'FOLD', False
         else:
@@ -2878,6 +2912,15 @@ class AnalyseFlopDecision:
                 if not has_it_been_three_bet:
                     return 'CALL', False
                 # TODO: consider if it has been 3-bet. My equity is not bad at all 3 ways.
+
+        # new_bot_run21 I have nut flush draw with inside AKQJ10 straight draw
+        # other flop is rainbow and I have overpair. Also code any two pair
+        # SPR >= 6 btw myself or opp
+        if (AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_inside_straight_draw_on_flop1 and AMHOF.is_flop2_rainbow and (AMHOF.overpair_on_flop2 or AMHOF.flopped_any_two_pair_flop2)) or \
+                (AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.flopped_inside_straight_draw_on_flop2 and AMHOF.is_flop1_rainbow and (AMHOF.overpair_on_flop1 or AMHOF.flopped_any_two_pair_flop1)):
+            if guy_to_right_bet_size:
+                if not has_it_been_three_bet:
+                    return 'CALL', False
 
         # check folding, hand not strong enough
         if not guy_to_right_bet_size:

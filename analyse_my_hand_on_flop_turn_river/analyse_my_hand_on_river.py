@@ -447,9 +447,9 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         # I should for sure BET or CALL a BET, given SPR  definitely BET.
         # Importantly, no flush completed on the river where I have nut straight.
         if (AMHOT.turned_nut_straight_turn1 and AMHOR.did_board_pair_on_river1 and all(AMHOR.river1_suit.count(suit) <= 2 for suit in AMHOR.river1_suit) and
-                AMHOR.did_i_river_quads_or_house_on_river2 in ('trips_tcp' or 'trips_bcp') and all([self.river2_suit.count(suit) <= 2 for suit in self.river2_suit])) or \
+                AMHOR.did_i_river_quads_or_house_on_river2 and AMHOR.did_i_river_quads_or_house_on_river2 in ('trips_tcp' or 'trips_bcp') and all([self.river2_suit.count(suit) <= 2 for suit in self.river2_suit])) or \
             (AMHOT.turned_nut_straight_turn2 and AMHOR.did_board_pair_on_river2 and all(AMHOR.river2_suit.count(suit) <= 2 for suit in AMHOR.river2_suit) and
-                AMHOR.did_i_river_quads_or_house_on_river1 in ('trips_tcp' or 'trips_bcp') and all([self.river1_suit.count(suit) <= 2 for suit in self.river1_suit])):
+                AMHOR.did_i_river_quads_or_house_on_river1 and AMHOR.did_i_river_quads_or_house_on_river1 in ('trips_tcp' or 'trips_bcp') and all([self.river1_suit.count(suit) <= 2 for suit in self.river1_suit])):
             if no_players_in_pot == 2:
                 if my_SPR_before_any_betting <= 1 or highest_SPR_of_other_players_in_pot <= 1:
                     if not guy_to_right_bet_size:
