@@ -83,8 +83,6 @@ class TestScenarios(TestTurnScenarios):
 # scenario2 1:10:24
     def test_new_bot_run_scenario2(self):
         """
-        TODO: below not changed
-
         I thought I had nut straight on both turns, but I don't only one.
 
         It was checked on the flop.
@@ -97,10 +95,32 @@ class TestScenarios(TestTurnScenarios):
         - Other turn I have second nut flush draw and inside straight draw to nut straight.
 
         N.B.
-        TODO: on second thought caling isn't a bad option;
-            in this case the same cards comeplete both nut straights; we have
+        TODO: on second thought calling isn't a bad option;
+            in this case the same cards completed both nut straights; we have
             5 3 2 where I Have 6 4
             6 3 2 I DO NOT have 4 5;
+
+            YES, IF IT WASN'T FOR THIS I WOULD RAISE AND BE WILLING TO GET IT IN
+            BUT BECAUSE THE NUT STRAIGHTS SHARE ONE NUMS IT IS MUCH EASIER
+            FOR SOMEONE TO HAVE NUT STRAIGHT ON BOTH TURNS.
+
+        ADDED the above check, see attribute:
+        *** nut_straight_nums_made_up_of_all_different_nums_gen ***
+        is not true, as both nut straights has 4 in it.
+
+        So let's just call, if both nut straights made up of different cards,
+        then I would get it in; I like to have something 'made' on the other
+        turn where I just have a draw; like any two pair or overpair.
+
+        CODEWISE:
+        - Adding a general 'catch' all based on the above having nut closed straight, and
+        something on other turn, with SPR quite high.
+
+        N.B. I am adding below to scenario2_5
+        - Also will add this scenario, but where the two nut straights are made up of different nums.
+        Then I would raise it.
+        If 3-bet can reconsider, leave a note there to reconsider, if someone pushes after my
+        3-bet and there is a lto behind can just CALL.
 
         """
         my_position = 5
@@ -145,6 +165,60 @@ class TestScenarios(TestTurnScenarios):
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition
 
+    def test_new_bot_run_scenario2_5(self):
+        """
+        Same as scenario above but the nut straights are completed by different nums completely
+        on both turns.
+
+        So in this instance 3 6 completes nut straight on one turn and 4 5 completes it on the other.
+
+        I only have one of the nut straights.
+        """
+        my_position = 5
+        num_list = [13, 11, 8, 7, 6, 4]
+        suit_list = ['S', 'S', 'C', 'C', 'D', 'S']
+        big_blind = 0.2
+
+        turn1, turn2 = [[11, 'D'], [5, 'C'], [4, 'S'], [2, 'S']], [[12, 'S'], [6, 'S'], [3, 'D'], [2, 'H']]
+        pot_size = 2.4
+        total_pot_incl_bets = 4.8
+        biggest_bet = 2.4
+        chips_detection = {5: False, 6: False, 1: False, 2: False, 3: False, 4: True}
+        guy_to_right_bet_size = True
+        has_it_been_three_bet = False
+        fold_tracker = {6: False, 1: False, 2: False, 3: False, 4: False, 5: False}
+        no_players_to_act_ahead_of_me = 4
+        no_players_in_pot = 6
+        my_SPR_before_any_betting = 19.38
+        SPR_of_table_not_including_me = {6: 16.35, 1: 10.33, 2: 4.53, 3: 8.73, 4: 16.5}
+        stack_tracker_start_of_street = {5: 46.5, 6: 39.23, 1: 24.78, 2: 10.86, 3: 20.96, 4: 39.6}
+        stack_tracker_my_turn_on_turn = {5: 46.5, 6: 39.23, 1: 24.78, 2: 10.86, 3: 20.96, 4: 37.2}
+        am_i_in_position_to_bettor = True
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
+                             'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False,
+                             'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 4,
+                             'my_on_river_action': 'FOLD'}
+        # action_on_turn = FOLD
+
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[11, 'D'], [3, 'S'], [2, 'S']], [[12, 'S'], [3, 'D'], [2, 'H']],
+                               my_position, extra_information)
+
+        hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list,
+                                                                                                      suit_list, turn1,
+                                                                                                      turn2,
+                                                                                                      extra_information,
+                                                                                                      AMHOF)
+
+        action_on_turn, check_raise_hand_condition = self.analyse_turn(
+            guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+            hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT,
+            extra_information, no_players_to_act_ahead_of_me,
+            my_SPR_before_any_betting, has_it_been_three_bet,
+            no_players_in_pot, am_i_in_position_to_bettor, AMHOF, SPR_of_table_not_including_me,
+            extra_information.get('pos_of_bettor_on_flop'), chips_detection)
+        breakpoint()
+        assert action_on_turn == 'BET'
+        assert not check_raise_hand_condition
 
 # scenario3 1:23:00
     def test_new_bot_run_scenario3(self):

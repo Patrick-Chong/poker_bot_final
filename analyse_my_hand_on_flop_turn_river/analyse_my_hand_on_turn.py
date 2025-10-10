@@ -1778,6 +1778,29 @@ class AnalyseTurnDecision:
                 else:
                     if not has_it_been_three_bet:
                         return 'CALL', False
+
+        # new_bot_run23_scenario2;
+        # nut straight one turn, other turn inside straight draw to nuts and
+        # second nut flush draw on both turns.
+        # In this case the same num makes up both nut straights;
+        # if this wasn't the case and i have something made on turn where I
+        # don't have straight like overpair or any two pair with the second nut flush draw + inside straight draw
+        # then I would RAISE, otherwise just CALL
+        # SPR in this case is very high
+        # ************
+        # N.B. can make this a 'catch-all' where I have nut straight on one turn, and SPR is high
+        # ************
+        if (AMHOT.turned_nut_straight_turn1 and AMHOT.open_or_closed_straight_turn1=='C' and AMHOT.turned_flush_draw_above_ten_turn2 and (
+                AMHOT.turned_overpair_to_any_turn2 or AMHOT.any_two_pair_in_my_hand_turn2 or AMHOT.turned_some_straight_turn2 or AMHOT.turned_inside_straight_draw_turn2)) or \
+            (AMHOT.turned_nut_straight_turn2 and AMHOT.open_or_closed_straight_turn2=='C' and AMHOT.turned_flush_draw_above_ten_turn1 and (
+                    AMHOT.turned_overpair_to_any_turn1 or AMHOT.any_two_pair_in_my_hand_turn1 or AMHOT.turned_some_straight_turn1 or AMHOT.turned_inside_straight_draw_turn1)):
+            if guy_to_right_bet_size:
+                if not has_it_been_three_bet and my_SPR_before_any_betting >= 6:
+                    return 'CALL', False
+            else:
+                if in_position:
+                    return 'BET', False
+
         if not guy_to_right_bet_size:
             return 'CALL', False
         return 'FOLD', False

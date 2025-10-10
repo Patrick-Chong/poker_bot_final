@@ -853,10 +853,10 @@ class FillMyHandOnRiver:
         rivered_second_nut_house_tcp_river2 = False
         river1_nums_set_descending_order = sorted(list(set(self.river1_nums)), reverse=True)
         river2_nums_set_descending_order = sorted(list(set(self.river2_nums)), reverse=True)
-        if self.did_board_pair_on_river1:
+        if self.did_board_pair_on_river1 and self.river1_nums[0] == self.river1_nums[0] and self.river1_nums[0] in self.num_list:
             if self.river1_nums.count(river1_nums_set_descending_order[0]) >= 2 and river1_nums_set_descending_order[2] in self.num_list:
                 rivered_second_nut_house_tcp_river1 = True
-        if self.did_board_pair_on_river2:
+        if self.did_board_pair_on_river2 and self.river2_nums[0] == self.river2_nums[0] and self.river2_nums[0] in self.num_list:
             if self.river2_nums.count(river2_nums_set_descending_order[0]) >= 2 and river2_nums_set_descending_order[2] in self.num_list:
                 rivered_second_nut_house_tcp_river2 = True
         return rivered_second_nut_house_tcp_river1, rivered_second_nut_house_tcp_river2

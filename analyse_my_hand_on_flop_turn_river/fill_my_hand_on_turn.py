@@ -100,6 +100,8 @@ class FillMyHandOnTurn:
         self.turned_non_nut_straight_draw_on_straight_completed_turn1 = self.turned_non_nut_straight_draw_on_straight_completed_turn_gen[0]
         self.turned_non_nut_straight_draw_on_straight_completed_turn2 = self.turned_non_nut_straight_draw_on_straight_completed_turn_gen[1]
 
+        # Nut straight on turns completely different nums
+        self.nut_straight_nums_made_up_of_all_different_nums_gen = self.nut_straight_nums_made_up_of_all_different_nums()
 
         """ ##################    HELPER FUNCTIONS ONLY     ##############"""
         # SET helper function
@@ -885,6 +887,13 @@ class FillMyHandOnTurn:
         turned_non_nut_straight_draw_on_straight_completed_turn1 = False if self.did_board_pair_on_turn1 or self.did_flush_completed_on_turn1 else turned_non_nut_straight_draw_on_straight_completed_turn1
         turned_non_nut_straight_draw_on_straight_completed_turn2 = False if self.did_board_pair_on_turn2 or self.did_flush_completed_on_turn2 else turned_non_nut_straight_draw_on_straight_completed_turn2
         return turned_non_nut_straight_draw_on_straight_completed_turn1, turned_non_nut_straight_draw_on_straight_completed_turn2
+
+    def nut_straight_nums_made_up_of_all_different_nums(self):
+        if self.did_straight_complete_on_turn1 and self.did_straight_complete_on_turn2:
+            for num in self.two_card_combi_completing_straight_board_paired_turn1[0]:
+                if num in self.two_card_combi_completing_straight_board_paired_turn2[0]:
+                    return False
+        return True
 
     def turned_straight_draw_turn(self):
         turned_nut_straight_draw_turn1 = False
