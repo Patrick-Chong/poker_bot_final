@@ -101,11 +101,10 @@ class TestScenarios(TestFlopScenarios):
         assert not check_raise_hand_condition
 
 
-# scenario1 34:43
+# scenario1 34:39
     def test_bot_run_scenario2(self):
         """
-        TODO: not added yet below is from another bot run.
-
+        TODO: haven't added below
         Look from turn to river then SPR.
 
         Heads up, think about what opp could be calling with.

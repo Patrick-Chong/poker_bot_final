@@ -1020,6 +1020,17 @@ class AnalyseTurnDecision:
             (AMHOF.high_or_low_paired_board_flop2=='high' and AMHOT.turned_nut_house_with_overhouse_avail_turn2 and AMHOT.turned_nut_straight_turn1):
             return 'BET', True
 
+        # new_bot_run21_scenario1_2;
+        # trips tcp on flop, and it was checked around, on turn nothing changed on board paired (a lower non-paired card hit)
+        # on other flop flush completed and I have trips; I had top set here.
+        # I bet on flop.
+        # My SPR is just under 3.
+        if (AMHOT.turned_trips_tcp_with_overcards_turn1 and AMHOT.turned_some_set_turn2 and AMHOT.did_flush_completed_on_turn2) or \
+                (AMHOT.turned_trips_tcp_with_overcards_turn2 and AMHOT.turned_some_set_turn1 and AMHOT.did_flush_completed_on_turn1):
+            if extra_information.get('i_bet_on_flop') or extra_information.get('checked_on_flop'):
+                if my_SPR_before_any_betting >= 2.5 and guy_to_right_bet_size and not has_it_been_three_bet and am_i_in_position_to_bettor:
+                    return 'CALL', False
+
         # Check folding, my hand is not strong enough
         if not guy_to_right_bet_size:
             return 'CALL', False

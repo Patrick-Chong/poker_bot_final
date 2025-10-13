@@ -50,7 +50,7 @@ class TestScenarios(TestTurnScenarios):
             the same time others could have called with trips? And given how it was played I don't believe anyone had nut flush
 
             ****THE THING I LIKE ABOUT THIS GENERAL CODE IS THAT IT IS TAKING INITIATIVE, SO IT WILL BET ONLY IF IT HAS BEEN
-            CHECKED TO ME, IT WON'T CALL A BET I BELIEVE, LIKE IN THIS SCNEARIO****
+            CHECKED TO ME, IT WON'T CALL A BET I BELIEVE, LIKE IN THIS SCENARIO****
             EVEN THOUGH IN THIS PARTICULAR CASE I LIKE A CALL IF SPR >= 2.5
         """
         my_position = 2
@@ -96,10 +96,22 @@ class TestScenarios(TestTurnScenarios):
     # scenario1_2 26:34
     def test_new_bot_run_scenario1_2(self):
         """
-        TODO: add the below, not added yet. 
         See scenario1 above, it is another version of the same scenario if I was facing a BET.
 
-        Say my SPR >= 2.5
+        Say my SPR >= 3
+
+        I DON'T HATE A fold to be honest.
+        Someone with King of clubs flush has me in terrible shape.
+
+        I reckon if my SPR >= 3 and it was checked on the flop and on turn someone bet, then I would call.
+        But if bet on flop and then again on turn I would fold, since they likely have the house (which did
+        not change on the turn).
+
+        I bet on flop and on turn SPR is 3 roughly. And we are short-handed I am in middle position.
+
+        If I am IP to bettor as well then call, otherwise FOLD.
+
+        Let's say I am IP to bettor.
         """
         my_position = 2
         num_list = [13, 12, 11, 11, 9, 5]
@@ -120,7 +132,7 @@ class TestScenarios(TestTurnScenarios):
         SPR_of_table_not_including_me = {3: 0.0, 4: 5.83, 5: 0.0, 6: 0.0, 1: 7.0}
         stack_tracker_start_of_street = {2: 72.5, 3: 0, 4: 145.82, 5: 0, 6: 0, 1: 174.88}
         stack_tracker_my_turn_on_turn = {}
-        am_i_in_position_to_bettor = False
+        am_i_in_position_to_bettor = True
         extra_information = {'my_on_flop_action': 'BET', 'i_bet_on_flop': True, 'opp_bet_on_flop': False,
                              'checked_on_flop': False, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': True,
                              'opp_bet_on_turn': False, 'checked_on_turn': False, 'pos_of_bettor_on_turn': None}
