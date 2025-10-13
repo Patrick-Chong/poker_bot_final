@@ -104,17 +104,22 @@ class TestScenarios(TestFlopScenarios):
 # scenario1 34:39
     def test_bot_run_scenario2(self):
         """
-        TODO: haven't added below
         Look from turn to river then SPR.
 
         Heads up, think about what opp could be calling with.
         And you have double flush on river.
 
         CODEWISE:
-        - on turn straights completed on both flops, and myself or opp was aggressor.
+        - on turn straight(s) completed on both flops, and myself or opp was aggressor.
         - and we are heads up on the river, and BOTH flushes complete,
         and I have two flushes
         - SPR <= 1.5 between myself and opp -> BET
+        - We are heads up of course** or if multi-way I am LAST to act
+        otherwise check (calling? - if I am closing the action)
+
+        N.B. check that they are DIFFERENT flushes.
+
+        ADDING ALSO, if short-handed and I am last to act, checked to me then BET, in same scenario as above.
         """
         my_position = 3
         num_list = [12, 10, 9, 7, 4, 2]

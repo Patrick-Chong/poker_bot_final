@@ -27,6 +27,15 @@ class AnalyseFlopDecision:
                           has_it_been_three_bet, no_players_in_pot, my_SPR_before_any_betting,
                           highest_SPR_of_other_players_in_pot, in_position, highest_spr_of_bettors_and_callers):
 
+        # new_bot_run25_scenario7; special case came across once or twice from memory
+        # where I have the nut house on one flop and other flop is not completed
+        # and a short stack BETs, I should RAISE; short stacks in <= 2SPR
+        if (AMHOF.flopped_nut_house_on_flop1 and AMHOF.nothing_completed_flop2) or (
+                AMHOF.flopped_nut_house_on_flop2 and AMHOF.nothing_completed_flop1):
+            # TODO: come back if this causes issues, I can kinda see some situations, but mostly should be okay
+            if guy_to_right_bet_size and highest_spr_of_bettors_and_callers <= 3 and my_SPR_before_any_betting >= 9:
+                return 'BET', True
+
         # rr1_flop scenario6 I have nut house (tcp) non-shared in position to bettor, if others behind me
         # should just call rather than raise, you want more players in!
         # Can't think of a scenario where I would want to raise? Draw heavy heads up maybe?
@@ -162,6 +171,7 @@ class AnalyseFlopDecision:
                     # Careful here, only reason I am continuing is because I have position, see what opp does on the turn
                     # if aggression again then I might fold.
                     return 'CALL', False
+
 
         # check/folding, hand not strong enough to continue
         if not guy_to_right_bet_size:
@@ -893,6 +903,19 @@ class AnalyseFlopDecision:
                 if not guy_to_right_bet_size:
                     return 'BET', False
 
+        # SEMI-BLUFF
+        # new_bot_run25_scenario2
+        # trips bcp - I have one over but doesn't matter so much.
+        # Other flop AKQJ10 straight completed and I have second nut flush draw
+        # Checked to me IP, should bet as a semi-bluff.
+        if (AMHOF.is_straight_completed_on_flop1 and sum(num in [14, 13, 12, 11, 10] for num in AMHOF.flop1_nums) == 3 and
+                AMHOF.flopped_second_nut_flush_draw_flop1 and AMHOF.flopped_trips_bcp_flop2) or \
+            (AMHOF.is_straight_completed_on_flop2 and sum(num in [14, 13, 12, 11, 10] for num in AMHOF.flop2_nums) == 3 and
+                AMHOF.flopped_second_nut_flush_draw_flop2 and AMHOF.flopped_trips_bcp_flop1):
+            if in_position:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+
         # Check/Folding
         if guy_to_right_bet_size:
             return 'FOLD', False
@@ -903,7 +926,8 @@ class AnalyseFlopDecision:
                                 AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                 my_SPR_before_any_betting, extra_information, has_it_been_three_bet,
                                 danger_zone_spr, no_players_in_pot, highest_SPR_of_other_players_in_pot,
-                                lowest_SPR_of_other_players_in_pot, in_position):
+                                lowest_SPR_of_other_players_in_pot, in_position, am_i_in_position_to_bettor,
+                                chips_detection, my_position):
         """In this function no need to consider any combinations of board pairing,
         only boards where flush completed, and other flop either:
             - nothing completed
@@ -1018,6 +1042,26 @@ class AnalyseFlopDecision:
                     highest_SPR_of_other_players_in_pot <= 1 and my_SPR_before_any_betting <= 1)):
                 if not guy_to_right_bet_size:
                     # Make it strict, because there is good argument to take free card with a monster draw!
+                    return 'BET', False
+
+
+        # new_bot_run25_scenario4;
+        # I have nut straight closed on rainbow flow with higher straight
+        # other flop flush completed which I don't have but I have a set.
+        if (AMHOF.is_flush_completed_on_flop1 and AMHOF.flopped_what_set_flop1
+                and AMHOF.flopped_nut_straight_with_nut_wrap_redraw_rainbow_flop2) or \
+            (AMHOF.is_flush_completed_on_flop2 and AMHOF.flopped_what_set_flop2
+             and AMHOF.flopped_nut_straight_with_nut_wrap_redraw_rainbow_flop1):
+            if not guy_to_right_bet_size:
+                return 'BET', False
+            else:
+                if [chips_detection[pos] for pos in chips_detection if pos != my_position].count(True) >= 2:
+                    # multi-way likely someone has nut flush and other guy has my nut straight, so I'm in good share equity wise
+                    return 'BET', False
+                if am_i_in_position_to_bettor:
+                    # if SPR is high I can get away on the turn? If my board pairs where I have nut straight.
+                    return 'CALL', False
+                else:
                     return 'BET', False
 
         # Check/Folding
@@ -2270,7 +2314,8 @@ class AnalyseFlopDecision:
                                                 AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                                 my_SPR_before_any_betting, extra_information, has_it_been_three_bet,
                                                 danger_zone_spr, no_players_in_pot, highest_SPR_of_other_players_in_pot,
-                                                lowest_SPR_of_other_players_in_pot, in_position)
+                                                lowest_SPR_of_other_players_in_pot, in_position, am_i_in_position_to_bettor,
+                                                chips_detection, my_position)
 
         # Treat nut straight separately
         if AMHOF.flopped_nut_straight_flop1 or AMHOF.flopped_nut_straight_flop2:

@@ -709,6 +709,21 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                         if my_SPR_before_any_betting > 1 and higest_SPR_of_other_players_in_pot > 1:
                             return 'BET', False
 
+        # new_bot_run21_scenario2
+        # heads up, SPR <= 1.5
+        # On turn straights completed and either myself or opp bet.
+        # On river both flushes completed and I have both flushes (in this case one above 10 other below 10)
+        # I should for sure BET.
+        # N.B. Check that they are DIFFERENT flushes.
+        if AMHOR.did_i_river_flush_on_river1=='some' and AMHOR.did_i_river_flush_on_river2=='some' and AMHOR.nut_flush_suit_river1 != AMHOR.nut_flush_suit_river2:
+            if extra_information.get('i_bet_on_turn') or extra_information.get('opp_bet_on_turn'):
+                if no_players_in_pot == 2:
+                    if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
+                        return 'BET', False
+                if no_players_in_pot <= 3 and no_players_to_act_ahead_of_me == 0:
+                    if not guy_to_right_bet_size and my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
+                        return 'BET', False
+
         # check/fold - I don't have a strong enough hand
         if not guy_to_right_bet_size:
             return 'CALL', False
