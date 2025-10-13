@@ -297,7 +297,7 @@ class TestScenarios(TestFlopScenarios):
 # scenario6 49:39
     def test_bot_run_scenario6(self):
         """
-        TODO: still need to add below to analysis
+
         CODEWISE:
         - A2345 straight one board (closed), with two pair with top air ace of course.
         It does have a flush draw that I do not have.
@@ -305,13 +305,15 @@ class TestScenarios(TestFlopScenarios):
         Other flop I have nut A2345 wrap, with baby flush draw.
         I also have two pair with top pair.
 
-        I think what makes this hand quite strong is that I have two-pair with top pair with Ace.
-        But even without it, I should BET IP for sure.
+        What makes this hand quite strong is that I have two-pair with top pair with Ace.
+        So make sure to code this in.
 
 
-        TODO: I'll introduce a low cards nut wrap for this scenario as I've come across it a few times now;
+        N.B I'm introducing a low cards nut wrap for this scenario as I've come across it a few times now;
             e.g. A Q 4; and I have 2 3 5 ; the nut wrap atm would be K J 10.
             But so would 2 3 5; but the latter isn't currently recognised as nut wrap, so I'll create a new attribute
+        What is also missing is the nut wrap with A on flop, so added that.
+
         """
         my_position = 3
         num_list = [14, 9, 5, 4, 3, 2]
@@ -358,15 +360,18 @@ class TestScenarios(TestFlopScenarios):
 # scenario7 51:23
     def test_bot_run_scenario7(self):
         """
-        TODO: haven't changed the below it is from another bot run.
-
-
         I have nut straight closed A2345 (123 on flop and I have 45)
 
-        Other flop trips bcp. checked to me me OOP full ring, I should bet for sure to see
+        Other flop trips bcp. checked to me, OOP full ring, I should bet for sure to see
         where I am and also for equity.
 
         Just to note that I do have two overcards to the non-paired card.
+        I would say BET regardless, this is a feeler bet but also value in some way.
+
+        CODEWISE:
+        - nut straight closed
+        - tips bcp
+        - checked to you in any position, SPR >= 9 -> BET
         """
         my_position = 2
         num_list = [14, 10, 8, 6, 5, 4]
@@ -413,8 +418,6 @@ class TestScenarios(TestFlopScenarios):
 # scenario8 1:12:48
     def test_bot_run_scenario8(self):
         """
-        TODO: haven't changed the below it is from another bot run.
-
         Second nut flush draw with bottom set nothing completed flop.
 
         Other flop I have trips bcp, with literally one overcard, K K K in my hadn and K is the overcard.
@@ -465,9 +468,6 @@ class TestScenarios(TestFlopScenarios):
 # scenario9 1:23:40
     def test_bot_run_scenario9(self):
         """
-        TODO: haven't changed the below it is from another bot run.
-
-
         I have open-ended nut straight draw with nut flush draw one flop.
 
         Other flop I have top pair on 'one-toned'/two-toned flop.
@@ -476,6 +476,12 @@ class TestScenarios(TestFlopScenarios):
         Worth noting there is a flush draw on the flop which I don't have.
 
         Anyway, BET to see where I am.
+
+        CODEWISE:
+        - open-ended nut straight draw with nut flush draw one flop
+        - other flop top pair on two low cards board, I do have inside straight draw in this case;
+        but more so I have overcards to the board; say at least 3 overs that DO NOT complete the straight,
+        i.e. are 4 or more away.
         """
         my_position = 2
         num_list = [14, 12, 11, 10, 7, 5]

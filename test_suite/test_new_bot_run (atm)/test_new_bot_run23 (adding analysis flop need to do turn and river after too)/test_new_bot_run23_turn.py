@@ -173,9 +173,19 @@ class TestScenarios(TestTurnScenarios):
         So in this instance 3 6 completes nut straight on one turn and 4 5 completes it on the other.
 
         I only have one of the nut straights.
+
+        CODEWISE:
+        This is stronger than the above scenario, because less likely someone has nut straight on both turns.
+        - If I have something decent made on other turn as well as second nut flush draw and inside straight draw;
+        or something decent and flush draw above ten, like two pair/set/overpair
+
+        Then raise.
+        Nice, it is already doing just that!
+        But the place where it is doing it isn't looking that other straight is not completed by same nums.
+        I will add it.
         """
         my_position = 5
-        num_list = [13, 11, 8, 7, 6, 4]
+        num_list = [13, 11, 8, 7, 5, 4]
         suit_list = ['S', 'S', 'C', 'C', 'D', 'S']
         big_blind = 0.2
 
@@ -223,8 +233,6 @@ class TestScenarios(TestTurnScenarios):
 # scenario3 1:23:00
     def test_new_bot_run_scenario3(self):
         """
-        TODO: below not changed
-
         I have house with overhouse available one turn; where board was
         not paired on the flop.
 
@@ -234,6 +242,8 @@ class TestScenarios(TestTurnScenarios):
         flush draw doesn't matter so much; I should be willing to get this ALL IN.
 
         It was checked on the flop, and SPR's are high.
+
+        It is calling, i would want it to raise for sure if I was aggressor on flop or if it was checked on the flop.
         """
         my_position = 4
         num_list = [13, 11, 10, 7, 5, 4]
@@ -281,15 +291,14 @@ class TestScenarios(TestTurnScenarios):
 # scenario4 1:27:24
     def test_new_bot_run_scenario4(self):
         """
-        TODO: below not changed
-
         Not sure actually, I think first instinct is to CALL. im sure in real life I would call.
+        Yeah, looking at it again, I reckon if I have SPR of >= 4, CALL leaves perfect SPR for river.
 
         I have top set nothing completed on one turn.
 
         I am last to act short-handed.
 
-        SPR of ALL of us is >= 3 on the turn.
+        SPR of ALL of us is >= 3 on the turn OR my_SPR >= 4 then continue.
 
         Other board is paired low card paired and I don't have anything.
 
@@ -298,6 +307,11 @@ class TestScenarios(TestTurnScenarios):
 
         N.B. Also worth coding up that paired board unpaired card is not like A or K?
         Because then this helps if A or K hits, and checked to you on the river.
+        TODO: consider this last point, I am NOT including it for now; so just coding where I have top set nothing completed
+             on one turn.
+
+        CODEWISE:
+        - Just code the turn that is not completed where I have top set.
         """
         my_position = 6
         num_list = [12, 12, 11, 3, 2, 2]
@@ -343,16 +357,27 @@ class TestScenarios(TestTurnScenarios):
 
 
 
-# scenario5 1:33:01
+# scenario5 1:32:56
     def test_new_bot_run_scenario5(self):
         """
-        TODO: below not changed
-
-        We have high SPR, it has been bet, I have nut wrap one turn, other turn two pairs and inside straight draw.
+        Everyone has high SPR (i.e, pot is not that big), it has been bet,
+        I have nut wrap one turn, other turn any
+         two pairs and inside straight draw; or just two pairs with top pair
 
         N.B. Q 10 5 2 and I have 3 4 6; worth coding this up, a few times now come across this scenario.
 
         Important that you are pulling to the nuts, especially multi-way.
+
+        CODEWISE:
+        - Adding that if second and third card is not close, like in this case
+        Q 10 5 2; 10 and 5 in this case if they are sufficiently far enough then mark me as having nut wrap
+        NOTE: I DID NOT HAVE TO ADD IT, IT WAS ALREADY THERE
+        if I have 3 4 6.
+        - SPR wise let's say in this case 8+ SPR then CALL a bet.
+
+        - IMPORTANT (I THINK) - if I am OOP to bettor I don't love the call unless 2 or more players in
+        pot already and it has NOT been 3-bet.
+        If I am IP it still folds.
         """
         my_position = 2
         num_list = [10, 9, 7, 6, 4, 3]
@@ -361,24 +386,24 @@ class TestScenarios(TestTurnScenarios):
 
         turn1, turn2 = [[12, 'H'], [10, 'C'], [5, 'H'], [2, 'D']], [[12, 'D'], [10, 'H'], [3, 'C'], [2, 'S']]
         pot_size = 3.2
-        total_pot_incl_bets = 3.2
-        biggest_bet = 0
-        chips_detection = {2: False, 3: False, 4: False, 5: False, 6: False, 1: False}
-        guy_to_right_bet_size = False
+        total_pot_incl_bets = 6.6
+        biggest_bet = 1.6999999999999997
+        chips_detection = {2: False, 3: True, 4: True, 5: False, 6: False, 1: False}
+        guy_to_right_bet_size = True
         has_it_been_three_bet = False
-        fold_tracker = {3: False, 4: False, 5: False, 6: True, 1: True, 2: False}
-        no_players_to_act_ahead_of_me = 3
-        no_players_in_pot = 4
+        fold_tracker = {3: False, 4: False, 5: True, 6: True, 1: True, 2: False}
+        no_players_to_act_ahead_of_me = 0
+        no_players_in_pot = 3
         my_SPR_before_any_betting = 12.86
         SPR_of_table_not_including_me = {3: 4.53, 4: 36.91, 5: 6.15, 6: 0.0, 1: 0.0}
         stack_tracker_start_of_street = {2: 41.15, 3: 14.5, 4: 118.12, 5: 19.67, 6: 0, 1: 0}
-        stack_tracker_my_turn_on_turn = {}
+        stack_tracker_my_turn_on_turn = {2: 41.15, 3: 12.8, 4: 116.42, 5: 0, 6: 0, 1: 0}
         am_i_in_position_to_bettor = False
         extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
                              'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False,
-                             'opp_bet_on_turn': False, 'checked_on_turn': True, 'pos_of_bettor_on_turn': None,
+                             'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 4,
                              'my_on_river_action': 'FOLD'}
-        # action_on_turn = CALL
+        # action_on_turn = FOLD
 
         AMHOF = FillHandOnFlop(num_list, suit_list, [[12, 'H'], [10, 'C'], [5, 'H']], [[10, 'H'], [3, 'C'], [2, 'S']], my_position, extra_information)
 
