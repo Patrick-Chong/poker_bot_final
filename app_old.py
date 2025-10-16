@@ -1,12 +1,12 @@
-from all_steps_with_coordinates_new_laptop.step_1_my_button.my_button import take_ss_and_determine_position
-from all_steps_with_coordinates_new_laptop.step_2_my_hand.is_my_hand_folded import check_if_my_cards_are_live
-from all_steps_with_coordinates_new_laptop.step_2_my_hand.generate_num_and_suit_list import generate_num_list_from_my_hand
-from all_steps_with_coordinates_new_laptop.step_4_determine_street.flop_turn_river import determine_on_what_street
-from all_steps_with_coordinates_new_laptop.step_3_stack_and_pot_sizes.my_stack import get_stack_sizes_and_pot_size_and_fold_tracker
-from all_steps_with_coordinates_new_laptop.step_7_detect_whos_turn_to_act.whos_turn_to_act import is_it_my_turn_to_act
-from all_steps_with_coordinates_new_laptop.step_8_flop_turn_river_cards.flop_turn_river_cards import TheFlop, TheTurn, TheRiver
-from all_steps_with_coordinates_new_laptop.step_10_chips_detection.chips_detection import detect_chips_in_front_of_players
-from all_steps_with_coordinates_new_laptop.step_11_CLICKING.CLICKING import click_fold_call_bet
+from all_steps_with_coordinates_old_laptop.step_1_my_button.my_button import take_ss_and_determine_position
+from all_steps_with_coordinates_old_laptop.step_2_my_hand.is_my_hand_folded import check_if_my_cards_are_live
+from all_steps_with_coordinates_old_laptop.step_2_my_hand.generate_num_and_suit_list import generate_num_list_from_my_hand
+from all_steps_with_coordinates_old_laptop.step_4_determine_street.flop_turn_river import determine_on_what_street
+from all_steps_with_coordinates_old_laptop.step_3_stack_and_pot_sizes.my_stack import get_stack_sizes_and_pot_size_and_fold_tracker
+from all_steps_with_coordinates_old_laptop.step_7_detect_whos_turn_to_act.whos_turn_to_act import is_it_my_turn_to_act
+from all_steps_with_coordinates_old_laptop.step_8_flop_turn_river_cards.flop_turn_river_cards import TheFlop, TheTurn, TheRiver
+from all_steps_with_coordinates_old_laptop.step_10_chips_detection.chips_detection import detect_chips_in_front_of_players
+from all_steps_with_coordinates_old_laptop.step_11_CLICKING.CLICKING import click_fold_call_bet
 
 from analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop import FillHandOnFlop
 from analyse_my_hand_on_flop_turn_river.fill_my_hand_on_turn import FillMyHandOnTurn
@@ -1021,13 +1021,13 @@ def get_stack_tracker_first_time_on_street(second_attempt=False):
     big_ss = 'big_ss' if not second_attempt else 'big_ss_back_up'
 
     # (LEFT, UPPER, RIGHT, LOWER).
-    stack_segments = [(299, 993, 394, 1026),
-                      (10, 690, 94, 721),
-                      (59, 283, 144, 308),
-                      (309, 40, 392, 69),
-                      (563, 283, 640, 309),
-                      (598, 690, 693, 721),
-                      ]
+    stack_segments = [(278, 934, 362, 965),
+						  (0, 644, 78, 670),
+						  (47, 248, 118, 273),
+						  (286, 14, 358, 39),
+						  (526, 248, 598, 273),
+						  (572, 643, 647, 672),
+						  ]
     image_all_stacks = Image.open(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/{big_ss}.png")
     for pos, stack_position in enumerate(stack_segments, 1):
         # if pos == 1:

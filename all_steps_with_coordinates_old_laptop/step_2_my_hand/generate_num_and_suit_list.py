@@ -164,9 +164,9 @@ def generate_num_list_from_my_hand():
 	num_list_6_cards = [(0, 0, 24, 47),
 						(24, 0, 49, 45),
 						(49, 1, 74, 54),
-						(76, 0, 99, 47),
+						(75, 0, 99, 47),
 						(100, 0, 123, 45),
-						(125, 1, 152, 54)]
+						(124, 1, 152, 54)]
 	num_list_image_open = Image.open(f"{sys.path[0]}/photo_dump/my_hand.png")
 	count = 1
 	for pos,coordinate_split in enumerate(num_list_6_cards):
@@ -178,7 +178,7 @@ def generate_num_list_from_my_hand():
 		# new_im.show()
 		# breakpoint()
 		current_num = pytesseract.image_to_string(cropped_im, config='--psm 6')
-		# print(f'card in position {pos} looks like {current_num}')
+		# print(f' {current_num}')
 		num_list_detection.append(current_num)
 
 	# Here num_list looks like: ['A\n', 'K\n', '10\n', '10\n', '8\n', '7\n']

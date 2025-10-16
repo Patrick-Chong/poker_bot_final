@@ -22,6 +22,7 @@ def detect_yellow_strip(image):
 			yellow_count += 1
 		else:
 			non_yellow_count += 1
+
 	if yellow_count > non_yellow_count:
 		return True
 
@@ -37,9 +38,9 @@ def is_it_my_turn_to_act():
 	analyse it, it's best to scan the start of the bar which will stay yellow the longest.
 	"""
 	my_strip = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/my_top_yellow_strip.png", region=(
-		500, 197, 198, 15))
+		500, 197, 198, 12))
 	my_strip = Image.open(f"{sys.path[0]}/photo_dump/my_top_yellow_strip.png", "r")
-	my_strip.show()
+	# my_strip.show()
 	if detect_yellow_strip(my_strip):
 		return True
 	return False

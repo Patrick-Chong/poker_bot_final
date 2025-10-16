@@ -73,4 +73,4 @@ def check_card(screenshot_of_card):
 		return True
 
 
-print(determine_on_what_street())
+# print(determine_on_what_street())

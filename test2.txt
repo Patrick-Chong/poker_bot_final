@@ -1,0 +1,152 @@
+2025-10-05,10:08:21, Creating converter from 7 to 5
+2025-10-05,10:08:21, Creating converter from 5 to 7
+2025-10-05,10:08:21, Creating converter from 7 to 5
+2025-10-05,10:08:21, Creating converter from 5 to 7
+2025-10-05,10:10:15, Creating converter from 7 to 5
+2025-10-05,10:10:15, Creating converter from 5 to 7
+2025-10-05,10:10:15, Creating converter from 7 to 5
+2025-10-05,10:10:15, Creating converter from 5 to 7
+2025-10-05,10:11:20, first_street_stacks looks like: [0, '. 1', 0, 0, 0, 0]
+2025-10-05,10:11:21, ######## Misdetected a card on board, folding hand #########
+2025-10-05,10:11:21, ######## num_list detected looks like ['i'] #########
+2025-10-05,10:11:21, we are all in and the board is being run out
+2025-10-05,10:11:24, first_street_stacks looks like: [0, '. 1', 0, 0, 0, 0]
+2025-10-05,10:11:26, ######## Misdetected a card on board, folding hand #########
+2025-10-05,10:11:26, ######## num_list detected looks like ['i'] #########
+2025-10-05,10:11:26, we are all in and the board is being run out
+2025-10-05,10:11:28, first_street_stacks looks like: [0, '. 1', 0, 0, 0, 0]
+2025-10-05,10:11:30, ######## Misdetected a card on board, folding hand #########
+2025-10-05,10:11:30, ######## num_list detected looks like ['i'] #########
+2025-10-05,10:11:30, we are all in and the board is being run out
+2025-10-05,10:12:31, flop1, flop2 = [[8, 'H'], [6, 'H'], [2, 'H']], [[10, 'D'], [10, 'C'], [9, 'S']]
+2025-10-05,10:13:10, flop1, flop2 = [[8, 'H'], [6, 'H'], [2, 'H']], [[10, 'D'], [10, 'C'], [9, 'S']]
+2025-10-05,10:13:46, flop1, flop2 = [[13, 'C'], [12, 'C'], [2, 'S']], [[10, 'D'], [7, 'H'], [3, 'S']]
+2025-10-05,10:14:47, flop2_num[2] was misdetected as empty string, usually this is 7 of DIAMONDS so hard-coding it
+2025-10-05,10:14:53, flop2_num[2] was misdetected as empty string, usually this is 7 of DIAMONDS so hard-coding it
+2025-10-05,10:15:18, flop1, flop2 = [[13, 'C'], [11, 'D'], [2, 'C']], [[13, 'D'], [9, 'C'], [9, 'H']]
+2025-10-05,10:16:21, flop1, flop2 = [[9, 'D'], [3, 'H'], [2, 'C']], [[11, 'C'], [3, 'C'], [2, 'S']]
+2025-10-05,10:16:40, flop1, flop2 = [[9, 'D'], [3, 'H'], [2, 'C']], [[11, 'C'], [3, 'C'], [2, 'S']]
+2025-10-05,10:16:54, flop1, flop2 = [[9, 'D'], [3, 'H'], [2, 'C']], [[11, 'C'], [3, 'C'], [2, 'S']]
+2025-10-05,10:16:55, turn1, turn2 = [[13, 'S'], [9, 'D'], [3, 'H'], [2, 'C']], [[11, 'C'], [4, 'C'], [3, 'C'], [2, 'S']]
+2025-10-05,10:17:53, flop1, flop2 = [[13, 'H'], [13, 'S'], [3, 'C']], [[13, 'C'], [13, 'D'], [12, 'H']]
+2025-10-05,10:17:55, turn1, turn2 = [[13, 'H'], [13, 'S'], [6, 'S'], [3, 'C']], [[13, 'C'], [13, 'D'], [12, 'H'], [5, 'H']]
+2025-10-05,10:18:14, flop1, flop2 = [[13, 'H'], [13, 'S'], [3, 'C']], [[13, 'C'], [13, 'D'], [12, 'H']]
+2025-10-05,10:18:15, turn1, turn2 = [[13, 'H'], [13, 'S'], [6, 'S'], [3, 'C']], [[13, 'C'], [13, 'D'], [12, 'H'], [5, 'H']]
+2025-10-05,10:18:16, river1, river2 = [[13, 'H'], [13, 'S'], [9, 'S'], [6, 'S'], [3, 'C']], [[13, 'C'], [13, 'D'], [12, 'H'], [5, 'H'], [4, 'D']]
+2025-10-05,10:19:54, flop1, flop2 = [[9, 'H'], [8, 'C'], [3, 'S']], [[9, 'C'], [5, 'C'], [2, 'D']]
+2025-10-05,10:19:54, turn1, turn2 = [[9, 'H'], [8, 'C'], [7, 'C'], [3, 'S']], [[9, 'C'], [5, 'C'], [2, 'D'], [2, 'H']]
+2025-10-05,10:19:55, river1, river2 = [[10, 'S'], [9, 'H'], [8, 'C'], [7, 'C'], [3, 'S']], [[9, 'C'], [8, 'D'], [5, 'C'], [2, 'D'], [2, 'H']]
+2025-10-05,10:20:09, flop1, flop2 = [[9, 'H'], [8, 'C'], [3, 'S']], [[9, 'C'], [5, 'C'], [2, 'D']]
+2025-10-05,10:20:09, turn1, turn2 = [[9, 'H'], [8, 'C'], [7, 'C'], [3, 'S']], [[9, 'C'], [5, 'C'], [2, 'D'], [2, 'H']]
+2025-10-05,10:20:11, river1, river2 = [[10, 'S'], [9, 'H'], [8, 'C'], [7, 'C'], [3, 'S']], [[9, 'C'], [8, 'D'], [5, 'C'], [2, 'D'], [2, 'H']]
+2025-10-05,10:20:45, Creating converter from 7 to 5
+2025-10-05,10:20:45, Creating converter from 5 to 7
+2025-10-05,10:20:45, Creating converter from 7 to 5
+2025-10-05,10:20:45, Creating converter from 5 to 7
+2025-10-05,10:20:51, first_street_stacks looks like: [0, 0, 0, 0, 0, 0]
+2025-10-05,10:20:52, ######## Misdetected a card on board, folding hand #########
+2025-10-05,10:20:52, ######## num_list detected looks like [] #########
+2025-10-05,10:20:52, 
+my_position = error_detecting_button
+num_list = []
+suit_list = ['S', 'D', 'C', 'H', 'C', 'S']
+big_blind = 0.4
+2025-10-05,10:25:36, Creating converter from 7 to 5
+2025-10-05,10:25:36, Creating converter from 5 to 7
+2025-10-05,10:25:36, Creating converter from 7 to 5
+2025-10-05,10:25:36, Creating converter from 5 to 7
+2025-10-05,10:26:59, Creating converter from 7 to 5
+2025-10-05,10:26:59, Creating converter from 5 to 7
+2025-10-05,10:26:59, Creating converter from 7 to 5
+2025-10-05,10:26:59, Creating converter from 5 to 7
+2025-10-05,10:27:06, first_street_stacks looks like: [0, '. 1', 0, 0, 0, 0]
+2025-10-05,10:27:07, ######## Misdetected a card on board, folding hand #########
+2025-10-05,10:27:07, ######## num_list detected looks like [] #########
+2025-10-05,10:27:07, 
+my_position = error_detecting_button
+num_list = []
+suit_list = ['D', 'H', 'H', 'S', 'S', 'S']
+big_blind = 0.4
+2025-10-05,10:47:12, Creating converter from 7 to 5
+2025-10-05,10:47:12, Creating converter from 5 to 7
+2025-10-05,10:47:12, Creating converter from 7 to 5
+2025-10-05,10:47:12, Creating converter from 5 to 7
+2025-10-05,10:47:24, first_street_stacks looks like: [0, '. 1', 0, 0, 0, 0]
+2025-10-05,10:47:25, ######## Misdetected a card on board, folding hand #########
+2025-10-05,10:47:25, ######## num_list detected looks like ['|'] #########
+2025-10-05,10:47:25, we are all in and the board is being run out
+2025-10-05,10:47:29, first_street_stacks looks like: [0, '. 1', 0, 0, 0, 0]
+2025-10-05,10:48:15, Creating converter from 7 to 5
+2025-10-05,10:48:15, Creating converter from 5 to 7
+2025-10-05,10:48:15, Creating converter from 7 to 5
+2025-10-05,10:48:15, Creating converter from 5 to 7
+2025-10-05,10:48:35, Creating converter from 7 to 5
+2025-10-05,10:48:35, Creating converter from 5 to 7
+2025-10-05,10:48:35, Creating converter from 7 to 5
+2025-10-05,10:48:35, Creating converter from 5 to 7
+2025-10-05,10:49:07, first_street_stacks looks like: [0, '. 1', 0, 0, 0, 0]
+2025-10-05,10:49:09, ######## Misdetected a card on board, folding hand #########
+2025-10-05,10:49:09, ######## num_list detected looks like ['A', 'Q', 'J', '6', '5'] #########
+2025-10-05,10:49:09, 
+my_position = 1
+num_list = [14, 12, 11, 6, 5]
+suit_list = ['S', 'S', 'C', 'H', 'C', 'D']
+big_blind = 0.4
+2025-10-05,10:49:11, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {2: False, 3: True, 4: False, 5: True, 6: True, 1: False},
+stack_tracker_start_of_street looks like: {1: 0, 2: 0.1, 3: 0, 4: 0, 5: 0, 6: 0},
+pot_size looks like: None
+2025-10-05,10:49:13, flop1, flop2 = [[12, 'H'], [8, 'S'], [2, 'H']], [[8, 'D'], [8, 'H'], [3, 'D']]
+2025-10-05,10:51:14, Creating converter from 7 to 5
+2025-10-05,10:51:14, Creating converter from 5 to 7
+2025-10-05,10:51:14, Creating converter from 7 to 5
+2025-10-05,10:51:14, Creating converter from 5 to 7
+2025-10-05,10:51:20, first_street_stacks looks like: ['117.52', '152.04', '173.61', 0, '62.06', '261.85']
+2025-10-05,10:51:22, 
+my_position = 5
+num_list = [10, 10, 6, 4, 3, 3]
+suit_list = ['H', 'D', 'S', 'C', 'S', 'H']
+big_blind = 0.4
+2025-10-05,10:51:23, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {6: False, 1: False, 2: True, 3: True, 4: True, 5: False},
+stack_tracker_start_of_street looks like: {5: 117.52, 6: 152.04, 1: 173.61, 2: 0, 3: 0, 4: 0},
+pot_size looks like: None
+2025-10-05,10:51:25, flop1, flop2 = [[14, 'C'], [7, 'C'], [4, 'H']], [[8, 'C'], [7, 'H'], [4, 'S']]
+2025-10-05,10:51:26, flop1, flop2 = [[14, 'C'], [7, 'C'], [4, 'H']], [[8, 'C'], [7, 'H'], [4, 'S']]
+2025-10-05,10:51:35, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2025-10-05,10:51:53, Creating converter from 7 to 5
+2025-10-05,10:51:53, Creating converter from 5 to 7
+2025-10-05,10:51:53, Creating converter from 7 to 5
+2025-10-05,10:51:53, Creating converter from 5 to 7
+2025-10-05,10:52:00, first_street_stacks looks like: ['115.92', '146.84', '181.94', '83.58', '60.46', '256.65']
+2025-10-05,10:52:02, 
+my_position = 4
+num_list = [12, 11, 10, 6, 5, 4]
+suit_list = ['D', 'D', 'H', 'H', 'D', 'H']
+big_blind = 0.4
+2025-10-05,10:52:04, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {5: False, 6: False, 1: True, 2: True, 3: True, 4: False},
+stack_tracker_start_of_street looks like: {4: 115.92, 5: 146.84, 6: 181.94, 1: 0, 2: 0, 3: 0},
+pot_size looks like: None
+2025-10-05,10:52:05, flop1, flop2 = [[11, 'H'], [7, 'S'], [7, 'D']], [[14, 'S'], [8, 'D'], [2, 'H']]
+2025-10-05,10:52:06, flop1, flop2 = [[11, 'H'], [7, 'S'], [7, 'D']], [[14, 'S'], [8, 'D'], [2, 'H']]
+2025-10-05,10:56:21, Creating converter from 7 to 5
+2025-10-05,10:56:21, Creating converter from 5 to 7
+2025-10-05,10:56:21, Creating converter from 7 to 5
+2025-10-05,10:56:21, Creating converter from 5 to 7
+2025-10-05,10:56:25, first_street_stacks looks like: ['100.82', '166.64', '173.10', '83.96', '59.83', '255.78']
+2025-10-05,10:56:27, 
+my_position = 1
+num_list = [14, 14, 10, 10, 4, 2]
+suit_list = ['C', 'D', 'S', 'D', 'C', 'C']
+big_blind = 0.4
+2025-10-05,10:56:29, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {2: False, 3: True, 4: True, 5: True, 6: True, 1: False},
+stack_tracker_start_of_street looks like: {1: 100.82, 2: 166.64, 3: 0, 4: 0, 5: 0, 6: 0},
+pot_size looks like: None
+2025-10-05,10:56:30, flop1, flop2 = [[12, 'S'], [6, 'S'], [6, 'C']], [[13, 'S'], [11, 'H'], [7, 'S']]
+2025-10-05,10:56:31, flop1, flop2 = [[12, 'S'], [6, 'S'], [6, 'C']], [[13, 'S'], [11, 'H'], [7, 'S']]
