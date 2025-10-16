@@ -1,0 +1,2266 @@
+2025-10-09,15:23:00, Creating converter from 7 to 5
+2025-10-09,15:23:00, Creating converter from 5 to 7
+2025-10-09,15:23:00, Creating converter from 7 to 5
+2025-10-09,15:23:00, Creating converter from 5 to 7
+2025-10-09,15:24:29, first_street_stacks looks like: ['39.20', '28.60', '12.73', '26.20', '20.56', '11.14']
+2025-10-09,15:24:30, 
+my_position = 1
+num_list = [13, 12, 12, 10, 8, 7]
+suit_list = ['C', 'H', 'D', 'D', 'C', 'C']
+big_blind = 0.2
+2025-10-09,15:24:31, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {2: False, 3: False, 4: False, 5: False, 6: False, 1: False},
+stack_tracker_start_of_street looks like: {1: 39.2, 2: 28.6, 3: 12.73, 4: 26.2, 5: 20.56, 6: 11.14},
+pot_size looks like: None
+2025-10-09,15:24:33, flop1, flop2 = [[14, 'H'], [7, 'D'], [2, 'D']], [[14, 'D'], [9, 'D'], [8, 'D']]
+2025-10-09,15:24:34, flop1, flop2 = [[14, 'H'], [7, 'D'], [2, 'D']], [[14, 'D'], [9, 'D'], [8, 'D']]
+2025-10-09,15:24:38, total_pot_size looks like 4.8
+2025-10-09,15:24:41, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,15:24:41, 
+pot_size = 4.8 
+total_pot_incl_bets = 4.8 
+biggest_bet = 0 
+chips_detection = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False} 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {2: False, 3: False, 4: False, 5: False, 6: False, 1: False} 
+no_players_to_act_ahead_of_me = 5 
+no_players_in_pot = 6 
+my_SPR_before_any_betting = 8.17 
+SPR_of_table_not_including_me ={2: 5.96, 3: 2.65, 4: 5.46, 5: 4.28, 6: 2.32} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None}
+ # action_on_flop = CALL
+2025-10-09,15:25:00, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2025-10-09,15:25:03, first_street_stacks looks like: ['39.20', '28.60', '12.73', '26.20', '20.56', '11.14']
+2025-10-09,15:25:04, 
+my_position = 1
+num_list = [13, 12, 12, 10, 8, 7]
+suit_list = ['C', 'H', 'D', 'D', 'C', 'C']
+big_blind = 0.2
+2025-10-09,15:25:05, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {2: False, 3: False, 4: False, 5: False, 6: False, 1: False},
+stack_tracker_start_of_street looks like: {1: 39.2, 2: 28.6, 3: 12.73, 4: 26.2, 5: 20.56, 6: 11.14},
+pot_size looks like: None
+2025-10-09,15:25:06, flop1, flop2 = [[14, 'H'], [7, 'D'], [2, 'D']], [[14, 'D'], [9, 'D'], [8, 'D']]
+2025-10-09,15:25:07, turn1, turn2 = [[14, 'H'], [13, 'D'], [7, 'D'], [2, 'D']], [[14, 'D'], [9, 'D'], [8, 'D'], [2, 'H']]
+2025-10-09,15:25:08, turn1, turn2 = [[14, 'H'], [13, 'D'], [7, 'D'], [2, 'D']], [[14, 'D'], [9, 'D'], [8, 'D'], [2, 'H']]
+2025-10-09,15:25:08, turn1, turn2 = [[14, 'H'], [13, 'D'], [7, 'D'], [2, 'D']], [[14, 'D'], [9, 'D'], [8, 'D'], [2, 'H']]
+2025-10-09,15:25:12, total_pot_size looks like 4.8
+2025-10-09,15:25:18, ##### TURN ANALYSIS RESULTS #####
+2025-10-09,15:25:18, 
+pot_size = 4.8 
+total_pot_incl_bets = 4.8 
+biggest_bet = 0 
+chips_detection = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False} 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {2: False, 3: False, 4: False, 5: False, 6: False, 1: False} 
+no_players_to_act_ahead_of_me = 5 
+no_players_in_pot = 6 
+my_SPR_before_any_betting = 8.17 
+SPR_of_table_not_including_me ={2: 5.96, 3: 2.65, 4: 5.46, 5: 4.28, 6: 2.32} 
+stack_tracker_start_of_street = {1: 39.2, 2: 28.6, 3: 12.73, 4: 26.2, 5: 20.56, 6: 11.14} 
+stack_tracker_my_turn_on_turn = {} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': True, 'opp_bet_on_turn': False, 'checked_on_turn': False, 'pos_of_bettor_on_turn': None}
+ # action_on_turn = BET
+2025-10-09,15:25:30, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': True, 'on_river': False, 'first_run': True}
+2025-10-09,15:25:32, first_street_stacks looks like: ['34.40', '28.60', '12.73', '21.40', '20.56', '11.14']
+2025-10-09,15:25:33, 
+my_position = 1
+num_list = [13, 12, 12, 10, 8, 7]
+suit_list = ['C', 'H', 'D', 'D', 'C', 'C']
+big_blind = 0.2
+2025-10-09,15:25:35, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {2: True, 3: True, 4: False, 5: True, 6: True, 1: False},
+stack_tracker_start_of_street looks like: {1: 34.4, 2: 0, 3: 0, 4: 21.4, 5: 0, 6: 0},
+pot_size looks like: None
+2025-10-09,15:25:36, flop1, flop2 = [[14, 'H'], [7, 'D'], [2, 'D']], [[14, 'D'], [9, 'D'], [8, 'D']]
+2025-10-09,15:25:37, turn1, turn2 = [[14, 'H'], [13, 'D'], [7, 'D'], [2, 'D']], [[14, 'D'], [9, 'D'], [8, 'D'], [2, 'H']]
+2025-10-09,15:25:37, river1, river2 = [[14, 'H'], [13, 'D'], [10, 'C'], [7, 'D'], [2, 'D']], [[14, 'D'], [9, 'D'], [8, 'D'], [7, 'S'], [2, 'H']]
+2025-10-09,15:25:38, river1, river2 = [[14, 'H'], [13, 'D'], [10, 'C'], [7, 'D'], [2, 'D']], [[14, 'D'], [9, 'D'], [8, 'D'], [7, 'S'], [2, 'H']]
+2025-10-09,15:25:43, total_pot_size looks like 14.4
+2025-10-09,15:25:48, ##### RIVER ANALYSIS RESULTS #####
+2025-10-09,15:25:48, 
+pot_size = 14.4 
+total_pot_incl_bets = 14.4 
+biggest_bet = 0 
+chips_detection = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False} 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {2: True, 3: True, 4: False, 5: True, 6: True, 1: False} 
+no_players_to_act_ahead_of_me = 1 
+no_players_in_pot = 2 
+my_SPR_before_any_betting = 2.39 
+SPR_of_table_not_including_me ={2: 0.0, 3: 0.0, 4: 1.49, 5: 0.0, 6: 0.0} 
+stack_tracker_start_of_street = {1: 34.4, 2: 0, 3: 0, 4: 21.4, 5: 0, 6: 0} 
+stack_tracker_my_turn_on_river = {} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': True, 'opp_bet_on_turn': False, 'checked_on_turn': False, 'pos_of_bettor_on_turn': None, 'my_on_river_action': 'BET'}
+action_on_river = BET
+2025-10-09,15:25:52, previous_street_detected, FOLDING hand and moving to next one
+2025-10-09,15:25:52, ending current hand because: previous_street_detected
+2025-10-09,15:25:59, first_street_stacks looks like: ['47.73', '28.40', '12.53', '21.20', '20.36', '10.94']
+2025-10-09,15:26:00, 
+my_position = 6
+num_list = [13, 7, 6, 5, 2, 2]
+suit_list = ['S', 'D', 'C', 'D', 'S', 'C']
+big_blind = 0.2
+2025-10-09,15:26:02, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {1: False, 2: False, 3: False, 4: False, 5: False, 6: False},
+stack_tracker_start_of_street looks like: {6: 47.73, 1: 28.4, 2: 12.53, 3: 21.2, 4: 20.36, 5: 10.94},
+pot_size looks like: None
+2025-10-09,15:26:03, flop1, flop2 = [[13, 'C'], [12, 'S'], [10, 'S']], [[8, 'S'], [7, 'C'], [7, 'S']]
+2025-10-09,15:26:04, flop1, flop2 = [[13, 'C'], [12, 'S'], [10, 'S']], [[8, 'S'], [7, 'C'], [7, 'S']]
+2025-10-09,15:26:18, stacks from MY TURN TO ACT looks like:
+['4773', '28.40', '12.53', '(0)', '20.36', '9.74']
+2025-10-09,15:26:18, total_pot_size looks like 2.4
+2025-10-09,15:26:18, stack_tracker_start_of_street is: {6: 47.73, 1: 28.4, 2: 12.53, 3: 21.2, 4: 20.36, 5: 10.94}
+2025-10-09,15:26:18, stack_tracker_my_turn is: {6: 47.73, 1: 28.4, 2: 12.53, 3: 0, 4: 20.36, 5: 9.74}
+2025-10-09,15:26:18, Real bet detected on on_flop
+2025-10-09,15:26:21, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,15:26:21, 
+pot_size = 1.2 
+total_pot_incl_bets = 2.4 
+biggest_bet = 1.2 
+chips_detection = {6: False, 1: False, 2: False, 3: False, 4: False, 5: True} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = False 
+fold_tracker = {1: False, 2: False, 3: True, 4: False, 5: False, 6: False} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 5 
+my_SPR_before_any_betting = 39.77 
+SPR_of_table_not_including_me ={1: 23.67, 2: 10.44, 3: 17.67, 4: 16.97, 5: 9.12} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'pos_of_bettor_on_flop': 5, 'i_bet_on_turn': True, 'opp_bet_on_turn': False, 'checked_on_turn': False, 'pos_of_bettor_on_turn': None, 'my_on_river_action': 'BET'}
+ # action_on_flop = FOLD
+2025-10-09,15:26:58, first_street_stacks looks like: ['47.53', '33.53', '12.33', '21.80', '20.16', '5.22']
+2025-10-09,15:26:59, 
+my_position = 5
+num_list = [14, 14, 11, 6, 3, 2]
+suit_list = ['H', 'D', 'S', 'S', 'C', 'H']
+big_blind = 0.2
+2025-10-09,15:27:01, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {6: False, 1: False, 2: False, 3: False, 4: False, 5: False},
+stack_tracker_start_of_street looks like: {5: 47.53, 6: 33.53, 1: 12.33, 2: 21.8, 3: 20.16, 4: 5.22},
+pot_size looks like: None
+2025-10-09,15:27:02, flop1, flop2 = [[12, 'D'], [8, 'S'], [8, 'D']], [[11, 'H'], [7, 'S'], [5, 'S']]
+2025-10-09,15:27:03, flop1, flop2 = [[12, 'D'], [8, 'S'], [8, 'D']], [[11, 'H'], [7, 'S'], [5, 'S']]
+2025-10-09,15:27:22, stacks from MY TURN TO ACT looks like:
+['47.53', '33.53', '12.33', '21.80', '18.96', 'WA']
+2025-10-09,15:27:22, total_pot_size looks like 2.4
+2025-10-09,15:27:22, stack_tracker_start_of_street is: {5: 47.53, 6: 33.53, 1: 12.33, 2: 21.8, 3: 20.16, 4: 5.22}
+2025-10-09,15:27:22, stack_tracker_my_turn is: {5: 47.53, 6: 33.53, 1: 12.33, 2: 21.8, 3: 18.96, 4: 0}
+2025-10-09,15:27:22, Real bet detected on on_flop
+2025-10-09,15:27:25, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,15:27:25, 
+pot_size = 1.2 
+total_pot_incl_bets = 2.4 
+biggest_bet = 1.2 
+chips_detection = {5: False, 6: False, 1: False, 2: False, 3: True, 4: False} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = False 
+fold_tracker = {6: False, 1: False, 2: False, 3: False, 4: True, 5: False} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 5 
+my_SPR_before_any_betting = 39.61 
+SPR_of_table_not_including_me ={6: 27.94, 1: 10.28, 2: 18.17, 3: 16.8, 4: 4.35} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'pos_of_bettor_on_flop': 3, 'i_bet_on_turn': True, 'opp_bet_on_turn': False, 'checked_on_turn': False, 'pos_of_bettor_on_turn': None, 'my_on_river_action': 'BET'}
+ # action_on_flop = FOLD
+2025-10-09,15:27:40, first_street_stacks looks like: ['47.28', '33.28', '12.08', '21.55', '21.03', '4.97']
+2025-10-09,15:27:41, 
+my_position = 4
+num_list = [14, 13, 11, 10, 10, 6]
+suit_list = ['C', 'D', 'C', 'S', 'C', 'D']
+big_blind = 0.2
+2025-10-09,15:27:42, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {5: False, 6: False, 1: False, 2: False, 3: False, 4: False},
+stack_tracker_start_of_street looks like: {4: 47.28, 5: 33.28, 6: 12.08, 1: 21.55, 2: 21.03, 3: 4.97},
+pot_size looks like: None
+2025-10-09,15:27:43, flop1, flop2 = [[5, 'C'], [3, 'H'], [2, 'D']], [[11, 'S'], [9, 'C'], [6, 'S']]
+2025-10-09,15:27:44, flop1, flop2 = [[5, 'C'], [3, 'H'], [2, 'D']], [[11, 'S'], [9, 'C'], [6, 'S']]
+2025-10-09,15:27:55, total_pot_size looks like 1.5
+2025-10-09,15:27:57, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,15:27:57, 
+pot_size = 1.5 
+total_pot_incl_bets = 1.5 
+biggest_bet = 0 
+chips_detection = {4: False, 5: False, 6: False, 1: False, 2: False, 3: False} 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {5: False, 6: False, 1: False, 2: False, 3: False, 4: False} 
+no_players_to_act_ahead_of_me = 2 
+no_players_in_pot = 6 
+my_SPR_before_any_betting = 31.52 
+SPR_of_table_not_including_me ={5: 22.19, 6: 8.05, 1: 14.37, 2: 14.02, 3: 3.31} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': True, 'opp_bet_on_turn': False, 'checked_on_turn': False, 'pos_of_bettor_on_turn': None, 'my_on_river_action': 'BET'}
+ # action_on_flop = CALL
+2025-10-09,15:28:32, stacks from MY TURN TO ACT looks like:
+['47.28', '33.28', '10.58', '21.55', '21.03', '4.97']
+2025-10-09,15:28:33, total_pot_size looks like 3.0
+2025-10-09,15:28:33, stack_tracker_start_of_street is: {4: 47.28, 5: 33.28, 6: 12.08, 1: 21.55, 2: 21.03, 3: 4.97}
+2025-10-09,15:28:33, stack_tracker_my_turn is: {4: 47.28, 5: 33.28, 6: 10.58, 1: 0, 2: 0, 3: 0}
+2025-10-09,15:28:33, Real bet detected on on_flop
+2025-10-09,15:28:36, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,15:28:36, 
+pot_size = 1.5 
+total_pot_incl_bets = 3.0 
+biggest_bet = 1.5 
+chips_detection = {4: False, 5: False, 6: True, 1: False, 2: False, 3: False} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = False 
+fold_tracker = {5: False, 6: False, 1: True, 2: True, 3: True, 4: False} 
+no_players_to_act_ahead_of_me = 1 
+no_players_in_pot = 3 
+my_SPR_before_any_betting = 31.52 
+SPR_of_table_not_including_me ={5: 22.19, 6: 8.05, 1: 14.37, 2: 14.02, 3: 3.31} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'pos_of_bettor_on_flop': 6, 'i_bet_on_turn': True, 'opp_bet_on_turn': False, 'checked_on_turn': False, 'pos_of_bettor_on_turn': None, 'my_on_river_action': 'BET'}
+ # action_on_flop = FOLD
+2025-10-09,15:28:52, first_street_stacks looks like: ['46.48', '32.48', '12.69', '20.75', '20.23', '4.17']
+2025-10-09,15:28:53, 
+my_position = 3
+num_list = [14, 9, 8, 8, 6, 3]
+suit_list = ['C', 'D', 'H', 'C', 'C', 'D']
+big_blind = 0.2
+2025-10-09,15:28:55, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {4: False, 5: False, 6: False, 1: False, 2: False, 3: False},
+stack_tracker_start_of_street looks like: {3: 46.48, 4: 32.48, 5: 12.69, 6: 20.75, 1: 20.23, 2: 4.17},
+pot_size looks like: None
+2025-10-09,15:28:56, flop1, flop2 = [[13, 'C'], [12, 'C'], [11, 'H']], [[13, 'S'], [12, 'H'], [5, 'D']]
+2025-10-09,15:28:57, flop1, flop2 = [[13, 'C'], [12, 'C'], [11, 'H']], [[13, 'S'], [12, 'H'], [5, 'D']]
+2025-10-09,15:29:02, stacks from MY TURN TO ACT looks like:
+['46.48', '32.48', '12.69', '20.75', '20.23', '(0)']
+2025-10-09,15:29:02, total_pot_size looks like 8.97
+2025-10-09,15:29:02, stack_tracker_start_of_street is: {3: 46.48, 4: 32.48, 5: 12.69, 6: 20.75, 1: 20.23, 2: 4.17}
+2025-10-09,15:29:02, stack_tracker_my_turn is: {3: 46.48, 4: 32.48, 5: 12.69, 6: 20.75, 1: 20.23, 2: 0}
+2025-10-09,15:29:02, Real bet detected on on_flop
+2025-10-09,15:29:05, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,15:29:05, 
+pot_size = 4.8 
+total_pot_incl_bets = 8.97 
+biggest_bet = 4.170000000000001 
+chips_detection = {3: False, 4: False, 5: False, 6: False, 1: False, 2: True} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = False 
+fold_tracker = {4: False, 5: False, 6: False, 1: False, 2: False, 3: False} 
+no_players_to_act_ahead_of_me = 4 
+no_players_in_pot = 6 
+my_SPR_before_any_betting = 9.68 
+SPR_of_table_not_including_me ={4: 6.77, 5: 2.64, 6: 4.32, 1: 4.21, 2: 0.87} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'pos_of_bettor_on_flop': 2, 'i_bet_on_turn': True, 'opp_bet_on_turn': False, 'checked_on_turn': False, 'pos_of_bettor_on_turn': None, 'my_on_river_action': 'BET'}
+ # action_on_flop = FOLD
+2025-10-09,15:29:29, first_street_stacks looks like: ['45.58', '31.58', '11.79', '19.85', '19.33', '11.78']
+2025-10-09,15:29:30, 
+my_position = 2
+num_list = [13, 12, 11, 5, 3, 2]
+suit_list = ['C', 'D', 'S', 'C', 'D', 'C']
+big_blind = 0.2
+2025-10-09,15:29:31, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {3: False, 4: False, 5: False, 6: True, 1: False, 2: False},
+stack_tracker_start_of_street looks like: {2: 45.58, 3: 31.58, 4: 11.79, 5: 19.85, 6: 0, 1: 11.78},
+pot_size looks like: None
+2025-10-09,15:29:33, flop1, flop2 = [[13, 'S'], [12, 'C'], [6, 'H']], [[9, 'D'], [8, 'S'], [8, 'C']]
+2025-10-09,15:29:34, flop1, flop2 = [[13, 'S'], [12, 'C'], [6, 'H']], [[9, 'D'], [8, 'S'], [8, 'C']]
+2025-10-09,15:29:39, stacks from MY TURN TO ACT looks like:
+['45.58', '31.58', '11.79', '19.85', 'i', '10.98']
+2025-10-09,15:29:39, total_pot_size looks like 6.2
+2025-10-09,15:29:39, stack_tracker_start_of_street is: {2: 45.58, 3: 31.58, 4: 11.79, 5: 19.85, 6: 0, 1: 11.78}
+2025-10-09,15:29:39, stack_tracker_my_turn is: {2: 45.58, 3: 31.58, 4: 11.79, 5: 19.85, 6: 0, 1: 10.98}
+2025-10-09,15:29:39, Fake bet detected, total_bets is less than a third of pot_size
+2025-10-09,15:29:41, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,15:29:41, 
+pot_size = 5.4 
+total_pot_incl_bets = 6.2 
+biggest_bet = 0.7999999999999998 
+chips_detection = {2: False, 3: False, 4: False, 5: False, 6: False, 1: True} 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {3: False, 4: False, 5: False, 6: True, 1: False, 2: False} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 5 
+my_SPR_before_any_betting = 8.44 
+SPR_of_table_not_including_me ={3: 5.85, 4: 2.18, 5: 3.68, 6: 0.0, 1: 2.18} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': True, 'opp_bet_on_turn': False, 'checked_on_turn': False, 'pos_of_bettor_on_turn': None, 'my_on_river_action': 'BET'}
+ # action_on_flop = CALL
+2025-10-09,15:29:49, first_street_stacks looks like: ['44.78', '31.58', '11.79', '19.05', '4', '10.98']
+2025-10-09,15:29:50, 
+my_position = 2
+num_list = [13, 12, 11, 5, 3, 2]
+suit_list = ['C', 'D', 'S', 'C', 'D', 'C']
+big_blind = 0.2
+2025-10-09,15:29:51, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {3: True, 4: True, 5: False, 6: True, 1: False, 2: False},
+stack_tracker_start_of_street looks like: {2: 44.78, 3: 0, 4: 0, 5: 19.05, 6: 0, 1: 10.98},
+pot_size looks like: None
+2025-10-09,15:29:52, flop1, flop2 = [[13, 'S'], [12, 'C'], [6, 'H']], [[9, 'D'], [8, 'S'], [8, 'C']]
+2025-10-09,15:29:53, turn1, turn2 = [[13, 'S'], [12, 'C'], [6, 'H'], [4, 'C']], [[9, 'D'], [9, 'S'], [8, 'S'], [8, 'C']]
+2025-10-09,15:29:54, turn1, turn2 = [[13, 'S'], [12, 'C'], [6, 'H'], [4, 'C']], [[9, 'D'], [9, 'S'], [8, 'S'], [8, 'C']]
+2025-10-09,15:29:54, turn1, turn2 = [[13, 'S'], [12, 'C'], [6, 'H'], [4, 'C']], [[9, 'D'], [9, 'S'], [8, 'S'], [8, 'C']]
+2025-10-09,15:29:59, stacks from MY TURN TO ACT looks like:
+['44.78', '31.58', '11.79', '19.05', 'i', '10.28']
+2025-10-09,15:29:59, total_pot_size looks like 8.5
+2025-10-09,15:29:59, stack_tracker_start_of_street is: {2: 44.78, 3: 0, 4: 0, 5: 19.05, 6: 0, 1: 10.98}
+2025-10-09,15:29:59, stack_tracker_my_turn is: {2: 44.78, 3: 0, 4: 0, 5: 19.05, 6: 0, 1: 10.28}
+2025-10-09,15:29:59, Fake bet detected, total_bets is less than a third of pot_size
+2025-10-09,15:30:01, ##### TURN ANALYSIS RESULTS #####
+2025-10-09,15:30:01, 
+pot_size = 7.8 
+total_pot_incl_bets = 8.5 
+biggest_bet = 0.7000000000000002 
+chips_detection = {2: False, 3: False, 4: False, 5: False, 6: False, 1: True} 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {3: True, 4: True, 5: False, 6: True, 1: False, 2: False} 
+no_players_to_act_ahead_of_me = 1 
+no_players_in_pot = 3 
+my_SPR_before_any_betting = 5.74 
+SPR_of_table_not_including_me ={3: 0.0, 4: 0.0, 5: 2.44, 6: 0.0, 1: 1.41} 
+stack_tracker_start_of_street = {2: 44.78, 3: 0, 4: 0, 5: 19.05, 6: 0, 1: 10.98} 
+stack_tracker_my_turn_on_turn = {2: 44.78, 3: 0, 4: 0, 5: 19.05, 6: 0, 1: 10.28} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'pos_of_bettor_on_turn': None, 'my_on_river_action': 'BET'}
+ # action_on_turn = CALL
+2025-10-09,15:30:05, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': True, 'on_river': False, 'first_run': True}
+2025-10-09,15:30:07, first_street_stacks looks like: ['44.08', '31.58', '11.79', '18.35', '4', '10.28']
+2025-10-09,15:30:08, 
+my_position = 2
+num_list = [13, 12, 11, 5, 3, 2]
+suit_list = ['C', 'D', 'S', 'C', 'D', 'C']
+big_blind = 0.2
+2025-10-09,15:30:09, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {3: True, 4: True, 5: False, 6: True, 1: False, 2: False},
+stack_tracker_start_of_street looks like: {2: 44.08, 3: 0, 4: 0, 5: 18.35, 6: 0, 1: 10.28},
+pot_size looks like: None
+2025-10-09,15:30:11, flop1, flop2 = [[13, 'S'], [12, 'C'], [6, 'H']], [[9, 'D'], [8, 'S'], [8, 'C']]
+2025-10-09,15:30:11, turn1, turn2 = [[13, 'S'], [12, 'C'], [6, 'H'], [4, 'C']], [[9, 'D'], [9, 'S'], [8, 'S'], [8, 'C']]
+2025-10-09,15:30:12, river1, river2 = [[13, 'S'], [12, 'C'], [6, 'H'], [4, 'C'], [3, 'C']], [[12, 'H'], [9, 'D'], [9, 'S'], [8, 'S'], [8, 'C']]
+2025-10-09,15:30:13, river1, river2 = [[13, 'S'], [12, 'C'], [6, 'H'], [4, 'C'], [3, 'C']], [[12, 'H'], [9, 'D'], [9, 'S'], [8, 'S'], [8, 'C']]
+2025-10-09,15:30:18, stacks from MY TURN TO ACT looks like:
+['44.08', '31.58', '11.79', '18.35', 'i', '9.58']
+2025-10-09,15:30:18, total_pot_size looks like 10.6
+2025-10-09,15:30:18, stack_tracker_start_of_street is: {2: 44.08, 3: 0, 4: 0, 5: 18.35, 6: 0, 1: 10.28}
+2025-10-09,15:30:18, stack_tracker_my_turn is: {2: 44.08, 3: 0, 4: 0, 5: 18.35, 6: 0, 1: 9.58}
+2025-10-09,15:30:18, Fake bet detected, total_bets is less than a third of pot_size
+2025-10-09,15:30:20, ##### RIVER ANALYSIS RESULTS #####
+2025-10-09,15:30:20, 
+pot_size = 9.9 
+total_pot_incl_bets = 10.6 
+biggest_bet = 0.6999999999999993 
+chips_detection = {2: False, 3: False, 4: False, 5: False, 6: False, 1: True} 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {3: True, 4: True, 5: False, 6: True, 1: False, 2: False} 
+no_players_to_act_ahead_of_me = 1 
+no_players_in_pot = 3 
+my_SPR_before_any_betting = 4.45 
+SPR_of_table_not_including_me ={3: 0.0, 4: 0.0, 5: 1.85, 6: 0.0, 1: 1.04} 
+stack_tracker_start_of_street = {2: 44.08, 3: 0, 4: 0, 5: 18.35, 6: 0, 1: 10.28} 
+stack_tracker_my_turn_on_river = {2: 44.08, 3: 0, 4: 0, 5: 18.35, 6: 0, 1: 9.58} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'pos_of_bettor_on_turn': None, 'my_on_river_action': 'CALL'}
+action_on_river = CALL
+2025-10-09,15:30:33, previous_street_detected, FOLDING hand and moving to next one
+2025-10-09,15:30:33, ending current hand because: previous_street_detected
+2025-10-09,15:30:40, first_street_stacks looks like: ['48.02', '30.58', '10.79', '16.65', '4', '14.22']
+2025-10-09,15:30:41, 
+my_position = 1
+num_list = [13, 9, 6, 5, 5, 4]
+suit_list = ['S', 'H', 'H', 'S', 'H', 'C']
+big_blind = 0.2
+2025-10-09,15:30:43, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {2: False, 3: False, 4: False, 5: True, 6: False, 1: False},
+stack_tracker_start_of_street looks like: {1: 48.02, 2: 30.58, 3: 10.79, 4: 16.65, 5: 0, 6: 14.22},
+pot_size looks like: None
+2025-10-09,15:30:44, flop1, flop2 = [[7, 'S'], [2, 'H'], [2, 'S']], [[12, 'C'], [11, 'H'], [4, 'S']]
+2025-10-09,15:30:45, flop1, flop2 = [[7, 'S'], [2, 'H'], [2, 'S']], [[12, 'C'], [11, 'H'], [4, 'S']]
+2025-10-09,15:30:50, total_pot_size looks like 5.0
+2025-10-09,15:30:52, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,15:30:52, 
+pot_size = 5.0 
+total_pot_incl_bets = 5.0 
+biggest_bet = 0 
+chips_detection = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False} 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {2: False, 3: False, 4: False, 5: True, 6: False, 1: False} 
+no_players_to_act_ahead_of_me = 4 
+no_players_in_pot = 5 
+my_SPR_before_any_betting = 9.6 
+SPR_of_table_not_including_me ={2: 6.12, 3: 2.16, 4: 3.33, 5: 0.0, 6: 2.84} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'pos_of_bettor_on_turn': None, 'my_on_river_action': 'CALL'}
+ # action_on_flop = CALL
+2025-10-09,15:31:06, stacks from MY TURN TO ACT looks like:
+['48.02', '30.58', '10.79', '11.65', '10', '14.22']
+2025-10-09,15:31:06, total_pot_size looks like 10.0
+2025-10-09,15:31:06, stack_tracker_start_of_street is: {1: 48.02, 2: 30.58, 3: 10.79, 4: 16.65, 5: 0, 6: 14.22}
+2025-10-09,15:31:06, stack_tracker_my_turn is: {1: 48.02, 2: 30.58, 3: 10.79, 4: 11.65, 5: 0, 6: 0}
+2025-10-09,15:31:06, Real bet detected on on_flop
+2025-10-09,15:31:09, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,15:31:09, 
+pot_size = 5.0 
+total_pot_incl_bets = 10.0 
+biggest_bet = 5.0 
+chips_detection = {1: False, 2: False, 3: False, 4: True, 5: False, 6: False} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = False 
+fold_tracker = {2: False, 3: False, 4: False, 5: True, 6: True, 1: False} 
+no_players_to_act_ahead_of_me = 2 
+no_players_in_pot = 4 
+my_SPR_before_any_betting = 9.6 
+SPR_of_table_not_including_me ={2: 6.12, 3: 2.16, 4: 3.33, 5: 0.0, 6: 2.84} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'pos_of_bettor_on_flop': 4, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'pos_of_bettor_on_turn': None, 'my_on_river_action': 'CALL'}
+ # action_on_flop = FOLD
+2025-10-09,15:31:32, first_street_stacks looks like: ['47.82', '30.38', '10.59', '21.15', '9.80', '14.02']
+2025-10-09,15:31:33, 
+my_position = 6
+num_list = [13, 12, 11, 9, 4, 3]
+suit_list = ['D', 'H', 'C', 'S', 'C', 'S']
+big_blind = 0.2
+2025-10-09,15:31:34, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {1: False, 2: False, 3: False, 4: False, 5: False, 6: False},
+stack_tracker_start_of_street looks like: {6: 47.82, 1: 30.38, 2: 10.59, 3: 21.15, 4: 9.8, 5: 14.02},
+pot_size looks like: None
+2025-10-09,15:31:35, flop1, flop2 = [[12, 'C'], [8, 'S'], [4, 'D']], [[13, 'C'], [9, 'D'], [8, 'H']]
+2025-10-09,15:31:36, flop1, flop2 = [[12, 'C'], [8, 'S'], [4, 'D']], [[13, 'C'], [9, 'D'], [8, 'H']]
+2025-10-09,15:31:54, total_pot_size looks like 1.2
+2025-10-09,15:31:54, # everyone checked behind me, so I am checking
+2025-10-09,15:31:57, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,15:31:57, 
+pot_size = 1.2 
+total_pot_incl_bets = 1.2 
+biggest_bet = 0 
+chips_detection = {6: False, 1: False, 2: False, 3: False, 4: False, 5: False} 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False} 
+no_players_to_act_ahead_of_me = 0 
+no_players_in_pot = 6 
+my_SPR_before_any_betting = 39.85 
+SPR_of_table_not_including_me ={1: 25.32, 2: 8.83, 3: 17.62, 4: 8.17, 5: 11.68} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'pos_of_bettor_on_turn': None, 'my_on_river_action': 'CALL'}
+ # action_on_flop = CALL
+2025-10-09,15:31:57, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2025-10-09,15:31:59, first_street_stacks looks like: ['47.82', '30.38', '10.59', '21.15', '9.80', '14.02']
+2025-10-09,15:32:01, 
+my_position = 6
+num_list = [13, 12, 11, 9, 4, 3]
+suit_list = ['D', 'H', 'C', 'S', 'C', 'S']
+big_blind = 0.2
+2025-10-09,15:32:02, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {1: False, 2: False, 3: False, 4: False, 5: False, 6: False},
+stack_tracker_start_of_street looks like: {6: 47.82, 1: 30.38, 2: 10.59, 3: 21.15, 4: 9.8, 5: 14.02},
+pot_size looks like: None
+2025-10-09,15:32:03, flop1, flop2 = [[12, 'C'], [8, 'S'], [4, 'D']], [[13, 'C'], [9, 'D'], [8, 'H']]
+2025-10-09,15:32:04, turn1, turn2 = [[12, 'C'], [9, 'C'], [8, 'S'], [4, 'D']], [[13, 'C'], [11, 'D'], [9, 'D'], [8, 'H']]
+2025-10-09,15:32:05, turn1, turn2 = [[12, 'C'], [9, 'C'], [8, 'S'], [4, 'D']], [[13, 'C'], [11, 'D'], [9, 'D'], [8, 'H']]
+2025-10-09,15:32:05, turn1, turn2 = [[12, 'C'], [9, 'C'], [8, 'S'], [4, 'D']], [[13, 'C'], [11, 'D'], [9, 'D'], [8, 'H']]
+2025-10-09,15:32:39, stacks from MY TURN TO ACT looks like:
+['47.82', '30.38', '10.59', '21.15', '8.60', '14.02']
+2025-10-09,15:32:39, total_pot_size looks like 2.4
+2025-10-09,15:32:39, stack_tracker_start_of_street is: {6: 47.82, 1: 30.38, 2: 10.59, 3: 21.15, 4: 9.8, 5: 14.02}
+2025-10-09,15:32:39, stack_tracker_my_turn is: {6: 47.82, 1: 30.38, 2: 10.59, 3: 21.15, 4: 8.6, 5: 0}
+2025-10-09,15:32:39, Real bet detected on on_turn
+2025-10-09,15:32:42, ##### TURN ANALYSIS RESULTS #####
+2025-10-09,15:32:42, 
+pot_size = 1.2 
+total_pot_incl_bets = 2.4 
+biggest_bet = 1.2 
+chips_detection = {6: False, 1: False, 2: False, 3: False, 4: True, 5: False} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = False 
+fold_tracker = {1: False, 2: False, 3: False, 4: False, 5: True, 6: False} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 5 
+my_SPR_before_any_betting = 39.85 
+SPR_of_table_not_including_me ={1: 25.32, 2: 8.83, 3: 17.62, 4: 8.17, 5: 11.68} 
+stack_tracker_start_of_street = {6: 47.82, 1: 30.38, 2: 10.59, 3: 21.15, 4: 9.8, 5: 14.02} 
+stack_tracker_my_turn_on_turn = {6: 47.82, 1: 30.38, 2: 10.59, 3: 21.15, 4: 8.6, 5: 0} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 4, 'my_on_river_action': 'CALL'}
+ # action_on_turn = FOLD
+2025-10-09,15:33:11, first_street_stacks looks like: ['47.42', '28.78', '10.19', '20.75', '11.58', '13.62']
+2025-10-09,15:33:13, 
+my_position = 5
+num_list = [14, 12, 11, 9, 3, 3]
+suit_list = ['C', 'D', 'S', 'H', 'H', 'D']
+big_blind = 0.2
+2025-10-09,15:33:14, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {6: False, 1: False, 2: False, 3: False, 4: False, 5: False},
+stack_tracker_start_of_street looks like: {5: 47.42, 6: 28.78, 1: 10.19, 2: 20.75, 3: 11.58, 4: 13.62},
+pot_size looks like: None
+2025-10-09,15:33:15, flop1, flop2 = [[9, 'C'], [4, 'S'], [3, 'C']], [[11, 'C'], [10, 'H'], [10, 'S']]
+2025-10-09,15:33:16, flop1, flop2 = [[9, 'C'], [4, 'S'], [3, 'C']], [[11, 'C'], [10, 'H'], [10, 'S']]
+2025-10-09,15:33:30, stacks from MY TURN TO ACT looks like:
+['47.42', '28.78', '10.19', '20.75', '11.58', '1122,']
+2025-10-09,15:33:31, total_pot_size looks like 4.8
+2025-10-09,15:33:31, stack_tracker_start_of_street is: {5: 47.42, 6: 28.78, 1: 10.19, 2: 20.75, 3: 11.58, 4: 13.62}
+2025-10-09,15:33:31, stack_tracker_my_turn is: {5: 47.42, 6: 28.78, 1: 10.19, 2: 20.75, 3: 11.58, 4: 1122.0}
+2025-10-09,15:33:31, Real bet detected on on_flop
+2025-10-09,15:33:34, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,15:33:34, 
+pot_size = 2.4 
+total_pot_incl_bets = 4.8 
+biggest_bet = 2.4 
+chips_detection = {5: False, 6: False, 1: False, 2: False, 3: False, 4: True} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = False 
+fold_tracker = {6: False, 1: False, 2: False, 3: False, 4: False, 5: False} 
+no_players_to_act_ahead_of_me = 4 
+no_players_in_pot = 6 
+my_SPR_before_any_betting = 19.76 
+SPR_of_table_not_including_me ={6: 11.99, 1: 4.25, 2: 8.65, 3: 4.83, 4: 5.67} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'pos_of_bettor_on_flop': 4, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 4, 'my_on_river_action': 'CALL'}
+ # action_on_flop = FOLD
+2025-10-09,15:34:03, first_street_stacks looks like: ['46.92', '28.28', '9.69', '20.25', '11.08', '15.37']
+2025-10-09,15:34:04, 
+my_position = 4
+num_list = [14, 7, 5, 5, 3, 2]
+suit_list = ['C', 'S', 'S', 'H', 'S', 'H']
+big_blind = 0.2
+2025-10-09,15:34:05, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {5: False, 6: False, 1: False, 2: False, 3: False, 4: False},
+stack_tracker_start_of_street looks like: {4: 46.92, 5: 28.28, 6: 9.69, 1: 20.25, 2: 11.08, 3: 15.37},
+pot_size looks like: None
+2025-10-09,15:34:06, flop1, flop2 = [[12, 'H'], [11, 'S'], [4, 'D']], [[14, 'S'], [14, 'H'], [10, 'H']]
+2025-10-09,15:34:07, flop1, flop2 = [[12, 'H'], [11, 'S'], [4, 'D']], [[14, 'S'], [14, 'H'], [10, 'H']]
+2025-10-09,15:34:19, total_pot_size looks like 3.0
+2025-10-09,15:34:21, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,15:34:21, 
+pot_size = 3.0 
+total_pot_incl_bets = 3.0 
+biggest_bet = 0 
+chips_detection = {4: False, 5: False, 6: False, 1: False, 2: False, 3: False} 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {5: False, 6: False, 1: False, 2: False, 3: False, 4: False} 
+no_players_to_act_ahead_of_me = 2 
+no_players_in_pot = 6 
+my_SPR_before_any_betting = 15.64 
+SPR_of_table_not_including_me ={5: 9.43, 6: 3.23, 1: 6.75, 2: 3.69, 3: 5.12} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 4, 'my_on_river_action': 'CALL'}
+ # action_on_flop = CALL
+2025-10-09,15:34:27, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2025-10-09,15:34:29, first_street_stacks looks like: ['46.92', '28.28', '9.69', '20.25', '11.08', '15.37']
+2025-10-09,15:34:30, 
+my_position = 4
+num_list = [14, 7, 5, 5, 3, 2]
+suit_list = ['C', 'S', 'S', 'H', 'S', 'H']
+big_blind = 0.2
+2025-10-09,15:34:31, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {5: False, 6: False, 1: False, 2: False, 3: False, 4: False},
+stack_tracker_start_of_street looks like: {4: 46.92, 5: 28.28, 6: 9.69, 1: 20.25, 2: 11.08, 3: 15.37},
+pot_size looks like: None
+2025-10-09,15:34:33, flop1, flop2 = [[12, 'H'], [11, 'S'], [4, 'D']], [[14, 'S'], [14, 'H'], [10, 'H']]
+2025-10-09,15:34:33, turn1, turn2 = [[12, 'H'], [11, 'S'], [10, 'D'], [4, 'D']], [[14, 'S'], [14, 'H'], [10, 'H'], [10, 'C']]
+2025-10-09,15:34:34, turn1, turn2 = [[12, 'H'], [11, 'S'], [10, 'D'], [4, 'D']], [[14, 'S'], [14, 'H'], [10, 'H'], [10, 'C']]
+2025-10-09,15:34:34, turn1, turn2 = [[12, 'H'], [11, 'S'], [10, 'D'], [4, 'D']], [[14, 'S'], [14, 'H'], [10, 'H'], [10, 'C']]
+2025-10-09,15:34:57, stacks from MY TURN TO ACT looks like:
+['46.92', '28.28', '9.69', '20.25', '8.08', '15.37']
+2025-10-09,15:34:57, total_pot_size looks like 6.0
+2025-10-09,15:34:57, stack_tracker_start_of_street is: {4: 46.92, 5: 28.28, 6: 9.69, 1: 20.25, 2: 11.08, 3: 15.37}
+2025-10-09,15:34:57, stack_tracker_my_turn is: {4: 46.92, 5: 28.28, 6: 9.69, 1: 20.25, 2: 8.08, 3: 0}
+2025-10-09,15:34:57, Real bet detected on on_turn
+2025-10-09,15:35:00, ##### TURN ANALYSIS RESULTS #####
+2025-10-09,15:35:00, 
+pot_size = 3.0 
+total_pot_incl_bets = 6.0 
+biggest_bet = 3.0 
+chips_detection = {4: False, 5: False, 6: False, 1: False, 2: True, 3: False} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = False 
+fold_tracker = {5: False, 6: False, 1: False, 2: False, 3: True, 4: False} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 5 
+my_SPR_before_any_betting = 15.64 
+SPR_of_table_not_including_me ={5: 9.43, 6: 3.23, 1: 6.75, 2: 3.69, 3: 5.12} 
+stack_tracker_start_of_street = {4: 46.92, 5: 28.28, 6: 9.69, 1: 20.25, 2: 11.08, 3: 15.37} 
+stack_tracker_my_turn_on_turn = {4: 46.92, 5: 28.28, 6: 9.69, 1: 20.25, 2: 8.08, 3: 0} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 2, 'my_on_river_action': 'CALL'}
+ # action_on_turn = FOLD
+2025-10-09,15:35:24, first_street_stacks looks like: ['46.12', '27.48', '4.45', '19.45', '16.37', '14.57']
+2025-10-09,15:35:26, 
+my_position = 3
+num_list = [8, 6, 4, 3, 3, 2]
+suit_list = ['S', 'D', 'S', 'S', 'D', 'D']
+big_blind = 0.2
+2025-10-09,15:35:27, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {4: False, 5: False, 6: False, 1: False, 2: False, 3: False},
+stack_tracker_start_of_street looks like: {3: 46.12, 4: 27.48, 5: 4.45, 6: 19.45, 1: 16.37, 2: 14.57},
+pot_size looks like: None
+2025-10-09,15:35:28, flop1, flop2 = [[14, 'D'], [5, 'H'], [3, 'C']], [[10, 'H'], [6, 'H'], [3, 'H']]
+2025-10-09,15:35:29, flop1, flop2 = [[14, 'D'], [5, 'H'], [3, 'C']], [[10, 'H'], [6, 'H'], [3, 'H']]
+2025-10-09,15:35:49, total_pot_size looks like 4.8
+2025-10-09,15:35:52, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,15:35:52, 
+pot_size = 4.8 
+total_pot_incl_bets = 4.8 
+biggest_bet = 0 
+chips_detection = {3: False, 4: False, 5: False, 6: False, 1: False, 2: False} 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {4: False, 5: False, 6: False, 1: False, 2: False, 3: False} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 6 
+my_SPR_before_any_betting = 9.61 
+SPR_of_table_not_including_me ={4: 5.73, 5: 0.93, 6: 4.05, 1: 3.41, 2: 3.04} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 2, 'my_on_river_action': 'CALL'}
+ # action_on_flop = CALL
+2025-10-09,15:36:15, stacks from MY TURN TO ACT looks like:
+['46.12', '24.98', '4.45', '19.45', '16.37', 'D2']
+2025-10-09,15:36:15, total_pot_size looks like 19.6
+2025-10-09,15:36:15, stack_tracker_start_of_street is: {3: 46.12, 4: 27.48, 5: 4.45, 6: 19.45, 1: 16.37, 2: 14.57}
+2025-10-09,15:36:15, stack_tracker_my_turn is: {3: 46.12, 4: 24.98, 5: 0, 6: 0, 1: 0, 2: 2.0}
+2025-10-09,15:36:15, ##### THREE BET DETECTED, HERE ARE THE DETAILS########
+2025-10-09,15:36:15, excess_bet_over_pot_size_bet = 10.000000000000002
+2025-10-09,15:36:15, total_pot_incl_bets = 19.6
+2025-10-09,15:36:15, total_bet_if_everyone_pot_bets = 9.6
+2025-10-09,15:36:15, no_players_who_bet_or_call = 2
+2025-10-09,15:36:15, pot_size = 4.8
+2025-10-09,15:36:15, ####################################################
+2025-10-09,15:36:15, Real bet detected on on_flop
+2025-10-09,15:36:18, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,15:36:18, 
+pot_size = 4.8 
+total_pot_incl_bets = 19.6 
+biggest_bet = 14.8 
+chips_detection = {3: False, 4: True, 5: False, 6: False, 1: False, 2: True} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = True 
+fold_tracker = {4: False, 5: True, 6: True, 1: True, 2: False, 3: False} 
+no_players_to_act_ahead_of_me = 0 
+no_players_in_pot = 3 
+my_SPR_before_any_betting = 9.61 
+SPR_of_table_not_including_me ={4: 5.73, 5: 0.93, 6: 4.05, 1: 3.41, 2: 3.04} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'pos_of_bettor_on_flop': 2, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 2, 'my_on_river_action': 'CALL'}
+ # action_on_flop = FOLD
+2025-10-09,15:36:40, first_street_stacks looks like: ['45.82', '20.69', '19.76', '19.15', '16.07', '23.96']
+2025-10-09,15:36:42, 
+my_position = 2
+num_list = [14, 13, 11, 8, 6, 2]
+suit_list = ['S', 'D', 'C', 'D', 'C', 'H']
+big_blind = 0.2
+2025-10-09,15:36:43, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {3: False, 4: False, 5: False, 6: False, 1: False, 2: False},
+stack_tracker_start_of_street looks like: {2: 45.82, 3: 20.69, 4: 19.76, 5: 19.15, 6: 16.07, 1: 23.96},
+pot_size looks like: None
+2025-10-09,15:36:44, flop1, flop2 = [[8, 'H'], [6, 'S'], [4, 'C']], [[13, 'H'], [11, 'D'], [6, 'H']]
+2025-10-09,15:36:45, flop1, flop2 = [[8, 'H'], [6, 'S'], [4, 'C']], [[13, 'H'], [11, 'D'], [6, 'H']]
+2025-10-09,15:36:50, total_pot_size looks like 1.8
+2025-10-09,15:36:52, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,15:36:52, 
+pot_size = 1.8 
+total_pot_incl_bets = 1.8 
+biggest_bet = 0 
+chips_detection = {2: False, 3: False, 4: False, 5: False, 6: False, 1: False} 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {3: False, 4: False, 5: False, 6: False, 1: False, 2: False} 
+no_players_to_act_ahead_of_me = 4 
+no_players_in_pot = 6 
+my_SPR_before_any_betting = 25.46 
+SPR_of_table_not_including_me ={3: 11.49, 4: 10.98, 5: 10.64, 6: 8.93, 1: 13.31} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 2, 'my_on_river_action': 'CALL'}
+ # action_on_flop = CALL
+2025-10-09,15:37:04, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2025-10-09,15:37:06, first_street_stacks looks like: ['45.82', '20.69', '19.76', '19.15', '16.07', '23.96']
+2025-10-09,15:37:08, 
+my_position = 2
+num_list = [14, 13, 11, 8, 6, 2]
+suit_list = ['S', 'D', 'C', 'D', 'C', 'H']
+big_blind = 0.2
+2025-10-09,15:37:09, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {3: False, 4: False, 5: False, 6: False, 1: False, 2: False},
+stack_tracker_start_of_street looks like: {2: 45.82, 3: 20.69, 4: 19.76, 5: 19.15, 6: 16.07, 1: 23.96},
+pot_size looks like: None
+2025-10-09,15:37:10, flop1, flop2 = [[8, 'H'], [6, 'S'], [4, 'C']], [[13, 'H'], [11, 'D'], [6, 'H']]
+2025-10-09,15:37:11, turn1, turn2 = [[8, 'H'], [6, 'S'], [4, 'C'], [3, 'D']], [[13, 'H'], [11, 'D'], [7, 'D'], [6, 'H']]
+2025-10-09,15:37:12, turn1, turn2 = [[8, 'H'], [6, 'S'], [4, 'C'], [3, 'D']], [[13, 'H'], [11, 'D'], [7, 'D'], [6, 'H']]
+2025-10-09,15:37:12, turn1, turn2 = [[8, 'H'], [6, 'S'], [4, 'C'], [3, 'D']], [[13, 'H'], [11, 'D'], [7, 'D'], [6, 'H']]
+2025-10-09,15:37:23, total_pot_size looks like 1.8
+2025-10-09,15:37:26, ##### TURN ANALYSIS RESULTS #####
+2025-10-09,15:37:26, 
+pot_size = 1.8 
+total_pot_incl_bets = 1.8 
+biggest_bet = 0 
+chips_detection = {2: False, 3: False, 4: False, 5: False, 6: False, 1: False} 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {3: False, 4: False, 5: False, 6: False, 1: False, 2: False} 
+no_players_to_act_ahead_of_me = 4 
+no_players_in_pot = 6 
+my_SPR_before_any_betting = 25.46 
+SPR_of_table_not_including_me ={3: 11.49, 4: 10.98, 5: 10.64, 6: 8.93, 1: 13.31} 
+stack_tracker_start_of_street = {2: 45.82, 3: 20.69, 4: 19.76, 5: 19.15, 6: 16.07, 1: 23.96} 
+stack_tracker_my_turn_on_turn = {} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'pos_of_bettor_on_turn': None, 'my_on_river_action': 'CALL'}
+ # action_on_turn = CALL
+2025-10-09,15:37:55, stacks from MY TURN TO ACT looks like:
+['45.82', '20.69', '19.76', '17.35', '14.27', '']
+2025-10-09,15:37:55, total_pot_size looks like 5.4
+2025-10-09,15:37:55, stack_tracker_start_of_street is: {2: 45.82, 3: 20.69, 4: 19.76, 5: 19.15, 6: 16.07, 1: 23.96}
+2025-10-09,15:37:55, stack_tracker_my_turn is: {2: 45.82, 3: 20.69, 4: 19.76, 5: 17.35, 6: 14.27, 1: 0}
+2025-10-09,15:37:55, Real bet detected on on_turn
+2025-10-09,15:37:58, ##### TURN ANALYSIS RESULTS #####
+2025-10-09,15:37:58, 
+pot_size = 1.8 
+total_pot_incl_bets = 5.4 
+biggest_bet = 3.6000000000000005 
+chips_detection = {2: False, 3: False, 4: False, 5: True, 6: True, 1: False} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = False 
+fold_tracker = {3: False, 4: False, 5: False, 6: False, 1: True, 2: False} 
+no_players_to_act_ahead_of_me = 2 
+no_players_in_pot = 5 
+my_SPR_before_any_betting = 25.46 
+SPR_of_table_not_including_me ={3: 11.49, 4: 10.98, 5: 10.64, 6: 8.93, 1: 13.31} 
+stack_tracker_start_of_street = {2: 45.82, 3: 20.69, 4: 19.76, 5: 19.15, 6: 16.07, 1: 23.96} 
+stack_tracker_my_turn_on_turn = {2: 45.82, 3: 20.69, 4: 19.76, 5: 17.35, 6: 14.27, 1: 0} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 6, 'my_on_river_action': 'CALL'}
+ # action_on_turn = FOLD
+2025-10-09,15:38:30, first_street_stacks looks like: ['45.42', '30.29', '19.36', '22.02', '13.87', 0]
+2025-10-09,15:38:31, 
+my_position = 1
+num_list = [14, 11, 9, 7, 6, 3]
+suit_list = ['D', 'H', 'S', 'H', 'C', 'S']
+big_blind = 0.2
+2025-10-09,15:38:33, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {2: False, 3: False, 4: False, 5: False, 6: True, 1: False},
+stack_tracker_start_of_street looks like: {1: 45.42, 2: 30.29, 3: 19.36, 4: 22.02, 5: 13.87, 6: 0},
+pot_size looks like: None
+2025-10-09,15:38:34, flop1, flop2 = [[12, 'D'], [11, 'D'], [9, 'H']], [[12, 'C'], [10, 'C'], [8, 'D']]
+2025-10-09,15:38:35, flop1, flop2 = [[12, 'D'], [11, 'D'], [9, 'H']], [[12, 'C'], [10, 'C'], [8, 'D']]
+2025-10-09,15:38:40, total_pot_size looks like 2.0
+2025-10-09,15:38:42, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,15:38:42, 
+pot_size = 2.0 
+total_pot_incl_bets = 2.0 
+biggest_bet = 0 
+chips_detection = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False} 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {2: False, 3: False, 4: False, 5: False, 6: True, 1: False} 
+no_players_to_act_ahead_of_me = 4 
+no_players_in_pot = 5 
+my_SPR_before_any_betting = 22.71 
+SPR_of_table_not_including_me ={2: 15.14, 3: 9.68, 4: 11.01, 5: 6.93, 6: 0.0} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 6, 'my_on_river_action': 'CALL'}
+ # action_on_flop = CALL
+2025-10-09,15:38:51, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2025-10-09,15:38:53, first_street_stacks looks like: ['45.42', '30.29', '19.36', '22.02', '13.87', 0]
+2025-10-09,15:38:55, 
+my_position = 1
+num_list = [14, 11, 9, 7, 6, 3]
+suit_list = ['D', 'H', 'S', 'H', 'C', 'S']
+big_blind = 0.2
+2025-10-09,15:38:56, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {2: False, 3: False, 4: False, 5: False, 6: True, 1: False},
+stack_tracker_start_of_street looks like: {1: 45.42, 2: 30.29, 3: 19.36, 4: 22.02, 5: 13.87, 6: 0},
+pot_size looks like: None
+2025-10-09,15:38:57, flop1, flop2 = [[12, 'D'], [11, 'D'], [9, 'H']], [[12, 'C'], [10, 'C'], [8, 'D']]
+2025-10-09,15:38:58, turn1, turn2 = [[12, 'D'], [11, 'D'], [9, 'H'], [3, 'H']], [[12, 'C'], [12, 'S'], [10, 'C'], [8, 'D']]
+2025-10-09,15:38:59, turn1, turn2 = [[12, 'D'], [11, 'D'], [9, 'H'], [3, 'H']], [[12, 'C'], [12, 'S'], [10, 'C'], [8, 'D']]
+2025-10-09,15:38:59, turn1, turn2 = [[12, 'D'], [11, 'D'], [9, 'H'], [3, 'H']], [[12, 'C'], [12, 'S'], [10, 'C'], [8, 'D']]
+2025-10-09,15:39:03, total_pot_size looks like 2.0
+2025-10-09,15:39:06, ##### TURN ANALYSIS RESULTS #####
+2025-10-09,15:39:06, 
+pot_size = 2.0 
+total_pot_incl_bets = 2.0 
+biggest_bet = 0 
+chips_detection = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False} 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {2: False, 3: False, 4: False, 5: False, 6: True, 1: False} 
+no_players_to_act_ahead_of_me = 4 
+no_players_in_pot = 5 
+my_SPR_before_any_betting = 22.71 
+SPR_of_table_not_including_me ={2: 15.14, 3: 9.68, 4: 11.01, 5: 6.93, 6: 0.0} 
+stack_tracker_start_of_street = {1: 45.42, 2: 30.29, 3: 19.36, 4: 22.02, 5: 13.87, 6: 0} 
+stack_tracker_my_turn_on_turn = {} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'pos_of_bettor_on_turn': None, 'my_on_river_action': 'CALL'}
+ # action_on_turn = CALL
+2025-10-09,15:39:27, stacks from MY TURN TO ACT looks like:
+['45.42', '30.29', '1736', '22.02', '13.87', '']
+2025-10-09,15:39:27, total_pot_size looks like 4.0
+2025-10-09,15:39:27, stack_tracker_start_of_street is: {1: 45.42, 2: 30.29, 3: 19.36, 4: 22.02, 5: 13.87, 6: 0}
+2025-10-09,15:39:27, stack_tracker_my_turn is: {1: 45.42, 2: 30.29, 3: 17.36, 4: 0, 5: 0, 6: 0}
+2025-10-09,15:39:27, Real bet detected on on_turn
+2025-10-09,15:39:30, ##### TURN ANALYSIS RESULTS #####
+2025-10-09,15:39:30, 
+pot_size = 2.0 
+total_pot_incl_bets = 4.0 
+biggest_bet = 2.0 
+chips_detection = {1: False, 2: False, 3: True, 4: False, 5: False, 6: False} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = False 
+fold_tracker = {2: False, 3: False, 4: True, 5: True, 6: True, 1: False} 
+no_players_to_act_ahead_of_me = 1 
+no_players_in_pot = 3 
+my_SPR_before_any_betting = 22.71 
+SPR_of_table_not_including_me ={2: 15.14, 3: 9.68, 4: 11.01, 5: 6.93, 6: 0.0} 
+stack_tracker_start_of_street = {1: 45.42, 2: 30.29, 3: 19.36, 4: 22.02, 5: 13.87, 6: 0} 
+stack_tracker_my_turn_on_turn = {1: 45.42, 2: 30.29, 3: 17.36, 4: 0, 5: 0, 6: 0} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 3, 'my_on_river_action': 'CALL'}
+ # action_on_turn = FOLD
+2025-10-09,15:39:45, first_street_stacks looks like: ['45.17', '30.04', '20.99', 0, '13.62', 0]
+2025-10-09,15:39:46, 
+my_position = 6
+num_list = [12, 11, 9, 8, 4, 2]
+suit_list = ['H', 'D', 'D', 'C', 'C', 'C']
+big_blind = 0.2
+2025-10-09,15:39:47, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {1: False, 2: False, 3: False, 4: False, 5: True, 6: False},
+stack_tracker_start_of_street looks like: {6: 45.17, 1: 30.04, 2: 20.99, 3: 0, 4: 13.62, 5: 0},
+pot_size looks like: None
+2025-10-09,15:39:48, flop1, flop2 = [[10, 'D'], [7, 'H'], [6, 'D']], [[14, 'S'], [9, 'S'], [6, 'H']]
+2025-10-09,15:39:49, flop1, flop2 = [[10, 'D'], [7, 'H'], [6, 'D']], [[14, 'S'], [9, 'S'], [6, 'H']]
+2025-10-09,15:40:01, stacks from MY TURN TO ACT looks like:
+['45.17', '30.04', '20.99', 'Quite', '12.37', '']
+2025-10-09,15:40:01, stack in pos 3 could not be detected, looks like Quite,trying to detect it a second time
+2025-10-09,15:40:01, tried detecting stack in pos 3 looks like PALYAT twice but failed, setting it to 0
+2025-10-09,15:40:07, total_pot_size looks like 2.5
+2025-10-09,15:40:10, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_new_laptop/step_3_stack_and_pot_sizes/my_stack.py", line 379, in get_stack_sizes_and_pot_size_and_fold_tracker
+    stack_tracker[current_pos] = float(current_stack)
+ValueError: could not convert string to float: 'Quite'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_new_laptop/step_3_stack_and_pot_sizes/my_stack.py", line 239, in back_up_stack_detection
+    stack_tracker[current_pos] = float(current_stack)
+ValueError: could not convert string to float: 'PALYAT'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_new.py", line 1236, in <module>
+    return_sth_to_help_unit_testing = run_new_hand(num_list=[],
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_new.py", line 1151, in run_new_hand
+    action, extra_information, end_hand_reason = analyse_current_street(my_position, num_list, suit_list, streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_new.py", line 1002, in analyse_current_street
+    action, extra_information, stack_tracker_my_turn = go_to_the_right_street(my_position, num_list, suit_list,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_new.py", line 329, in go_to_the_right_street
+    action, extra_information, stack_tracker_my_turn = run_this_on_the_flop_app_dot_py(
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_new.py", line 580, in run_this_on_the_flop_app_dot_py
+    stack_tracker_my_turn_on_flop, pot_size, fold_tracker, total_pot_incl_bets = get_stack_sizes_and_pot_size_and_fold_tracker(my_position, chips_detection=chips_detection)
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_new_laptop/step_3_stack_and_pot_sizes/my_stack.py", line 388, in get_stack_sizes_and_pot_size_and_fold_tracker
+    stack_tracker = back_up_stack_detection(stack_tracker, current_pos, fold_tracker, my_position)
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_new_laptop/step_3_stack_and_pot_sizes/my_stack.py", line 243, in back_up_stack_detection
+    raise Exception(f'tried detecting stack in position {current_pos} twice, it looks like this the second time {current_stack}')
+Exception: tried detecting stack in position 3 twice, it looks like this the second time PALYAT
+2025-10-09,15:40:12, first_street_stacks looks like: ['43.92', '30.04', '20.99', 0, '12.37', 0]
+2025-10-09,15:40:13, ######## Misdetected a card on board, folding hand #########
+2025-10-09,15:40:13, ######## num_list detected looks like [] #########
+2025-10-09,15:40:13, 
+my_position = error_detecting_button
+num_list = []
+suit_list = ['S', 'S', 'S', 'S', 'S', 'S']
+big_blind = 0.2
+2025-10-09,15:40:17, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_new.py", line 1236, in <module>
+    return_sth_to_help_unit_testing = run_new_hand(num_list=[],
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_new.py", line 1183, in run_new_hand
+    stack_tracker_start_of_street, pot_size, fold_tracker, total_pot_incl_bets = get_stack_sizes_and_pot_size_and_fold_tracker(
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_new_laptop/step_3_stack_and_pot_sizes/my_stack.py", line 311, in get_stack_sizes_and_pot_size_and_fold_tracker
+    fold_tracker = detect_if_cards_in_hand(my_position)
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_new_laptop/step_3_stack_and_pot_sizes/my_stack.py", line 62, in detect_if_cards_in_hand
+    pointer = my_position + 1
+TypeError: can only concatenate str (not "int") to str
+2025-10-09,15:40:22, first_street_stacks looks like: ['43.92', '30.04', '20.99', 0, '12.3] ,', 0]
+2025-10-09,15:40:23, 
+my_position = error_detecting_button
+num_list = [12, 11, 9, 8, 4, 2]
+suit_list = ['H', 'D', 'D', 'C', 'C', 'C']
+big_blind = 0.2
+2025-10-09,15:40:27, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_new.py", line 1236, in <module>
+    return_sth_to_help_unit_testing = run_new_hand(num_list=[],
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_new.py", line 1183, in run_new_hand
+    stack_tracker_start_of_street, pot_size, fold_tracker, total_pot_incl_bets = get_stack_sizes_and_pot_size_and_fold_tracker(
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_new_laptop/step_3_stack_and_pot_sizes/my_stack.py", line 311, in get_stack_sizes_and_pot_size_and_fold_tracker
+    fold_tracker = detect_if_cards_in_hand(my_position)
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_new_laptop/step_3_stack_and_pot_sizes/my_stack.py", line 62, in detect_if_cards_in_hand
+    pointer = my_position + 1
+TypeError: can only concatenate str (not "int") to str
+2025-10-09,15:41:07, Creating converter from 7 to 5
+2025-10-09,15:41:07, Creating converter from 5 to 7
+2025-10-09,15:41:07, Creating converter from 7 to 5
+2025-10-09,15:41:07, Creating converter from 5 to 7
+2025-10-09,15:41:21, first_street_stacks looks like: ['39.70', '29.54', '21.43', '24.27,', '26.39', 0]
+2025-10-09,15:41:22, 
+my_position = 4
+num_list = [14, 13, 9, 4, 3, 2]
+suit_list = ['H', 'H', 'C', 'D', 'C', 'H']
+big_blind = 0.2
+2025-10-09,15:41:37, Creating converter from 7 to 5
+2025-10-09,15:41:37, Creating converter from 5 to 7
+2025-10-09,15:41:37, Creating converter from 7 to 5
+2025-10-09,15:41:37, Creating converter from 5 to 7
+2025-10-09,15:41:41, first_street_stacks looks like: ['39.70', '29.54', '21.43', '24.27,', '26.39', 0]
+2025-10-09,15:41:42, 
+my_position = 4
+num_list = [14, 13, 9, 4, 3, 2]
+suit_list = ['H', 'H', 'C', 'D', 'C', 'H']
+big_blind = 0.2
+2025-10-09,15:41:44, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {5: False, 6: False, 1: False, 2: False, 3: True, 4: False},
+stack_tracker_start_of_street looks like: {4: 39.7, 5: 29.54, 6: 21.43, 1: 24.27, 2: 26.39, 3: 0},
+pot_size looks like: None
+2025-10-09,15:41:45, flop1, flop2 = [[13, 'S'], [11, 'S'], [9, 'S']], [[5, 'C'], [2, 'S'], [2, 'D']]
+2025-10-09,15:41:46, flop1, flop2 = [[13, 'S'], [11, 'S'], [9, 'S']], [[5, 'C'], [2, 'S'], [2, 'D']]
+2025-10-09,15:41:51, total_pot_size looks like 1.5
+2025-10-09,15:41:53, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,15:41:53, 
+pot_size = 1.5 
+total_pot_incl_bets = 1.5 
+biggest_bet = 0 
+chips_detection = {4: False, 5: False, 6: False, 1: False, 2: False, 3: False} 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {5: False, 6: False, 1: False, 2: False, 3: True, 4: False} 
+no_players_to_act_ahead_of_me = 2 
+no_players_in_pot = 5 
+my_SPR_before_any_betting = 26.47 
+SPR_of_table_not_including_me ={5: 19.69, 6: 14.29, 1: 16.18, 2: 17.59, 3: 0.0} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None}
+ # action_on_flop = CALL
+2025-10-09,15:42:03, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2025-10-09,15:42:05, first_street_stacks looks like: ['39.70', '29.54', '21.43', '24.27,', '26.39', 0]
+2025-10-09,15:42:07, 
+my_position = 4
+num_list = [14, 13, 9, 4, 3, 2]
+suit_list = ['H', 'H', 'C', 'D', 'C', 'H']
+big_blind = 0.2
+2025-10-09,15:42:06, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {5: False, 6: False, 1: False, 2: False, 3: True, 4: False},
+stack_tracker_start_of_street looks like: {4: 39.7, 5: 29.54, 6: 21.43, 1: 24.27, 2: 26.39, 3: 0},
+pot_size looks like: None
+2025-10-09,15:42:07, flop1, flop2 = [[13, 'S'], [11, 'S'], [9, 'S']], [[5, 'C'], [2, 'S'], [2, 'D']]
+2025-10-09,15:42:08, turn1, turn2 = [[13, 'S'], [13, 'C'], [11, 'S'], [9, 'S']], [[12, 'S'], [5, 'C'], [2, 'S'], [2, 'D']]
+2025-10-09,15:42:09, turn1, turn2 = [[13, 'S'], [13, 'C'], [11, 'S'], [9, 'S']], [[12, 'S'], [5, 'C'], [2, 'S'], [2, 'D']]
+2025-10-09,15:42:09, turn1, turn2 = [[13, 'S'], [13, 'C'], [11, 'S'], [9, 'S']], [[12, 'S'], [5, 'C'], [2, 'S'], [2, 'D']]
+2025-10-09,15:42:17, stacks from MY TURN TO ACT looks like:
+['39.70', '29.54', '21.43', '19.77', '26.39', '']
+2025-10-09,15:42:17, total_pot_size looks like 3.0
+2025-10-09,15:42:17, stack_tracker_start_of_street is: {4: 39.7, 5: 29.54, 6: 21.43, 1: 24.27, 2: 26.39, 3: 0}
+2025-10-09,15:42:17, stack_tracker_my_turn is: {4: 39.7, 5: 29.54, 6: 21.43, 1: 19.77, 2: 0, 3: 0}
+2025-10-09,15:42:17, Real bet detected on on_turn
+2025-10-09,15:42:20, ##### TURN ANALYSIS RESULTS #####
+2025-10-09,15:42:20, 
+pot_size = 1.5 
+total_pot_incl_bets = 3.0 
+biggest_bet = 1.5 
+chips_detection = {4: False, 5: False, 6: False, 1: True, 2: False, 3: False} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = False 
+fold_tracker = {5: False, 6: False, 1: False, 2: True, 3: True, 4: False} 
+no_players_to_act_ahead_of_me = 2 
+no_players_in_pot = 4 
+my_SPR_before_any_betting = 26.47 
+SPR_of_table_not_including_me ={5: 19.69, 6: 14.29, 1: 16.18, 2: 17.59, 3: 0.0} 
+stack_tracker_start_of_street = {4: 39.7, 5: 29.54, 6: 21.43, 1: 24.27, 2: 26.39, 3: 0} 
+stack_tracker_my_turn_on_turn = {4: 39.7, 5: 29.54, 6: 21.43, 1: 19.77, 2: 0, 3: 0} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 1}
+ # action_on_turn = CALL
+2025-10-09,15:42:22, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': True, 'on_river': False, 'first_run': True}
+2025-10-09,15:42:24, first_street_stacks looks like: ['38.20', '29.54', '21.43', '19.77', '26.39', 0]
+2025-10-09,15:42:26, 
+my_position = 4
+num_list = [14, 13, 9, 4, 3, 2]
+suit_list = ['H', 'H', 'C', 'D', 'C', 'H']
+big_blind = 0.2
+2025-10-09,15:42:27, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {5: True, 6: True, 1: False, 2: True, 3: True, 4: False},
+stack_tracker_start_of_street looks like: {4: 38.2, 5: 0, 6: 0, 1: 19.77, 2: 0, 3: 0},
+pot_size looks like: None
+2025-10-09,15:42:28, flop1, flop2 = [[13, 'S'], [11, 'S'], [9, 'S']], [[5, 'C'], [2, 'S'], [2, 'D']]
+2025-10-09,15:42:29, turn1, turn2 = [[13, 'S'], [13, 'C'], [11, 'S'], [9, 'S']], [[12, 'S'], [5, 'C'], [2, 'S'], [2, 'D']]
+2025-10-09,15:42:30, river1, river2 = [[13, 'S'], [13, 'C'], [11, 'S'], [9, 'S'], [8, 'C']], [[12, 'S'], [5, 'C'], [4, 'H'], [2, 'S'], [2, 'D']]
+2025-10-09,15:42:30, river1, river2 = [[13, 'S'], [13, 'C'], [11, 'S'], [9, 'S'], [8, 'C']], [[12, 'S'], [5, 'C'], [4, 'H'], [2, 'S'], [2, 'D']]
+2025-10-09,15:42:36, stacks from MY TURN TO ACT looks like:
+['38.20', '29.54', '21.43', '15.27', '26.39', '']
+2025-10-09,15:42:36, total_pot_size looks like 9.0
+2025-10-09,15:42:36, stack_tracker_start_of_street is: {4: 38.2, 5: 0, 6: 0, 1: 19.77, 2: 0, 3: 0}
+2025-10-09,15:42:36, stack_tracker_my_turn is: {4: 38.2, 5: 0, 6: 0, 1: 15.27, 2: 0, 3: 0}
+2025-10-09,15:42:36, Real bet detected on on_river
+2025-10-09,15:42:39, ##### RIVER ANALYSIS RESULTS #####
+2025-10-09,15:42:39, 
+pot_size = 4.5 
+total_pot_incl_bets = 9.0 
+biggest_bet = 4.5 
+chips_detection = {4: False, 5: False, 6: False, 1: True, 2: False, 3: False} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = False 
+fold_tracker = {5: True, 6: True, 1: False, 2: True, 3: True, 4: False} 
+no_players_to_act_ahead_of_me = 0 
+no_players_in_pot = 2 
+my_SPR_before_any_betting = 8.49 
+SPR_of_table_not_including_me ={5: 0.0, 6: 0.0, 1: 4.39, 2: 0.0, 3: 0.0} 
+stack_tracker_start_of_street = {4: 38.2, 5: 0, 6: 0, 1: 19.77, 2: 0, 3: 0} 
+stack_tracker_my_turn_on_river = {4: 38.2, 5: 0, 6: 0, 1: 15.27, 2: 0, 3: 0} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 1, 'my_on_river_action': 'FOLD'}
+action_on_river = FOLD
+2025-10-09,15:42:40, #### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####
+2025-10-09,15:42:52, Creating converter from 7 to 5
+2025-10-09,15:42:52, Creating converter from 5 to 7
+2025-10-09,15:42:52, Creating converter from 7 to 5
+2025-10-09,15:42:52, Creating converter from 5 to 7
+2025-10-09,15:42:57, first_street_stacks looks like: ['39.24', '28.74', '20.63', '20.82', '25.59', 0]
+2025-10-09,15:42:58, 
+my_position = 3
+num_list = [14, 12, 12, 7, 2, 2]
+suit_list = ['D', 'S', 'D', 'H', 'C', 'D']
+big_blind = 0.2
+2025-10-09,15:42:59, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {4: False, 5: False, 6: False, 1: False, 2: True, 3: False},
+stack_tracker_start_of_street looks like: {3: 39.24, 4: 28.74, 5: 20.63, 6: 20.82, 1: 25.59, 2: 0},
+pot_size looks like: None
+2025-10-09,15:43:01, flop1, flop2 = [[12, 'H'], [7, 'S'], [5, 'S']], [[13, 'C'], [13, 'H'], [6, 'D']]
+2025-10-09,15:43:01, flop1, flop2 = [[12, 'H'], [7, 'S'], [5, 'S']], [[13, 'C'], [13, 'H'], [6, 'D']]
+2025-10-09,15:43:06, total_pot_size looks like 4.0
+2025-10-09,15:43:09, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,15:43:09, 
+pot_size = 4.0 
+total_pot_incl_bets = 4.0 
+biggest_bet = 0 
+chips_detection = {3: False, 4: False, 5: False, 6: False, 1: False, 2: False} 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {4: False, 5: False, 6: False, 1: False, 2: True, 3: False} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 5 
+my_SPR_before_any_betting = 9.81 
+SPR_of_table_not_including_me ={4: 7.18, 5: 5.16, 6: 5.21, 1: 6.4, 2: 0.0} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None}
+ # action_on_flop = CALL
+2025-10-09,15:43:31, stacks from MY TURN TO ACT looks like:
+['39.24', '28.74', '18.63', '20.82', '25.59', '']
+2025-10-09,15:43:31, total_pot_size looks like 6.0
+2025-10-09,15:43:31, stack_tracker_start_of_street is: {3: 39.24, 4: 28.74, 5: 20.63, 6: 20.82, 1: 25.59, 2: 0}
+2025-10-09,15:43:31, stack_tracker_my_turn is: {3: 39.24, 4: 28.74, 5: 18.63, 6: 0, 1: 0, 2: 0}
+2025-10-09,15:43:31, Real bet detected on on_flop
+2025-10-09,15:43:34, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,15:43:34, 
+pot_size = 4.0 
+total_pot_incl_bets = 6.0 
+biggest_bet = 2.0 
+chips_detection = {3: False, 4: False, 5: True, 6: False, 1: False, 2: False} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = False 
+fold_tracker = {4: False, 5: False, 6: True, 1: True, 2: True, 3: False} 
+no_players_to_act_ahead_of_me = 1 
+no_players_in_pot = 3 
+my_SPR_before_any_betting = 9.81 
+SPR_of_table_not_including_me ={4: 7.18, 5: 5.16, 6: 5.21, 1: 6.4, 2: 0.0} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'pos_of_bettor_on_flop': 5}
+ # action_on_flop = FOLD
+2025-10-09,15:43:49, first_street_stacks looks like: ['39', '2774', '23.39', '19.82', '24.59', 0]
+2025-10-09,15:43:50, 
+my_position = 2
+num_list = [9, 8, 7, 6, 5, 3]
+suit_list = ['H', 'H', 'S', 'C', 'C', 'S']
+big_blind = 0.2
+2025-10-09,15:43:51, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {3: False, 4: False, 5: False, 6: False, 1: True, 2: False},
+stack_tracker_start_of_street looks like: {2: 39.0, 3: 27.74, 4: 23.39, 5: 19.82, 6: 24.59, 1: 0},
+pot_size looks like: None
+2025-10-09,15:43:53, flop1, flop2 = [[12, 'S'], [7, 'C'], [5, 'H']], [[11, 'D'], [10, 'S'], [3, 'H']]
+2025-10-09,15:43:53, flop1, flop2 = [[12, 'S'], [7, 'C'], [5, 'H']], [[11, 'D'], [10, 'S'], [3, 'H']]
+2025-10-09,15:43:58, total_pot_size looks like 5.0
+2025-10-09,15:43:58, # everyone checked behind me, so I am checking
+2025-10-09,15:44:01, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,15:44:01, 
+pot_size = 5.0 
+total_pot_incl_bets = 5.0 
+biggest_bet = 0 
+chips_detection = {2: False, 3: False, 4: False, 5: False, 6: False, 1: False} 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {3: False, 4: False, 5: False, 6: False, 1: True, 2: False} 
+no_players_to_act_ahead_of_me = 4 
+no_players_in_pot = 5 
+my_SPR_before_any_betting = 7.8 
+SPR_of_table_not_including_me ={3: 5.55, 4: 4.68, 5: 3.96, 6: 4.92, 1: 0.0} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None}
+ # action_on_flop = CALL
+2025-10-09,15:45:15, Creating converter from 7 to 5
+2025-10-09,15:45:15, Creating converter from 5 to 7
+2025-10-09,15:45:15, Creating converter from 7 to 5
+2025-10-09,15:45:15, Creating converter from 5 to 7
+2025-10-09,15:45:19, first_street_stacks looks like: ['39', '28.44', '22.39', '20.52', '23.59', 0]
+2025-10-09,15:45:21, 
+my_position = 6
+num_list = [10, 9, 8, 6, 4, 2]
+suit_list = ['C', 'D', 'D', 'H', 'S', 'S']
+big_blind = 0.2
+2025-10-09,15:45:22, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {1: False, 2: False, 3: False, 4: False, 5: False, 6: False},
+stack_tracker_start_of_street looks like: {6: 39.0, 1: 28.44, 2: 22.39, 3: 20.52, 4: 23.59, 5: 0},
+pot_size looks like: None
+2025-10-09,15:45:23, flop1, flop2 = [[8, 'S'], [5, 'D'], [2, 'C']], [[10, 'S'], [8, 'H'], [6, 'D']]
+2025-10-09,15:45:24, flop1, flop2 = [[8, 'S'], [5, 'D'], [2, 'C']], [[10, 'S'], [8, 'H'], [6, 'D']]
+2025-10-09,15:45:42, stacks from MY TURN TO ACT looks like:
+['39', '28.44', '22.39', '20.52', '17.59', '14.20']
+2025-10-09,15:45:42, total_pot_size looks like 18.0
+2025-10-09,15:45:42, stack_tracker_start_of_street is: {6: 39.0, 1: 28.44, 2: 22.39, 3: 20.52, 4: 23.59, 5: 0}
+2025-10-09,15:45:42, stack_tracker_my_turn is: {6: 39.0, 1: 28.44, 2: 22.39, 3: 20.52, 4: 17.59, 5: 14.2}
+2025-10-09,15:45:42, Real bet detected on on_flop
+2025-10-09,15:45:45, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,15:45:45, 
+pot_size = 6.0 
+total_pot_incl_bets = 18.0 
+biggest_bet = 6.0 
+chips_detection = {6: False, 1: False, 2: False, 3: False, 4: True, 5: True} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = False 
+fold_tracker = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 6 
+my_SPR_before_any_betting = 6.5 
+SPR_of_table_not_including_me ={1: 4.74, 2: 3.73, 3: 3.42, 4: 3.93, 5: 2.37} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'pos_of_bettor_on_flop': 5}
+ # action_on_flop = FOLD
+2025-10-09,15:46:23, first_street_stacks looks like: ['39.80', '28.24', '22.19', '20.52', '3.19', '44.60']
+2025-10-09,15:46:25, 
+my_position = 5
+num_list = [14, 12, 8, 7, 3, 2]
+suit_list = ['H', 'C', 'S', 'C', 'S', 'C']
+big_blind = 0.2
+2025-10-09,15:46:26, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {6: False, 1: False, 2: False, 3: False, 4: False, 5: False},
+stack_tracker_start_of_street looks like: {5: 39.8, 6: 28.24, 1: 22.19, 2: 20.52, 3: 3.19, 4: 44.6},
+pot_size looks like: None
+2025-10-09,15:46:27, flop1, flop2 = [[12, 'S'], [12, 'H'], [8, 'H']], [[10, 'C'], [9, 'D'], [2, 'H']]
+2025-10-09,15:46:28, flop1, flop2 = [[12, 'S'], [12, 'H'], [8, 'H']], [[10, 'C'], [9, 'D'], [2, 'H']]
+2025-10-09,15:46:53, stacks from MY TURN TO ACT looks like:
+['39.80', '28.24', '22.19', '20.32', '1.99', '44.60']
+2025-10-09,15:46:53, total_pot_size looks like 2.4
+2025-10-09,15:46:53, stack_tracker_start_of_street is: {5: 39.8, 6: 28.24, 1: 22.19, 2: 20.52, 3: 3.19, 4: 44.6}
+2025-10-09,15:46:53, stack_tracker_my_turn is: {5: 39.8, 6: 28.24, 1: 22.19, 2: 20.32, 3: 1.99, 4: 0}
+2025-10-09,15:46:53, Real bet detected on on_flop
+2025-10-09,15:46:55, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,15:46:55, 
+pot_size = 1.2 
+total_pot_incl_bets = 2.4 
+biggest_bet = 1.2 
+chips_detection = {5: False, 6: False, 1: False, 2: False, 3: True, 4: False} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = False 
+fold_tracker = {6: False, 1: False, 2: False, 3: False, 4: True, 5: False} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 5 
+my_SPR_before_any_betting = 33.17 
+SPR_of_table_not_including_me ={6: 23.53, 1: 18.49, 2: 17.1, 3: 2.66, 4: 37.17} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': True, 'checked_on_flop': False, 'pos_of_bettor_on_flop': 3}
+ # action_on_flop = CALL
+2025-10-09,15:47:13, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2025-10-09,15:47:15, first_street_stacks looks like: ['38.60', '27.04', '22.19', 0, '1.99', 0]
+2025-10-09,15:47:16, 
+my_position = 5
+num_list = [14, 12, 8, 7, 3, 2]
+suit_list = ['H', 'C', 'S', 'C', 'S', 'C']
+big_blind = 0.2
+2025-10-09,15:47:17, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {6: False, 1: True, 2: True, 3: False, 4: True, 5: False},
+stack_tracker_start_of_street looks like: {5: 38.6, 6: 27.04, 1: 0, 2: 0, 3: 1.99, 4: 0},
+pot_size looks like: None
+2025-10-09,15:47:19, flop1, flop2 = [[12, 'S'], [12, 'H'], [8, 'H']], [[10, 'C'], [9, 'D'], [2, 'H']]
+2025-10-09,15:47:19, turn1, turn2 = [[13, 'H'], [12, 'S'], [12, 'H'], [8, 'H']], [[10, 'C'], [9, 'D'], [8, 'C'], [2, 'H']]
+2025-10-09,15:47:20, turn1, turn2 = [[13, 'H'], [12, 'S'], [12, 'H'], [8, 'H']], [[10, 'C'], [9, 'D'], [8, 'C'], [2, 'H']]
+2025-10-09,15:47:20, turn1, turn2 = [[13, 'H'], [12, 'S'], [12, 'H'], [8, 'H']], [[10, 'C'], [9, 'D'], [8, 'C'], [2, 'H']]
+2025-10-09,15:47:25, stacks from MY TURN TO ACT looks like:
+['38.60', '27.04', '22.19', '20.32', '(@)', '']
+2025-10-09,15:47:26, total_pot_size looks like 6.79
+2025-10-09,15:47:26, stack_tracker_start_of_street is: {5: 38.6, 6: 27.04, 1: 0, 2: 0, 3: 1.99, 4: 0}
+2025-10-09,15:47:26, stack_tracker_my_turn is: {5: 38.6, 6: 27.04, 1: 0, 2: 0, 3: 0, 4: 0}
+2025-10-09,15:47:26, Real bet detected on on_turn
+2025-10-09,15:47:31, total_pot_size looks like 6.79
+2025-10-09,15:47:34, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_new.py", line 1244, in <module>
+    return_sth_to_help_unit_testing = run_new_hand(num_list=[],
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_new.py", line 1159, in run_new_hand
+    action, extra_information, end_hand_reason = analyse_current_street(my_position, num_list, suit_list, streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_new.py", line 1010, in analyse_current_street
+    action, extra_information, stack_tracker_my_turn = go_to_the_right_street(my_position, num_list, suit_list,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_new.py", line 345, in go_to_the_right_street
+    action, extra_information, stack_tracker_my_turn = run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_new.py", line 728, in run_this_on_the_turn_app_dot_py
+    no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position, chips_detection)
+TypeError: calculate_no_players_to_act() missing 1 required positional argument: 'guy_to_right_bet_size'
+2025-10-09,15:49:11, Creating converter from 7 to 5
+2025-10-09,15:49:11, Creating converter from 5 to 7
+2025-10-09,15:49:11, Creating converter from 7 to 5
+2025-10-09,15:49:11, Creating converter from 5 to 7
+2025-10-09,15:50:01, first_street_stacks looks like: ['41.02', '29.46', '22.25', '20.39', '10', '39.35']
+2025-10-09,15:50:02, 
+my_position = 2
+num_list = [9, 8, 7, 6, 6, 5]
+suit_list = ['C', 'S', 'C', 'S', 'C', 'S']
+big_blind = 0.2
+2025-10-09,15:50:04, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {3: False, 4: False, 5: False, 6: True, 1: False, 2: False},
+stack_tracker_start_of_street looks like: {2: 41.02, 3: 29.46, 4: 22.25, 5: 20.39, 6: 0, 1: 39.35},
+pot_size looks like: None
+2025-10-09,15:50:05, flop1, flop2 = [[11, 'C'], [10, 'S'], [8, 'H']], [[14, 'S'], [12, 'S'], [11, 'H']]
+2025-10-09,15:50:06, flop1, flop2 = [[11, 'C'], [10, 'S'], [8, 'H']], [[14, 'S'], [12, 'S'], [11, 'H']]
+2025-10-09,15:50:11, total_pot_size looks like 1.5
+2025-10-09,15:50:13, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,15:50:13, 
+pot_size = 1.5 
+total_pot_incl_bets = 1.5 
+biggest_bet = 0 
+chips_detection = {2: False, 3: False, 4: False, 5: False, 6: False, 1: False} 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {3: False, 4: False, 5: False, 6: True, 1: False, 2: False} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 5 
+my_SPR_before_any_betting = 27.35 
+SPR_of_table_not_including_me ={3: 19.64, 4: 14.83, 5: 13.59, 6: 0.0, 1: 26.23} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None}
+ # action_on_flop = CALL
+2025-10-09,15:50:23, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2025-10-09,15:50:26, first_street_stacks looks like: ['41.02', '29.46', '22.25', '20.39', '10', '39.35']
+2025-10-09,15:50:27, 
+my_position = 2
+num_list = [9, 8, 7, 6, 6, 5]
+suit_list = ['C', 'S', 'C', 'S', 'C', 'S']
+big_blind = 0.2
+2025-10-09,15:50:28, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {3: False, 4: False, 5: False, 6: True, 1: False, 2: False},
+stack_tracker_start_of_street looks like: {2: 41.02, 3: 29.46, 4: 22.25, 5: 20.39, 6: 0, 1: 39.35},
+pot_size looks like: None
+2025-10-09,15:50:29, flop1, flop2 = [[11, 'C'], [10, 'S'], [8, 'H']], [[14, 'S'], [12, 'S'], [11, 'H']]
+2025-10-09,15:50:30, turn1, turn2 = [[13, 'H'], [11, 'C'], [10, 'S'], [8, 'H']], [[14, 'S'], [12, 'S'], [11, 'H'], [5, 'H']]
+2025-10-09,15:50:31, turn1, turn2 = [[13, 'H'], [11, 'C'], [10, 'S'], [8, 'H']], [[14, 'S'], [12, 'S'], [11, 'H'], [5, 'H']]
+2025-10-09,15:50:31, turn1, turn2 = [[13, 'H'], [11, 'C'], [10, 'S'], [8, 'H']], [[14, 'S'], [12, 'S'], [11, 'H'], [5, 'H']]
+2025-10-09,15:50:36, total_pot_size looks like 1.5
+2025-10-09,15:50:38, ##### TURN ANALYSIS RESULTS #####
+2025-10-09,15:50:38, 
+pot_size = 1.5 
+total_pot_incl_bets = 1.5 
+biggest_bet = 0 
+chips_detection = {2: False, 3: False, 4: False, 5: False, 6: False, 1: False} 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {3: False, 4: False, 5: False, 6: True, 1: False, 2: False} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 5 
+my_SPR_before_any_betting = 27.35 
+SPR_of_table_not_including_me ={3: 19.64, 4: 14.83, 5: 13.59, 6: 0.0, 1: 26.23} 
+stack_tracker_start_of_street = {2: 41.02, 3: 29.46, 4: 22.25, 5: 20.39, 6: 0, 1: 39.35} 
+stack_tracker_my_turn_on_turn = {} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'pos_of_bettor_on_turn': None}
+ # action_on_turn = CALL
+2025-10-09,15:51:11, stacks from MY TURN TO ACT looks like:
+['41.02', '29.46', '20.75', '20.39', '10', '39.35']
+2025-10-09,15:51:11, total_pot_size looks like 3.0
+2025-10-09,15:51:11, stack_tracker_start_of_street is: {2: 41.02, 3: 29.46, 4: 22.25, 5: 20.39, 6: 0, 1: 39.35}
+2025-10-09,15:51:11, stack_tracker_my_turn is: {2: 41.02, 3: 29.46, 4: 20.75, 5: 0, 6: 0, 1: 0}
+2025-10-09,15:51:11, Real bet detected on on_turn
+2025-10-09,15:51:14, ##### TURN ANALYSIS RESULTS #####
+2025-10-09,15:51:14, 
+pot_size = 1.5 
+total_pot_incl_bets = 3.0 
+biggest_bet = 1.5 
+chips_detection = {2: False, 3: False, 4: True, 5: False, 6: False, 1: False} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = False 
+fold_tracker = {3: False, 4: False, 5: True, 6: True, 1: True, 2: False} 
+no_players_to_act_ahead_of_me = 1 
+no_players_in_pot = 3 
+my_SPR_before_any_betting = 27.35 
+SPR_of_table_not_including_me ={3: 19.64, 4: 14.83, 5: 13.59, 6: 0.0, 1: 26.23} 
+stack_tracker_start_of_street = {2: 41.02, 3: 29.46, 4: 22.25, 5: 20.39, 6: 0, 1: 39.35} 
+stack_tracker_my_turn_on_turn = {2: 41.02, 3: 29.46, 4: 20.75, 5: 0, 6: 0, 1: 0} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 4}
+ # action_on_turn = FOLD
+2025-10-09,15:51:27, first_street_stacks looks like: ['40.32', '28.76', '22.96', '19.69 |', '#9 30', '38.65']
+2025-10-09,15:51:28, 
+my_position = 1
+num_list = [13, 12, 10, 7, 7, 4]
+suit_list = ['D', 'H', 'H', 'H', 'D', 'S']
+big_blind = 0.2
+2025-10-09,15:51:30, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {2: False, 3: False, 4: False, 5: False, 6: False, 1: False},
+stack_tracker_start_of_street looks like: {1: 40.32, 2: 28.76, 3: 22.96, 4: 19.69, 5: 930.0, 6: 38.65},
+pot_size looks like: None
+2025-10-09,15:51:31, flop1, flop2 = [[11, 'H'], [2, 'S'], [2, 'C']], [[13, 'S'], [7, 'S'], [3, 'D']]
+2025-10-09,15:51:32, flop1, flop2 = [[11, 'H'], [2, 'S'], [2, 'C']], [[13, 'S'], [7, 'S'], [3, 'D']]
+2025-10-09,15:51:37, total_pot_size looks like 4.2
+2025-10-09,15:51:39, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,15:51:39, 
+pot_size = 4.2 
+total_pot_incl_bets = 4.2 
+biggest_bet = 0 
+chips_detection = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False} 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {2: False, 3: False, 4: False, 5: False, 6: False, 1: False} 
+no_players_to_act_ahead_of_me = 5 
+no_players_in_pot = 6 
+my_SPR_before_any_betting = 9.6 
+SPR_of_table_not_including_me ={2: 6.85, 3: 5.47, 4: 4.69, 5: 221.43, 6: 9.2} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 4}
+ # action_on_flop = CALL
+2025-10-09,15:51:55, stacks from MY TURN TO ACT looks like:
+['40.32', '28.76', '22.96', '19.69', '5.10', '38.65']
+2025-10-09,15:51:55, total_pot_size looks like 8.4
+2025-10-09,15:51:55, stack_tracker_start_of_street is: {1: 40.32, 2: 28.76, 3: 22.96, 4: 19.69, 5: 930.0, 6: 38.65}
+2025-10-09,15:51:55, stack_tracker_my_turn is: {1: 40.32, 2: 28.76, 3: 22.96, 4: 19.69, 5: 5.1, 6: 0}
+2025-10-09,15:51:55, MULTIPLYING stack_tracker_my_turn of pos 5 by 100 as it is 100X smaller than my_turn_stack of pos 5
+2025-10-09,15:51:55, Real bet detected on on_flop
+2025-10-09,15:51:58, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,15:51:58, 
+pot_size = 4.2 
+total_pot_incl_bets = 8.4 
+biggest_bet = 4.2 
+chips_detection = {1: False, 2: False, 3: False, 4: False, 5: True, 6: False} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = False 
+fold_tracker = {2: False, 3: False, 4: False, 5: False, 6: True, 1: False} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 5 
+my_SPR_before_any_betting = 9.6 
+SPR_of_table_not_including_me ={2: 6.85, 3: 5.47, 4: 4.69, 5: 221.43, 6: 9.2} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'pos_of_bettor_on_flop': 5, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 4}
+ # action_on_flop = FOLD
+2025-10-09,15:52:34, first_street_stacks looks like: ['39.62', '28.06', '22.26', '20.40', '10.02', '37.95']
+2025-10-09,15:52:35, 
+my_position = 6
+num_list = [12, 9, 8, 7, 5, 3]
+suit_list = ['S', 'H', 'C', 'C', 'H', 'S']
+big_blind = 0.2
+2025-10-09,15:52:37, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {1: False, 2: False, 3: False, 4: False, 5: False, 6: False},
+stack_tracker_start_of_street looks like: {6: 39.62, 1: 28.06, 2: 22.26, 3: 20.4, 4: 10.02, 5: 37.95},
+pot_size looks like: None
+2025-10-09,15:52:38, flop1, flop2 = [[12, 'C'], [11, 'D'], [4, 'C']], [[14, 'D'], [12, 'D'], [10, 'H']]
+2025-10-09,15:52:39, flop1, flop2 = [[12, 'C'], [11, 'D'], [4, 'C']], [[14, 'D'], [12, 'D'], [10, 'H']]
+2025-10-09,15:52:53, stacks from MY TURN TO ACT looks like:
+['39.62', '28.06', '18.06', '20.40', '5.82', '37.95']
+2025-10-09,15:52:53, total_pot_size looks like 12.6
+2025-10-09,15:52:53, stack_tracker_start_of_street is: {6: 39.62, 1: 28.06, 2: 22.26, 3: 20.4, 4: 10.02, 5: 37.95}
+2025-10-09,15:52:53, stack_tracker_my_turn is: {6: 39.62, 1: 28.06, 2: 18.06, 3: 0, 4: 5.82, 5: 0}
+2025-10-09,15:52:53, Real bet detected on on_flop
+2025-10-09,15:52:56, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,15:52:56, 
+pot_size = 4.2 
+total_pot_incl_bets = 12.6 
+biggest_bet = 4.199999999999999 
+chips_detection = {6: False, 1: False, 2: True, 3: False, 4: True, 5: False} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = False 
+fold_tracker = {1: False, 2: False, 3: True, 4: False, 5: True, 6: False} 
+no_players_to_act_ahead_of_me = 1 
+no_players_in_pot = 4 
+my_SPR_before_any_betting = 9.43 
+SPR_of_table_not_including_me ={1: 6.68, 2: 5.3, 3: 4.86, 4: 2.39, 5: 9.04} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'pos_of_bettor_on_flop': 4, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 4}
+ # action_on_flop = FOLD
+2025-10-09,15:53:20, first_street_stacks looks like: ['39.80', '27.86', '23.63', '20.40', '11.19', '37.75']
+2025-10-09,15:53:21, 
+my_position = 5
+num_list = [14, 12, 10, 4, 4, 2]
+suit_list = ['S', 'H', 'S', 'S', 'H', 'S']
+big_blind = 0.2
+2025-10-09,15:53:23, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {6: False, 1: False, 2: False, 3: False, 4: False, 5: False},
+stack_tracker_start_of_street looks like: {5: 39.8, 6: 27.86, 1: 23.63, 2: 20.4, 3: 11.19, 4: 37.75},
+pot_size looks like: None
+2025-10-09,15:53:24, flop1, flop2 = [[14, 'D'], [10, 'C'], [7, 'H']], [[14, 'H'], [9, 'H'], [8, 'C']]
+2025-10-09,15:53:25, flop1, flop2 = [[14, 'D'], [10, 'C'], [7, 'H']], [[14, 'H'], [9, 'H'], [8, 'C']]
+2025-10-09,15:53:49, stacks from MY TURN TO ACT looks like:
+['39.80', '27.86', '23.43', '¥10 W710)', '9.99', '36.55']
+2025-10-09,15:53:49, total_pot_size looks like 3.6
+2025-10-09,15:53:49, stack_tracker_start_of_street is: {5: 39.8, 6: 27.86, 1: 23.63, 2: 20.4, 3: 11.19, 4: 37.75}
+2025-10-09,15:53:49, stack_tracker_my_turn is: {5: 39.8, 6: 27.86, 1: 23.43, 2: 0, 3: 9.99, 4: 36.55}
+2025-10-09,15:53:49, Real bet detected on on_flop
+2025-10-09,15:53:49, # someone bet, my hand is not strong enough to continue
+2025-10-09,15:53:52, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,15:53:52, 
+pot_size = 1.2 
+total_pot_incl_bets = 3.6 
+biggest_bet = 2.4000000000000004 
+chips_detection = {5: False, 6: False, 1: False, 2: False, 3: True, 4: True} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = False 
+fold_tracker = {6: False, 1: False, 2: False, 3: False, 4: False, 5: False} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 6 
+my_SPR_before_any_betting = 33.17 
+SPR_of_table_not_including_me ={6: 23.22, 1: 19.69, 2: 17.0, 3: 9.32, 4: 31.46} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'pos_of_bettor_on_flop': 4, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 4}
+ # action_on_flop = FOLD
+2025-10-09,15:55:10, first_street_stacks looks like: ['39.65', '33.51', '21.88', '19.85', '11.60', '38.17']
+2025-10-09,15:55:11, 
+my_position = 4
+num_list = [11, 11, 10, 9, 5, 3]
+suit_list = ['S', 'D', 'D', 'H', 'C', 'S']
+big_blind = 0.2
+2025-10-09,15:55:13, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {5: False, 6: False, 1: False, 2: False, 3: False, 4: False},
+stack_tracker_start_of_street looks like: {4: 39.65, 5: 33.51, 6: 21.88, 1: 19.85, 2: 11.6, 3: 38.17},
+pot_size looks like: None
+2025-10-09,15:55:14, flop1, flop2 = [[13, 'H'], [4, 'S'], [3, 'H']], [[13, 'D'], [9, 'D'], [2, 'C']]
+2025-10-09,15:55:15, flop1, flop2 = [[13, 'H'], [4, 'S'], [3, 'H']], [[13, 'D'], [9, 'D'], [2, 'C']]
+2025-10-09,15:55:30, stacks from MY TURN TO ACT looks like:
+['39.65', '33.51', 'VARsts)', '19.85', '9.50', '38.17']
+2025-10-09,15:55:30, total_pot_size looks like 4.2
+2025-10-09,15:55:30, stack_tracker_start_of_street is: {4: 39.65, 5: 33.51, 6: 21.88, 1: 19.85, 2: 11.6, 3: 38.17}
+2025-10-09,15:55:30, stack_tracker_my_turn is: {4: 39.65, 5: 33.51, 6: 0, 1: 19.85, 2: 9.5, 3: 0}
+2025-10-09,15:55:30, Real bet detected on on_flop
+2025-10-09,15:55:30, # someone bet, my hand is not strong enough to continue
+2025-10-09,15:55:33, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,15:55:33, 
+pot_size = 2.1 
+total_pot_incl_bets = 4.2 
+biggest_bet = 2.1 
+chips_detection = {4: False, 5: False, 6: False, 1: False, 2: True, 3: False} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = False 
+fold_tracker = {5: False, 6: False, 1: False, 2: False, 3: True, 4: False} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 5 
+my_SPR_before_any_betting = 18.88 
+SPR_of_table_not_including_me ={5: 15.96, 6: 10.42, 1: 9.45, 2: 5.52, 3: 18.18} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'pos_of_bettor_on_flop': 2, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 4}
+ # action_on_flop = FOLD
+2025-10-09,15:56:19, first_street_stacks looks like: ['39.40', '32.91', '25.10', '19.25', '8.90', '37.57']
+2025-10-09,15:56:20, 
+my_position = 3
+num_list = [12, 6, 6, 5, 4, 2]
+suit_list = ['S', 'H', 'C', 'D', 'C', 'C']
+big_blind = 0.2
+2025-10-09,15:56:21, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {4: False, 5: False, 6: False, 1: False, 2: False, 3: False},
+stack_tracker_start_of_street looks like: {3: 39.4, 4: 32.91, 5: 25.1, 6: 19.25, 1: 8.9, 2: 37.57},
+pot_size looks like: None
+2025-10-09,15:56:23, flop1, flop2 = [[11, 'D'], [4, 'H'], [3, 'H']], [[14, 'D'], [12, 'D'], [10, 'H']]
+2025-10-09,15:56:24, flop1, flop2 = [[11, 'D'], [4, 'H'], [3, 'H']], [[14, 'D'], [12, 'D'], [10, 'H']]
+2025-10-09,15:56:34, stacks from MY TURN TO ACT looks like:
+['39.40', '32.91', '25.10', '19.25', '5.30', '37.57']
+2025-10-09,15:56:34, total_pot_size looks like 7.2
+2025-10-09,15:56:34, stack_tracker_start_of_street is: {3: 39.4, 4: 32.91, 5: 25.1, 6: 19.25, 1: 8.9, 2: 37.57}
+2025-10-09,15:56:34, stack_tracker_my_turn is: {3: 39.4, 4: 32.91, 5: 25.1, 6: 19.25, 1: 5.3, 2: 0}
+2025-10-09,15:56:34, Real bet detected on on_flop
+2025-10-09,15:56:37, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,15:56:37, 
+pot_size = 3.6 
+total_pot_incl_bets = 7.2 
+biggest_bet = 3.6 
+chips_detection = {3: False, 4: False, 5: False, 6: False, 1: True, 2: False} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = False 
+fold_tracker = {4: False, 5: False, 6: False, 1: False, 2: True, 3: False} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 5 
+my_SPR_before_any_betting = 10.94 
+SPR_of_table_not_including_me ={4: 9.14, 5: 6.97, 6: 5.35, 1: 2.47, 2: 10.44} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'pos_of_bettor_on_flop': 1, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 4}
+ # action_on_flop = FOLD
+2025-10-09,15:56:54, first_street_stacks looks like: ['40', '32.51', '24.70', '18.8 Bee', '11.88', '37.57']
+2025-10-09,15:56:55, 
+my_position = 2
+num_list = [10, 9, 8, 8, 5, 2]
+suit_list = ['D', 'C', 'S', 'C', 'C', 'S']
+big_blind = 0.2
+2025-10-09,15:56:57, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {3: False, 4: False, 5: False, 6: False, 1: False, 2: False},
+stack_tracker_start_of_street looks like: {2: 40.0, 3: 32.51, 4: 24.7, 5: 18.8, 6: 11.88, 1: 37.57},
+pot_size looks like: None
+2025-10-09,15:56:58, flop1, flop2 = [[11, 'C'], [9, 'D'], [4, 'C']], [[10, 'C'], [8, 'D'], [2, 'D']]
+2025-10-09,15:56:59, flop1, flop2 = [[11, 'C'], [9, 'D'], [4, 'C']], [[10, 'C'], [8, 'D'], [2, 'D']]
+2025-10-09,15:57:04, total_pot_size looks like 2.4
+2025-10-09,15:57:07, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,15:57:07, 
+pot_size = 2.4 
+total_pot_incl_bets = 2.4 
+biggest_bet = 0 
+chips_detection = {2: False, 3: False, 4: False, 5: False, 6: False, 1: False} 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {3: False, 4: False, 5: False, 6: False, 1: False, 2: False} 
+no_players_to_act_ahead_of_me = 4 
+no_players_in_pot = 6 
+my_SPR_before_any_betting = 16.67 
+SPR_of_table_not_including_me ={3: 13.55, 4: 10.29, 5: 7.83, 6: 4.95, 1: 15.65} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 4}
+ # action_on_flop = CALL
+2025-10-09,15:57:34, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2025-10-09,15:57:36, first_street_stacks looks like: ['39.60', '32.51', '24.70', '18.85', '11.88', '37.17']
+2025-10-09,15:57:38, 
+my_position = 2
+num_list = [10, 9, 8, 8, 5, 2]
+suit_list = ['D', 'C', 'S', 'C', 'C', 'S']
+big_blind = 0.2
+2025-10-09,15:57:39, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {3: False, 4: False, 5: False, 6: False, 1: False, 2: False},
+stack_tracker_start_of_street looks like: {2: 39.6, 3: 32.51, 4: 24.7, 5: 18.85, 6: 11.88, 1: 37.17},
+pot_size looks like: None
+2025-10-09,15:57:40, flop1, flop2 = [[11, 'C'], [9, 'D'], [4, 'C']], [[10, 'C'], [8, 'D'], [2, 'D']]
+2025-10-09,15:57:41, turn1, turn2 = [[11, 'C'], [9, 'D'], [9, 'S'], [4, 'C']], [[10, 'C'], [8, 'D'], [4, 'H'], [2, 'D']]
+2025-10-09,15:57:42, turn1, turn2 = [[11, 'C'], [9, 'D'], [9, 'S'], [4, 'C']], [[10, 'C'], [8, 'D'], [4, 'H'], [2, 'D']]
+2025-10-09,15:57:42, turn1, turn2 = [[11, 'C'], [9, 'D'], [9, 'S'], [4, 'C']], [[10, 'C'], [8, 'D'], [4, 'H'], [2, 'D']]
+2025-10-09,15:57:47, stacks from MY TURN TO ACT looks like:
+['39.60', '32.51', '24.70', '18.85', '11.88', '34.77']
+2025-10-09,15:57:48, total_pot_size looks like 4.8
+2025-10-09,15:57:48, stack_tracker_start_of_street is: {2: 39.6, 3: 32.51, 4: 24.7, 5: 18.85, 6: 11.88, 1: 37.17}
+2025-10-09,15:57:48, stack_tracker_my_turn is: {2: 39.6, 3: 32.51, 4: 24.7, 5: 18.85, 6: 11.88, 1: 34.77}
+2025-10-09,15:57:48, Real bet detected on on_turn
+2025-10-09,15:57:50, ##### TURN ANALYSIS RESULTS #####
+2025-10-09,15:57:50, 
+pot_size = 2.4 
+total_pot_incl_bets = 4.8 
+biggest_bet = 2.4 
+chips_detection = {2: False, 3: False, 4: False, 5: False, 6: False, 1: True} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = False 
+fold_tracker = {3: False, 4: False, 5: False, 6: False, 1: False, 2: False} 
+no_players_to_act_ahead_of_me = 4 
+no_players_in_pot = 6 
+my_SPR_before_any_betting = 16.5 
+SPR_of_table_not_including_me ={3: 13.55, 4: 10.29, 5: 7.85, 6: 4.95, 1: 15.49} 
+stack_tracker_start_of_street = {2: 39.6, 3: 32.51, 4: 24.7, 5: 18.85, 6: 11.88, 1: 37.17} 
+stack_tracker_my_turn_on_turn = {2: 39.6, 3: 32.51, 4: 24.7, 5: 18.85, 6: 11.88, 1: 34.77} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 1}
+ # action_on_turn = CALL
+2025-10-09,15:57:58, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': True, 'on_river': False, 'first_run': True}
+2025-10-09,15:58:00, first_street_stacks looks like: ['37.20', '32.51', '24.70', '18.85', '11.88', '34.77']
+2025-10-09,15:58:02, 
+my_position = 2
+num_list = [10, 9, 8, 8, 5, 2]
+suit_list = ['D', 'C', 'S', 'C', 'C', 'S']
+big_blind = 0.2
+2025-10-09,15:58:03, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {3: True, 4: True, 5: True, 6: True, 1: False, 2: False},
+stack_tracker_start_of_street looks like: {2: 37.2, 3: 0, 4: 0, 5: 0, 6: 0, 1: 34.77},
+pot_size looks like: None
+2025-10-09,15:58:04, flop1, flop2 = [[11, 'C'], [9, 'D'], [4, 'C']], [[10, 'C'], [8, 'D'], [2, 'D']]
+2025-10-09,15:58:05, turn1, turn2 = [[11, 'C'], [9, 'D'], [9, 'S'], [4, 'C']], [[10, 'C'], [8, 'D'], [4, 'H'], [2, 'D']]
+2025-10-09,15:58:06, river1, river2 = [[12, 'C'], [11, 'C'], [9, 'D'], [9, 'S'], [4, 'C']], [[10, 'C'], [8, 'D'], [7, 'S'], [4, 'H'], [2, 'D']]
+2025-10-09,15:58:06, river1, river2 = [[12, 'C'], [11, 'C'], [9, 'D'], [9, 'S'], [4, 'C']], [[10, 'C'], [8, 'D'], [7, 'S'], [4, 'H'], [2, 'D']]
+2025-10-09,15:58:11, stacks from MY TURN TO ACT looks like:
+['37.20', '32.51', '24.70', '18.85', '11.88', '27.57']
+2025-10-09,15:58:11, total_pot_size looks like 14.4
+2025-10-09,15:58:11, stack_tracker_start_of_street is: {2: 37.2, 3: 0, 4: 0, 5: 0, 6: 0, 1: 34.77}
+2025-10-09,15:58:11, stack_tracker_my_turn is: {2: 37.2, 3: 0, 4: 0, 5: 0, 6: 0, 1: 27.57}
+2025-10-09,15:58:11, Real bet detected on on_river
+2025-10-09,15:58:14, ##### RIVER ANALYSIS RESULTS #####
+2025-10-09,15:58:14, 
+pot_size = 7.2 
+total_pot_incl_bets = 14.4 
+biggest_bet = 7.2 
+chips_detection = {2: False, 3: False, 4: False, 5: False, 6: False, 1: True} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = False 
+fold_tracker = {3: True, 4: True, 5: True, 6: True, 1: False, 2: False} 
+no_players_to_act_ahead_of_me = 0 
+no_players_in_pot = 2 
+my_SPR_before_any_betting = 5.17 
+SPR_of_table_not_including_me ={3: 0.0, 4: 0.0, 5: 0.0, 6: 0.0, 1: 4.83} 
+stack_tracker_start_of_street = {2: 37.2, 3: 0, 4: 0, 5: 0, 6: 0, 1: 34.77} 
+stack_tracker_my_turn_on_river = {2: 37.2, 3: 0, 4: 0, 5: 0, 6: 0, 1: 27.57} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 1, 'my_on_river_action': 'FOLD'}
+action_on_river = FOLD
+2025-10-09,15:58:22, first_street_stacks looks like: ['39.75', '32.26', '24.45', '18.60', '11.63', '41.28']
+2025-10-09,15:58:24, 
+my_position = 1
+num_list = [14, 12, 11, 7, 3, 3]
+suit_list = ['S', 'H', 'C', 'H', 'S', 'D']
+big_blind = 0.2
+2025-10-09,15:58:25, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {2: False, 3: False, 4: False, 5: False, 6: False, 1: False},
+stack_tracker_start_of_street looks like: {1: 39.75, 2: 32.26, 3: 24.45, 4: 18.6, 5: 11.63, 6: 41.28},
+pot_size looks like: None
+2025-10-09,15:58:26, flop1, flop2 = [[13, 'H'], [9, 'H'], [6, 'S']], [[12, 'S'], [11, 'D'], [4, 'S']]
+2025-10-09,15:58:27, flop1, flop2 = [[13, 'H'], [9, 'H'], [6, 'S']], [[12, 'S'], [11, 'D'], [4, 'S']]
+2025-10-09,15:58:32, total_pot_size looks like 1.5
+2025-10-09,15:58:32, # everyone checked behind me, so I am checking
+2025-10-09,15:58:34, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,15:58:34, 
+pot_size = 1.5 
+total_pot_incl_bets = 1.5 
+biggest_bet = 0 
+chips_detection = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False} 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {2: False, 3: False, 4: False, 5: False, 6: False, 1: False} 
+no_players_to_act_ahead_of_me = 5 
+no_players_in_pot = 6 
+my_SPR_before_any_betting = 26.5 
+SPR_of_table_not_including_me ={2: 21.51, 3: 16.3, 4: 12.4, 5: 7.75, 6: 27.52} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 1, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = CALL
+2025-10-09,15:58:49, stacks from MY TURN TO ACT looks like:
+['39.75', '32.26', '24.45', '18.60', '10.13', '41.28']
+2025-10-09,15:58:49, total_pot_size looks like 3.0
+2025-10-09,15:58:49, stack_tracker_start_of_street is: {1: 39.75, 2: 32.26, 3: 24.45, 4: 18.6, 5: 11.63, 6: 41.28}
+2025-10-09,15:58:49, stack_tracker_my_turn is: {1: 39.75, 2: 32.26, 3: 24.45, 4: 18.6, 5: 10.13, 6: 0}
+2025-10-09,15:58:49, Real bet detected on on_flop
+2025-10-09,15:58:49, # someone bet, my hand is not strong enough to continue
+2025-10-09,15:58:52, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,15:58:52, 
+pot_size = 1.5 
+total_pot_incl_bets = 3.0 
+biggest_bet = 1.5 
+chips_detection = {1: False, 2: False, 3: False, 4: False, 5: True, 6: False} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = False 
+fold_tracker = {2: False, 3: False, 4: False, 5: False, 6: True, 1: False} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 5 
+my_SPR_before_any_betting = 26.5 
+SPR_of_table_not_including_me ={2: 21.51, 3: 16.3, 4: 12.4, 5: 7.75, 6: 27.52} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'pos_of_bettor_on_flop': 5, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 1, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = FOLD
+2025-10-09,15:59:58, first_street_stacks looks like: ['39.30', '30.06', '27.89', '17.90', '9.43', '40.58']
+2025-10-09,15:59:59, 
+my_position = 6
+num_list = [13, 11, 8, 6, 5, 3]
+suit_list = ['D', 'S', 'S', 'H', 'H', 'C']
+big_blind = 0.2
+2025-10-09,16:00:00, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {1: False, 2: False, 3: False, 4: False, 5: False, 6: False},
+stack_tracker_start_of_street looks like: {6: 39.3, 1: 30.06, 2: 27.89, 3: 17.9, 4: 9.43, 5: 40.58},
+pot_size looks like: None
+2025-10-09,16:00:02, flop1, flop2 = [[12, 'D'], [9, 'C'], [3, 'S']], [[14, 'H'], [10, 'C'], [6, 'S']]
+2025-10-09,16:00:03, flop1, flop2 = [[12, 'D'], [9, 'C'], [3, 'S']], [[14, 'H'], [10, 'C'], [6, 'S']]
+2025-10-09,16:00:25, total_pot_size looks like 4.2
+2025-10-09,16:00:25, # everyone checked behind me, so I am checking
+2025-10-09,16:00:27, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,16:00:27, 
+pot_size = 4.2 
+total_pot_incl_bets = 4.2 
+biggest_bet = 0 
+chips_detection = {6: False, 1: False, 2: False, 3: False, 4: False, 5: False} 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False} 
+no_players_to_act_ahead_of_me = 0 
+no_players_in_pot = 6 
+my_SPR_before_any_betting = 9.36 
+SPR_of_table_not_including_me ={1: 7.16, 2: 6.64, 3: 4.26, 4: 2.25, 5: 9.66} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 1, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = CALL
+2025-10-09,16:00:28, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2025-10-09,16:00:30, first_street_stacks looks like: ['39.30', '30.06', '27.89', '17.90', '9.43', '40.58']
+2025-10-09,16:00:31, 
+my_position = 6
+num_list = [13, 11, 8, 6, 5, 3]
+suit_list = ['D', 'S', 'S', 'H', 'H', 'C']
+big_blind = 0.2
+2025-10-09,16:00:33, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {1: False, 2: False, 3: False, 4: False, 5: False, 6: False},
+stack_tracker_start_of_street looks like: {6: 39.3, 1: 30.06, 2: 27.89, 3: 17.9, 4: 9.43, 5: 40.58},
+pot_size looks like: None
+2025-10-09,16:00:34, flop1, flop2 = [[12, 'D'], [9, 'C'], [3, 'S']], [[14, 'H'], [10, 'C'], [6, 'S']]
+2025-10-09,16:00:35, turn1, turn2 = [[12, 'D'], [9, 'C'], [7, 'H'], [3, 'S']], [[14, 'H'], [10, 'C'], [6, 'S'], [2, 'H']]
+2025-10-09,16:00:35, turn1, turn2 = [[12, 'D'], [9, 'C'], [7, 'H'], [3, 'S']], [[14, 'H'], [10, 'C'], [6, 'S'], [2, 'H']]
+2025-10-09,16:00:35, turn1, turn2 = [[12, 'D'], [9, 'C'], [7, 'H'], [3, 'S']], [[14, 'H'], [10, 'C'], [6, 'S'], [2, 'H']]
+2025-10-09,16:00:47, stacks from MY TURN TO ACT looks like:
+['39.30', '30.06', '27.89', '17.90', '5.23', '36.38']
+2025-10-09,16:00:47, total_pot_size looks like 12.6
+2025-10-09,16:00:47, stack_tracker_start_of_street is: {6: 39.3, 1: 30.06, 2: 27.89, 3: 17.9, 4: 9.43, 5: 40.58}
+2025-10-09,16:00:47, stack_tracker_my_turn is: {6: 39.3, 1: 30.06, 2: 27.89, 3: 17.9, 4: 5.23, 5: 36.38}
+2025-10-09,16:00:47, Real bet detected on on_turn
+2025-10-09,16:00:50, ##### TURN ANALYSIS RESULTS #####
+2025-10-09,16:00:50, 
+pot_size = 4.2 
+total_pot_incl_bets = 12.6 
+biggest_bet = 4.199999999999999 
+chips_detection = {6: False, 1: False, 2: False, 3: False, 4: True, 5: True} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = False 
+fold_tracker = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 6 
+my_SPR_before_any_betting = 9.36 
+SPR_of_table_not_including_me ={1: 7.16, 2: 6.64, 3: 4.26, 4: 2.25, 5: 9.66} 
+stack_tracker_start_of_street = {6: 39.3, 1: 30.06, 2: 27.89, 3: 17.9, 4: 9.43, 5: 40.58} 
+stack_tracker_my_turn_on_turn = {6: 39.3, 1: 30.06, 2: 27.89, 3: 17.9, 4: 5.23, 5: 36.38} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 5, 'my_on_river_action': 'FOLD'}
+ # action_on_turn = FOLD
+2025-10-09,16:01:38, first_street_stacks looks like: ['39.40', '29.46', '23.09', '17.30', '12.23', '43.38']
+2025-10-09,16:01:39, 
+my_position = 5
+num_list = [12, 9, 7, 4, 3, 2]
+suit_list = ['C', 'H', 'S', 'C', 'S', 'D']
+big_blind = 0.2
+2025-10-09,16:01:41, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {6: False, 1: False, 2: False, 3: False, 4: False, 5: False},
+stack_tracker_start_of_street looks like: {5: 39.4, 6: 29.46, 1: 23.09, 2: 17.3, 3: 12.23, 4: 43.38},
+pot_size looks like: None
+2025-10-09,16:01:42, flop1, flop2 = [[10, 'S'], [7, 'D'], [2, 'S']], [[14, 'C'], [12, 'S'], [8, 'C']]
+2025-10-09,16:01:43, flop1, flop2 = [[10, 'S'], [7, 'D'], [2, 'S']], [[14, 'C'], [12, 'S'], [8, 'C']]
+2025-10-09,16:02:03, stacks from MY TURN TO ACT looks like:
+['39.40', '29.46', '23.09', '17.30', '8.63', '43.38']
+2025-10-09,16:02:03, total_pot_size looks like 7.2
+2025-10-09,16:02:03, stack_tracker_start_of_street is: {5: 39.4, 6: 29.46, 1: 23.09, 2: 17.3, 3: 12.23, 4: 43.38}
+2025-10-09,16:02:03, stack_tracker_my_turn is: {5: 39.4, 6: 29.46, 1: 23.09, 2: 17.3, 3: 8.63, 4: 0}
+2025-10-09,16:02:03, Real bet detected on on_flop
+2025-10-09,16:02:03, # someone bet, my hand is not strong enough to continue
+2025-10-09,16:02:06, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,16:02:06, 
+pot_size = 3.6 
+total_pot_incl_bets = 7.2 
+biggest_bet = 3.6 
+chips_detection = {5: False, 6: False, 1: False, 2: False, 3: True, 4: False} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = False 
+fold_tracker = {6: False, 1: False, 2: False, 3: False, 4: True, 5: False} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 5 
+my_SPR_before_any_betting = 10.94 
+SPR_of_table_not_including_me ={6: 8.18, 1: 6.41, 2: 4.81, 3: 3.4, 4: 12.05} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'pos_of_bettor_on_flop': 3, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 5, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = FOLD
+2025-10-09,16:02:40, first_street_stacks looks like: ['39.20', '29.66', '22.29', '16.50', '12.43', '42.58']
+2025-10-09,16:02:41, 
+my_position = 4
+num_list = [12, 11, 6, 5, 4, 2]
+suit_list = ['C', 'D', 'C', 'S', 'S', 'S']
+big_blind = 0.2
+2025-10-09,16:02:43, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {5: False, 6: False, 1: False, 2: False, 3: False, 4: False},
+stack_tracker_start_of_street looks like: {4: 39.2, 5: 29.66, 6: 22.29, 1: 16.5, 2: 12.43, 3: 42.58},
+pot_size looks like: None
+2025-10-09,16:02:44, flop1, flop2 = [[13, 'S'], [12, 'H'], [8, 'D']], [[10, 'C'], [4, 'D'], [3, 'H']]
+2025-10-09,16:02:45, flop1, flop2 = [[13, 'S'], [12, 'H'], [8, 'D']], [[10, 'C'], [4, 'D'], [3, 'H']]
+2025-10-09,16:02:50, total_pot_size looks like 4.8
+2025-10-09,16:02:50, # everyone checked behind me, so I am checking
+2025-10-09,16:02:52, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,16:02:52, 
+pot_size = 4.8 
+total_pot_incl_bets = 4.8 
+biggest_bet = 0 
+chips_detection = {4: False, 5: False, 6: False, 1: False, 2: False, 3: False} 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {5: False, 6: False, 1: False, 2: False, 3: False, 4: False} 
+no_players_to_act_ahead_of_me = 2 
+no_players_in_pot = 6 
+my_SPR_before_any_betting = 8.17 
+SPR_of_table_not_including_me ={5: 6.18, 6: 4.64, 1: 3.44, 2: 2.59, 3: 8.87} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 5, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = CALL
+2025-10-09,16:03:00, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2025-10-09,16:03:02, first_street_stacks looks like: ['39.20', '29.66', '22.29', '16.50', '12.43', '42.58']
+2025-10-09,16:03:04, 
+my_position = 4
+num_list = [12, 11, 6, 5, 4, 2]
+suit_list = ['C', 'D', 'C', 'S', 'S', 'S']
+big_blind = 0.2
+2025-10-09,16:03:05, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {5: False, 6: False, 1: False, 2: False, 3: False, 4: False},
+stack_tracker_start_of_street looks like: {4: 39.2, 5: 29.66, 6: 22.29, 1: 16.5, 2: 12.43, 3: 42.58},
+pot_size looks like: None
+2025-10-09,16:03:06, flop1, flop2 = [[13, 'S'], [12, 'H'], [8, 'D']], [[10, 'C'], [4, 'D'], [3, 'H']]
+2025-10-09,16:03:07, turn1, turn2 = [[13, 'S'], [12, 'H'], [10, 'D'], [8, 'D']], [[10, 'C'], [8, 'C'], [4, 'D'], [3, 'H']]
+2025-10-09,16:03:08, turn1, turn2 = [[13, 'S'], [12, 'H'], [10, 'D'], [8, 'D']], [[10, 'C'], [8, 'C'], [4, 'D'], [3, 'H']]
+2025-10-09,16:03:08, turn1, turn2 = [[13, 'S'], [12, 'H'], [10, 'D'], [8, 'D']], [[10, 'C'], [8, 'C'], [4, 'D'], [3, 'H']]
+2025-10-09,16:03:16, stacks from MY TURN TO ACT looks like:
+['39.20', '29.66', '22.29', '16.50', '7.63', '37.78']
+2025-10-09,16:03:16, total_pot_size looks like 14.4
+2025-10-09,16:03:16, stack_tracker_start_of_street is: {4: 39.2, 5: 29.66, 6: 22.29, 1: 16.5, 2: 12.43, 3: 42.58}
+2025-10-09,16:03:16, stack_tracker_my_turn is: {4: 39.2, 5: 29.66, 6: 22.29, 1: 16.5, 2: 7.63, 3: 37.78}
+2025-10-09,16:03:16, Real bet detected on on_turn
+2025-10-09,16:03:19, ##### TURN ANALYSIS RESULTS #####
+2025-10-09,16:03:19, 
+pot_size = 4.8 
+total_pot_incl_bets = 14.4 
+biggest_bet = 9.600000000000001 
+chips_detection = {4: False, 5: False, 6: False, 1: False, 2: True, 3: True} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = False 
+fold_tracker = {5: False, 6: False, 1: False, 2: False, 3: False, 4: False} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 6 
+my_SPR_before_any_betting = 8.17 
+SPR_of_table_not_including_me ={5: 6.18, 6: 4.64, 1: 3.44, 2: 2.59, 3: 8.87} 
+stack_tracker_start_of_street = {4: 39.2, 5: 29.66, 6: 22.29, 1: 16.5, 2: 12.43, 3: 42.58} 
+stack_tracker_my_turn_on_turn = {4: 39.2, 5: 29.66, 6: 22.29, 1: 16.5, 2: 7.63, 3: 37.78} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 3, 'my_on_river_action': 'FOLD'}
+ # action_on_turn = FOLD
+2025-10-09,16:03:41, first_street_stacks looks like: ['39.10', '28.76', '21.39', '15.60', '21.05', '37.16']
+2025-10-09,16:03:42, 
+my_position = 3
+num_list = [14, 13, 11, 7, 3, 2]
+suit_list = ['D', 'S', 'H', 'S', 'S', 'C']
+big_blind = 0.2
+2025-10-09,16:03:44, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {4: False, 5: False, 6: False, 1: False, 2: False, 3: False},
+stack_tracker_start_of_street looks like: {3: 39.1, 4: 28.76, 5: 21.39, 6: 15.6, 1: 21.05, 2: 37.16},
+pot_size looks like: None
+2025-10-09,16:03:45, flop1, flop2 = [[10, 'D'], [9, 'H'], [5, 'D']], [[13, 'D'], [12, 'S'], [4, 'S']]
+2025-10-09,16:03:46, flop1, flop2 = [[10, 'D'], [9, 'H'], [5, 'D']], [[13, 'D'], [12, 'S'], [4, 'S']]
+2025-10-09,16:04:01, total_pot_size looks like 5.4
+2025-10-09,16:04:01, # everyone checked behind me, so I am checking
+2025-10-09,16:04:04, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,16:04:04, 
+pot_size = 5.4 
+total_pot_incl_bets = 5.4 
+biggest_bet = 0 
+chips_detection = {3: False, 4: False, 5: False, 6: False, 1: False, 2: False} 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {4: False, 5: False, 6: False, 1: False, 2: False, 3: False} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 6 
+my_SPR_before_any_betting = 7.24 
+SPR_of_table_not_including_me ={4: 5.33, 5: 3.96, 6: 2.89, 1: 3.9, 2: 6.88} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 3, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = CALL
+2025-10-09,16:04:34, stacks from MY TURN TO ACT looks like:
+['39.10', '28.76', '18.69', '12.90', '20.15', '33.56']
+2025-10-09,16:04:34, total_pot_size looks like 13.5
+2025-10-09,16:04:34, stack_tracker_start_of_street is: {3: 39.1, 4: 28.76, 5: 21.39, 6: 15.6, 1: 21.05, 2: 37.16}
+2025-10-09,16:04:34, stack_tracker_my_turn is: {3: 39.1, 4: 28.76, 5: 18.69, 6: 12.9, 1: 0, 2: 33.56}
+2025-10-09,16:04:34, Real bet detected on on_flop
+2025-10-09,16:04:34, # someone bet, my hand is not strong enough to continue
+2025-10-09,16:04:37, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,16:04:37, 
+pot_size = 5.4 
+total_pot_incl_bets = 13.5 
+biggest_bet = 2.6999999999999997 
+chips_detection = {3: False, 4: False, 5: True, 6: True, 1: False, 2: True} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = False 
+fold_tracker = {4: False, 5: False, 6: False, 1: True, 2: False, 3: False} 
+no_players_to_act_ahead_of_me = 1 
+no_players_in_pot = 5 
+my_SPR_before_any_betting = 7.24 
+SPR_of_table_not_including_me ={4: 5.33, 5: 3.96, 6: 2.89, 1: 3.9, 2: 6.88} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'pos_of_bettor_on_flop': 2, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 3, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = FOLD
+2025-10-09,16:05:18, first_street_stacks looks like: ['39', '27.76', '23.64', '11.90', '19.15', '38.51']
+2025-10-09,16:05:19, 
+my_position = 2
+num_list = [13, 6, 4, 3, 2, 2]
+suit_list = ['H', 'S', 'D', 'D', 'H', 'D']
+big_blind = 0.2
+2025-10-09,16:05:20, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {3: False, 4: False, 5: False, 6: False, 1: False, 2: False},
+stack_tracker_start_of_street looks like: {2: 39.0, 3: 27.76, 4: 23.64, 5: 11.9, 6: 19.15, 1: 38.51},
+pot_size looks like: None
+2025-10-09,16:05:21, flop1, flop2 = [[13, 'D'], [9, 'D'], [8, 'C']], [[10, 'C'], [8, 'D'], [7, 'S']]
+2025-10-09,16:05:22, flop1, flop2 = [[13, 'D'], [9, 'D'], [8, 'C']], [[10, 'C'], [8, 'D'], [7, 'S']]
+2025-10-09,16:05:31, stacks from MY TURN TO ACT looks like:
+['39', '27.76', '23.64', '11.90', '19.15', '32.51']
+2025-10-09,16:05:31, total_pot_size looks like 12.0
+2025-10-09,16:05:31, stack_tracker_start_of_street is: {2: 39.0, 3: 27.76, 4: 23.64, 5: 11.9, 6: 19.15, 1: 38.51}
+2025-10-09,16:05:31, stack_tracker_my_turn is: {2: 39.0, 3: 27.76, 4: 23.64, 5: 11.9, 6: 19.15, 1: 32.51}
+2025-10-09,16:05:31, Real bet detected on on_flop
+2025-10-09,16:05:34, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,16:05:34, 
+pot_size = 6.0 
+total_pot_incl_bets = 12.0 
+biggest_bet = 6.0 
+chips_detection = {2: False, 3: False, 4: False, 5: False, 6: False, 1: True} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = False 
+fold_tracker = {3: False, 4: False, 5: False, 6: False, 1: False, 2: False} 
+no_players_to_act_ahead_of_me = 4 
+no_players_in_pot = 6 
+my_SPR_before_any_betting = 6.5 
+SPR_of_table_not_including_me ={3: 4.63, 4: 3.94, 5: 1.98, 6: 3.19, 1: 6.42} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'pos_of_bettor_on_flop': 1, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 3, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = FOLD
+2025-10-09,16:06:22, first_street_stacks looks like: ['39.20', '26.96', '22.84', '11.10', '20.55', '39.91']
+2025-10-09,16:06:23, 
+my_position = 1
+num_list = [12, 11, 10, 5, 4, 3]
+suit_list = ['S', 'C', 'D', 'D', 'H', 'D']
+big_blind = 0.2
+2025-10-09,16:06:24, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {2: False, 3: False, 4: False, 5: False, 6: False, 1: False},
+stack_tracker_start_of_street looks like: {1: 39.2, 2: 26.96, 3: 22.84, 4: 11.1, 5: 20.55, 6: 39.91},
+pot_size looks like: None
+2025-10-09,16:06:26, flop1, flop2 = [[14, 'H'], [10, 'C'], [8, 'D']], [[11, 'D'], [10, 'H'], [5, 'S']]
+2025-10-09,16:06:27, flop1, flop2 = [[14, 'H'], [10, 'C'], [8, 'D']], [[11, 'D'], [10, 'H'], [5, 'S']]
+2025-10-09,16:06:31, total_pot_size looks like 4.8
+2025-10-09,16:06:31, # everyone checked behind me, so I am checking
+2025-10-09,16:06:34, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,16:06:34, 
+pot_size = 4.8 
+total_pot_incl_bets = 4.8 
+biggest_bet = 0 
+chips_detection = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False} 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {2: False, 3: False, 4: False, 5: False, 6: False, 1: False} 
+no_players_to_act_ahead_of_me = 5 
+no_players_in_pot = 6 
+my_SPR_before_any_betting = 8.17 
+SPR_of_table_not_including_me ={2: 5.62, 3: 4.76, 4: 2.31, 5: 4.28, 6: 8.31} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 3, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = CALL
+2025-10-09,16:06:58, stacks from MY TURN TO ACT looks like:
+['39.20', '26.96', '22.84', '11.10', '20.55', '35.11']
+2025-10-09,16:06:58, total_pot_size looks like 9.6
+2025-10-09,16:06:58, stack_tracker_start_of_street is: {1: 39.2, 2: 26.96, 3: 22.84, 4: 11.1, 5: 20.55, 6: 39.91}
+2025-10-09,16:06:58, stack_tracker_my_turn is: {1: 39.2, 2: 26.96, 3: 22.84, 4: 11.1, 5: 20.55, 6: 35.11}
+2025-10-09,16:06:58, Real bet detected on on_flop
+2025-10-09,16:06:58, # someone bet, my hand is not strong enough to continue
+2025-10-09,16:07:01, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,16:07:01, 
+pot_size = 4.8 
+total_pot_incl_bets = 9.6 
+biggest_bet = 4.8 
+chips_detection = {1: False, 2: False, 3: False, 4: False, 5: False, 6: True} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = False 
+fold_tracker = {2: False, 3: False, 4: False, 5: False, 6: False, 1: False} 
+no_players_to_act_ahead_of_me = 4 
+no_players_in_pot = 6 
+my_SPR_before_any_betting = 8.17 
+SPR_of_table_not_including_me ={2: 5.62, 3: 4.76, 4: 2.31, 5: 4.28, 6: 8.31} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'pos_of_bettor_on_flop': 6, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 3, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = FOLD
+2025-10-09,16:07:37, first_street_stacks looks like: ['39.20', '13.48', '22.04', '10.30', '19.75', '54.99']
+2025-10-09,16:07:38, 
+my_position = 6
+num_list = [10, 10, 9, 6, 3, 2]
+suit_list = ['S', 'C', 'S', 'H', 'S', 'D']
+big_blind = 0.2
+2025-10-09,16:07:40, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {1: False, 2: False, 3: False, 4: False, 5: False, 6: False},
+stack_tracker_start_of_street looks like: {6: 39.2, 1: 13.48, 2: 22.04, 3: 10.3, 4: 19.75, 5: 54.99},
+pot_size looks like: None
+2025-10-09,16:07:41, flop1, flop2 = [[14, 'C'], [8, 'D'], [4, 'S']], [[9, 'D'], [6, 'S'], [2, 'H']]
+2025-10-09,16:07:42, flop1, flop2 = [[14, 'C'], [8, 'D'], [4, 'S']], [[9, 'D'], [6, 'S'], [2, 'H']]
+2025-10-09,16:07:51, total_pot_size looks like 4.8
+2025-10-09,16:07:51, # everyone checked behind me, so I am checking
+2025-10-09,16:07:54, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,16:07:54, 
+pot_size = 4.8 
+total_pot_incl_bets = 4.8 
+biggest_bet = 0 
+chips_detection = {6: False, 1: False, 2: False, 3: False, 4: False, 5: False} 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False} 
+no_players_to_act_ahead_of_me = 0 
+no_players_in_pot = 6 
+my_SPR_before_any_betting = 8.17 
+SPR_of_table_not_including_me ={1: 2.81, 2: 4.59, 3: 2.15, 4: 4.11, 5: 11.46} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 3, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = CALL
+2025-10-09,16:07:54, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2025-10-09,16:07:56, first_street_stacks looks like: ['39.20', '13.48', '22.04', '10.30', '19.75', '54.99']
+2025-10-09,16:07:58, 
+my_position = 6
+num_list = [10, 10, 9, 6, 3, 2]
+suit_list = ['S', 'C', 'S', 'H', 'S', 'D']
+big_blind = 0.2
+2025-10-09,16:07:59, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {1: False, 2: False, 3: False, 4: False, 5: False, 6: False},
+stack_tracker_start_of_street looks like: {6: 39.2, 1: 13.48, 2: 22.04, 3: 10.3, 4: 19.75, 5: 54.99},
+pot_size looks like: None
+2025-10-09,16:08:00, flop1, flop2 = [[14, 'C'], [8, 'D'], [4, 'S']], [[9, 'D'], [6, 'S'], [2, 'H']]
+2025-10-09,16:08:01, turn1, turn2 = [[14, 'C'], [12, 'H'], [8, 'D'], [4, 'S']], [[14, 'H'], [9, 'D'], [6, 'S'], [2, 'H']]
+2025-10-09,16:08:02, turn1, turn2 = [[14, 'C'], [12, 'H'], [8, 'D'], [4, 'S']], [[14, 'H'], [9, 'D'], [6, 'S'], [2, 'H']]
+2025-10-09,16:08:02, turn1, turn2 = [[14, 'C'], [12, 'H'], [8, 'D'], [4, 'S']], [[14, 'H'], [9, 'D'], [6, 'S'], [2, 'H']]
+2025-10-09,16:08:15, stacks from MY TURN TO ACT looks like:
+['39.20', '13.48', '17.24', '10.30', '19.75', '54.99']
+2025-10-09,16:08:15, total_pot_size looks like 9.6
+2025-10-09,16:08:15, stack_tracker_start_of_street is: {6: 39.2, 1: 13.48, 2: 22.04, 3: 10.3, 4: 19.75, 5: 54.99}
+2025-10-09,16:08:15, stack_tracker_my_turn is: {6: 39.2, 1: 13.48, 2: 17.24, 3: 0, 4: 0, 5: 0}
+2025-10-09,16:08:15, Real bet detected on on_turn
+2025-10-09,16:08:18, ##### TURN ANALYSIS RESULTS #####
+2025-10-09,16:08:18, 
+pot_size = 4.8 
+total_pot_incl_bets = 9.6 
+biggest_bet = 4.8 
+chips_detection = {6: False, 1: False, 2: True, 3: False, 4: False, 5: False} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = False 
+fold_tracker = {1: False, 2: False, 3: True, 4: True, 5: True, 6: False} 
+no_players_to_act_ahead_of_me = 1 
+no_players_in_pot = 3 
+my_SPR_before_any_betting = 8.17 
+SPR_of_table_not_including_me ={1: 2.81, 2: 4.59, 3: 2.15, 4: 4.11, 5: 11.46} 
+stack_tracker_start_of_street = {6: 39.2, 1: 13.48, 2: 22.04, 3: 10.3, 4: 19.75, 5: 54.99} 
+stack_tracker_my_turn_on_turn = {6: 39.2, 1: 13.48, 2: 17.24, 3: 0, 4: 0, 5: 0} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 2, 'my_on_river_action': 'FOLD'}
+ # action_on_turn = FOLD
+2025-10-09,16:08:35, first_street_stacks looks like: ['39.80', '39', '26.35', '10.10', '19.55', '5479']
+2025-10-09,16:08:36, 
+my_position = 5
+num_list = [13, 11, 9, 7, 7, 6]
+suit_list = ['D', 'H', 'S', 'H', 'D', 'D']
+big_blind = 0.2
+2025-10-09,16:08:37, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {6: False, 1: False, 2: False, 3: False, 4: False, 5: False},
+stack_tracker_start_of_street looks like: {5: 39.8, 6: 39.0, 1: 26.35, 2: 10.1, 3: 19.55, 4: 54.79},
+pot_size looks like: None
+2025-10-09,16:08:38, flop1, flop2 = [[13, 'C'], [10, 'D'], [4, 'C']], [[8, 'D'], [7, 'S'], [2, 'D']]
+2025-10-09,16:08:39, flop1, flop2 = [[13, 'C'], [10, 'D'], [4, 'C']], [[8, 'D'], [7, 'S'], [2, 'D']]
+2025-10-09,16:08:51, stacks from MY TURN TO ACT looks like:
+['39.80', '39', '26.35', '10.10', '18.35', '5479']
+2025-10-09,16:08:51, total_pot_size looks like 2.4
+2025-10-09,16:08:51, stack_tracker_start_of_street is: {5: 39.8, 6: 39.0, 1: 26.35, 2: 10.1, 3: 19.55, 4: 54.79}
+2025-10-09,16:08:51, stack_tracker_my_turn is: {5: 39.8, 6: 39.0, 1: 26.35, 2: 10.1, 3: 18.35, 4: 0}
+2025-10-09,16:08:51, Real bet detected on on_flop
+2025-10-09,16:08:51, # someone bet, my hand is not strong enough to continue
+2025-10-09,16:08:55, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,16:08:55, 
+pot_size = 1.2 
+total_pot_incl_bets = 2.4 
+biggest_bet = 1.2 
+chips_detection = {5: False, 6: False, 1: False, 2: False, 3: True, 4: False} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = False 
+fold_tracker = {6: False, 1: False, 2: False, 3: False, 4: True, 5: False} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 5 
+my_SPR_before_any_betting = 33.17 
+SPR_of_table_not_including_me ={6: 32.5, 1: 21.96, 2: 8.42, 3: 16.29, 4: 45.66} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'pos_of_bettor_on_flop': 3, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 2, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = FOLD
+2025-10-09,16:09:26, first_street_stacks looks like: ['39.80', '37.60', '26.15', '8.70', '22.66', '54.59']
+2025-10-09,16:09:27, 
+my_position = 4
+num_list = [12, 11, 10, 6, 3, 2]
+suit_list = ['H', 'S', 'C', 'D', 'H', 'S']
+big_blind = 0.2
+2025-10-09,16:09:29, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {5: False, 6: False, 1: False, 2: False, 3: False, 4: False},
+stack_tracker_start_of_street looks like: {4: 39.8, 5: 37.6, 6: 26.15, 1: 8.7, 2: 22.66, 3: 54.59},
+pot_size looks like: None
+2025-10-09,16:09:30, flop1, flop2 = [[13, 'S'], [9, 'C'], [8, 'C']], [[14, 'D'], [9, 'H'], [3, 'C']]
+2025-10-09,16:09:31, flop1, flop2 = [[13, 'S'], [9, 'C'], [8, 'C']], [[14, 'D'], [9, 'H'], [3, 'C']]
+2025-10-09,16:09:58, stacks from MY TURN TO ACT looks like:
+['39.80', '37.60', '26.15', '7.50', '22.66', '54.59']
+2025-10-09,16:09:58, total_pot_size looks like 2.4
+2025-10-09,16:09:58, stack_tracker_start_of_street is: {4: 39.8, 5: 37.6, 6: 26.15, 1: 8.7, 2: 22.66, 3: 54.59}
+2025-10-09,16:09:58, stack_tracker_my_turn is: {4: 39.8, 5: 37.6, 6: 26.15, 1: 7.5, 2: 0, 3: 0}
+2025-10-09,16:09:58, Real bet detected on on_flop
+2025-10-09,16:09:58, # someone bet, my hand is not strong enough to continue
+2025-10-09,16:10:01, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,16:10:01, 
+pot_size = 1.2 
+total_pot_incl_bets = 2.4 
+biggest_bet = 1.2 
+chips_detection = {4: False, 5: False, 6: False, 1: True, 2: False, 3: False} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = False 
+fold_tracker = {5: False, 6: False, 1: False, 2: True, 3: True, 4: False} 
+no_players_to_act_ahead_of_me = 2 
+no_players_in_pot = 4 
+my_SPR_before_any_betting = 33.17 
+SPR_of_table_not_including_me ={5: 31.33, 6: 21.79, 1: 7.25, 2: 18.88, 3: 45.49} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'pos_of_bettor_on_flop': 1, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 2, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = FOLD
+2025-10-09,16:10:16, first_street_stacks looks like: ['39.65', '37.25', '25.80', '9.47', '22.31', '54.24']
+2025-10-09,16:10:17, 
+my_position = 3
+num_list = [14, 13, 7, 6, 4, 3]
+suit_list = ['C', 'H', 'C', 'C', 'D', 'S']
+big_blind = 0.2
+2025-10-09,16:10:18, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {4: False, 5: False, 6: False, 1: False, 2: False, 3: False},
+stack_tracker_start_of_street looks like: {3: 39.65, 4: 37.25, 5: 25.8, 6: 9.47, 1: 22.31, 2: 54.24},
+pot_size looks like: None
+2025-10-09,16:10:20, flop1, flop2 = [[14, 'H'], [11, 'S'], [5, 'S']], [[10, 'D'], [9, 'C'], [2, 'S']]
+2025-10-09,16:10:21, flop1, flop2 = [[14, 'H'], [11, 'S'], [5, 'S']], [[10, 'D'], [9, 'C'], [2, 'S']]
+2025-10-09,16:10:30, total_pot_size looks like 2.1
+2025-10-09,16:10:30, # everyone checked behind me, so I am checking
+2025-10-09,16:10:32, ##### FLOP ANALYSIS RESULTS #####
+2025-10-09,16:10:32, 
+pot_size = 2.1 
+total_pot_incl_bets = 2.1 
+biggest_bet = 0 
+chips_detection = {3: False, 4: False, 5: False, 6: False, 1: False, 2: False} 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {4: False, 5: False, 6: False, 1: False, 2: False, 3: False} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 6 
+my_SPR_before_any_betting = 18.88 
+SPR_of_table_not_including_me ={4: 17.74, 5: 12.29, 6: 4.51, 1: 10.62, 2: 25.83} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False, 'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 2, 'my_on_river_action': 'FOLD'}
+ # action_on_flop = CALL
+2025-10-09,16:10:50, first_street_stacks looks like: ['39.65', '37.25', '25.80', '9.47', '22.31', '54.24']
+2025-10-09,16:10:51, 
+my_position = 3
+num_list = [14, 13, 7, 6, 4, 3]
+suit_list = ['C', 'H', 'C', 'C', 'D', 'S']
+big_blind = 0.2
+2025-10-09,16:10:52, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {4: False, 5: False, 6: False, 1: False, 2: False, 3: False},
+stack_tracker_start_of_street looks like: {3: 39.65, 4: 37.25, 5: 25.8, 6: 9.47, 1: 22.31, 2: 54.24},
+pot_size looks like: None
+2025-10-09,16:10:53, flop1, flop2 = [[14, 'H'], [11, 'S'], [5, 'S']], [[10, 'D'], [9, 'C'], [2, 'S']]
+2025-10-09,16:10:54, turn1, turn2 = [[14, 'H'], [14, 'S'], [11, 'S'], [5, 'S']], [[10, 'D'], [9, 'C'], [6, 'H'], [2, 'S']]
+2025-10-09,16:10:55, turn1, turn2 = [[14, 'H'], [14, 'S'], [11, 'S'], [5, 'S']], [[10, 'D'], [9, 'C'], [6, 'H'], [2, 'S']]
+2025-10-09,16:10:55, turn1, turn2 = [[14, 'H'], [14, 'S'], [11, 'S'], [5, 'S']], [[10, 'D'], [9, 'C'], [6, 'H'], [2, 'S']]
+2025-10-09,16:11:00, total_pot_size looks like 2.1
+2025-10-09,16:11:02, ##### TURN ANALYSIS RESULTS #####
+2025-10-09,16:11:02, 
+pot_size = 2.1 
+total_pot_incl_bets = 2.1 
+biggest_bet = 0 
+chips_detection = {3: False, 4: False, 5: False, 6: False, 1: False, 2: False} 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {4: False, 5: False, 6: False, 1: False, 2: False, 3: False} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 6 
+my_SPR_before_any_betting = 18.88 
+SPR_of_table_not_including_me ={4: 17.74, 5: 12.29, 6: 4.51, 1: 10.62, 2: 25.83} 
+stack_tracker_start_of_street = {3: 39.65, 4: 37.25, 5: 25.8, 6: 9.47, 1: 22.31, 2: 54.24} 
+stack_tracker_my_turn_on_turn = {} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'pos_of_bettor_on_turn': None, 'my_on_river_action': 'FOLD'}
+ # action_on_turn = CALL
+2025-10-09,16:11:14, first_street_stacks looks like: ['39.65', '37.25', '25.80', '9.47', '22.31', '54.24']
+2025-10-09,16:11:15, 
+my_position = 3
+num_list = [14, 13, 7, 6, 4, 3]
+suit_list = ['C', 'H', 'C', 'C', 'D', 'S']
+big_blind = 0.2
+2025-10-09,16:11:16, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {4: False, 5: False, 6: False, 1: False, 2: False, 3: False},
+stack_tracker_start_of_street looks like: {3: 39.65, 4: 37.25, 5: 25.8, 6: 9.47, 1: 22.31, 2: 54.24},
+pot_size looks like: None
+2025-10-09,16:11:17, flop1, flop2 = [[14, 'H'], [11, 'S'], [5, 'S']], [[10, 'D'], [9, 'C'], [2, 'S']]
+2025-10-09,16:11:18, turn1, turn2 = [[14, 'H'], [14, 'S'], [11, 'S'], [5, 'S']], [[10, 'D'], [9, 'C'], [6, 'H'], [2, 'S']]
+2025-10-09,16:11:19, river1, river2 = [[14, 'H'], [14, 'S'], [11, 'S'], [7, 'S'], [5, 'S']], [[10, 'D'], [10, 'H'], [9, 'C'], [6, 'H'], [2, 'S']]
+2025-10-09,16:11:20, river1, river2 = [[14, 'H'], [14, 'S'], [11, 'S'], [7, 'S'], [5, 'S']], [[10, 'D'], [10, 'H'], [9, 'C'], [6, 'H'], [2, 'S']]
+2025-10-09,16:11:24, total_pot_size looks like 2.1
+2025-10-09,16:11:30, ##### RIVER ANALYSIS RESULTS #####
+2025-10-09,16:11:30, 
+pot_size = 2.1 
+total_pot_incl_bets = 2.1 
+biggest_bet = 0 
+chips_detection = {3: False, 4: False, 5: False, 6: False, 1: False, 2: False} 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {4: False, 5: False, 6: False, 1: False, 2: False, 3: False} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 6 
+my_SPR_before_any_betting = 18.88 
+SPR_of_table_not_including_me ={4: 17.74, 5: 12.29, 6: 4.51, 1: 10.62, 2: 25.83} 
+stack_tracker_start_of_street = {3: 39.65, 4: 37.25, 5: 25.8, 6: 9.47, 1: 22.31, 2: 54.24} 
+stack_tracker_my_turn_on_river = {} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False, 'opp_bet_on_turn': False, 'checked_on_turn': True, 'pos_of_bettor_on_turn': None, 'my_on_river_action': 'BET'}
+action_on_river = BET

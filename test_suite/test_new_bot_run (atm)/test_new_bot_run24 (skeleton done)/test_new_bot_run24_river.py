@@ -6,8 +6,8 @@ from analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_river import AnalyseR
 
 class TestFlopScenarios:
 
-    def set_up_fill_river_ratings(self, num_list, suit_list, river1, river2, my_position, extra_information):
-        AMHOR = FillMyHandOnRiver(num_list, suit_list, river1, river2)
+    def set_up_fill_river_ratings(self, num_list, suit_list, river1, river2, my_position, extra_information, AMHOT, AMHOF):
+        AMHOR = FillMyHandOnRiver(num_list, suit_list, river1, river2, AMHOT, AMHOF)
         (hand_ratings_river1, hand_ratings_river2, hand_ratings_river1_summary,
          hand_ratings_river2_summary) = AMHOR.my_hand_ratings_on_both_rivers()
         return hand_ratings_river1, hand_ratings_river2, hand_ratings_river1_summary, hand_ratings_river2_summary
@@ -22,7 +22,7 @@ class TestFlopScenarios:
         # below are not relevant to what I am testing, so 'mock' them out
         AMHOF = FillHandOnFlop(num_list, suit_list, flop1, flop2, my_position, extra_information)
         AMHOT = FillMyHandOnTurn(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
-        AMHOR = FillMyHandOnRiver(num_list, suit_list, river1, river2)
+        AMHOR = FillMyHandOnRiver(num_list, suit_list, river1, river2, AMHOT, AMHOF)
         AFD = AnalyseRiverDecision(guy_to_right_bet_size, pot_size, num_list, suit_list, river1, river2, AMHOF, AMHOT, AMHOR)
         action_on_flop, check_raise_hand_condition = AFD.analyse_my_hand_against_river(my_position, guy_to_right_bet_size, extra_information,
                                                                                       AMHOF, AMHOT, AMHOR, no_players_to_act_ahead_of_me,
@@ -37,12 +37,13 @@ class TestFlopScenarios:
 
 class TestScenarios(TestFlopScenarios):
 
-    # scenario1 36:50
+    # scenario1 1:21:53
     def test_bot_run_scenario1(self):
         """
-        TODO: not added yet below is from annother bot run.
+        TODO:
+        change below it has not been updated.
 
-        WHy am I calling?
+        Check out why the error came up, I have quads by the river and facing a bet from someone.
         """
         my_position = 1
         num_list = [13, 12, 9, 8, 5, 4]
@@ -68,8 +69,10 @@ class TestScenarios(TestFlopScenarios):
         river1, river2 = [[14, 'S'], [13, 'C'], [11, 'D'], [4, 'H'], [3, 'S']], [[12, 'C'], [8, 'H'], [8, 'C'], [7, 'D'], [5, 'H']]
 
         pos_of_bettor_on_turn = None
+        AMHOF = FillHandOnFlop(num_list, suit_list, flop1, flop2, my_position, extra_information)
+        AMHOT = FillMyHandOnTurn(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
         hand_ratings_river1, hand_ratings_river2, hand_ratings_river1_summary, hand_ratings_river2_summary = self.set_up_fill_river_ratings(
-            num_list, suit_list, river1, river2, my_position, extra_information)
+            num_list, suit_list, river1, river2, my_position, extra_information, AMHOT, AMHOF)
 
         action_on_river, check_raise_hand_condition = self.analyse_river(guy_to_right_bet_size, pot_size,
                                                                          my_position, num_list, suit_list,
@@ -89,3 +92,4 @@ class TestScenarios(TestFlopScenarios):
         breakpoint()
         assert action_on_river == 'BET'
         assert not check_raise_hand_condition
+

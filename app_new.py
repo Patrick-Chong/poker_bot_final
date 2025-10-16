@@ -30,7 +30,7 @@ logging.basicConfig(filename='test2.txt',
 logger = logging.getLogger('amhof')
 
 
-def calculate_no_players_to_act(fold_tracker, my_position, chips_detection):
+def calculate_no_players_to_act(fold_tracker, my_position, chips_detection, guy_to_right_bet_size):
     """Calculates how many players to act ahead of my before action is closed.
     N.B. it is different if someone BETs vs. no one BETs.
 
@@ -47,7 +47,15 @@ def calculate_no_players_to_act(fold_tracker, my_position, chips_detection):
     - If someone 3-bet, then this needs further calculation.
 
     FOR GOOD VISUALISATION, SEE BOT_RUN22_1 RECENT 15:31; THIS IS FOR JUST A BET, BUT YOU CAN IMAGINE 3-BET.
+
+    N.B. ADDED LATER:
+    - If someone min_bets or bets less than 30% pot, set their chips_detection here to 0, so no_players_to_act_ahead_of_me
+    is calculated correctly.
     """
+    # if someone min_bets or bets less than 30% pot, set chips_detection to 0
+    if not guy_to_right_bet_size:
+        chips_detection = {pos: False for pos in chips_detection}
+
     no_of_players_to_act_ahead_of_me = 0
     # If no one BET
     if not any(chips_detection[opp] for opp in chips_detection):
@@ -616,7 +624,7 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
     my_SPR_before_any_betting, SPR_of_table_not_including_me = my_SPR_calculator(stack_tracker_start_of_street, pot_size, biggest_bet,
                                                                                  my_position=my_position)
 
-    no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position, chips_detection)
+    no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position, chips_detection, guy_to_right_bet_size)
 
     AFD = AnalyseFlopDecision(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind)
     action_on_flop, check_raise_hand_condition = AFD.analyse_action_on_flop(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
@@ -717,7 +725,7 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
                                                                                          pot_size, biggest_bet,
                                                                                          my_position=my_position)
 
-    no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position, chips_detection)
+    no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position, chips_detection, guy_to_right_bet_size)
 
     ATD = AnalyseTurnDecision(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind)
     action_on_turn, check_raise_hand_condition = ATD.analyse_action_on_turn(hand_ratings_turn1_summary, hand_ratings_turn2_summary,
@@ -846,7 +854,7 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
                                                                                          pot_size, biggest_bet,
                                                                                          my_position=my_position)
 
-    no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position, chips_detection)
+    no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position, chips_detection, guy_to_right_bet_size)
     ARD = AnalyseRiverDecision(guy_to_right_bet_size, pot_size, num_list, suit_list, river1, river2,
                                AMHOF, AMHOT, AMHOR)
 

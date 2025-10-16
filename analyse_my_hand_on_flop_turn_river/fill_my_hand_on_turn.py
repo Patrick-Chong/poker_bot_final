@@ -100,6 +100,8 @@ class FillMyHandOnTurn:
         self.turned_non_nut_straight_draw_on_straight_completed_turn1 = self.turned_non_nut_straight_draw_on_straight_completed_turn_gen[0]
         self.turned_non_nut_straight_draw_on_straight_completed_turn2 = self.turned_non_nut_straight_draw_on_straight_completed_turn_gen[1]
 
+        # Nut straight on turns completely different nums
+        self.nut_straight_nums_made_up_of_all_different_nums_gen = self.nut_straight_nums_made_up_of_all_different_nums()
 
         """ ##################    HELPER FUNCTIONS ONLY     ##############"""
         # SET helper function
@@ -240,6 +242,12 @@ class FillMyHandOnTurn:
         self.turned_two_straight_blockers_in_my_hand_turn2 = self.turned_two_straight_blockers_in_my_hand_gen[1]
         self.straight_blocker_num_in_my_hand_turn1 = self.turned_two_straight_blockers_in_my_hand_gen[2]
         self.straight_blocker_num_in_my_hand_turn2 = self.turned_two_straight_blockers_in_my_hand_gen[3]
+
+        # two NUT straight num blockers accounts for
+        # e.g. Q 10 9 6, and either K K or J J accounted for by being in my hand / on other turn
+        self.two_nut_straight_blockers_accounted_for_gen = self.two_nut_straight_blockers_accounted_for()
+        self.two_nut_straight_blockers_accounted_for_turn1 = self.two_nut_straight_blockers_accounted_for_gen[0]
+        self.two_nut_straight_blockers_accounted_for_turn2 = self.two_nut_straight_blockers_accounted_for_gen[1]
 
         # three straight blockers accounted for e.g. K 10 9, and I have Q Q in my hand and Q on the other turn
         self.three_straight_blockers_accounted_for_turn1 = True if self.straight_blocker_num_in_my_hand_turn1 in self.turn2_nums else False
@@ -880,6 +888,13 @@ class FillMyHandOnTurn:
         turned_non_nut_straight_draw_on_straight_completed_turn2 = False if self.did_board_pair_on_turn2 or self.did_flush_completed_on_turn2 else turned_non_nut_straight_draw_on_straight_completed_turn2
         return turned_non_nut_straight_draw_on_straight_completed_turn1, turned_non_nut_straight_draw_on_straight_completed_turn2
 
+    def nut_straight_nums_made_up_of_all_different_nums(self):
+        if self.did_straight_complete_on_turn1 and self.did_straight_complete_on_turn2:
+            for num in self.two_card_combi_completing_straight_board_paired_turn1[0]:
+                if num in self.two_card_combi_completing_straight_board_paired_turn2[0]:
+                    return False
+        return True
+
     def turned_straight_draw_turn(self):
         turned_nut_straight_draw_turn1 = False
         turned_nut_straight_draw_turn2 = False
@@ -987,14 +1002,16 @@ class FillMyHandOnTurn:
 
         new_bot_run5 scenario6
         Also can be no gappers like 11 10 9, and two of the cards K K in my hand.
+
+        TODO: replace the below by simply checking two_straight_completing_combis?
         """
         two_straight_blockers_turn1 = False
         two_straight_blockers_turn2 = False
         straight_blocker_card_in_my_hand_turn1 = None
         straight_blocker_card_in_my_hand_turn2 = None
 
+        # 10 8 7 on flop, and I have two 9's in my hand
         if self.turn1_nums[0] - self.turn1_nums[1] == 3 and self.turn1_nums[1] - self.turn1_nums[2] == 1:
-            # 10 8 7 on flop, and I have two 9's in my hand
             if self.num_list.count(self.turn1_nums[0] - 1) >= 2:
                 two_straight_blockers_turn1 = True
                 straight_blocker_card_in_my_hand_turn1 = self.turn1_nums[0] - 1
@@ -1009,8 +1026,8 @@ class FillMyHandOnTurn:
                 two_straight_blockers_turn2 = True
                 straight_blocker_card_in_my_hand_turn2 = self.turn1_nums[0] - 2
 
+        # 11 10 9
         if self.turn1_nums[0] - self.turn1_nums[1] == 1 and self.turn1_nums[1] - self.turn1_nums[2] == 1:
-            # 11 10 9
             if self.num_list.count(self.turn1_nums[0] + 1) >= 2:
                 two_straight_blockers_turn1 = True
                 straight_blocker_card_in_my_hand_turn1 = self.turn1_nums[0] + 1
@@ -1024,7 +1041,43 @@ class FillMyHandOnTurn:
                 two_straight_blockers_turn2 = True
                 straight_blocker_card_in_my_hand_turn2 = self.turn2_nums[0] + 2
 
+        # 10 7 6
+        if self.turn1_nums[0] - self.turn1_nums[1] == 3 and self.turn1_nums[1] - self.turn1_nums[2] == 1:
+            if self.num_list.count(self.turn1_nums[0] - 1) >= 2:
+                two_straight_blockers_turn1 = True
+                straight_blocker_card_in_my_hand_turn1 = self.turn1_nums[0] - 1
+            elif self.num_list.count(self.turn1_nums[0] - 2) >= 2:
+                two_straight_blockers_turn1 = True
+                straight_blocker_card_in_my_hand_turn1 = self.turn1_nums[0] - 2
+        if self.turn2_nums[0] - self.turn2_nums[1] == 3 and self.turn2_nums[1] - self.turn2_nums[2] == 1:
+            if self.num_list.count(self.turn2_nums[0] - 1) >= 2:
+                two_straight_blockers_turn2 = True
+                straight_blocker_card_in_my_hand_turn2 = self.turn2_nums[0] - 1
+            elif self.num_list.count(self.turn2_nums[0] - 2) >= 2:
+                two_straight_blockers_turn2 = True
+                straight_blocker_card_in_my_hand_turn2 = self.turn2_nums[0] - 2
+
         return two_straight_blockers_turn1, two_straight_blockers_turn2, straight_blocker_card_in_my_hand_turn1, straight_blocker_card_in_my_hand_turn2
+
+    def two_nut_straight_blockers_accounted_for(self):
+        two_nut_straight_blockers_accounted_for_turn1 = False
+        two_nut_straight_blockers_accounted_for_turn2 = False
+        if self.two_card_combi_completing_straight_on_turn1:
+            two_nut_straight_blockers_accounted_for_turn1 = True if \
+            (self.num_list.count(self.two_card_combi_completing_straight_on_turn1[0][0]) +
+             self.turn2_nums.count(self.two_card_combi_completing_straight_on_turn1[0][0]) >= 2) or \
+            (self.num_list.count(self.two_card_combi_completing_straight_on_turn1[0][1]) +
+             self.turn2_nums.count(self.two_card_combi_completing_straight_on_turn1[0][1]) >= 2) else False
+
+        if self.two_card_combi_completing_straight_on_turn2:
+            two_nut_straight_blockers_accounted_for_turn2 = True if \
+            (self.num_list.count(self.two_card_combi_completing_straight_on_turn2[0][0]) +
+             self.turn1_nums.count(self.two_card_combi_completing_straight_on_turn2[0][0]) >= 2) or \
+            (self.num_list.count(self.two_card_combi_completing_straight_on_turn2[0][1]) +
+             self.turn1_nums.count(self.two_card_combi_completing_straight_on_turn2[0][1]) >= 2) else False
+
+        return two_nut_straight_blockers_accounted_for_turn1, two_nut_straight_blockers_accounted_for_turn2
+
 
     def flush_completed_on_turn(self):
         """
@@ -1343,7 +1396,6 @@ class FillMyHandOnTurn:
         """
         open_or_closed_straight_turn1 = None
         open_or_closed_straight_turn2 = None
-
         # first three cards turn1
         if self.turn1_nums[0] - self.turn1_nums[1] == 1 and self.turn1_nums[1] - self.turn1_nums[2] == 1:
             open_or_closed_straight_turn1 = 'C'
@@ -1367,6 +1419,20 @@ class FillMyHandOnTurn:
                 open_or_closed_straight_turn1 = 'C'
             if self.turn1_nums[1] - self.turn1_nums[2] == 1 and self.turn1_nums[2] - self.turn1_nums[3] == 3:  # 10 9 6
                 open_or_closed_straight_turn1 = 'O'
+        # second three cards if first one is far away, e.g. 12 6 3 2 or 11 5 4 2
+        # let's say 4 spaces away, so for 11 5 4 2, then 9 in this case, because 8 completes 6 7
+        if self.turn1_nums[0] - self.turn1_nums[1] >= 4:
+            if self.turn1_nums[1] - self.turn1_nums[2] == 1 and self.turn1_nums[2] - self.turn1_nums[3] == 1:
+                open_or_closed_straight_turn1 = 'C'
+            if self.turn1_nums[1] - self.turn1_nums[2] == 3 and self.turn1_nums[2] - self.turn1_nums[3] == 1:
+                open_or_closed_straight_turn1 = 'C'
+            if self.turn1_nums[1] - self.turn1_nums[2] == 2 and self.turn1_nums[2] - self.turn1_nums[3] == 2:
+                open_or_closed_straight_turn1 = 'C'
+            if self.turn1_nums[1] - self.turn1_nums[2] == 2 and self.turn1_nums[2] - self.turn1_nums[3] == 1:
+                open_or_closed_straight_turn1 = 'C'
+            if self.turn1_nums[1] - self.turn1_nums[2] == 1 and self.turn1_nums[2] - self.turn1_nums[3] == 3:
+                open_or_closed_straight_turn1 = 'O'
+
         if not open_or_closed_straight_turn1:
             # special case for A 2 3 4 5 straight!
             # Adding A 2 4 (with 4th card at least 4 gaps away from the 4)
@@ -1395,6 +1461,17 @@ class FillMyHandOnTurn:
             if self.turn2_nums[1] - self.turn2_nums[2] == 2 and self.turn2_nums[2] - self.turn2_nums[3] == 1:
                 open_or_closed_straight_turn2 = 'C'
             if self.turn2_nums[1] - self.turn2_nums[2] == 1 and self.turn2_nums[2] - self.turn2_nums[3] == 3:  # 10 9 6
+                open_or_closed_straight_turn2 = 'O'
+        if self.turn2_nums[0] - self.turn2_nums[1] >= 4:
+            if self.turn2_nums[1] - self.turn2_nums[2] == 1 and self.turn2_nums[2] - self.turn2_nums[3] == 1:
+                open_or_closed_straight_turn1 = 'C'
+            if self.turn2_nums[1] - self.turn2_nums[2] == 3 and self.turn2_nums[2] - self.turn2_nums[3] == 1:
+                open_or_closed_straight_turn1 = 'C'
+            if self.turn2_nums[1] - self.turn2_nums[2] == 2 and self.turn2_nums[2] - self.turn2_nums[3] == 2:
+                open_or_closed_straight_turn1 = 'C'
+            if self.turn2_nums[1] - self.turn2_nums[2] == 2 and self.turn2_nums[2] - self.turn2_nums[3] == 1:
+                open_or_closed_straight_turn1 = 'C'
+            if self.turn2_nums[1] - self.turn2_nums[2] == 1 and self.turn2_nums[2] - self.turn2_nums[3] == 3:
                 open_or_closed_straight_turn2 = 'O'
         if not open_or_closed_straight_turn2:
             # special case for A 2 3 4 5 straight!
@@ -2400,65 +2477,72 @@ class FillMyHandOnTurn:
         turn1_inside_straight_draw = False
         turn2_inside_straight_draw = False
 
-        turn1_nums_combi = [self.turn1_nums[:3], self.turn1_nums[1:4]]
-        turn2_nums_combi = [self.turn2_nums[:3], self.turn2_nums[1:4]]
-        # See comment above, if third and second card are at least 4 spaces away from each other then consider last three cards of turn
-        if self.turn1_nums[0] - self.turn1_nums[1] < 4:
-            del turn1_nums_combi[1]
-        if self.turn2_nums[0] - self.turn2_nums[1] < 4:
-            del turn2_nums_combi[1]
+        # turn1_nums_combi = [self.turn1_nums[:3], self.turn1_nums[1:4]]
+        # turn2_nums_combi = [self.turn2_nums[:3], self.turn2_nums[1:4]]
+        # # See comment above, if third and second card are at least 4 spaces away from each other, then consider last three cards of turn
+        # if self.turn1_nums[0] - self.turn1_nums[1] < 4:
+        #     del turn1_nums_combi[1]
+        # if self.turn2_nums[0] - self.turn2_nums[1] < 4:
+        #     del turn2_nums_combi[1]
 
-        turns_combi = [turn1_nums_combi, turn2_nums_combi]
-        for pos,turn_combi in enumerate(turns_combi):
-            for turn_nums in turn_combi:
-                if turn_nums[0] - turn_nums[1] == 1:  # 10 9
-                    if turn_nums[0] + 3 in self.num_list and turn_nums[0] + 2 in self.num_list:  # 13 12
-                        turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
-                        turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
-                    if turn_nums[0] + 3 in self.num_list and turn_nums[0] + 1 in self.num_list:  # 13 11
-                        turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
-                        turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
-                    if turn_nums[0] + 1 in self.num_list and turn_nums[1] - 2 in self.num_list:  # 11 7
-                        turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
-                        turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
-                if turn_nums[1] - turn_nums[2] == 1 and turn_nums[0] - turn_nums[1] >= 4:
-                    if turn_nums[1] + 3 in self.num_list and turn_nums[1] + 2 in self.num_list:
-                        turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
-                        turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
-                    if turn_nums[1] + 3 in self.num_list and turn_nums[1] + 1 in self.num_list:
-                        turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
-                        turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
-                    if turn_nums[1] - 1 in self.num_list and turn_nums[2] - 2 in self.num_list:  # 8 7 and, 6 would make inside straight
-                        turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
-                        turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
-                if turn_nums[0] - turn_nums[1] == 2:  # 10 8 ; I have 12 9 or 9 6
-                    if turn_nums[0] + 2 in self.num_list and turn_nums[1] + 1 in self.num_list:
-                        turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
-                        turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
-                    if turn_nums[0] - 1 in self.num_list and turn_nums[1] - 2 in self.num_list:
-                        turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
-                        turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
-                if turn_nums[1] - turn_nums[2] == 2 and turn_nums[0] - turn_nums[1] >= 4:
-                    if turn_nums[1] + 2 in self.num_list and turn_nums[2] + 1 in self.num_list:
-                        turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
-                        turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
-                    if turn_nums[1] - 1 in self.num_list and turn_nums[2] - 2 in self.num_list:
-                        turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
-                        turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
-                if turn_nums[0] - turn_nums[1] == 3:  # 10 7 ; I have 11 9, 11 8 (could add 9 6, but don't want to be dominated)
-                    if turn_nums[0] + 1 in self.num_list and turn_nums[0]-1 in self.num_list:
-                        turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
-                        turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
-                    if turn_nums[0] + 1 in self.num_list and turn_nums[0]-2 in self.num_list:
-                        turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
-                        turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
-                if turn_nums[1] - turn_nums[2] == 3 and turn_nums[0] - turn_nums[1] >= 4:
-                    if turn_nums[1] + 2 in self.num_list and turn_nums[1]-1 in self.num_list:
-                        turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
-                        turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
-                    if turn_nums[1] + 1 in self.num_list and turn_nums[2] + 1 in self.num_list:
-                        turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
-                        turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
+        turns_combi = [self.turn1_nums, self.turn2_nums]
+        # for pos,turn_combi in enumerate(turns_combi):
+        for pos,turn_nums in enumerate(turns_combi):
+            if turn_nums[0] - turn_nums[1] == 1:  # 10 9
+                if turn_nums[0] + 3 in self.num_list and turn_nums[0] + 2 in self.num_list:  # 13 12
+                    turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
+                    turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
+                if turn_nums[0] + 3 in self.num_list and turn_nums[0] + 1 in self.num_list:  # 13 11
+                    turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
+                    turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
+                if turn_nums[0] + 1 in self.num_list and turn_nums[1] - 2 in self.num_list:  # 11 7
+                    turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
+                    turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
+            if turn_nums[1] - turn_nums[2] == 1 and turn_nums[0] - turn_nums[1] >= 4:
+                if turn_nums[1] + 3 in self.num_list and turn_nums[1] + 2 in self.num_list:
+                    turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
+                    turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
+                if turn_nums[1] + 3 in self.num_list and turn_nums[1] + 1 in self.num_list:
+                    turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
+                    turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
+                if turn_nums[1] - 1 in self.num_list and turn_nums[2] - 2 in self.num_list:  # 8 7 and, 6 would make inside straight
+                    turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
+                    turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
+            if turn_nums[0] - turn_nums[1] == 2:  # 10 8 ; I have 12 9 or 9 6
+                if turn_nums[0] + 2 in self.num_list and turn_nums[1] + 1 in self.num_list:
+                    turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
+                    turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
+                if turn_nums[0] - 1 in self.num_list and turn_nums[1] - 2 in self.num_list:
+                    turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
+                    turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
+            if turn_nums[1] - turn_nums[2] == 2 and turn_nums[0] - turn_nums[1] >= 4:
+                if turn_nums[1] + 2 in self.num_list and turn_nums[2] + 1 in self.num_list:
+                    turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
+                    turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
+                if turn_nums[1] - 1 in self.num_list and turn_nums[2] - 2 in self.num_list:
+                    turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
+                    turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
+            if turn_nums[0] - turn_nums[1] == 3:  # 10 7 ; I have 11 9, 11 8 (could add 9 6, but don't want to be dominated)
+                if turn_nums[0] + 1 in self.num_list and turn_nums[0]-1 in self.num_list:
+                    turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
+                    turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
+                if turn_nums[0] + 1 in self.num_list and turn_nums[0]-2 in self.num_list:
+                    turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
+                    turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
+            if turn_nums[1] - turn_nums[2] == 3 and turn_nums[0] - turn_nums[1] >= 4:
+                if turn_nums[1] + 2 in self.num_list and turn_nums[1]-1 in self.num_list:
+                    turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
+                    turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
+                if turn_nums[1] + 1 in self.num_list and turn_nums[2] + 1 in self.num_list:
+                    turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
+                    turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
+
+            # new_bot_run23_scenario5; Q 10 3 2 and I have 6 4 in my hand;
+            # say second and third nums needs to be 4 or more away
+            if turn_nums[1] - turn_nums[2] >= 4 and turn_nums[2] - turn_nums[3] == 1:
+                if turn_nums[2] + 1 in self.num_list and turn_nums[2] + 3 in self.num_list:
+                    turn1_inside_straight_draw = True if pos == 0 else turn1_inside_straight_draw
+                    turn2_inside_straight_draw = True if pos == 1 else turn2_inside_straight_draw
 
         # Special case for AKQJ10; if there are 3 of them on the turn, and I have one of these 3 cards, and one of
         # the missing ones, then I have an inside straight draw to the nuts.
