@@ -164,7 +164,7 @@ def generate_num_list_from_my_hand():
 	num_list_6_cards = [(0, 0, 24, 47),
 						(24, 0, 49, 45),
 						(49, 1, 74, 54),
-						(75, 0, 99, 47),
+						(75, 0, 98, 47),
 						(100, 0, 123, 45),
 						(124, 1, 152, 54)]
 	num_list_image_open = Image.open(f"{sys.path[0]}/photo_dump/my_hand.png")
@@ -201,6 +201,8 @@ def generate_num_list_from_my_hand():
 			num_list[pos] = '5'
 		elif num == '3)':
 			num_list[pos] = '5'
+		elif num == 'T':
+			num_list[pos] = '7'
 
 	# Recently (July 2025) '4,' and '5.' have been detected, when they are 4 and 5 respectively.
 	# So filter out the non-numeric characters

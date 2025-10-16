@@ -321,3 +321,10 @@
 2025-10-05,10:46:33, stacks from MY TURN TO ACT looks like:
 ['119.82', '148.77', '179.71', '79.90', '56.16', '273.48']
 2025-10-05,10:46:33, total_pot_size looks like 720.0
+2025-10-16,16:40:50, total_pot_size looks like 31.2
+2025-10-16,16:42:08, total_pot_size looks like 13.5
+2025-10-16,16:42:19, total_pot_size looks like 27.0
+2025-10-16,16:43:09, total_pot_size looks like 2.5
+2025-10-16,16:43:31, total_pot_size looks like 2.5
+2025-10-16,16:43:43, total_pot_size looks like 2.5
+2025-10-16,16:44:24, total_pot_size looks like 740.0

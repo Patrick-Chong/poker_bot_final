@@ -95,10 +95,10 @@ def get_total_pot_including_bets(image_all_stacks, pot_size):
 		crop_rectangle tuple represents
 		(LEFT, UPPER, RIGHT, LOWER).
 		"""
-	total_pot_size_segment = (282, 205, 374, 234)
+	total_pot_size_segment = (282, 205, 367, 230)
 	# image_all_stacks.show()
 	cropped_im = image_all_stacks.crop(total_pot_size_segment)
-	cropped_im.show()
+	# cropped_im.show()
 	# breakpoint()
 	cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/total_pot_size.png")
 	cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/total_pot_size.png"
@@ -139,7 +139,7 @@ def get_pot_size(image_all_stacks):
 
 	(LEFT, UPPER, RIGHT, LOWER).
 	"""
-	pot_size_segment = (292, 150, 361, 180)
+	pot_size_segment = (289, 150, 361, 180)
 
 	# image_all_stacks.show()
 	cropped_im = image_all_stacks.crop(pot_size_segment)
@@ -149,7 +149,7 @@ def get_pot_size(image_all_stacks):
 	cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/pot_size.png"
 	im = Image.open(cropped_im_path)
 	# new_im = im.resize((140, 45))
-	# new_im.show()
+	# im.show()
 	# breakpoint()
 
 	pot_size = pytesseract.image_to_string(cropped_im, config='--psm 6')
@@ -294,7 +294,7 @@ def screenshot_to_float(current_stack):
 
 
 def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=None, first_time_on_street=False,
-                                                  chips_detection={}):
+                                                  chips_detection={}, stack_tracker_start_of_street={}):
 	"""
 	crop_rectangle tuple represents
 	(LEFT, UPPER, RIGHT, LOWER).
@@ -334,6 +334,12 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=
 			# if pos == 4:
 			# start with my stack and go round clockwise
 			cropped_im = image_all_stacks.crop(stack_position)
+
+			# if the guy who's stack we are detecting has not bet, set it to stack in stack_tracker_start_of_street
+			# removes need for a second detection, and potential misdetection
+			if not chips_detection.get(pos):
+				first_run_stacks.append(str(stack_tracker_start_of_street[pos]))
+				continue
 
 			cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png")
 			# cropped_im.show()
