@@ -64,7 +64,8 @@ class TheFlop:
 		misdetected_board = False
 		valid_nums = {'1', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'}
 		corrector = {'T': '7', '1': '10', 'v': '7', 'g': '9', 'c': '9', 'S': '6', 'f': '9', 'a': '7', '&': '8',
-					 'i': '6', 'Ty': '7', 're':'7', 'v4':'7', 'V4':'7', 've':'7', 'if':'7', 'vA':'7', 't':'7'}
+					 'i': '6', 'Ty': '7', 're':'7', 'v4':'7', 'V4':'7', 've':'7', 'if':'7', 'vA':'7', 't':'7',
+					 'rs':'7'}
 		# flop
 		if isinstance(num_list_or_turn_or_river_num, list):
 			for pos, i in enumerate(num_list_or_turn_or_river_num):
@@ -184,7 +185,7 @@ class TheFlop:
 		pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_flop1.png", region=(
 			685, 744, 220, 28))
 		pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_flop2.png", region=(
-			692, 859, 213, 28))
+			691, 859, 213, 28))
 		image_of_flop1_cards = Image.open(f"{sys.path[0]}/photo_dump/ss_of_flop1.png")
 		image_of_flop2_cards = Image.open(f"{sys.path[0]}/photo_dump/ss_of_flop2.png")
 		# image_of_flop1_cards.show()
@@ -194,11 +195,11 @@ class TheFlop:
 		crop_coordinates_of_flop1_cards = \
 			[(1, 0, 29, 70),
 		   (94, 0, 125, 67),
-		   (187, 0, 222, 65)]
+		   (186, 0, 221, 65)]
 		crop_coordinates_of_flop2_cards = \
-			[(0, 1, 29, 46),
+			[(0, 0, 29, 46),
 		   (90, 0, 122, 46),
-		   (180, 0, 217, 64)]
+		   (182, 0, 214, 64)]
 		two_flop_coordinates = [crop_coordinates_of_flop1_cards, crop_coordinates_of_flop2_cards]
 		for pos, curr_flop in enumerate(two_flop_coordinates):
 			for flop_coord in curr_flop:
@@ -207,7 +208,7 @@ class TheFlop:
 					cropped_im.save(f"{sys.path[0]}/photo_dump/flop1_card.png")
 					cropped_im_path = f"{sys.path[0]}/photo_dump/flop1_card.png"
 					new_im = Image.open(cropped_im_path)
-					# new_im.show()
+					new_im.show()
 					current_num = pytesseract.image_to_string(cropped_im, config='--psm 6')
 					flop1_num.append(current_num)
 					# get suit of the card
@@ -217,7 +218,7 @@ class TheFlop:
 					cropped_im.save(f"{sys.path[0]}/photo_dump/flop2_card.png")
 					cropped_im_path = f"{sys.path[0]}/photo_dump/flop2_card.png"
 					new_im = Image.open(cropped_im_path)
-					# new_im.show()
+					new_im.show()
 					current_num = pytesseract.image_to_string(cropped_im, config='--psm 6')
 					flop2_num.append(current_num)
 					# get suit of the card
@@ -510,8 +511,8 @@ class TheRiver(TheTurn):
 		return river1, river2
 
 
-# x = TheFlop()
-# print(x.detect_flop_nums_and_suit())
+x = TheFlop()
+print(x.detect_flop_nums_and_suit())
 
 # y = TheTurn()
 # print(y.detect_turn_nums_and_suit())

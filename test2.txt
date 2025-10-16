@@ -543,3 +543,286 @@ SPR_of_table_not_including_me ={5: 30.59, 6: 3.43, 1: 0.0, 2: 0.0, 3: 0.0}
 am_i_in_position_to_bettor =True 
 extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'pos_of_bettor_on_flop': 2}
  # action_on_flop = FOLD
+2025-10-16,17:11:47, Creating converter from 7 to 5
+2025-10-16,17:11:47, Creating converter from 5 to 7
+2025-10-16,17:11:47, Creating converter from 7 to 5
+2025-10-16,17:11:47, Creating converter from 5 to 7
+2025-10-16,17:11:52, first_street_stacks looks like: ['25.30', '52.87', '19.30', '36.92', '33.88', '47.27']
+2025-10-16,17:11:54, 
+my_position = 1
+num_list = [9, 7, 6, 3, 2, 2]
+suit_list = ['D', 'S', 'H', 'D', 'S', 'H']
+big_blind = 0.2
+2025-10-16,17:11:56, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {2: False, 3: False, 4: True, 5: True, 6: True, 1: False},
+stack_tracker_start_of_street looks like: {1: 25.3, 2: 52.87, 3: 19.3, 4: 0, 5: 0, 6: 0},
+pot_size looks like: None
+2025-10-16,17:11:57, flop1, flop2 = [[11, 'S'], [3, 'H'], [3, 'C']], [[14, 'H'], [6, 'S'], [5, 'D']]
+2025-10-16,17:11:58, flop1, flop2 = [[11, 'S'], [3, 'H'], [3, 'C']], [[14, 'H'], [6, 'S'], [5, 'D']]
+2025-10-16,17:12:05, total_pot_size looks like 4.2
+2025-10-16,17:12:07, ##### FLOP ANALYSIS RESULTS #####
+2025-10-16,17:12:07, 
+pot_size = 4.2 
+total_pot_incl_bets = 4.2 
+biggest_bet = 0 
+chips_detection = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False} 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {2: False, 3: False, 4: True, 5: True, 6: True, 1: False} 
+no_players_to_act_ahead_of_me = 2 
+no_players_in_pot = 3 
+my_SPR_before_any_betting = 6.02 
+SPR_of_table_not_including_me ={2: 12.59, 3: 4.6, 4: 0.0, 5: 0.0, 6: 0.0} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None}
+ # action_on_flop = CALL
+2025-10-16,17:12:44, stacks from MY TURN TO ACT looks like:
+['25.3', '52.07', '18.50', '0', '26.48', '39.87']
+2025-10-16,17:12:44, total_pot_size looks like 20.6
+2025-10-16,17:12:44, stack_tracker_start_of_street is: {1: 25.3, 2: 52.87, 3: 19.3, 4: 0, 5: 0, 6: 0}
+2025-10-16,17:12:44, stack_tracker_my_turn is: {1: 25.3, 2: 52.07, 3: 18.5, 4: 0, 5: 0, 6: 0}
+2025-10-16,17:12:44, Real bet detected on on_flop
+2025-10-16,17:12:47, ##### FLOP ANALYSIS RESULTS #####
+2025-10-16,17:12:47, 
+pot_size = 4.2 
+total_pot_incl_bets = 20.6 
+biggest_bet = 4.1000000000000005 
+chips_detection = {1: False, 2: True, 3: True, 4: False, 5: True, 6: True} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = False 
+fold_tracker = {2: False, 3: False, 4: True, 5: True, 6: True, 1: False} 
+no_players_to_act_ahead_of_me = 0 
+no_players_in_pot = 3 
+my_SPR_before_any_betting = 6.02 
+SPR_of_table_not_including_me ={2: 12.59, 3: 4.6, 4: 0.0, 5: 0.0, 6: 0.0} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'pos_of_bettor_on_flop': 6}
+ # action_on_flop = FOLD
+2025-10-16,17:13:30, first_street_stacks looks like: ['25', '51.07', '17.50', '35.92', '19', '84.35']
+2025-10-16,17:13:31, 
+my_position = 6
+num_list = [14, 13, 12, 8, 4, 4]
+suit_list = ['D', 'D', 'D', 'C', 'H', 'C']
+big_blind = 0.2
+2025-10-16,17:13:33, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {1: False, 2: False, 3: True, 4: True, 5: True, 6: False},
+stack_tracker_start_of_street looks like: {6: 25.0, 1: 51.07, 2: 17.5, 3: 0, 4: 0, 5: 0},
+pot_size looks like: None
+2025-10-16,17:13:42, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_old.py", line 1228, in <module>
+    return_sth_to_help_unit_testing = run_new_hand(num_list=[],
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_old.py", line 1193, in run_new_hand
+    AMHOF, AMHOT, AMHOR) = fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information, AMHOF, AMHOT, AMHOR,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_old.py", line 928, in fill_my_hand_rating_on_flop_turn_river
+    TF = TheFlop()
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_old_laptop/step_8_flop_turn_river_cards/flop_turn_river_cards.py", line 38, in __init__
+    self.flop1, self.flop2 = self.organise_flop()
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_old_laptop/step_8_flop_turn_river_cards/flop_turn_river_cards.py", line 49, in organise_flop
+    flop1, flop2 = TheFlop.detect_flop_nums_and_suit()
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_old_laptop/step_8_flop_turn_river_cards/flop_turn_river_cards.py", line 287, in detect_flop_nums_and_suit
+    raise Exception(f'misdetected flop2_num could not recognise num, flop2_num looks like: {flop2_num}')
+Exception: misdetected flop2_num could not recognise num, flop2_num looks like: ['A', 'K', 'ra']
+2025-10-16,17:13:46, first_street_stacks looks like: ['25', '51.07', '17.50', '35.92', '19', '84.35']
+2025-10-16,17:15:04, flop1, flop2 = [[14, 'S'], [9, 'C'], [6, 'D']], [[14, 'C'], [13, 'C'], [7, 'H']]
+2025-10-16,17:15:42, flop1, flop2 = [[7, 'C'], [6, 'S'], [4, 'S']], [[14, 'S'], [11, 'D'], [9, 'S']]
+2025-10-16,17:16:34, Creating converter from 7 to 5
+2025-10-16,17:16:34, Creating converter from 5 to 7
+2025-10-16,17:16:34, Creating converter from 7 to 5
+2025-10-16,17:16:34, Creating converter from 5 to 7
+2025-10-16,17:16:39, first_street_stacks looks like: ['25', '49.27', '25.24', '39.28', '15.60', '82.75']
+2025-10-16,17:16:40, 
+my_position = 4
+num_list = [11, 10, 7, 7, 4, 2]
+suit_list = ['C', 'H', 'S', 'D', 'C', 'C']
+big_blind = 0.2
+2025-10-16,17:16:42, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {5: False, 6: False, 1: True, 2: True, 3: True, 4: False},
+stack_tracker_start_of_street looks like: {4: 25.0, 5: 49.27, 6: 25.24, 1: 0, 2: 0, 3: 0},
+pot_size looks like: None
+2025-10-16,17:16:43, flop1, flop2 = [[14, 'D'], [13, 'C'], [6, 'D']], [[13, 'S'], [8, 'S'], [5, 'D']]
+2025-10-16,17:16:44, flop1, flop2 = [[14, 'D'], [13, 'C'], [6, 'D']], [[13, 'S'], [8, 'S'], [5, 'D']]
+2025-10-16,17:16:51, stacks from MY TURN TO ACT looks like:
+['0', '49.27', '0', '25.0', '49.27', '25.24']
+2025-10-16,17:16:52, total_pot_size looks like 12.0
+2025-10-16,17:16:52, stack_tracker_start_of_street is: {4: 25.0, 5: 49.27, 6: 25.24, 1: 0, 2: 0, 3: 0}
+2025-10-16,17:16:52, stack_tracker_my_turn is: {4: 0.0, 5: 49.27, 6: 0.0, 1: 0, 2: 0, 3: 0}
+2025-10-16,17:16:52, Real bet detected on on_flop
+2025-10-16,17:16:52, # someone bet, my hand is not strong enough to continue
+2025-10-16,17:16:55, ##### FLOP ANALYSIS RESULTS #####
+2025-10-16,17:16:55, 
+pot_size = 6.0 
+total_pot_incl_bets = 12.0 
+biggest_bet = 6.0 
+chips_detection = {4: False, 5: False, 6: False, 1: False, 2: True, 3: False} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = False 
+fold_tracker = {5: False, 6: False, 1: True, 2: True, 3: True, 4: False} 
+no_players_to_act_ahead_of_me = 2 
+no_players_in_pot = 3 
+my_SPR_before_any_betting = 4.17 
+SPR_of_table_not_including_me ={5: 8.21, 6: 4.21, 1: 0.0, 2: 0.0, 3: 0.0} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'pos_of_bettor_on_flop': 2}
+ # action_on_flop = FOLD
+2025-10-16,17:17:40, first_street_stacks looks like: ['25.75', '49.02', '27.19', '39.03', '17.55', '82.50']
+2025-10-16,17:17:41, ######## Misdetected a card on board, folding hand #########
+2025-10-16,17:17:41, ######## num_list detected looks like ['A', '8', '5', '4', '2'] #########
+2025-10-16,17:17:41, 
+my_position = 3
+num_list = [14, 8, 5, 4, 2]
+suit_list = ['C', 'H', 'H', 'D', 'S', 'H']
+big_blind = 0.2
+2025-10-16,17:17:43, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {4: False, 5: False, 6: True, 1: True, 2: True, 3: False},
+stack_tracker_start_of_street looks like: {3: 25.75, 4: 49.02, 5: 27.19, 6: 0, 1: 0, 2: 0},
+pot_size looks like: None
+2025-10-16,17:17:44, flop1, flop2 = [[10, 'C'], [7, 'C'], [7, 'D']], [[13, 'C'], [10, 'H'], [3, 'H']]
+2025-10-16,17:17:45, flop1, flop2 = [[10, 'C'], [7, 'C'], [7, 'D']], [[13, 'C'], [10, 'H'], [3, 'H']]
+2025-10-16,17:17:51, we are all in and the board is being run out
+2025-10-16,17:18:01, first_street_stacks looks like: ['2575', '49.02', '27.19', '39.03', '17.54).', 0]
+2025-10-16,17:19:43, Creating converter from 7 to 5
+2025-10-16,17:19:43, Creating converter from 5 to 7
+2025-10-16,17:19:43, Creating converter from 7 to 5
+2025-10-16,17:19:43, Creating converter from 5 to 7
+2025-10-16,17:19:46, first_street_stacks looks like: ['2575', '48.77', '29.14', '38.78', '19.50', '80']
+2025-10-16,17:19:48, 
+my_position = 2
+num_list = [10, 9, 8, 7, 3, 2]
+suit_list = ['D', 'D', 'C', 'C', 'D', 'H']
+big_blind = 0.2
+2025-10-16,17:19:49, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {3: False, 4: False, 5: True, 6: True, 1: True, 2: False},
+stack_tracker_start_of_street looks like: {2: 25.75, 3: 48.77, 4: 29.14, 5: 0, 6: 0, 1: 0},
+pot_size looks like: None
+2025-10-16,17:19:59, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_old.py", line 1228, in <module>
+    return_sth_to_help_unit_testing = run_new_hand(num_list=[],
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_old.py", line 1193, in run_new_hand
+    AMHOF, AMHOT, AMHOR) = fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information, AMHOF, AMHOT, AMHOR,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_old.py", line 928, in fill_my_hand_rating_on_flop_turn_river
+    TF = TheFlop()
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_old_laptop/step_8_flop_turn_river_cards/flop_turn_river_cards.py", line 38, in __init__
+    self.flop1, self.flop2 = self.organise_flop()
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_old_laptop/step_8_flop_turn_river_cards/flop_turn_river_cards.py", line 49, in organise_flop
+    flop1, flop2 = TheFlop.detect_flop_nums_and_suit()
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_old_laptop/step_8_flop_turn_river_cards/flop_turn_river_cards.py", line 255, in detect_flop_nums_and_suit
+    raise Exception(f'misdetected flop1_num could not recognise num, flop1_num looks like: {flop1_num}')
+Exception: misdetected flop1_num could not recognise num, flop1_num looks like: ['7', '10', 'rs']
+2025-10-16,17:20:02, first_street_stacks looks like: ['25.75', '48.77', '29.14', '38.78', '19.50', '80']
+2025-10-16,17:20:05, 
+my_position = 2
+num_list = [10, 9, 8, 7, 3, 2]
+suit_list = ['D', 'D', 'C', 'C', 'D', 'H']
+big_blind = 0.2
+2025-10-16,17:20:05, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {3: True, 4: True, 5: True, 6: True, 1: True, 2: False},
+stack_tracker_start_of_street looks like: {2: 25.75, 3: 0, 4: 0, 5: 0, 6: 0, 1: 0},
+pot_size looks like: None
+2025-10-16,17:20:46, flop1, flop2 = [[10, 'C'], [7, 'H'], [7, 'S']], [[13, 'D'], [4, 'D'], [4, 'C']]
+2025-10-16,17:21:13, flop1, flop2 = [[10, 'C'], [7, 'H'], [7, 'S']], [[13, 'D'], [4, 'D'], [4, 'C']]
+2025-10-16,17:22:45, Creating converter from 7 to 5
+2025-10-16,17:22:45, Creating converter from 5 to 7
+2025-10-16,17:22:45, Creating converter from 7 to 5
+2025-10-16,17:22:45, Creating converter from 5 to 7
+2025-10-16,17:24:48, first_street_stacks looks like: ['25.20', '45.67', '26.74', '39.36', '20.50', '84.34']
+2025-10-16,17:24:50, 
+my_position = 5
+num_list = [13, 10, 10, 9, 7, 2]
+suit_list = ['D', 'S', 'C', 'C', 'H', 'C']
+big_blind = 0.2
+2025-10-16,17:24:51, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {6: False, 1: False, 2: True, 3: True, 4: True, 5: False},
+stack_tracker_start_of_street looks like: {5: 25.2, 6: 45.67, 1: 26.74, 2: 0, 3: 0, 4: 0},
+pot_size looks like: None
+2025-10-16,17:25:01, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_old.py", line 1228, in <module>
+    return_sth_to_help_unit_testing = run_new_hand(num_list=[],
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_old.py", line 1193, in run_new_hand
+    AMHOF, AMHOT, AMHOR) = fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information, AMHOF, AMHOT, AMHOR,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_old.py", line 928, in fill_my_hand_rating_on_flop_turn_river
+    TF = TheFlop()
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_old_laptop/step_8_flop_turn_river_cards/flop_turn_river_cards.py", line 38, in __init__
+    self.flop1, self.flop2 = self.organise_flop()
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_old_laptop/step_8_flop_turn_river_cards/flop_turn_river_cards.py", line 49, in organise_flop
+    flop1, flop2 = TheFlop.detect_flop_nums_and_suit()
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_old_laptop/step_8_flop_turn_river_cards/flop_turn_river_cards.py", line 288, in detect_flop_nums_and_suit
+    raise Exception(f'misdetected flop2_num could not recognise num, flop2_num looks like: {flop2_num}')
+Exception: misdetected flop2_num could not recognise num, flop2_num looks like: ['+)', '5', '3']
+2025-10-16,17:25:04, first_street_stacks looks like: ['25.20', '45.67', '26.74', '39.36', '20.50', '84.34']
+2025-10-16,17:25:06, 
+my_position = 5
+num_list = [13, 10, 10, 9, 7, 2]
+suit_list = ['D', 'S', 'C', 'C', 'H', 'C']
+big_blind = 0.2
+2025-10-16,17:25:07, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {6: False, 1: False, 2: True, 3: True, 4: True, 5: False},
+stack_tracker_start_of_street looks like: {5: 25.2, 6: 45.67, 1: 26.74, 2: 0, 3: 0, 4: 0},
+pot_size looks like: None
+2025-10-16,17:25:16, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_old.py", line 1228, in <module>
+    return_sth_to_help_unit_testing = run_new_hand(num_list=[],
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_old.py", line 1193, in run_new_hand
+    AMHOF, AMHOT, AMHOR) = fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information, AMHOF, AMHOT, AMHOR,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_old.py", line 928, in fill_my_hand_rating_on_flop_turn_river
+    TF = TheFlop()
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_old_laptop/step_8_flop_turn_river_cards/flop_turn_river_cards.py", line 38, in __init__
+    self.flop1, self.flop2 = self.organise_flop()
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_old_laptop/step_8_flop_turn_river_cards/flop_turn_river_cards.py", line 49, in organise_flop
+    flop1, flop2 = TheFlop.detect_flop_nums_and_suit()
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_old_laptop/step_8_flop_turn_river_cards/flop_turn_river_cards.py", line 288, in detect_flop_nums_and_suit
+    raise Exception(f'misdetected flop2_num could not recognise num, flop2_num looks like: {flop2_num}')
+Exception: misdetected flop2_num could not recognise num, flop2_num looks like: ['+)', '5', '3']
+2025-10-16,17:26:07, first_street_stacks looks like: ['25.20', '44.87', '49.64', '38.56', 0, '83.54']
+2025-10-16,17:26:09, ######## Misdetected a card on board, folding hand #########
+2025-10-16,17:26:09, ######## num_list detected looks like ['K', 'Q', 'Q', '9', '9'] #########
+2025-10-16,17:26:09, 
+my_position = 4
+num_list = [13, 12, 12, 9, 9]
+suit_list = ['C', 'H', 'C', 'H', 'D', 'S']
+big_blind = 0.2
+2025-10-16,17:26:10, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {5: False, 6: False, 1: True, 2: True, 3: True, 4: False},
+stack_tracker_start_of_street looks like: {4: 25.2, 5: 44.87, 6: 49.64, 1: 0, 2: 0, 3: 0},
+pot_size looks like: None
+2025-10-16,17:26:12, flop1, flop2 = [[12, 'S'], [10, 'D'], [3, 'S']], [[7, 'S'], [5, 'D'], [4, 'H']]
+2025-10-16,17:26:13, flop1, flop2 = [[12, 'S'], [10, 'D'], [3, 'S']], [[7, 'S'], [5, 'D'], [4, 'H']]
+2025-10-16,17:26:20, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_old.py", line 1228, in <module>
+    return_sth_to_help_unit_testing = run_new_hand(num_list=[],
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_old.py", line 1193, in run_new_hand
+    AMHOF, AMHOT, AMHOR) = fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information, AMHOF, AMHOT, AMHOR,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_old.py", line 930, in fill_my_hand_rating_on_flop_turn_river
+    AMHOF = FillHandOnFlop(num_list, suit_list, flop1, flop2, my_position, extra_information)
+  File "/Users/patrickchong/Desktop/poker_bot_final/analyse_my_hand_on_flop_turn_river/fill_my_hand_on_flop.py", line 993, in __init__
+    self.flopped_flush_draw_ten_high_at_least = self.flopped_flush_draw_ten_high_at_least_flop()
+  File "/Users/patrickchong/Desktop/poker_bot_final/analyse_my_hand_on_flop_turn_river/fill_my_hand_on_flop.py", line 2777, in flopped_flush_draw_ten_high_at_least_flop
+    flopped_num_of_flush_flop1 = self.num_list[self.suit_list.index(self.nut_flush_draw_suit_on_flop1)]
+IndexError: list index out of range
+2025-10-16,17:26:23, first_street_stacks looks like: ['25.20', '44.87', '49.64', '38.56', '10', '83.54']
+2025-10-16,17:26:54, flop1, flop2 = [[12, 'S'], [10, 'D'], [3, 'S']], [[7, 'S'], [5, 'D'], [4, 'H']]
+2025-10-16,17:27:23, flop1, flop2 = [[12, 'S'], [10, 'D'], [3, 'S']], [[7, 'S'], [5, 'D'], [4, 'H']]
+2025-10-16,17:28:26, flop1, flop2 = [[10, 'D'], [7, 'C'], [2, 'C']], [[13, 'S'], [6, 'H'], [3, 'D']]
+2025-10-16,17:28:57, flop1, flop2 = [[10, 'D'], [7, 'C'], [2, 'C']], [[13, 'S'], [6, 'H'], [3, 'D']]
+2025-10-16,17:29:16, flop1, flop2 = [[14, 'C'], [9, 'C'], [8, 'D']], [[4, 'S'], [3, 'C'], [2, 'S']]
+2025-10-16,17:29:32, flop1, flop2 = [[14, 'C'], [9, 'C'], [8, 'D']], [[4, 'S'], [3, 'C'], [2, 'S']]
+2025-10-16,17:29:49, flop1, flop2 = [[14, 'C'], [9, 'C'], [8, 'D']], [[4, 'S'], [3, 'C'], [2, 'S']]
+2025-10-16,17:30:15, flop1, flop2 = [[14, 'C'], [9, 'C'], [8, 'D']], [[4, 'S'], [3, 'C'], [2, 'S']]
+2025-10-16,17:30:55, flop1, flop2 = [[14, 'C'], [9, 'C'], [8, 'D']], [[4, 'S'], [3, 'C'], [2, 'S']]
+2025-10-16,17:31:39, flop1, flop2 = [[14, 'D'], [12, 'D'], [7, 'D']], [[10, 'H'], [6, 'D'], [5, 'C']]
+2025-10-16,17:33:34, flop1, flop2 = [[13, 'D'], [11, 'S'], [6, 'C']], [[9, 'S'], [3, 'H'], [2, 'S']]
+2025-10-16,17:35:28, flop1, flop2 = [[14, 'H'], [10, 'C'], [8, 'C']], [[7, 'D'], [6, 'D'], [5, 'S']]
+2025-10-16,17:36:02, flop1, flop2 = [[14, 'H'], [10, 'C'], [8, 'C']], [[7, 'D'], [6, 'D'], [5, 'S']]
