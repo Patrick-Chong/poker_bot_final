@@ -1031,6 +1031,16 @@ class AnalyseTurnDecision:
                 if my_SPR_before_any_betting >= 2.5 and guy_to_right_bet_size and not has_it_been_three_bet and am_i_in_position_to_bettor:
                     return 'CALL', False
 
+        # new_bot_run20 scenario8
+        # Opp was aggressor on the flop, where one flop straight completed and other nothing completed
+        # on turn both boards pair and I have nut house with overhouse avail on board not completed on flop
+        # other turn I have nut straight still but board paired (crucially there was a flush draw on the flop that did not complete)
+        # SPR <= 2.5 -> GET IT IN
+        if (AMHOT.turned_nut_house_with_overhouse_avail_turn1 and AMHOF.nothing_completed_flop1 and AMHOT.turned_nut_straight_on_board_paired_turn2 and not AMHOF.is_board_paired_on_flop2) or \
+                (AMHOT.turned_nut_house_with_overhouse_avail_turn2 and AMHOF.nothing_completed_flop2 and AMHOT.turned_nut_straight_on_board_paired_turn1 and not AMHOF.is_board_paired_on_flop1):
+            if my_SPR_before_any_betting <= 2.5:
+                return 'BET', False
+
         # Check folding, my hand is not strong enough
         if not guy_to_right_bet_size:
             return 'CALL', False
@@ -1711,6 +1721,16 @@ class AnalyseTurnDecision:
                     return 'CALL', False
                 # TODO: One more to MAYBE add, I am oop someone in position to me bets and it was checked on flop, or opp bet on flop?
 
+        # new_bot_run20 scenario9
+        # I have nut straight on one turn from flop nothing changed
+        # turned some straight on other turn when nothing completed on flop
+        # Opponent was aggresor on flop and I am IP to them
+        # I should 100% get it in on the turn
+        # TODO: check that the straights are not completed by the same cards****
+        if (AMHOT.turned_nut_straight_turn1 and AMHOT.turned_some_straight_turn2 and AMHOF.nothing_completed_flop2) or \
+            (AMHOT.turned_nut_straight_turn2 and AMHOT.turned_some_straight_turn1 and AMHOF.nothing_completed_flop1):
+            return 'BET', True
+
         # SEMI-BLUFF
         # I have nut straight on one turn made on the TURN, and nothing on other turn;
         if straight_completed_on_turn_not_flop1 or straight_completed_on_turn_not_flop2:
@@ -1834,9 +1854,9 @@ class AnalyseTurnDecision:
         # N.B. can make this a 'catch-all' where I have nut straight on one turn, and SPR is high
         # ************
         if (AMHOT.turned_nut_straight_turn1 and AMHOT.open_or_closed_straight_turn1=='C' and AMHOT.turned_flush_draw_above_ten_turn2 and (
-                AMHOT.turned_overpair_to_any_turn2 or AMHOT.any_two_pair_in_my_hand_turn2 or AMHOT.turned_some_straight_turn2 or AMHOT.turned_inside_straight_draw_turn2)) or \
+                AMHOT.turned_overpair_to_any_turn2 or AMHOT.any_two_pair_in_my_hand_turn2 or AMHOT.turned_any_straight_draw_turn2 or AMHOT.turned_inside_straight_draw_turn2)) or \
             (AMHOT.turned_nut_straight_turn2 and AMHOT.open_or_closed_straight_turn2=='C' and AMHOT.turned_flush_draw_above_ten_turn1 and (
-                    AMHOT.turned_overpair_to_any_turn1 or AMHOT.any_two_pair_in_my_hand_turn1 or AMHOT.turned_some_straight_turn1 or AMHOT.turned_inside_straight_draw_turn1)):
+                    AMHOT.turned_overpair_to_any_turn1 or AMHOT.any_two_pair_in_my_hand_turn1 or AMHOT.turned_any_straight_draw_turn1 or AMHOT.turned_inside_straight_draw_turn1)):
             if guy_to_right_bet_size:
                 if not has_it_been_three_bet and my_SPR_before_any_betting >= 6:
                     return 'CALL', False

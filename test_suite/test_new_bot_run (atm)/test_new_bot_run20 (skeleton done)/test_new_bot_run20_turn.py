@@ -332,3 +332,112 @@ class TestScenarios(TestTurnScenarios):
         breakpoint()
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition
+
+
+# scenario8 14:36
+    def test_new_bot_run_scenario8(self):
+        """
+        Follow on from flop scenario2.
+
+        Checking that I do get it in on the turn.
+
+        In real life it went all in so I'll simulate what the pot_size etc would have been had I called the
+        bet on the flop.
+
+        I am folding to a bet... so let's change it.
+
+        SPR <= 2.5 should bet and get it in given the action and flop/turn.
+
+        On the flop I was NOT aggressor, but there was a straight completed on flop, and other board nothing completed
+        I hit nut house with overhouse avail on the flop that was not completed
+        And the board paired on the flop where AKQJ10 completed, crucially the flush did not complete, where
+        there was a flush draw on the flop.
+
+        CODEWISE:
+        - if straight completed one board, and other board non-completed, I was not aggressor on the flop;
+        if I hit nut house with overhouse avail on one turn, and nut straight on board pair other turn
+        - If SPR <= 2.5 -> GET IT IN.
+        """
+        my_position = 2
+        num_list = [14, 12, 7, 7, 6, 3]
+        suit_list = ['S', 'C', 'H', 'C', 'D', 'S']
+        big_blind = 0.4
+
+        turn1, turn2 = [[13, 'D'], [11, 'C'], [11, 'S'], [10, 'D']], [[12, 'H'], [6, 'H'], [6, 'C'], [5, 'S']]
+        pot_size = 18
+        chips_detection = {6: False, 1: False, 3: True, 4: False, 5: False}
+        guy_to_right_bet_size = True
+        has_it_been_three_bet = False
+        no_players_to_act_ahead_of_me = 2
+        no_players_in_pot = 3
+        my_SPR_before_any_betting = 2.2
+        SPR_of_table_not_including_me = {1: 0, 3: 1.6, 4: 0, 5:0, 6:15}
+        am_i_in_position_to_bettor = False
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': True,
+                             'checked_on_flop': False, 'pos_of_bettor_on_flop': None}
+
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[13, 'D'], [11, 'C'], [10, 'D']], [[12, 'H'], [6, 'H'], [5, 'S']], my_position, extra_information)
+
+
+        hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
+
+        action_on_turn, check_raise_hand_condition = self.analyse_turn(
+            guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+             hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT,
+             extra_information, no_players_to_act_ahead_of_me,
+             my_SPR_before_any_betting, has_it_been_three_bet,
+             no_players_in_pot, am_i_in_position_to_bettor, AMHOF, SPR_of_table_not_including_me,
+             extra_information.get('pos_of_bettor_on_flop'), chips_detection)
+        breakpoint()
+        assert action_on_turn == 'BET'
+        assert not check_raise_hand_condition
+
+# scenario9
+    def test_new_bot_run_scenario9(self):
+        """
+        Continuation from flop scenario3. The bot folded but I've added so it calls now, as I would in real life.
+
+        On the flop I have nut straight closed, other board I have two pair with top pair and inside straight draw.
+
+        Both flops had flush draws that did not complete on turn; and on turn I have nut straight closed still on the turn,
+        other turn I hit my inside straight draw, but there is a higher straight draw avail.
+        But I am 99% good, and 100% should get it in.
+        Highest SPR on the turn would be around 4.
+
+        It is betting if checked to me, but folding to a bet??
+
+        # TODO: check that the straights are not completed by the same cards****
+        """
+        my_position = 6
+        num_list = [14, 10, 8, 6, 3, 2]
+        suit_list = ['H', 'D', 'D', 'S', 'S', 'S']
+        big_blind = 0.4
+
+        turn1, turn2 = [[13, 'S'], [7, 'C'], [5, 'C'], [4, 'D']], [[8, 'C'], [5, 'H'], [4, 'H'], [3, 'C']],
+        pot_size = 17.6
+        chips_detection = {6: False, 1: False, 2: False, 3: False, 4: True, 5: False}
+        guy_to_right_bet_size = True
+        has_it_been_three_bet = False
+        no_players_to_act_ahead_of_me = 0
+        no_players_in_pot = 3
+        my_SPR_before_any_betting = 7
+        SPR_of_table_not_including_me = {1: 0, 2: 0, 3: 0.0, 4: 4.5, 5: 2}
+        am_i_in_position_to_bettor = True
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': True,
+                             'checked_on_flop': False, 'pos_of_bettor_on_flop': 4}
+
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[7, 'C'], [5, 'C'], [4, 'D']], [[8, 'C'], [4, 'H'], [3, 'C']], my_position, extra_information)
+
+
+        hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
+
+        action_on_turn, check_raise_hand_condition = self.analyse_turn(
+            guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+             hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT,
+             extra_information, no_players_to_act_ahead_of_me,
+             my_SPR_before_any_betting, has_it_been_three_bet,
+             no_players_in_pot, am_i_in_position_to_bettor, AMHOF, SPR_of_table_not_including_me,
+             extra_information.get('pos_of_bettor_on_flop'), chips_detection)
+        breakpoint()
+        assert action_on_turn == 'BET'
+        assert not check_raise_hand_condition

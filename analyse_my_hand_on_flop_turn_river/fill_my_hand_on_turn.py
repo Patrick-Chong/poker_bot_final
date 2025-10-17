@@ -16,6 +16,7 @@ class FillMyHandOnTurn:
         self.num_list = num_list
         self.suit_list = suit_list
         self.extra_information = extra_information
+        self.AMHOF = AMHOF
 
         self.turn1 = turn1
         self.turn2 = turn2
@@ -473,6 +474,8 @@ class FillMyHandOnTurn:
         self.straight_completed_paired_turn_gen = self.straight_completed_paired_turn()
         self.turned_straight_on_board_paired_turn1 = self.straight_completed_paired_turn_gen[0]
         self.turned_straight_on_board_paired_turn2 = self.straight_completed_paired_turn_gen[1]
+        self.turned_nut_straight_on_board_paired_turn1 = self.straight_completed_paired_turn_gen[2]
+        self.turned_nut_straight_on_board_paired_turn2 = self.straight_completed_paired_turn_gen[3]
 
         # Nums that complete nut straight on both turns are different
         self.nums_completing_nut_straight_on_turns_different = self.nums_completing_nut_straight_on_turns_different_gen()
@@ -1175,18 +1178,24 @@ class FillMyHandOnTurn:
     def straight_completed_paired_turn(self):
         straight_completed_paired_turn1 = False
         straight_completed_paired_turn2 = False
-
-        if self.did_board_pair_on_turn1:
+        nut_straight_completed_paired_turn1 = False
+        nut_straight_completed_paired_turn2 = False
+        if self.did_board_pair_on_turn1 and self.two_card_combi_completing_straight_board_paired_turn1:
+            if all(num in self.num_list for num in self.two_card_combi_completing_straight_board_paired_turn1[0]):
+                nut_straight_completed_paired_turn1 = True
             if any(all(num in self.num_list for num in pair) for pair in self.two_card_combi_completing_straight_board_paired_turn1):
                 straight_completed_paired_turn1 = True
-        if self.did_board_pair_on_turn2:
+        if self.did_board_pair_on_turn2 and self.two_card_combi_completing_straight_board_paired_turn2:
+            if all(num in self.num_list for num in self.two_card_combi_completing_straight_board_paired_turn2[0]):
+                nut_straight_completed_paired_turn2 = True
             if any(all(num in self.num_list for num in pair) for pair in self.two_card_combi_completing_straight_board_paired_turn2):
                 straight_completed_paired_turn2 = True
 
         # Nullify is flush completed on paired board
         # TODO: I think okay not to nullify? If I do want to can nullify with flush_completed_paired_turn
 
-        return straight_completed_paired_turn1, straight_completed_paired_turn2
+        return (straight_completed_paired_turn1, straight_completed_paired_turn2,
+                nut_straight_completed_paired_turn1, nut_straight_completed_paired_turn2)
 
     def nums_completing_nut_straight_on_turns_different_gen(self):
         if self.two_card_combi_completing_straight_on_turn1 and self.two_card_combi_completing_straight_on_turn2:
@@ -1361,6 +1370,15 @@ class FillMyHandOnTurn:
         # to help with other scenarios
         two_card_straight_completing_combis_board_paired_turn1 = two_card_straight_completing_combis_turn1
         two_card_straight_completing_combis_board_paired_turn2 = two_card_straight_completing_combis_turn2
+        # N.B. added from new_bot_run20_scenario scenario8; if the board pairs on the turn, the above
+        # won't calculate the straight correctly; as per this scenario, so use two_card_combis_that_complete_the_straight_on_flop1
+        # this calculates it correctly
+        if not two_card_straight_completing_combis_board_paired_turn1:
+            if self.AMHOF.two_card_combis_that_complete_the_straight_on_flop1:
+                two_card_straight_completing_combis_board_paired_turn1 = self.AMHOF.two_card_combis_that_complete_the_straight_on_flop1
+        if not two_card_straight_completing_combis_board_paired_turn2:
+            if self.AMHOF.two_card_combis_that_complete_the_straight_on_flop2:
+                two_card_straight_completing_combis_board_paired_turn2 = self.AMHOF.two_card_combis_that_complete_the_straight_on_flop2
 
         # Nullification
         if self.did_board_pair_on_turn1 or self.did_flush_completed_on_turn1:
