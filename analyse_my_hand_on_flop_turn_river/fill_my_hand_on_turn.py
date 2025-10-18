@@ -57,6 +57,9 @@ class FillMyHandOnTurn:
         self.two_card_combi_completing_straight_board_paired_turn1 = self.any_straight_completed_on_turn_generator[4]
         self.two_card_combi_completing_straight_board_paired_turn2 = self.any_straight_completed_on_turn_generator[5]
 
+        self.A2345_straight_completed_on_turn_gen = self.A2345_straight_completed_on_turn()
+        self.A2345_straight_completed_on_turn1 = self.A2345_straight_completed_on_turn_gen[0]
+        self.A2345_straight_completed_on_turn2 = self.A2345_straight_completed_on_turn_gen[1]
 
         self.two_cards_completing_AKQJ10_straight_turn_generator = self.two_cards_completing_AKQJ10_straight_turn()
         self.two_cards_completing_AKQJ10_straight_turn1 = self.two_cards_completing_AKQJ10_straight_turn_generator[0]
@@ -479,6 +482,13 @@ class FillMyHandOnTurn:
 
         # Nums that complete nut straight on both turns are different
         self.nums_completing_nut_straight_on_turns_different = self.nums_completing_nut_straight_on_turns_different_gen()
+
+        # inspiration from new_bot_run20_scenario5; top pair with overcards to the turn that do not complete any straight
+        self.turned_top_pair_with_overcards_that_do_not_complete_any_straight_gen = self.turned_top_pair_with_overcards_that_do_not_complete_any_straight()
+        self.turned_top_pair_with_overcards_that_do_not_complete_any_straight_turn1 = self.turned_top_pair_with_overcards_that_do_not_complete_any_straight_gen[0]
+        self.overcards_in_num_list_do_not_complete_straight_turn1 = self.turned_top_pair_with_overcards_that_do_not_complete_any_straight_gen[1]
+        self.turned_top_pair_with_overcards_that_do_not_complete_any_straight_turn2 = self.turned_top_pair_with_overcards_that_do_not_complete_any_straight_gen[2]
+        self.overcards_in_num_list_do_not_complete_straight_turn2 = self.turned_top_pair_with_overcards_that_do_not_complete_any_straight_gen[3]
 
 
     def my_hand_ratings_on_both_turns(self):
@@ -1197,14 +1207,6 @@ class FillMyHandOnTurn:
         return (straight_completed_paired_turn1, straight_completed_paired_turn2,
                 nut_straight_completed_paired_turn1, nut_straight_completed_paired_turn2)
 
-    def nums_completing_nut_straight_on_turns_different_gen(self):
-        if self.two_card_combi_completing_straight_on_turn1 and self.two_card_combi_completing_straight_on_turn2:
-            if self.two_card_combi_completing_straight_on_turn1[0] == self.two_card_combi_completing_straight_on_turn2[0]:
-                return False
-            else:
-                return True
-        return None
-
     def turned_nut_flush_above_ten_turn(self):
         turned_nut_flush_above_ten_turn1 = False
         turned_nut_flush_above_ten_turn2 = False
@@ -1396,6 +1398,14 @@ class FillMyHandOnTurn:
         return (did_straight_complete_on_turn1, two_card_straight_completing_combis_turn1,
                 did_straight_complete_on_turn2, two_card_straight_completing_combis_turn2,
                 two_card_straight_completing_combis_board_paired_turn1, two_card_straight_completing_combis_board_paired_turn2)
+
+    def A2345_straight_completed_on_turn(self):
+        """
+        Simply returns if A2345 straight is completed on turn.
+        """
+        A2345_straight_completed_on_turn1 = True if len(set(self.turn1_nums))==4 and sum(num for num in self.turn1_nums if num in [14, 2, 3, 4, 5]) >= 3 else False
+        A2345_straight_completed_on_turn2 = True if len(set(self.turn2_nums))==4 and sum(num for num in self.turn1_nums if num in [14, 2, 3, 4, 5]) >= 3 else False
+        return A2345_straight_completed_on_turn1, A2345_straight_completed_on_turn2
 
     def open_or_closed_straight_turn(self):
         """
@@ -1755,8 +1765,8 @@ class FillMyHandOnTurn:
         if self.did_board_pair_on_turn2 or self.did_flush_completed_on_turn2:
             final_three_card_wrap_combis_on_turn2 = []
 
-        is_there_wrap_on_turn1 = True if three_card_wrap_combis_on_turn1 else False
-        is_there_wrap_on_turn2 = True if three_card_wrap_combis_on_turn2 else False
+        is_there_wrap_on_turn1 = True if final_three_card_wrap_combis_on_turn1 else False
+        is_there_wrap_on_turn2 = True if final_three_card_wrap_combis_on_turn2 else False
         return (is_there_wrap_on_turn1, final_three_card_wrap_combis_on_turn1,
                 is_there_wrap_on_turn2, final_three_card_wrap_combis_on_turn2)
 
@@ -2835,3 +2845,41 @@ class FillMyHandOnTurn:
         turned_any_wrap_and_any_flush_gen_turn2 = True if self.turned_some_wrap_draw_turn2 and self.turned_some_flush_draw_on_turn2 else False
         # no need to Nullify, individual bits nullified in their functions already
         return turned_any_wrap_and_any_flush_gen_turn1, turned_any_wrap_and_any_flush_gen_turn2
+
+    def nums_completing_nut_straight_on_turns_different_gen(self):
+        if self.two_card_combi_completing_straight_on_turn1 and self.two_card_combi_completing_straight_on_turn2:
+            if self.two_card_combi_completing_straight_on_turn1[0] == self.two_card_combi_completing_straight_on_turn2[
+                0]:
+                return False
+            else:
+                return True
+        return None
+
+    def turned_top_pair_with_overcards_that_do_not_complete_any_straight(self):
+        """
+        e.g. A 9 4 2 - a bit of a weird example because the straight is completed;
+        I have A K Q J 10 7 in my hand.
+        but the point is to check that my 10 J Q K do not complete any straight;
+        so I'll want to check the gaps basically**
+        """
+        turned_top_pair_with_overcards_that_do_not_complete_any_straight_turn1 = False
+        turned_top_pair_with_overcards_that_do_not_complete_any_straight_turn2 = False
+        overcards_in_num_list_do_not_complete_straight_turn1 = 0
+        overcards_in_num_list_do_not_complete_straight_turn2 = 0
+
+        if not self.did_board_pair_on_turn1:
+            if self.turn1_nums[0] in self.num_list:
+                overcards = [num for num in self.num_list if num > self.turn1_nums[1]]
+                if self.turn1_nums[1] - self.turn1_nums[2] >= 4 and overcards:  # gap of 4 guarantees no overcard completes straight
+                    turned_top_pair_with_overcards_that_do_not_complete_any_straight_turn1 = True
+                    overcards_in_num_list_do_not_complete_straight_turn1 = len(overcards)
+
+        if not self.did_board_pair_on_turn2:
+            if self.turn2_nums[0] in self.num_list:
+                overcards = [num for num in self.num_list if num > self.turn2_nums[1]]
+                if self.turn2_nums[1] - self.turn2_nums[2] >= 4 and overcards:
+                    turned_top_pair_with_overcards_that_do_not_complete_any_straight_turn2 = True
+                    overcards_in_num_list_do_not_complete_straight_turn2 = len(overcards)
+
+        return (turned_top_pair_with_overcards_that_do_not_complete_any_straight_turn1, overcards_in_num_list_do_not_complete_straight_turn1,
+                turned_top_pair_with_overcards_that_do_not_complete_any_straight_turn2, overcards_in_num_list_do_not_complete_straight_turn2)
