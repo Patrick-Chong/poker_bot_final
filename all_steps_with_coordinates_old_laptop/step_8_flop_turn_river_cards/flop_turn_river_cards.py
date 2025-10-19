@@ -64,7 +64,8 @@ class TheFlop:
 		misdetected_board = False
 		valid_nums = {'1', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'}
 		corrector = {'T': '7', '1': '10', 'v': '7', 'g': '9', 'c': '9', 'S': '6', 'f': '9', 'a': '7', '&': '8',
-					 'i': '6', 'Ty': '7', 're':'7', 'v4':'7', 'V4':'7', 've':'7', 'if':'7'}
+					 'i': '6', 'Ty': '7', 're':'7', 'v4':'7', 'V4':'7', 've':'7', 'if':'7', 'vA':'7', 't':'7',
+					 'rs':'7'}
 		# flop
 		if isinstance(num_list_or_turn_or_river_num, list):
 			for pos, i in enumerate(num_list_or_turn_or_river_num):
@@ -182,9 +183,9 @@ class TheFlop:
 
 		# REAL APP COORDINATES
 		pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_flop1.png", region=(
-			685, 746, 220, 27))
+			685, 744, 220, 28))
 		pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_flop2.png", region=(
-			692, 860, 213, 28))
+			691, 859, 213, 28))
 		image_of_flop1_cards = Image.open(f"{sys.path[0]}/photo_dump/ss_of_flop1.png")
 		image_of_flop2_cards = Image.open(f"{sys.path[0]}/photo_dump/ss_of_flop2.png")
 		# image_of_flop1_cards.show()
@@ -194,11 +195,11 @@ class TheFlop:
 		crop_coordinates_of_flop1_cards = \
 			[(1, 0, 29, 70),
 		   (94, 0, 125, 67),
-		   (187, 0, 222, 65)]
+		   (186, 0, 221, 65)]
 		crop_coordinates_of_flop2_cards = \
-			[(0, 1, 29, 46),
+			[(0, 0, 29, 46),
 		   (90, 0, 122, 46),
-		   (180, 0, 217, 64)]
+		   (182, 0, 214, 64)]
 		two_flop_coordinates = [crop_coordinates_of_flop1_cards, crop_coordinates_of_flop2_cards]
 		for pos, curr_flop in enumerate(two_flop_coordinates):
 			for flop_coord in curr_flop:
@@ -325,9 +326,9 @@ class TheTurn(TheFlop):
 		(LEFT, UPPER, RIGHT, LOWER)
 		"""
 		turn1_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_turn1.png", region=(
-			969, 743, 28, 31))
+			966, 743, 29, 30))
 		turn2_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_turn2.png", region=(
-			966, 858, 28, 31))
+			964, 858, 28, 30))
 		turn1_image_path = f"{sys.path[0]}/photo_dump/ss_of_turn1.png"
 		turn2_image_path = f"{sys.path[0]}/photo_dump/ss_of_turn2.png"
 		# turn1_image.show()
@@ -429,14 +430,13 @@ class TheRiver(TheTurn):
 		(LEFT, UPPER, RIGHT, LOWER)
 		"""
 		river1_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_river1.png", region=(
-			1062, 742, 28, 33))
+			1060, 742, 28, 32))
 		river2_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_river2.png", region=(
-			1057, 859, 28, 30))
+			1057, 859, 28, 29))
 		river1_image_path = f"{sys.path[0]}/photo_dump/ss_of_river1.png"
 		river2_image_path = f"{sys.path[0]}/photo_dump/ss_of_river2.png"
 		# river1_image.show()
 		# river2_image.show()
-		# breakpoint()
 
 		# river card num and suit detection
 		river1_string = pytesseract.image_to_string(river1_image_path, config='--psm 6')

@@ -95,7 +95,7 @@ def get_total_pot_including_bets(image_all_stacks, pot_size):
 		crop_rectangle tuple represents
 		(LEFT, UPPER, RIGHT, LOWER).
 		"""
-	total_pot_size_segment = (303, 236, 380, 268)
+	total_pot_size_segment = (282, 205, 367, 230)
 	# image_all_stacks.show()
 	cropped_im = image_all_stacks.crop(total_pot_size_segment)
 	# cropped_im.show()
@@ -139,7 +139,7 @@ def get_pot_size(image_all_stacks):
 
 	(LEFT, UPPER, RIGHT, LOWER).
 	"""
-	pot_size_segment = (305, 186,380, 211)
+	pot_size_segment = (289, 150, 361, 180)
 
 	# image_all_stacks.show()
 	cropped_im = image_all_stacks.crop(pot_size_segment)
@@ -148,17 +148,18 @@ def get_pot_size(image_all_stacks):
 	cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/pot_size.png")
 	cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/pot_size.png"
 	im = Image.open(cropped_im_path)
-	new_im = im.resize((140, 45))
-	# new_im.show()
+	# new_im = im.resize((140, 45))
+	# im.show()
 	# breakpoint()
 
-	pot_size = pytesseract.image_to_string(new_im, config='--psm 6')
+	pot_size = pytesseract.image_to_string(cropped_im, config='--psm 6')
 	pot_size = pot_size[:len(pot_size)-1]  # remove \n at the end
 
 	final_pot_size = [char for char in pot_size if char.isdigit()]
 	final_pot_size = ''.join(final_pot_size)  # it is a string here
 	if final_pot_size:
 		if final_pot_size[0] == '0' and len(final_pot_size) >= 2:
+			print(float(final_pot_size[0] + '.' + final_pot_size[1:]))
 			return float(final_pot_size[0] + '.' + final_pot_size[1:])
 
 	# TODO: monitor: I am going to assume that decimal place is always detected.
@@ -178,14 +179,14 @@ def get_pot_size(image_all_stacks):
 
 
 def adjust_pot_size(stack_tracker, pot_size):
-    """Often the '.' is missed when detecting pot size, so compare it against stacks - it should never be
-    more than any stack, and if it is, check if it is bigger than 10x a few of the stacks, if so
-    then divide it by 100."""
-    if stack_tracker:
-        pot_bigger_than_stack_count = any([stack for stack in stack_tracker if pot_size > stack * 10])
-        if pot_bigger_than_stack_count:
-            return pot_size / 100
-    return pot_size
+	"""Often the '.' is missed when detecting pot size, so compare it against stacks - it should never be
+	more than any stack, and if it is, check if it is bigger than 10x a few of the stacks, if so
+	then divide it by 100."""
+	if stack_tracker:
+		pot_bigger_than_stack_count = any([stack for stack in stack_tracker if pot_size > stack * 10])
+		if pot_bigger_than_stack_count:
+			return pot_size / 100
+	return pot_size
 
 
 def back_up_stack_detection(stack_tracker, current_pos, fold_tracker, my_position):
@@ -334,6 +335,12 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=
 			# start with my stack and go round clockwise
 			cropped_im = image_all_stacks.crop(stack_position)
 
+			# if the guy who's stack we are detecting has not bet, set it to stack in stack_tracker_start_of_street
+			# removes need for a second detection, and potential misdetection
+			if not chips_detection.get(pos):
+				first_run_stacks.append(str(stack_tracker_start_of_street[pos]))
+				continue
+
 			cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png")
 			# cropped_im.show()
 			cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png"
@@ -404,6 +411,7 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=
 
 
 # Stack_tracker and pot_size and fold_tracker
-print(get_stack_sizes_and_pot_size_and_fold_tracker(5, chips_detection={1:True}))
+# print(get_stack_sizes_and_pot_size_and_fold_tracker(
+# 	5, chips_detection={1:True}))
 
 

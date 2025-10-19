@@ -50,3 +50,15 @@
 2025-09-08,19:30:05, ######## num_list detected looks like ['Q', '7', '6', '9', '<)', '2'] #########
 2025-09-08,19:31:57, ######## Misdetected a card on board, folding hand #########
 2025-09-08,19:31:57, ######## num_list detected looks like ['2'] #########
+2025-10-05,10:21:34, ######## Misdetected a card on board, folding hand #########
+2025-10-05,10:21:34, ######## num_list detected looks like ['A', 'Q', '8', '=)', '4', '2'] #########
+2025-10-05,10:22:17, ######## Misdetected a card on board, folding hand #########
+2025-10-05,10:22:17, ######## num_list detected looks like ['Q', 'Q', 'J', 'Li', '5)', '2'] #########
+2025-10-05,10:23:08, ######## Misdetected a card on board, folding hand #########
+2025-10-05,10:23:08, ######## num_list detected looks like ['A', 'Q', '10', '8', '7', 'T'] #########
+2025-10-16,17:02:17, ######## Misdetected a card on board, folding hand #########
+2025-10-16,17:02:17, ######## num_list detected looks like ['A', '8', '8', 'T', '3', '2'] #########
+2025-10-16,17:18:42, ######## Misdetected a card on board, folding hand #########
+2025-10-16,17:18:42, ######## num_list detected looks like ['A', '8', '5', '4', '2'] #########
+2025-10-16,17:18:59, ######## Misdetected a card on board, folding hand #########
+2025-10-16,17:18:59, ######## num_list detected looks like ['A', '8', '5', '4', '2'] #########

@@ -238,3 +238,93 @@
 ['35.20', '', '20.78', '41.88', '9.70', '2']
 2025-09-09,12:40:50, stacks from MY TURN TO ACT looks like:
 ['51.20', '24.20', '17.98', '39.08', '6.90', '']
+2025-10-05,10:27:43, stacks from MY TURN TO ACT looks like:
+['79.36', '112.98', '205.11', '67.80', 'VWs)', '19.38']
+2025-10-05,10:28:01, stacks from MY TURN TO ACT looks like:
+['77.56', '111.18', '203.31', '82.29', '71.46', '17.58']
+2025-10-05,10:28:41, stacks from MY TURN TO ACT looks like:
+['76.76', '110.38', '202.51', '91.64', '70.66', '16.78']
+2025-10-05,10:30:29, stacks from MY TURN TO ACT looks like:
+['72.16', '88.98', '218.88', '80.44', '69.06', '12.18']
+2025-10-05,10:31:23, stacks from MY TURN TO ACT looks like:
+['VWs)', '94.62', '234.13', '77.64', '68.66', '9.38']
+2025-10-05,10:31:48, stacks from MY TURN TO ACT looks like:
+['VWs)', '85.24', '224.75', '68.26', '68.66', 'O']
+2025-10-05,10:32:20, stacks from MY TURN TO ACT looks like:
+['71.16', '131.77', '223.34', '67.66', '68.06', '72.60']
+2025-10-05,10:32:44, stacks from MY TURN TO ACT looks like:
+['71.16', '131.77', '223.34', '67.66', '68.06', '72.60']
+2025-10-05,10:33:10, stacks from MY TURN TO ACT looks like:
+['71.16', '131.77', '222.94', '67.66', '67.66', '72.60']
+2025-10-05,10:33:40, stacks from MY TURN TO ACT looks like:
+['70.16', '132.34', '223.91', '66.66', '66.66', '71.60']
+2025-10-05,10:33:57, stacks from MY TURN TO ACT looks like:
+['64.16', '126.34', '223.91', '66.66', '66.66', '71.60']
+2025-10-05,10:34:53, stacks from MY TURN TO ACT looks like:
+['63.46', '142.56', '223.21', '66.66', '65.96', '70.90']
+2025-10-05,10:34:59, stacks from MY TURN TO ACT looks like:
+['63.46', '142.56', '223.21', '65.96', '65.96', '70.90']
+2025-10-05,10:35:56, stacks from MY TURN TO ACT looks like:
+['63.16', '141.76', '222.41', '65.66', '65.16', '70.10']
+2025-10-05,10:37:02, stacks from MY TURN TO ACT looks like:
+['126.92', '140.76', '221.41', '1.50', '64.16', '69.10']
+2025-10-05,10:37:19, stacks from MY TURN TO ACT looks like:
+['126.92', '140.76', '221.41', '1.50', '64.16', '69.10']
+2025-10-05,10:37:30, stacks from MY TURN TO ACT looks like:
+['126.92', '137.76', '218.41', '(e)', '64.16', '69.10']
+2025-10-05,10:38:08, stacks from MY TURN TO ACT looks like:
+['126.92', '113.01', '209.41', '(e)', '64.16', '69.10']
+2025-10-05,10:38:40, stacks from MY TURN TO ACT looks like:
+['126.42', '157.87', '208.91', '59.50', '63.66', '68.60']
+2025-10-05,10:38:57, stacks from MY TURN TO ACT looks like:
+['126.42', '157.87', '208.91', '59.50', '63.66', '64']
+2025-10-05,10:39:45, stacks from MY TURN TO ACT looks like:
+['123.42', '154.87', '200.71', '56.50', '60.66', '68.60']
+2025-10-05,10:40:46, stacks from MY TURN TO ACT looks like:
+['122.82', '154.27', '171.71', '104.30', '60.06', '68']
+2025-10-05,10:41:25, stacks from MY TURN TO ACT looks like:
+['122.82', '151.87', '171.71', '104.30', '57.66', '54.80']
+2025-10-05,10:42:16, stacks from MY TURN TO ACT looks like:
+['122.12', '160.37', '171.01', '103.60', '46.16', '74.10']
+2025-10-05,10:42:30, stacks from MY TURN TO ACT looks like:
+['122.12', '160.37', '171.01', '103.20', '46.16', '74.10']
+2025-10-05,10:43:09, stacks from MY TURN TO ACT looks like:
+['122.12', '154.57', '171.01', '103.20', '45.76', '68.30']
+2025-10-05,10:43:23, stacks from MY TURN TO ACT looks like:
+['122.12', '154.57', '171.01', '103.20', '45.76', '51.70']
+2025-10-05,10:43:40, stacks from MY TURN TO ACT looks like:
+['121.72', '154.17', '170.61', '102.80', '45.36', '83.50']
+2025-10-05,10:43:52, stacks from MY TURN TO ACT looks like:
+['121.72', '154.17', '169.21', '102.80', '45.36', '83.50']
+2025-10-05,10:44:37, stacks from MY TURN TO ACT looks like:
+['121.72', '154.17', '169.21', '102.80', '37.36', '75:50']
+2025-10-05,10:44:48, stacks from MY TURN TO ACT looks like:
+['121.72', '154.17', '169.21', '102.80', '(@)', '38.14']
+2025-10-05,10:44:59, stacks from MY TURN TO ACT looks like:
+['121.02', '153.47', '168.51', '102.10', '44.96', '274.68']
+2025-10-05,10:45:00, total_pot_size looks like 3.0
+2025-10-05,10:45:16, stacks from MY TURN TO ACT looks like:
+['121.02', '153.47', '168.51', '98.60', '41.46', '274.68']
+2025-10-05,10:45:17, total_pot_size looks like 10.5
+2025-10-05,10:45:29, stacks from MY TURN TO ACT looks like:
+['121.02', '149.97', '165.01', '98.60', '41.46', '274.68']
+2025-10-05,10:45:30, total_pot_size looks like 17.5
+2025-10-05,10:45:42, stacks from MY TURN TO ACT looks like:
+['121.02', '149.97.', '165.01', '81.10', '23.96', '274.68']
+2025-10-05,10:45:43, total_pot_size looks like 52.5
+2025-10-05,10:45:57, stacks from MY TURN TO ACT looks like:
+['121.02', '149.97', '147.51', '81.10', '23.96', '274.68']
+2025-10-05,10:45:57, total_pot_size looks like 70.0
+2025-10-05,10:46:07, stacks from MY TURN TO ACT looks like:
+['121.02', '149.97', '77.51', '81.10', '23.96', '274.68']
+2025-10-05,10:46:07, total_pot_size looks like 140.0
+2025-10-05,10:46:33, stacks from MY TURN TO ACT looks like:
+['119.82', '148.77', '179.71', '79.90', '56.16', '273.48']
+2025-10-05,10:46:33, total_pot_size looks like 720.0
+2025-10-16,16:40:50, total_pot_size looks like 31.2
+2025-10-16,16:42:08, total_pot_size looks like 13.5
+2025-10-16,16:42:19, total_pot_size looks like 27.0
+2025-10-16,16:43:09, total_pot_size looks like 2.5
+2025-10-16,16:43:31, total_pot_size looks like 2.5
+2025-10-16,16:43:43, total_pot_size looks like 2.5
+2025-10-16,16:44:24, total_pot_size looks like 740.0
