@@ -136,7 +136,7 @@ class TestScenarios(TestFlopScenarios):
             See new_bot_run21 scenario2 on turn also a misdetect
             Check if it is saving down the misdetected screenshot.
 
-        TODO: add an error if two of the exact same cards appear, like it has in this case!
+        ADDED: Raising Exception if two of the exact same cards appear on the river, like it has in this case!
             there is already a Q of clubs!
 
         """

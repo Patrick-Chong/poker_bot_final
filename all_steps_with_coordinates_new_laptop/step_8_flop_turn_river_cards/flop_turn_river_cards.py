@@ -507,6 +507,19 @@ class TheRiver(TheTurn):
 		river1 = self.turn1 + [river1_card]
 		river2 = self.turn2 + [river2_card]
 
+		# inspo: new_bot_run20_scenario2 same Q of clubs on turn and river, but one was misdetected as 2 of clubs,
+		# throw an error.
+		num_suit_river1 = list(zip(river1[0], river1[1]))
+		duplicates = len(num_suit_river1) != len(set(num_suit_river1))
+		if duplicates:
+			raise Exception(
+				f'Two river cards on river1 detected as the same, river1 looks like : {river1}')
+		num_suit_river2 = list(zip(river2[0], river2[1]))
+		duplicates = len(num_suit_river2) != len(set(num_suit_river2))
+		if duplicates:
+			raise Exception(
+				f'Two river cards on river2 detected as the same, river2 looks like : {river2}')
+
 		# Sort the turn cards with flop so everything is in descending order
 		river1 = sorted(river1, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
 		river2 = sorted(river2, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
