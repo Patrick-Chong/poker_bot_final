@@ -297,7 +297,7 @@ def screenshot_to_float(current_stack):
 
 
 def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=None, first_time_on_street=False,
-                                                  chips_detection={}):
+                                                  chips_detection={}, stack_tracker_start_of_street={}):
 	"""
 	crop_rectangle tuple represents
 	(LEFT, UPPER, RIGHT, LOWER).
@@ -318,42 +318,54 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=
 	image_all_stacks = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png",
 											region=(600, 448, 810, 1030))
 
-	# We ENTER HERE IF it is MY TURN TO ACT and we grab stacks, **NOT** when it is first time we are on street
-	if not first_run_stacks and someone_bet:
-		first_run_stacks = []
+	# We ENTER HERE IF it is MY TURN TO ACT and someone has bet (if no one bet stack_tracker on my turn
+	# is same as at start of street)
+	if not first_run_stacks:
+		if someone_bet:
+			first_run_stacks = []
 
-		# image_all_stacks.show()
-		# breakpoint()
-		# (LEFT, UPPER, RIGHT, LOWER).
-		# TODO: 4.84 was 484, but after adjusting it detected '.'
-		# Below stack_segments detects my stack first and then goes clockwise
-		stack_segments = [(285, 993, 390, 1026),
-						  (0, 690, 93, 721),
-						  (47, 283, 143, 308),
-						  (299, 40, 382, 69),
-						  (546, 283, 630, 309),
-						  (584, 690, 689, 721),
-						  ]
-		for pos, stack_position in enumerate(stack_segments, 1):
-			# if pos == 1:
-				# start with my stack and go round clockwise
-			cropped_im = image_all_stacks.crop(stack_position)
+			# image_all_stacks.show()
+			# breakpoint()
+			# (LEFT, UPPER, RIGHT, LOWER).
+			# TODO: 4.84 was 484, but after adjusting it detected '.'
+			# Below stack_segments detects my stack first and then goes clockwise
+			stack_segments = [(285, 993, 390, 1026),
+							  (0, 690, 93, 721),
+							  (47, 283, 143, 308),
+							  (299, 40, 382, 69),
+							  (546, 283, 630, 309),
+							  (584, 690, 689, 721),
+							  ]
+			for pos, stack_position in enumerate(stack_segments, 1):
+				# if pos == 1:
+					# start with my stack and go round clockwise
+				cropped_im = image_all_stacks.crop(stack_position)
 
-			cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png")
-			# cropped_im.show()
-			cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png"
-			im = Image.open(cropped_im_path)
-			new_im = im.resize((140, 45))
-			# new_im.show()
-			current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
-			current_stack = current_stack[:len(current_stack) - 1]
-			first_run_stacks.append(current_stack)
-		print(f'stacks from MY TURN TO ACT looks like:\n'
-			  f'{first_run_stacks}')
-		logger.info(f'stacks from MY TURN TO ACT looks like:\n'
-					f'{first_run_stacks}')
+				# if player in pos has not bet, then his stack would be same as start stack,
+				# so set it directly to avoid additional detection
+				if not chips_detection.get(pos):
+					first_run_stacks.append(stack_tracker_start_of_street.get(pos, 0))
+					continue
 
-	# first_run_stacks is a list where I append each stack starting from mind going clockwise
+				cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png")
+				# cropped_im.show()
+				cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png"
+				im = Image.open(cropped_im_path)
+				new_im = im.resize((140, 45))
+				# new_im.show()
+				current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
+				current_stack = current_stack[:len(current_stack) - 1]
+				first_run_stacks.append(current_stack)
+			print(f'stack_tracker_my_turn looks like:\n'
+				  f'{first_run_stacks}')
+			logger.info(f'stack_tracker_my_turn looks like:\n'
+						f'{first_run_stacks}')
+
+		# No one bet, so set stack_tracker_my_turn to stack_tracker_start_of_street
+		else:
+			first_run_stacks = stack_tracker_start_of_street
+
+	# first_run_stacks is a list where I append each stack starting from mine going clockwise
 	current_pos = my_position
 	if first_run_stacks:
 		for current_stack in first_run_stacks:

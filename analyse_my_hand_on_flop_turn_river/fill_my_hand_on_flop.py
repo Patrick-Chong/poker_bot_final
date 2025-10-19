@@ -1142,6 +1142,9 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_pair_of_aces_one_toned_or_dry_flop1 = self.flopped_pair_of_aces_one_toned_or_dry_flop_gen[0]
         self.flopped_pair_of_aces_one_toned_or_dry_flop2 = self.flopped_pair_of_aces_one_toned_or_dry_flop_gen[1]
 
+
+        # top pair on one-toned flop where top pair is above 10, and two other cards above 10 with one being ace
+
         # top two pair above 10 helper- it is used in two places below at least
         self.top_two_pair_above_ten_generator = self.top_two_pair_above_ten()
         self.flopped_top_two_pair_above_ten_flop1 = self.top_two_pair_above_ten_generator[0]

@@ -293,7 +293,7 @@ def screenshot_to_float(current_stack):
 
 
 def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=None, first_time_on_street=False,
-                                                  chips_detection={}):
+                                                  chips_detection={}, stack_tracker_start_of_street={}):
 	"""
 	crop_rectangle tuple represents
 	(LEFT, UPPER, RIGHT, LOWER).

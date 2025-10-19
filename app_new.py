@@ -585,7 +585,8 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
     # Then need to adjust validate stacks, because now we don't have all the stacks and only those
     # who have bet, but then do we even need it?; I think need to adjust validation to
     # account for the fact that we are only capturing stacks of those who have BET.
-    stack_tracker_my_turn_on_flop, pot_size, fold_tracker, total_pot_incl_bets = get_stack_sizes_and_pot_size_and_fold_tracker(my_position, chips_detection=chips_detection)
+    stack_tracker_my_turn_on_flop, pot_size, fold_tracker, total_pot_incl_bets = get_stack_sizes_and_pot_size_and_fold_tracker(
+        my_position, chips_detection=chips_detection, stack_tracker_start_of_street=stack_tracker_start_of_street)
 
     stack_tracker_start_of_street, stack_tracker_my_turn_on_flop = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_flop,
                                                                                            my_position, fold_tracker, total_pot_incl_bets=total_pot_incl_bets)
@@ -695,7 +696,7 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
 
     pos_of_bettor_on_flop = extra_information.get('pos_of_bettor_on_flop')
     stack_tracker_my_turn_on_turn, pot_size, fold_tracker, total_pot_incl_bets= get_stack_sizes_and_pot_size_and_fold_tracker(
-        my_position, chips_detection=chips_detection)
+        my_position, chips_detection=chips_detection, stack_tracker_start_of_street=stack_tracker_start_of_street)
     stack_tracker_start_of_street, stack_tracker_my_turn_on_turn = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_turn,
                                                                                            my_position, fold_tracker, total_pot_incl_bets=total_pot_incl_bets)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
@@ -821,7 +822,8 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
     chips_detection = detect_chips_in_front_of_players(my_position)
 
     pos_of_bettor_on_turn = extra_information.get('pos_of_bettor_on_turn')
-    stack_tracker_my_turn_on_river, pot_size, fold_tracker, total_pot_incl_bets = get_stack_sizes_and_pot_size_and_fold_tracker(my_position, chips_detection=chips_detection)
+    stack_tracker_my_turn_on_river, pot_size, fold_tracker, total_pot_incl_bets = get_stack_sizes_and_pot_size_and_fold_tracker(
+        my_position, chips_detection=chips_detection, stack_tracker_start_of_street=stack_tracker_start_of_street)
     stack_tracker_start_of_street, stack_tracker_my_turn_on_river = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_river,
                                                                                             my_position, fold_tracker, total_pot_incl_bets=total_pot_incl_bets)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
