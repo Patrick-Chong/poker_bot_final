@@ -851,7 +851,8 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
                                                         hand_ratings_river1_summary, hand_ratings_river2_summary,
                                                         has_it_been_three_bet, no_players_in_pot,
                                                         my_SPR_before_any_betting, SPR_of_table_not_including_me,
-                                                        am_i_in_position_to_bettor, pos_of_bettor_on_turn, chips_detection)
+                                                        am_i_in_position_to_bettor, pos_of_bettor_on_turn, chips_detection,
+                                                        biggest_bet, pot_size)
     higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
     if extra_information.get('i_bet_on_turn'):
         if my_SPR_before_any_betting <= 0.5 or higest_SPR_of_other_players_in_pot <= 0.5:

@@ -153,6 +153,10 @@ class FillMyHandOnRiver:
         self.rivered_what_flush_on_board_paired_river1 = self.rivered_what_flush_on_board_paired_river_gen[0]
         self.rivered_what_flush_on_board_paired_river2 = self.rivered_what_flush_on_board_paired_river_gen[1]
 
+        # inspo: new_bot_run20_scenario1 where K J 10 on turn and Q hit on the river
+        self.straight_got_easier_to_make_on_river_gen = self.straight_got_easier_to_make_on_river()
+        self.straight_got_easier_to_make_on_river1 = self.straight_got_easier_to_make_on_river_gen[0]
+        self.straight_got_easier_to_make_on_river2 = self.straight_got_easier_to_make_on_river_gen[1]
 
         # new_bot_run5_scenario1 inspiration
         # TODO: have a think; I am not nullifying if flush completed with board pair; but I do nullify if I have the flush**
@@ -1093,3 +1097,19 @@ class FillMyHandOnRiver:
             elif num_of_flush_suit_river2 == 14:
                 rivered_what_flush_on_board_paired_river2 = 'nut'
         return rivered_what_flush_on_board_paired_river1, rivered_what_flush_on_board_paired_river2
+
+    def straight_got_easier_to_make_on_river(self):
+        """inspo: new_bot_run20_scenario1 where K J 10 on turn and Q hit on the river"""
+        straight_got_easier_to_make_on_river1 = False
+        straight_got_easier_to_make_on_river2 = False
+
+        # river 1
+        if self.AMHOT.two_card_combi_completing_straight_on_turn1:
+            if any(num in self.river1_nums for num in self.AMHOT.two_card_combi_completing_straight_on_turn1[0]):
+                straight_got_easier_to_make_on_river1 = True
+        # river 2
+        if self.AMHOT.two_card_combi_completing_straight_on_turn2:
+            if any(num in self.river2_nums for num in self.AMHOT.two_card_combi_completing_straight_on_turn2[0]):
+                straight_got_easier_to_make_on_river2 = True
+
+        return straight_got_easier_to_make_on_river1, straight_got_easier_to_make_on_river2

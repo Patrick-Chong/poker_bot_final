@@ -730,6 +730,42 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         else:
             return 'FOLD', False
 
+    def special_case_checker(self, AMHOF, AMHOR, AMHOT, hand_ratings_river1_summary,
+                             hand_ratings_river2_summary, guy_to_right_bet_size,
+                             extra_information, has_it_been_three_bet, no_players_to_act_ahead_of_me,
+                             higest_SPR_of_other_players_in_pot, my_SPR_before_any_betting, no_players_in_pot,
+                             in_position, chips_detection, highest_spr_of_bettors_and_callers,
+                             biggest_bet, pot_size):
+        """
+        Will hold special cases where we deviate from the usual play, which is often
+        times generic that covers a wide range.
+        """
+        # Special case 1:
+        # new_bot_run20 scenario1; was running through directly below this;
+        # where K J 10 on turn and Q hit on the river making it easier to have nut straight
+        # what's more is I have nothing much (top pair) on the other river.
+        # Prefer a check (potentially fold) - if nothing changed on the other turn, but hopefully it
+        # goes check check
+        # N.B. our SPR is <= 1.5 in this case*** check that if it is more than 0.7 sized bet, then fold.
+        if (AMHOT.turned_nut_straight_turn1 and AMHOR.straight_got_easier_to_make_on_river1 and not any(
+                hand_ratings_river2_summary[rated] for rated in hand_ratings_river2_summary)) or \
+            (AMHOT.turned_nut_straight_turn2 and AMHOR.straight_got_easier_to_make_on_river2 and not any(
+                hand_ratings_river1_summary[rated] for rated in hand_ratings_river1_summary)):
+            if not guy_to_right_bet_size:
+                return True, 'CALL', False
+            else:
+                # checking highest_spr_of_bettors_and_callers may not do it, because if a shorty bets and someone
+                # with high SPR calls? I think only way to do it is to check the bet size.
+                if my_SPR_before_any_betting >= 0.65 and biggest_bet >= 0.65*pot_size:
+                    print('special_case hit on river, FOLDING')
+                    logger.info('special_case hit on river, FOLDING')
+                    return True, 'FOLD', False
+                else:
+                    return True, 'CALL', False
+
+        return None, 'filler', 'filler'
+
+
     def overhouse_on_river_play(self, AMHOR, AMHOT, hand_ratings_river1_summary, hand_ratings_river2_summary,
                                 guy_to_right_bet_size, extra_information, has_it_been_three_bet,
                                 higest_SPR_of_other_players_in_pot, my_SPR_before_any_betting):
@@ -786,7 +822,8 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                                       hand_ratings_river1_summary, hand_ratings_river2_summary,
                                       has_it_been_three_bet, no_players_in_pot,
                                       my_SPR_before_any_betting, SPR_of_table_not_including_me,
-                                      am_i_in_position_to_bettor, pos_of_bettor_on_turn, chips_detection):
+                                      am_i_in_position_to_bettor, pos_of_bettor_on_turn, chips_detection,
+                                      biggest_bet, pot_size):
         """
         1) Non-shared nuts
             - nut flush
@@ -876,6 +913,13 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         # shared nuts on one board and SPR <= 1 on river
         if hand_ratings_river1_summary.get('shared_nuts') or hand_ratings_river2_summary.get('shared_nuts'):
             if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
+                check_special_case, action, check_raise = self.special_case_checker(AMHOF, AMHOR, AMHOT, hand_ratings_river1_summary,
+                                                                                    hand_ratings_river2_summary, guy_to_right_bet_size,
+                                                                                    extra_information, has_it_been_three_bet, no_players_to_act_ahead_of_me,
+                                                                                    higest_SPR_of_other_players_in_pot, my_SPR_before_any_betting, no_players_in_pot,
+                                                                                    in_position, chips_detection, highest_spr_of_bettors_and_callers, biggest_bet, pot_size)
+                if check_special_case:
+                    return action, check_raise
                 # SPR too shallow to do anything but get it in
                 return 'BET', False
             if extra_information.get('checked_on_flop') or extra_information.get('i_bet_on_flop'):

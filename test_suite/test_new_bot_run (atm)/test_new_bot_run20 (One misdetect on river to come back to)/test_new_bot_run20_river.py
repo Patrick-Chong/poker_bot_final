@@ -18,7 +18,7 @@ class TestFlopScenarios:
                      my_SPR_before_any_betting, has_it_been_three_bet,
                      no_players_in_pot, river1, river2,
                      flop1, flop2, turn1, turn2, SPR_of_table_not_including_me, am_i_in_position_to_bettor,
-                     pos_of_bettor_on_turn, chips_detection):
+                     pos_of_bettor_on_turn, chips_detection, biggest_bet):
         # below are not relevant to what I am testing, so 'mock' them out
         AMHOF = FillHandOnFlop(num_list, suit_list, flop1, flop2, my_position, extra_information)
         AMHOT = FillMyHandOnTurn(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
@@ -30,7 +30,8 @@ class TestFlopScenarios:
                                                                                       hand_ratings_river1_summary, hand_ratings_river2_summary,
                                                                                       has_it_been_three_bet, no_players_in_pot,
                                                                                       my_SPR_before_any_betting, SPR_of_table_not_including_me,
-                                                                                      am_i_in_position_to_bettor, pos_of_bettor_on_turn, chips_detection)
+                                                                                      am_i_in_position_to_bettor, pos_of_bettor_on_turn, chips_detection,
+                                                                                      biggest_bet, pot_size)
 
         return action_on_flop, check_raise_hand_condition
 
@@ -40,35 +41,62 @@ class TestScenarios(TestFlopScenarios):
     # scenario1 11:22
     def test_bot_run_scenario1(self):
         """
-        TODO: not added yet below is from annother bot run.
-
         Look at river card and from my turn bet, it's much easier to have nut straight; should not be betting on the river.
+
+        On the turn I have nut AKQJ10 straight and was aggressor;
+        the turn cards had K J 10 5, and on river the Q hit, no flush completed.
+        (Note that the AKQJ10 straight was completed on flop! And checked around.
+        Which is why I bet on the turn)
+
+        Other turn straight completed too K J 5 9;
+        And I just have top pair of kings
+
+        The SPR on the turn was 7 for most.
 
         If I had two pair with top pair on the other river, then given SPR no issue betting,
         but with just top pair should not bet, see the results.
+
+        CODEWISE:
+        - if there is a 4 card straight on the river where turn had 3 of those straight cards.
+        Check (consider folding) if on other board I don't have much, as odds are I am getting 3/4ed.
+
+        If a full SPR bet of 1 on the river, when other turn did not change nuts, fold.
+        Or since I am OOP, check.
+        I coded it as >= 0.65 pot size then FOLD.
+
+        ******
+        N.B. TIP: way to code it is to check that the straight is closed, then on the river,
+        check two_card_combi_complete_straight_on_turn[0] and if one of those cards hits on
+        the river, then you have this situation.
+        *****
         """
-        my_position = 1
-        num_list = [13, 12, 9, 8, 5, 4]
-        suit_list = ['D', 'D', 'H', 'D', 'D', 'C']
-        big_blind = 1
+        my_position = 2
+        num_list = [14, 13, 12, 7, 4, 3]
+        suit_list = ['S', 'S', 'C', 'H', 'D', 'S']
+        big_blind = 0.4
 
-        pot_size = 18
-        chips_detection = {6: False, 1: False, 2: False, 3: False, 4: False, 5: False}
-        guy_to_right_bet_size = False
+        pot_size = 28.8
+        total_pot_incl_bets = 28.8
+        biggest_bet = 20
+        chips_detection = {2: False, 3: False, 4: False, 5: True, 6: False, 1: False}
+        guy_to_right_bet_size = True
         has_it_been_three_bet = False
-        no_players_to_act_ahead_of_me = 1
-        no_players_in_pot = 2
-        my_SPR_before_any_betting = 13
-        SPR_of_table_not_including_me = {6:0, 2: 0.0, 3: 0.0, 4: 0.0, 5:15}
+        fold_tracker = {3: False, 4: True, 5: True, 6: False, 1: True, 2: False}
+        no_players_to_act_ahead_of_me = 2
+        no_players_in_pot = 3
+        my_SPR_before_any_betting = 1.48
+        SPR_of_table_not_including_me = {3: 0.33, 4: 0.0, 5: 0.0, 6: 1.41, 1: 0.0}
+        stack_tracker_start_of_street = {2: 42.54, 3: 9.47, 4: 0, 5: 0, 6: 40.7, 1: 0}
+        stack_tracker_my_turn_on_river = {}
         am_i_in_position_to_bettor = False
-        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': True,
-                             'checked_on_flop': False, 'pos_of_bettor_on_flop': 5, 'i_bet_on_turn': False,
-                             'opp_bet_on_turn': False, 'checked_on_turn': False, 'pos_of_bettor_on_turn': None}
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
+                             'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': True,
+                             'opp_bet_on_turn': False, 'checked_on_turn': False, 'pos_of_bettor_on_turn': None,
+                             'my_on_river_action': 'BET'}
 
-
-        flop1, flop2 = [[14, 'S'], [11, 'D'], [3, 'S']], [[8, 'H'], [8, 'C'], [5, 'H']]
-        turn1, turn2 = [[14, 'S'], [11, 'D'], [4, 'H'], [3, 'S']], [[8, 'H'], [8, 'C'], [7, 'D'], [5, 'H']]
-        river1, river2 = [[14, 'S'], [13, 'C'], [11, 'D'], [4, 'H'], [3, 'S']], [[12, 'C'], [8, 'H'], [8, 'C'], [7, 'D'], [5, 'H']]
+        flop1, flop2 = [[13, 'H'], [11, 'D'], [10, 'D']], [[13, 'D'], [11, 'S'], [5, 'C']]
+        turn1, turn2 = [[13, 'H'], [11, 'D'], [10, 'D'], [5, 'S']], [[13, 'D'], [11, 'S'], [9, 'C'], [5, 'C']]
+        river1, river2 = [[13, 'H'], [12, 'S'], [11, 'D'], [10, 'D'], [5, 'S']], [[13, 'D'], [11, 'S'], [9, 'C'], [8, 'D'], [5, 'C']]
 
         pos_of_bettor_on_turn = None
         AMHOF = FillHandOnFlop(num_list, suit_list, flop1, flop2, my_position, extra_information)
@@ -90,7 +118,8 @@ class TestScenarios(TestFlopScenarios):
                                                                          flop1, flop2, turn1, turn2,
                                                                          SPR_of_table_not_including_me,
                                                                          am_i_in_position_to_bettor,
-                                                                         pos_of_bettor_on_turn, chips_detection)
+                                                                         pos_of_bettor_on_turn, chips_detection,
+                                                                         biggest_bet)
         breakpoint()
         assert action_on_river == 'BET'
         assert not check_raise_hand_condition
@@ -160,7 +189,8 @@ class TestScenarios(TestFlopScenarios):
                                                                          flop1, flop2, turn1, turn2,
                                                                          SPR_of_table_not_including_me,
                                                                          am_i_in_position_to_bettor,
-                                                                         pos_of_bettor_on_turn, chips_detection)
+                                                                         pos_of_bettor_on_turn, chips_detection,
+                                                                         biggest_bet)
         breakpoint()
         assert action_on_river == 'BET'
         assert not check_raise_hand_condition
