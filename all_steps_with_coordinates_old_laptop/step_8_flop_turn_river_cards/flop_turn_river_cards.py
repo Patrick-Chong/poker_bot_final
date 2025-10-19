@@ -208,7 +208,7 @@ class TheFlop:
 					cropped_im.save(f"{sys.path[0]}/photo_dump/flop1_card.png")
 					cropped_im_path = f"{sys.path[0]}/photo_dump/flop1_card.png"
 					new_im = Image.open(cropped_im_path)
-					new_im.show()
+					# new_im.show()
 					current_num = pytesseract.image_to_string(cropped_im, config='--psm 6')
 					flop1_num.append(current_num)
 					# get suit of the card
@@ -218,7 +218,7 @@ class TheFlop:
 					cropped_im.save(f"{sys.path[0]}/photo_dump/flop2_card.png")
 					cropped_im_path = f"{sys.path[0]}/photo_dump/flop2_card.png"
 					new_im = Image.open(cropped_im_path)
-					new_im.show()
+					# new_im.show()
 					current_num = pytesseract.image_to_string(cropped_im, config='--psm 6')
 					flop2_num.append(current_num)
 					# get suit of the card
@@ -326,9 +326,9 @@ class TheTurn(TheFlop):
 		(LEFT, UPPER, RIGHT, LOWER)
 		"""
 		turn1_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_turn1.png", region=(
-			969, 743, 28, 30))
+			966, 743, 29, 30))
 		turn2_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_turn2.png", region=(
-			966, 858, 28, 30))
+			964, 858, 28, 30))
 		turn1_image_path = f"{sys.path[0]}/photo_dump/ss_of_turn1.png"
 		turn2_image_path = f"{sys.path[0]}/photo_dump/ss_of_turn2.png"
 		# turn1_image.show()
@@ -430,7 +430,7 @@ class TheRiver(TheTurn):
 		(LEFT, UPPER, RIGHT, LOWER)
 		"""
 		river1_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_river1.png", region=(
-			1062, 742, 28, 32))
+			1060, 742, 28, 32))
 		river2_image = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/ss_of_river2.png", region=(
 			1057, 859, 28, 29))
 		river1_image_path = f"{sys.path[0]}/photo_dump/ss_of_river1.png"
@@ -511,8 +511,8 @@ class TheRiver(TheTurn):
 		return river1, river2
 
 
-x = TheFlop()
-print(x.detect_flop_nums_and_suit())
+# x = TheFlop()
+# print(x.detect_flop_nums_and_suit())
 
 # y = TheTurn()
 # print(y.detect_turn_nums_and_suit())
