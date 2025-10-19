@@ -32,23 +32,22 @@ def detect_if_cards_in_hand(my_position):
 	"""
 	# App coordinates
 	big_ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/big_ss.png",
-								  region=(545, 375, 815, 1030))
+		region=(535, 375, 815, 1030))
 	# big_ss.show()
-	# breakpoint()
 
 	# Grab stacks from each position in the ssAdd commentMore actions
 	image_all_stacks = Image.open(f"{sys.path[0]}/photo_dump/big_ss.png")
 	# (LEFT, UPPER, RIGHT, LOWER).
 
-	stack_segments = [(0, 661, 80, 717),
-					  (48, 256, 125, 318),
-					  (415, 20, 493, 80),
-					  (661, 258, 741, 312),
-					  (715, 660, 790, 720),
+	stack_segments = [(0, 618, 72, 665),
+					  (46, 224, 121, 274),
+					  (393, 0, 472, 50),
+					  (637, 228, 704, 270),
+					  (680, 620, 758, 673),
 					  ]
 	image_paths = []
 	for pos, image_segment in enumerate(stack_segments, 1):
-		# if pos == 5:
+		# if pos == 3:
 		cropped_im = image_all_stacks.crop(image_segment)
 		# cropped_im.show()
 		# breakpoint()
@@ -90,7 +89,7 @@ def detect_if_cards_in_hand(my_position):
 	return fold_tracker
 
 
-def get_total_pot_including_bets(image_all_stacks, pot_size):
+def get_total_pot_including_bets(image_all_stacks):
 	"""
 		crop_rectangle tuple represents
 		(LEFT, UPPER, RIGHT, LOWER).
@@ -309,6 +308,7 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=
 	As a reminder, everytime you use pytesseract to read numbers from image, it will add a /n to the end of the string.
 	"""
 	fold_tracker = detect_if_cards_in_hand(my_position)
+	# breakpoint()
 	stack_tracker = dict()
 	someone_bet = True if any(bet for bet in chips_detection.values() if bet) else False
 
@@ -403,8 +403,8 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=
 
 	if not first_time_on_street:
 		pot_size = get_pot_size(image_all_stacks)
-		pot_size = adjust_pot_size(stack_tracker, pot_size)
-		total_pot_incl_bets = get_total_pot_including_bets(image_all_stacks, pot_size)
+		total_pot_incl_bets = get_total_pot_including_bets(image_all_stacks)
+		pot_size = adjust_pot_size(stack_tracker, pot_size, total_pot_incl_bets)
 
 	else:
 		# If first time on street, I am running this detection before anyone has acted, so can set pot_size and total_pot_size the

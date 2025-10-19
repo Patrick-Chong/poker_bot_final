@@ -75,7 +75,7 @@ def click_fold_call_bet(action, chips_detection, my_position, has_it_been_three_
     to False, because it means I will be raising their bet anyway.
     And whether someone bets behind me or in front of me, the computer treats it the same.
     """
-
+    # breakpoint()
     # higest_SPR_of_other_players_in_pot use this and my_SPR_before_betting to make better decisions
     # As opp's SPR could be < 1, not just my SPR.
     if SPR_of_table_not_including_me:
@@ -88,20 +88,20 @@ def click_fold_call_bet(action, chips_detection, my_position, has_it_been_three_
         action = 'CALL'  # this is a CHECK
 
     #### ONLY here if it is FOLDING because we have moved to older street OR something went wrong in detection
-    if not it_is_my_turn:
-        while not is_it_my_turn_to_act():
-            if not check_if_my_cards_are_live():
-                # Means I have folded! So nothing to click. Wait for next hand to start
-                return
-            print('#### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####')
-            logger.info('#### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####')
-            time.sleep(1)
-
-        # Check if someone has BET, if they have, then FOLD. Otherwise, CALL/CHECK
-        from all_steps_with_coordinates_new_laptop.step_3_stack_and_pot_sizes.my_stack import get_stack_sizes_and_pot_size_and_fold_tracker
-        (stack_tracker_start_of_street, pot_size, fold_tracker,
-         total_pot_incl_bets) = get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=None,
-												                                             first_time_on_street=False)
+    # if not it_is_my_turn:
+    #     while not is_it_my_turn_to_act():
+    #         if not check_if_my_cards_are_live():
+    #             # Means I have folded! So nothing to click. Wait for next hand to start
+    #             return
+    #         print('#### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####')
+    #         logger.info('#### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####')
+    #         time.sleep(1)
+    #
+    #     # Check if someone has BET, if they have, then FOLD. Otherwise, CALL/CHECK
+    #     from all_steps_with_coordinates_new_laptop.step_3_stack_and_pot_sizes.my_stack import get_stack_sizes_and_pot_size_and_fold_tracker
+    #     (stack_tracker_start_of_street, pot_size, fold_tracker,
+    #      total_pot_incl_bets) = get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=None,
+	# 											                                             first_time_on_street=False)
 
     ### Run the clicking of whatever the action is determined to be
     if action == 'FOLD':
@@ -135,7 +135,7 @@ def click_fold_call_bet(action, chips_detection, my_position, has_it_been_three_
         pyautogui.moveTo(600, 768)
         pyautogui.write('9')
         time.sleep(1.2)
-        pyautogui.moveTo(610, 466)  # move to the top of chips pile
+        pyautogui.moveTo(630, 466)  # move to the top of chips pile
         time.sleep(1.2)
         pyautogui.moveTo(600, 768)
         time.sleep(1.2)
@@ -157,7 +157,7 @@ def click_fold_call_bet(action, chips_detection, my_position, has_it_been_three_
         print(f'# The action is {action}; BET, CALL or FOLD was not detected for some reason')
         breakpoint()
 
-# click_fold_call_bet('FOLD', 10, 5, False, check_raise_conditions_met=False)
+# click_fold_call_bet('BET', 10, 5, False, check_raise_conditions_met=False)
 
 # helpers:
 # print(pyautogui.position())
