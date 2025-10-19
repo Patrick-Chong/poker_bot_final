@@ -2,10 +2,8 @@ import logging
 logging.getLogger('PIL').setLevel(logging.ERROR)
 import sys
 from PIL import Image, ImageChops
-import pytesseract
 import pyautogui
 import numpy as np
-from pytesseract import pytesseract
 logging.basicConfig(filename='test2.txt',
                     filemode='a',
                     format='%(asctime)s, %(message)s',

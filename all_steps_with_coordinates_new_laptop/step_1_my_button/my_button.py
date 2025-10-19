@@ -5,8 +5,6 @@ Because this information doesn't change while we are in the same hand.
 """
 import logging
 logging.getLogger('PIL').setLevel(logging.ERROR)
-import os
-import pytesseract
 import sys
 from PIL import Image
 import pyautogui

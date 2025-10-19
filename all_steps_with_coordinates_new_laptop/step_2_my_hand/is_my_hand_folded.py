@@ -2,7 +2,6 @@ import logging
 logging.getLogger('PIL').setLevel(logging.ERROR)
 import sys
 import numpy as np
-import os
 from PIL import ImageChops, Image
 import pyautogui
 logging.basicConfig(filename='test2.txt',

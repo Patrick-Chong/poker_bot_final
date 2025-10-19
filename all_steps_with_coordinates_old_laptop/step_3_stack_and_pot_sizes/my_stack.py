@@ -159,7 +159,6 @@ def get_pot_size(image_all_stacks):
 	final_pot_size = ''.join(final_pot_size)  # it is a string here
 	if final_pot_size:
 		if final_pot_size[0] == '0' and len(final_pot_size) >= 2:
-			print(float(final_pot_size[0] + '.' + final_pot_size[1:]))
 			return float(final_pot_size[0] + '.' + final_pot_size[1:])
 
 	# TODO: monitor: I am going to assume that decimal place is always detected.
@@ -178,7 +177,7 @@ def get_pot_size(image_all_stacks):
 		return float(final_pot_size)
 
 
-def adjust_pot_size(stack_tracker, pot_size):
+def adjust_pot_size(stack_tracker, pot_size, total_pot_incl_bets):
 	"""Often the '.' is missed when detecting pot size, so compare it against stacks - it should never be
 	more than any stack, and if it is, check if it is bigger than 10x a few of the stacks, if so
 	then divide it by 100."""
@@ -186,18 +185,22 @@ def adjust_pot_size(stack_tracker, pot_size):
 		pot_bigger_than_stack_count = any([stack for stack in stack_tracker if pot_size > stack * 10])
 		if pot_bigger_than_stack_count:
 			return pot_size / 100
+
+	# see new_bot_run14_scenario3
+	if pot_size * 80 <= total_pot_incl_bets:
+		pot_size = pot_size * 100
 	return pot_size
 
 
 def back_up_stack_detection(stack_tracker, current_pos, fold_tracker, my_position):
 	back_up_stacks = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss_back_up.png"
 	image_all_stacks = Image.open(back_up_stacks)
-	stack_segments = [(285, 993, 390, 1026),
-					  (0, 690, 93, 721),
-					  (47, 283, 143, 308),
-					  (299, 40, 382, 69),
-					  (546, 283, 630, 309),
-					  (584, 690, 689, 721),
+	stack_segments = [(278, 934, 362, 965),
+					  (0, 644, 78, 670),
+					  (47, 248, 118, 273),
+					  (286, 14, 358, 39),
+					  (526, 248, 598, 273),
+					  (572, 643, 647, 672),
 					  ]
 	first_run_stacks = []
 	for pos, stack_position in enumerate(stack_segments, 1):
@@ -314,8 +317,9 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=
 
 	image_all_stacks = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png",
 											region=(588, 448, 810, 1030))
-	# image_all_stacks.show()
-	# We ENTER HERE IF it is MY TURN TO ACT and we grab stacks, **NOT** when it is first time we are on street
+
+	# We ENTER HERE IF it is MY TURN TO ACT and someone has bet (if no one bet stack_tracker on my turn
+	# is same as at start of street)
 	if not first_run_stacks and someone_bet:
 		first_run_stacks = []
 

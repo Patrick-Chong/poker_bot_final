@@ -22,6 +22,7 @@ def detect_yellow_strip(image):
 			yellow_count += 1
 		else:
 			non_yellow_count += 1
+
 	if yellow_count > non_yellow_count:
 		return True
 

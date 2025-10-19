@@ -88,20 +88,20 @@ def click_fold_call_bet(action, chips_detection, my_position, has_it_been_three_
         action = 'CALL'  # this is a CHECK
 
     #### ONLY here if it is FOLDING because we have moved to older street OR something went wrong in detection
-    # if not it_is_my_turn:
-    #     while not is_it_my_turn_to_act():
-    #         if not check_if_my_cards_are_live():
-    #             # Means I have folded! So nothing to click. Wait for next hand to start
-    #             return
-    #         print('#### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####')
-    #         logger.info('#### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####')
-    #         time.sleep(1)
+    if not it_is_my_turn:
+        while not is_it_my_turn_to_act():
+            if not check_if_my_cards_are_live():
+                # Means I have folded! So nothing to click. Wait for next hand to start
+                return
+            print('#### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####')
+            logger.info('#### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####')
+            time.sleep(1)
 
         # Check if someone has BET, if they have, then FOLD. Otherwise, CALL/CHECK
-        # from all_steps_with_coordinates_new_laptop.step_3_stack_and_pot_sizes.my_stack import get_stack_sizes_and_pot_size_and_fold_tracker
-        # (stack_tracker_start_of_street, pot_size, fold_tracker,
-        #  total_pot_incl_bets) = get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=None,
-		# 										                                             first_time_on_street=False)
+        from all_steps_with_coordinates_new_laptop.step_3_stack_and_pot_sizes.my_stack import get_stack_sizes_and_pot_size_and_fold_tracker
+        (stack_tracker_start_of_street, pot_size, fold_tracker,
+         total_pot_incl_bets) = get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=None,
+												                                             first_time_on_street=False)
 
     ### Run the clicking of whatever the action is determined to be
     if action == 'FOLD':

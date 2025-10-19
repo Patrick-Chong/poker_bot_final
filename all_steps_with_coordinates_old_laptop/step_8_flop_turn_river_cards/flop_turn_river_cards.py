@@ -243,9 +243,7 @@ class TheFlop:
 			print('third flop card detected as ")", setting it to 5')
 			logger.info('third flop card detected as ")", setting it to 5')
 			flop1_num[2] = '5'
-		# See latest_br5; few times J detected as 'd'
 		flop1_num = list(map(lambda x: 'J' if x == 'd' else x, flop1_num))
-		# Same as above; few times ['9', '‘7', '2'] detected, remove the extra apostrophe
 		flop1_num = list(map(lambda x: x.replace('‘', ''), flop1_num))
 
 		flop1_num, misdetected_flop = TheFlop.number_corrector(flop1_num)
@@ -472,6 +470,15 @@ class TheRiver(TheTurn):
 		if misdetected_river2:
 			river2_image.show()
 			raise Exception(f'misdetected river2_num when trying to correct numbers: river2_num looks like: {river2_num}')
+
+		if misdetected_river2 and river2_suit == 'C':
+			# twice 9 of 'C' misdetected on second river nums, so set it
+			river2_num = '9'
+			os.system("echo 'Misdetected second river nums, it is a club, setting it to 9 of clubs'")
+			os.system("say 'Misdetected second river nums, it is a club, setting it to 9 of clubs'")
+		elif misdetected_river2:
+			river2_image.show()
+			raise Exception(f'misdeteected river2_num when trying to correct numbers: river2_num looks like: {river2_num}')
 
 		# convert the river num to number if it is a face card
 		river1_num, misdetected_river1_num = self.convert_j_q_k_a(river1_num)
