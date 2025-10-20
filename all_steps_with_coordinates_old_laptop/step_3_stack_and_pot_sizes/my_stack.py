@@ -108,6 +108,8 @@ def get_total_pot_including_bets(image_all_stacks):
 
 	total_pot_size = pytesseract.image_to_string(new_im, config='--psm 6')
 	total_pot_size = total_pot_size[:len(total_pot_size) - 1]  # remove \n at the end
+	if total_pot_size == 'i)':
+		total_pot_size = '5'
 	try:
 		total_pot_size = float(total_pot_size)
 		print(f'total_pot_size looks like {total_pot_size}')
@@ -153,6 +155,8 @@ def get_pot_size(image_all_stacks):
 
 	pot_size = pytesseract.image_to_string(cropped_im, config='--psm 6')
 	pot_size = pot_size[:len(pot_size)-1]  # remove \n at the end
+	if pot_size == 'i)':
+		pot_size = '5'
 
 	final_pot_size = [char for char in pot_size if char.isdigit()]
 	final_pot_size = ''.join(final_pot_size)  # it is a string here

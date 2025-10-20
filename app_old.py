@@ -1196,8 +1196,8 @@ def run_new_hand(extra_information={},
         if not streets_completed[street_we_are_on]:
 
             # FIRST DETECTION OF STACK_TRACKER
-            big_ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png",
-                                          region=(588, 448, 810, 1030))
+            # big_ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png",
+            #                               region=(588, 448, 810, 1030))
             # big_ss.show()
             time.sleep(0.1)
             # Take a second ss in case one of stacks cannot be detected in first ss

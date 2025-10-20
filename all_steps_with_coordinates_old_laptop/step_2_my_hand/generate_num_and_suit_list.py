@@ -203,6 +203,8 @@ def generate_num_list_from_my_hand():
 			num_list[pos] = '5'
 		elif num == 'T':
 			num_list[pos] = '7'
+		elif num == 'i)':
+			num_list[pos] = '5'
 
 	# Recently (July 2025) '4,' and '5.' have been detected, when they are 4 and 5 respectively.
 	# So filter out the non-numeric characters
