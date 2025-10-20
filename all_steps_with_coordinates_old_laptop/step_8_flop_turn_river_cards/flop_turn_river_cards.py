@@ -65,7 +65,7 @@ class TheFlop:
 		valid_nums = {'1', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'}
 		corrector = {'T': '7', '1': '10', 'v': '7', 'g': '9', 'c': '9', 'S': '6', 'f': '9', 'a': '7', '&': '8',
 					 'i': '6', 'Ty': '7', 're':'7', 'v4':'7', 'V4':'7', 've':'7', 'if':'7', 'vA':'7', 't':'7',
-					 'rs':'7'}
+					 'rs':'7', 'ri':'7'}
 		# flop
 		if isinstance(num_list_or_turn_or_river_num, list):
 			for pos, i in enumerate(num_list_or_turn_or_river_num):

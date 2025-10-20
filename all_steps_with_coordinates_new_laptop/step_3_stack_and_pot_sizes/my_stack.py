@@ -409,7 +409,7 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=
 
 	if not first_time_on_street:
 		pot_size = get_pot_size(image_all_stacks)
-		total_pot_incl_bets = get_total_pot_including_bets(image_all_stacks)
+		total_pot_incl_bets = pot_size if not any(chips_detection.values()) else get_total_pot_including_bets(image_all_stacks)
 		pot_size = adjust_pot_size(stack_tracker, pot_size, total_pot_incl_bets)
 
 	else:
