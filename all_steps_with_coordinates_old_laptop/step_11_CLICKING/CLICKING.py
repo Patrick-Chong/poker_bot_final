@@ -135,7 +135,7 @@ def click_fold_call_bet(action, chips_detection, my_position, has_it_been_three_
         pyautogui.moveTo(600, 768)
         pyautogui.write('9')
         time.sleep(1.2)
-        pyautogui.moveTo(630, 466)  # move to the top of chips pile
+        pyautogui.moveTo(580, 466)  # move to the top of chips pile
         time.sleep(1.2)
         pyautogui.moveTo(600, 768)
         time.sleep(1.2)
@@ -157,7 +157,7 @@ def click_fold_call_bet(action, chips_detection, my_position, has_it_been_three_
         print(f'# The action is {action}; BET, CALL or FOLD was not detected for some reason')
         breakpoint()
 
-# click_fold_call_bet('BET', 10, 5, False, check_raise_conditions_met=False)
+click_fold_call_bet('BET', 10, 5, False, check_raise_conditions_met=False)
 
 # helpers:
 # print(pyautogui.position())
