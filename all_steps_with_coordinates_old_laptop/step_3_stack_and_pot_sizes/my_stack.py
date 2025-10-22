@@ -89,12 +89,12 @@ def detect_if_cards_in_hand(my_position):
 	return fold_tracker
 
 
-def get_total_pot_including_bets(image_all_stacks):
+def get_total_pot_including_bets(image_all_stacks, big_blind):
 	"""
 		crop_rectangle tuple represents
 		(LEFT, UPPER, RIGHT, LOWER).
 		"""
-	total_pot_size_segment = (282, 205, 367, 230)
+	total_pot_size_segment = (282, 205, 364, 230)
 	# image_all_stacks.show()
 	cropped_im = image_all_stacks.crop(total_pot_size_segment)
 	# cropped_im.show()
@@ -102,22 +102,38 @@ def get_total_pot_including_bets(image_all_stacks):
 	cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/total_pot_size.png")
 	cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/total_pot_size.png"
 	im = Image.open(cropped_im_path)
-	new_im = im.resize((110, 45))
+	new_im = im.resize((135, 45))
 	# new_im.show()
 	# breakpoint()
 
 	total_pot_size = pytesseract.image_to_string(new_im, config='--psm 6')
 	total_pot_size = total_pot_size[:len(total_pot_size) - 1]  # remove \n at the end
+
+	total_pot_size = total_pot_size.replace(":", ".")
+
 	if total_pot_size == 'i)':
 		total_pot_size = '5'
+	elif total_pot_size == 'i}':
+		total_pot_size = '3'
 	try:
 		total_pot_size = float(total_pot_size)
+		# been instances when total_pot_size is detected 790.0 when it's 7.9, then
+		# pot_size is assigned to total_pot_size (in a 0.2 BB game)
+		# Then I go all in because my stack is < 20% of pot size
+		# One check worth doing is if total_pot_size is > all stack put together OR
+		# total_pot_size is > 200X big_blind then breakpoint and say something
+		# TODO: only coding 1000X big blind, can add all stacks later if this doesn't work, it should
+		if total_pot_size >= 1000* big_blind:
+			total_pot_size = total_pot_size / 100
 		print(f'total_pot_size looks like {total_pot_size}')
 		logger.info(f'total_pot_size looks like {total_pot_size}')
 		return total_pot_size
 	except:
 		print(f'total_pot_size could not be detected, it looks like {total_pot_size}')
-		return None
+		os.system(f"echo 'total_pot_size could not be detected, it looks like {total_pot_size}'")
+		os.system(f"say 'total_pot_size could not be detected, it looks like {total_pot_size}'")
+		new_im.show()
+		breakpoint()
 
 
 def get_pot_size(image_all_stacks):
@@ -299,7 +315,7 @@ def screenshot_to_float(current_stack):
 	return current_stack
 
 
-def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=None, first_time_on_street=False,
+def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_run_stacks=None, first_time_on_street=False,
                                                   chips_detection={}, stack_tracker_start_of_street={}):
 	"""
 	crop_rectangle tuple represents
@@ -407,7 +423,7 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=
 
 	if not first_time_on_street:
 		pot_size = get_pot_size(image_all_stacks)
-		total_pot_incl_bets = get_total_pot_including_bets(image_all_stacks)
+		total_pot_incl_bets = pot_size if not any(chips_detection.values()) else get_total_pot_including_bets(image_all_stacks, big_blind)
 		pot_size = adjust_pot_size(stack_tracker, pot_size, total_pot_incl_bets)
 
 	else:
@@ -422,4 +438,8 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=
 # print(get_stack_sizes_and_pot_size_and_fold_tracker(
 # 	5, chips_detection={1:True}))
 
-
+# Test just get_total_pot_including_bets
+# image_all_stacks = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png",
+# 											region=(588, 448, 810, 1030))
+# big_blind = 0.2
+# get_total_pot_including_bets(image_all_stacks, big_blind)

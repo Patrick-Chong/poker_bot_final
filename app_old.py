@@ -579,7 +579,7 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
     # who have bet, but then do we even need it?; I think need to adjust validation to
     # account for the fact that we are only capturing stacks of those who have BET.
     stack_tracker_my_turn_on_flop, pot_size, fold_tracker, total_pot_incl_bets = get_stack_sizes_and_pot_size_and_fold_tracker(
-        my_position, chips_detection=chips_detection, stack_tracker_start_of_street=stack_tracker_start_of_street)
+        my_position, big_blind, chips_detection=chips_detection, stack_tracker_start_of_street=stack_tracker_start_of_street)
 
     stack_tracker_start_of_street, stack_tracker_my_turn_on_flop = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_flop,
                                                                                            my_position, fold_tracker, total_pot_incl_bets=total_pot_incl_bets)
@@ -589,6 +589,8 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
     # new_bot_run22 1:16
     # DO NOT move it any further down, or biggest_bet is miscalculated below!
     pot_size = pot_size * 100 if (pot_size < 1 and big_blind > 0.1) else pot_size
+    if pot_size >= 1000*big_blind:
+        pot_size = pot_size / 100
 
     # We can skip a lot of the detection if no one bet!
     biggest_bet = 0
@@ -607,7 +609,10 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
             os.system("echo 'pot size is greater than total pot size, dividing pot size by 100'")
             os.system("say 'pot size is greater than total pot size, dividing pot size by 100'")
             pot_size = pot_size / 100
-
+    if pot_size > 1000*big_blind:
+        os.system("echo 'pot size is one thousand times big blind please look'")
+        os.system("say 'pot size is one thousand times big blind please look'")
+        breakpoint()
     # Returning pos_of_bettor from this function- it will return a value only if someone bets, then on next street you have
     # more info on whether this person bets again - this is extremely handy if you are in position to them!
     am_i_in_position_to_bettor, pos_of_bettor = False, None
@@ -698,14 +703,15 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
 
     pos_of_bettor_on_flop = extra_information.get('pos_of_bettor_on_flop')
     stack_tracker_my_turn_on_turn, pot_size, fold_tracker, total_pot_incl_bets= get_stack_sizes_and_pot_size_and_fold_tracker(
-        my_position, chips_detection=chips_detection, stack_tracker_start_of_street=stack_tracker_start_of_street)
+        my_position, big_blind, chips_detection=chips_detection, stack_tracker_start_of_street=stack_tracker_start_of_street)
     stack_tracker_start_of_street, stack_tracker_my_turn_on_turn = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_turn,
                                                                                            my_position, fold_tracker, total_pot_incl_bets=total_pot_incl_bets)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     biggest_bet = 0
     guy_to_right_bet_size, has_it_been_three_bet = False, False
-    pot_size = pot_size * 100 if (
-                pot_size < 1 and big_blind > 0.1) else pot_size  # DO NOT move below biggest_bet calculation below
+    pot_size = pot_size * 100 if (pot_size < 1 and big_blind > 0.1) else pot_size  # DO NOT move below biggest_bet calculation below
+    if pot_size >= 1000*big_blind:
+        pot_size = pot_size / 100
     if any(chips_detection.values()):
         biggest_bet, has_it_been_three_bet = biggest_bet_calculation(total_pot_incl_bets, pot_size, chips_detection)
 
@@ -719,6 +725,9 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
             os.system("echo 'pot size is greater than total pot size, dividing pot size by 100'")
             os.system("say 'pot size is greater than total pot size, dividing pot size by 100'")
             pot_size = pot_size / 100
+    if pot_size > 1000*big_blind:
+        os.system("echo 'pot size is one thousand times big blind please look'")
+        breakpoint()
 
     # Returning pos_of_bettor from this function- it will return a value only if someone bets, then on next street you have
     # more info on whether this person bets again - this is extremely handy if you are in position to them!
@@ -826,7 +835,7 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
 
     pos_of_bettor_on_turn = extra_information.get('pos_of_bettor_on_turn')
     stack_tracker_my_turn_on_river, pot_size, fold_tracker, total_pot_incl_bets = get_stack_sizes_and_pot_size_and_fold_tracker(
-        my_position, chips_detection=chips_detection, stack_tracker_start_of_street=stack_tracker_start_of_street)
+        my_position, big_blind, chips_detection=chips_detection, stack_tracker_start_of_street=stack_tracker_start_of_street)
     stack_tracker_start_of_street, stack_tracker_my_turn_on_river = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_river,
                                                                                             my_position, fold_tracker, total_pot_incl_bets=total_pot_incl_bets)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
@@ -846,6 +855,8 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
         pot_size = pot_size * 100 if total_pot_incl_bets == pot_size * 100 else pot_size
 
     pot_size = pot_size * 100 if (pot_size < 1 and big_blind > 0.1) else pot_size
+    if pot_size >= 1000*big_blind:
+        pot_size = pot_size / 100
     if total_pot_incl_bets:
         pot_size = pot_size * 100 if total_pot_incl_bets == pot_size * 100 else pot_size
         if pot_size > total_pot_incl_bets:
@@ -853,6 +864,10 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
             os.system("say 'pot size is greater than total pot size, dividing pot size by 100'")
             pot_size = pot_size / 100
 
+    if pot_size > 1000*big_blind:
+        os.system("echo 'pot size is one thousand times big blind please look'")
+        os.system("say 'pot size is one thousand times big blind please look'")
+        breakpoint()
     am_i_in_position_to_bettor, pos_of_bettor = False, None
     if guy_to_right_bet_size:
         am_i_in_position_to_bettor, pos_of_bettor = am_i_in_position_to_bettor_calculator(chips_detection,
@@ -1075,6 +1090,7 @@ def get_stack_tracker_first_time_on_street(second_attempt=False):
 						  (572, 643, 647, 672),
 						  ]
     image_all_stacks = Image.open(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/{big_ss}.png")
+    # image_all_stacks.show()
     for pos, stack_position in enumerate(stack_segments, 1):
         # if pos == 1:
         # start with my stack and go round clockwise
@@ -1196,8 +1212,8 @@ def run_new_hand(extra_information={},
         if not streets_completed[street_we_are_on]:
 
             # FIRST DETECTION OF STACK_TRACKER
-            # big_ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png",
-            #                               region=(588, 448, 810, 1030))
+            big_ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png",
+                                          region=(588, 448, 810, 1030))
             # big_ss.show()
             time.sleep(0.1)
             # Take a second ss in case one of stacks cannot be detected in first ss
@@ -1209,7 +1225,7 @@ def run_new_hand(extra_information={},
             my_position, num_list, suit_list = generate_print_and_log_static_info()
 
             stack_tracker_start_of_street, pot_size, fold_tracker, total_pot_incl_bets = get_stack_sizes_and_pot_size_and_fold_tracker(
-                my_position, first_run_stacks=first_street_stacks, first_time_on_street=True)
+                my_position, big_blind, first_run_stacks=first_street_stacks, first_time_on_street=True)
 
             print(f'\nFIRST TIME ON STREET {street_we_are_on} DETAILS:'
                   f'\nfold_tracker looks like: {fold_tracker},'
