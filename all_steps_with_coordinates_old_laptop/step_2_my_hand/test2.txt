@@ -62,3 +62,7 @@
 2025-10-16,17:18:42, ######## num_list detected looks like ['A', '8', '5', '4', '2'] #########
 2025-10-16,17:18:59, ######## Misdetected a card on board, folding hand #########
 2025-10-16,17:18:59, ######## num_list detected looks like ['A', '8', '5', '4', '2'] #########
+2025-10-20,13:24:53, ######## Misdetected num_list, folding hand #########
+2025-10-20,13:24:53, ######## num_list detected looks like [] #########
+2025-10-20,13:25:11, ######## Misdetected num_list, folding hand #########
+2025-10-20,13:25:11, ######## num_list detected looks like ['A', '10', '4', '3', '2'] #########

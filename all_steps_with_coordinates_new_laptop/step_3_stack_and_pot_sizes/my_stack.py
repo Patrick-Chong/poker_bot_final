@@ -421,4 +421,4 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=
 
 
 # Stack_tracker and pot_size and fold_tracker
-# print(get_stack_sizes_and_pot_size_and_fold_tracker(5, chips_detection={1:True}))
+print(get_stack_sizes_and_pot_size_and_fold_tracker(5, chips_detection={1:True}))

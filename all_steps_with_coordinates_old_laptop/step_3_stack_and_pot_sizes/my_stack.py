@@ -89,7 +89,7 @@ def detect_if_cards_in_hand(my_position):
 	return fold_tracker
 
 
-def get_total_pot_including_bets(image_all_stacks):
+def get_total_pot_including_bets(image_all_stacks, big_blind):
 	"""
 		crop_rectangle tuple represents
 		(LEFT, UPPER, RIGHT, LOWER).
@@ -112,6 +112,14 @@ def get_total_pot_including_bets(image_all_stacks):
 		total_pot_size = '5'
 	try:
 		total_pot_size = float(total_pot_size)
+		# been instances when total_pot_size is detected 790.0 when it's 7.9, then
+		# pot_size is assigned to total_pot_size (in a 0.2 BB game)
+		# Then I go all in because my stack is < 20% of pot size
+		# One check worth doing is if total_pot_size is > all stack put together OR
+		# total_pot_size is > 200X big_blind then breakpoint and say something
+		# TODO: only coding 1000X big blind, can add all stacks later if this doesn't work, it should
+		if total_pot_size >= 1000* big_blind:
+			total_pot_size = total_pot_size / 100
 		print(f'total_pot_size looks like {total_pot_size}')
 		logger.info(f'total_pot_size looks like {total_pot_size}')
 		return total_pot_size
@@ -299,7 +307,7 @@ def screenshot_to_float(current_stack):
 	return current_stack
 
 
-def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=None, first_time_on_street=False,
+def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_run_stacks=None, first_time_on_street=False,
                                                   chips_detection={}, stack_tracker_start_of_street={}):
 	"""
 	crop_rectangle tuple represents
@@ -407,7 +415,7 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=
 
 	if not first_time_on_street:
 		pot_size = get_pot_size(image_all_stacks)
-		total_pot_incl_bets = pot_size if not any(chips_detection.values()) else get_total_pot_including_bets(image_all_stacks)
+		total_pot_incl_bets = pot_size if not any(chips_detection.values()) else get_total_pot_including_bets(image_all_stacks, big_blind)
 		pot_size = adjust_pot_size(stack_tracker, pot_size, total_pot_incl_bets)
 
 	else:
@@ -422,4 +430,8 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=
 # print(get_stack_sizes_and_pot_size_and_fold_tracker(
 # 	5, chips_detection={1:True}))
 
-
+# Test just get_total_pot_including_bets
+# image_all_stacks = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png",
+# 											region=(588, 448, 810, 1030))
+# big_blind = 0.2
+# get_total_pot_including_bets(image_all_stacks, big_blind)
