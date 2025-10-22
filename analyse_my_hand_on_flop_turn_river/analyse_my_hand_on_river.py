@@ -494,10 +494,36 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
 
         # new_bot_run4_scenario1 heads up I am OOP, I was aggressor on turn, I hit nut house with overhouse on river.
         # Other board (doesn't matter cos I won't code it for now), but straigh completed on turn and paired on river.
-        if extra_information.get('i_bet_on_turn') and no_players_in_pot == 2:
-            if not guy_to_right_bet_size:
+        if extra_information.get('i_bet_on_turn'):
+            if not guy_to_right_bet_size and no_players_in_pot == 2:
                 if AMHOR.did_i_river_quads_or_house_on_river1 == 'nut_house_with_overhouse_avail' or AMHOR.did_i_river_quads_or_house_on_river2 == 'nut_house_with_overhouse_avail':
                     return 'BET', False
+
+        # Very similar to above
+        # new_bot_run25; opp bet on turn, was checked on flop.
+        # I turned house with overhouse avail where on flop flush completed
+        # other board I have trips bcp from flop, on river I hti some house, but even with trips I would call.
+        # but check no flush or straight completed* if trips only
+        if extra_information.get('opp_bet_on_turn') and extra_information.get('checked_on_flop'):
+            if ((AMHOR.did_i_river_quads_or_house_on_river1 == 'house_with_overhouse_avail' or AMHOR.rivered_second_nut_house_tcp_river1) and
+                    (AMHOR.did_i_river_quads_or_house_on_river2 == 'some_house' or (
+                            AMHOR.did_i_river_quads_or_house_on_river2=='trips_bcp' or AMHOR.did_i_river_quads_or_house_on_river2=='trips_tcp') and
+                     not AMHOR.flush_completed_on_board_paired_river1 and not AMHOR.straight_completed_on_board_paired_river1)) or \
+                ((AMHOR.did_i_river_quads_or_house_on_river2 == 'house_with_overhouse_avail' or AMHOR.rivered_second_nut_house_tcp_river2) and
+                    (AMHOR.did_i_river_quads_or_house_on_river1 == 'some_house' or (
+                            AMHOR.did_i_river_quads_or_house_on_river1=='trips_bcp' or AMHOR.did_i_river_quads_or_house_on_river1=='trips_tcp') and
+                     not AMHOR.flush_completed_on_board_paired_river2 and not AMHOR.straight_completed_on_board_paired_river2)):
+                if no_players_in_pot == 2:
+                    if in_position:
+                        if guy_to_right_bet_size:
+                            return 'CALL', False
+                        else:
+                            return 'BET', False
+                else:
+                    # TODO: only if I am last to act? These are bluff catchers, as I don't have nuts
+                    if guy_to_right_bet_size and not has_it_been_three_bet:
+                        return 'CALL', False
+
 
         # new_bot_run5_scenario1 I have trips tcp with ace on one turn it is double paired the turn
         # On river a higher card comes where there is another one of these cards on the other river (Q in this case)
@@ -823,7 +849,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                                       has_it_been_three_bet, no_players_in_pot,
                                       my_SPR_before_any_betting, SPR_of_table_not_including_me,
                                       am_i_in_position_to_bettor, pos_of_bettor_on_turn, chips_detection,
-                                      biggest_bet, pot_size):
+                                      biggest_bet):
         """
         1) Non-shared nuts
             - nut flush

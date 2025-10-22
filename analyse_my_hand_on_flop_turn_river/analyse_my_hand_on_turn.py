@@ -1348,6 +1348,17 @@ class AnalyseTurnDecision:
                     if not guy_to_right_bet_size:
                         return 'BET', False
 
+        # Pure bluff- playing opp's hand
+        # new_bot_run25 scenario4; opp bet on flop and checked on turn, heads up and I am IP
+        # Opp's SPR on turn is between 1 and 2
+        # flop was one toned flush one board, other one nothing completed on the turn; two high and two low cards one flush draw but won't code this
+        if extra_information.get('opp_bet_on_flop') and no_players_in_pot == 2:
+            if in_position and 1 <= higest_SPR_of_other_players_in_pot <= 2:
+                if (AMHOF.flop1_one_toned and AMHOF.is_flush_draw_on_flop1 and AMHOT.did_flush_completed_on_turn1 and AMHOF.nothing_completed_flop2) or \
+                        (AMHOF.flop2_one_toned and AMHOF.is_flush_draw_on_flop2 and AMHOT.did_flush_completed_on_turn2 and AMHOF.nothing_completed_flop1):
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+
 
         # check/folding
         if not guy_to_right_bet_size:

@@ -3420,6 +3420,11 @@ class FillHandOnFlop(FlopHelper):
                     flop1_inside_straight_draw = True if flop_nums == self.flop1_nums else flop1_inside_straight_draw
                     flop2_inside_straight_draw = True if flop_nums == self.flop2_nums else flop2_inside_straight_draw
 
+            if flop_nums[0] - flop_nums[1] == 4:  # K 9 and I have Q J
+                if flop_nums[0] - 1 in self.num_list and flop_nums[0] - 2 in self.num_list:
+                    flop1_inside_straight_draw = True if flop_nums == self.flop1_nums else flop1_inside_straight_draw
+                    flop2_inside_straight_draw = True if flop_nums == self.flop2_nums else flop2_inside_straight_draw
+
         # See comments of function - check for edge case
         top_five_cards = [14, 13, 12, 11, 10]
         if not flop1_inside_straight_draw:

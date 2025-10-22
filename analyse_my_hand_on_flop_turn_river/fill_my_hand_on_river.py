@@ -168,7 +168,22 @@ class FillMyHandOnRiver:
         # TODO: N.B. BUT BEFORE I WROTE THE ABOVE, IT WAS LIKE THIS ALREADY, I.E. I WASN'T NULLIFYING STRAIGHT COMPLETED WITH BOARD PAIR OR FLUSH COMPLETE
         #   AND I WASN'T NULLIFYING FLUSH COMPLETE WITH BOARD PAIR
 
+        # straight completed on board paired river
+        self.straight_completed_on_board_paired_river_gen = self.straight_completed_on_board_paired_river()
+        self.straight_completed_on_board_paired_river1 = self.straight_completed_on_board_paired_river_gen[0]
+        self.straight_completed_on_board_paired_river2 = self.straight_completed_on_board_paired_river_gen[1]
+
+        # flush completed on board paired river
+        self.flush_completed_on_board_paired_river_gen = self.flush_completed_on_board_paired_river()
+        self.flush_completed_on_board_paired_river1 = self.flush_completed_on_board_paired_river_gen[0]
+        self.flush_completed_on_board_paired_river2 = self.flush_completed_on_board_paired_river_gen[1]
+
         # rivered straight on board paired river
+        self.rivered_straight_on_board_paired_river_gen = self.rivered_straight_on_board_paired_river()
+        self.rivered_straight_on_board_paired_river1 = self.rivered_straight_on_board_paired_river_gen[0]
+        self.rivered_straight_on_board_paired_river2 = self.rivered_straight_on_board_paired_river_gen[1]
+
+
 
 
     def my_hand_ratings_on_both_rivers(self):
@@ -1102,7 +1117,6 @@ class FillMyHandOnRiver:
         """inspo: new_bot_run20_scenario1 where K J 10 on turn and Q hit on the river"""
         straight_got_easier_to_make_on_river1 = False
         straight_got_easier_to_make_on_river2 = False
-
         # river 1
         if self.AMHOT.two_card_combi_completing_straight_on_turn1:
             if any(num in self.river1_nums for num in self.AMHOT.two_card_combi_completing_straight_on_turn1[0]):
@@ -1111,5 +1125,20 @@ class FillMyHandOnRiver:
         if self.AMHOT.two_card_combi_completing_straight_on_turn2:
             if any(num in self.river2_nums for num in self.AMHOT.two_card_combi_completing_straight_on_turn2[0]):
                 straight_got_easier_to_make_on_river2 = True
-
         return straight_got_easier_to_make_on_river1, straight_got_easier_to_make_on_river2
+
+    def straight_completed_on_board_paired_river(self):
+        straight_completed_on_board_paired_river1 = True if self.did_board_pair_on_river1 and self.two_card_combi_completing_straight_on_river1 else False
+        straight_completed_on_board_paired_river2 = True if self.did_board_pair_on_river2 and self.two_card_combi_completing_straight_on_river2 else False
+        return straight_completed_on_board_paired_river1, straight_completed_on_board_paired_river2
+
+    def flush_completed_on_board_paired_river(self):
+        flush_completed_on_board_paired_river1 = True if self.did_board_pair_on_river1 and self.did_flush_completed_on_river1 else False
+        flush_completed_on_board_paired_river2 = True if self.did_board_pair_on_river2 and self.did_flush_completed_on_river2 else False
+        return flush_completed_on_board_paired_river1, flush_completed_on_board_paired_river2
+
+    def rivered_straight_on_board_paired_river(self):
+        rivered_straight_on_board_paired_river1 = False
+        rivered_straight_on_board_paired_river2 = False
+
+        return 'to_be_completed', 'to_be_completed'

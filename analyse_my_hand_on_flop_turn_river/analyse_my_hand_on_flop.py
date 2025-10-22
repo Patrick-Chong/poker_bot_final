@@ -3018,6 +3018,19 @@ class AnalyseFlopDecision:
                  if my_SPR_before_any_betting <= 6 or highest_SPR_of_other_players_in_pot <= 6:
                      if not guy_to_right_bet_size:
                          return 'BET', False
+        # new_bot_run25_scenario11 exactly same as above but instead of tone toned I have top two pair above 10;
+        # N.B. not sure it should be considered two toned if two of the cards are > 10; less straight combis; only the AKQJ10 really.
+        # Should consider changing it
+        if (AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_top_two_pair_above_ten_flop1 and
+            AMHOF.flopped_second_nut_flush_draw_flop2 and (AMHOF.flopped_inside_straight_draw_on_flop2 or AMHOF.flopped_any_straight_or_wrap_draw_flop2)) or \
+              (AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.flopped_top_two_pair_above_ten_flop2 and
+                AMHOF.flopped_second_nut_flush_draw_flop1 and (AMHOF.flopped_inside_straight_draw_on_flop1 or AMHOF.flopped_any_straight_or_wrap_draw_flop1)):
+                 if not guy_to_right_bet_size:
+                     if in_position:
+                        return 'BET', False
+                 else:
+                     if not has_it_been_three_bet:
+                         return 'CALL', False
 
         # SEMI-BLUFF CALL if there's such a thing
         # new_bot_run25 scenario10, similar to the above
