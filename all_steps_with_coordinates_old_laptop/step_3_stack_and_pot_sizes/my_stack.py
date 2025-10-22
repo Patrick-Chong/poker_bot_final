@@ -94,7 +94,7 @@ def get_total_pot_including_bets(image_all_stacks, big_blind):
 		crop_rectangle tuple represents
 		(LEFT, UPPER, RIGHT, LOWER).
 		"""
-	total_pot_size_segment = (281, 205, 365, 230)
+	total_pot_size_segment = (282, 205, 364, 230)
 	# image_all_stacks.show()
 	cropped_im = image_all_stacks.crop(total_pot_size_segment)
 	# cropped_im.show()
@@ -102,14 +102,19 @@ def get_total_pot_including_bets(image_all_stacks, big_blind):
 	cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/total_pot_size.png")
 	cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/total_pot_size.png"
 	im = Image.open(cropped_im_path)
-	new_im = im.resize((110, 45))
+	new_im = im.resize((135, 45))
 	# new_im.show()
 	# breakpoint()
 
 	total_pot_size = pytesseract.image_to_string(new_im, config='--psm 6')
 	total_pot_size = total_pot_size[:len(total_pot_size) - 1]  # remove \n at the end
+
+	total_pot_size = total_pot_size.replace(":", ".")
+
 	if total_pot_size == 'i)':
 		total_pot_size = '5'
+	elif total_pot_size == 'i}':
+		total_pot_size = '3'
 	try:
 		total_pot_size = float(total_pot_size)
 		# been instances when total_pot_size is detected 790.0 when it's 7.9, then
@@ -125,7 +130,10 @@ def get_total_pot_including_bets(image_all_stacks, big_blind):
 		return total_pot_size
 	except:
 		print(f'total_pot_size could not be detected, it looks like {total_pot_size}')
-		return None
+		os.system(f"echo 'total_pot_size could not be detected, it looks like {total_pot_size}'")
+		os.system(f"say 'total_pot_size could not be detected, it looks like {total_pot_size}'")
+		new_im.show()
+		breakpoint()
 
 
 def get_pot_size(image_all_stacks):

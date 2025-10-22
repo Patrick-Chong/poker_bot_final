@@ -589,6 +589,8 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
     # new_bot_run22 1:16
     # DO NOT move it any further down, or biggest_bet is miscalculated below!
     pot_size = pot_size * 100 if (pot_size < 1 and big_blind > 0.1) else pot_size
+    if pot_size >= 1000*big_blind:
+        pot_size = pot_size / 100
 
     # We can skip a lot of the detection if no one bet!
     biggest_bet = 0
@@ -609,6 +611,7 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
             pot_size = pot_size / 100
     if pot_size > 1000*big_blind:
         os.system("echo 'pot size is one thousand times big blind please look'")
+        os.system("say 'pot size is one thousand times big blind please look'")
         breakpoint()
     # Returning pos_of_bettor from this function- it will return a value only if someone bets, then on next street you have
     # more info on whether this person bets again - this is extremely handy if you are in position to them!
@@ -706,8 +709,9 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
     no_players_in_pot = sum(not val for val in fold_tracker.values())
     biggest_bet = 0
     guy_to_right_bet_size, has_it_been_three_bet = False, False
-    pot_size = pot_size * 100 if (
-                pot_size < 1 and big_blind > 0.1) else pot_size  # DO NOT move below biggest_bet calculation below
+    pot_size = pot_size * 100 if (pot_size < 1 and big_blind > 0.1) else pot_size  # DO NOT move below biggest_bet calculation below
+    if pot_size >= 1000*big_blind:
+        pot_size = pot_size / 100
     if any(chips_detection.values()):
         biggest_bet, has_it_been_three_bet = biggest_bet_calculation(total_pot_incl_bets, pot_size, chips_detection)
 
@@ -851,6 +855,8 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
         pot_size = pot_size * 100 if total_pot_incl_bets == pot_size * 100 else pot_size
 
     pot_size = pot_size * 100 if (pot_size < 1 and big_blind > 0.1) else pot_size
+    if pot_size >= 1000*big_blind:
+        pot_size = pot_size / 100
     if total_pot_incl_bets:
         pot_size = pot_size * 100 if total_pot_incl_bets == pot_size * 100 else pot_size
         if pot_size > total_pot_incl_bets:
@@ -860,6 +866,7 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
 
     if pot_size > 1000*big_blind:
         os.system("echo 'pot size is one thousand times big blind please look'")
+        os.system("say 'pot size is one thousand times big blind please look'")
         breakpoint()
     am_i_in_position_to_bettor, pos_of_bettor = False, None
     if guy_to_right_bet_size:
