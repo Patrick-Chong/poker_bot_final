@@ -673,6 +673,16 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     if guy_to_right_bet_size:
                         return 'CALL', False
 
+        # new_bot_run25_scenario1_2
+        # checked on flop and turn short-handed (min ber actually)
+        # one flop was paired all the way, bcp. Other board where I made second nut flush by the river
+        # nothing completed until the river.
+        # I am IP short-handed (doesn't matter position I think), I should BET
+        if (AMHOR.rivered_second_nut_flush_river1 and AMHOF.is_board_paired_on_flop2) or \
+                (AMHOR.rivered_second_nut_flush_river2 and AMHOF.is_board_paired_on_flop1):
+            if extra_information.get('checked_on_flop') and extra_information.get('checked_on_turn'):
+                if no_players_in_pot <= 3 and not guy_to_right_bet_size:
+                    return 'BET', False
 
         if guy_to_right_bet_size:
             return 'FOLD', False
