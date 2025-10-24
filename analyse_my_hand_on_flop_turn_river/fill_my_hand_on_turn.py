@@ -322,6 +322,9 @@ class FillMyHandOnTurn:
         self.turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn1 = self.nut_flush_or_wrap_draw_with_set_or_two_pair_gen[9]
         self.turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn2 = self.nut_flush_or_wrap_draw_with_set_or_two_pair_gen[11]
 
+        self.turned_nut_flush_draw_any_two_pair_with_any_with_straight_compl_turn1 = self.nut_flush_or_wrap_draw_with_set_or_two_pair_gen[12]
+        self.turned_nut_flush_draw_any_two_pair_with_any_with_straight_compl_turn2 = self.nut_flush_or_wrap_draw_with_set_or_two_pair_gen[13]
+
         self.turned_top_set_some_flush_draw_turn_gen = self.turned_top_set_some_flush_draw_turn()
         self.turned_top_set_some_flush_draw_turn1 = self.turned_top_set_some_flush_draw_turn_gen[0]
         self.turned_top_set_some_flush_draw_turn2 = self.turned_top_set_some_flush_draw_turn_gen[1]
@@ -2791,6 +2794,9 @@ class FillMyHandOnTurn:
         turned_nut_wrap_draw_some_set_turn2 = False
         turned_nut_wrap_draw_top_two_pair_or_top_pair_with_any_turn2 = False
 
+        turned_nut_flush_draw_any_two_pair_with_any_with_straight_compl_turn1 = False
+        turned_nut_flush_draw_any_two_pair_with_any_with_straight_compl_turn2 = False
+
         # nut flush draw with some set and straight completed, OR with top two pair/top pair with another pair instead of set
         turned_nut_flush_draw_some_set_with_straight_compl_turn1 = False
         turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn1 = False
@@ -2808,6 +2814,9 @@ class FillMyHandOnTurn:
                     turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_no_straight_compl_turn1 = True
                 else:
                     turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn1 = True
+            if self.any_two_pair_in_my_hand_turn1:
+                if self.did_straight_complete_on_turn1:
+                    turned_nut_flush_draw_any_two_pair_with_any_with_straight_compl_turn1 = True
         if self.turned_nut_wrap_draw_turn1 and self.turned_some_set_turn1:
             turned_nut_wrap_draw_some_set_turn1 = True
         if self.turned_nut_wrap_draw_turn1:
@@ -2826,6 +2835,9 @@ class FillMyHandOnTurn:
                     turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_no_straight_compl_turn2 = True
                 else:
                     turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn2 = True
+            if self.any_two_pair_in_my_hand_turn2:
+                if self.did_straight_complete_on_turn2:
+                    turned_nut_flush_draw_any_two_pair_with_any_with_straight_compl_turn2 = True
         if self.turned_nut_wrap_draw_turn2 and self.turned_some_set_turn2:
             turned_nut_wrap_draw_some_set_turn2 = True
         if self.turned_nut_wrap_draw_turn2:
@@ -2836,7 +2848,7 @@ class FillMyHandOnTurn:
                turned_nut_wrap_draw_some_set_turn1, turned_nut_wrap_draw_top_two_pair_or_top_pair_with_any_turn1, turned_nut_flush_draw_some_set_no_straight_compl_turn2, \
                turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_no_straight_compl_turn2, turned_nut_wrap_draw_some_set_turn2, turned_nut_wrap_draw_top_two_pair_or_top_pair_with_any_turn2, \
                turned_nut_flush_draw_some_set_with_straight_compl_turn1, turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn1, turned_nut_flush_draw_some_set_with_straight_compl_turn2, \
-               turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn2
+               turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn2, turned_nut_flush_draw_any_two_pair_with_any_with_straight_compl_turn1, turned_nut_flush_draw_any_two_pair_with_any_with_straight_compl_turn2
 
         return actual
 

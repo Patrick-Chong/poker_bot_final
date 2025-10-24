@@ -2407,7 +2407,6 @@ class FillHandOnFlop(FlopHelper):
         if flop2_nums[0] in self.num_list and flop2_nums[1] in self.num_list:
             top_two_pair_flop2 = True
 
-        # Nullify if board paired or flush completed
         # flop1
         flop_suit = [card[1] for card in self.flop1]
         if len(set(flop_suit)) == 1:
@@ -2429,6 +2428,7 @@ class FillHandOnFlop(FlopHelper):
             top_two_pair_cards_flop2 = [flop2_nums[0], flop2_nums[1]]
 
         # Nullify - I believe I should, yes we should dr16_scenario2, can create another function if I want top two pair with something completed
+        # Nullify if board paired or flush completed
         if self.flop1_straight_flush_board_paired_nullified:
             top_two_pair_flop1, top_two_pair_cards_flop1 = False, None
         if self.flop2_straight_flush_board_paired_nullified:

@@ -182,7 +182,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                                    guy_to_right_bet_size, extra_information, has_it_been_three_bet, no_players_to_act_ahead_of_me,
                                    highest_SPR_of_other_players_in_pot, my_SPR_before_any_betting, no_players_in_pot,
                                    am_i_in_position_to_bettor, lowest_SPR_of_other_players_in_pot, higest_SPR_of_other_players_in_pot,
-                                   SPR_of_table_not_including_me, in_position,
+                                   SPR_of_table_not_including_me, in_position, chips_detection,
                                    lowest_spr_of_bettors_and_callers=None, highest_spr_of_bettors_and_callers=None):
 
         # Any decent house that I have on either rivers, if SPR <= 1, then get it in
@@ -190,6 +190,19 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         if my_SPR_before_any_betting <= 1 or highest_SPR_of_other_players_in_pot <= 1:
             if AMHOR.did_i_river_quads_or_house_on_river1 in ('nut_house_with_overhouse_avail', 'nut_house', 'overhouse') or AMHOR.did_i_river_quads_or_house_on_river2 in ('nut_house_with_overhouse_avail', 'nut_house', 'overhouse'):
                 return 'BET', False
+
+        # new_bot_run16_scenario11
+        # Someone BET on flop who I was IP to, and I called
+        # on the turn one of the turns paired and I had nut house with overhouse avail, and it was checked around
+        # On the river, some other guy bet (not guy on flop), and his SPR was around 1.1/1.2. I should call.
+        # If it is the guy who BET on flop who bet, I would fold
+        if extra_information.get('checked_on_turn') and extra_information.get('opp_bet_on_flop'):
+            if not chips_detection.get('pos_of_bettor_on_flop'):
+                if highest_spr_of_bettors_and_callers <= 1.5:
+                    if (AMHOR.did_i_river_quads_or_house_on_river1 == 'nut_house_with_overhouse_avail' and not AMHOT.is_board_paired_on_flop1) or \
+                            (AMHOR.did_i_river_quads_or_house_on_river2 == 'nut_house_with_overhouse_avail' and not AMHOF.is_board_paired_on_flop2):
+                        if guy_to_right_bet_size and not has_it_been_three_bet:
+                            return 'CALL', False
 
         # dr18_scenario2 I have nut flush -> BET
         if AMHOR.did_i_river_flush_on_river1 == 'nut' or AMHOR.did_i_river_flush_on_river2 == 'nut':
@@ -934,7 +947,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                                                     guy_to_right_bet_size, extra_information, has_it_been_three_bet,
                                                     no_players_to_act_ahead_of_me, higest_SPR_of_other_players_in_pot,
                                                     my_SPR_before_any_betting, no_players_in_pot, am_i_in_position_to_bettor, lowest_SPR_of_other_players_in_pot,
-                                                    higest_SPR_of_other_players_in_pot, SPR_of_table_not_including_me, in_position,
+                                                    higest_SPR_of_other_players_in_pot, SPR_of_table_not_including_me, in_position, chips_detection,
                                                    lowest_spr_of_bettors_and_callers=lowest_spr_of_bettors_and_callers,
                                                     highest_spr_of_bettors_and_callers=highest_spr_of_bettors_and_callers)
 

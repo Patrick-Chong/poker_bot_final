@@ -1906,6 +1906,15 @@ class AnalyseTurnDecision:
                 if in_position:
                     return 'BET', False
 
+        # new_bot_run16_scenario7;
+        # i turned AKQJ10 nut straight closed, which wasn't there on flop
+        # other flop I have two pair with nut flush draw (had this on the flop actually), but even if I turn it I would play the same
+        if (AMHOT.turned_nut_straight_turn1 and AMHOT.open_or_closed_straight_turn1=='C' and not AMHOF.flopped_nut_straight_flop1 and
+            AMHOT.turned_nut_flush_draw_any_two_pair_with_any_with_straight_compl_turn2 and AMHOT.turned_nut_flush_draw_turn2) or \
+            (AMHOT.turned_nut_straight_turn2 and AMHOT.open_or_closed_straight_turn2=='C' and not AMHOF.flopped_nut_straight_flop2 and
+                AMHOT.turned_nut_flush_draw_any_two_pair_with_any_with_straight_compl_turn1 and AMHOT.turned_nut_flush_draw_turn1):
+            return 'BET', False
+
         if not guy_to_right_bet_size:
             return 'CALL', False
         return 'FOLD', False
