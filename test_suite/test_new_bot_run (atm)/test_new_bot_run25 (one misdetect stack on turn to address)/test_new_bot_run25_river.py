@@ -39,44 +39,54 @@ class TestFlopScenarios:
 class TestScenarios(TestFlopScenarios):
 
     # scenario1 7:27
-    def test_bot_run_scenario1(self):
+    def test_bot_run_scenario1_1(self):
         """
-        TODO: change below
-
         Check that had the Q on the river been on other river,
         i.e. I hit nut house with overhouse avail, that I am BETTING.
 
         Since it was min bet on flop and turn, and we are short handed,
         I am second last to act.
+
+        I think I should BET with second nut flush in position too!
+        Note however that my second nut flush was not on flop, but
+        started on turn and completed on river. Not sure that matters actually,
+        but yes second nut flush in position, IMPORTANTLY it was completed
+        on the river.
+
+        In this scenario I'll check the Q pairing, and scenario below this second
+        nut flush.
+        LET'S MAKE IT SHORT HANDED*** for second nut flush.
+
+        And for nut house with overhouse avail, any position.
+
+        Nice it does bet.
         """
-        my_position = 6
-        num_list = [9, 8, 6, 6, 4, 2]
-        suit_list = ['S', 'H', 'S', 'D', 'S', 'H']
+        my_position = 2
+        num_list = [13, 12, 11, 5, 3, 2]
+        suit_list = ['C', 'D', 'S', 'C', 'D', 'C']
         big_blind = 0.2
 
-        pot_size = 3.6
-        total_pot_incl_bets = 7.2
-        biggest_bet = 3.6
-        chips_detection = {6: False, 1: True, 2: False, 3: False, 4: False, 5: False}
-        guy_to_right_bet_size = True
+        pot_size = 9.9
+        total_pot_incl_bets = 10.6
+        biggest_bet = 0.6999999999999993
+        chips_detection = {2: False, 3: False, 4: False, 5: False, 6: False, 1: True}
+        guy_to_right_bet_size = False
         has_it_been_three_bet = False
-        fold_tracker = {1: False, 2: True, 3: True, 4: True, 5: True, 6: False}
-        no_players_to_act_ahead_of_me = 0
-        no_players_in_pot = 2
-        my_SPR_before_any_betting = 10.94
-        SPR_of_table_not_including_me = {1: 5.12, 2: 2.24, 3: 5.95, 4: 6.42, 5: 2.36}
-        stack_tracker_start_of_street = {6: 39.4, 1: 18.42, 2: 8.06, 3: 21.41, 4: 23.12, 5: 8.49}
-        stack_tracker_my_turn_on_river = {6: 39.4, 1: 14.82, 2: 0, 3: 0, 4: 0, 5: 0}
-        am_i_in_position_to_bettor = True
+        fold_tracker = {3: True, 4: True, 5: False, 6: True, 1: False, 2: False}
+        no_players_to_act_ahead_of_me = 1
+        no_players_in_pot = 3
+        my_SPR_before_any_betting = 4.45
+        SPR_of_table_not_including_me = {3: 0.0, 4: 0.0, 5: 1.85, 6: 0.0, 1: 1.04}
+        stack_tracker_start_of_street = {2: 44.08, 3: 0, 4: 0, 5: 18.35, 6: 0, 1: 10.28}
+        stack_tracker_my_turn_on_river = {2: 44.08, 3: 0, 4: 0, 5: 18.35, 6: 0, 1: 9.58}
+        am_i_in_position_to_bettor = False
         extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
                              'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False,
-                             'opp_bet_on_turn': False, 'checked_on_turn': True, 'pos_of_bettor_on_turn': None,
-                             'my_on_river_action': 'CALL'}
-        # action_on_river = CALL
+                             'opp_bet_on_turn': False, 'checked_on_turn': True, 'pos_of_bettor_on_turn': None}
 
-        flop1, flop2 = [[7, 'H'], [4, 'H'], [3, 'S']], [[14, 'S'], [6, 'C'], [2, 'S']]
-        turn1, turn2 = [[13, 'C'], [7, 'H'], [4, 'H'], [3, 'S']], [[14, 'S'], [10, 'S'], [6, 'C'], [2, 'S']]
-        river1, river2 = [[13, 'C'], [13, 'D'], [7, 'H'], [4, 'H'], [3, 'S']], [[14, 'S'], [10, 'S'], [7, 'C'], [6, 'C'], [2, 'S']]
+        flop1, flop2 = [[13, 'S'], [12, 'C'], [6, 'H']], [[9, 'D'], [8, 'S'], [8, 'C']]
+        turn1, turn2 = [[13, 'S'], [12, 'C'], [6, 'H'], [4, 'C']], [[9, 'D'], [9, 'S'], [8, 'S'], [8, 'C']]
+        river1, river2 = [[13, 'S'], [12, 'H'], [12, 'C'], [6, 'H'], [4, 'C'], ], [[9, 'D'], [9, 'S'], [8, 'S'], [8, 'C'], [3, 'C']]
 
         pos_of_bettor_on_turn = None
         AMHOF = FillHandOnFlop(num_list, suit_list, flop1, flop2, my_position, extra_information)
@@ -104,42 +114,47 @@ class TestScenarios(TestFlopScenarios):
         assert action_on_river == 'BET'
         assert not check_raise_hand_condition
 
-
-# scenario2 19:46
-    def test_bot_run_scenario2(self):
+    # scenario1 7:27
+    def test_bot_run_scenario1_2(self):
         """
-        TODO: change below
+        See test function comments above, where I have second nut flush made on river.
+        checked on flop and turn, short-handed.
+        Don't think I need ot be IP.
 
-        Folding on river when I would defo call in person
+        Other board let's say was paired since the flop.
+
+        CODEWISE:
+        - checked on flop and turn (min-bet in this case but treated as check)
+        - On river I made second nut flush, and other board was paired since the flop.
+        - Short handed we are, <= 3 people in pot.
         """
-        my_position = 6
-        num_list = [9, 8, 6, 6, 4, 2]
-        suit_list = ['S', 'H', 'S', 'D', 'S', 'H']
+        my_position = 2
+        num_list = [13, 12, 11, 5, 3, 2]
+        suit_list = ['C', 'D', 'S', 'C', 'D', 'C']
         big_blind = 0.2
 
-        pot_size = 3.6
-        total_pot_incl_bets = 7.2
-        biggest_bet = 3.6
-        chips_detection = {6: False, 1: True, 2: False, 3: False, 4: False, 5: False}
-        guy_to_right_bet_size = True
+        pot_size = 9.9
+        total_pot_incl_bets = 10.6
+        biggest_bet = 0.6999999999999993
+        chips_detection = {2: False, 3: False, 4: False, 5: False, 6: False, 1: True}
+        guy_to_right_bet_size = False
         has_it_been_three_bet = False
-        fold_tracker = {1: False, 2: True, 3: True, 4: True, 5: True, 6: False}
-        no_players_to_act_ahead_of_me = 0
-        no_players_in_pot = 2
-        my_SPR_before_any_betting = 10.94
-        SPR_of_table_not_including_me = {1: 5.12, 2: 2.24, 3: 5.95, 4: 6.42, 5: 2.36}
-        stack_tracker_start_of_street = {6: 39.4, 1: 18.42, 2: 8.06, 3: 21.41, 4: 23.12, 5: 8.49}
-        stack_tracker_my_turn_on_river = {6: 39.4, 1: 14.82, 2: 0, 3: 0, 4: 0, 5: 0}
-        am_i_in_position_to_bettor = True
+        fold_tracker = {3: True, 4: True, 5: False, 6: True, 1: False, 2: False}
+        no_players_to_act_ahead_of_me = 1
+        no_players_in_pot = 3
+        my_SPR_before_any_betting = 4.45
+        SPR_of_table_not_including_me = {3: 0.0, 4: 0.0, 5: 1.85, 6: 0.0, 1: 1.04}
+        stack_tracker_start_of_street = {2: 44.08, 3: 0, 4: 0, 5: 18.35, 6: 0, 1: 10.28}
+        stack_tracker_my_turn_on_river = {2: 44.08, 3: 0, 4: 0, 5: 18.35, 6: 0, 1: 9.58}
+        am_i_in_position_to_bettor = False
         extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
                              'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False,
-                             'opp_bet_on_turn': False, 'checked_on_turn': True, 'pos_of_bettor_on_turn': None,
-                             'my_on_river_action': 'CALL'}
-        # action_on_river = CALL
+                             'opp_bet_on_turn': False, 'checked_on_turn': True, 'pos_of_bettor_on_turn': None}
 
-        flop1, flop2 = [[7, 'H'], [4, 'H'], [3, 'S']], [[14, 'S'], [6, 'C'], [2, 'S']]
-        turn1, turn2 = [[13, 'C'], [7, 'H'], [4, 'H'], [3, 'S']], [[14, 'S'], [10, 'S'], [6, 'C'], [2, 'S']]
-        river1, river2 = [[13, 'C'], [13, 'D'], [7, 'H'], [4, 'H'], [3, 'S']], [[14, 'S'], [10, 'S'], [7, 'C'], [6, 'C'], [2, 'S']]
+        flop1, flop2 = [[13, 'S'], [12, 'C'], [6, 'H']], [[9, 'D'], [8, 'S'], [8, 'C']]
+        turn1, turn2 = [[13, 'S'], [12, 'C'], [6, 'H'], [4, 'C']], [[9, 'D'], [9, 'S'], [8, 'S'], [8, 'C']]
+        river1, river2 = [[13, 'S'], [12, 'C'], [6, 'H'], [4, 'C'],  [3, 'C']], [[12, 'H'], [9, 'D'], [9, 'S'], [8, 'S'],
+                                                                                   [8, 'C']]
 
         pos_of_bettor_on_turn = None
         AMHOF = FillHandOnFlop(num_list, suit_list, flop1, flop2, my_position, extra_information)
