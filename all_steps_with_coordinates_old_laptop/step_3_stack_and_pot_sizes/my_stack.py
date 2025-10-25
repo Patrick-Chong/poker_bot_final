@@ -129,11 +129,16 @@ def get_total_pot_including_bets(image_all_stacks, big_blind):
 		logger.info(f'total_pot_size looks like {total_pot_size}')
 		return total_pot_size
 	except:
-		print(f'total_pot_size could not be detected, it looks like {total_pot_size}')
-		os.system(f"echo 'total_pot_size could not be detected, it looks like {total_pot_size}'")
-		os.system(f"say 'total_pot_size could not be detected, it looks like {total_pot_size}'")
-		new_im.show()
-		breakpoint()
+		# print(f'total_pot_size could not be detected, it looks like {total_pot_size}')
+		# os.system(f"echo 'total_pot_size could not be detected, setting it to Nine please look'")
+		# os.system(f"say 'total_pot_size could not be detected, setting it to Nine please look'")
+
+		print('total_pot_size could not be detected, setting it to Nine please look')
+		logger.info('total_pot_size could not be detected, setting it to Nine please look')
+
+		# new_im.show()
+		# breakpoint()
+		return 9
 
 
 def get_pot_size(image_all_stacks):

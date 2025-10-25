@@ -1482,8 +1482,8 @@ class AnalyseFlopDecision:
         # I am third last to act in a 6-person pot
         # my SPR is 9, but code 7, no one bet, so BET, if someone bet and not 3-bet then call.
         if AMHOF.flopped_any_flush_draw_flop1 and AMHOF.flopped_any_flush_draw_flop2 and [
-            self.nut_flush_draw_nums_on_flop1, self.nut_flush_draw_suit_on_flop1] == [
-            self.nut_flush_draw_nums_on_flop2, self.nut_flush_draw_suit_on_flop2]:
+            AMHOF.nut_flush_draw_nums_on_flop1, AMHOF.nut_flush_draw_suit_on_flop1] == [
+            AMHOF.nut_flush_draw_nums_on_flop2, AMHOF.nut_flush_draw_suit_on_flop2]:
             if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flop1_one_toned and (
                     AMHOF.flopped_inside_straight_draw_on_flop2 or AMHOF.flopped_any_straight_or_wrap_draw_flop2)) or \
                 (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.flop2_one_toned and (
