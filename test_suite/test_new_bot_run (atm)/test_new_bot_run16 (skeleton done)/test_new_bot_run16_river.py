@@ -31,7 +31,7 @@ class TestFlopScenarios:
                                                                                       has_it_been_three_bet, no_players_in_pot,
                                                                                       my_SPR_before_any_betting, SPR_of_table_not_including_me,
                                                                                       am_i_in_position_to_bettor, pos_of_bettor_on_turn, chips_detection,
-                                                                                       biggest_bet)
+                                                                                       biggest_bet, pot_size)
 
         return action_on_flop, check_raise_hand_condition
 
@@ -334,32 +334,37 @@ class TestScenarios(TestFlopScenarios):
 # scenario6 50:25
     def test_bot_run_scenario6(self):
         """
-        TODO:change below it has not been updated.
-
-        Should defo be raising this.
+        Should be raising, after checked on flop and turn, but code out turn only, makes it so
+        that it covers more scenarios and still makes a lot of sense.
         """
-        my_position = 1
-        num_list = [13, 12, 9, 8, 5, 4]
-        suit_list = ['D', 'D', 'H', 'D', 'D', 'C']
-        big_blind = 1
+        my_position = 2
+        num_list = [14, 13, 10, 4, 4, 3]
+        suit_list = ['S', 'S', 'D', 'H', 'C', 'D']
+        big_blind = 0.2
 
-        pot_size = 18
-        chips_detection = {6: False, 1: False, 2: False, 3: False, 4: False, 5: False}
-        guy_to_right_bet_size = False
+        pot_size = 2.0
+        total_pot_incl_bets = 4.0
+        biggest_bet = 2.0
+        chips_detection = {2: False, 3: False, 4: False, 5: False, 6: False, 1: True}
+        guy_to_right_bet_size = True
         has_it_been_three_bet = False
-        no_players_to_act_ahead_of_me = 1
-        no_players_in_pot = 2
-        my_SPR_before_any_betting = 13
-        SPR_of_table_not_including_me = {6:0, 2: 0.0, 3: 0.0, 4: 0.0, 5:15}
-        am_i_in_position_to_bettor = False
-        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': True,
-                             'checked_on_flop': False, 'pos_of_bettor_on_flop': 5, 'i_bet_on_turn': False,
-                             'opp_bet_on_turn': False, 'checked_on_turn': False, 'pos_of_bettor_on_turn': None}
+        fold_tracker = {3: True, 4: False, 5: False, 6: True, 1: False, 2: False}
+        no_players_to_act_ahead_of_me = 2
+        no_players_in_pot = 4
+        my_SPR_before_any_betting = 19.9
+        SPR_of_table_not_including_me = {3: 0.0, 4: 1.73, 5: 26.32, 6: 0.0, 1: 53.6}
+        stack_tracker_start_of_street = {2: 39.8, 3: 0, 4: 3.45, 5: 52.64, 6: 0, 1: 107.2}
+        stack_tracker_my_turn_on_river = {2: 39.8, 3: 0, 4: 3.45, 5: 52.64, 6: 0, 1: 105.2}
+        am_i_in_position_to_bettor = True
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
+                             'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False,
+                             'opp_bet_on_turn': False, 'checked_on_turn': True, 'pos_of_bettor_on_turn': None,
+                             'my_on_river_action': 'CALL'}
 
 
-        flop1, flop2 = [[14, 'S'], [11, 'D'], [3, 'S']], [[8, 'H'], [8, 'C'], [5, 'H']]
-        turn1, turn2 = [[14, 'S'], [11, 'D'], [4, 'H'], [3, 'S']], [[8, 'H'], [8, 'C'], [7, 'D'], [5, 'H']]
-        river1, river2 = [[14, 'S'], [13, 'C'], [11, 'D'], [4, 'H'], [3, 'S']], [[12, 'C'], [8, 'H'], [8, 'C'], [7, 'D'], [5, 'H']]
+        flop1, flop2 = [[13, 'D'], [7, 'D'], [6, 'D']], [[11, 'D'], [9, 'S'], [6, 'H']]
+        turn1, turn2 = [[13, 'D'], [10, 'H'], [7, 'D'], [6, 'D']], [[12, 'D'], [11, 'D'], [9, 'S'], [6, 'H']]
+        river1, river2 = [[13, 'D'], [11, 'H'], [10, 'H'], [7, 'D'], [6, 'D']], [[12, 'D'], [11, 'D'], [9, 'S'], [7, 'C'], [6, 'H']]
 
         pos_of_bettor_on_turn = None
         AMHOF = FillHandOnFlop(num_list, suit_list, flop1, flop2, my_position, extra_information)
@@ -381,41 +386,57 @@ class TestScenarios(TestFlopScenarios):
                                                                          flop1, flop2, turn1, turn2,
                                                                          SPR_of_table_not_including_me,
                                                                          am_i_in_position_to_bettor,
-                                                                         pos_of_bettor_on_turn, chips_detection)
+                                                                         pos_of_bettor_on_turn, chips_detection,
+                                                                         pot_size)
         breakpoint()
         assert action_on_river == 'BET'
         assert not check_raise_hand_condition
 
 
-# scenario6 54:58
+# scenario6 54:53
     def test_bot_run_scenario7(self):
         """
         TODO:change below it has not been updated.
 
         Should defo be betting this, given how it was played on flop and turn, or at least turn.
-        """
-        my_position = 1
-        num_list = [13, 12, 9, 8, 5, 4]
-        suit_list = ['D', 'D', 'H', 'D', 'D', 'C']
-        big_blind = 1
 
-        pot_size = 18
-        chips_detection = {6: False, 1: False, 2: False, 3: False, 4: False, 5: False}
+        I was aggressor on the turn, and hit the nut straight on the river which wasn't there on the turn.
+        Other turn I have two pair.
+
+        Just to note that SPR of opp is 2, and mine is higher.
+
+        I think if SPR <= 3, should defo BET if I hit nut straight on the river when anyone bet on the turn, myself or opp,
+        because nuts changed!
+
+        It is heads up in this case, so let's add that too. Multi-way I prefer more equity on other board.
+        """
+        my_position = 3
+        num_list = [14, 12, 11, 10, 8, 3]
+        suit_list = ['C', 'S', 'D', 'H', 'C', 'S']
+        big_blind = 0.2
+
+        pot_size = 3.6
+        total_pot_incl_bets = 3.6
+        biggest_bet = 0
+        chips_detection = {3: False, 4: False, 5: False, 6: False, 1: False, 2: False}
         guy_to_right_bet_size = False
         has_it_been_three_bet = False
+        fold_tracker = {4: True, 5: False, 6: True, 1: True, 2: True, 3: False}
         no_players_to_act_ahead_of_me = 1
         no_players_in_pot = 2
-        my_SPR_before_any_betting = 13
-        SPR_of_table_not_including_me = {6:0, 2: 0.0, 3: 0.0, 4: 0.0, 5:15}
+        my_SPR_before_any_betting = 10.89
+        SPR_of_table_not_including_me = {4: 0.0, 5: 2.11, 6: 0.0, 1: 0.0, 2: 0.0}
+        stack_tracker_start_of_street = {3: 39.19, 4: 0, 5: 7.6, 6: 0, 1: 0, 2: 0}
+        stack_tracker_my_turn_on_river = {}
         am_i_in_position_to_bettor = False
-        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': True,
-                             'checked_on_flop': False, 'pos_of_bettor_on_flop': 5, 'i_bet_on_turn': False,
-                             'opp_bet_on_turn': False, 'checked_on_turn': False, 'pos_of_bettor_on_turn': None}
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
+                             'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': True,
+                             'opp_bet_on_turn': False, 'checked_on_turn': False, 'pos_of_bettor_on_turn': None,
+                             'my_on_river_action': 'CALL'}
 
-
-        flop1, flop2 = [[14, 'S'], [11, 'D'], [3, 'S']], [[8, 'H'], [8, 'C'], [5, 'H']]
-        turn1, turn2 = [[14, 'S'], [11, 'D'], [4, 'H'], [3, 'S']], [[8, 'H'], [8, 'C'], [7, 'D'], [5, 'H']]
-        river1, river2 = [[14, 'S'], [13, 'C'], [11, 'D'], [4, 'H'], [3, 'S']], [[12, 'C'], [8, 'H'], [8, 'C'], [7, 'D'], [5, 'H']]
+        flop1, flop2 = [[13, 'S'], [9, 'C'], [6, 'H']], [[6, 'C'], [3, 'H'], [2, 'C']]
+        turn1, turn2 = [[13, 'S'], [9, 'C'], [6, 'H'], [3, 'C']], [[13, 'D'], [6, 'C'], [3, 'H'], [2, 'C']]
+        river1, river2 = [[13, 'S'], [9, 'C'], [7, 'H'], [6, 'H'], [3, 'C']], [[13, 'D'], [12, 'H'], [6, 'C'], [3, 'H'], [2, 'C']]
 
         pos_of_bettor_on_turn = None
         AMHOF = FillHandOnFlop(num_list, suit_list, flop1, flop2, my_position, extra_information)
@@ -437,7 +458,8 @@ class TestScenarios(TestFlopScenarios):
                                                                          flop1, flop2, turn1, turn2,
                                                                          SPR_of_table_not_including_me,
                                                                          am_i_in_position_to_bettor,
-                                                                         pos_of_bettor_on_turn, chips_detection)
+                                                                         pos_of_bettor_on_turn, chips_detection,
+                                                                         biggest_bet)
         breakpoint()
         assert action_on_river == 'BET'
         assert not check_raise_hand_condition

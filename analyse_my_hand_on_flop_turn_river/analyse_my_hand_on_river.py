@@ -872,7 +872,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                                       has_it_been_three_bet, no_players_in_pot,
                                       my_SPR_before_any_betting, SPR_of_table_not_including_me,
                                       am_i_in_position_to_bettor, pos_of_bettor_on_turn, chips_detection,
-                                      biggest_bet):
+                                      biggest_bet, pot_size):
         """
         1) Non-shared nuts
             - nut flush
@@ -930,6 +930,19 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     if no_players_in_pot == 2:
                         if not guy_to_right_bet_size:
                             return 'BET', False
+
+        # Initially flowing through below
+        # new_bot_run16_scenario6; rivered second nut flush, flush completed on the turn and it was checked around
+        # other river I have nut straight,
+        # It's been BET, I should raise. If three-bet and only myself and opp in pot then should call, OR call anything? I think so, can change later
+        if (AMHOR.rivered_second_nut_flush_river1 and AMHOR.did_i_river_straight_on_river2=='nut_straight' and AMHOT.did_flush_completed_on_turn1) or \
+                (AMHOR.rivered_second_nut_flush_river2 and AMHOR.did_i_river_straight_on_river1 == 'nut_straight' and AMHOT.did_flush_completed_on_turn2):
+            if extra_information.get('checked_on_turn'):
+                if guy_to_right_bet_size:
+                    if not has_it_been_three_bet:
+                        return 'BET', False
+                else:
+                    return 'BET', False
 
         # new_bot_run9_1_scenario3 I have nut straight on turn and it was checked full-ring.
         # I still have nut straight on river, regardless of other board I should call a bet, and fold to any raise
@@ -1278,6 +1291,18 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
             elif no_players_to_act_ahead_of_me == 0 and not guy_to_right_bet_size:
                 return 'BET', False
 
+        # VERY SIMILAR to above, but heads up; other board I have two pair and straight is completed, and I bet on turn in this case
+        # TODO: COME BACK LATER IF SHORT STACK RAISES? or someone has SPR of 3 raises
+        if (AMHOR.did_i_river_straight_on_river1 == 'nut_straight' and not AMHOT.turned_nut_straight_turn1) or \
+                (AMHOR.did_i_river_straight_on_river2 == 'nut_straight' and not AMHOT.urned_nut_straight_turn2):
+            if extra_information.get('i_bet_on_turn') or extra_information.get('opp_bet_on_turn'):
+                if no_players_in_pot == 2 and higest_SPR_of_other_players_in_pot <= 3:
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+            if in_position:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+
         # bot_run32_scenario3 I was aggressor on turn heads up, straight completed on one turn and I just have second nut flush draw on that turn
         # other turn I have top two pair above 10, and second nut flush draw.
         # Nothing changed on the river, SPR <= 1 for both of us, checked to me.
@@ -1314,7 +1339,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         #TODO: ESPECIALLY HEADS UP
         # this is a high risk pay but worth it in a lot of situations, just writing here as a reminder
         # CAN ADD BLANKET BLUFF HERE! WORTH IT I THINK BUT LOOK AT SCENARIOS WHERE THIS HAS WORKED FOR OPP AND MYSELF
-        
+
         # check/fold - I don't have a strong enough hand
         if not guy_to_right_bet_size:
             return 'CALL', False

@@ -140,8 +140,8 @@ class FillMyHandOnTurn:
 
         # turned any flush above 10
         self.turned_nut_flush_above_ten = self.turned_nut_flush_above_ten_turn()
-        self.turned_nut_flush_above_ten_turn1 = self.turned_nut_flush_above_ten[0]
-        self.turned_nut_flush_above_ten_turn2 = self.turned_nut_flush_above_ten[1]
+        self.turned_flush_above_ten_turn1 = self.turned_nut_flush_above_ten[0]
+        self.turned_flush_above_ten_turn2 = self.turned_nut_flush_above_ten[1]
 
         # turned any flush DRAW above 10
         self.turned_flush_draw_above_ten = self.turned_flush_draw_above_ten_turn()
@@ -1089,8 +1089,7 @@ class FillMyHandOnTurn:
             two_nut_straight_blockers_accounted_for_turn2 = True if \
             (self.num_list.count(self.two_card_combi_completing_straight_on_turn2[0][0]) +
              self.turn1_nums.count(self.two_card_combi_completing_straight_on_turn2[0][0]) >= 2) or \
-            (self.num_list.count(self.two_card_combi_completing_straight_on_turn2[0][1]) +
-             self.turn1_nums.count(self.two_card_combi_completing_straight_on_turn2[0][1]) >= 2) else False
+            (self.num_list.count(self.two_card_combi_completing_straight_on_turn2[0][1]) + self.turn1_nums.count(self.two_card_combi_completing_straight_on_turn2[0][1]) >= 2) else False
 
         return two_nut_straight_blockers_accounted_for_turn1, two_nut_straight_blockers_accounted_for_turn2
 
@@ -1398,6 +1397,15 @@ class FillMyHandOnTurn:
         if 14 in self.turn2_nums:
             self.turn2_nums.remove(1)
 
+        # replace all 1's with 14's
+        two_card_straight_completing_combis_turn1 = [
+            [14 if x == 1 else x for x in combi]
+            for combi in two_card_straight_completing_combis_turn1
+        ]
+        two_card_straight_completing_combis_turn2 = [
+            [14 if x == 1 else x for x in combi]
+            for combi in two_card_straight_completing_combis_turn2
+        ]
         return (did_straight_complete_on_turn1, two_card_straight_completing_combis_turn1,
                 did_straight_complete_on_turn2, two_card_straight_completing_combis_turn2,
                 two_card_straight_completing_combis_board_paired_turn1, two_card_straight_completing_combis_board_paired_turn2)

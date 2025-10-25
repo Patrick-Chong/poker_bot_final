@@ -184,8 +184,6 @@ class FillMyHandOnRiver:
         self.rivered_straight_on_board_paired_river2 = self.rivered_straight_on_board_paired_river_gen[1]
 
 
-
-
     def my_hand_ratings_on_both_rivers(self):
         """
         N.B. The way I structured it, I don't have access to the TURN stuff here, only in the river analysis.
