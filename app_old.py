@@ -579,6 +579,8 @@ def pot_size_adjustment(pot_size, biggest_bet, big_blind, total_pot_incl_bets):
     if total_pot_incl_bets:
         pot_size = pot_size * 100 if total_pot_incl_bets == pot_size * 100 else pot_size
         if pot_size > total_pot_incl_bets:
+            print(f'pot_size looks like {pot_size}')
+            print(f'total_pot_incl_bets looks like {total_pot_incl_bets}')
             os.system("echo 'pot size is greater than total pot size, dividing pot size by 100'")
             os.system("say 'pot size is greater than total pot size, dividing pot size by 100'")
             pot_size = pot_size / 100
@@ -619,6 +621,8 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
                                                street_we_are_on, total_pot_incl_bets=total_pot_incl_bets, AMHOF=AMHOF)
 
     if pot_size > 1000*big_blind:
+        print(f'pot_size looks like: {pot_size}')
+        logger.info(f'pot_size looks like: {pot_size}')
         os.system("echo 'pot size is one thousand times big blind please look'")
         os.system("say 'pot size is one thousand times big blind please look'")
         breakpoint()
