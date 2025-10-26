@@ -78,6 +78,11 @@ class FillMyHandOnRiver:
         # Did straight flush complete
         self.two_card_straight_flush_on_river_combis = self.two_card_straight_flush_combis_on_river_generator()
 
+        # Inspo nbr16_scenario2; this is 3 of the SAME nums accounted for that is
+        self.three_nut_straight_nums_accounted_for_river_gen = self.three_nut_straight_nums_accounted_for_river()
+        self.three_nut_straight_nums_accounted_for_river1 = self.three_nut_straight_nums_accounted_for_river_gen[0]
+        self.three_nut_straight_nums_accounted_for_river2 = self.three_nut_straight_nums_accounted_for_river_gen[1]
+
         # nothing completed helper
         self.nothing_completed_on_river_generator = self.nothing_completed_on_river()
         self.nothing_completed_river1 = self.nothing_completed_on_river_generator[0]
@@ -247,7 +252,7 @@ class FillMyHandOnRiver:
         hand_ratings_river2['sth_strong_completed_on_river']['trips_tcp_no_flush_complete'] = True if self.did_i_river_quads_or_house_on_river2 == 'trips_tcp' and not self.did_flush_completed_on_river2 else False
         hand_ratings_river2['sth_strong_completed_on_river']['trips_bcp_no_flush_complete'] = True if self.did_i_river_quads_or_house_on_river2 == 'trips_bcp' and not self.did_flush_completed_on_river2 else False
         hand_ratings_river2['sth_strong_completed_on_river']['nut_house_with_overhouse_avail'] = True if self.did_i_river_quads_or_house_on_river2 == 'nut_house_with_overhouse_avail' else False
-        
+
         hand_ratings_river2['sth_strong_completed_on_river']['some_house'] = True if self.did_i_river_quads_or_house_on_river2 == 'some_house' else False
         hand_ratings_river2['sth_strong_completed_on_river']['some_flush_made_on_river'] = True if self.did_i_river_flush_on_river2 else False
         hand_ratings_river2['sth_strong_completed_on_river']['non_nut_straight_made_on_river_no_straights_avail_on_turn'] = True if self.did_i_river_straight_on_river2 == 'some_straight' else False
@@ -679,6 +684,24 @@ class FillMyHandOnRiver:
                             two_card_straight_flush_combis_on_river.append([[lowest_turn_num-1, flush_suit_river2], [lowest_turn_num-2, flush_suit_river2]])
 
         return two_card_straight_flush_combis_on_river
+
+    def three_nut_straight_nums_accounted_for_river(self):
+        """Three of the same nums that make up the nut straight accounted for in my hand and on river."""
+        three_nut_straight_nums_accounted_for_river1 = False
+        three_nut_straight_nums_accounted_for_river2 = False
+        if self.two_card_combi_completing_straight_on_river1:
+            three_nut_straight_nums_accounted_for_river1 = True if \
+                (self.num_list.count(self.two_card_combi_completing_straight_on_river1[0][0]) +
+                 self.river2_nums.count(self.two_card_combi_completing_straight_on_river1[0][0]) >= 3) or \
+                (self.num_list.count(self.two_card_combi_completing_straight_on_river1[0][1]) +
+                 self.river2_nums.count(self.two_card_combi_completing_straight_on_river1[0][1]) >= 3) else False
+        if self.two_card_combi_completing_straight_on_river2:
+            three_nut_straight_nums_accounted_for_river2 = True if \
+                (self.num_list.count(self.two_card_combi_completing_straight_on_river2[0][0]) +
+                 self.river1_nums.count(self.two_card_combi_completing_straight_on_river2[0][0]) >= 3) or \
+                (self.num_list.count(self.two_card_combi_completing_straight_on_river2[0][1]) +
+                 self.river1_nums.count(self.two_card_combi_completing_straight_on_river2[0][1]) >= 3) else False
+        return three_nut_straight_nums_accounted_for_river1, three_nut_straight_nums_accounted_for_river2
 
     def nothing_completed_on_river(self):
         nothing_completed_on_river1 = True if (not self.did_flush_completed_on_river1 and not self.did_straight_complete_on_river1 and not self.did_board_pair_on_river1) else False

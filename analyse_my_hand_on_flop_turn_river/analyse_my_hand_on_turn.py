@@ -393,6 +393,11 @@ class AnalyseTurnDecision:
         if extra_information.get('checked_on_flop'):
             # turn1
             if AMHOF.flopped_trips_tcp_flop1 and AMHOT.turned_second_nut_house_turn1 and AMHOF.flop1_nums[2] == AMHOT.turn1_nums[2]:  # i.e. a lowest non-paired card hit on the turn
+                # new_bot_run16_scenario6; other board I have made flush above 10 since flop
+                if AMHOT.turned_flush_above_ten_turn2:
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+                # new_bot_run12 see above
                 if in_position:
                     if not guy_to_right_bet_size:
                         return 'BET', False
@@ -409,6 +414,10 @@ class AnalyseTurnDecision:
                                 return 'CALL', False
             # turn2
             if AMHOF.flopped_trips_tcp_flop2 and AMHOT.turned_second_nut_house_turn2 and AMHOF.flop2_nums[2] == AMHOT.turn2_nums[2]:
+                # new_bot_run16_scenario6; other board I have made flush above 10 since flop
+                if AMHOT.turned_flush_above_ten_turn1:
+                    if not guy_to_right_bet_size:
+                        return 'BET'
                 if in_position:
                     if not guy_to_right_bet_size:
                         return 'BET', False
@@ -1082,6 +1091,8 @@ class AnalyseTurnDecision:
             if (AMHOT.turned_some_set_turn1 and AMHOT.turned_nut_straight_on_board_paired_turn2) or \
                     (AMHOT.turned_some_set_turn2 and AMHOT.turned_nut_straight_on_board_paired_turn1):
                 return 'BET', False
+
+        # new_bot_run16_scenario6
 
         # Check folding, my hand is not strong enough
         if not guy_to_right_bet_size:
@@ -2579,7 +2590,6 @@ class AnalyseTurnDecision:
                                SPR_of_table_not_including_me, pos_of_bettor_on_flop, my_position, chips_detection):
         """
         """
-
         lowest_spr_of_bettors_and_callers, highest_spr_of_bettors_and_callers = None, None
         pos_of_bettors_and_callers = [opp for opp in chips_detection if chips_detection[opp]]
         higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())

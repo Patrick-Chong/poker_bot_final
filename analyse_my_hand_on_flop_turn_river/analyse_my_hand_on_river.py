@@ -198,10 +198,10 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         # If it is the guy who BET on flop who bet, I would fold
         if extra_information.get('checked_on_turn') and extra_information.get('opp_bet_on_flop'):
             if not chips_detection.get('pos_of_bettor_on_flop'):
-                if highest_spr_of_bettors_and_callers <= 1.5:
-                    if (AMHOR.did_i_river_quads_or_house_on_river1 == 'nut_house_with_overhouse_avail' and not AMHOT.is_board_paired_on_flop1) or \
-                            (AMHOR.did_i_river_quads_or_house_on_river2 == 'nut_house_with_overhouse_avail' and not AMHOF.is_board_paired_on_flop2):
-                        if guy_to_right_bet_size and not has_it_been_three_bet:
+                if guy_to_right_bet_size and not has_it_been_three_bet:
+                    if highest_spr_of_bettors_and_callers <= 1.5:
+                        if (AMHOR.did_i_river_quads_or_house_on_river1 == 'nut_house_with_overhouse_avail' and not AMHOT.is_board_paired_on_flop1) or \
+                                (AMHOR.did_i_river_quads_or_house_on_river2 == 'nut_house_with_overhouse_avail' and not AMHOF.is_board_paired_on_flop2):
                             return 'CALL', False
 
         # dr18_scenario2 I have nut flush -> BET
@@ -314,6 +314,19 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                 # Difference between this and above is that on river2 flush could have completed or board could have paired!
                 # if not AMHOF.is_board_paired_on_flop2 and AMHOT.turned_second_nut_house_with_one_overhouse_avail_turn2:
                 #     return 'BET', False
+
+        # new_bot_run16_scenario5; was bet on flop no board paired
+        # on turn one of the board paired checked to me I am last to act
+        # on river other board paired, where I made second nut house with overhouse avail
+        # checked to me again -> BET.
+        if extra_information.get('opp_bet_on_flop'):
+            if (AMHOT.did_board_pair_on_turn2 and not AMHOT.did_board_pair_on_turn1) or (AMHOT.did_board_pair_on_turn1 and not AMHOT.did_board_pair_on_turn2):
+                if extra_information.get('checked_on_turn'):
+                    if (AMHOR.rivered_second_nut_house_with_overhouse_avail_river1 and AMHOR.did_board_pair_on_river2) or \
+                            (AMHOR.rivered_second_nut_house_with_overhouse_avail_river2 and AMHOR.did_board_pair_on_river1):
+                        if no_players_to_act_ahead_of_me == 0:
+                            if not guy_to_right_bet_size:
+                                return 'BET', False
 
         # bot_run82_scenario2 I was aggressor on turn I have nut house with overhouse avail one river
         # other river I have something rated.
@@ -697,6 +710,19 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                 if no_players_in_pot <= 3 and not guy_to_right_bet_size:
                     return 'BET', False
 
+        # BLUFF/SEMI-BLUFF
+        # new_bot_run16; heads up I am IP
+        # I have trips bcp on the flop, non-paired card is higher
+        # I bet on flop and went check check on the turn
+        # On river a flush completed on the other board that's not paired, it is a flush that is different to the flush draw on the flop
+        # Opp min-bets/checks; my_spr is 2 and his is 3; should for sure BET as semi-bluff/bluff
+        # For good measure, add that no flush completed on my trips bcp board
+        if extra_information.get('i_bet_on_flop') and extra_information.get('checked_on_turn') and no_players_in_pot == 2 and in_position:
+            if (AMHOF.trips_bcp_not_shared_flop1 and AMHOR.no_flush_completed_with_board_pair_on_river1 and (AMHOF.is_flop2_rainbow or (AMHOF.nut_flush_suit_flop2 !=AMHOR.nut_flush_suit_river2))) or \
+                    (AMHOF.trips_bcp_not_shared_flop2 and AMHOR.no_flush_completed_with_board_pair_on_river2 and (AMHOF.is_flop1_rainbow or (AMHOF.nut_flush_suit_flop1 !=AMHOR.nut_flush_suit_river1))):
+                if not guy_to_right_bet_size and my_SPR_before_any_betting <= 4 and higest_SPR_of_other_players_in_pot <= 4:
+                    return 'BET', False
+
         if guy_to_right_bet_size:
             return 'FOLD', False
         else:
@@ -773,6 +799,24 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     if not guy_to_right_bet_size and my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
                         return 'BET', False
 
+        # new_bot_run16_scenario1;
+        # checked on flop and turn and river to me where I am IP
+        # one board flush completed since flop and I have flush
+        # Other flush completed on turn, shoudl bet for sure on river
+        if (AMHOF.is_flush_completed_on_flop1 and AMHOT.did_flush_completed_on_turn2 and not AMHOR.did_board_pair_on_river1 and not AMHOR.did_board_pair_on_river2) or \
+                (AMHOF.is_flush_completed_on_flop2 and AMHOT.did_flush_completed_on_turn1 and not AMHOR.did_board_pair_on_river1 and not AMHOR.did_board_pair_on_river2):
+            if not guy_to_right_bet_size and extra_information.get('checked_on_flop') and extra_information.get('checked_on_turn'):
+                return 'BET', False
+
+        # new_bot_run16_scenario8
+        # Flush completed on river, someone bet who I am IP to, and I have nut straight on other river;
+        # it was checked on turn and neither flush nor straight had completed -> raise? Can call for now
+        # TODO: consider raise?
+        if (AMHOR.did_i_river_flush_on_river1=='some' and AMHOR.did_i_river_straight_on_river2=='nut_straight' and not AMHOT.did_flush_completed_on_turn1 and not AMHOT.turned_nut_straight_turn2) or \
+            (AMHOR.did_i_river_flush_on_river2=='some' and AMHOR.did_i_river_straight_on_river1=='nut_straight' and not AMHOT.did_flush_completed_on_turn2 and not AMHOT.turned_nut_straight_turn1):
+            if guy_to_right_bet_size and not has_it_been_three_bet and extra_information.get('checked_on_turn'):
+                return 'CALL', False
+
         # check/fold - I don't have a strong enough hand
         if not guy_to_right_bet_size:
             return 'CALL', False
@@ -818,7 +862,6 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
     def overhouse_on_river_play(self, AMHOR, AMHOT, hand_ratings_river1_summary, hand_ratings_river2_summary,
                                 guy_to_right_bet_size, extra_information, has_it_been_three_bet,
                                 higest_SPR_of_other_players_in_pot, my_SPR_before_any_betting):
-
         if AMHOR.did_i_river_quads_or_house_on_river1 == 'overhouse':
             if hand_ratings_river2_summary.get('shared_nuts'):
                 return 'BET', True
@@ -831,6 +874,10 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
             if extra_information.get('checked_on_flop') and extra_information.get('checked_on_turn'):
                 if not guy_to_right_bet_size:
                     return 'BET', False
+                else:
+                    # new_bot_run16_scenario4 - why you DO NOT want to raise it unless you have something on other river
+                    if not has_it_been_three_bet:
+                        return 'CALL', False
             else:
                 # bot_run41_scenario1
                 if not guy_to_right_bet_size:
@@ -850,6 +897,14 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                 return 'BET', True
             elif self.num_list.count(self.river2_nums[0]) >= 2:
                 return 'BET', True
+            # new_bot_run13_scenario2 ; checked on flop and turn
+            if extra_information.get('checked_on_flop') and extra_information.get('checked_on_turn'):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    # new_bot_run16_scenario4 - why you DO NOT want to raise it unless you have something on other river
+                    if not has_it_been_three_bet:
+                        return 'CALL', False
             else:
                 if not guy_to_right_bet_size:
                     if extra_information.get('opp_bet_on_turn') and no_players_to_act_ahead_of_me == 0:
@@ -1296,7 +1351,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         if (AMHOR.did_i_river_straight_on_river1 == 'nut_straight' and not AMHOT.turned_nut_straight_turn1) or \
                 (AMHOR.did_i_river_straight_on_river2 == 'nut_straight' and not AMHOT.urned_nut_straight_turn2):
             if extra_information.get('i_bet_on_turn') or extra_information.get('opp_bet_on_turn'):
-                if no_players_in_pot == 2 and higest_SPR_of_other_players_in_pot <= 3:
+                if no_players_in_pot == 2 and higest_SPR_of_other_players_in_pot <= 3 and my_SPR_before_any_betting >= 7:  # my_spr is crucial, ensures pot isn't huge*
                     if not guy_to_right_bet_size:
                         return 'BET', False
             if in_position:
@@ -1334,6 +1389,27 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     (AMHOT.did_straight_complete_on_turn2 and AMHOR.did_straight_complete_on_river2 and AMHOT.turned_top_two_pair_turn1):
                 if no_players_to_act_ahead_of_me == 0 and not guy_to_right_bet_size:
                     return 'BET', False
+
+        # SEMI-BLUFF
+        # new_bot_run16_scenario2; full ring checked on me on the river IP
+        # On river I have second nut straight with 3 of the nut straight nums accounted for
+        # other board doesn't really matter -> BET.
+        if (self.rivered_second_nut_straight_river1 and AMHOR.three_nut_straight_nums_accounted_for_river1) or \
+                (self.rivered_second_nut_straight_river2 and AMHOR.three_nut_straight_nums_accounted_for_river2):
+            if in_position and not guy_to_right_bet_size:
+                return 'BET', False
+
+        # PURE bluff heads up
+        # new_bot_run16_scenario9; heads up checked to me on river in position
+        # it was bet by opp on flop or turn
+        # on river both nut straight complete with the exact same nums; crucially this is NOT the case on the turn
+        # Should BET as a bluff on the river
+        if no_players_in_pot == 2 and in_position:
+            if extra_information.get('opp_bet_on_flop') or extra_information.get('opp_bet_on_turn'):
+                if AMHOR.two_card_combi_completing_straight_on_river1 and AMHOR.two_card_combi_completing_straight_on_river2:
+                    if AMHOR.two_card_combi_completing_straight_on_river1[0] == AMHOR.two_card_combi_completing_straight_on_river2[0]:
+                        if not guy_to_right_bet_size:
+                            return 'BET', False
 
         # TODO: one big consideration is if nuts changed on the river and you are hu or even not and it is checked to you
         #TODO: ESPECIALLY HEADS UP

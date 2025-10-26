@@ -139,9 +139,9 @@ class FillMyHandOnTurn:
         self.turned_second_nut_flush_draw_turn2 = self.turned_second_nut_flush_draw_turn_gen[1]
 
         # turned any flush above 10
-        self.turned_nut_flush_above_ten = self.turned_nut_flush_above_ten_turn()
-        self.turned_flush_above_ten_turn1 = self.turned_nut_flush_above_ten[0]
-        self.turned_flush_above_ten_turn2 = self.turned_nut_flush_above_ten[1]
+        self.turned_flush_above_ten = self.turned_nut_flush_above_ten_turn()
+        self.turned_flush_above_ten_turn1 = self.turned_flush_above_ten[0]
+        self.turned_flush_above_ten_turn2 = self.turned_flush_above_ten[1]
 
         # turned any flush DRAW above 10
         self.turned_flush_draw_above_ten = self.turned_flush_draw_above_ten_turn()
