@@ -1,5 +1,4 @@
 import logging
-logging.getLogger('PIL').setLevel(logging.INFO)
 import sys
 from PIL import Image
 import pyautogui
@@ -7,7 +6,6 @@ logging.basicConfig(filename='test2.txt',
                     filemode='a',
                     format='%(levelname)s: %(message)s',
                     level=logging.INFO)
-logger = logging.getLogger('something1')
 
 
 def detect_yellow_strip(image):

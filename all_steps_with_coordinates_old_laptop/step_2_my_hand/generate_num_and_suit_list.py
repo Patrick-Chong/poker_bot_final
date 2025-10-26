@@ -21,7 +21,6 @@ so if you apply to the above image, you will get a total of 40 x 93 =3720 pixels
 
 
 import logging
-logging.getLogger('PIL').setLevel(logging.INFO)
 import sys
 from PIL import Image
 import pytesseract
@@ -30,7 +29,6 @@ logging.basicConfig(filename='test2.txt',
                     filemode='a',
                     format='%(levelname)s: %(message)s',
                     level=logging.INFO)
-logger = logging.getLogger('something1')
 
 def convert_J_Q_K_A(num_list):
 	J_Q_K_A_converter = {'J': '11', 'Q': '12', 'K': '13', 'A': '14'}

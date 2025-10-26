@@ -1,6 +1,5 @@
 import os, pytesseract, pyautogui, logging
 
-logging.getLogger('PIL').setLevel(logging.INFO)
 import sys
 from PIL import Image, ImageChops
 import numpy as np
@@ -9,7 +8,6 @@ logging.basicConfig(filename='test2.txt',
                     filemode='a',
                     format='%(levelname)s: %(message)s',
                     level=logging.INFO)
-logger = logging.getLogger('something1')
 
 
 def calcdiff(im1_path, im2_path):
@@ -125,7 +123,7 @@ def get_total_pot_including_bets(image_all_stacks, big_blind):
 		if total_pot_size >= 1000* big_blind:
 			total_pot_size = total_pot_size / 100
 		print(f'total_pot_size looks like {total_pot_size}')
-		logger.info(f'total_pot_size looks like {total_pot_size}')
+		logging.info(f'total_pot_size looks like {total_pot_size}')
 		return total_pot_size
 	except:
 		# print(f'total_pot_size could not be detected, it looks like {total_pot_size}')
@@ -133,7 +131,7 @@ def get_total_pot_including_bets(image_all_stacks, big_blind):
 		# os.system(f"say 'total_pot_size could not be detected, setting it to Nine please look'")
 
 		print('total_pot_size could not be detected, setting it to Nine please look')
-		logger.info('total_pot_size could not be detected, setting it to Nine please look')
+		logging.info('total_pot_size could not be detected, setting it to Nine please look')
 
 		# new_im.show()
 		# breakpoint()
@@ -262,7 +260,7 @@ def back_up_stack_detection(stack_tracker, current_pos, fold_tracker, my_positio
 						stack_tracker[current_pos] = float(current_stack)
 					except:
 						print(f'tried detecting stack in pos {current_pos} looks like {current_stack} twice but failed, setting it to 0')
-						logger.info(f'tried detecting stack in pos {current_pos} looks like {current_stack} twice but failed, setting it to 0')
+						logging.info(f'tried detecting stack in pos {current_pos} looks like {current_stack} twice but failed, setting it to 0')
 						raise Exception(f'tried detecting stack in position {current_pos} twice, it looks like this the second time {current_stack}')
 			else:
 				# Note that I set stacks = '' in app.py if an empty is found; i.e. empty seat for example
@@ -383,10 +381,10 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
                 # TODO: figure a better way later? if misdetected stack of opp, set it to my stack, can't go wrong this way.
                 first_run_stacks.append(first_run_stacks[0])  # Assuming the first stack that is detected is me!!! TODO: if this is not the case, then change it.
                 print(f"stack in position {pos} detected as {pytesseract.image_to_string(new_im, config='--psm 6')} so setting it to my stack size")
-                logger.info(f"stack in position {pos} detected as {pytesseract.image_to_string(new_im, config='--psm 6')} so setting it to my stack size")
+                logging.info(f"stack in position {pos} detected as {pytesseract.image_to_string(new_im, config='--psm 6')} so setting it to my stack size")
         print(f'stacks from MY TURN TO ACT looks like:\n'
               f'{first_run_stacks}')
-        logger.info(f'stacks from MY TURN TO ACT looks like:\n'
+        logging.info(f'stacks from MY TURN TO ACT looks like:\n'
                     f'{first_run_stacks}')
 
     # first_run_stacks is a list where I append each stack starting from mind going clockwise
@@ -417,7 +415,7 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
                             # Try detecting stacks a second time
                             print(f'stack in pos {current_pos} could not be detected, looks like {current_stack},'
                                   f'trying to detect it a second time')
-                            logger.info(f'stack in pos {current_pos} could not be detected, looks like {current_stack},'
+                            logging.info(f'stack in pos {current_pos} could not be detected, looks like {current_stack},'
                                         f'trying to detect it a second time')
 
                             # Below we try to detect all the stacks again, so after finished if it worked, break out of the for loop we are in
