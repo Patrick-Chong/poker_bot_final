@@ -1387,6 +1387,9 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_nut_straight_with_nut_wrap_redraw_rainbow_flop2 = \
         self.flopped_nut_straight_with_nut_wrap_redraw_rainbow_flop_gen[1]
 
+        self.flopped_nut_straight_with_nut_wrap_redraw_any_flop1 = self.flopped_nut_straight_with_nut_wrap_redraw_rainbow_flop_gen[2]
+        self.flopped_nut_straight_with_nut_wrap_redraw_any_flop2 = self.flopped_nut_straight_with_nut_wrap_redraw_rainbow_flop_gen[3]
+
         # nut straight on non-rainbow or OPEN straight; but not both (if both then straight is very weak)
         self.flopped_nut_straight_on_open_or_non_rainbow_flop_gen = self.flopped_nut_straight_on_open_or_non_rainbow_flop()
         self.flopped_nut_straight_on_open_or_non_rainbow_flop1 = \
@@ -2558,16 +2561,25 @@ class FillHandOnFlop(FlopHelper):
         """
         flopped_nut_straight_higher_straight_redraw_on_rainbow_flop1 = False
         flopped_nut_straight_higher_straight_redraw_on_rainbow_flop2 = False
-        if self.is_flop1_rainbow:
-            if self.flopped_any_wrap_draw_flop1 and self.flopped_nut_straight_flop1:
+        flopped_nut_straight_higher_straight_redraw_on_any_flop1 = False
+        flopped_nut_straight_higher_straight_redraw_on_any_flop2 = False
+        if self.flopped_any_wrap_draw_flop1 and self.flopped_nut_straight_flop1:
+            if self.is_flop1_rainbow:
                 flopped_nut_straight_higher_straight_redraw_on_rainbow_flop1 = True
-        if self.is_flop2_rainbow:
-            if self.flopped_any_wrap_draw_flop2 and self.flopped_nut_straight_flop2:
-                flopped_nut_straight_higher_straight_redraw_on_rainbow_flop2 = True
+            else:
+                flopped_nut_straight_higher_straight_redraw_on_any_flop1 = True
 
+        if self.flopped_any_wrap_draw_flop2 and self.flopped_nut_straight_flop2:
+            if self.is_flop2_rainbow:
+                flopped_nut_straight_higher_straight_redraw_on_rainbow_flop2 = True
+            else:
+                flopped_nut_straight_higher_straight_redraw_on_any_flop2 = True
         # no need to nullify, if rainbow board and straight completed not possible for flush or board pair.
-        return flopped_nut_straight_higher_straight_redraw_on_rainbow_flop1,\
-               flopped_nut_straight_higher_straight_redraw_on_rainbow_flop2
+        return (flopped_nut_straight_higher_straight_redraw_on_rainbow_flop1,
+                flopped_nut_straight_higher_straight_redraw_on_rainbow_flop2,
+                flopped_nut_straight_higher_straight_redraw_on_any_flop1,
+                flopped_nut_straight_higher_straight_redraw_on_any_flop2)
+
 
     def nut_straight_with_AKQJ10(self):
         """

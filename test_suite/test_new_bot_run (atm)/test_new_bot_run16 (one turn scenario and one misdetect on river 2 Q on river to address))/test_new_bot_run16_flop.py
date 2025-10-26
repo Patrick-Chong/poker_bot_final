@@ -681,7 +681,6 @@ class TestScenarios(TestFlopScenarios):
 # scenario16 1:17:19
     def test_bot_run_scenario16(self):
         """
-        TODO: see logs and then add scenario too
         Quite sure I should check raise this.
         With the higher straight draw in my hand.
 
@@ -692,10 +691,13 @@ class TestScenarios(TestFlopScenarios):
         CODEWISE:
         - I have closed straight with higher straight re-draw (there is a flush draw that I don't have).
         Other flop is one toned flush, where I have flush draw above 10, and top two pair; I have inside straight draw too but no need to code this.
+        my SPR <= 7.5 -> BET (or check raise any?) my spr won't be super super high I don't think
 
-        Look at logs still detected total_pot_incl_bets as
 
-
+        ON SECOND THOUGHT: I don't hate a CALL. I would prefer if I had a set/nut_flush_draw on the straight completed board.
+        I think if I do go with this, make sure that the two flush draws are NOT the same******** V IMP
+        And check we are heads up?
+        In position I like a CALL, say OOP I like a raise. Makes life easier I think on next streets to lower SPR?
 
         CODEWISE for three-bet misdetection fix:
         - Something was already there to adjust this pot_size situation but it was below three-bet calculation,
@@ -710,8 +712,8 @@ class TestScenarios(TestFlopScenarios):
         pot_size = 10.8
         total_pot_incl_bets = 10.8
         biggest_bet = 0
-        chips_detection = {3: False, 4: False, 5: False, 6: False, 1: False, 2: False}
-        guy_to_right_bet_size = False
+        chips_detection = {3: False, 4: True, 5: False, 6: False, 1: False, 2: False}
+        guy_to_right_bet_size = True
         has_it_been_three_bet = False
         fold_tracker = {4: False, 5: False, 6: False, 1: False, 2: False, 3: False}
         no_players_to_act_ahead_of_me = 3

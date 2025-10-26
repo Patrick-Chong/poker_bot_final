@@ -32,7 +32,7 @@ class TestScenarios(TestTurnScenarios):
     def test_new_bot_run_scenario1(self):
         """
         TODO: come back, below has been changed, but not sure why it is checking now but was betting in game.
-            Can't see anything misdetected.
+            Can't see anything misdetected. It is checking when i run it now.
         Check why it is betting, I do like the BET, but understand why.
         I believe it is semi-bluffing IP, if so then perfect.
         Check if someone raises that it fold? - im 99% sure it does
@@ -246,11 +246,11 @@ class TestScenarios(TestTurnScenarios):
         assert not check_raise_hand_condition
 
 
-# scenario5 1:17:33
+# scenario5 1:17:27
     def test_new_bot_run_scenario5(self):
         """
         TODO; change below
-        I like a BET here for sure, heads up.
+        I like a BET here for sure, heads up, my SPR is around 2;
         What did opp bet on flop? defo straight, and good change he will continue.
 
         Then check on the river I BET with the nut house where it is double paired- very hard to have nut house.
@@ -259,11 +259,6 @@ class TestScenarios(TestTurnScenarios):
         board is double paired tcp, and I have nut house.
         Other river I had nut straight on paired board no flush completed on turn, and flush came in on the river.
         CODEWISE, code the first part.
-
-        TODO; three-bet detected because pot_size detected as 0.108
-        TODO: if pot_size is 100X smaller than total_pot_size exactly, nah but it's not because someone bet so total_pot_size will
-        be something else.
-        TODO: instead say that if pot_size < 1 and total_pot_size is 100X pot_size, then multiply pot_size by 100
         """
         my_position = 3
         num_list = [12, 10, 9, 9, 8, 6]

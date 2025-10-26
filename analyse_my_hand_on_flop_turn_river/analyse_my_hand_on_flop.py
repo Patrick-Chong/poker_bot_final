@@ -1703,6 +1703,22 @@ class AnalyseFlopDecision:
                 else:
                     return 'BET', False
 
+        # Was flowing through directly below this before.
+        # new_bot_run16; nut straight closed one flop with higher straight redraw,
+        # other flop I have top two pair on one-toned flush board where I have higher than 10 flush draw (and inside straight draw to nuts)
+        # Should check raise or BET get it in
+        # TODO, consider CALLING IP? and SPR
+        if (AMHOF.flopped_nut_straight_flop1 and AMHOF.open_or_closed_straight_flop1 == 'C' and AMHOF.flopped_nut_straight_with_nut_wrap_redraw_any_flop1 and
+                AMHOF.flop2_one_toned and AMHOF.flopped_flush_draw_above_ten_flop2 and AMHOF.flopped_top_two_pair_flop2 and (
+                        AMHOF.nut_flush_draw_suit_on_flop1 != AMHOF.nut_flush_draw_suit_on_flop2 or AMHOF.is_flop1_rainbow)) or \
+                (AMHOF.flopped_nut_straight_flop2 and AMHOF.open_or_closed_straight_flop2 == 'C' and AMHOF.flopped_nut_straight_with_nut_wrap_redraw_any_flop2 and
+                        AMHOF.flop1_one_toned and AMHOF.flopped_flush_draw_above_ten_flop1 and AMHOF.flopped_top_two_pair_flop1 and (
+                                AMHOF.nut_flush_draw_suit_on_flop2 != AMHOF.nut_flush_draw_suit_on_flop1 or AMHOF.is_flop2_rainbow)):
+            if guy_to_right_bet_size and am_i_in_position_to_bettor:
+                if my_SPR_before_any_betting >= 6 and highest_spr_of_bettors_and_callers >= 6:
+                    return 'CALL', False
+            return 'BET', True
+
         # bot_run40_scenario4 nut straight one flop, two pair with top pair other board, quite dry, one-toned straight
         if (AMHOF.flopped_nut_straight_flop1 and AMHOF.open_or_closed_straight_flop1=='C' and AMHOF.flop2_one_toned and AMHOF.flopped_top_two_pair_flop2) or \
                 (AMHOF.flopped_nut_straight_flop2 and AMHOF.open_or_closed_straight_flop2 == 'C' and AMHOF.flop1_one_toned and AMHOF.flopped_top_two_pair_flop1):
