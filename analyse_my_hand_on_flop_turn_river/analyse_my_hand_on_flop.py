@@ -1,11 +1,9 @@
 import logging
 
-from test_suite.test_analyse_my_hand_on_flop_turn_river.test_fill_my_hand_on_river import guy_to_right_bet_size
-
 logging.basicConfig(filename='test2.txt',
                     filemode='a',
                     format='%(levelname)s: %(message)s',
-                    level=logging.DEBUG)
+                    level=logging.INFO)
 logger = logging.getLogger('amhof')
 
 

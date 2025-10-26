@@ -11,12 +11,10 @@ Two people can have nut straight but two people cannot have nut flush; the latte
 from collections import Counter
 import logging
 
-from h5py.h5z import FLAG_SKIP_EDC
-
 logging.basicConfig(filename='test2.txt',
                     filemode='a',
                     format='%(levelname)s: %(message)s',
-                    level=logging.DEBUG)
+                    level=logging.INFO)
 logger = logging.getLogger('amhof')
 
 

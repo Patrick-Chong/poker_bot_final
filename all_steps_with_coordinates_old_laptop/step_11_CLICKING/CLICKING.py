@@ -11,7 +11,7 @@ from all_steps_with_coordinates_new_laptop.step_2_my_hand.is_my_hand_folded impo
 logging.basicConfig(filename='test2.txt',
                     filemode='a',
                     format='%(levelname)s: %(message)s',
-                    level=logging.DEBUG)
+                    level=logging.INFO)
 logger = logging.getLogger('amhof')
 
 
