@@ -151,6 +151,7 @@ class AnalyseTurnDecision:
         If I had any of the nutted houses, it is dealt with before this function overhouse, quads, etc.
         """
 
+
         # N.B. in app.py on_turn analysis I have generic if SPRs <= 1 and I have anything rated and I was aggressor on flop -> BET
         if extra_information.get('checked_on_flop') and (my_SPR_before_any_betting <= 1 or higest_SPR_of_other_players_in_pot <= 1):
             # made_hand_but_pot_dominated contains all weaker houses
@@ -1057,9 +1058,11 @@ class AnalyseTurnDecision:
         # on turn both boards pair and I have nut house with overhouse avail on board not completed on flop
         # other turn I have nut straight still but board paired (crucially there was a flush draw on the flop that did not complete)
         # SPR <= 2.5 -> GET IT IN
-        if (AMHOT.turned_nut_house_with_overhouse_avail_turn1 and AMHOF.nothing_completed_flop1 and AMHOT.turned_nut_straight_on_board_paired_turn2 and not AMHOF.is_board_paired_on_flop2) or \
-                (AMHOT.turned_nut_house_with_overhouse_avail_turn2 and AMHOF.nothing_completed_flop2 and AMHOT.turned_nut_straight_on_board_paired_turn1 and not AMHOF.is_board_paired_on_flop1):
-            if my_SPR_before_any_betting <= 2.5:
+        if (AMHOT.turned_nut_house_with_overhouse_avail_turn1 and AMHOF.nothing_completed_flop1 and AMHOT.turned_nut_straight_on_board_paired_turn2 and not AMHOF.is_board_paired_on_flop2 and not AMHOT.flush_completed_paired_turn2) or \
+                (AMHOT.turned_nut_house_with_overhouse_avail_turn2 and AMHOF.nothing_completed_flop2 and AMHOT.turned_nut_straight_on_board_paired_turn1 and not AMHOF.is_board_paired_on_flop1 and not AMHOT.flush_completed_paired_turn1):
+            # TODO: worth considering if opp was aggressor? As someone with overhouse (not so likely but possible) has me in bad shape.
+            #   OR consider adding that it is heads up?
+            if my_SPR_before_any_betting <= 2.5 and no_players_in_pot == 2:
                 return 'BET', False
 
         # new_bot_run20_scenario3 second nut house with overhouse avail, and trips on other turn non-tcp

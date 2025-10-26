@@ -33,11 +33,16 @@ class TestScenarios(TestTurnScenarios):
         """
         TODO: come back, below has been changed, but not sure why it is checking now but was betting in game.
             Can't see anything misdetected. It is checking when i run it now.
+            SOLVED-ish, see last line in docstring here.
         Check why it is betting, I do like the BET, but understand why.
         I believe it is semi-bluffing IP, if so then perfect.
         Check if someone raises that it fold? - im 99% sure it does
 
         Nope it's checking when I run it now.
+
+        Maybe I took something out, I can see why it is betting, because I hit some straight on one fo the turns;
+        third nut straight, and other one I have second nut flush draw on board paired.
+        I'm 99% sure I changed something between when the bot ran and now.
         """
         my_position = 5
         num_list = [12, 9, 6, 5, 3, 3]
@@ -246,10 +251,9 @@ class TestScenarios(TestTurnScenarios):
         assert not check_raise_hand_condition
 
 
-# scenario5 1:17:27
+# scenario5 1:17:26
     def test_new_bot_run_scenario5(self):
         """
-        TODO; change below
         I like a BET here for sure, heads up, my SPR is around 2;
         What did opp bet on flop? defo straight, and good change he will continue.
 
@@ -259,31 +263,39 @@ class TestScenarios(TestTurnScenarios):
         board is double paired tcp, and I have nut house.
         Other river I had nut straight on paired board no flush completed on turn, and flush came in on the river.
         CODEWISE, code the first part.
+
+        CODEWISE;
+        - neither board paired, I had nut straight on the flop, trips not on the turn still with nut straight;
+        - other board I have nut house with overhouse avail.
+        The reason I am betting is because opp bet on the flop when there is a straight completed** this is very crucial,
+        so 99% he will only have the straight and not the house that i have.
+
+        Ohh it is betting :) let's see why I think semi bluff/equity. I should get it in though if he raises for sure.
+
+        Yepp it is from new_bot_run20 scenario8; similar situation where house with overhouse avail where it wasn't there on the flop and
+        other flop I have nut straight on board paired
         """
         my_position = 3
         num_list = [12, 10, 9, 9, 8, 6]
         suit_list = ['D', 'S', 'C', 'D', 'S', 'C']
         big_blind = 0.4
 
-        turn1, turn2 = [[12, 'C'], [11, 'C'], [7, 'H'], [4, 'C']], [[13, 'H'], [13, 'D'], [10, 'S'], [6, 'C']]
-        pot_size = 25.0
-        total_pot_incl_bets = 25.0
+        turn1, turn2 = [[10, 'C'], [6, 'D'], [6, 'H'], [3, 'D']], [[11, 'H'], [8, 'H'], [8, 'D'], [7, 'D']]
+        pot_size = 32.4
+        total_pot_incl_bets = 32.4
         biggest_bet = 0
-        chips_detection = {2: False, 3: False, 4: False, 5: False, 6: False, 1: False}
+        chips_detection = {3: False, 4: False, 5: False, 6: False, 1: False, 2: False}
         guy_to_right_bet_size = False
         has_it_been_three_bet = False
-        fold_tracker = {3: True, 4: False, 5: True, 6: True, 1: False, 2: False}
+        fold_tracker = {4: False, 5: False, 6: False, 1: False, 2: False, 3: False}
         no_players_to_act_ahead_of_me = 1
-        no_players_in_pot = 3
-        my_SPR_before_any_betting = 2.9
-        SPR_of_table_not_including_me = {3: 0.0, 4: 5.83, 5: 0.0, 6: 0.0, 1: 7.0}
-        stack_tracker_start_of_street = {2: 72.5, 3: 0, 4: 145.82, 5: 0, 6: 0, 1: 174.88}
-        stack_tracker_my_turn_on_turn = {}
+        no_players_in_pot = 2
+        my_SPR_before_any_betting = 2.2
+        SPR_of_table_not_including_me = {4: 3.3, 5: 0, 6: 0, 1: 0, 2: 0}
         am_i_in_position_to_bettor = False
-        extra_information = {'my_on_flop_action': 'BET', 'i_bet_on_flop': True, 'opp_bet_on_flop': False,
-                             'checked_on_flop': False, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': True,
-                             'opp_bet_on_turn': False, 'checked_on_turn': False, 'pos_of_bettor_on_turn': None}
-        # action_on_turn = BET
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': True,
+                             'checked_on_flop': False, 'pos_of_bettor_on_flop': 4}
+        # action_on_flop = CALL
         AMHOF = FillHandOnFlop(num_list, suit_list, [[10, 'C'], [6, 'D'], [3, 'D']], [[11, 'H'], [8, 'H'], [7, 'D']], my_position, extra_information)
 
 
