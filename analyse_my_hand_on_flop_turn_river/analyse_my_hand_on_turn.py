@@ -6,7 +6,6 @@ from test_suite.test_analyse_my_hand_on_flop_turn_river.test_analyse_my_hand_on_
 logging.basicConfig(filename='test2.txt',
                     filemode='a',
                     format='%(asctime)s, %(message)s',
-                    datefmt='%Y-%m-%d,%H:%M:%S',
                     level=logging.DEBUG)
 logger = logging.getLogger('amhof')
 

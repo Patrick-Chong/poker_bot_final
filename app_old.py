@@ -25,7 +25,6 @@ import logging
 logging.basicConfig(filename='test2.txt',
                     filemode='a',
                     format='%(asctime)s, %(message)s',
-                    datefmt='%Y-%m-%d,%H:%M:%S',
                     level=logging.DEBUG)
 logger = logging.getLogger('amhof')
 
