@@ -2131,8 +2131,8 @@ class AnalyseFlopDecision:
         # let's say other flop nothing completed.
         if (AMHOF.flopped_what_set_flop1=='top' and AMHOF.is_straight_completed_on_flop1 and AMHOF.nothing_completed_flop2) or \
               (AMHOF.flopped_what_set_flop2=='top' and AMHOF.is_straight_completed_on_flop2 and AMHOF.nothing_completed_flop1):
-            if my_SPR_before_any_betting >= 4 and highest_spr_of_bettors_and_callers >= 4:
-                if guy_to_right_bet_size and not has_it_been_three_bet:
+            if guy_to_right_bet_size and not has_it_been_three_bet:
+                if my_SPR_before_any_betting >= 4 and highest_spr_of_bettors_and_callers >= 4:
                     if no_players_to_act_ahead_of_me >= 2 or [bet for bet in chips_detection.values()].count(True) >= 2:
                         return 'CALL', False
 
