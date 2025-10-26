@@ -579,10 +579,9 @@ def pot_size_adjustment(pot_size, biggest_bet, big_blind, total_pot_incl_bets):
     if total_pot_incl_bets:
         pot_size = pot_size * 100 if total_pot_incl_bets == pot_size * 100 else pot_size
         if pot_size > total_pot_incl_bets:
-            print(f'pot_size looks like {pot_size}')
-            print(f'total_pot_incl_bets looks like {total_pot_incl_bets}')
-            os.system("echo 'pot size is greater than total pot size, dividing pot size by 100'")
-            os.system("say 'pot size is greater than total pot size, dividing pot size by 100'")
+            print('pot size is greater than total pot size, dividing pot size by 100')
+            logger.info('pot size is greater than total pot size, dividing pot size by 100')
+            logger.info(f'pot size looks like: {pot_size} //// total_pot_incl_bets looks like: {total_pot_incl_bets}')
             pot_size = pot_size / 100
     return pot_size
 
