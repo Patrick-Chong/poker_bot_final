@@ -10,8 +10,7 @@ from all_steps_with_coordinates_new_laptop.step_2_my_hand.is_my_hand_folded impo
 
 logging.basicConfig(filename='test2.txt',
                     filemode='a',
-                    format='%(asctime)s, %(message)s',
-                    datefmt='%Y-%m-%d,%H:%M:%S',
+                    format='%(levelname)s: %(message)s',
                     level=logging.DEBUG)
 logger = logging.getLogger('amhof')
 

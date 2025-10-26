@@ -9,7 +9,7 @@ from test_suite.test_analyse_my_hand_on_flop_turn_river.test_fill_my_hand_on_riv
 
 logging.basicConfig(filename='test2.txt',
                     filemode='a',
-                    format='%(asctime)s, %(message)s',
+                    format='%(levelname)s: %(message)s',
                     level=logging.DEBUG)
 logger = logging.getLogger('amhof')
 

@@ -28,8 +28,7 @@ import pytesseract
 import pyautogui
 logging.basicConfig(filename='test2.txt',
                     filemode='a',
-                    format='%(asctime)s, %(message)s',
-                    datefmt='%Y-%m-%d,%H:%M:%S',
+                    format='%(levelname)s: %(message)s',
                     level=logging.DEBUG)
 logger = logging.getLogger('something1')
 
