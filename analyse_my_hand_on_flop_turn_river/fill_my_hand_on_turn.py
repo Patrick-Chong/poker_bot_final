@@ -5,7 +5,6 @@ logging.basicConfig(filename='test2.txt',
                     filemode='a',
                     format='%(levelname)s: %(message)s',
                     level=logging.INFO)
-logger = logging.getLogger('amhof')
 
 
 class FillMyHandOnTurn:
@@ -649,9 +648,9 @@ class FillMyHandOnTurn:
         hand_ratings_turn2_summary['weaker_draw'] = True if any([card for card in hand_ratings_turn2_draw['weaker_draw'].values()]) else False
 
         # print(f'hand_ratings_turn1_summary looks like: {hand_ratings_turn1_summary}')
-        # logger.info(f'hand_ratings_turn1_summary looks like: {hand_ratings_turn1_summary}')
+        # logging.info(f'hand_ratings_turn1_summary looks like: {hand_ratings_turn1_summary}')
         # print(f'hand_ratings_turn2_summary looks like: {hand_ratings_turn2_summary}')
-        # logger.info(f'hand_ratings_turn2_summary looks like: {hand_ratings_turn2_summary}')
+        # logging.info(f'hand_ratings_turn2_summary looks like: {hand_ratings_turn2_summary}')
 
         return (hand_ratings_turn1_made, hand_ratings_turn2_made, hand_ratings_turn1_draw,
                 hand_ratings_turn2_draw, hand_ratings_turn1_summary, hand_ratings_turn2_summary)

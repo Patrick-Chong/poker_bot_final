@@ -4,7 +4,6 @@ logging.basicConfig(filename='test2.txt',
                     filemode='a',
                     format='%(levelname)s: %(message)s',
                     level=logging.INFO)
-logger = logging.getLogger('amhof')
 
 
 class AnalyseFlopDecision:
@@ -2263,11 +2262,11 @@ class AnalyseFlopDecision:
                                                      my_SPR_before_any_betting,highest_SPR_of_other_players_in_pot, no_players_in_pot,
                                                      in_position):
         if my_SPR_before_any_betting <= 1 or highest_SPR_of_other_players_in_pot <= 1:
-            logger.info(f'betting from inside function something_made_with_weaker_draw_ob_play')
+            logging.info(f'betting from inside function something_made_with_weaker_draw_ob_play')
             return 'BET', False
         if in_position:
             if not guy_to_right_bet_size:
-                logger.info(f'betting from inside function something_made_with_weaker_draw_ob_play')
+                logging.info(f'betting from inside function something_made_with_weaker_draw_ob_play')
                 return 'BET', False
             else:
                 if has_it_been_three_bet:
@@ -2280,7 +2279,7 @@ class AnalyseFlopDecision:
                 if has_it_been_three_bet:
                     # I have nuts on one hand and something strong on other, never folding.
                     # get it in since I am OOP?
-                    logger.info(f'betting from inside function something_made_with_weaker_draw_ob_play')
+                    logging.info(f'betting from inside function something_made_with_weaker_draw_ob_play')
                     return 'BET', False
 
 
@@ -2294,11 +2293,11 @@ class AnalyseFlopDecision:
         """I play the same when I have something decent made one board and weaker draw on other,
         so worth having a separate function to avoid lots of duplicated code."""
         if my_SPR_before_any_betting <= 1 or highest_SPR_of_other_players_in_pot <= 1:
-            logger.info(f'betting from inside function something_made_with_weaker_draw_ob_play')
+            logging.info(f'betting from inside function something_made_with_weaker_draw_ob_play')
             return 'BET', False
         if no_players_to_act_ahead_of_me <= 1:
             if not guy_to_right_bet_size:
-                logger.info(f'betting from inside function something_made_with_weaker_draw_ob_play')
+                logging.info(f'betting from inside function something_made_with_weaker_draw_ob_play')
                 return 'BET', False
             else:
                 if not has_it_been_three_bet:
@@ -2307,7 +2306,7 @@ class AnalyseFlopDecision:
                     return 'FOLD', False
         else:
             if not guy_to_right_bet_size:
-                logger.info(f'betting from inside function something_made_with_weaker_draw_ob_play')
+                logging.info(f'betting from inside function something_made_with_weaker_draw_ob_play')
                 return 'BET', False  # not sure about this BET but go with it for now
             else:
                 if has_it_been_three_bet:
@@ -2382,7 +2381,7 @@ class AnalyseFlopDecision:
         if my_SPR_before_any_betting <= 1 or highest_SPR_of_other_players_in_pot <= 1:
             if any(hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop1_summary if rated != 'weak_draw') or \
                     any(hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary if rated != 'weak_draw'):
-                logger.info(f'my_SPR_before_any_betting or highest_SPR_of_other_players_in_pot is less than 1 and I have something'
+                logging.info(f'my_SPR_before_any_betting or highest_SPR_of_other_players_in_pot is less than 1 and I have something'
                             f'rated, so going all in regardless ')
                 print(f'my_SPR_before_any_betting or highest_SPR_of_other_players_in_pot is less than 1 and I have something'
                             f'rated, so going all in regardless ')
@@ -3164,11 +3163,11 @@ class AnalyseFlopDecision:
         # check folding, hand not strong enough
         if not guy_to_right_bet_size:
             print('# everyone checked behind me, so I am checking')
-            logger.info('# everyone checked behind me, so I am checking')
+            logging.info('# everyone checked behind me, so I am checking')
             return 'CALL', False
         else:
             print('# someone bet, my hand is not strong enough to continue')
-            logger.info('# someone bet, my hand is not strong enough to continue')
+            logging.info('# someone bet, my hand is not strong enough to continue')
             return 'FOLD', False
 
     #     Reminder for CHECK-RAISING ON THE FLOP**:

@@ -4,7 +4,6 @@ logging.basicConfig(filename='test2.txt',
                     filemode='a',
                     format='%(levelname)s: %(message)s',
                     level=logging.INFO)
-logger = logging.getLogger('amhof')
 
 class FlopHelper:
     # Note this class can and should be used on the turn and river too!
@@ -1680,9 +1679,9 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop2_summary['strong_draw'] = True if any([card for card in hand_ratings_flop2_draw['strong_draw'].values()]) else False
 
         # print(f'hand_ratings_flop1_summary looks like: {hand_ratings_flop1_summary}')
-        # logger.info(f'hand_ratings_flop1_summary looks like: {hand_ratings_flop1_summary}')
+        # logging.info(f'hand_ratings_flop1_summary looks like: {hand_ratings_flop1_summary}')
         # print(f'hand_ratings_flop2_summary looks like: {hand_ratings_flop2_summary}')
-        # logger.info(f'hand_ratings_flop2_summary looks like: {hand_ratings_flop2_summary}')
+        # logging.info(f'hand_ratings_flop2_summary looks like: {hand_ratings_flop2_summary}')
 
         return (hand_ratings_flop1_made, hand_ratings_flop1_draw, hand_ratings_flop2_made,
                 hand_ratings_flop2_draw, hand_ratings_flop1_summary, hand_ratings_flop2_summary)

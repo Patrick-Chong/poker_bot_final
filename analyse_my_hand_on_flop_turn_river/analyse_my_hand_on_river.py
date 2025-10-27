@@ -3,14 +3,11 @@ from analyse_my_hand_on_flop_turn_river.fill_my_hand_on_river import FillMyHandO
 from collections import Counter
 import logging
 
-from test_suite.test_analyse_my_hand_on_flop_turn_river.test_analyse_my_hand_on_flop import \
-    no_players_to_act_ahead_of_me
 
 logging.basicConfig(filename='test2.txt',
                     filemode='a',
                     format='%(levelname)s: %(message)s',
                     level=logging.INFO)
-logger = logging.getLogger('amhof')
 
 
 class AnalyseRiverDecision(FillMyHandOnRiver):
@@ -849,7 +846,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                 # with high SPR calls? I think only way to do it is to check the bet size.
                 if my_SPR_before_any_betting >= 0.65 and biggest_bet >= 0.65*pot_size:
                     print('special_case hit on river, FOLDING')
-                    logger.info('special_case hit on river, FOLDING')
+                    logging.info('special_case hit on river, FOLDING')
                     return True, 'FOLD', False
                 else:
                     return True, 'CALL', False
