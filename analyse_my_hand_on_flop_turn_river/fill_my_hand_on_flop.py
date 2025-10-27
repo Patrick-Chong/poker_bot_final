@@ -1115,6 +1115,12 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_nut_wrap_on_non_rainbow_board_flop1 = self.flopped_nut_wrap_on_flop_generator[2]
         self.flopped_nut_wrap_on_non_rainbow_board_flop2 = self.flopped_nut_wrap_on_flop_generator[3]
 
+        # Inspo: old_bor_run7_scenario9
+        # Four card wrap, e.g. J 7 5 and I have 10 9 8 6
+        self.flopped_four_card_nut_wrap_on_flop_gen = self.flopped_four_card_nut_wrap_on_flop()
+        self.flopped_four_card_nut_wrap_on_flop1 = self.flopped_four_card_nut_wrap_on_flop_gen[0]
+        self.flopped_four_card_nut_wrap_on_flop2 = self.flopped_four_card_nut_wrap_on_flop_gen[1]
+
         # wrap non-dominated helper
         self.flopped_any_wrap_non_dominated_on_rainbow_board_gen = self.flopped_any_wrap_non_dominated_on_rainbow_board()
         self.flopped_any_wrap_non_dominated_on_rainbow_board_flop1 = self.flopped_any_wrap_non_dominated_on_rainbow_board_gen[0]
@@ -2680,6 +2686,41 @@ class FillHandOnFlop(FlopHelper):
         return (AKQJ10_wrap_on_rainbow_flop1_board, AKQJ10_wrap_on_rainbow_flop2_board,
                 AKQJ10_wrap_with_flush_redraw_flop1, AKQJ10_wrap_with_flush_redraw_flop2,
                 AKQJ10_wrap_on_flop1_in_my_hand, AKQJ10_wrap_on_flop2_in_my_hand)
+
+
+    def flopped_four_card_nut_wrap_on_flop(self):
+        """
+        Inspiration and example; old_bot_run7_scenario9
+        POSSIBILITY 1)
+        J 7 5 on flop and I have 10 9 8 6
+
+        Note that it involves all 3 of the flop cards.
+        Gap between first two cards is 4 and then cap between second and third card is 2.
+
+        POSSIBILITY 2)
+        J 8 6 and I have Q 10 9 7
+        """
+        flopped_four_card_wrap_on_flop1 = False
+        flopped_four_card_wrap_on_flop2 = False
+
+        # POSSIBILITY 1)
+        if self.flop1_nums[0] - self.flop1_nums[1] == 4 and self.flop1_nums[1] - self.flop1_nums[2] == 2:
+            if all(num in self.num_list for num in [self.flop1_nums[0]-1, self.flop1_nums[0]-2, self.flop1_nums[0]-3, self.flop1_nums[1]-1]):
+                flopped_four_card_wrap_on_flop1 = True
+        if self.flop2_nums[0] - self.flop2_nums[1] == 4 and self.flop2_nums[1] - self.flop2_nums[2] == 2:
+            if all(num in self.num_list for num in [self.flop2_nums[0]-1, self.flop2_nums[0]-2, self.flop2_nums[0]-3, self.flop2_nums[1]-1]):
+                flopped_four_card_wrap_on_flop2 = True
+
+        # POSSIBILITY 2)
+        if self.flop1_nums[0] - self.flop1_nums[1] == 3 and self.flop1_nums[1] - self.flop1_nums[2] == 2:
+            if all(num in self.num_list for num in [self.flop1_nums[0]+1, self.flop1_nums[0]-1, self.flop1_nums[0]-2, self.flop1_nums[1]-1]):
+                flopped_four_card_wrap_on_flop1 = True
+        if self.flop2_nums[0] - self.flop2_nums[1] == 3 and self.flop2_nums[1] - self.flop2_nums[2] == 2:
+            if all(num in self.num_list for num in [self.flop2_nums[0]+1, self.flop2_nums[0]-1, self.flop2_nums[0]-2, self.flop2_nums[1]-1]):
+                flopped_four_card_wrap_on_flop2 = True
+
+        return flopped_four_card_wrap_on_flop1, flopped_four_card_wrap_on_flop2
+
 
     def wrap_top_two_pair_or_two_pair_with_top_pair(self):
         """

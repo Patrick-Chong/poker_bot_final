@@ -3199,6 +3199,24 @@ class AnalyseFlopDecision:
                      if guy_to_right_bet_size and not has_it_been_three_bet:
                          return 'CALL', False
 
+        # old_bot_run7_scenario9_2
+        # Four card nut wrap on rainbow flop
+        # And other flop drawing to any nuts, should BET out if checked to me, I have a lot of equity.
+        # And only CALL a three-bet if I have something strong on other flop
+        if (AMHOF.flopped_four_card_nut_wrap_on_flop1 and (
+                hand_ratings_flop2_summary.get('monster_draw') or AMHOF.flopped_any_straight_or_wrap_draw_flop2 or AMHOF.flopped_what_set_flop2)) or \
+           (AMHOF.flopped_four_card_nut_wrap_on_flop2 and (
+                hand_ratings_flop1_summary.get('monster_draw') or AMHOF.flopped_any_straight_or_wrap_draw_flop1 or AMHOF.flopped_what_set_flop1)):
+            if not guy_to_right_bet_size:
+                return 'BET', False
+            else:
+                if not has_it_been_three_bet:
+                    return 'CALL', False
+                # else:
+                    # TODO: come back to add 3-bet; should have something strong here on board where I don't have 4 card wrap
+                    #   especially on flop where two cards to come!
+
+
         # check folding, hand not strong enough
         if not guy_to_right_bet_size:
             print('# everyone checked behind me, so I am checking')
