@@ -356,20 +356,25 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
                           (526, 248, 598, 273),
                           (572, 643, 647, 672),
                           ]
-        for pos, stack_position in enumerate(stack_segments, 1):
-            # if pos == 4:
+        current_pos = my_position
+        for stack in stack_segments:
+            current_pos = current_pos % 7
+            if current_pos == 0:
+                current_pos = 1
+
             # start with my stack and go round clockwise
-            cropped_im = image_all_stacks.crop(stack_position)
+            cropped_im = image_all_stacks.crop(stack)
 
             # if the guy who's stack we are detecting has not bet, set it to stack in stack_tracker_start_of_street;
             # removes need for a second detection, and potential misdetection
-            if not chips_detection.get(pos):
-                first_run_stacks.append(str(stack_tracker_start_of_street[pos]))
+            if not chips_detection.get(current_pos):
+                first_run_stacks.append(str(stack_tracker_start_of_street[current_pos]))
+                current_pos += 1
                 continue
 
-            cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png")
+            cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{current_pos}.png")
             # cropped_im.show()
-            cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png"
+            cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{current_pos}.png"
             im = Image.open(cropped_im_path)
             new_im = im.resize((140, 45))
             # new_im.show()
@@ -377,11 +382,26 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
                 current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
                 current_stack = current_stack[:len(current_stack) - 1]
                 first_run_stacks.append(current_stack)
+
+                # old_bot_run7_turn_scenario5; THIS IS A FAIL SAFE, SHOULD NEVER BE HERE; the issue was fixed but leave this here in case
+                # Detecting my stack as 0 is a big issue, because it can blindly lead to going all in...
+                # TODO: move this out to app.py (I think)
+                if current_pos == 1 and current_stack == 0:
+                    os.system(f"echo 'my stack is detected as 0, please look'")
+                    os.system(f"say 'my stack is detected as 0, please look'")
+                    print(f'my stack is detected as 0, please look')
+                    logging.info(f'my stack is detected as 0, please look')
+                    new_im.show()
+                    breakpoint()  # something is wrong stop the bot
+
             except:
                 # TODO: figure a better way later? if misdetected stack of opp, set it to my stack, can't go wrong this way.
                 first_run_stacks.append(first_run_stacks[0])  # Assuming the first stack that is detected is me!!! TODO: if this is not the case, then change it.
-                print(f"stack in position {pos} detected as {pytesseract.image_to_string(new_im, config='--psm 6')} so setting it to my stack size")
-                logging.info(f"stack in position {pos} detected as {pytesseract.image_to_string(new_im, config='--psm 6')} so setting it to my stack size")
+                print(f"stack in position {current_pos} detected as {pytesseract.image_to_string(new_im, config='--psm 6')} so setting it to my stack size")
+                logging.info(f"stack in position {current_pos} detected as {pytesseract.image_to_string(new_im, config='--psm 6')} so setting it to my stack size")
+
+            current_pos += 1
+
         print(f'stacks from MY TURN TO ACT looks like:\n'
               f'{first_run_stacks}')
         logging.info(f'stacks from MY TURN TO ACT looks like:\n'
@@ -420,6 +440,7 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 
                             # Below we try to detect all the stacks again, so after finished if it worked, break out of the for loop we are in
                             stack_tracker = back_up_stack_detection(stack_tracker, current_pos, fold_tracker, my_position)
+                            # If we are here, second detection must have worked, so break out of for loop
                             break
                 else:
                     stack_tracker[current_pos] = 0
