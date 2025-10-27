@@ -970,6 +970,7 @@ class AnalyseFlopDecision:
         # bot_run60_scenario9 top set one flop, some set on flush completed board.
         # im in position and checked to me -> BET. And get it in?
         # I can never be in too bad a position equity wise
+        # TODO: asdd that nothing is completed on flop where I have top set??
         if (AMHOF.flopped_what_set_flop1 == 'top' and AMHOF.is_flush_completed_on_flop2 and AMHOF.flopped_what_set_flop2) or \
                 ( AMHOF.flopped_what_set_flop2 == 'top' and AMHOF.is_flush_completed_on_flop1 and AMHOF.flopped_what_set_flop1):
             return 'BET', False
@@ -1070,6 +1071,15 @@ class AnalyseFlopDecision:
                     return 'CALL', False
                 else:
                     return 'BET', False
+
+        # old_bot_run7_scenario3 extremely similar to above
+        # difference is rather than set I have top two pair; and nut straight closed with top set (top set is main thing) or top set nothing completed other flop
+        if (AMHOF.is_flush_completed_on_flop1 and AMHOF.flopped_any_two_pair_flop1 and AMHOF.flopped_what_set_flop2=='top' and (AMHOF.nothing_completed_flop2 or (AMHOF.flopped_nut_straight_flop2))) or \
+            (AMHOF.is_flush_completed_on_flop2 and AMHOF.flopped_any_two_pair_flop2 and AMHOF.flopped_what_set_flop1=='top' and (AMHOF.nothing_completed_flop1 or (AMHOF.flopped_nut_straight_flop1))):
+            if guy_to_right_bet_size and not has_it_been_three_bet:
+                # At least two players already in pot, OR two players left to act ahead of me
+                if no_players_to_act_ahead_of_me >= 2 or [chips_detection[pos] for pos in chips_detection if pos != my_position].count(True) >=2:
+                    return 'CALL', False
 
         # Check/Folding
         if guy_to_right_bet_size:
@@ -1942,6 +1952,14 @@ class AnalyseFlopDecision:
                     if lowest_spr_of_bettors_and_callers >= 5 and my_SPR_before_any_betting >= 5:
                         return 'CALL', False
 
+        # old_bot_run7 scenario2; nut straight closed one flop and a set rainbow flop.
+        # Other flop I have top two pair above 10; with inside straight draw, or flush draw or backdoor flush draw
+        # TODO: should top two pair need to be above 10? makes my hand stronger*
+        if (AMHOF.flopped_nut_straight_flop1 and AMHOF.flopped_what_set_flop1 and AMHOF.open_or_closed_straight_flop1=='C' and AMHOF.is_flop1_rainbow and
+                AMHOF.flopped_top_two_pair_above_ten_flop2 and (AMHOF.flopped_inside_straight_draw_on_flop2 or AMHOF.flopped_any_flush_draw_flop2 or AMHOF.flopped_backdoor_some_flush_draw_flop2)) or \
+            (AMHOF.flopped_nut_straight_flop2 and AMHOF.flopped_what_set_flop2 and AMHOF.open_or_closed_straight_flop2=='C' and AMHOF.is_flop2_rainbow and
+                AMHOF.flopped_top_two_pair_above_ten_flop1 and (AMHOF.flopped_inside_straight_draw_on_flop1 or AMHOF.flopped_any_flush_draw_flop1 or AMHOF.flopped_backdoor_some_flush_draw_flop1)):
+            return 'BET', True
 
         if guy_to_right_bet_size:
             return 'FOLD', False

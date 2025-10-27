@@ -3607,10 +3607,10 @@ class FillHandOnFlop(FlopHelper):
         if len(all_pairs_flop2) >= 2:
             flopped_two_pairs_on_flop2 = True
         # nullifying if board paired, flush/straight completed
-        if self.is_board_paired_on_flop1 or self.is_flush_completed_on_flop1:
-            flopped_two_pairs_on_flop1 = False
-        if self.is_board_paired_on_flop2 or self.is_flush_completed_on_flop2:
-            flopped_two_pairs_on_flop2 = False
+        # if self.is_board_paired_on_flop1 or self.is_flush_completed_on_flop1:
+        #     flopped_two_pairs_on_flop1 = False
+        # if self.is_board_paired_on_flop2 or self.is_flush_completed_on_flop2:
+        #     flopped_two_pairs_on_flop2 = False
         return flopped_two_pairs_on_flop1, flopped_two_pairs_on_flop2
 
 
