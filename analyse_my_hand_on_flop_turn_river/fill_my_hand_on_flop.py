@@ -1241,10 +1241,6 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_flush_above_ten_flop1 = self.flopped_flush_above_ten[0]
         self.flopped_flush_above_ten_flop2 = self.flopped_flush_above_ten[1]
 
-        self.flopped_bare_ace_flush_complete_gen = self.flopped_bare_ace_flush_complete()
-        self.flopped_bare_ace_flush_complete_flop1 = self.flopped_bare_ace_flush_complete_gen[0]
-        self.flopped_bare_ace_flush_complete_flop2 = self.flopped_bare_ace_flush_complete_gen[1]
-
         self.flopped_nut_flush_blocker_gen = self.flopped_nut_flush_blocker()
         self.flopped_nut_flush_blocker_flop1 = self.flopped_nut_flush_blocker_gen[0]
         self.flopped_nut_flush_blocker_flop2 = self.flopped_nut_flush_blocker_gen[1]
@@ -3557,17 +3553,6 @@ class FillHandOnFlop(FlopHelper):
         if self.is_board_paired_on_flop2 or self.is_flush_completed_on_flop2:
             flush_draw_flop2 = False
         return flush_draw_flop1, flush_draw_flop2
-
-    def flopped_bare_ace_flush_complete(self):
-        """Returns True if I have the bare ace and not the flush, but flush is completed on the flop"""
-        flopped_bare_ace_flush_complete_flop1 = False
-        flopped_bare_ace_flush_complete_flop2 = False
-        my_hand = list(map(list, zip(self.num_list, self.suit_list)))
-        if [self.nut_flush_nums_flop1, self.nut_flush_suit_flop1] in my_hand and self.suit_list.count(self.nut_flush_suit_flop1) == 1:
-            flopped_bare_ace_flush_complete_flop1 = True
-        if [self.nut_flush_nums_flop2, self.nut_flush_suit_flop2] in my_hand and self.suit_list.count(self.nut_flush_suit_flop2) == 1:
-            flopped_bare_ace_flush_complete_flop2 = True
-        return flopped_bare_ace_flush_complete_flop1, flopped_bare_ace_flush_complete_flop2
 
     def flopped_nut_flush_blocker(self):
         flopped_nut_flush_blocker_flop1 = False

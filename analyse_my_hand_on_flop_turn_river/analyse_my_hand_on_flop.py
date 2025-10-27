@@ -1032,9 +1032,11 @@ class AnalyseFlopDecision:
         # TODO: come back later, I'm not convinced this is optimal, better to play tight
         #  I've changed it so that I do this only IP
         # Maybe it is optimal, after above found another where I would have bet: new_bot_run16_scenario5
-        if my_SPR_before_any_betting >= 6:
-            if (AMHOF.flopped_bare_ace_flush_complete_flop1 and AMHOF.nothing_completed_flop2) or \
-                (AMHOF.flopped_bare_ace_flush_complete_flop2 and AMHOF.nothing_completed_flop1):
+        # AFTER ABOVE ADDED, I ran into another scenario old_bot_run7_scenario8;
+        # where I have top two pair on other flop, checked to me IP; my SPR is just less than 6, and below code had SPR of 6 before so changing it to 5.
+        if my_SPR_before_any_betting >= 5:
+            if (AMHOF.flopped_nut_flush_blocker_flop1 and AMHOF.nothing_completed_flop2) or \
+                (AMHOF.flopped_nut_flush_blocker_flop2 and AMHOF.nothing_completed_flop1):
                 if not guy_to_right_bet_size and in_position:
                     return 'BET', False
 
@@ -2118,10 +2120,10 @@ class AnalyseFlopDecision:
         # And I have middle set on the other flop, which is one-toned flush draw.
         # The flop where straight completed; either it is rainbow, I have bare ace flush draw blocker or I have a higher straight draw
         if (AMHOF.is_straight_completed_on_flop1 and AMHOF.two_straight_blockers_in_my_hand_flop1 and (
-                AMHOF.is_flop1_rainbow or AMHOF.flopped_bare_ace_flush_complete_flop1 or AMHOF.flopped_any_straight_draw_straight_completed_flop1) and
+                AMHOF.is_flop1_rainbow or AMHOF.flopped_nut_flush_blocker_flop1 or AMHOF.flopped_any_straight_draw_straight_completed_flop1) and
             AMHOF.flopped_what_set_flop2 and AMHOF.flop2_one_toned) or \
            (AMHOF.is_straight_completed_on_flop2 and AMHOF.two_straight_blockers_in_my_hand_flop2 and (
-                AMHOF.is_flop2_rainbow or AMHOF.flopped_bare_ace_flush_complete_flop2 or AMHOF.flopped_any_straight_draw_straight_completed_flop2) and
+                AMHOF.is_flop2_rainbow or AMHOF.flopped_nut_flush_blocker_flop2 or AMHOF.flopped_any_straight_draw_straight_completed_flop2) and
             AMHOF.flopped_what_set_flop1 and AMHOF.flop1_one_toned):
             if in_position:
                 if not guy_to_right_bet_size:
@@ -2332,6 +2334,22 @@ class AnalyseFlopDecision:
                 else:
                     return 'CALL', False
 
+    def check_to_faint_weakness_with_nuts(self, AMHOF, in_position, guy_to_right_bet_size, no_players_in_pot):
+        """Covers cases where I have made nuts on one flop, and something super strong on other
+        and I want to faint some weakness rather than betting, so I get more money or free roll on turn or river"""
+
+        # inspo old_bot_run_7_scenario6;
+        # overhouse one flop, other flop top set; I am IP checked to me, I should check too to faint weakness
+        # Betting doesn't achieve much
+        if (AMHOF.overhouse_on_flop1 and AMHOF.flopped_what_set_flop2=='top') or \
+              (AMHOF.overhouse_on_flop2 and AMHOF.flopped_what_set_flop1 =='top'):
+            if in_position and not guy_to_right_bet_size and no_players_in_pot > 2:
+                print('my hand is too strong, checking to faint weakness')
+                logging.info('my hand is too strong, checking to faint weakness')
+                return 'CALL', False
+
+        return 'BET', True
+
     def analyse_action_on_flop(self, hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                my_SPR_before_any_betting, extra_information, has_it_been_three_bet,
@@ -2408,7 +2426,10 @@ class AnalyseFlopDecision:
         # absolute nuts
         # N.B. Second argument returned is whether to check-raise
         if hand_ratings_flop1_summary.get('made_hand_wont_change') or hand_ratings_flop2_summary.get('made_hand_wont_change'):
-            return 'BET', True  # should always check-raise imo, UNLESS action was more than raised on the flop, then just bet.
+            # Special case where my hand is too strong, better to check to faint weakness for more action on turn/river
+            # inspo old_bot_run_7_scenario6;
+            return self.check_to_faint_weakness_with_nuts(AMHOF, in_position, guy_to_right_bet_size, no_players_in_pot)
+
 
         # LOWER SPR btw myself and others in pot, if <= 4.5 on flop, certain hands I would like to BET and get it in
         # it is going in anyway on the turn if you BET, or call a BET
