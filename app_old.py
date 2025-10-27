@@ -611,6 +611,8 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
     # DO NOT move it any further down, or biggest_bet is miscalculated below!
     pot_size = pot_size_adjustment(pot_size, biggest_bet, big_blind,
                                    total_pot_incl_bets)  # DO NOT move below biggest_bet calculation below
+    total_pot_incl_bets = 2.1 if total_pot_incl_bets == 210 else total_pot_incl_bets
+    pot_size = 2.1 if pot_size == 210 else pot_size
 
     if any(chips_detection.values()):
         # Below can easily be calculated by comparing stack sizes as described above
@@ -721,6 +723,8 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
     biggest_bet = 0
     guy_to_right_bet_size, has_it_been_three_bet = False, False
     pot_size = pot_size_adjustment(pot_size, biggest_bet, big_blind, total_pot_incl_bets)  # DO NOT move below biggest_bet calculation below
+    total_pot_incl_bets = 2.1 if total_pot_incl_bets == 210 else total_pot_incl_bets
+    pot_size = 2.1 if pot_size == 210 else pot_size
     if any(chips_detection.values()):
         biggest_bet, has_it_been_three_bet = biggest_bet_calculation(total_pot_incl_bets, pot_size, chips_detection)
 
@@ -846,6 +850,8 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
     biggest_bet = 0
     guy_to_right_bet_size, has_it_been_three_bet = False, False
     pot_size = pot_size_adjustment(pot_size, biggest_bet, big_blind, total_pot_incl_bets)  # DO NOT move below biggest_bet calculation below
+    total_pot_incl_bets = 2.1 if total_pot_incl_bets == 210 else total_pot_incl_bets
+    pot_size = 2.1 if pot_size == 210 else pot_size
     if any(chips_detection.values()):
         biggest_bet, has_it_been_three_bet = biggest_bet_calculation(total_pot_incl_bets, pot_size, chips_detection)
 
