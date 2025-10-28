@@ -2810,7 +2810,6 @@ class AnalyseTurnDecision:
         # BELOW are all hands where both turns are **NOT** completed, or they would be covered above
         ##########################
 
-
         # OPPONENT WAS AGGRESSOR ON FLOP
         if extra_information.get('opp_bet_on_flop'):
             # strong but not nutted made hand + strong draw

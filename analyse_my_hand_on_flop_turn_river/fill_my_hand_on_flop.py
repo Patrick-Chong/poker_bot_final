@@ -28,6 +28,7 @@ class FlopHelper:
         self.high_or_low_paired_board_flop2 = self.is_any_board_paired_on_flop_generator[4]
         self.paired_num_flop2 = self.is_any_board_paired_on_flop_generator[5]
 
+        # Covers both high and low flop paired
         self.is_board_paired_on_flop_with_paired_card_on_other_flop = self.board_paired_on_flop_with_paired_card_on_other_flop()
         self.is_board_paired_on_flop1_with_paired_card_on_of = self.is_board_paired_on_flop_with_paired_card_on_other_flop[0]
         self.is_board_paired_on_flop2_with_paired_card_on_of = self.is_board_paired_on_flop_with_paired_card_on_other_flop[1]
@@ -61,7 +62,7 @@ class FlopHelper:
         self.A2345_straight_completed_flop1 = self.A2345_straight_completed[0]
         self.A2345_straight_completed_flop2 = self.A2345_straight_completed[1]
 
-        # DRAWS AVAILABLE ON FLOP (flush, wrap, straight?)
+        ############ DRAWS AVAILABLE ON FLOP (flush, wrap, straight)  ################
         # Is there a flush draw on flop
         self.flush_draw_on_flop_generator = self.flush_draw_on_flop()
         self.is_flush_draw_on_flop1 = self.flush_draw_on_flop_generator[0]
@@ -100,13 +101,6 @@ class FlopHelper:
         # e.g. [[[8, 'C'], [7, 'C']], [[6, 'D'], [5, 'D']]]
         self.two_card_straight_flush_on_flop_combis = self.two_card_straight_flush_combis_on_flop_generator()
 
-        # Nullif helper - I use the below when nullifying things!
-        self.nullify_straight_flush_board_pair_generator = self.nullify_straight_flush_board_pair()
-        self.flop1_straight_flush_board_paired_nullified = self.nullify_straight_flush_board_pair_generator[0]
-        self.flop2_straight_flush_board_paired_nullified = self.nullify_straight_flush_board_pair_generator[1]
-        self.flop1_flush_board_pair_nullified_only = self.nullify_straight_flush_board_pair_generator[2]
-        self.flop2_flush_board_pair_nullified_only = self.nullify_straight_flush_board_pair_generator[3]
-
         # Is the flop a rainbow_board
         self.is_flop_rainbow_generator = self.is_flop_rainbow()
         self.is_flop1_rainbow = self.is_flop_rainbow_generator[0]
@@ -142,7 +136,7 @@ class FlopHelper:
         self.flop1_one_toned_lower_cards_straight_draw = self.flop_one_toned_lower_cards_straight_draw_gen[0]
         self.flop2_one_toned_lower_cards_straight_draw = self.flop_one_toned_lower_cards_straight_draw_gen[1]
 
-        # low closed straight completed helper
+        # A closed straight is completed where all nums are low (not necessarily I have it)
         self.low_closed_straight_on_flop_gen = self.low_closed_straight_on_flop()
         self.low_closed_straight_on_flop1 = self.low_closed_straight_on_flop_gen[0]
         self.low_closed_straight_on_flop2 = self.low_closed_straight_on_flop_gen[1]
@@ -153,6 +147,13 @@ class FlopHelper:
         self.flopped_top_pair_with_three_overs_to_two_low_nums_gen = self.flopped_top_pair_with_three_overs_to_two_low_nums()
         self.flopped_top_pair_with_three_overs_to_two_low_nums_flop1 = self.flopped_top_pair_with_three_overs_to_two_low_nums_gen[0]
         self.flopped_top_pair_with_three_overs_to_two_low_nums_flop2 = self.flopped_top_pair_with_three_overs_to_two_low_nums_gen[1]
+
+        # Nullif helper - I use the below when nullifying things!
+        self.nullify_straight_flush_board_pair_generator = self.nullify_straight_flush_board_pair()
+        self.flop1_straight_flush_board_paired_nullified = self.nullify_straight_flush_board_pair_generator[0]
+        self.flop2_straight_flush_board_paired_nullified = self.nullify_straight_flush_board_pair_generator[1]
+        self.flop1_flush_board_pair_nullified_only = self.nullify_straight_flush_board_pair_generator[2]
+        self.flop2_flush_board_pair_nullified_only = self.nullify_straight_flush_board_pair_generator[3]
 
     def nullify_straight_flush_board_pair(self):
         flop1_straight_flush_bp_nullified = True if self.is_flush_completed_on_flop1 or self.is_board_paired_on_flop1 or self.is_straight_completed_on_flop1 else False
@@ -410,7 +411,6 @@ class FlopHelper:
         return is_straight_completed_on_flop1, all_two_card_straight_completing_combi_on_flop1,\
                open_or_closed_straight_flop1, is_straight_completed_on_flop2,\
                all_two_card_straight_completing_combi_on_flop2, open_or_closed_straight_flop2
-
 
     def A2345_straight_completed_on_flop(self):
         """"Came across a scenario where 3 4 5 on flop.
@@ -856,7 +856,7 @@ class FillHandOnFlop(FlopHelper):
         # something referenced before assignment, so these helpers are to help with that
 
         # Flopped Flush draws helper
-        self.flopped_nut_flush_draw_generator = self.helper_flopped_nut_flush_draw()
+        self.flopped_nut_flush_draw_generator = self.flopped_nut_flush_draw()
         self.flopped_nut_flush_draw_flop1 = self.flopped_nut_flush_draw_generator[0]
         self.flopped_nut_flush_draw_flop2 = self.flopped_nut_flush_draw_generator[1]
 
@@ -1704,7 +1704,7 @@ class FillHandOnFlop(FlopHelper):
         flopped_pair_aces_on_one_toned_or_dry_flop2 = True if (self.dry_flop2 or self.flop2_one_toned) and self.flop2_nums[0] == 14 and 14 in self.num_list else False
         return flopped_pair_aces_on_one_toned_or_dry_flop1, flopped_pair_aces_on_one_toned_or_dry_flop2
 
-    def helper_flopped_nut_flush_draw(self):
+    def flopped_nut_flush_draw(self):
         num_suit_list = list(map(list,zip(self.num_list, self.suit_list)))
         flopped_nut_flush_draw_flop1 = True if [self.nut_flush_draw_nums_on_flop1, self.nut_flush_draw_suit_on_flop1] in num_suit_list else False
         flopped_nut_flush_draw_flop2 = True if [self.nut_flush_draw_nums_on_flop2, self.nut_flush_draw_suit_on_flop2] in num_suit_list else False
