@@ -318,7 +318,7 @@ def screenshot_to_float(current_stack):
 
 
 def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_run_stacks=None, first_time_on_street=False,
-                                                  chips_detection={}, stack_tracker_start_of_street={}):
+                                                  chips_detection={}, stack_tracker_start_of_street={}, second_attempt=False):
     """
     crop_rectangle tuple represents
     (LEFT, UPPER, RIGHT, LOWER).
@@ -340,15 +340,11 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
     image_all_stacks = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png",
                                             region=(588, 448, 810, 1030))
 
-    # We ENTER HERE IF it is MY TURN TO ACT and someone has bet (if no one bet stack_tracker on my turn
-    # is same as at start of street)
+    # We ENTER HERE IF it is MY TURN TO ACT and someone has bet
+    # (if no one bet stack_tracker on my turn is set to same as at start of street)
     if not first_run_stacks and someone_bet:
         first_run_stacks = []
 
-        # breakpoint()
-        # (LEFT, UPPER, RIGHT, LOWER).
-        # TODO: 4.84 was 484, but after adjusting it detected '.'
-        # Below stack_segments detects my stack first and then goes clockwise
         stack_segments = [(278, 934, 362, 965),
                           (0, 644, 78, 670),
                           (47, 248, 118, 273),
@@ -356,56 +352,131 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
                           (526, 248, 598, 273),
                           (572, 643, 647, 672),
                           ]
-        current_pos = my_position
-        for stack in stack_segments:
-            current_pos = current_pos % 7
-            if current_pos == 0:
-                current_pos = 1
-
+        image_all_stacks = Image.open(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png")
+        # image_all_stacks.show()
+        for pos, stack_position in enumerate(stack_segments, 1):
+            # if pos == 1:
             # start with my stack and go round clockwise
-            cropped_im = image_all_stacks.crop(stack)
-
-            # if the guy who's stack we are detecting has not bet, set it to stack in stack_tracker_start_of_street;
-            # removes need for a second detection, and potential misdetection
-            if not chips_detection.get(current_pos):
-                first_run_stacks.append(str(stack_tracker_start_of_street[current_pos]))
-                current_pos += 1
-                continue
-
-            cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{current_pos}.png")
+            cropped_im = image_all_stacks.crop(stack_position)
             # cropped_im.show()
-            cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{current_pos}.png"
+
+            cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png")
+            cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png"
             im = Image.open(cropped_im_path)
             new_im = im.resize((140, 45))
+            current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
             # new_im.show()
-            try:
-                current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
+
+            if current_stack:
+                # Everytime pytesseract is used to read numbers from image, it will add a /n to the end
                 current_stack = current_stack[:len(current_stack) - 1]
-                first_run_stacks.append(current_stack)
+            else:
+                # Need to fill each place in current stack with something because I rely on it
+                # when filling in the stacks of each player later
+                current_stack = ''
+            first_run_stacks.append(current_stack)
 
-                # old_bot_run7_turn_scenario5; THIS IS A FAIL SAFE, SHOULD NEVER BE HERE; the issue was fixed but leave this here in case
-                # Detecting my stack as 0 is a big issue, because it can blindly lead to going all in...
-                # TODO: move this out to app.py (I think)
-                if current_pos == 1 and current_stack == 0:
-                    os.system(f"echo 'my stack is detected as 0, please look'")
-                    os.system(f"say 'my stack is detected as 0, please look'")
-                    print(f'my stack is detected as 0, please look')
-                    logging.info(f'my stack is detected as 0, please look')
-                    new_im.show()
-                    breakpoint()  # something is wrong stop the bot
+        # In the first attempt at getting the stacks sometimes it detects something completely gibberish, but
+        # it is always full of Letters when this happens and no numbers detected
+        # If more than 2 chars detected or no numbers detected, re-do detection a second time, then raise error
+        # TODO: N.B. we don't have access to fold_tracker, so any stacks detected as '' is someone folded, so allow it
+        for pos, stack in enumerate(first_run_stacks):
+            if stack == '':
+                first_run_stacks[pos] = 0
+                continue
+            if not any([char.isnumeric() for char in stack]):
+                first_run_stacks[pos] = 0
+                continue
+            # sometimes there is somthing extra like '63.64-' ; so change it to '63.64'
+            one_to_nine_string_and_dec = '1234567890.'
+            if not all([char in one_to_nine_string_and_dec for char in stack]) and any(
+                    [char in one_to_nine_string_and_dec for char in stack]):
+                stack = [char for char in stack if char in one_to_nine_string_and_dec]
+                stack = ''.join(stack)
 
-            except:
-                # TODO: figure a better way later? if misdetected stack of opp, set it to my stack, can't go wrong this way.
-                first_run_stacks.append(first_run_stacks[0])  # Assuming the first stack that is detected is me!!! TODO: if this is not the case, then change it.
-                print(f"stack in position {current_pos} detected as {pytesseract.image_to_string(new_im, config='--psm 6')} so setting it to my stack size")
-                logging.info(f"stack in position {current_pos} detected as {pytesseract.image_to_string(new_im, config='--psm 6')} so setting it to my stack size")
-
-            current_pos += 1
+            if sum([char != '.' and not char.isnumeric() for char in stack]) >= 2 or not any(
+                    [char.isnumeric() for char in stack]):
+                if not second_attempt:
+                    print(f'first_street_stacks could not be detected first time, looks '
+                          f'like this the FIRST time: {first_run_stacks}, trying to detect a second time')
+                    logging.info(f'first_street_stacks could not be detected first time, looks '
+                                 f'like this the FIRST time: {first_run_stacks}, trying to detect a second time')
+                    first_run_stacks = get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind,second_attempt=True)
+                    break
+                else:
+                    print(f'tried to detect first_street_stacks twice but could not, looks '
+                          f'like this the second time: {first_run_stacks}, raising exception')
+                    logging.info(f'tried to detect first_street_stacks twice but could not, looks '
+                                 f'like this the second time: {first_run_stacks}, raising exception')
+                    raise Exception(f'tried to detect first_street_stacks twice but could not, looks '
+                                    f'like this the second time: {first_run_stacks}, raising exception')
 
         print(f'stacks from MY TURN TO ACT looks like:\n'
               f'{first_run_stacks}')
         logging.info(f'stacks from MY TURN TO ACT looks like:\n'
                     f'{first_run_stacks}')
+
+        # breakpoint()
+        # (LEFT, UPPER, RIGHT, LOWER).
+        # TODO: 4.84 was 484, but after adjusting it detected '.'
+        # Below stack_segments detects my stack first and then goes clockwise
+        # stack_segments = [(278, 934, 362, 965),
+        #                   (0, 644, 78, 670),
+        #                   (47, 248, 118, 273),
+        #                   (286, 14, 358, 39),
+        #                   (526, 248, 598, 273),
+        #                   (572, 643, 647, 672),
+        #                   ]
+        # current_pos = my_position
+        # for stack in stack_segments:
+        #     current_pos = current_pos % 7
+        #     if current_pos == 0:
+        #         current_pos = 1
+        #
+        #     # start with my stack and go round clockwise
+        #     cropped_im = image_all_stacks.crop(stack)
+        #
+        #     # if the guy who's stack we are detecting has not bet, set it to stack in stack_tracker_start_of_street;
+        #     # removes need for a second detection, and potential misdetection
+        #     if not chips_detection.get(current_pos):
+        #         first_run_stacks.append(str(stack_tracker_start_of_street[current_pos]))
+        #         current_pos += 1
+        #         continue
+        #
+        #     cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{current_pos}.png")
+        #     # cropped_im.show()
+        #     cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{current_pos}.png"
+        #     im = Image.open(cropped_im_path)
+        #     new_im = im.resize((140, 45))
+        #     # new_im.show()
+        #     try:
+        #         current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
+        #         current_stack = current_stack[:len(current_stack) - 1]
+        #         first_run_stacks.append(current_stack)
+        #
+        #         # old_bot_run7_turn_scenario5; THIS IS A FAIL SAFE, SHOULD NEVER BE HERE; the issue was fixed but leave this here in case
+        #         # Detecting my stack as 0 is a big issue, because it can blindly lead to going all in...
+        #         # TODO: move this out to app.py (I think)
+        #         if current_pos == 1 and current_stack == 0:
+        #             os.system(f"echo 'my stack is detected as 0, please look'")
+        #             os.system(f"say 'my stack is detected as 0, please look'")
+        #             print(f'my stack is detected as 0, please look')
+        #             logging.info(f'my stack is detected as 0, please look')
+        #             new_im.show()
+        #             breakpoint()  # something is wrong stop the bot
+        #
+        #     except:
+        #         # TODO: figure a better way later? if misdetected stack of opp, set it to my stack, can't go wrong this way.
+        #         first_run_stacks.append(first_run_stacks[0])  # Assuming the first stack that is detected is me!!! TODO: if this is not the case, then change it.
+        #         print(f"stack in position {current_pos} detected as {pytesseract.image_to_string(new_im, config='--psm 6')} so setting it to my stack size")
+        #         logging.info(f"stack in position {current_pos} detected as {pytesseract.image_to_string(new_im, config='--psm 6')} so setting it to my stack size")
+        #
+        #     current_pos += 1
+        #
+        # print(f'stacks from MY TURN TO ACT looks like:\n'
+        #       f'{first_run_stacks}')
+        # logging.info(f'stacks from MY TURN TO ACT looks like:\n'
+        #             f'{first_run_stacks}')
 
     # first_run_stacks is a list where I append each stack starting from mind going clockwise
     current_pos = my_position

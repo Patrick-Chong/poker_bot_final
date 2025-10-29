@@ -182,32 +182,41 @@ class TestScenarios(TestFlopScenarios):
 # scenario4 41:12
     def test_bot_run_scenario4(self):
         """
-        TODO: Change below
-
         I had to intervene and fold, why is bot calling?
-        """
-        my_position = 6
-        num_list = [13, 12, 11, 9, 4, 3]
-        suit_list = ['D', 'H', 'C', 'S', 'C', 'S']
-        big_blind = 0.2
 
-        flop1, flop2 = [[12, 'C'], [8, 'S'], [4, 'D']], [[13, 'C'], [9, 'D'], [8, 'H']]
-        pot_size = 1.2
-        total_pot_incl_bets = 1.2
-        biggest_bet = 0
-        chips_detection = {6: False, 1: False, 2: False, 3: False, 4: False, 5: False}
+        Ahh quite a big bug; it's because someone min bet from position 1 (0.4 bet into 9),
+        then there were 3 callers including me, then guy last to act raises to 11.40.
+
+        But in my calculation as you can see below, the biggest_bet detected is 2.6;
+        So I will need to use stack_on_my_turn to calculate things.
+
+        But as you can see below, it is NOT reliable?
+        Or position is still out*** way out. It's out for stack_tracker_my_turn, but correct for stack_tracker_start_of_street
+        """
+        # stack_tracker_start_of_street is: {2: 105.34, 3: 26.85, 4: 54.31, 5: 32.33, 6: 0, 1: 207.69}
+        # stack_tracker_my_turn is:         {2: 105.34, 3: 105.34, 4: 26.85, 5: 54.31, 6: 0, 1: 0.0}
+
+        my_position = 2
+        num_list = [11, 9, 7, 6, 4, 2]
+        suit_list = ['C', 'S', 'S', 'S', 'S', 'C']
+        big_blind = 0.4
+
+        flop1, flop2 = [[12, 'C'], [11, 'D'], [10, 'S']], [[14, 'C'], [8, 'D'], [7, 'D']]
+        pot_size = 9.0
+        total_pot_incl_bets = 22.0
+        biggest_bet = 2.6
+        chips_detection = {2: True, 3: True, 4: True, 5: True, 6: False, 1: True}
         guy_to_right_bet_size = False
         has_it_been_three_bet = False
-        fold_tracker = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False}
-        no_players_to_act_ahead_of_me = 0
-        no_players_in_pot = 6
-        my_SPR_before_any_betting = 39.85
-        SPR_of_table_not_including_me = {1: 25.32, 2: 8.83, 3: 17.62, 4: 8.17, 5: 11.68}
+        fold_tracker = {3: False, 4: False, 5: False, 6: True, 1: True, 2: False}
+        no_players_to_act_ahead_of_me = 3
+        no_players_in_pot = 4
+        my_SPR_before_any_betting = 11.66
+        SPR_of_table_not_including_me = {3: 2.94, 4: 5.99, 5: 2.33, 6: 0.0, 1: 0.0}
         am_i_in_position_to_bettor = False
         extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
                              'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False,
-                             'opp_bet_on_turn': False, 'checked_on_turn': True, 'pos_of_bettor_on_turn': None,
-                             'my_on_river_action': 'CALL'}
+                             'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 2}
         # action_on_flop = CALL
 
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list,

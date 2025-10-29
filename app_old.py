@@ -1078,12 +1078,12 @@ def get_stack_tracker_first_time_on_street(second_attempt=False):
 
     # (LEFT, UPPER, RIGHT, LOWER).
     stack_segments = [(278, 934, 362, 965),
-						  (0, 644, 78, 670),
-						  (47, 248, 118, 273),
-						  (286, 14, 358, 39),
-						  (526, 248, 598, 273),
-						  (572, 643, 647, 672),
-						  ]
+                      (0, 644, 78, 670),
+                      (47, 248, 118, 273),
+                      (286, 14, 358, 39),
+                      (526, 248, 598, 273),
+                      (572, 643, 647, 672),
+                      ]
     image_all_stacks = Image.open(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/{big_ss}.png")
     # image_all_stacks.show()
     for pos, stack_position in enumerate(stack_segments, 1):
