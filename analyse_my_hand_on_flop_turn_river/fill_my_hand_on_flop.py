@@ -115,6 +115,14 @@ class FlopHelper:
         self.flopped_top_pair_on_dry_flop1 = True if self.dry_flop1 and self.flop1_nums[0] in self.num_list else False
         self.flopped_top_pair_on_dry_flop2 = True if self.dry_flop2 and self.flop2_nums[0] in self.num_list else False
 
+        # DO NOT MOVE THIS LOWER DOWN
+        # Nullif helper - I use the below when nullifying things!
+        self.nullify_straight_flush_board_pair_generator = self.nullify_straight_flush_board_pair()
+        self.flop1_straight_flush_board_paired_nullified = self.nullify_straight_flush_board_pair_generator[0]
+        self.flop2_straight_flush_board_paired_nullified = self.nullify_straight_flush_board_pair_generator[1]
+        self.flop1_flush_board_pair_nullified_only = self.nullify_straight_flush_board_pair_generator[2]
+        self.flop2_flush_board_pair_nullified_only = self.nullify_straight_flush_board_pair_generator[3]
+
         # one-toned flop check; either flush draw or straight draw on flop but not both
         # Don't change the order of the below I used two-toned in one-toned
         self.flop_two_toned_generator = self.two_toned_check()
@@ -148,12 +156,6 @@ class FlopHelper:
         self.flopped_top_pair_with_three_overs_to_two_low_nums_flop1 = self.flopped_top_pair_with_three_overs_to_two_low_nums_gen[0]
         self.flopped_top_pair_with_three_overs_to_two_low_nums_flop2 = self.flopped_top_pair_with_three_overs_to_two_low_nums_gen[1]
 
-        # Nullif helper - I use the below when nullifying things!
-        self.nullify_straight_flush_board_pair_generator = self.nullify_straight_flush_board_pair()
-        self.flop1_straight_flush_board_paired_nullified = self.nullify_straight_flush_board_pair_generator[0]
-        self.flop2_straight_flush_board_paired_nullified = self.nullify_straight_flush_board_pair_generator[1]
-        self.flop1_flush_board_pair_nullified_only = self.nullify_straight_flush_board_pair_generator[2]
-        self.flop2_flush_board_pair_nullified_only = self.nullify_straight_flush_board_pair_generator[3]
 
     def nullify_straight_flush_board_pair(self):
         flop1_straight_flush_bp_nullified = True if self.is_flush_completed_on_flop1 or self.is_board_paired_on_flop1 or self.is_straight_completed_on_flop1 else False
