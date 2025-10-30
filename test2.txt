@@ -1,0 +1,330 @@
+2025-10-23,20:34:36, Creating converter from 7 to 5
+2025-10-23,20:34:36, Creating converter from 5 to 7
+2025-10-23,20:34:36, Creating converter from 7 to 5
+2025-10-23,20:34:36, Creating converter from 5 to 7
+2025-10-23,20:41:43, Creating converter from 7 to 5
+2025-10-23,20:41:43, Creating converter from 5 to 7
+2025-10-23,20:41:43, Creating converter from 7 to 5
+2025-10-23,20:41:43, Creating converter from 5 to 7
+2025-10-23,20:42:05, first_street_stacks looks like: ['19.85', '14.71', 0, '19.58', '4', '22.37']
+2025-10-23,20:42:06, 
+my_position = 5
+num_list = [11, 8, 6, 4, 2, 2]
+suit_list = ['C', 'H', 'H', 'S', 'S', 'C']
+big_blind = 0.1
+2025-10-23,20:42:07, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {6: False, 1: True, 2: False, 3: True, 4: False, 5: False},
+stack_tracker_start_of_street looks like: {5: 19.85, 6: 14.71, 1: 0, 2: 19.58, 3: 0, 4: 22.37},
+pot_size looks like: None
+2025-10-23,20:42:08, flop1, flop2 = [[12, 'D'], [10, 'C'], [2, 'D']], [[13, 'S'], [6, 'S'], [5, 'S']]
+2025-10-23,20:42:09, flop1, flop2 = [[12, 'D'], [10, 'C'], [2, 'D']], [[13, 'S'], [6, 'S'], [5, 'S']]
+2025-10-23,20:42:14, stack_tracker_my_turn looks like:
+[0, '14.71', 0, 22.37, 19.85, 14.71]
+2025-10-23,20:42:23, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_new.py", line 1247, in <module>
+    return_sth_to_help_unit_testing = run_new_hand(num_list=[],
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_new.py", line 1162, in run_new_hand
+    action, extra_information, end_hand_reason = analyse_current_street(my_position, num_list, suit_list, streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_new.py", line 1013, in analyse_current_street
+    action, extra_information, stack_tracker_my_turn = go_to_the_right_street(my_position, num_list, suit_list,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_new.py", line 337, in go_to_the_right_street
+    action, extra_information, stack_tracker_my_turn = run_this_on_the_flop_app_dot_py(
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_new.py", line 588, in run_this_on_the_flop_app_dot_py
+    stack_tracker_my_turn_on_flop, pot_size, fold_tracker, total_pot_incl_bets = get_stack_sizes_and_pot_size_and_fold_tracker(
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_new_laptop/step_3_stack_and_pot_sizes/my_stack.py", line 375, in get_stack_sizes_and_pot_size_and_fold_tracker
+    if ('@' in current_stack) or (('(' and ')') in current_stack) or (not current_stack):
+TypeError: argument of type 'float' is not iterable
+2025-10-23,20:55:16, Creating converter from 7 to 5
+2025-10-23,20:55:16, Creating converter from 5 to 7
+2025-10-23,20:55:16, Creating converter from 7 to 5
+2025-10-23,20:55:16, Creating converter from 5 to 7
+2025-10-23,20:56:20, first_street_stacks looks like: ['19.75', 0, '29.110', 0, '28.32', '11.35']
+2025-10-23,20:56:21, 
+my_position = 5
+num_list = [14, 9, 7, 6, 4, 2]
+suit_list = ['S', 'D', 'D', 'S', 'S', 'S']
+big_blind = 0.1
+2025-10-23,20:56:22, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {6: True, 1: False, 2: False, 3: False, 4: False, 5: False},
+stack_tracker_start_of_street looks like: {5: 19.75, 6: 0, 1: 29.11, 2: 0, 3: 28.32, 4: 11.35},
+pot_size looks like: None
+2025-10-23,20:56:23, flop1, flop2 = [[8, 'C'], [8, 'S'], [5, 'S']], [[13, 'D'], [9, 'C'], [4, 'H']]
+2025-10-23,20:56:24, flop1, flop2 = [[8, 'C'], [8, 'S'], [5, 'S']], [[13, 'D'], [9, 'C'], [4, 'H']]
+2025-10-23,20:56:47, stack_tracker_my_turn looks like:
+[29.11, '10', 28.32, 11.35, 19.75, 0]
+2025-10-23,21:00:49, Creating converter from 7 to 5
+2025-10-23,21:00:49, Creating converter from 5 to 7
+2025-10-23,21:00:49, Creating converter from 7 to 5
+2025-10-23,21:00:49, Creating converter from 5 to 7
+2025-10-23,21:00:54, first_street_stacks looks like: ['19.80', '6.63', '28.05', '5.59', 'YA0)', '12.30']
+2025-10-23,21:00:56, 
+my_position = 2
+num_list = [10, 9, 5, 5, 4, 3]
+suit_list = ['D', 'C', 'H', 'C', 'S', 'D']
+big_blind = 0.1
+2025-10-23,21:00:57, we are all in and the board is being run out
+2025-10-23,21:00:59, first_street_stacks looks like: ['19.80', '6.63', '28.05', '5.59', 'YA0)', '12.30']
+2025-10-23,21:01:00, 
+my_position = 2
+num_list = [10, 9, 5, 5, 4, 3]
+suit_list = ['D', 'C', 'H', 'C', 'S', 'D']
+big_blind = 0.1
+2025-10-23,21:01:02, we are all in and the board is being run out
+2025-10-23,21:01:26, Creating converter from 7 to 5
+2025-10-23,21:01:26, Creating converter from 5 to 7
+2025-10-23,21:01:26, Creating converter from 7 to 5
+2025-10-23,21:01:26, Creating converter from 5 to 7
+2025-10-23,21:01:30, first_street_stacks looks like: ['19.69', '6.28', '27.93', '571', '19.65', '11.95']
+2025-10-23,21:01:31, 
+my_position = 1
+num_list = [13, 10, 10, 7, 3, 2]
+suit_list = ['H', 'S', 'H', 'D', 'S', 'H']
+big_blind = 0.1
+2025-10-23,21:01:32, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {2: False, 3: False, 4: False, 5: False, 6: False, 1: False},
+stack_tracker_start_of_street looks like: {1: 19.69, 2: 6.28, 3: 27.93, 4: 571.0, 5: 19.65, 6: 11.95},
+pot_size looks like: None
+2025-10-23,21:01:34, flop1, flop2 = [[13, 'D'], [12, 'D'], [6, 'C']], [[14, 'C'], [14, 'S'], [8, 'S']]
+2025-10-23,21:01:35, flop1, flop2 = [[13, 'D'], [12, 'D'], [6, 'C']], [[14, 'C'], [14, 'S'], [8, 'S']]
+2025-10-23,21:03:25, Creating converter from 7 to 5
+2025-10-23,21:03:25, Creating converter from 5 to 7
+2025-10-23,21:03:25, Creating converter from 7 to 5
+2025-10-23,21:03:25, Creating converter from 5 to 7
+2025-10-23,21:03:29, first_street_stacks looks like: ['19.80', '6.08', '2773', '5.51', '21.42', '11.75']
+2025-10-23,21:03:31, 
+my_position = 6
+num_list = [14, 14, 12, 9, 5, 5]
+suit_list = ['H', 'D', 'H', 'C', 'C', 'D']
+big_blind = 0.1
+2025-10-23,21:03:32, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {1: False, 2: False, 3: False, 4: False, 5: False, 6: False},
+stack_tracker_start_of_street looks like: {6: 19.8, 1: 6.08, 2: 2773.0, 3: 5.51, 4: 21.42, 5: 11.75},
+pot_size looks like: None
+2025-10-23,21:03:33, flop1, flop2 = [[3, 'C'], [3, 'H'], [2, 'H']], [[9, 'D'], [9, 'H'], [8, 'C']]
+2025-10-23,21:03:34, flop1, flop2 = [[3, 'C'], [3, 'H'], [2, 'H']], [[9, 'D'], [9, 'H'], [8, 'C']]
+2025-10-23,21:04:20, stack_tracker_my_turn looks like:
+[6.08, '6.08', '26.53', 21.42, '21.42', 19.8]
+2025-10-23,21:04:20, total_pot_size looks like 18.95
+2025-10-23,21:04:20, stack_tracker_start_of_street is: {6: 19.8, 1: 6.08, 2: 2773.0, 3: 5.51, 4: 21.42, 5: 11.75}
+2025-10-23,21:04:20, stack_tracker_my_turn is: {6: 6.08, 1: 6.08, 2: 26.53, 3: 21.42, 4: 0, 5: 19.8}
+2025-10-23,21:04:20, MULTIPLYING stack_tracker_my_turn of pos 2 by 100 as it is 100X smaller than my_turn_stack of pos 2
+2025-10-23,21:04:20, ##### THREE BET DETECTED, HERE ARE THE DETAILS########
+2025-10-23,21:04:20, excess_bet_over_pot_size_bet = 15.35
+2025-10-23,21:04:20, total_pot_incl_bets = 18.95
+2025-10-23,21:04:20, total_bet_if_everyone_pot_bets = 3.5999999999999996
+2025-10-23,21:04:20, no_players_who_bet_or_call = 3
+2025-10-23,21:04:20, pot_size = 1.2
+2025-10-23,21:04:20, ####################################################
+2025-10-23,21:04:20, Real bet detected on on_flop
+2025-10-23,21:04:23, ##### FLOP ANALYSIS RESULTS #####
+2025-10-23,21:04:23, 
+pot_size = 1.2 
+total_pot_incl_bets = 18.95 
+biggest_bet = 16.55 
+chips_detection = {6: False, 1: False, 2: True, 3: True, 4: False, 5: True} 
+guy_to_right_bet_size = True 
+has_it_been_three_bet = True 
+fold_tracker = {1: False, 2: False, 3: False, 4: True, 5: False, 6: False} 
+no_players_to_act_ahead_of_me = 1 
+no_players_in_pot = 5 
+my_SPR_before_any_betting = 16.5 
+SPR_of_table_not_including_me ={1: 5.07, 2: 2310.83, 3: 4.59, 4: 17.85, 5: 9.79} 
+am_i_in_position_to_bettor =True 
+extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'pos_of_bettor_on_flop': 5}
+ # action_on_flop = FOLD
+2025-10-23,21:04:45, first_street_stacks looks like: ['——7 ~~', 0, 0, 0, '21.12', '5.94']
+2025-10-23,21:04:46, ######## Misdetected a card on board, folding hand #########
+2025-10-23,21:04:46, ######## num_list detected looks like ['7', 'AN', 'iL'] #########
+2025-10-23,21:04:46, we are all in and the board is being run out
+2025-10-23,21:04:49, first_street_stacks looks like: ['——7 ~~', 0, 0, 0, '21.12', '5.94']
+2025-10-23,21:04:50, ######## Misdetected a card on board, folding hand #########
+2025-10-23,21:04:50, ######## num_list detected looks like ['7', 'AN', 'iL'] #########
+2025-10-23,21:04:50, we are all in and the board is being run out
+2025-10-23,21:04:53, first_street_stacks looks like: ['——7 ~~', 0, 0, 0, '21.12', '5.94']
+2025-10-23,21:04:56, ######## Misdetected a card on board, folding hand #########
+2025-10-23,21:04:56, ######## num_list detected looks like ['7', 'AN', 'iL'] #########
+2025-10-23,21:04:56, we are all in and the board is being run out
+2025-10-23,21:04:57, first_street_stacks looks like: [0, 0, 0, 0, 0, 0]
+2025-10-23,21:04:58, ######## Misdetected a card on board, folding hand #########
+2025-10-23,21:04:58, ######## num_list detected looks like ['Vv'] #########
+2025-10-23,21:04:58, we are all in and the board is being run out
+2025-10-23,21:05:00, first_street_stacks looks like: [0, 0, 0, 0, 0, 0]
+2025-10-23,21:05:01, ######## Misdetected a card on board, folding hand #########
+2025-10-23,21:05:01, ######## num_list detected looks like ['Vv'] #########
+2025-10-23,21:05:01, we are all in and the board is being run out
+2025-10-23,21:05:02, first_street_stacks looks like: [0, 0, 0, 0, 0, 0]
+2025-10-23,21:05:03, ######## Misdetected a card on board, folding hand #########
+2025-10-23,21:05:03, ######## num_list detected looks like ['Vv'] #########
+2025-10-23,21:05:03, we are all in and the board is being run out
+2025-10-23,21:05:05, first_street_stacks looks like: [0, 0, 0, 0, 0, 0]
+2025-10-23,21:05:05, ######## Misdetected a card on board, folding hand #########
+2025-10-23,21:05:05, ######## num_list detected looks like ['Vv'] #########
+2025-10-23,21:05:05, we are all in and the board is being run out
+2025-10-23,21:05:07, first_street_stacks looks like: [0, 0, 0, 0, 0, 0]
+2025-10-23,21:05:08, ######## Misdetected a card on board, folding hand #########
+2025-10-23,21:05:08, ######## num_list detected looks like ['Vv'] #########
+2025-10-23,21:05:08, we are all in and the board is being run out
+2025-10-23,21:05:10, first_street_stacks looks like: [0, 0, 0, 0, 0, 0]
+2025-10-23,21:05:11, ######## Misdetected a card on board, folding hand #########
+2025-10-23,21:05:11, ######## num_list detected looks like ['Vv'] #########
+2025-10-23,21:05:11, we are all in and the board is being run out
+2025-10-23,21:05:12, first_street_stacks looks like: [0, 0, 0, 0, 0, 0]
+2025-10-23,21:05:13, ######## Misdetected a card on board, folding hand #########
+2025-10-23,21:05:13, ######## num_list detected looks like ['Vv'] #########
+2025-10-23,21:05:13, we are all in and the board is being run out
+2025-10-23,21:05:15, first_street_stacks looks like: ['——7 ~~', 0, 0, 0, 'P12', '(0)']
+2025-10-23,21:05:16, 
+my_position = 5
+num_list = [14, 11, 9, 9, 6, 2]
+suit_list = ['S', 'C', 'H', 'C', 'S', 'H']
+big_blind = 0.1
+2025-10-23,21:05:18, we are all in and the board is being run out
+2025-10-23,21:05:20, first_street_stacks looks like: ['19.70', '578', '28.58', '6.37', 'P12', '(0)']
+2025-10-23,21:05:21, ######## Misdetected a card on board, folding hand #########
+2025-10-23,21:05:21, ######## num_list detected looks like [] #########
+2025-10-23,21:05:21, 
+my_position = 5
+num_list = []
+suit_list = ['S', 'S', 'S', 'S', 'S', 'S']
+big_blind = 0.1
+2025-10-23,21:05:22, we are all in and the board is being run out
+2025-10-23,21:05:26, first_street_stacks looks like: [0, 0, 0, 0, 0, 0]
+2025-10-23,21:05:27, ######## Misdetected a card on board, folding hand #########
+2025-10-23,21:05:27, ######## num_list detected looks like [] #########
+2025-10-23,21:05:27, 
+my_position = 6
+num_list = []
+suit_list = ['S', 'S', 'S', 'S', 'S', 'S']
+big_blind = 0.1
+2025-10-23,21:05:28, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {1: False, 2: False, 3: False, 4: False, 5: False, 6: False},
+stack_tracker_start_of_street looks like: {},
+pot_size looks like: None
+2025-10-23,21:05:30, flop1_num[2] was misdetected as empty string, usually this is 7 of DIAMONDS so hard-coding it
+2025-10-23,21:05:34, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_new.py", line 1247, in <module>
+    return_sth_to_help_unit_testing = run_new_hand(num_list=[],
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_new.py", line 1212, in run_new_hand
+    AMHOF, AMHOT, AMHOR) = fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information, AMHOF, AMHOT, AMHOR,
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_new.py", line 956, in fill_my_hand_rating_on_flop_turn_river
+    TT = TheTurn()
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_new_laptop/step_8_flop_turn_river_cards/flop_turn_river_cards.py", line 311, in __init__
+    TheFlop.__init__(self)
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_new_laptop/step_8_flop_turn_river_cards/flop_turn_river_cards.py", line 38, in __init__
+    self.flop1, self.flop2 = self.organise_flop()
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_new_laptop/step_8_flop_turn_river_cards/flop_turn_river_cards.py", line 49, in organise_flop
+    flop1, flop2 = TheFlop.detect_flop_nums_and_suit()
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_new_laptop/step_8_flop_turn_river_cards/flop_turn_river_cards.py", line 239, in detect_flop_nums_and_suit
+    elif ')' in flop1_num[2]:
+TypeError: argument of type 'int' is not iterable
+2025-10-23,21:05:48, Creating converter from 7 to 5
+2025-10-23,21:05:48, Creating converter from 5 to 7
+2025-10-23,21:05:48, Creating converter from 7 to 5
+2025-10-23,21:05:48, Creating converter from 5 to 7
+2025-10-23,21:05:52, first_street_stacks looks like: ['19.85', '5.63', '27.89', '7.89', '20.97', '9.26']
+2025-10-23,21:05:54, 
+my_position = 4
+num_list = [12, 11, 10, 8, 7, 2]
+suit_list = ['C', 'S', 'S', 'S', 'C', 'C']
+big_blind = 0.1
+2025-10-23,21:05:55, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {5: False, 6: False, 1: False, 2: False, 3: False, 4: False},
+stack_tracker_start_of_street looks like: {4: 19.85, 5: 5.63, 6: 27.89, 1: 7.89, 2: 20.97, 3: 9.26},
+pot_size looks like: None
+2025-10-23,21:05:56, flop1, flop2 = [[10, 'H'], [6, 'S'], [3, 'C']], [[12, 'D'], [11, 'H'], [9, 'S']]
+2025-10-23,21:05:57, flop1, flop2 = [[10, 'H'], [6, 'S'], [3, 'C']], [[12, 'D'], [11, 'H'], [9, 'S']]
+2025-10-23,21:07:22, Creating converter from 7 to 5
+2025-10-23,21:07:22, Creating converter from 5 to 7
+2025-10-23,21:07:22, Creating converter from 7 to 5
+2025-10-23,21:07:22, Creating converter from 5 to 7
+2025-10-23,21:07:26, first_street_stacks looks like: ['19.85', '7.48', '28.58', '774', '20.82', '9.11']
+2025-10-23,21:07:28, 
+my_position = 3
+num_list = [8, 7, 6, 5, 4, 4]
+suit_list = ['D', 'D', 'H', 'H', 'H', 'C']
+big_blind = 0.1
+2025-10-23,21:07:29, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {4: False, 5: False, 6: False, 1: False, 2: False, 3: False},
+stack_tracker_start_of_street looks like: {3: 19.85, 4: 7.48, 5: 28.58, 6: 774.0, 1: 20.82, 2: 9.11},
+pot_size looks like: None
+2025-10-23,21:07:30, flop1, flop2 = [[12, 'D'], [7, 'H'], [2, 'S']], [[7, 'S'], [4, 'S'], [2, 'D']]
+2025-10-23,21:07:31, flop1, flop2 = [[12, 'D'], [7, 'H'], [2, 'S']], [[7, 'S'], [4, 'S'], [2, 'D']]
+2025-10-23,21:07:50, ##### FLOP ANALYSIS RESULTS #####
+2025-10-23,21:07:50, 
+pot_size = 0.9 
+total_pot_incl_bets = 0.9 
+biggest_bet = 0 
+chips_detection = {3: False, 4: False, 5: False, 6: False, 1: False, 2: False} 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {4: False, 5: False, 6: False, 1: False, 2: False, 3: False} 
+no_players_to_act_ahead_of_me = 3 
+no_players_in_pot = 6 
+my_SPR_before_any_betting = 22.06 
+SPR_of_table_not_including_me ={4: 8.31, 5: 31.76, 6: 860.0, 1: 23.13, 2: 10.12} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'BET', 'i_bet_on_flop': True, 'opp_bet_on_flop': False, 'checked_on_flop': False, 'pos_of_bettor_on_flop': None}
+ # action_on_flop = BET
+2025-10-23,21:08:13, Next street detected, streets_completed looks like: {'pre_flop_play': False, 'on_flop': True, 'on_turn': False, 'on_river': False, 'first_run': True}
+2025-10-23,21:08:15, first_street_stacks looks like: ['18.95', '7.48', '28.58', '774', '19.92', '9.11']
+2025-10-23,21:08:16, 
+my_position = 3
+num_list = [8, 7, 6, 5, 4, 4]
+suit_list = ['D', 'D', 'H', 'H', 'H', 'C']
+big_blind = 0.1
+2025-10-23,21:08:17, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {4: True, 5: True, 6: True, 1: False, 2: True, 3: False},
+stack_tracker_start_of_street looks like: {3: 18.95, 4: 0, 5: 0, 6: 0, 1: 19.92, 2: 0},
+pot_size looks like: None
+2025-10-23,21:08:18, flop1, flop2 = [[12, 'D'], [7, 'H'], [2, 'S']], [[7, 'S'], [4, 'S'], [2, 'D']]
+2025-10-23,21:08:19, turn1, turn2 = [[12, 'D'], [12, 'C'], [7, 'H'], [2, 'S']], [[11, 'S'], [7, 'S'], [4, 'S'], [2, 'D']]
+2025-10-23,21:08:20, turn1, turn2 = [[12, 'D'], [12, 'C'], [7, 'H'], [2, 'S']], [[11, 'S'], [7, 'S'], [4, 'S'], [2, 'D']]
+2025-10-23,21:08:20, turn1, turn2 = [[12, 'D'], [12, 'C'], [7, 'H'], [2, 'S']], [[11, 'S'], [7, 'S'], [4, 'S'], [2, 'D']]
+2025-10-23,21:08:25, stack_tracker_my_turn looks like:
+['18.95 _', 0, 18.95, 0, 0, 0]
+2025-10-23,21:08:25, we are all in and the board is being run out
+2025-10-23,21:08:27, first_street_stacks looks like: ['18.95', '7.48', '28.58', '774', '22.', '9.11']
+2025-10-23,21:08:28, 
+my_position = 3
+num_list = [8, 7, 6, 5, 4, 4]
+suit_list = ['D', 'D', 'H', 'H', 'H', 'C']
+big_blind = 0.1
+2025-10-23,21:08:29, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {4: True, 5: True, 6: True, 1: False, 2: True, 3: False},
+stack_tracker_start_of_street looks like: {3: 18.95, 4: 0, 5: 0, 6: 0, 1: 22.0, 2: 0},
+pot_size looks like: None
+2025-10-23,21:08:31, flop1, flop2 = [[12, 'D'], [7, 'H'], [2, 'S']], [[7, 'S'], [4, 'S'], [2, 'D']]
+2025-10-23,21:09:18, Creating converter from 7 to 5
+2025-10-23,21:09:18, Creating converter from 5 to 7
+2025-10-23,21:09:18, Creating converter from 7 to 5
+2025-10-23,21:09:18, Creating converter from 5 to 7
+2025-10-23,21:09:49, first_street_stacks looks like: ['19.75', '6.98', '28.08', '5.55 |', 0, '12.70']
+2025-10-23,21:09:50, 
+my_position = 1
+num_list = [12, 7, 5, 4, 4, 2]
+suit_list = ['S', 'C', 'H', 'C', 'D', 'S']
+big_blind = 0.1
+2025-10-23,21:09:52, we are all in and the board is being run out
+2025-10-23,21:09:54, first_street_stacks looks like: ['19.75', '6.98', '28.08', '5.55', '20.25', '12.70']
+2025-10-23,21:09:55, 
+my_position = 1
+num_list = [12, 7, 5, 4, 4, 2]
+suit_list = ['S', 'C', 'H', 'C', 'D', 'S']
+big_blind = 0.1
+2025-10-23,21:09:57, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {2: False, 3: False, 4: False, 5: False, 6: False, 1: False},
+stack_tracker_start_of_street looks like: {1: 19.75, 2: 6.98, 3: 28.08, 4: 5.55, 5: 20.25, 6: 12.7},
+pot_size looks like: None
+2025-10-23,21:09:58, flop1, flop2 = [[14, 'C'], [8, 'D'], [2, 'D']], [[11, 'C'], [10, 'C'], [3, 'S']]

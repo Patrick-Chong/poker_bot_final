@@ -298,7 +298,7 @@ def screenshot_to_float(current_stack):
 
 def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=None, first_time_on_street=False,
                                                   chips_detection={}, stack_tracker_start_of_street={}):
-    """
+    """`
     crop_rectangle tuple represents
     (LEFT, UPPER, RIGHT, LOWER).
 
@@ -323,6 +323,8 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=
     if not first_run_stacks and someone_bet:
         first_run_stacks = []
 
+        # breakpoint()
+        # (LEFT, UPPER, RIGHT, LOWER).
         # image_all_stacks.show()
         # breakpoint()
         # (LEFT, UPPER, RIGHT, LOWER).
@@ -355,8 +357,33 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=
             cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{current_pos}.png"
             im = Image.open(cropped_im_path)
             new_im = im.resize((140, 45))
-            # new_im.show()
+            # new_im.show()`
 
+    # first_run_stacks is a list where I append each stack starting from mine going clockwise
+    current_pos = my_position
+    if first_run_stacks:
+        # patch, some of first_run_stacks are integers instead of strings
+        # TODO: I corrected this in old laptop need to find where it is appending ints to first_run_stacks
+        first_run_stacks = [str(float(stack)) for stack in first_run_stacks if stack]
+        for current_stack in first_run_stacks:
+            # fold_tracker has pos 1 to 6, but first_run_stacks worth with indexes, so the adjustment is;
+            # fold_tracker_pos = current_pos + 1 if current_pos < 6 else 1
+            if fold_tracker[current_pos]:
+                stack_tracker[current_pos] = 0
+            else:
+                if current_stack:
+                    one_to_nine_string_and_dec = '1234567890.'
+                    # Edge case, people with 0 in stack because they've gone all in seems to be detected as (@) always
+
+                    if ('@' in current_stack) or (('(' and ')') in current_stack) or (not current_stack):
+                        stack_tracker[current_pos] = 0
+                    # sometimes it detects extra stuff like '_99.92&'
+                    elif not all([char in one_to_nine_string_and_dec for char in current_stack]) and any([char in one_to_nine_string_and_dec for char in current_stack]):
+                        current_stack = [char for char in current_stack if char in one_to_nine_string_and_dec]
+                        current_stack = ''.join(current_stack)
+                        stack_tracker[current_pos] = float(current_stack)
+                    else:
+                        current_stack = screenshot_to_float(current_stack)
             try:
                 current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
                 current_stack = current_stack[:len(current_stack) - 1]
