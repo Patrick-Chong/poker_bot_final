@@ -2005,7 +2005,7 @@ class AnalyseTurnDecision:
         # I had top two pair on flop and still on turn (above 10, A or K as top card) with second nut flush draw; same on turn
         # on other flop non-obv straight completed, and I now have second nut flus draw and inside straight draw to the nuts on that turn.
         # SPR is just above 3 for both of us -> BET
-        # N.B. afterwards I'm not sure if non-obvious straihgt completed; it's weird it is obvious but it's not at the same time, so leave this condition out.
+        # N.B. afterwards I'm not sure if non-obvious straight completed; it's weird it is obvious but it's not at the same time, so leave this condition out.
         if extra_information.get('i_bet_on_flop') or extra_information.get('checked_on_flop'):
             if (AMHOT.turned_top_two_pair_with_A_or_K_as_top_pair_turn1 and AMHOT.turned_second_nut_flush_draw_turn1 and
                 AMHOT.turned_inside_straight_draw_turn2 and AMHOT.turned_second_nut_flush_draw_turn2) or \
@@ -2334,6 +2334,20 @@ class AnalyseTurnDecision:
                 # TODO: come back to the below 3-bet and just bet even, in this scenario just want to cover me betting
                 if not has_it_been_three_bet:
                     return 'CALL', False
+
+        # old_bot_run7_scenario1; heads up IP, opp aggressor on flop
+        # On flop one straight completed closed with flush draw on it which I did not have - I had top set
+        # other flop nothing completed I turned second set with flush draw (baby)
+        # Opp bets again with SPR of 5-6, I should for sure call
+        # N.B. what helps is that there is a flush draw (two actually where flop had straight completed)
+        if no_players_in_pot == 2 and in_position and extra_information.get('opp_bet_on_flop'):
+            if (AMHOF.is_straight_completed_on_flop1 and AMHOF.flopped_what_set_flop1=='top' and AMHOT.turned_some_set_turn2 and (
+                    AMHOT.turned_some_flush_draw_on_turn1 or AMHOT.turned_some_flush_draw_on_turn2)) or \
+                (AMHOF.is_straight_completed_on_flop2 and AMHOF.flopped_what_set_flop2=='top' and AMHOT.turned_some_set_turn1 and (
+                    AMHOT.turned_some_flush_draw_on_turn2 or AMHOT.turned_some_flush_draw_on_turn1)):
+                if guy_to_right_bet_size:
+                    if not has_it_been_three_bet and my_SPR_before_any_betting >= 3:
+                        return 'CALL', False
 
         # new_bot_run20 very specific scenario heads up
         # I was aggressor on flop, and IP.

@@ -31,12 +31,21 @@ class TestScenarios(TestTurnScenarios):
     # scenario1 3:47
     def test_new_bot_run_scenario1(self):
         """
-        TODO: change below.
-
         With mine and opp's SPR >= 4 defo should call in position heeads up; and given the nut straight turn
         is double suited flush and I have one of the suits,
 
         Top set both turns!
+
+        CODEWISE:
+        - Importantly opp bet on flop and one flop straight is completed and other nothing is completed.
+        - It is heads up and I am IP to opponent.
+        - I have set on both turns; say middle or top set on straight completed board
+        OR any set on other board.
+
+        - Actually, I could code that I had top set on flop where straight completed and other flop nothing completed.
+        - Then on turn, ONE flush draw on the flop where straight completed (makes it more likely nuts will change)
+        - And on other turn I have something decent, like set, top two pair, or straight + flush draw.
+        CALL a bet.
         """
         my_position = 4
         num_list = [12, 7, 7, 6, 5, 2]
@@ -82,41 +91,46 @@ class TestScenarios(TestTurnScenarios):
 # scenario1 4:51
     def test_new_bot_run_scenario2(self):
         """
-        TODO: change below.
+        TODO: NOTHING TO DO,  JUST NOTE THE HAND AND MY NOTES BELOW.
 
         Nothing to do just look at the situation and imagine we were heads up;
         Look on the river what Velvet has. Unlikely someone can have something on BOTH turns;
         Even aces you're doing okay against, you're getting rolled, but you're doing okay.
 
-        But best to fold ofc, unless SPR is <= 1 or 1.5 then go in.
+        But best to fold ofc, unless SPR is <= 1 then go in.
         My ace on other board is a saver in some ways
         Think about what hands beat you on both, not many.
+
+        Yes, unless SPR was < 1 or something like that you should fold, it is aweful to call here with spr of both of us around 2.5-3;
+        you are torching money with your hand.
+        In many ways you save money by folding!
         """
-        my_position = 4
-        num_list = [12, 7, 7, 6, 5, 2]
-        suit_list = ['D', 'S', 'H', 'H', 'C', 'S']
+        my_position = 3
+        num_list = [14, 13, 10, 9, 9, 3]
+        suit_list = ['C', 'D', 'S', 'S', 'C', 'S']
         big_blind = 0.2
 
-        turn1, turn2 = [[10, 'S'], [7, 'D'], [5, 'H'], [3, 'S']], [[8, 'D'], [7, 'C'], [6, 'D'], [4, 'C']]
-        pot_size = 4.5
-        total_pot_incl_bets = 9
-        biggest_bet = 4.5
-        chips_detection = {4: False, 5: False, 6: False, 1: False, 2: True, 3: False}
+        turn1, turn2 = [[14, 'H'], [6, 'D'], [4, 'S'], [4, 'D']], [[7, 'C'], [3, 'H'], [3, 'D'], [2, 'C']]
+        pot_size = 9.6
+        total_pot_incl_bets = 19.2
+        biggest_bet = 9.6
+        chips_detection = {3: False, 4: False, 5: False, 6: False, 1: True, 2: False}
         guy_to_right_bet_size = True
         has_it_been_three_bet = False
-        fold_tracker = {5: True, 6: True, 1: True, 2: False, 3: True, 4: False}
-        no_players_to_act_ahead_of_me = 0
-        no_players_in_pot = 2
-        my_SPR_before_any_betting = 5.39
-        SPR_of_table_not_including_me = {5: 0.0, 6: 0.0, 1: 0.0, 2: 5.53, 3: 0.0}
-        stack_tracker_start_of_street = {4: 24.25, 5: 0, 6: 0, 1: 0, 2: 24.89, 3: 0}
-        stack_tracker_my_turn_on_turn = {4: 0.0, 5: 0, 6: 0, 1: 0, 2: 0.0, 3: 0}
+        fold_tracker = {4: True, 5: True, 6: False, 1: False, 2: True, 3: False}
+        no_players_to_act_ahead_of_me = 1
+        no_players_in_pot = 3
+        my_SPR_before_any_betting = 2.42
+        SPR_of_table_not_including_me = {4: 0.0, 5: 0.0, 6: 8.47, 1: 2.74, 2: 0.0}
+        stack_tracker_start_of_street = {3: 23.2, 4: 0, 5: 0, 6: 81.35, 1: 26.32, 2: 0}
+        stack_tracker_my_turn_on_turn = {3: 23.2, 4: 0, 5: 0, 6: 0.0, 1: 0.0, 2: 0}
         am_i_in_position_to_bettor = True
         extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': True,
-                             'checked_on_flop': False, 'pos_of_bettor_on_flop': 2, 'i_bet_on_turn': False,
-                             'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 2}
+                             'checked_on_flop': False, 'pos_of_bettor_on_flop': 1, 'i_bet_on_turn': False,
+                             'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 1}
+        # action_on_turn = FOLD
 
-        AMHOF = FillHandOnFlop(num_list, suit_list, [[10, 'S'], [5, 'H'], [3, 'S']], [[7, 'C'], [6, 'D'], [4, 'C']], my_position, extra_information)
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[14, 'H'], [6, 'D'], [4, 'S']], [[7, 'C'], [3, 'H'], [2, 'C']], my_position, extra_information)
 
 
         hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
@@ -136,37 +150,41 @@ class TestScenarios(TestTurnScenarios):
 # scenario2 15:39
     def test_new_bot_run_scenario3(self):
         """
-        TODO: change below.
+        TODO: NOTHING TO CHANGE, JUST NOTE THE HAND AND MY NOTES BELOW.
 
         Notice the power of position multi-way.
         Maybe Velvet has something, but on flop he didn't bet it was guy to his left that bet then checked on turn.
         And notice the low paired board one turn, and other turn quite dry-ish.
+
+        N.B. is it scary facing a BET OOP when bottom or a low card pairs, unless you have a monster on the other
+        turn or you of course have overpair on the low card pairing turn.
         """
-        my_position = 4
-        num_list = [12, 7, 7, 6, 5, 2]
-        suit_list = ['D', 'S', 'H', 'H', 'C', 'S']
+        my_position = 1
+        num_list = [14, 14, 12, 7, 4, 2]
+        suit_list = ['C', 'D', 'S', 'C', 'S', 'D']
         big_blind = 0.2
 
-        turn1, turn2 = [[10, 'S'], [7, 'D'], [5, 'H'], [3, 'S']], [[8, 'D'], [7, 'C'], [6, 'D'], [4, 'C']]
-        pot_size = 4.5
-        total_pot_incl_bets = 9
-        biggest_bet = 4.5
-        chips_detection = {4: False, 5: False, 6: False, 1: False, 2: True, 3: False}
+        turn1, turn2 = [[12, 'C'], [10, 'H'], [7, 'D'], [2, 'H']], [[10, 'D'], [6, 'C'], [3, 'C'], [3, 'D']]
+        pot_size = 9.0
+        total_pot_incl_bets = 18.0
+        biggest_bet = 9.0
+        chips_detection = {1: False, 2: False, 3: False, 4: False, 5: True, 6: False}
         guy_to_right_bet_size = True
         has_it_been_three_bet = False
-        fold_tracker = {5: True, 6: True, 1: True, 2: False, 3: True, 4: False}
-        no_players_to_act_ahead_of_me = 0
-        no_players_in_pot = 2
-        my_SPR_before_any_betting = 5.39
-        SPR_of_table_not_including_me = {5: 0.0, 6: 0.0, 1: 0.0, 2: 5.53, 3: 0.0}
-        stack_tracker_start_of_street = {4: 24.25, 5: 0, 6: 0, 1: 0, 2: 24.89, 3: 0}
-        stack_tracker_my_turn_on_turn = {4: 0.0, 5: 0, 6: 0, 1: 0, 2: 0.0, 3: 0}
-        am_i_in_position_to_bettor = True
+        fold_tracker = {2: False, 3: True, 4: False, 5: False, 6: True, 1: False}
+        no_players_to_act_ahead_of_me = 2
+        no_players_in_pot = 4
+        my_SPR_before_any_betting = 2.66
+        SPR_of_table_not_including_me = {2: 5.03, 3: 0.0, 4: 8.02, 5: 4.55, 6: 0.0}
+        stack_tracker_start_of_street = {1: 23.9, 2: 45.23, 3: 0, 4: 72.18, 5: 40.91, 6: 0}
+        stack_tracker_my_turn_on_turn = {1: 23.9, 2: 45.23, 3: 0, 4: 72.18, 5: 31.91, 6: 0}
+        am_i_in_position_to_bettor = False
         extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': True,
-                             'checked_on_flop': False, 'pos_of_bettor_on_flop': 2, 'i_bet_on_turn': False,
-                             'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 2}
+                             'checked_on_flop': False, 'pos_of_bettor_on_flop': 5, 'i_bet_on_turn': False,
+                             'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 5}
+        # action_on_turn = FOLD
 
-        AMHOF = FillHandOnFlop(num_list, suit_list, [[10, 'S'], [5, 'H'], [3, 'S']], [[7, 'C'], [6, 'D'], [4, 'C']], my_position, extra_information)
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[10, 'H'], [7, 'D'], [2, 'H']], [[10, 'D'], [6, 'C'], [3, 'C']], my_position, extra_information)
 
 
         hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
@@ -186,35 +204,34 @@ class TestScenarios(TestTurnScenarios):
 # scenario4 24:12
     def test_new_bot_run_scenario4(self):
         """
-        TODO: change below.
-
-        Need to get it in here for sure, given my SPR.
+        On turn hit second nut flush and top set on both turns; SPR <= 1.5 -> GET IT IN.
         """
-        my_position = 4
-        num_list = [12, 7, 7, 6, 5, 2]
-        suit_list = ['D', 'S', 'H', 'H', 'C', 'S']
+        my_position = 1
+        num_list = [13, 13, 9, 8, 7, 5]
+        suit_list = ['H', 'D', 'H', 'C', 'S', 'C']
         big_blind = 0.2
 
-        turn1, turn2 = [[10, 'S'], [7, 'D'], [5, 'H'], [3, 'S']], [[8, 'D'], [7, 'C'], [6, 'D'], [4, 'C']]
-        pot_size = 4.5
-        total_pot_incl_bets = 9
-        biggest_bet = 4.5
-        chips_detection = {4: False, 5: False, 6: False, 1: False, 2: True, 3: False}
-        guy_to_right_bet_size = True
+        turn1, turn2 = [[13, 'C'], [11, 'H'], [6, 'H'], [3, 'H']], [[13, 'S'], [11, 'D'], [9, 'C'], [2, 'C']]
+        pot_size = 19.2
+        total_pot_incl_bets = 19.2
+        biggest_bet = 0
+        chips_detection = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False}
+        guy_to_right_bet_size = False
         has_it_been_three_bet = False
-        fold_tracker = {5: True, 6: True, 1: True, 2: False, 3: True, 4: False}
-        no_players_to_act_ahead_of_me = 0
-        no_players_in_pot = 2
-        my_SPR_before_any_betting = 5.39
-        SPR_of_table_not_including_me = {5: 0.0, 6: 0.0, 1: 0.0, 2: 5.53, 3: 0.0}
-        stack_tracker_start_of_street = {4: 24.25, 5: 0, 6: 0, 1: 0, 2: 24.89, 3: 0}
-        stack_tracker_my_turn_on_turn = {4: 0.0, 5: 0, 6: 0, 1: 0, 2: 0.0, 3: 0}
-        am_i_in_position_to_bettor = True
-        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': True,
-                             'checked_on_flop': False, 'pos_of_bettor_on_flop': 2, 'i_bet_on_turn': False,
-                             'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 2}
+        fold_tracker = {2: True, 3: True, 4: False, 5: False, 6: True, 1: False}
+        no_players_to_act_ahead_of_me = 2
+        no_players_in_pot = 3
+        my_SPR_before_any_betting = 1.06
+        SPR_of_table_not_including_me = {2: 0.0, 3: 0.0, 4: 3.28, 5: 2.52, 6: 0.0}
+        stack_tracker_start_of_street = {1: 20.4, 2: 0, 3: 0, 4: 62.93, 5: 48.46, 6: 0}
+        stack_tracker_my_turn_on_turn = {}
+        am_i_in_position_to_bettor = False
+        extra_information = {'my_on_flop_action': 'BET', 'i_bet_on_flop': True, 'opp_bet_on_flop': False,
+                             'checked_on_flop': False, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False,
+                             'opp_bet_on_turn': False, 'checked_on_turn': True, 'pos_of_bettor_on_turn': None}
+        # action_on_turn = CALL
 
-        AMHOF = FillHandOnFlop(num_list, suit_list, [[10, 'S'], [5, 'H'], [3, 'S']], [[7, 'C'], [6, 'D'], [4, 'C']], my_position, extra_information)
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[13, 'C'], [6, 'H'], [3, 'H']], [[13, 'S'], [11, 'D'], [2, 'C']], my_position, extra_information)
 
 
         hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
