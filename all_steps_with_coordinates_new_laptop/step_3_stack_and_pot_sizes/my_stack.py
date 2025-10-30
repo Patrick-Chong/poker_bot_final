@@ -300,12 +300,14 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=
                                                   chips_detection={}, stack_tracker_start_of_street={}, second_attempt=False):
 	"""
 	crop_rectangle tuple represents
-	(LEFT, UPPER, RIGHT, LOWER).
+	(LEFT, UPPER, RIGHT, LOWER)):
 
-	first_run_stacks will hold the stacks if it was run the first time we are on a street,
-	and is being passed into this function, or will be empty and we fill it when it is my
-	turn to act.
+	# crop_rectangle tuple represents
+    # (LEFT, UPPER, RIGHT, LOWER).
 
+	# first_run_stacks will hold the stacks if it was run the first time we are on a street,
+	# and is being passed into this function, or will be empty and we fill it when it is my
+	# turn to act.
 	As a reminder, everytime you use pytesseract to read numbers from image, it will add a /n to the end of the string.
 	"""
 	fold_tracker = detect_if_cards_in_hand(my_position)
@@ -317,6 +319,7 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=
 
 	image_all_stacks = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png",
 											region=(600, 448, 810, 1030))
+
 
 	# We ENTER HERE IF it is MY TURN TO ACT and someone has bet (if no one bet stack_tracker on my turn
 	# is same as at start of street)
@@ -339,6 +342,7 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=
 			# start with my stack and go round clockwise
 			cropped_im = image_all_stacks.crop(stack_position)
 			# cropped_im.show()
+
 
 			cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png")
 			cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png"
@@ -424,11 +428,13 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=
 							# Try detecting stacks a second time
 							print(f'stack in pos {current_pos} could not be detected, looks like {current_stack},'
 								  f'trying to detect it a second time')
-							logger.info(f'stack in pos {current_pos} could not be detected, looks like {current_stack},'
-										f'trying to detect it a second time')
+							logging.info(
+								f'stack in pos {current_pos} could not be detected, looks like {current_stack},'
+								f'trying to detect it a second time')
 
 							# Below we try to detect all the stacks again, so after finished if it worked, break out of the for loop we are in
-							stack_tracker = back_up_stack_detection(stack_tracker, current_pos, fold_tracker, my_position)
+							stack_tracker = back_up_stack_detection(stack_tracker, current_pos, fold_tracker,
+																	my_position)
 							# If we are here, second detection must have worked, so break out of for loop
 							break
 				else:

@@ -33,10 +33,12 @@ class TestScenarios(TestFlopScenarios):
     # scenario1 9:59
     def test_bot_run_scenario1(self):
         """
-        TODO: nothing to add;
         Interesting spot, just to watch what people get it in with from the flop.
 
         And why I should fold this, because I have nothing on other flop.
+
+        Or rather having two closed straights even without redraws can win it!****
+        From the flop;
         """
         my_position = 6
         num_list = [13, 12, 11, 9, 4, 3]
