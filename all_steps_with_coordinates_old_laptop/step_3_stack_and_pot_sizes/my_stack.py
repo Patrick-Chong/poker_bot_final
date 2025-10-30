@@ -329,7 +329,6 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 
 	As a reminder, everytime you use pytesseract to read numbers from image, it will add a /n to the end of the string.
 	"""
-	# As a reminder, everytime you use pytesseract to read numbers from image, it will add a /n to the end of the string.
 	fold_tracker = detect_if_cards_in_hand(my_position)
 	# breakpoint()
 	stack_tracker = dict()
@@ -479,6 +478,51 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 		# logging.info(f'stacks from MY TURN TO ACT looks like:\n'
 		#             f'{first_run_stacks}')
 
+	# first_run_stacks is a list where I append each stack starting from mind going clockwise
+	current_pos = my_position
+	if first_run_stacks:
+		for current_stack in first_run_stacks:
+			# fold_tracker has pos 1 to 6, but first_run_stacks worth with indexes, so the adjustment is;
+			# fold_tracker_pos = current_pos + 1 if current_pos < 6 else 1
+			if fold_tracker[current_pos]:
+				stack_tracker[current_pos] = 0
+			else:
+				if current_stack:
+					one_to_nine_string_and_dec = '1234567890.'
+					# Edge case, people with 0 in stack because they've gone all in seems to be detected as (@) always
+					if ('@' in current_stack) or (('(' and ')') in current_stack) or (not current_stack):
+						stack_tracker[current_pos] = 0
+					# sometimes it detects extra stuff like '_99.92&'
+					elif not all([char in one_to_nine_string_and_dec for char in current_stack]) and any(
+							[char in one_to_nine_string_and_dec for char in current_stack]):
+						current_stack = [char for char in current_stack if char in one_to_nine_string_and_dec]
+						current_stack = ''.join(current_stack)
+						stack_tracker[current_pos] = float(current_stack)
+					else:
+						current_stack = screenshot_to_float(current_stack)
+
+						try:
+							stack_tracker[current_pos] = float(current_stack)
+						except:
+							# Try detecting stacks a second time
+							print(f'stack in pos {current_pos} could not be detected, looks like {current_stack},'
+								  f'trying to detect it a second time')
+							logging.info(
+								f'stack in pos {current_pos} could not be detected, looks like {current_stack},'
+								f'trying to detect it a second time')
+
+							# Below we try to detect all the stacks again, so after finished if it worked, break out of the for loop we are in
+							stack_tracker = back_up_stack_detection(stack_tracker, current_pos, fold_tracker,
+																	my_position)
+							# If we are here, second detection must have worked, so break out of for loop
+							break
+				else:
+					stack_tracker[current_pos] = 0
+
+			current_pos += 1  # moving current_pos clockwise starting from my position (as this is how the screenshot collects stacks!)
+			current_pos = current_pos % 7
+			if current_pos == 0:
+				current_pos = 1
 
 	if not first_time_on_street:
 		pot_size = get_pot_size(image_all_stacks)
