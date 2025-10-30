@@ -200,7 +200,7 @@ class TestScenarios(TestFlopScenarios):
         So I'll work as though stacks are detected correctly.
 
 
-        TODO: JUST A NOTE THAT I MADE A CHANGE TO biggest_bet_calculation() function in app_old.py
+        TODO: NOTHING TODO; JUST A NOTE THAT I MADE A CHANGE TO biggest_bet_calculation() function in app_old.py
             to calculate whether it has been 3-bet based on difference in stack at start of street and at my turn
         """
         # Below stack_tracker_my_turn has positional issue, which should have been resolved now, see note above,
@@ -452,35 +452,40 @@ class TestScenarios(TestFlopScenarios):
 # scenario9 1:12:29
     def test_bot_run_scenario9(self):
         """
-        TODO: Change below
-
         Should check IMO since lots of players ahead - check why it is not check raising;
-        I don't love a check raise either, check call, or BET on the turn.
-        Someone may even bet and others call with nut straight.
-        """
-        my_position = 6
-        num_list = [13, 12, 11, 9, 4, 3]
-        suit_list = ['D', 'H', 'C', 'S', 'C', 'S']
-        big_blind = 0.2
+        and rather it is betting right out.
+        Because the pot is big enough.
 
-        flop1, flop2 = [[12, 'C'], [8, 'S'], [4, 'D']], [[13, 'C'], [9, 'D'], [8, 'H']]
-        pot_size = 1.2
-        total_pot_incl_bets = 1.2
+        DECISION whether to check should be based on two things:
+        1) are the a few players left to act TICK
+        2) Can I hit the nuts on the other board, and can other board nuts change TICKish
+        3) is other board completed and shareable, in particular straight or paired; if so multiple players may come along!
+        Because I have backdoor flush draw and inside straight draw; it is closed straight rainbow though.
+
+        I don't hate a bet here; note that someone called.
+        """
+        my_position = 2
+        num_list = [14, 11, 10, 7, 2, 2]
+        suit_list = ['H', 'D', 'D', 'D', 'H', 'C']
+        big_blind = 0.4
+
+        flop1, flop2 = [[9, 'S'], [7, 'C'], [5, 'H']], [[12, 'H'], [10, 'H'], [6, 'H']]
+        pot_size = 4.8
+        total_pot_incl_bets = 4.8
         biggest_bet = 0
-        chips_detection = {6: False, 1: False, 2: False, 3: False, 4: False, 5: False}
+        chips_detection = {2: False, 3: False, 4: False, 5: False, 6: False, 1: False}
         guy_to_right_bet_size = False
         has_it_been_three_bet = False
-        fold_tracker = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False}
-        no_players_to_act_ahead_of_me = 0
+        fold_tracker = {3: False, 4: False, 5: False, 6: False, 1: False, 2: False}
+        no_players_to_act_ahead_of_me = 4
         no_players_in_pot = 6
-        my_SPR_before_any_betting = 39.85
-        SPR_of_table_not_including_me = {1: 25.32, 2: 8.83, 3: 17.62, 4: 8.17, 5: 11.68}
+        my_SPR_before_any_betting = 20.95
+        SPR_of_table_not_including_me = {3: 4.68, 4: 12.95, 5: 16.33, 6: 3.95, 1: 36.88}
         am_i_in_position_to_bettor = False
-        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
-                             'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False,
-                             'opp_bet_on_turn': False, 'checked_on_turn': True, 'pos_of_bettor_on_turn': None,
-                             'my_on_river_action': 'CALL'}
-        # action_on_flop = CALL
+        extra_information = {'my_on_flop_action': 'BET', 'i_bet_on_flop': True, 'opp_bet_on_flop': False,
+                             'checked_on_flop': False, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False,
+                             'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 2}
+        # action_on_flop = BET
 
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list,
                                                                                                         flop1, flop2,

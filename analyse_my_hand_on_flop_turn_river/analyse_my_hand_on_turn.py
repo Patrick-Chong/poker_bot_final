@@ -935,18 +935,19 @@ class AnalyseTurnDecision:
 
         # new_bot_run9_1_scenario5 non-top card paired one turn and one of the cards of the paired is
         # on the other turn; i.e. so only one left out there.
-        # Other turn nothing completed, and I have any flush above ten or any straight draw.
+        # Other turn nothing completed, and I have any flush above ten or any straight draw. (N.B. if flush draw check no straight completed)
         # I am last to act full-ring and checked to me on flop and turn
         # new_bot_run21_scenario3 flowed through the below code because it says in_position rather than last to act.
         # to be fair it worked! So let's keep it :)
         # TODO: consider making this <= 4 players in pot? Can leave for now
+        # Not necessarily <= 4, but do check if flush draw, straight is not completed and that I AM last to act.
         if extra_information.get('checked_on_flop') and not guy_to_right_bet_size:
             if in_position:
                 if (AMHOT.did_board_pair_on_turn1 and not AMHOT.board_pair_top_card_turn1 and AMHOT.board_paired_turn1_card_on_turn2 and \
-                        (AMHOT.turned_flush_draw_above_ten_turn2 or AMHOT.turned_any_straight_draw_turn2)) or \
+                        ((AMHOT.turned_flush_draw_above_ten_turn2 and not AMHOT.did_straight_complete_on_turn2) or AMHOT.turned_any_straight_draw_turn2)) or \
                     (AMHOT.did_board_pair_on_turn2 and not AMHOT.board_pair_top_card_turn2 and AMHOT.board_paired_turn2_card_on_turn1 and \
-                        (AMHOT.turned_flush_draw_above_ten_turn1 or AMHOT.turned_any_straight_draw_turn1)):
-                    if not guy_to_right_bet_size:
+                        ((AMHOT.turned_flush_draw_above_ten_turn1 and not AMHOT.did_straight_complete_on_turn1) or AMHOT.turned_any_straight_draw_turn1)):
+                    if not guy_to_right_bet_size and in_position:
                         return 'BET', False
 
         # Same as above, but tcp so three of them are accounted for across the boards

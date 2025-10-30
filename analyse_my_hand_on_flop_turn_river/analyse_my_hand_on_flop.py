@@ -2341,7 +2341,14 @@ class AnalyseFlopDecision:
 
     def check_to_faint_weakness_with_nuts(self, AMHOF, in_position, guy_to_right_bet_size, no_players_in_pot):
         """Covers cases where I have made nuts on one flop, and something super strong on other
-        and I want to faint some weakness rather than betting, so I get more money or free roll on turn or river"""
+        and I want to faint some weakness rather than betting, so I get more money or free roll on turn or river
+
+        N.B. Couple OF THINGS TO CHECK WHEN DECISION WHETHER TO FAINT WEAKNESS OR NOT:
+        1) are the a few players left to act
+        2) Can I hit the nuts on the other board, OR can other board nuts change
+        3) Perhaps a third is whether pot is big enough already!
+        4) is other board completed and shareable, in particular straight or paired; if so multiple players may come along!
+        """
 
         # inspo old_bot_run_7_scenario6;
         # overhouse one flop, other flop top set; I am IP checked to me, I should check too to faint weakness

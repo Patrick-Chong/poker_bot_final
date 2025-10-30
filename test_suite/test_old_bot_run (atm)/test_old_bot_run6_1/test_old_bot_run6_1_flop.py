@@ -229,18 +229,18 @@ class TestScenarios(TestFlopScenarios):
 # scenario5 8:24
     def test_bot_run_scenario5(self):
         """
-        TODO: Change below
-
         I'd bet here last to act in real life.
 
         Looks a few seconds on, it broke, look at why.
+
+        It is fixed.
         """
         my_position = 6
-        num_list = [13, 12, 11, 9, 4, 3]
-        suit_list = ['D', 'H', 'C', 'S', 'C', 'S']
+        num_list = [11, 10, 9, 9, 2, 2]
+        suit_list = ['D', 'S', 'S', 'C', 'C', 'D']
         big_blind = 0.2
 
-        flop1, flop2 = [[12, 'C'], [8, 'S'], [4, 'D']], [[13, 'C'], [9, 'D'], [8, 'H']]
+        flop1, flop2 = [[11, 'S'], [9, 'D'], [4, 'D']], [[12, 'D'], [6, 'S'], [5, 'D']]
         pot_size = 1.2
         total_pot_incl_bets = 1.2
         biggest_bet = 0

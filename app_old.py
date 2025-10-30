@@ -280,6 +280,13 @@ def check_real_bet(biggest_bet, pot_size, stack_tracker_start_of_street,
                    AMHOF=None, AMHOT=None, AMHOR=None):
     """This function will check if someone bet < 30% pot, as I will treat this as a check.
        It will account for the fact that if others called behind the bet.
+
+    ######
+    Small but very important bug found: old_bot_run5_turn scenario2
+    Where there is a min-bet followed by callers and guy last to act or somewhere
+    towards the end bets the full-size of the POT.
+
+    This results in
     """
     if stack_tracker_start_of_street.get(my_position) <= 0.20 * pot_size:
         print(f'My stack is less than 20% of the pot, never FOLDING.')
