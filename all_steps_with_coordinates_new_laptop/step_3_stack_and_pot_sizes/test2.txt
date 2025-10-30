@@ -86,3 +86,9 @@
 2025-09-19,10:55:37, stacks from MY TURN TO ACT looks like:
 ['39.40', '21.73', '| |', '126.06', '76.31', '']
 2025-09-19,10:55:37, total_pot_size looks like 2.4
+2025-10-23,20:38:25, stack_tracker_my_turn looks like:
+['20', 0, 0, 0, 0, 0]
+2025-10-23,20:38:53, stack_tracker_my_turn looks like:
+['20', 0, 0, 0, 0, 0]
+2025-10-23,20:40:03, stack_tracker_my_turn looks like:
+['20', 0, 0, 0, 0, 0]

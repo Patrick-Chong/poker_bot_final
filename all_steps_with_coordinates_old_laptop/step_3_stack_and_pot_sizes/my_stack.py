@@ -328,7 +328,6 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 	As a reminder, everytime you use pytesseract to read numbers from image, it will add a /n to the end of the string.
 	"""
 	fold_tracker = detect_if_cards_in_hand(my_position)
-	# breakpoint()
 	stack_tracker = dict()
 	someone_bet = True if any(bet for bet in chips_detection.values() if bet) else False
 

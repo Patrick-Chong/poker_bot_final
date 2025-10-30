@@ -323,7 +323,6 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=
 	if not first_run_stacks and someone_bet:
 		first_run_stacks = []
 
-		# image_all_stacks.show()
 		# breakpoint()
 		# (LEFT, UPPER, RIGHT, LOWER).
 		# TODO: 4.84 was 484, but after adjusting it detected '.'
@@ -363,6 +362,9 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=
 	# first_run_stacks is a list where I append each stack starting from mine going clockwise
 	current_pos = my_position
 	if first_run_stacks:
+		# patch, some of first_run_stacks are integers instead of strings
+		# TODO: I corrected this in old laptop need to find where it is appending ints to first_run_stacks
+		first_run_stacks = [str(float(stack)) for stack in first_run_stacks if stack]
 		for current_stack in first_run_stacks:
 			# fold_tracker has pos 1 to 6, but first_run_stacks worth with indexes, so the adjustment is;
 			# fold_tracker_pos = current_pos + 1 if current_pos < 6 else 1
@@ -372,6 +374,7 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=
 				if current_stack:
 					one_to_nine_string_and_dec = '1234567890.'
 					# Edge case, people with 0 in stack because they've gone all in seems to be detected as (@) always
+
 					if ('@' in current_stack) or (('(' and ')') in current_stack) or (not current_stack):
 						stack_tracker[current_pos] = 0
 					# sometimes it detects extra stuff like '_99.92&'
