@@ -10,10 +10,8 @@ from all_steps_with_coordinates_new_laptop.step_2_my_hand.is_my_hand_folded impo
 
 logging.basicConfig(filename='test2.txt',
                     filemode='a',
-                    format='%(asctime)s, %(message)s',
-                    datefmt='%Y-%m-%d,%H:%M:%S',
-                    level=logging.DEBUG)
-logger = logging.getLogger('amhof')
+                    format='%(levelname)s: %(message)s',
+                    level=logging.INFO)
 
 
 def bot_detection(top_left_image_path, top_right_image_path):
@@ -84,7 +82,7 @@ def click_fold_call_bet(action, chips_detection, my_position, has_it_been_three_
     #### Consider changing action from BET to CHECK if check raise conditions are met.
     if action == 'BET' and check_raise_conditions_met:
         print('##### I AM CHECK RAISING, my_action set to CALL ######')
-        logger.info('##### I AM CHECK RAISING, my_action set to CALL ######')
+        logging.info('##### I AM CHECK RAISING, my_action set to CALL ######')
         action = 'CALL'  # this is a CHECK
 
     #### ONLY here if it is FOLDING because we have moved to older street OR something went wrong in detection
@@ -94,7 +92,7 @@ def click_fold_call_bet(action, chips_detection, my_position, has_it_been_three_
     #             # Means I have folded! So nothing to click. Wait for next hand to start
     #             return
     #         print('#### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####')
-    #         logger.info('#### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####')
+    #         logging.info('#### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####')
     #         time.sleep(1)
     #
     #     # Check if someone has BET, if they have, then FOLD. Otherwise, CALL/CHECK

@@ -24,10 +24,8 @@ import time
 import logging
 logging.basicConfig(filename='test2.txt',
                     filemode='a',
-                    format='%(asctime)s, %(message)s',
-                    datefmt='%Y-%m-%d,%H:%M:%S',
-                    level=logging.DEBUG)
-logger = logging.getLogger('amhof')
+                    format='%(levelname)s: %(message)s',
+                    level=logging.INFO)
 
 
 def calculate_no_players_to_act(fold_tracker, my_position, chips_detection, guy_to_right_bet_size):
@@ -129,7 +127,7 @@ def am_i_in_position_to_bettor_calculator(chips_detection, guy_to_right_bet_size
             return True, potential_orange
     else:
         print(f'chips_detection looks like: {chips_detection}')
-        logger.info(f'chips_detection looks like: {chips_detection}')
+        logging.info(f'chips_detection looks like: {chips_detection}')
         os.system(
             f"echo 'Someone bet, but inside am I in position calculator no bets in chips_detection'")
         os.system(
@@ -259,18 +257,18 @@ def are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
     if street_we_are_on == 'flop' and (my_SPR_before_any_betting >= 7 and higest_SPR_of_other_players_in_pot >= 7):
         # See test_recent_plays rr1_flop scenario1
         # If you bet with SPR of 6 and there is just one caller, SPR on turn will be around 1.67777; enough for a BET for any decent hand.
-        logger.info('##### CHECK RAISE CONDITIONS ARE MET ON FLOP######')
+        logging.info('##### CHECK RAISE CONDITIONS ARE MET ON FLOP######')
         return True
 
     if (street_we_are_on == 'turn' and (4 < my_SPR_before_any_betting and my_SPR_before_any_betting <= 4.5) and
             (4 < higest_SPR_of_other_players_in_pot and higest_SPR_of_other_players_in_pot <= 4.5)):
-        logger.info('##### CHECK RAISE CONDITIONS ARE MET ON TURN######')
+        logging.info('##### CHECK RAISE CONDITIONS ARE MET ON TURN######')
         return True
 
     # I've made up 4 but can change it. I think it makes sense
     if street_we_are_on == 'river' and (my_SPR_before_any_betting >= 4 and higest_SPR_of_other_players_in_pot >= 4):
         print('##### CHECK RAISE CONDITIONS ARE MET ON RIVER######')
-        logger.info('##### CHECK RAISE CONDITIONS ARE MET ON RIVER######')
+        logging.info('##### CHECK RAISE CONDITIONS ARE MET ON RIVER######')
         return True
 
     return False
@@ -285,21 +283,21 @@ def check_real_bet(biggest_bet, pot_size, stack_tracker_start_of_street,
     """
     if stack_tracker_start_of_street.get(my_position) <= 0.20 * pot_size:
         print(f'My stack is less than 20% of the pot, never FOLDING.')
-        logger.info(f'My stack is less than 20% of the pot, never FOLDING.')
+        logging.info(f'My stack is less than 20% of the pot, never FOLDING.')
         # *****BY treating it as a Fake bet it will call if someone bets
         return False
     if total_pot_incl_bets:
         total_bets_so_far = total_pot_incl_bets - pot_size
         if total_bets_so_far < 0.3 * pot_size:
             print('Fake bet detected, total_bets is less than a third of pot_size')
-            logger.info('Fake bet detected, total_bets is less than a third of pot_size')
+            logging.info('Fake bet detected, total_bets is less than a third of pot_size')
             return False
 
     # If anyone BET, check if it is 'real'
     if biggest_bet:
         if biggest_bet > 0.3 * pot_size:
             print(f'Real bet detected on {street_we_are_on}')
-            logger.info(f'Real bet detected on {street_we_are_on}')
+            logging.info(f'Real bet detected on {street_we_are_on}')
             return True
         else:
             # Bet is less than 30% of the pot, so check if I have anything rated to continue
@@ -308,19 +306,19 @@ def check_real_bet(biggest_bet, pot_size, stack_tracker_start_of_street,
 
                 if street_we_are_on=='on_flop' and (not AMHOF.nothing_completed_flop1 and not AMHOF.nothing_completed_flop2):
                     print('# Fake bet detected, but I have nothing rated and both flops completed, FOLDING')
-                    logger.info('# Fake bet detected, but I have nothing rated and both flops completed, FOLDING')
+                    logging.info('# Fake bet detected, but I have nothing rated and both flops completed, FOLDING')
                     return True
                 elif street_we_are_on=='on_turn' and (not AMHOT.nothing_completed_turn1 and not AMHOT.nothing_completed_turn2):
                     print('# Fake bet detected, but I have nothing rated and both turns completed, FOLDING')
-                    logger.info('# Fake bet detected, but I have nothing rated and both turns completed, FOLDING')
+                    logging.info('# Fake bet detected, but I have nothing rated and both turns completed, FOLDING')
                     return True
                 elif street_we_are_on=='on_river' and (not AMHOR.nothing_completed_river1 and not AMHOR.nothing_completed_river2):
                     print('# Fake bet detected, but I have nothing rated and both river completed, FOLDING')
-                    logger.info('# Fake bet detected, but I have nothing rated and both river completed, FOLDING')
+                    logging.info('# Fake bet detected, but I have nothing rated and both river completed, FOLDING')
                     return True
 
             print('Fake bet detected and either I have something rated or nothing completed, so continue')
-            logger.info('Fake bet detected and either I have something rated or nothing completed, so continue')
+            logging.info('Fake bet detected and either I have something rated or nothing completed, so continue')
             return False
     return False
 
@@ -407,14 +405,14 @@ def check_real_raise(biggest_bet, pot_size, has_it_been_three_bet):
         else:
             print(f'I called or bet, and a small raise was detected so I am treating it as a call'
                   f'and calling it myself, bet_amount calculated is {biggest_bet}')
-            logger.info(f'I called or bet, and a small raise was detected so I am treating it as a call'
+            logging.info(f'I called or bet, and a small raise was detected so I am treating it as a call'
                         f'and calling it myself, bet_amount calculated is {biggest_bet}')
             return True
 
     if biggest_bet <= 1.8 * pot_size:
         print(f'I called or bet, and a small raise was detected so I am treating it as a call'
               f'and calling it myself, bet_amount calculated is {biggest_bet}')
-        logger.info(f'I called or bet, and a small raise was detected so I am treating it as a call'
+        logging.info(f'I called or bet, and a small raise was detected so I am treating it as a call'
                     f'and calling it myself, bet_amount calculated is {biggest_bet}')
         return False
 
@@ -439,9 +437,9 @@ def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn
     if not stack_tracker_my_turn:  # it is empty when no one bets, so nothing to validate
         return stack_tracker_start_of_street, stack_tracker_my_turn
     print(f'stack_tracker_start_of_street is: {stack_tracker_start_of_street}')
-    logger.info(f'stack_tracker_start_of_street is: {stack_tracker_start_of_street}')
+    logging.info(f'stack_tracker_start_of_street is: {stack_tracker_start_of_street}')
     print(f'stack_tracker_my_turn is: {stack_tracker_my_turn}')
-    logger.info(f'stack_tracker_my_turn is: {stack_tracker_my_turn}')
+    logging.info(f'stack_tracker_my_turn is: {stack_tracker_my_turn}')
 
     # TODO: see bot_run8_scenario1 on flop, it went the wrong way by multiplying by 100 when it should have divided by 100.
     # SO we should compare the stack to other stacks to decide whether to multiply the smaller one by 100 or,
@@ -464,10 +462,10 @@ def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn
                             stack_tracker_my_turn[pos] = stack_tracker_my_turn[pos] * 100
                             # CHANGING THE BELOW, SEE THE LAST COMMENT ABOVE; ALWAYS MULTIPLY UP, as it never detects TOO SMALL, only TOO BIG.
                             # print(f'DIVIDING stack_start_of_street of pos {pos} by 100 as it is 100X bigger than my_turn_stack of pos {pos}')
-                            # logger.info(f'DIVIDING stack_start_of_street of pos {pos} by 100 as it is 100X bigger than my_turn_stack of pos {pos}')
+                            # logging.info(f'DIVIDING stack_start_of_street of pos {pos} by 100 as it is 100X bigger than my_turn_stack of pos {pos}')
                             print(
                                 f'MULTIPLYING stack_tracker_my_turn of pos {pos} by 100 as it is 100X smaller than my_turn_stack of pos {pos}')
-                            logger.info(
+                            logging.info(
                                 f'MULTIPLYING stack_tracker_my_turn of pos {pos} by 100 as it is 100X smaller than my_turn_stack of pos {pos}')
 
                     if stack_tracker_start_of_street[pos] * 99 < stack_tracker_my_turn[pos]:
@@ -476,7 +474,7 @@ def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn
                                 stack != 0 and position != pos]):
                             stack_tracker_start_of_street[pos] = stack_tracker_start_of_street[pos] * 100
                             print(f'MULTIPLYING stack_start_of_street of pos {pos} by 100 as it is 100X smaller than my_turn_stack of pos {pos}')
-                            logger.info(f'MULTIPLYING stack_start_of_street of pos {pos} by 100 as it is 100X smaller than my_turn_stack of pos {pos}')
+                            logging.info(f'MULTIPLYING stack_start_of_street of pos {pos} by 100 as it is 100X smaller than my_turn_stack of pos {pos}')
 
                     # Adjust stack_tracker_my_turn
                     # TODO: we are already doing this above? I'm pretty sure can remove all of the below.
@@ -485,7 +483,7 @@ def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn
                     #             enumerate(stack_tracker_my_turn) if stack != 0 and position != pos]):
                     #         stack_tracker_my_turn[pos] = stack_tracker_my_turn[pos] / 100
                             # print(f'DIVIDING stack_tracker_my_turn of pos {pos} by 100 as it is 100X bigger than stack_start_of_street of pos {pos}')
-                            # logger.info(f'DIVIDING stack_tracker_my_turn of pos {pos} by 100 as it is 100X bigger than stack_start_of_street of pos {pos}')
+                            # logging.info(f'DIVIDING stack_tracker_my_turn of pos {pos} by 100 as it is 100X bigger than stack_start_of_street of pos {pos}')
 
                     # if stack_tracker_my_turn[pos] * 99 < stack_tracker_start_of_street[pos]:
                     #     if any([stack_tracker_my_turn[pos] < (stack_tracker_my_turn[position] / 50) for
@@ -493,13 +491,13 @@ def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn
                     #             stack != 0 and position != pos]):
                     #         stack_tracker_my_turn[pos] = stack_tracker_my_turn[pos] * 100
                     #         print(f'MULTIPLYING stack_tracker_my_turn of pos {pos} by 100 as it is 100X bigger than stack_start_of_street of pos {pos}')
-                    #         logger.info(f'MULTIPLYING stack_tracker_my_turn of pos {pos} by 100 as it is 100X bigger than stack_start_of_street of pos {pos}')
+                    #         logging.info(f'MULTIPLYING stack_tracker_my_turn of pos {pos} by 100 as it is 100X bigger than stack_start_of_street of pos {pos}')
 
     # VALIDATE THAT BOTH STACK TRACKERS ARE OF LENGTH 6
     if len(stack_tracker_start_of_street) != 6 or len(stack_tracker_my_turn) != 6:
         print(f'Length of stack_tracker_start_of_street is not 6, it looks like: {stack_tracker_start_of_street}, '
               f'length of stack_tracker_my_turn is not 6, it looks like: {stack_tracker_my_turn}')
-        logger.info(f'Length of stack_tracker_start_of_street is not 6, it looks like: {stack_tracker_start_of_street}, '
+        logging.info(f'Length of stack_tracker_start_of_street is not 6, it looks like: {stack_tracker_start_of_street}, '
                     f'length of stack_tracker_my_turn is not 6, it looks like: {stack_tracker_my_turn}')
         breakpoint()
 
@@ -563,13 +561,13 @@ def biggest_bet_calculation(total_pot_incl_bets, pot_size, chips_detection):
         total_bet_if_everyone_pot_bets = pot_size * no_players_who_bet_or_call
         excess_bet_over_pot_size_bet = total_pot_incl_bets - total_bet_if_everyone_pot_bets
         if excess_bet_over_pot_size_bet >= 2 * pot_size:  # could change this to 2.5 or 1.5?
-            logger.info(f'##### THREE BET DETECTED, HERE ARE THE DETAILS########')
-            logger.info(f'excess_bet_over_pot_size_bet = {excess_bet_over_pot_size_bet}')
-            logger.info(f'total_pot_incl_bets = {total_pot_incl_bets}')
-            logger.info(f'total_bet_if_everyone_pot_bets = {total_bet_if_everyone_pot_bets}')
-            logger.info(f'no_players_who_bet_or_call = {no_players_who_bet_or_call}')
-            logger.info(f'pot_size = {pot_size}')
-            logger.info('####################################################')
+            logging.info(f'##### THREE BET DETECTED, HERE ARE THE DETAILS########')
+            logging.info(f'excess_bet_over_pot_size_bet = {excess_bet_over_pot_size_bet}')
+            logging.info(f'total_pot_incl_bets = {total_pot_incl_bets}')
+            logging.info(f'total_bet_if_everyone_pot_bets = {total_bet_if_everyone_pot_bets}')
+            logging.info(f'no_players_who_bet_or_call = {no_players_who_bet_or_call}')
+            logging.info(f'pot_size = {pot_size}')
+            logging.info('####################################################')
             return pot_size + excess_bet_over_pot_size_bet, True
         else:
             return pot_size + excess_bet_over_pot_size_bet, False
@@ -655,8 +653,8 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
     extra_information['opp_bet_on_flop'] = True if (guy_to_right_bet_size and action_on_flop == 'CALL') else False
     extra_information['checked_on_flop'] = True if (not guy_to_right_bet_size and action_on_flop == 'CALL') else False
     extra_information['pos_of_bettor_on_flop'] = pos_of_bettor
-    logger.info('##### FLOP ANALYSIS RESULTS #####')
-    logger.info(f'\npot_size = {pot_size} '
+    logging.info('##### FLOP ANALYSIS RESULTS #####')
+    logging.info(f'\npot_size = {pot_size} '
                 f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
                 f'\nbiggest_bet = {biggest_bet} '
                 f'\nchips_detection = {chips_detection} '
@@ -755,7 +753,7 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
     higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
     if extra_information.get('i_bet_on_flop'):
         if my_SPR_before_any_betting <= 0.5 or higest_SPR_of_other_players_in_pot <= 0.5:
-            logger.info('SPR between myself and opponent is <= 0.5, and I bet on flop, so going all in on turn regardless of my hand')
+            logging.info('SPR between myself and opponent is <= 0.5, and I bet on flop, so going all in on turn regardless of my hand')
             action_on_turn = 'BET'
 
     print(f'action_on_turn is {action_on_turn}')
@@ -765,7 +763,7 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
     # bot_run75_scenario1 - read the function comments
     if my_SPR_before_any_betting <= 1 or higest_SPR_of_other_players_in_pot <= 1 and extra_information.get('i_bet_on_flop'):
         if any(hand_ratings_turn1_summary[rated] for rated in hand_ratings_turn1_summary) or any(hand_ratings_turn2_summary[rated] for rated in hand_ratings_turn2_summary):
-            logger.info('SPR between myself and opponent is <= 1, and I bet on flop, so going all in on turn regardless of my hand')
+            logging.info('SPR between myself and opponent is <= 1, and I bet on flop, so going all in on turn regardless of my hand')
             action_on_turn = 'BET'
 
     click_fold_call_bet(action_on_turn, chips_detection, my_position, has_it_been_three_bet,
@@ -778,8 +776,8 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
     extra_information['opp_bet_on_turn'] = True if guy_to_right_bet_size else False
     extra_information['checked_on_turn'] = True if not guy_to_right_bet_size and action_on_turn == 'CALL' else False
     extra_information['pos_of_bettor_on_turn'] = pos_of_bettor
-    logger.info('##### TURN ANALYSIS RESULTS #####')
-    logger.info(f'\npot_size = {pot_size} '
+    logging.info('##### TURN ANALYSIS RESULTS #####')
+    logging.info(f'\npot_size = {pot_size} '
                 f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
                 f'\nbiggest_bet = {biggest_bet} '
                 f'\nchips_detection = {chips_detection} '
@@ -874,7 +872,7 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
     higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
     if extra_information.get('i_bet_on_turn'):
         if my_SPR_before_any_betting <= 0.5 or higest_SPR_of_other_players_in_pot <= 0.5:
-            logger.info('SPR between myself and opponent is <= 0.5, and I bet on turn, so going all in on river regardless of my hand')
+            logging.info('SPR between myself and opponent is <= 0.5, and I bet on turn, so going all in on river regardless of my hand')
             action_on_river = 'BET'
 
     # Add check raise check here
@@ -894,8 +892,8 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
                         biggest_bet=biggest_bet, pot_size=pot_size, fold_tracker=fold_tracker)
 
     extra_information['my_on_river_action'] = action_on_river
-    logger.info('##### RIVER ANALYSIS RESULTS #####')
-    logger.info(f'\npot_size = {pot_size} '
+    logging.info('##### RIVER ANALYSIS RESULTS #####')
+    logging.info(f'\npot_size = {pot_size} '
                 f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
                 f'\nbiggest_bet = {biggest_bet} '
                 f'\nchips_detection = {chips_detection} '
@@ -955,7 +953,7 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information,
     elif street_we_are_on == 'on_turn':
         TT = TheTurn()
         turn1, turn2 = TT.organise_turn()
-        logger.info(f'turn1, turn2 = {turn1}, {turn2}')
+        logging.info(f'turn1, turn2 = {turn1}, {turn2}')
         AMHOT = FillMyHandOnTurn(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
         my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2, \
         hand_ratings_board1_summary, hand_ratings_board2_summary = AMHOT.my_hand_ratings_on_both_turns()
@@ -982,7 +980,7 @@ def check_if_previous_street_detected(street_to_num_mapper, streets_completed, s
     latest_street = max(street_to_num_mapper[street] for street in streets_completed if streets_completed[street])
     if street_to_num_mapper[street_we_are_on] < latest_street:
         print('previous_street_detected, FOLDING hand and moving to next one')
-        logger.info('previous_street_detected, FOLDING hand and moving to next one')
+        logging.info('previous_street_detected, FOLDING hand and moving to next one')
         return True
     return False
 
@@ -1032,7 +1030,7 @@ def analyse_current_street(my_position, num_list, suit_list, streets_completed, 
         street_we_are_on = determine_on_what_street()
         if not streets_completed[street_we_are_on]:
             print(f'Next street detected, streets_completed looks like: {streets_completed}')
-            logger.info(f'Next street detected, streets_completed looks like: {streets_completed}')
+            logging.info(f'Next street detected, streets_completed looks like: {streets_completed}')
             return action, extra_information, False
 
         # If previous street detected it means new hand begun, so fold and move on
@@ -1101,23 +1099,23 @@ def get_stack_tracker_first_time_on_street(second_attempt=False):
             if not second_attempt:
                 print(f'first_street_stacks could not be detected first time, looks '
                         f'like this the FIRST time: {first_street_stacks}, trying to detect a second time')
-                logger.info(f'first_street_stacks could not be detected first time, looks '
+                logging.info(f'first_street_stacks could not be detected first time, looks '
                             f'like this the FIRST time: {first_street_stacks}, trying to detect a second time')
                 first_street_stacks = get_stack_tracker_first_time_on_street(second_attempt=True)
                 break
             else:
                 print(f'tried to detect first_street_stacks twice but could not, looks '
                       f'like this the second time: {first_street_stacks}, raising exception')
-                logger.info(f'tried to detect first_street_stacks twice but could not, looks '
+                logging.info(f'tried to detect first_street_stacks twice but could not, looks '
                       f'like this the second time: {first_street_stacks}, raising exception')
                 raise Exception(f'tried to detect first_street_stacks twice but could not, looks '
                                 f'like this the second time: {first_street_stacks}, raising exception')
     if len(first_street_stacks) != 6:
         print(f'first_street_stacks in app.py does not have 6 items, looks like {first_street_stacks}')
-        logger.info(f'first_street_stacks in app.py does not have 6 items, looks like {first_street_stacks}')
+        logging.info(f'first_street_stacks in app.py does not have 6 items, looks like {first_street_stacks}')
         breakpoint()
     print(f'first_street_stacks looks like: {first_street_stacks}')
-    logger.info(f'first_street_stacks looks like: {first_street_stacks}')
+    logging.info(f'first_street_stacks looks like: {first_street_stacks}')
     return first_street_stacks
 
 
@@ -1169,7 +1167,7 @@ def run_new_hand(extra_information={},
                     # If previous street detected, you don't want to fold ur current hand,
                     # you just want to re-run bot from start
                     print(f'ending current hand because: {end_hand_reason}')
-                    logger.info(f'ending current hand because: {end_hand_reason}')
+                    logging.info(f'ending current hand because: {end_hand_reason}')
                     return end_hand_reason
 
                 if action == 'FOLD':
@@ -1199,7 +1197,7 @@ def run_new_hand(extra_information={},
                   f'\npot_size looks like: {pot_size}')
             for pos in stack_tracker_start_of_street:
                 print(f'pos {pos} stack_tracker_start_of_street {stack_tracker_start_of_street[pos]}')
-            logger.info(f'\nFIRST TIME ON STREET DETAILS:'
+            logging.info(f'\nFIRST TIME ON STREET DETAILS:'
                         f'\nfold_tracker looks like: {fold_tracker},'
                         f'\nstack_tracker_start_of_street looks like: {stack_tracker_start_of_street},'
                         f'\npot_size looks like: {pot_size}')
@@ -1215,9 +1213,9 @@ def run_new_hand(extra_information={},
             print(f'finished filling in my hand rating on street: {street_we_are_on}, waiting for my turn to act.')
             # if misdetected_board:
             #     print('####################  BOARD WAS MISDETECTED, FOLDING CURRENT HAND  ###########################')
-            #     logger.info('####################  BOARD WAS MISDETECTED, FOLDING CURRENT HAND  ###########################')
+            #     logging.info('####################  BOARD WAS MISDETECTED, FOLDING CURRENT HAND  ###########################')
             #     print(f'Misdetected board on street: {determine_on_what_street()}')
-            #     logger.info(f'Misdetected board on street: {determine_on_what_street()}')
+            #     logging.info(f'Misdetected board on street: {determine_on_what_street()}')
 
 
 def generate_print_and_log_static_info():
@@ -1227,7 +1225,7 @@ def generate_print_and_log_static_info():
     num_list = num_suit_list_generator[0]
     suit_list = num_suit_list_generator[1]
 
-    logger.info(f"\nmy_position = {my_position}"
+    logging.info(f"\nmy_position = {my_position}"
                 f"\nnum_list = {num_list}"
                 f"\nsuit_list = {suit_list}"
                 f"\nbig_blind = {big_blind}")
@@ -1265,7 +1263,7 @@ while True:
             #
             # SIMPLE WAY I CAN THINK OF IS TO CHECK IF THE SCREEN IS BLACK, WHICH IS WHAT HAPPENS WHEN PPL ARE ALL IN
             print('we are all in and the board is being run out')
-            logger.info('we are all in and the board is being run out')
+            logging.info('we are all in and the board is being run out')
             os.system("we are all in and the board is being run out, REMOVE THIS VOICE NOTE ONCE IT IS WORKING as expected")
         except Exception as err:
             os.system("echo 'An error has been hit, folding hand and re-starting the bot!!'")

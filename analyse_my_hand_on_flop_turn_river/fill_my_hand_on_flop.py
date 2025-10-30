@@ -2,10 +2,8 @@ import logging
 from collections import Counter
 logging.basicConfig(filename='test2.txt',
                     filemode='a',
-                    format='%(asctime)s, %(message)s',
-                    datefmt='%Y-%m-%d,%H:%M:%S',
-                    level=logging.DEBUG)
-logger = logging.getLogger('amhof')
+                    format='%(levelname)s: %(message)s',
+                    level=logging.INFO)
 
 class FlopHelper:
     # Note this class can and should be used on the turn and river too!
@@ -30,6 +28,7 @@ class FlopHelper:
         self.high_or_low_paired_board_flop2 = self.is_any_board_paired_on_flop_generator[4]
         self.paired_num_flop2 = self.is_any_board_paired_on_flop_generator[5]
 
+        # Covers both high and low flop paired
         self.is_board_paired_on_flop_with_paired_card_on_other_flop = self.board_paired_on_flop_with_paired_card_on_other_flop()
         self.is_board_paired_on_flop1_with_paired_card_on_of = self.is_board_paired_on_flop_with_paired_card_on_other_flop[0]
         self.is_board_paired_on_flop2_with_paired_card_on_of = self.is_board_paired_on_flop_with_paired_card_on_other_flop[1]
@@ -63,7 +62,7 @@ class FlopHelper:
         self.A2345_straight_completed_flop1 = self.A2345_straight_completed[0]
         self.A2345_straight_completed_flop2 = self.A2345_straight_completed[1]
 
-        # DRAWS AVAILABLE ON FLOP (flush, wrap, straight?)
+        ############ DRAWS AVAILABLE ON FLOP (flush, wrap, straight)  ################
         # Is there a flush draw on flop
         self.flush_draw_on_flop_generator = self.flush_draw_on_flop()
         self.is_flush_draw_on_flop1 = self.flush_draw_on_flop_generator[0]
@@ -102,13 +101,6 @@ class FlopHelper:
         # e.g. [[[8, 'C'], [7, 'C']], [[6, 'D'], [5, 'D']]]
         self.two_card_straight_flush_on_flop_combis = self.two_card_straight_flush_combis_on_flop_generator()
 
-        # Nullif helper - I use the below when nullifying things!
-        self.nullify_straight_flush_board_pair_generator = self.nullify_straight_flush_board_pair()
-        self.flop1_straight_flush_board_paired_nullified = self.nullify_straight_flush_board_pair_generator[0]
-        self.flop2_straight_flush_board_paired_nullified = self.nullify_straight_flush_board_pair_generator[1]
-        self.flop1_flush_board_pair_nullified_only = self.nullify_straight_flush_board_pair_generator[2]
-        self.flop2_flush_board_pair_nullified_only = self.nullify_straight_flush_board_pair_generator[3]
-
         # Is the flop a rainbow_board
         self.is_flop_rainbow_generator = self.is_flop_rainbow()
         self.is_flop1_rainbow = self.is_flop_rainbow_generator[0]
@@ -122,6 +114,14 @@ class FlopHelper:
         # flopped top pair on dry flop
         self.flopped_top_pair_on_dry_flop1 = True if self.dry_flop1 and self.flop1_nums[0] in self.num_list else False
         self.flopped_top_pair_on_dry_flop2 = True if self.dry_flop2 and self.flop2_nums[0] in self.num_list else False
+
+        # DO NOT MOVE THIS LOWER DOWN
+        # Nullif helper - I use the below when nullifying things!
+        self.nullify_straight_flush_board_pair_generator = self.nullify_straight_flush_board_pair()
+        self.flop1_straight_flush_board_paired_nullified = self.nullify_straight_flush_board_pair_generator[0]
+        self.flop2_straight_flush_board_paired_nullified = self.nullify_straight_flush_board_pair_generator[1]
+        self.flop1_flush_board_pair_nullified_only = self.nullify_straight_flush_board_pair_generator[2]
+        self.flop2_flush_board_pair_nullified_only = self.nullify_straight_flush_board_pair_generator[3]
 
         # one-toned flop check; either flush draw or straight draw on flop but not both
         # Don't change the order of the below I used two-toned in one-toned
@@ -144,7 +144,7 @@ class FlopHelper:
         self.flop1_one_toned_lower_cards_straight_draw = self.flop_one_toned_lower_cards_straight_draw_gen[0]
         self.flop2_one_toned_lower_cards_straight_draw = self.flop_one_toned_lower_cards_straight_draw_gen[1]
 
-        # low closed straight completed helper
+        # A closed straight is completed where all nums are low (not necessarily I have it)
         self.low_closed_straight_on_flop_gen = self.low_closed_straight_on_flop()
         self.low_closed_straight_on_flop1 = self.low_closed_straight_on_flop_gen[0]
         self.low_closed_straight_on_flop2 = self.low_closed_straight_on_flop_gen[1]
@@ -155,6 +155,7 @@ class FlopHelper:
         self.flopped_top_pair_with_three_overs_to_two_low_nums_gen = self.flopped_top_pair_with_three_overs_to_two_low_nums()
         self.flopped_top_pair_with_three_overs_to_two_low_nums_flop1 = self.flopped_top_pair_with_three_overs_to_two_low_nums_gen[0]
         self.flopped_top_pair_with_three_overs_to_two_low_nums_flop2 = self.flopped_top_pair_with_three_overs_to_two_low_nums_gen[1]
+
 
     def nullify_straight_flush_board_pair(self):
         flop1_straight_flush_bp_nullified = True if self.is_flush_completed_on_flop1 or self.is_board_paired_on_flop1 or self.is_straight_completed_on_flop1 else False
@@ -412,7 +413,6 @@ class FlopHelper:
         return is_straight_completed_on_flop1, all_two_card_straight_completing_combi_on_flop1,\
                open_or_closed_straight_flop1, is_straight_completed_on_flop2,\
                all_two_card_straight_completing_combi_on_flop2, open_or_closed_straight_flop2
-
 
     def A2345_straight_completed_on_flop(self):
         """"Came across a scenario where 3 4 5 on flop.
@@ -858,7 +858,7 @@ class FillHandOnFlop(FlopHelper):
         # something referenced before assignment, so these helpers are to help with that
 
         # Flopped Flush draws helper
-        self.flopped_nut_flush_draw_generator = self.helper_flopped_nut_flush_draw()
+        self.flopped_nut_flush_draw_generator = self.flopped_nut_flush_draw()
         self.flopped_nut_flush_draw_flop1 = self.flopped_nut_flush_draw_generator[0]
         self.flopped_nut_flush_draw_flop2 = self.flopped_nut_flush_draw_generator[1]
 
@@ -1117,6 +1117,12 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_nut_wrap_on_non_rainbow_board_flop1 = self.flopped_nut_wrap_on_flop_generator[2]
         self.flopped_nut_wrap_on_non_rainbow_board_flop2 = self.flopped_nut_wrap_on_flop_generator[3]
 
+        # Inspo: old_bor_run7_scenario9
+        # Four card wrap, e.g. J 7 5 and I have 10 9 8 6
+        self.flopped_four_card_nut_wrap_on_flop_gen = self.flopped_four_card_nut_wrap_on_flop()
+        self.flopped_four_card_nut_wrap_on_flop1 = self.flopped_four_card_nut_wrap_on_flop_gen[0]
+        self.flopped_four_card_nut_wrap_on_flop2 = self.flopped_four_card_nut_wrap_on_flop_gen[1]
+
         # wrap non-dominated helper
         self.flopped_any_wrap_non_dominated_on_rainbow_board_gen = self.flopped_any_wrap_non_dominated_on_rainbow_board()
         self.flopped_any_wrap_non_dominated_on_rainbow_board_flop1 = self.flopped_any_wrap_non_dominated_on_rainbow_board_gen[0]
@@ -1242,10 +1248,6 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_flush_above_ten = self.flopped_flush_above_ten_flop()
         self.flopped_flush_above_ten_flop1 = self.flopped_flush_above_ten[0]
         self.flopped_flush_above_ten_flop2 = self.flopped_flush_above_ten[1]
-
-        self.flopped_bare_ace_flush_complete_gen = self.flopped_bare_ace_flush_complete()
-        self.flopped_bare_ace_flush_complete_flop1 = self.flopped_bare_ace_flush_complete_gen[0]
-        self.flopped_bare_ace_flush_complete_flop2 = self.flopped_bare_ace_flush_complete_gen[1]
 
         self.flopped_nut_flush_blocker_gen = self.flopped_nut_flush_blocker()
         self.flopped_nut_flush_blocker_flop1 = self.flopped_nut_flush_blocker_gen[0]
@@ -1386,6 +1388,9 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_nut_straight_with_nut_wrap_redraw_rainbow_flop_gen[0]
         self.flopped_nut_straight_with_nut_wrap_redraw_rainbow_flop2 = \
         self.flopped_nut_straight_with_nut_wrap_redraw_rainbow_flop_gen[1]
+
+        self.flopped_nut_straight_with_nut_wrap_redraw_any_flop1 = self.flopped_nut_straight_with_nut_wrap_redraw_rainbow_flop_gen[2]
+        self.flopped_nut_straight_with_nut_wrap_redraw_any_flop2 = self.flopped_nut_straight_with_nut_wrap_redraw_rainbow_flop_gen[3]
 
         # nut straight on non-rainbow or OPEN straight; but not both (if both then straight is very weak)
         self.flopped_nut_straight_on_open_or_non_rainbow_flop_gen = self.flopped_nut_straight_on_open_or_non_rainbow_flop()
@@ -1678,9 +1683,9 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop2_summary['strong_draw'] = True if any([card for card in hand_ratings_flop2_draw['strong_draw'].values()]) else False
 
         # print(f'hand_ratings_flop1_summary looks like: {hand_ratings_flop1_summary}')
-        # logger.info(f'hand_ratings_flop1_summary looks like: {hand_ratings_flop1_summary}')
+        # logging.info(f'hand_ratings_flop1_summary looks like: {hand_ratings_flop1_summary}')
         # print(f'hand_ratings_flop2_summary looks like: {hand_ratings_flop2_summary}')
-        # logger.info(f'hand_ratings_flop2_summary looks like: {hand_ratings_flop2_summary}')
+        # logging.info(f'hand_ratings_flop2_summary looks like: {hand_ratings_flop2_summary}')
 
         return (hand_ratings_flop1_made, hand_ratings_flop1_draw, hand_ratings_flop2_made,
                 hand_ratings_flop2_draw, hand_ratings_flop1_summary, hand_ratings_flop2_summary)
@@ -1701,7 +1706,7 @@ class FillHandOnFlop(FlopHelper):
         flopped_pair_aces_on_one_toned_or_dry_flop2 = True if (self.dry_flop2 or self.flop2_one_toned) and self.flop2_nums[0] == 14 and 14 in self.num_list else False
         return flopped_pair_aces_on_one_toned_or_dry_flop1, flopped_pair_aces_on_one_toned_or_dry_flop2
 
-    def helper_flopped_nut_flush_draw(self):
+    def flopped_nut_flush_draw(self):
         num_suit_list = list(map(list,zip(self.num_list, self.suit_list)))
         flopped_nut_flush_draw_flop1 = True if [self.nut_flush_draw_nums_on_flop1, self.nut_flush_draw_suit_on_flop1] in num_suit_list else False
         flopped_nut_flush_draw_flop2 = True if [self.nut_flush_draw_nums_on_flop2, self.nut_flush_draw_suit_on_flop2] in num_suit_list else False
@@ -2407,7 +2412,6 @@ class FillHandOnFlop(FlopHelper):
         if flop2_nums[0] in self.num_list and flop2_nums[1] in self.num_list:
             top_two_pair_flop2 = True
 
-        # Nullify if board paired or flush completed
         # flop1
         flop_suit = [card[1] for card in self.flop1]
         if len(set(flop_suit)) == 1:
@@ -2429,6 +2433,7 @@ class FillHandOnFlop(FlopHelper):
             top_two_pair_cards_flop2 = [flop2_nums[0], flop2_nums[1]]
 
         # Nullify - I believe I should, yes we should dr16_scenario2, can create another function if I want top two pair with something completed
+        # Nullify if board paired or flush completed
         if self.flop1_straight_flush_board_paired_nullified:
             top_two_pair_flop1, top_two_pair_cards_flop1 = False, None
         if self.flop2_straight_flush_board_paired_nullified:
@@ -2558,16 +2563,25 @@ class FillHandOnFlop(FlopHelper):
         """
         flopped_nut_straight_higher_straight_redraw_on_rainbow_flop1 = False
         flopped_nut_straight_higher_straight_redraw_on_rainbow_flop2 = False
-        if self.is_flop1_rainbow:
-            if self.flopped_any_wrap_draw_flop1 and self.flopped_nut_straight_flop1:
+        flopped_nut_straight_higher_straight_redraw_on_any_flop1 = False
+        flopped_nut_straight_higher_straight_redraw_on_any_flop2 = False
+        if self.flopped_any_wrap_draw_flop1 and self.flopped_nut_straight_flop1:
+            if self.is_flop1_rainbow:
                 flopped_nut_straight_higher_straight_redraw_on_rainbow_flop1 = True
-        if self.is_flop2_rainbow:
-            if self.flopped_any_wrap_draw_flop2 and self.flopped_nut_straight_flop2:
-                flopped_nut_straight_higher_straight_redraw_on_rainbow_flop2 = True
+            else:
+                flopped_nut_straight_higher_straight_redraw_on_any_flop1 = True
 
+        if self.flopped_any_wrap_draw_flop2 and self.flopped_nut_straight_flop2:
+            if self.is_flop2_rainbow:
+                flopped_nut_straight_higher_straight_redraw_on_rainbow_flop2 = True
+            else:
+                flopped_nut_straight_higher_straight_redraw_on_any_flop2 = True
         # no need to nullify, if rainbow board and straight completed not possible for flush or board pair.
-        return flopped_nut_straight_higher_straight_redraw_on_rainbow_flop1,\
-               flopped_nut_straight_higher_straight_redraw_on_rainbow_flop2
+        return (flopped_nut_straight_higher_straight_redraw_on_rainbow_flop1,
+                flopped_nut_straight_higher_straight_redraw_on_rainbow_flop2,
+                flopped_nut_straight_higher_straight_redraw_on_any_flop1,
+                flopped_nut_straight_higher_straight_redraw_on_any_flop2)
+
 
     def nut_straight_with_AKQJ10(self):
         """
@@ -2674,6 +2688,41 @@ class FillHandOnFlop(FlopHelper):
         return (AKQJ10_wrap_on_rainbow_flop1_board, AKQJ10_wrap_on_rainbow_flop2_board,
                 AKQJ10_wrap_with_flush_redraw_flop1, AKQJ10_wrap_with_flush_redraw_flop2,
                 AKQJ10_wrap_on_flop1_in_my_hand, AKQJ10_wrap_on_flop2_in_my_hand)
+
+
+    def flopped_four_card_nut_wrap_on_flop(self):
+        """
+        Inspiration and example; old_bot_run7_scenario9
+        POSSIBILITY 1)
+        J 7 5 on flop and I have 10 9 8 6
+
+        Note that it involves all 3 of the flop cards.
+        Gap between first two cards is 4 and then cap between second and third card is 2.
+
+        POSSIBILITY 2)
+        J 8 6 and I have Q 10 9 7
+        """
+        flopped_four_card_wrap_on_flop1 = False
+        flopped_four_card_wrap_on_flop2 = False
+
+        # POSSIBILITY 1)
+        if self.flop1_nums[0] - self.flop1_nums[1] == 4 and self.flop1_nums[1] - self.flop1_nums[2] == 2:
+            if all(num in self.num_list for num in [self.flop1_nums[0]-1, self.flop1_nums[0]-2, self.flop1_nums[0]-3, self.flop1_nums[1]-1]):
+                flopped_four_card_wrap_on_flop1 = True
+        if self.flop2_nums[0] - self.flop2_nums[1] == 4 and self.flop2_nums[1] - self.flop2_nums[2] == 2:
+            if all(num in self.num_list for num in [self.flop2_nums[0]-1, self.flop2_nums[0]-2, self.flop2_nums[0]-3, self.flop2_nums[1]-1]):
+                flopped_four_card_wrap_on_flop2 = True
+
+        # POSSIBILITY 2)
+        if self.flop1_nums[0] - self.flop1_nums[1] == 3 and self.flop1_nums[1] - self.flop1_nums[2] == 2:
+            if all(num in self.num_list for num in [self.flop1_nums[0]+1, self.flop1_nums[0]-1, self.flop1_nums[0]-2, self.flop1_nums[1]-1]):
+                flopped_four_card_wrap_on_flop1 = True
+        if self.flop2_nums[0] - self.flop2_nums[1] == 3 and self.flop2_nums[1] - self.flop2_nums[2] == 2:
+            if all(num in self.num_list for num in [self.flop2_nums[0]+1, self.flop2_nums[0]-1, self.flop2_nums[0]-2, self.flop2_nums[1]-1]):
+                flopped_four_card_wrap_on_flop2 = True
+
+        return flopped_four_card_wrap_on_flop1, flopped_four_card_wrap_on_flop2
+
 
     def wrap_top_two_pair_or_two_pair_with_top_pair(self):
         """
@@ -3548,17 +3597,6 @@ class FillHandOnFlop(FlopHelper):
             flush_draw_flop2 = False
         return flush_draw_flop1, flush_draw_flop2
 
-    def flopped_bare_ace_flush_complete(self):
-        """Returns True if I have the bare ace and not the flush, but flush is completed on the flop"""
-        flopped_bare_ace_flush_complete_flop1 = False
-        flopped_bare_ace_flush_complete_flop2 = False
-        my_hand = list(map(list, zip(self.num_list, self.suit_list)))
-        if [self.nut_flush_nums_flop1, self.nut_flush_suit_flop1] in my_hand and self.suit_list.count(self.nut_flush_suit_flop1) == 1:
-            flopped_bare_ace_flush_complete_flop1 = True
-        if [self.nut_flush_nums_flop2, self.nut_flush_suit_flop2] in my_hand and self.suit_list.count(self.nut_flush_suit_flop2) == 1:
-            flopped_bare_ace_flush_complete_flop2 = True
-        return flopped_bare_ace_flush_complete_flop1, flopped_bare_ace_flush_complete_flop2
-
     def flopped_nut_flush_blocker(self):
         flopped_nut_flush_blocker_flop1 = False
         flopped_nut_flush_blocker_flop2 = False
@@ -3597,10 +3635,10 @@ class FillHandOnFlop(FlopHelper):
         if len(all_pairs_flop2) >= 2:
             flopped_two_pairs_on_flop2 = True
         # nullifying if board paired, flush/straight completed
-        if self.is_board_paired_on_flop1 or self.is_flush_completed_on_flop1:
-            flopped_two_pairs_on_flop1 = False
-        if self.is_board_paired_on_flop2 or self.is_flush_completed_on_flop2:
-            flopped_two_pairs_on_flop2 = False
+        # if self.is_board_paired_on_flop1 or self.is_flush_completed_on_flop1:
+        #     flopped_two_pairs_on_flop1 = False
+        # if self.is_board_paired_on_flop2 or self.is_flush_completed_on_flop2:
+        #     flopped_two_pairs_on_flop2 = False
         return flopped_two_pairs_on_flop1, flopped_two_pairs_on_flop2
 
 

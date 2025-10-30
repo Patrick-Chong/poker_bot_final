@@ -1,13 +1,9 @@
 import logging
 
-from test_suite.test_analyse_my_hand_on_flop_turn_river.test_fill_my_hand_on_river import guy_to_right_bet_size
-
 logging.basicConfig(filename='test2.txt',
                     filemode='a',
-                    format='%(asctime)s, %(message)s',
-                    datefmt='%Y-%m-%d,%H:%M:%S',
-                    level=logging.DEBUG)
-logger = logging.getLogger('amhof')
+                    format='%(levelname)s: %(message)s',
+                    level=logging.INFO)
 
 
 class AnalyseFlopDecision:
@@ -220,6 +216,7 @@ class AnalyseFlopDecision:
                                           highest_SPR_of_other_players_in_pot, in_position, highest_spr_of_bettors_and_callers)
 
         # if SPR is <= 1; if I have any sort of house or trips -> BET and get it in
+        # Will be more for opponent having short stack, mine will never be this low on the flop**
         if my_SPR_before_any_betting <= 1.5 or highest_SPR_of_other_players_in_pot <= 1.5:
             if any([
                 AMHOF.flopped_trips_flop1, AMHOF.flopped_trips_flop2,
@@ -343,7 +340,6 @@ class AnalyseFlopDecision:
                 # new_bot_run14_scenario11 trips bcp other flop with 2 overs to non-paired card;
                 # TODO: can code this out specifically, but I think having trips above is enough to bet if no one bet!
                 return 'BET', False
-
 
         # Same as above; 4 or more overcard tcp trips one flop
         # Other one nut wrap any flush draw, or 10 or higher flush draw and any wrap nothing completed OR nut wrap on rainbow
@@ -916,6 +912,15 @@ class AnalyseFlopDecision:
                 if not guy_to_right_bet_size:
                     return 'BET', False
 
+        # SEMI-BLUFF CALL
+        # new_bot_run16_scenario14; one flop board is bcp
+        # I don't have anything on that flop, other flop I have top set nothing completed.
+        # Someone bet, and my SPR is >= 15. Should call once.
+        if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.high_or_low_paired_board_flop2=='low') or \
+                (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.high_or_low_paired_board_flop1 == 'low'):
+            if guy_to_right_bet_size and not has_it_been_three_bet and my_SPR_before_any_betting >= 15:
+                return 'CALL', False
+
         # Check/Folding
         if guy_to_right_bet_size:
             return 'FOLD', False
@@ -965,6 +970,7 @@ class AnalyseFlopDecision:
         # bot_run60_scenario9 top set one flop, some set on flush completed board.
         # im in position and checked to me -> BET. And get it in?
         # I can never be in too bad a position equity wise
+        # TODO: asdd that nothing is completed on flop where I have top set??
         if (AMHOF.flopped_what_set_flop1 == 'top' and AMHOF.is_flush_completed_on_flop2 and AMHOF.flopped_what_set_flop2) or \
                 ( AMHOF.flopped_what_set_flop2 == 'top' and AMHOF.is_flush_completed_on_flop1 and AMHOF.flopped_what_set_flop1):
             return 'BET', False
@@ -1025,9 +1031,12 @@ class AnalyseFlopDecision:
         # Or if I am IP, on the turn if checked to me and SPR >= 4, then BET again
         # TODO: come back later, I'm not convinced this is optimal, better to play tight
         #  I've changed it so that I do this only IP
-        if my_SPR_before_any_betting >= 6:
-            if (AMHOF.flopped_bare_ace_flush_complete_flop1 and AMHOF.nothing_completed_flop2) or \
-                (AMHOF.flopped_bare_ace_flush_complete_flop2 and AMHOF.nothing_completed_flop1):
+        # Maybe it is optimal, after above found another where I would have bet: new_bot_run16_scenario5
+        # AFTER ABOVE ADDED, I ran into another scenario old_bot_run7_scenario8;
+        # where I have top two pair on other flop, checked to me IP; my SPR is just less than 6, and below code had SPR of 6 before so changing it to 5.
+        if my_SPR_before_any_betting >= 5:
+            if (AMHOF.flopped_nut_flush_blocker_flop1 and AMHOF.nothing_completed_flop2) or \
+                (AMHOF.flopped_nut_flush_blocker_flop2 and AMHOF.nothing_completed_flop1):
                 if not guy_to_right_bet_size and in_position:
                     return 'BET', False
 
@@ -1065,6 +1074,15 @@ class AnalyseFlopDecision:
                 else:
                     return 'BET', False
 
+        # old_bot_run7_scenario3 extremely similar to above
+        # difference is rather than set I have top two pair; and nut straight closed with top set (top set is main thing) or top set nothing completed other flop
+        if (AMHOF.is_flush_completed_on_flop1 and AMHOF.flopped_any_two_pair_flop1 and AMHOF.flopped_what_set_flop2=='top' and (AMHOF.nothing_completed_flop2 or (AMHOF.flopped_nut_straight_flop2))) or \
+            (AMHOF.is_flush_completed_on_flop2 and AMHOF.flopped_any_two_pair_flop2 and AMHOF.flopped_what_set_flop1=='top' and (AMHOF.nothing_completed_flop1 or (AMHOF.flopped_nut_straight_flop1))):
+            if guy_to_right_bet_size and not has_it_been_three_bet:
+                # At least two players already in pot, OR two players left to act ahead of me
+                if no_players_to_act_ahead_of_me >= 2 or [chips_detection[pos] for pos in chips_detection if pos != my_position].count(True) >=2:
+                    return 'CALL', False
+
         # Check/Folding
         if guy_to_right_bet_size:
             return 'FOLD', False
@@ -1077,6 +1095,11 @@ class AnalyseFlopDecision:
                                                   highest_SPR_of_other_players_in_pot, no_players_in_pot, chips_detection,
                                                   am_i_in_position_to_bettor, lowest_spr_of_bettors_and_callers, highest_spr_of_bettors_and_callers,
                                                   in_position):
+
+        # THis was sitting outside this function, so moving it in
+        if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flopped_nut_straight_draw_flop2 and AMHOF.is_flop2_rainbow) or \
+                (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.flopped_nut_straight_draw_flop1 and AMHOF.is_flop1_rainbow):
+            return 'BET', True
 
         # I have top set nothing complete on both flops
         if AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flopped_top_set_no_made_flush_straight_flop2:
@@ -1463,6 +1486,7 @@ class AnalyseFlopDecision:
         # new_bot_run13_scenario1 flopped top set one toned flush flop
         # other flop I have an overpair to the rainbow flop; two backdoor flush draw and one backdoor wrap;
         # code that if I have any two of them, including overpair, then BET / CALL a bet.
+        # After above, new one found new_bot_run16_scenario8; would just BET no check raise.
         if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flop1_one_toned and
                 ([AMHOF.overpair_on_flop2, AMHOF.flopped_backdoor_wrap_on_flop2, AMHOF.flopped_backdoor_some_flush_draw_flop2,
          ].count(True) >= 2 or AMHOF.flopped_two_backdoor_flush_draws_flop2)) or \
@@ -1482,8 +1506,8 @@ class AnalyseFlopDecision:
         # I am third last to act in a 6-person pot
         # my SPR is 9, but code 7, no one bet, so BET, if someone bet and not 3-bet then call.
         if AMHOF.flopped_any_flush_draw_flop1 and AMHOF.flopped_any_flush_draw_flop2 and [
-            self.nut_flush_draw_nums_on_flop1, self.nut_flush_draw_suit_on_flop1] == [
-            self.nut_flush_draw_nums_on_flop2, self.nut_flush_draw_suit_on_flop2]:
+            AMHOF.nut_flush_draw_nums_on_flop1, AMHOF.nut_flush_draw_suit_on_flop1] == [
+            AMHOF.nut_flush_draw_nums_on_flop2, AMHOF.nut_flush_draw_suit_on_flop2]:
             if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flop1_one_toned and (
                     AMHOF.flopped_inside_straight_draw_on_flop2 or AMHOF.flopped_any_straight_or_wrap_draw_flop2)) or \
                 (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.flop2_one_toned and (
@@ -1494,7 +1518,6 @@ class AnalyseFlopDecision:
                     else:
                         if not has_it_been_three_bet:
                             return 'CALL', False
-
 
         # Check/Folding
         if guy_to_right_bet_size:
@@ -1692,6 +1715,22 @@ class AnalyseFlopDecision:
                     return 'CALL', False
                 else:
                     return 'BET', False
+
+        # Was flowing through directly below this before.
+        # new_bot_run16; nut straight closed one flop with higher straight redraw,
+        # other flop I have top two pair on one-toned flush board where I have higher than 10 flush draw (and inside straight draw to nuts)
+        # Should check raise or BET get it in
+        # TODO, consider CALLING IP? and SPR
+        if (AMHOF.flopped_nut_straight_flop1 and AMHOF.open_or_closed_straight_flop1 == 'C' and AMHOF.flopped_nut_straight_with_nut_wrap_redraw_any_flop1 and
+                AMHOF.flop2_one_toned and AMHOF.flopped_flush_draw_above_ten_flop2 and AMHOF.flopped_top_two_pair_flop2 and (
+                        AMHOF.nut_flush_draw_suit_on_flop1 != AMHOF.nut_flush_draw_suit_on_flop2 or AMHOF.is_flop1_rainbow)) or \
+                (AMHOF.flopped_nut_straight_flop2 and AMHOF.open_or_closed_straight_flop2 == 'C' and AMHOF.flopped_nut_straight_with_nut_wrap_redraw_any_flop2 and
+                        AMHOF.flop1_one_toned and AMHOF.flopped_flush_draw_above_ten_flop1 and AMHOF.flopped_top_two_pair_flop1 and (
+                                AMHOF.nut_flush_draw_suit_on_flop2 != AMHOF.nut_flush_draw_suit_on_flop1 or AMHOF.is_flop2_rainbow)):
+            if guy_to_right_bet_size and am_i_in_position_to_bettor:
+                if my_SPR_before_any_betting >= 6 and highest_spr_of_bettors_and_callers >= 6:
+                    return 'CALL', False
+            return 'BET', True
 
         # bot_run40_scenario4 nut straight one flop, two pair with top pair other board, quite dry, one-toned straight
         if (AMHOF.flopped_nut_straight_flop1 and AMHOF.open_or_closed_straight_flop1=='C' and AMHOF.flop2_one_toned and AMHOF.flopped_top_two_pair_flop2) or \
@@ -1920,6 +1959,14 @@ class AnalyseFlopDecision:
                     if lowest_spr_of_bettors_and_callers >= 5 and my_SPR_before_any_betting >= 5:
                         return 'CALL', False
 
+        # old_bot_run7 scenario2; nut straight closed one flop and a set rainbow flop.
+        # Other flop I have top two pair above 10; with inside straight draw, or flush draw or backdoor flush draw
+        # TODO: should top two pair need to be above 10? makes my hand stronger*
+        if (AMHOF.flopped_nut_straight_flop1 and AMHOF.flopped_what_set_flop1 and AMHOF.open_or_closed_straight_flop1=='C' and AMHOF.is_flop1_rainbow and
+                AMHOF.flopped_top_two_pair_above_ten_flop2 and (AMHOF.flopped_inside_straight_draw_on_flop2 or AMHOF.flopped_any_flush_draw_flop2 or AMHOF.flopped_backdoor_some_flush_draw_flop2)) or \
+            (AMHOF.flopped_nut_straight_flop2 and AMHOF.flopped_what_set_flop2 and AMHOF.open_or_closed_straight_flop2=='C' and AMHOF.is_flop2_rainbow and
+                AMHOF.flopped_top_two_pair_above_ten_flop1 and (AMHOF.flopped_inside_straight_draw_on_flop1 or AMHOF.flopped_any_flush_draw_flop1 or AMHOF.flopped_backdoor_some_flush_draw_flop1)):
+            return 'BET', True
 
         if guy_to_right_bet_size:
             return 'FOLD', False
@@ -2040,6 +2087,15 @@ class AnalyseFlopDecision:
                 if not guy_to_right_bet_size:
                     return 'BET', False
 
+        # new_bot_run16_scenario7; I have nut wrap on a straight completed flop and nut flush draw
+        # And other flop I have second nut flush draw and inside straight draw nothing completed; can just code nut flush draw
+        # it is checked to me IP full ring, I should for sure BET, and if raised get it in, but can code more for getting it in if deep stacked
+        if (AMHOF.flopped_nut_wrap_on_any_flop1 and AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_second_nut_flush_draw_flop2 and AMHOF.nothing_completed_flop2) or \
+                (AMHOF.flopped_nut_wrap_on_any_flop2 and AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.flopped_second_nut_flush_draw_flop1 and AMHOF.nothing_completed_flop1):
+            if in_position:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+
         # new_bot_run3_scenario2; full ring, one flop straight completed; I have middle set and flush draw above 10
         # Other flop is dry/rainbow I have middle set but blocking top set with one of my cards;
         # (I think in my code now it treats this as top set)
@@ -2069,10 +2125,10 @@ class AnalyseFlopDecision:
         # And I have middle set on the other flop, which is one-toned flush draw.
         # The flop where straight completed; either it is rainbow, I have bare ace flush draw blocker or I have a higher straight draw
         if (AMHOF.is_straight_completed_on_flop1 and AMHOF.two_straight_blockers_in_my_hand_flop1 and (
-                AMHOF.is_flop1_rainbow or AMHOF.flopped_bare_ace_flush_complete_flop1 or AMHOF.flopped_any_straight_draw_straight_completed_flop1) and
+                AMHOF.is_flop1_rainbow or AMHOF.flopped_nut_flush_blocker_flop1 or AMHOF.flopped_any_straight_draw_straight_completed_flop1) and
             AMHOF.flopped_what_set_flop2 and AMHOF.flop2_one_toned) or \
            (AMHOF.is_straight_completed_on_flop2 and AMHOF.two_straight_blockers_in_my_hand_flop2 and (
-                AMHOF.is_flop2_rainbow or AMHOF.flopped_bare_ace_flush_complete_flop2 or AMHOF.flopped_any_straight_draw_straight_completed_flop2) and
+                AMHOF.is_flop2_rainbow or AMHOF.flopped_nut_flush_blocker_flop2 or AMHOF.flopped_any_straight_draw_straight_completed_flop2) and
             AMHOF.flopped_what_set_flop1 and AMHOF.flop1_one_toned):
             if in_position:
                 if not guy_to_right_bet_size:
@@ -2119,10 +2175,12 @@ class AnalyseFlopDecision:
         # I have open-ended straight draw on other non-rainbow flop.
         # two players are least in pot and SPR >= 4.
         # let's say other flop nothing completed.
+        # new_bot_run16_scenario15 added later; can consider adding separate to check raise?
+        # TODO: look at the test function; if I have two backdoor flushes or a flush draw on straight completed flop then yes raise; to add.
         if (AMHOF.flopped_what_set_flop1=='top' and AMHOF.is_straight_completed_on_flop1 and AMHOF.nothing_completed_flop2) or \
               (AMHOF.flopped_what_set_flop2=='top' and AMHOF.is_straight_completed_on_flop2 and AMHOF.nothing_completed_flop1):
-            if my_SPR_before_any_betting >= 4 and highest_spr_of_bettors_and_callers >= 4:
-                if guy_to_right_bet_size and not has_it_been_three_bet:
+            if guy_to_right_bet_size and not has_it_been_three_bet:
+                if my_SPR_before_any_betting >= 4 and highest_spr_of_bettors_and_callers >= 4:
                     if no_players_to_act_ahead_of_me >= 2 or [bet for bet in chips_detection.values()].count(True) >= 2:
                         return 'CALL', False
 
@@ -2144,6 +2202,16 @@ class AnalyseFlopDecision:
             if guy_to_right_bet_size and not has_it_been_three_bet and my_SPR_before_any_betting >= 4:
                 if no_players_to_act_ahead_of_me >= 2 or [bet for bet in chips_detection.values()].count(True) >= 2:
                     return 'CALL', False
+
+        # new_bot_run16_scenario10 very similar to above but I have nut flush draw (and top set in this case)
+        if (AMHOF.is_straight_completed_on_flop1 and AMHOF.flopped_any_flush_draw_flop1 and AMHOF.flopped_what_set_flop1=='top' and AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.nothing_completed_flop2) or \
+            (AMHOF.is_straight_completed_on_flop2 and AMHOF.flopped_any_flush_draw_flop2 and AMHOF.flopped_what_set_flop2=='top' and AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.nothing_completed_flop1):
+            if in_position:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+            if guy_to_right_bet_size:
+                # defo even calling a 3-bet I have too much equity.
+                return 'CALL', False
 
         # new_bot_run21 scenario1
         # Both flops rainbow.
@@ -2181,6 +2249,34 @@ class AnalyseFlopDecision:
                 if guy_to_right_bet_size and not has_it_been_three_bet:
                     return 'CALL', False
 
+        # new_bot_run16_scenario3
+        # I am IP to bettor, SPR of both us is >= 5;
+        # I have top two pair with nut flush draw on straight completed flop, other flop nothing completed
+        if (AMHOF.flopped_top_two_pair_on_straight_completed_flop1 and AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.is_straight_completed_on_flop1 and AMHOF.nothing_completed_flop2) or \
+            (AMHOF.flopped_top_two_pair_on_straight_completed_flop2 and AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.is_straight_completed_on_flop2 and AMHOF.nothing_completed_flop1):
+            if guy_to_right_bet_size and not has_it_been_three_bet and am_i_in_position_to_bettor:
+                if highest_spr_of_bettors_and_callers >= 5 and my_SPR_before_any_betting >= 5:
+                    return 'CALL', False
+
+        # Inspo from new_bot_run16_scenario10, see above
+        # But this is a catch all, where if I have some set some flush draw on straight completed flop
+        # And it's checked to me in position, I should bet.
+        # Let's say I have something rated on other flop too
+        if (AMHOF.is_straight_completed_on_flop1 and AMHOF.flopped_any_flush_draw_flop1 and AMHOF.flopped_what_set_flop1 and any(hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary if rated != 'weak_draw')) or \
+                (AMHOF.is_straight_completed_on_flop2 and AMHOF.flopped_any_flush_draw_flop2 and AMHOF.flopped_what_set_flop2 and any(hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop1_summary if rated != 'weak_draw')):
+            if in_position:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+
+        # new_bot_run16_scenario13; I am IP full-ring and have top set on straight completed flop (two backdoor flush draws as well)
+        # Both flops rainbow, other flop I have two pair with top pair and open-ended straight draw.
+        # I should BET.
+        if (AMHOF.flopped_what_set_flop1=='top' and AMHOF.is_straight_completed_on_flop1 and AMHOF.is_flop2_rainbow and AMHOF.flopped_two_pair_with_top_pair_flop2 and AMHOF.flopped_any_straight_draw_flop2) or \
+            (AMHOF.flopped_what_set_flop2=='top' and AMHOF.is_straight_completed_on_flop2 and AMHOF.is_flop1_rainbow and AMHOF.flopped_two_pair_with_top_pair_flop1 and AMHOF.flopped_any_straight_draw_flop1):
+            if in_position:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+
 
         if guy_to_right_bet_size:
             return 'FOLD', False
@@ -2191,11 +2287,11 @@ class AnalyseFlopDecision:
                                                      my_SPR_before_any_betting,highest_SPR_of_other_players_in_pot, no_players_in_pot,
                                                      in_position):
         if my_SPR_before_any_betting <= 1 or highest_SPR_of_other_players_in_pot <= 1:
-            logger.info(f'betting from inside function something_made_with_weaker_draw_ob_play')
+            logging.info(f'betting from inside function something_made_with_weaker_draw_ob_play')
             return 'BET', False
         if in_position:
             if not guy_to_right_bet_size:
-                logger.info(f'betting from inside function something_made_with_weaker_draw_ob_play')
+                logging.info(f'betting from inside function something_made_with_weaker_draw_ob_play')
                 return 'BET', False
             else:
                 if has_it_been_three_bet:
@@ -2208,7 +2304,7 @@ class AnalyseFlopDecision:
                 if has_it_been_three_bet:
                     # I have nuts on one hand and something strong on other, never folding.
                     # get it in since I am OOP?
-                    logger.info(f'betting from inside function something_made_with_weaker_draw_ob_play')
+                    logging.info(f'betting from inside function something_made_with_weaker_draw_ob_play')
                     return 'BET', False
 
 
@@ -2222,11 +2318,11 @@ class AnalyseFlopDecision:
         """I play the same when I have something decent made one board and weaker draw on other,
         so worth having a separate function to avoid lots of duplicated code."""
         if my_SPR_before_any_betting <= 1 or highest_SPR_of_other_players_in_pot <= 1:
-            logger.info(f'betting from inside function something_made_with_weaker_draw_ob_play')
+            logging.info(f'betting from inside function something_made_with_weaker_draw_ob_play')
             return 'BET', False
         if no_players_to_act_ahead_of_me <= 1:
             if not guy_to_right_bet_size:
-                logger.info(f'betting from inside function something_made_with_weaker_draw_ob_play')
+                logging.info(f'betting from inside function something_made_with_weaker_draw_ob_play')
                 return 'BET', False
             else:
                 if not has_it_been_three_bet:
@@ -2235,7 +2331,7 @@ class AnalyseFlopDecision:
                     return 'FOLD', False
         else:
             if not guy_to_right_bet_size:
-                logger.info(f'betting from inside function something_made_with_weaker_draw_ob_play')
+                logging.info(f'betting from inside function something_made_with_weaker_draw_ob_play')
                 return 'BET', False  # not sure about this BET but go with it for now
             else:
                 if has_it_been_three_bet:
@@ -2243,22 +2339,34 @@ class AnalyseFlopDecision:
                 else:
                     return 'CALL', False
 
+    def check_to_faint_weakness_with_nuts(self, AMHOF, in_position, guy_to_right_bet_size, no_players_in_pot):
+        """Covers cases where I have made nuts on one flop, and something super strong on other
+        and I want to faint some weakness rather than betting, so I get more money or free roll on turn or river
+
+        N.B. Couple OF THINGS TO CHECK WHEN DECISION WHETHER TO FAINT WEAKNESS OR NOT:
+        1) are the a few players left to act
+        2) Can I hit the nuts on the other board, OR can other board nuts change
+        3) Perhaps a third is whether pot is big enough already!
+        4) is other board completed and shareable, in particular straight or paired; if so multiple players may come along!
+        """
+
+        # inspo old_bot_run_7_scenario6;
+        # overhouse one flop, other flop top set; I am IP checked to me, I should check too to faint weakness
+        # Betting doesn't achieve much
+        if (AMHOF.overhouse_on_flop1 and AMHOF.flopped_what_set_flop2=='top') or \
+              (AMHOF.overhouse_on_flop2 and AMHOF.flopped_what_set_flop1 =='top'):
+            if in_position and not guy_to_right_bet_size and no_players_in_pot > 2:
+                print('my hand is too strong, checking to faint weakness')
+                logging.info('my hand is too strong, checking to faint weakness')
+                return 'CALL', False
+
+        return 'BET', True
+
     def analyse_action_on_flop(self, hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                my_SPR_before_any_betting, extra_information, has_it_been_three_bet,
                                SPR_of_table_not_including_me, my_position, chips_detection, no_players_in_pot,
                                pot_size, am_i_in_position_to_bettor):
-        """
-        In this function, I analyse the strength of my hand and return the appropriate play.
-
-        I split it up into 2 categories;
-
-        1) flops that are completed and where my hand is somewhere nutted on non-completed flop
-        (board_paired, flush_completed, flop_top_set_no_made_straight_flush, flopped_any_set_nut_flush_draw_flop)
-
-        2) Both flops not completed, and I do not have nuts on either non-completed flops.
-        These cover monster_draw, strong_draw, weak_draw, made_hand_but_pot_dominated.
-        """
 
         # These are just to say that I have literally anything on one flop of the flops, which could turn
         # into something decent on turn; it is to help situation where I have monster on other board.
@@ -2302,7 +2410,7 @@ class AnalyseFlopDecision:
         in_position = True if (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot >= 3) or (
                 no_players_in_pot == 2 and no_players_to_act_ahead_of_me== 0) else False
 
-        # TO DO: If my SPR is <= 1 on the flop, if I hit anything except for weak draw on either hand
+        # TODO: If my SPR is <= 1 on the flop, if I hit anything except for weak draw on either hand
         # and SPR <= 1, I should auto go all in on flop for sure.
         # N.B. just to note that if it is multi-way it can easily be SPR <= 1, but I think still
         # my hand rating is my hand rating regardless of however many in the pot.
@@ -2310,7 +2418,7 @@ class AnalyseFlopDecision:
         if my_SPR_before_any_betting <= 1 or highest_SPR_of_other_players_in_pot <= 1:
             if any(hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop1_summary if rated != 'weak_draw') or \
                     any(hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary if rated != 'weak_draw'):
-                logger.info(f'my_SPR_before_any_betting or highest_SPR_of_other_players_in_pot is less than 1 and I have something'
+                logging.info(f'my_SPR_before_any_betting or highest_SPR_of_other_players_in_pot is less than 1 and I have something'
                             f'rated, so going all in regardless ')
                 print(f'my_SPR_before_any_betting or highest_SPR_of_other_players_in_pot is less than 1 and I have something'
                             f'rated, so going all in regardless ')
@@ -2319,8 +2427,19 @@ class AnalyseFlopDecision:
         # absolute nuts
         # N.B. Second argument returned is whether to check-raise
         if hand_ratings_flop1_summary.get('made_hand_wont_change') or hand_ratings_flop2_summary.get('made_hand_wont_change'):
-            return 'BET', True  # should always check-raise imo, UNLESS action was more than raised on the flop, then just bet.
+            # Special case where my hand is too strong, better to check to faint weakness for more action on turn/river
+            # inspo old_bot_run_7_scenario6;
+            return self.check_to_faint_weakness_with_nuts(AMHOF, in_position, guy_to_right_bet_size, no_players_in_pot)
 
+        # N.B. I checked made_nuts_but_likely_to_change are strong hands and happy to get them in
+        # made_nuts_but_likely_to_change + made_nuts_but_likely_to_change
+        if hand_ratings_flop1_summary.get('made_nuts_but_likely_to_change') and hand_ratings_flop2_summary.get(
+                'made_nuts_but_likely_to_change'):
+            return 'BET', True
+
+
+        # TODO: add all scenario where you would get it in; 4-5 SPR is still high, e.g. in a pot size of 10 your stack is 40-50
+        #   so make sure these are strong hands
         # LOWER SPR btw myself and others in pot, if <= 4.5 on flop, certain hands I would like to BET and get it in
         # it is going in anyway on the turn if you BET, or call a BET
         if my_SPR_before_any_betting <= 4.5 or highest_SPR_of_other_players_in_pot <= 4.5:
@@ -2336,15 +2455,8 @@ class AnalyseFlopDecision:
             if low_spr_strat_met:
                 return action_on_flop, check_raise
 
-
-        # This can come in a variety of forms, so adding it here but can move it into the functions later if you want
-        if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flopped_nut_straight_draw_flop2 and AMHOF.is_flop2_rainbow) or \
-                (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.flopped_nut_straight_draw_flop1 and AMHOF.is_flop1_rainbow):
-            return 'BET', True
-
         # Don't change the below order of function for complete boards; the more 'complete' stuff should come first.
         # Because it definitely matters more in some sense.
-        # Treat board pairing separately
         if AMHOF.is_board_paired_on_flop1 or AMHOF.is_board_paired_on_flop2:
             return self.board_paired_on_flop(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                              AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
@@ -2355,7 +2467,7 @@ class AnalyseFlopDecision:
                                              chips_detection, my_position, SPR_of_table_not_including_me,
                                              highest_spr_of_bettors_and_callers, lowest_spr_of_bettors_and_callers,
                                              in_position)
-        # Treat flush completing separately
+
         if AMHOF.is_flush_completed_on_flop1 or AMHOF.is_flush_completed_on_flop2:
             return self.flush_completed_on_flop(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                                 AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
@@ -2364,7 +2476,6 @@ class AnalyseFlopDecision:
                                                 lowest_SPR_of_other_players_in_pot, in_position, am_i_in_position_to_bettor,
                                                 chips_detection, my_position)
 
-        # Treat nut straight separately
         if AMHOF.flopped_nut_straight_flop1 or AMHOF.flopped_nut_straight_flop2:
             return self.flopped_nut_straight_on_flop(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                                      AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
@@ -2374,7 +2485,6 @@ class AnalyseFlopDecision:
                                                      am_i_in_position_to_bettor, highest_spr_of_bettors_and_callers,
                                                      in_position, lowest_spr_of_bettors_and_callers)
 
-        # Treat straight completed separately (I don't necessarily have any straight here)
         if AMHOF.is_straight_completed_on_flop1 or AMHOF.is_straight_completed_on_flop2:
             return self.straight_completed_on_flop(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                                    AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
@@ -2386,7 +2496,6 @@ class AnalyseFlopDecision:
                                                    am_i_in_position_to_bettor, number_of_bettors_and_callers,
                                                    in_position, chips_detection)
 
-        # Treat top set nothing completed separately
         if AMHOF.flopped_top_set_no_made_flush_straight_flop1 or AMHOF.flopped_top_set_no_made_flush_straight_flop2:
             return self.flopped_top_set_no_made_straight_or_flush(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                                                   AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
@@ -2395,8 +2504,7 @@ class AnalyseFlopDecision:
                                                                   chips_detection, am_i_in_position_to_bettor,
                                                                   lowest_spr_of_bettors_and_callers, highest_spr_of_bettors_and_callers,
                                                                   in_position)
-        
-        # Treat nut flush draw with any set separately
+
         if AMHOF.flopped_any_set_nut_flush_draw_flop1 or AMHOF.flopped_any_set_nut_flush_draw_flop2:
             return self.flopped_any_set_nut_flush_draw_flop(hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                                             AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
@@ -2414,8 +2522,8 @@ class AnalyseFlopDecision:
         """
         (R)!!! 
         KEEP IN MIND THE RULE ABOUT BETTING DRAWS OOP:
-        Should be only BETTING strong ones, and only IN POSITION. 
-        Continue aggression on turn if you miss but board completes, and SPR permits
+        Should be ONLY BE BETTING strong ones, and ONLY IN POSITION. 
+        Continue aggression on turn if you miss but board completes, SPR permitting
         """
         # made_hand_unlikely_to_change + anything (except weak_draw, then call a BET or BET if checked to me)-> BET GET IT IN.
         if hand_ratings_flop1_summary.get('made_hand_unlikely_to_change') and any([hand_ratings_flop2_summary.get('made_nuts_but_likely_to_change'),
@@ -2431,7 +2539,7 @@ class AnalyseFlopDecision:
         if (hand_ratings_flop1_summary.get('made_hand_unlikely_to_change') and hand_ratings_flop2_summary.get('weak_draw')) or \
                 (hand_ratings_flop2_summary.get('made_hand_unlikely_to_change') and hand_ratings_flop1_summary.get('weak_draw')):
             # I changed it to bet in any position after late_December_2024 'scenario6_nut_straight_closed_and_nut_wrap_plus_flush_draw_ob.mov'
-            if no_players_to_act_ahead_of_me == 0 or (no_players_to_act_ahead_of_me <= 1 and no_players_in_pot <= 3):
+            if in_position:
                 if not guy_to_right_bet_size:
                     return 'BET', False
                 else:
@@ -2439,11 +2547,7 @@ class AnalyseFlopDecision:
                     # if you look at what I rate as made_hand_unlikely_to_change, I would get it in even if facing a 3-bet
                     return 'CALL', False
 
-        # made_nuts_but_likely_to_change + made_nuts_but_likely_to_change
-        if hand_ratings_flop1_summary.get('made_nuts_but_likely_to_change') and hand_ratings_flop2_summary.get('made_nuts_but_likely_to_change'):
-            return 'BET', True
-
-        # made_nuts_but_likely_to_change + something strong
+        # made_nuts_but_likely_to_change + something strong (or weaker draw)
         if hand_ratings_flop1_summary.get('made_nuts_but_likely_to_change') and \
                 any([hand_ratings_flop2_summary.get('made_hand_but_pot_dominated'),  # consider removing
                      hand_ratings_flop2_summary.get('strong_draw'),
@@ -3077,14 +3181,44 @@ class AnalyseFlopDecision:
                 if not has_it_been_three_bet:
                     return 'CALL', False
 
+        # new_bot_run16_scenario2;
+        # top two/three pair where highest num is A or K, one-toned flush
+        # Other flop rainbow with open-ended straight draw and backdoor wrap
+        # I am IP to bettor and SPR >= 15.
+        if (AMHOF.top_two_pair_with_ace_or_king_one_toned_flop1 and AMHOF.flop1_nums[2] in self.num_list and AMHOF.flop1_one_toned and
+            AMHOF.is_flop2_rainbow and AMHOF.flopped_any_straight_draw_flop2 and AMHOF.flopped_backdoor_wrap_on_flop2) or \
+            (AMHOF.top_two_pair_with_ace_or_king_one_toned_flop2 and AMHOF.flop2_nums[2] in self.num_list and AMHOF.flop2_one_toned and
+                AMHOF.is_flop1_rainbow and AMHOF.flopped_any_straight_draw_flop1 and AMHOF.flopped_backdoor_wrap_on_flop1):
+                 if my_SPR_before_any_betting >= 15 and am_i_in_position_to_bettor:
+                     if guy_to_right_bet_size and not has_it_been_three_bet:
+                         return 'CALL', False
+
+        # old_bot_run7_scenario9_2
+        # Four card nut wrap on rainbow flop
+        # And other flop drawing to any nuts, should BET out if checked to me, I have a lot of equity.
+        # And only CALL a three-bet if I have something strong on other flop
+        if (AMHOF.flopped_four_card_nut_wrap_on_flop1 and (
+                hand_ratings_flop2_summary.get('monster_draw') or AMHOF.flopped_any_straight_or_wrap_draw_flop2 or AMHOF.flopped_what_set_flop2)) or \
+           (AMHOF.flopped_four_card_nut_wrap_on_flop2 and (
+                hand_ratings_flop1_summary.get('monster_draw') or AMHOF.flopped_any_straight_or_wrap_draw_flop1 or AMHOF.flopped_what_set_flop1)):
+            if not guy_to_right_bet_size:
+                return 'BET', False
+            else:
+                if not has_it_been_three_bet:
+                    return 'CALL', False
+                # else:
+                    # TODO: come back to add 3-bet; should have something strong here on board where I don't have 4 card wrap
+                    #   especially on flop where two cards to come!
+
+
         # check folding, hand not strong enough
         if not guy_to_right_bet_size:
             print('# everyone checked behind me, so I am checking')
-            logger.info('# everyone checked behind me, so I am checking')
+            logging.info('# everyone checked behind me, so I am checking')
             return 'CALL', False
         else:
             print('# someone bet, my hand is not strong enough to continue')
-            logger.info('# someone bet, my hand is not strong enough to continue')
+            logging.info('# someone bet, my hand is not strong enough to continue')
             return 'FOLD', False
 
     #     Reminder for CHECK-RAISING ON THE FLOP**:

@@ -1,5 +1,4 @@
 import logging
-logging.getLogger('PIL').setLevel(logging.ERROR)
 import sys
 from PIL import Image
 import pytesseract
@@ -9,10 +8,8 @@ import os
 from pytesseract import pytesseract
 logging.basicConfig(filename='../../test2.txt',
                     filemode='a',
-                    format='%(asctime)s, %(message)s',
-                    datefmt='%Y-%m-%d,%H:%M:%S',
-                    level=logging.DEBUG)
-logger = logging.getLogger('something1')
+                    format='%(levelname)s: %(message)s',
+                    level=logging.INFO)
 
 
 def all_in_detected():
@@ -20,12 +17,12 @@ def all_in_detected():
 	This function will return True if the all in is detected, and False otherwise.
 	"""
 	# print('We are in an all in situation, card is being misdetected as expected, nothing to do, move to next hand after this')
-	# logger.info('We are in an all in situation, card is being misdetected as expected, nothing to do, move to next hand after this')
+	# logging.info('We are in an all in situation, card is being misdetected as expected, nothing to do, move to next hand after this')
 	# TODO: below is all ChatGPT code, I have not tested it yet
 	# all_in_button = pyautogui.locateOnScreen(f"{sys.path[0]}/photo_dump/all_in_button.png", confidence=0.8)
 	# if all_in_button:
 	# 	print('All in button detected, we are in an all in situation')
-	# 	logger.info('All in button detected, we are in an all in situation')
+	# 	logging.info('All in button detected, we are in an all in situation')
 	# 	return True
 	# else:
 	# 	return False#
@@ -51,7 +48,7 @@ class TheFlop:
 		flop2 = list(map(list,sorted(flop2, key=lambda x: x[0], reverse=True)))  # Sorting from largest to smallest, hence reverse=True
 		print(f'flop1 = {flop1}'
 			  f'\nflop2 = {flop2}')
-		logger.info(f'flop1, flop2 = {flop1}, {flop2}')
+		logging.info(f'flop1, flop2 = {flop1}, {flop2}')
 		return flop1, flop2
 
 	@staticmethod
@@ -231,17 +228,17 @@ class TheFlop:
 		if not flop1_num[2]:
 			flop1_num[2] = 7
 			print(f'flop1_num[2] was misdetected as empty string, usually this is 7 of DIAMONDS so hard-coding it')
-			logger.info(
+			logging.info(
 				f'flop1_num[2] was misdetected as empty string, usually this is 7 of DIAMONDS so hard-coding it')
 
 		# See dr21_detection_test_run_logs
 		if flop1_num[2] in ('=)', '2)', 'o)', 'e)'):
 			print(f'third flop card detected as {flop1_num[2]}, setting it to 5')
-			logger.info(f'third flop card detected as {flop1_num[2]}, setting it to 5')
+			logging.info(f'third flop card detected as {flop1_num[2]}, setting it to 5')
 			flop1_num[2] = '5'
 		elif ')' in flop1_num[2]:
 			print('third flop card detected as ")", setting it to 5')
-			logger.info('third flop card detected as ")", setting it to 5')
+			logging.info('third flop card detected as ")", setting it to 5')
 			flop1_num[2] = '5'
 		flop1_num = list(map(lambda x: 'J' if x == 'd' else x, flop1_num))
 		flop1_num = list(map(lambda x: x.replace('‘', ''), flop1_num))
@@ -263,17 +260,17 @@ class TheFlop:
 		if not flop2_num[2]:
 			flop2_num[2] = 7
 			print(f'flop2_num[2] was misdetected as empty string, usually this is 7 of DIAMONDS so hard-coding it')
-			logger.info(
+			logging.info(
 				f'flop2_num[2] was misdetected as empty string, usually this is 7 of DIAMONDS so hard-coding it')
 
 		# See dr21_detection_test_run_logs
 		if flop2_num[2] in ('=)', '2)', 'o)', 'e)'):
 			print('third flop card detected as something I am mapping to 5')
-			logger.info('third flop card detected as something I am mapping to 5')
+			logging.info('third flop card detected as something I am mapping to 5')
 			flop2_num[2] = '5'
 		elif ')' in flop2_num[2]:
 			print('third flop card detected as something I am mapping to 5')
-			logger.info('third flop card detected as something I am mapping to 5')
+			logging.info('third flop card detected as something I am mapping to 5')
 			flop2_num[2] = '5'
 		flop2_num = list(map(lambda x: 'J' if x == 'd' else x, flop2_num))
 		flop2_num = list(map(lambda x: x.replace('‘', ''), flop2_num))
@@ -411,7 +408,7 @@ class TheTurn(TheFlop):
 		turn2 = sorted(turn2, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
 		print(f'turn1 = {turn1}, '
 			  f'\n turn2 = {turn2}')
-		logger.info(f'turn1, turn2 = {turn1}, {turn2}')
+		logging.info(f'turn1, turn2 = {turn1}, {turn2}')
 		return turn1, turn2
 
 
@@ -453,8 +450,8 @@ class TheRiver(TheTurn):
 		except:
 			os.system("echo 'River misdetected, someone could be all in, please have a look'")
 			os.system("say 'River misdetected, someone could be all in, please have a look'")
-			logger.info(f'river1_num looks like: {river1_string}')
-			logger.info(f'river2_num looks like: {river2_string}')
+			logging.info(f'river1_num looks like: {river1_string}')
+			logging.info(f'river2_num looks like: {river2_string}')
 			raise Exception('River misdetected, someone could be all in, please have a look')
 
 		# get suit of the card
@@ -527,7 +524,7 @@ class TheRiver(TheTurn):
 		river2 = sorted(river2, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
 		print(f'river1 = {river1},'
 			  f'\nriver2 = {river2}')
-		logger.info(f'river1, river2 = {river1}, {river2}')
+		logging.info(f'river1, river2 = {river1}, {river2}')
 		return river1, river2
 
 

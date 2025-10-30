@@ -101,9 +101,10 @@ class TestScenarios(TestTurnScenarios):
         Made a note that guy top of screen's stack was misdetected; the note comes a few
         hands late in the recording.
 
-        Nope it's folding. TODO: correct it.
+        Nope it's folding.
 
         TODO: stack misdetected guy in position3
+        TODO: MONITOR; I've put in place a fail safe that sets their stack to mine if it is misdetected.
         """
         my_position = 6
         num_list = [12, 11, 9, 8, 4, 2]

@@ -21,17 +21,14 @@ so if you apply to the above image, you will get a total of 40 x 93 =3720 pixels
 
 
 import logging
-logging.getLogger('PIL').setLevel(logging.ERROR)
 import sys
 from PIL import Image
 import pytesseract
 import pyautogui
 logging.basicConfig(filename='test2.txt',
                     filemode='a',
-                    format='%(asctime)s, %(message)s',
-                    datefmt='%Y-%m-%d,%H:%M:%S',
-                    level=logging.DEBUG)
-logger = logging.getLogger('something1')
+                    format='%(levelname)s: %(message)s',
+                    level=logging.INFO)
 
 def convert_J_Q_K_A(num_list):
 	J_Q_K_A_converter = {'J': '11', 'Q': '12', 'K': '13', 'A': '14'}
@@ -144,97 +141,99 @@ def generate_suit_list_from_my_hand():
 
 
 def generate_num_list_from_my_hand():
-	"""
-	crop_rectangle tuple represents
-	(LEFT, UPPER, RIGHT, LOWER).
+    """
+    crop_rectangle tuple represents
+    (LEFT, UPPER, RIGHT, LOWER).
 
-	After going through a sample of 150 hands, the only misreads that come up is '10' being detected as '0' - a few cases
-	of this.
-	And one misdetect a 9 of hearts as '2)'
-	"""
-	# Common cards used to fill num list
-	common_num_cards = {'A', 'K', 'Q', 'J', '10', '9', '8', '7', '6', '5', '4', '3', '2'}
-	num_list_detection = []
+    After going through a sample of 150 hands, the only misreads that come up is '10' being detected as '0' - a few cases
+    of this.
+    And one misdetect a 9 of hearts as '2)'
+    """
+    # Common cards used to fill num list
+    common_num_cards = {'A', 'K', 'Q', 'J', '10', '9', '8', '7', '6', '5', '4', '3', '2'}
+    num_list_detection = []
 
-	ss_of_my_hand = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/my_hand.png",
-				region=(509, 126, 149, 31))
-	# ss_of_my_hand.show()
+    ss_of_my_hand = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/my_hand.png",
+                region=(509, 126, 149, 31))
+    # ss_of_my_hand.show()
 
-	#  (LEFT, UPPER, RIGHT, LOWER).
-	num_list_6_cards = [(0, 0, 24, 47),
-						(24, 0, 49, 45),
-						(48, 1, 75, 54),
-						(73, 0, 99, 47),
-						(99, 0, 124, 45),
-						(123, 1, 153, 54)]
-	num_list_image_open = Image.open(f"{sys.path[0]}/photo_dump/my_hand.png")
-	count = 1
-	for pos,coordinate_split in enumerate(num_list_6_cards):
-		cropped_im = num_list_image_open.crop(coordinate_split)
-		# # commented out is to test individual cards - what they look like
-		cropped_im.save(f"{sys.path[0]}/photo_dump/individual_card_{count}.png")
-		cropped_im_path = f"{sys.path[0]}/photo_dump/individual_card_{count}.png"
-		new_im = Image.open(cropped_im_path)
-		# new_im.show()
-		# breakpoint()
-		current_num = pytesseract.image_to_string(cropped_im, config='--psm 6')
-		# print(f' {current_num}')
-		num_list_detection.append(current_num)
+    #  (LEFT, UPPER, RIGHT, LOWER).
+    num_list_6_cards = [(0, 0, 24, 47),
+                        (24, 0, 49, 45),
+                        (48, 1, 75, 54),
+                        (73, 0, 99, 47),
+                        (99, 0, 124, 45),
+                        (123, 1, 153, 54)]
+    num_list_image_open = Image.open(f"{sys.path[0]}/photo_dump/my_hand.png")
+    count = 1
+    for pos,coordinate_split in enumerate(num_list_6_cards):
+        cropped_im = num_list_image_open.crop(coordinate_split)
+        # # commented out is to test individual cards - what they look like
+        cropped_im.save(f"{sys.path[0]}/photo_dump/individual_card_{count}.png")
+        cropped_im_path = f"{sys.path[0]}/photo_dump/individual_card_{count}.png"
+        new_im = Image.open(cropped_im_path)
+        # new_im.show()
+        # breakpoint()
+        current_num = pytesseract.image_to_string(cropped_im, config='--psm 6')
+        # print(f' {current_num}')
+        num_list_detection.append(current_num)
 
-	# Here num_list looks like: ['A\n', 'K\n', '10\n', '10\n', '8\n', '7\n']
-	num_list = []
-	for card in num_list_detection:
-		if len(card) == 2:
-			num_list.append(card[0])
-		elif len(card) == 3:
-			num_list.append(card[:2])
+    # Here num_list looks like: ['A\n', 'K\n', '10\n', '10\n', '8\n', '7\n']
+    num_list = []
+    for card in num_list_detection:
+        if len(card) == 2:
+            num_list.append(card[0])
+        elif len(card) == 3:
+            num_list.append(card[:2])
 
-	# Changing '0' -> '10'  and '2)' -> '9'  and  'S' -> 9 of SPADES only; only nums that get mis-detected
-	for pos, num in enumerate(num_list):
-		if num == '0':
-			num_list[pos] = '10'
-		elif num == '2)':  # TODO: N.B. on flop_nums this can be 5 sometimes.
-			num_list[pos] = '9'
-		elif num == 'S':
-			num_list[pos] = '9'
-		elif num == ')':  # CONFIRMED! - on flop_nums quite a few also like this
-			num_list[pos] = '5'
-		elif num == '3)':
-			num_list[pos] = '5'
-		elif num == 'T':
-			num_list[pos] = '7'
-		elif num == 'i)':
-			num_list[pos] = '5'
-		elif num == '5)':
-			num_list[pos] = '5'
-		elif num == 'Ul':
-			num_list[pos] = '7'
+    # Changing '0' -> '10'  and '2)' -> '9'  and  'S' -> 9 of SPADES only; only nums that get mis-detected
+    for pos, num in enumerate(num_list):
+        if num == '0':
+            num_list[pos] = '10'
+        elif num == '2)':  # TODO: N.B. on flop_nums this can be 5 sometimes.
+            num_list[pos] = '9'
+        elif num == 'S':
+            num_list[pos] = '9'
+        elif num == ')':  # CONFIRMED! - on flop_nums quite a few also like this
+            num_list[pos] = '5'
+        elif num == '3)':
+            num_list[pos] = '5'
+        elif num == 'T':
+            num_list[pos] = '7'
+        elif num == 'i)':
+            num_list[pos] = '5'
+        elif num == '5)':
+            num_list[pos] = '5'
+        elif num == 'Ul':
+            num_list[pos] = '7'
+        elif num == 'i':
+            num_list[pos] = '7'
 
-	# Recently (July 2025) '4,' and '5.' have been detected, when they are 4 and 5 respectively.
-	# So filter out the non-numeric characters
-	# Below is tested, it works for removing the non-numeric characters
-	for pos,num in enumerate(num_list):
-		if '.' in num:
-			num_list[pos] = num.replace('.', '')
-		elif ',' in num:
-			num_list[pos] = num.replace(',', '')
+    # Recently (July 2025) '4,' and '5.' have been detected, when they are 4 and 5 respectively.
+    # So filter out the non-numeric characters
+    # Below is tested, it works for removing the non-numeric characters
+    for pos,num in enumerate(num_list):
+        if '.' in num:
+            num_list[pos] = num.replace('.', '')
+        elif ',' in num:
+            num_list[pos] = num.replace(',', '')
 
-	if not all(card in common_num_cards for card in num_list) or len(num_list) < 6:
-		print('######## Misdetected num_list, folding hand #########')
-		print(f'######## num_list detected looks like {num_list} #########')
-		logging.error('######## Misdetected num_list, folding hand #########')
-		logging.error(f'######## num_list detected looks like {num_list} #########')
-		# ss_of_my_hand.show()
-		# breakpoint()
+    if not all(card in common_num_cards for card in num_list) or len(num_list) < 6:
+        print('######## Misdetected num_list, folding hand #########')
+        print(f'######## num_list detected looks like {num_list} #########')
+        logging.error('######## Misdetected num_list, folding hand #########')
+        logging.error(f'######## num_list detected looks like {num_list} #########')
+        # ss_of_my_hand.show()
+        # breakpoint()
 
-	# in here num_list gets turned into integers
-	num_list = convert_J_Q_K_A(num_list)
-	num_list = sorted(num_list, key=int, reverse=True)
+    # in here num_list gets turned into integers
+    num_list = convert_J_Q_K_A(num_list)
+    num_list = sorted(num_list, key=int, reverse=True)
 
-	# get the suit_list
-	suit_list = generate_suit_list_from_my_hand()
+    # get the suit_list
+    suit_list = generate_suit_list_from_my_hand()
 
-	return num_list, suit_list
+    return num_list, suit_list
 
 
 # num_list, suit_list = generate_num_list_from_my_hand()

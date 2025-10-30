@@ -1,15 +1,12 @@
 import logging
-logging.getLogger('PIL').setLevel(logging.ERROR)
 import sys
 from PIL import Image, ImageChops
 import pyautogui
 import numpy as np
 logging.basicConfig(filename='test2.txt',
                     filemode='a',
-                    format='%(asctime)s, %(message)s',
-                    datefmt='%Y-%m-%d,%H:%M:%S',
-                    level=logging.DEBUG)
-logger = logging.getLogger('something1')
+                    format='%(levelname)s: %(message)s',
+                    level=logging.INFO)
 
 
 
