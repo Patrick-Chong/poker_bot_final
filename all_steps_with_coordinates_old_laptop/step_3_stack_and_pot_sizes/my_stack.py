@@ -344,7 +344,7 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 	# (if no one bet stack_tracker on my turn is set to same as at start of street)
 	if not first_run_stacks and someone_bet:
 		first_run_stacks = []
-
+		# (LEFT, UPPER, RIGHT, LOWER).
 		stack_segments = [(278, 934, 362, 965),
 						  (0, 644, 78, 670),
 						  (47, 248, 118, 273),
