@@ -179,7 +179,7 @@ class TestScenarios(TestFlopScenarios):
         assert not check_raise_hand_condition
 
 
-# scenario4 41:12
+# scenario4 41:09
     def test_bot_run_scenario4(self):
         """
         I had to intervene and fold, why is bot calling?
@@ -192,7 +192,18 @@ class TestScenarios(TestFlopScenarios):
 
         But as you can see below, it is NOT reliable?
         Or position is still out*** way out. It's out for stack_tracker_my_turn, but correct for stack_tracker_start_of_street
+
+
+        NOTE IMPORTANTLY: that I changed how stack_tracker_my_turn is detected; using same as start of street,
+        because it is the same thing essentially but start of street doesn't have this position issue.
+
+        So I'll work as though stacks are detected correctly.
+
+
+        TODO: JUST A NOTE THAT I MADE A CHANGE TO biggest_bet_calculation() function in app_old.py
+            to calculate whether it has been 3-bet based on difference in stack at start of street and at my turn
         """
+        # Below stack_tracker_my_turn has positional issue, which should have been resolved now, see note above,
         # stack_tracker_start_of_street is: {2: 105.34, 3: 26.85, 4: 54.31, 5: 32.33, 6: 0, 1: 207.69}
         # stack_tracker_my_turn is:         {2: 105.34, 3: 105.34, 4: 26.85, 5: 54.31, 6: 0, 1: 0.0}
 
