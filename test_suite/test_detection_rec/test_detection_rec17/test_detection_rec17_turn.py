@@ -16,13 +16,13 @@ class TestTurnScenarios:
                      extra_information, no_players_to_act_ahead_of_me, my_SPR,
                      my_SPR_before_any_betting, has_it_been_three_bet, SPR_of_table,
                      no_players_in_pot, am_i_in_position_to_bettor, AMHOF, SPR_of_table_not_including_me,
-                     pos_of_bettor_on_flop, bet_tracker={}):
+                     pos_of_bettor_on_flop, chips_detection):
 
         ATD = AnalyseTurnDecision(guy_to_right_bet_size,pot_size, my_position, num_list, suit_list, big_blind)
         action_on_turn, check_raise_hand_condition = ATD.analyse_action_on_turn(hand_ratings_turn1_summary, hand_ratings_turn2_summary, extra_information,
-                                                                                AMHOF, AMHOT, my_SPR, my_SPR_before_any_betting, no_players_to_act_ahead_of_me,
-                                                                                guy_to_right_bet_size, has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor,
-                                                                                SPR_of_table_not_including_me, pos_of_bettor_on_flop, my_position, bet_tracker)
+                                                                               AMHOF, AMHOT, my_SPR_before_any_betting, no_players_to_act_ahead_of_me,
+                                                                               guy_to_right_bet_size, has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor,
+                                                                               SPR_of_table_not_including_me, pos_of_bettor_on_flop, my_position, chips_detection)
 
         return action_on_turn, check_raise_hand_condition
 
@@ -78,7 +78,7 @@ class TestScenarios(TestTurnScenarios):
                              'checked_on_flop': False, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': True,
                              'opp_bet_on_turn': False, 'checked_on_turn': False, 'pos_of_bettor_on_turn': None}
         # action_on_turn = BET
-        bet_tracker = {5: False, 2: False, 4: False, 1: False, 3: False}
+        chips_detection = {5: False, 2: False, 4: False, 1: False, 3: False}
         AMHOF = FillHandOnFlop(num_list, suit_list, [[10, 'H'], [9, 'H'], [2, 'D']], [[12, 'H'], [10, 'D'], [2, 'C']], my_position, extra_information)
 
 
@@ -96,7 +96,7 @@ class TestScenarios(TestTurnScenarios):
                                                                        AMHOF,
                                                                        SPR_of_table_not_including_me,
                                                                        extra_information.get('pos_of_bettor_on_flop'),
-                                                                       bet_tracker=bet_tracker)
+                                                                       chips_detection)
         breakpoint()
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition

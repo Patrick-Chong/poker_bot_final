@@ -146,7 +146,6 @@ class AnalyseTurnDecision:
         If I had any of the nutted houses, it is dealt with before this function overhouse, quads, etc.
         """
 
-
         # N.B. in app.py on_turn analysis I have generic if SPRs <= 1 and I have anything rated and I was aggressor on flop -> BET
         if extra_information.get('checked_on_flop') and (my_SPR_before_any_betting <= 1 or higest_SPR_of_other_players_in_pot <= 1):
             # made_hand_but_pot_dominated contains all weaker houses
@@ -2509,6 +2508,7 @@ class AnalyseTurnDecision:
 
         # test5 top set some flush on straight completed turn
         # other turn I have some straight draw and some flush draw
+        # old_bot_run7_scenario6_2; TODO: consider adding something more specific? As I have nut flush draw inside straight draw and other more specific stuff
         if (AMHOT.top_set_some_flush_draw_straight_completed_turn1 and AMHOT.turned_some_straight_and_flush_draw_turn2) or \
                 (AMHOT.top_set_some_flush_draw_straight_completed_turn2 and AMHOT.turned_some_straight_and_flush_draw_turn1):
             if in_position:
@@ -2521,7 +2521,7 @@ class AnalyseTurnDecision:
                     if not has_it_been_three_bet:
                         return True, 'CALL', False
                     else:
-                        # Continue only if more than one player in pot
+                        # Continue only if more than one player in pot, TODO: perhaps SPR is higher and I am last to act? And I have nutted draw?
                         if sum(chips_detection[opp] for opp in chips_detection if opp != my_position) >= 2:
                             return True, 'CALL', False
 
@@ -2603,6 +2603,9 @@ class AnalyseTurnDecision:
                                SPR_of_table_not_including_me, pos_of_bettor_on_flop, my_position, chips_detection):
         """
         """
+        anything_rated_on_turn1 = True if any([hand for hand in (hand_ratings_turn1_summary[level] for level in hand_ratings_turn1_summary)]) else False
+        anything_rated_on_turn2 = True if any([hand for hand in (hand_ratings_turn2_summary[level] for level in hand_ratings_turn2_summary)]) else False
+
         lowest_spr_of_bettors_and_callers, highest_spr_of_bettors_and_callers = None, None
         pos_of_bettors_and_callers = [opp for opp in chips_detection if chips_detection[opp]]
         higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
@@ -2639,16 +2642,21 @@ class AnalyseTurnDecision:
 
         # EXPLOIT/Semi-bluff: if heads up, I was aggressor on flop, one of the board pairs
         # checked to me on turn, SPR of both me and opp >=3 -> BET
-        # TODO: should I only do this if I have something on other turn?
-        # dr17_scenario1
+        # TODO: should I only do this if I have something on other turn? YES, I added this below; anything rated (N.B. anything rated covers a lot if we include weaker_draw, which is what I want in this case)
+        # dr17_scenario1 / old_bot_run7_scenario7 ;
+        # Making it more logical / tighter where other flop DID NOT CHANGE and is 'closed' to some degree;
+        # OR rather I have decent equity like straight and flush draw on other turn
         if no_players_in_pot == 2:
             if no_players_to_act_ahead_of_me == 0:
                 if extra_information.get('i_bet_on_flop') and not guy_to_right_bet_size:
                     if my_SPR_before_any_betting >= 3 and higest_SPR_of_other_players_in_pot >= 3:
-                        if (AMHOT.did_board_pair_on_turn1 and not AMHOF.is_board_paired_on_flop1) or \
-                                (AMHOT.did_board_pair_on_turn2 and not AMHOF.is_board_paired_on_flop2):
+                        if (AMHOT.did_board_pair_on_turn1 and not AMHOF.is_board_paired_on_flop1 and (
+                                AMHOF.is_straight_completed_on_flop2 or AMHOT.did_straight_complete_on_turn2) or anything_rated_on_turn2) or \
+                            (AMHOT.did_board_pair_on_turn2 and not AMHOF.is_board_paired_on_flop2 and (
+                                AMHOF.is_straight_completed_on_flop1 or AMHOT.did_straight_complete_on_turn1) or anything_rated_on_turn1):
                             return 'BET', False
-            # Only EXPLOIT if in position, otherwise better to take free card.
+
+            # Multi-way Only EXPLOIT if in position, otherwise better to take free card.
             else:
                 if in_position:
                     if my_SPR_before_any_betting >= 3 and lowest_SPR_of_other_players_in_pot >= 3:
@@ -2666,9 +2674,6 @@ class AnalyseTurnDecision:
                                             AMHOT.turned_some_set_turn2, AMHOT.turned_any_straight_draw_turn2,
                                             AMHOT.turned_some_wrap_draw_turn2, AMHOT.turned_non_nut_straight_draw_on_straight_completed_turn2,
                                             ])
-
-        anything_rated_on_turn1 = True if any([hand for hand in (hand_ratings_turn1_summary[level] for level in hand_ratings_turn1_summary)]) else False
-        anything_rated_on_turn2 = True if any([hand for hand in (hand_ratings_turn2_summary[level] for level in hand_ratings_turn2_summary)]) else False
 
         # SEMI-BLUFFING!!! Flush completed which I don't have but have something on the other turn
         # new_bot_run12_scenario3 and 4; short-handed checked on flop and turn
