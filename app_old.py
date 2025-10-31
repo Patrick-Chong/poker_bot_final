@@ -1278,10 +1278,8 @@ def run_new_hand(extra_information={},
         # Fill in strength of my hand on each street; we run through here if it is our first time on this street
         if not streets_completed[street_we_are_on]:
 
-            # Only need to detect this once if we are on the flop (since we only play bomb pot so no pre-flop)
-            if street_we_are_on == 'on_flop':
-                # static information; running all the coordinates scripts
-                my_position, num_list, suit_list = generate_print_and_log_static_info()
+            # static information; running all the coordinates scripts
+            my_position, num_list, suit_list = generate_print_and_log_static_info()
 
             # FIRST DETECTION OF STACK_TRACKER
             big_ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png",
