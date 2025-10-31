@@ -59,7 +59,7 @@ def all_in_checker():
     """
 
 
-def click_fold_call_bet(action, chips_detection, my_position, has_it_been_three_bet,
+def click_fold_call_bet(big_blind, action, chips_detection, my_position, has_it_been_three_bet,
                         check_raise_conditions_met=False, guy_to_right_bet_size=0,
                         expected_street=None, SPR_of_table_not_including_me={}, it_is_my_turn=False,
                         biggest_bet=0, pot_size=0, fold_tracker={}):
@@ -76,7 +76,7 @@ def click_fold_call_bet(action, chips_detection, my_position, has_it_been_three_
     And whether someone bets behind me or in front of me, the computer treats it the same.
     """
 
-    # higest_SPR_of_other_players_in_pot use this and my_SPR_before_betting to make better decisions
+    # highest_SPR_of_other_players_in_pot use this and my_SPR_before_betting to make better decisions
     # As opp's SPR could be < 1, not just my SPR.
     if SPR_of_table_not_including_me:
         higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
@@ -100,8 +100,8 @@ def click_fold_call_bet(action, chips_detection, my_position, has_it_been_three_
         # Check if someone has BET, if they have, then FOLD. Otherwise, CALL/CHECK
         from all_steps_with_coordinates_new_laptop.step_3_stack_and_pot_sizes.my_stack import get_stack_sizes_and_pot_size_and_fold_tracker
         (stack_tracker_start_of_street, pot_size, fold_tracker,
-         total_pot_incl_bets) = get_stack_sizes_and_pot_size_and_fold_tracker(my_position, first_run_stacks=None,
-												                                             first_time_on_street=False)
+         total_pot_incl_bets) = get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_run_stacks=None,
+												                              first_time_on_street=False)
 
     ### Run the clicking of whatever the action is determined to be
     if action == 'FOLD':

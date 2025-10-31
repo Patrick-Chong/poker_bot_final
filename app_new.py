@@ -647,7 +647,7 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
     # who have bet, but then do we even need it?; I think need to adjust validation to
     # account for the fact that we are only capturing stacks of those who have BET.
     stack_tracker_my_turn_on_flop, pot_size, fold_tracker, total_pot_incl_bets = get_stack_sizes_and_pot_size_and_fold_tracker(
-        my_position, chips_detection=chips_detection, stack_tracker_start_of_street=stack_tracker_start_of_street)
+        my_position, big_blind, chips_detection=chips_detection, stack_tracker_start_of_street=stack_tracker_start_of_street)
 
     stack_tracker_start_of_street, stack_tracker_my_turn_on_flop = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_flop,
                                                                                            my_position, fold_tracker, total_pot_incl_bets=total_pot_incl_bets)
@@ -708,7 +708,7 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
                                                                'flop', check_raise_hand_condition, SPR_of_table_not_including_me,
                                                                 big_blind, no_players_in_pot)
 
-    click_fold_call_bet(action_on_flop, chips_detection, my_position, has_it_been_three_bet, check_raise_conditions_met=check_raise_conditions,
+    click_fold_call_bet(big_blind, action_on_flop, chips_detection, my_position, has_it_been_three_bet, check_raise_conditions_met=check_raise_conditions,
                         guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
                         SPR_of_table_not_including_me=SPR_of_table_not_including_me, it_is_my_turn=True,
                         biggest_bet=biggest_bet, pot_size=pot_size, fold_tracker=fold_tracker)
@@ -718,6 +718,8 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
     extra_information['opp_bet_on_flop'] = True if (guy_to_right_bet_size and action_on_flop == 'CALL') else False
     extra_information['checked_on_flop'] = True if (not guy_to_right_bet_size and action_on_flop == 'CALL') else False
     extra_information['pos_of_bettor_on_flop'] = pos_of_bettor
+    extra_information['pot_size_on_flop'] = pot_size
+    extra_information['total_pot_incl_bets_on_flop'] = total_pot_incl_bets
     logging.info('##### FLOP ANALYSIS RESULTS #####')
     logging.info(f'\npot_size = {pot_size} '
                 f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
@@ -758,9 +760,9 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
     chips_detection = detect_chips_in_front_of_players(my_position)
 
     pos_of_bettor_on_flop = extra_information.get('pos_of_bettor_on_flop')
-    # TODO: if no one bet do you need to redetect all of this?? I don't think so
     stack_tracker_my_turn_on_turn, pot_size, fold_tracker, total_pot_incl_bets= get_stack_sizes_and_pot_size_and_fold_tracker(
-        my_position, chips_detection=chips_detection, stack_tracker_start_of_street=stack_tracker_start_of_street)
+        my_position, big_blind, chips_detection=chips_detection, stack_tracker_start_of_street=stack_tracker_start_of_street,
+        extra_information=extra_information, street_we_are_on='on_turn')
     stack_tracker_start_of_street, stack_tracker_my_turn_on_turn = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_turn,
                                                                                            my_position, fold_tracker, total_pot_incl_bets=total_pot_incl_bets)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
@@ -810,13 +812,6 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
                                                                 'turn', check_raise_hand_condition, SPR_of_table_not_including_me,
                                                                 big_blind, no_players_in_pot)
 
-    check_raise_conditions = False
-    if action_on_turn == 'BET':
-        check_raise_conditions = are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
-                                                               pot_size, my_SPR_before_any_betting, guy_to_right_bet_size,
-                                                                'turn', check_raise_hand_condition, SPR_of_table_not_including_me,
-                                                                big_blind, no_players_in_pot)
-
     # bot_run40_scenario4, bot_run82_scenario3
     higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
     if extra_information.get('i_bet_on_flop'):
@@ -834,7 +829,7 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
             logging.info('SPR between myself and opponent is <= 1, and I bet on flop, so going all in on turn regardless of my hand')
             action_on_turn = 'BET'
 
-    click_fold_call_bet(action_on_turn, chips_detection, my_position, has_it_been_three_bet,
+    click_fold_call_bet(big_blind, action_on_turn, chips_detection, my_position, has_it_been_three_bet,
                         check_raise_conditions_met=check_raise_conditions,
                         guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
                         SPR_of_table_not_including_me=SPR_of_table_not_including_me, it_is_my_turn=True,
@@ -844,6 +839,8 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
     extra_information['opp_bet_on_turn'] = True if guy_to_right_bet_size else False
     extra_information['checked_on_turn'] = True if not guy_to_right_bet_size and action_on_turn == 'CALL' else False
     extra_information['pos_of_bettor_on_turn'] = pos_of_bettor
+    extra_information['pot_size_on_turn'] = pot_size
+    extra_information['total_pot_incl_bets_on_turn'] = total_pot_incl_bets
     logging.info('##### TURN ANALYSIS RESULTS #####')
     logging.info(f'\npot_size = {pot_size} '
                 f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
@@ -890,7 +887,8 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
     pos_of_bettor_on_turn = extra_information.get('pos_of_bettor_on_turn')
     # TODO: if no one bet do you need to redetect all of this?? I don't think so
     stack_tracker_my_turn_on_river, pot_size, fold_tracker, total_pot_incl_bets = get_stack_sizes_and_pot_size_and_fold_tracker(
-        my_position, chips_detection=chips_detection, stack_tracker_start_of_street=stack_tracker_start_of_street)
+        my_position, big_blind, chips_detection=chips_detection, stack_tracker_start_of_street=stack_tracker_start_of_street,
+        extra_information=extra_information, street_we_are_on='on_river')
     stack_tracker_start_of_street, stack_tracker_my_turn_on_river = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_river,
                                                                                             my_position, fold_tracker, total_pot_incl_bets=total_pot_incl_bets)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
@@ -956,7 +954,7 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
 
     print(f'action_on_river looks like {action_on_river}')
 
-    click_fold_call_bet(action_on_river, chips_detection, my_position, has_it_been_three_bet,
+    click_fold_call_bet(big_blind, action_on_river, chips_detection, my_position, has_it_been_three_bet,
                         check_raise_conditions_met=check_raise_conditions,
                         guy_to_right_bet_size=guy_to_right_bet_size, expected_street=street_we_are_on,
                         SPR_of_table_not_including_me=SPR_of_table_not_including_me, it_is_my_turn=True,
@@ -1263,7 +1261,7 @@ def run_new_hand(extra_information={},
             first_street_stacks = get_stack_tracker_first_time_on_street()
 
             stack_tracker_start_of_street, pot_size, fold_tracker, total_pot_incl_bets = get_stack_sizes_and_pot_size_and_fold_tracker(
-                my_position, first_run_stacks=first_street_stacks, first_time_on_street=True)
+                my_position, big_blind, first_run_stacks=first_street_stacks, first_time_on_street=True)
 
             print(f'\nFIRST TIME ON STREET {street_we_are_on} DETAILS:'
                   f'\nfold_tracker looks like: {fold_tracker},'
@@ -1284,11 +1282,6 @@ def run_new_hand(extra_information={},
                                                                           num_list=num_list, suit_list=suit_list, my_position=my_position)
 
             print(f'finished filling in my hand rating on street: {street_we_are_on}, waiting for my turn to act.')
-            # if misdetected_board:
-            #     print('####################  BOARD WAS MISDETECTED, FOLDING CURRENT HAND  ###########################')
-            #     logging.info('####################  BOARD WAS MISDETECTED, FOLDING CURRENT HAND  ###########################')
-            #     print(f'Misdetected board on street: {determine_on_what_street()}')
-            #     logging.info(f'Misdetected board on street: {determine_on_what_street()}')
 
 
 def generate_print_and_log_static_info():
@@ -1325,7 +1318,7 @@ while True:
             # TODO: should only click where IT IS MY TURN! Also, if I can add somehow that if it was checked, then check behind
             # TODO: that would be much more ideal, because the fold button doesn't actually fold if no one bet, it pops up
             # TODO: with that extra message thingy where you have to 'confirm' that you want to FOLD.
-            click_fold_call_bet('FOLD', 10, 1, {},
+            click_fold_call_bet(big_blind, 'FOLD', 10, 1, {},
                                 it_is_my_turn=False)
 
         except ValueError:
@@ -1341,7 +1334,7 @@ while True:
         except Exception as err:
             os.system("echo 'An error has been hit, folding hand and re-starting the bot!!'")
             os.system("say 'An error has been hit, folding hand and re-starting the bot!!'")
-            click_fold_call_bet('FOLD', 10, 1, {},
+            click_fold_call_bet(big_blind, 'FOLD', 10, 1, {},
                                 it_is_my_turn=False)
             logging.exception('Hit an Exception in code, see test2.txt for more details')
             print(f'Exception in code hit, it looks like: {err}')

@@ -330,39 +330,6 @@ def check_real_bet(biggest_bet, pot_size, stack_tracker_start_of_street,
     return False
 
 
-def go_to_the_right_street(my_position, num_list, suit_list, action, street_we_are_on, extra_information,
-                           my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
-                           hand_ratings_board1_summary, hand_ratings_board2_summary,
-                           flop_turn_river_cards_board_1, flop_turn_river_cards_board_2,
-                           AMHOF, AMHOT, AMHOR, stack_tracker_start_of_street):
-
-
-    if street_we_are_on == 'on_flop':
-        print('Running analysis on_flop to see what action to take')
-        action, extra_information, stack_tracker_my_turn = run_this_on_the_flop_app_dot_py(
-                                                                    my_position, num_list, suit_list, extra_information, AMHOF,
-                                                                    hand_ratings_board1_summary, hand_ratings_board2_summary,
-                                                                    street_we_are_on, stack_tracker_start_of_street)
-    elif street_we_are_on == 'on_turn':
-        print('Running analysis on_turn to see what action to take')
-        if not AMHOT:
-            print('broke in app.py like 100 running turn analysis without filling in my turn hand ratings??? ')
-        action, extra_information, stack_tracker_my_turn = run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list,
-                                                                            extra_information, AMHOF, AMHOT,
-                                                                            hand_ratings_board1_summary, hand_ratings_board2_summary,
-                                                                            street_we_are_on, stack_tracker_start_of_street,
-                                                                            )
-    elif street_we_are_on == 'on_river':
-        print('Running analysis on_river to see what action to take')
-        # Note signature of run_this_on_the_river_app_dot_py is different from flop and turn, do NOT change it.
-        action, extra_information, stack_tracker_my_turn = run_this_on_the_river_app_dot_py(
-                                                                    my_position, num_list, suit_list, extra_information, flop_turn_river_cards_board_1, flop_turn_river_cards_board_2,
-                                                                     AMHOF, AMHOT, AMHOR, my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
-                                                                     hand_ratings_board1_summary, hand_ratings_board2_summary, street_we_are_on,
-                                                                     stack_tracker_start_of_street)
-    return action, extra_information, stack_tracker_my_turn
-
-
 def check_real_raise(biggest_bet, pot_size, has_it_been_three_bet):
     """This function will cover the edge case where
     if I bet 1 SPR on the flop, and someone has 1.8 SPR for example,
@@ -749,6 +716,8 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
     extra_information['opp_bet_on_flop'] = True if (guy_to_right_bet_size and action_on_flop == 'CALL') else False
     extra_information['checked_on_flop'] = True if (not guy_to_right_bet_size and action_on_flop == 'CALL') else False
     extra_information['pos_of_bettor_on_flop'] = pos_of_bettor
+    extra_information['pot_size_on_flop'] = pot_size
+    extra_information['total_pot_incl_bets_on_flop'] = total_pot_incl_bets
     logging.info('##### FLOP ANALYSIS RESULTS #####')
     logging.info(f'\npot_size = {pot_size} '
                 f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
@@ -791,7 +760,8 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
     pos_of_bettor_on_flop = extra_information.get('pos_of_bettor_on_flop')
     # TODO: if no one bet do you need to redetect all of this?? I don't think so
     stack_tracker_my_turn_on_turn, pot_size, fold_tracker, total_pot_incl_bets= get_stack_sizes_and_pot_size_and_fold_tracker(
-        my_position, big_blind, chips_detection=chips_detection, stack_tracker_start_of_street=stack_tracker_start_of_street)
+        my_position, big_blind, chips_detection=chips_detection, stack_tracker_start_of_street=stack_tracker_start_of_street,
+        extra_information=extra_information, street_we_are_on='on_turn')
     stack_tracker_start_of_street, stack_tracker_my_turn_on_turn = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_turn,
                                                                                            my_position, fold_tracker, total_pot_incl_bets=total_pot_incl_bets)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
@@ -875,6 +845,9 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
     extra_information['opp_bet_on_turn'] = True if guy_to_right_bet_size else False
     extra_information['checked_on_turn'] = True if not guy_to_right_bet_size and action_on_turn == 'CALL' else False
     extra_information['pos_of_bettor_on_turn'] = pos_of_bettor
+    extra_information['pot_size_on_turn'] = pot_size
+    extra_information['total_pot_incl_bets_on_turn'] = total_pot_incl_bets
+
     logging.info('##### TURN ANALYSIS RESULTS #####')
     logging.info(f'\npot_size = {pot_size} '
                 f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
@@ -921,7 +894,8 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
     pos_of_bettor_on_turn = extra_information.get('pos_of_bettor_on_turn')
     # TODO: if no one bet do you need to redetect all of this?? I don't think so
     stack_tracker_my_turn_on_river, pot_size, fold_tracker, total_pot_incl_bets = get_stack_sizes_and_pot_size_and_fold_tracker(
-        my_position, big_blind, chips_detection=chips_detection, stack_tracker_start_of_street=stack_tracker_start_of_street)
+        my_position, big_blind, chips_detection=chips_detection, stack_tracker_start_of_street=stack_tracker_start_of_street,
+        extra_information=extra_information, street_we_are_on='on_river')
     stack_tracker_start_of_street, stack_tracker_my_turn_on_river = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_river,
                                                                                             my_position, fold_tracker, total_pot_incl_bets=total_pot_incl_bets)
     no_players_in_pot = sum(not val for val in fold_tracker.values())
@@ -1094,8 +1068,8 @@ def check_if_previous_street_detected(street_to_num_mapper, streets_completed, s
     return False
 
 
-def analyse_current_street(my_position, num_list, suit_list, streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
-                           my_hand_rating_made_on_board2,
+def analyse_current_street(my_position, num_list, suit_list, streets_completed, street_we_are_on, action, extra_information,
+                           my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
                            hand_ratings_board1_summary, hand_ratings_board2_summary,
                            flop_turn_river_cards_board_1, flop_turn_river_cards_board_2,
                            street_to_num_mapper, AMHOF, AMHOT, AMHOR, stack_tracker_start_of_street):
@@ -1117,17 +1091,36 @@ def analyse_current_street(my_position, num_list, suit_list, streets_completed, 
                 # comes back to me to act, then this ensures I have the latest stack_tracker
                 stack_tracker_start_of_street = stack_tracker_my_turn
 
-            action, extra_information, stack_tracker_my_turn = go_to_the_right_street(my_position, num_list, suit_list,
-                                                                                      action, street_we_are_on,
-                                                                                      extra_information,
-                                                                                      my_hand_rating_made_on_board1,
-                                                                                      my_hand_rating_made_on_board2,
-                                                                                      hand_ratings_board1_summary,
-                                                                                      hand_ratings_board2_summary,
-                                                                                      flop_turn_river_cards_board_1,
-                                                                                      flop_turn_river_cards_board_2,
-                                                                                      AMHOF, AMHOT, AMHOR,
-                                                                                      stack_tracker_start_of_street)
+            #############################################################
+            # WAS IN A SEPARATE FUNCTION BEFORE BUT ONLY DID THIS #
+            if street_we_are_on == 'on_flop':
+                print('Running analysis on_flop to see what action to take')
+                action, extra_information, stack_tracker_my_turn = run_this_on_the_flop_app_dot_py(
+                    my_position, num_list, suit_list, extra_information, AMHOF,
+                    hand_ratings_board1_summary, hand_ratings_board2_summary,
+                    street_we_are_on, stack_tracker_start_of_street)
+            elif street_we_are_on == 'on_turn':
+                print('Running analysis on_turn to see what action to take')
+                if not AMHOT:
+                    print('broke in app.py like 100 running turn analysis without filling in my turn hand ratings??? ')
+                action, extra_information, stack_tracker_my_turn = run_this_on_the_turn_app_dot_py(my_position,
+                                                                                                   num_list, suit_list,
+                                                                                                   extra_information,
+                                                                                                   AMHOF, AMHOT,
+                                                                                                   hand_ratings_board1_summary,
+                                                                                                   hand_ratings_board2_summary,
+                                                                                                   street_we_are_on,
+                                                                                                   stack_tracker_start_of_street)
+            elif street_we_are_on == 'on_river':
+                print('Running analysis on_river to see what action to take')
+                # Note signature of run_this_on_the_river_app_dot_py is different from flop and turn, do NOT change it.
+                action, extra_information, stack_tracker_my_turn = run_this_on_the_river_app_dot_py(
+                    my_position, num_list, suit_list, extra_information, flop_turn_river_cards_board_1,
+                    flop_turn_river_cards_board_2,
+                    AMHOF, AMHOT, AMHOR, my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
+                    hand_ratings_board1_summary, hand_ratings_board2_summary, street_we_are_on,
+                    stack_tracker_start_of_street)
+            ##############################################################
 
             if action == 'FOLD':
                 return 'FOLD', extra_information, False
