@@ -550,7 +550,8 @@ def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn
 
 
 def biggest_bet_calculation(total_pot_incl_bets, pot_size, chips_detection,
-                            stack_tracker_start_of_street, stack_tracker_my_turn):
+                            stack_tracker_start_of_street, stack_tracker_my_turn,
+                            fold_tracker):
     """Returns the biggest_bet and has_it_been_three_bet.
 
     ****NOTE**** FOUND A BUG - old_bot_run5_scenario4
@@ -587,16 +588,20 @@ def biggest_bet_calculation(total_pot_incl_bets, pot_size, chips_detection,
     N.B. This relies on stack_tracker detecting things accurately; not also I changed
     stack_tracker_my_turn to be the same as stack_tracker_start_of_street, which when I look
     at the logs captures things 100% correctly from the ones I've checked.
+
+    # TODO: Reminder, do I not set opp's stack to my stack if we cannot detect it?
+        is this an issue if so?
     """
     # N.B. We only enter this function is someone has bet.
     biggest_bet = 0
     for pos in stack_tracker_start_of_street:
-        if stack_tracker_start_of_street[pos]:
-            try:
-                biggest_bet = stack_tracker_start_of_street[pos] - stack_tracker_my_turn[pos]
-            except:
-                print(f'error calculating diff in stacks start of street and my turn for pos {pos} in biggest_bet_calculation')
-                logging.info(f'error calculating diff in stacks start of street and my turn for pos {pos} in biggest_bet_calculation')
+        if chips_detection[pos] and not fold_tracker[pos]:
+            if stack_tracker_start_of_street[pos]:
+                try:
+                    biggest_bet = stack_tracker_start_of_street[pos] - stack_tracker_my_turn[pos]
+                except:
+                    print(f'error calculating diff in stacks start of street and my turn for pos {pos} in biggest_bet_calculation')
+                    logging.info(f'error calculating diff in stacks start of street and my turn for pos {pos} in biggest_bet_calculation')
 
     if biggest_bet > 2 * pot_size:
         logging.info(f'##### THREE BET DETECTED,HERE ARE THE DETAILS########')
@@ -672,7 +677,8 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
     guy_to_right_bet_size, has_it_been_three_bet = False, False
     if any(chips_detection.values()):  # We can skip a lot of the detection if no one bet!
         biggest_bet, has_it_been_three_bet = biggest_bet_calculation(total_pot_incl_bets, pot_size, chips_detection,
-                                                                     stack_tracker_start_of_street, stack_tracker_my_turn_on_flop)
+                                                                     stack_tracker_start_of_street, stack_tracker_my_turn_on_flop,
+                                                                     fold_tracker)
 
     # dr18_8:51 see logs; often pot is detected as 100X less than it is
     # new_bot_run22 1:16
@@ -796,7 +802,8 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
     pot_size = 2.1 if pot_size == 210 else pot_size
     if any(chips_detection.values()):
         biggest_bet, has_it_been_three_bet = biggest_bet_calculation(total_pot_incl_bets, pot_size, chips_detection,
-                                                                     stack_tracker_start_of_street, stack_tracker_my_turn_on_turn)
+                                                                     stack_tracker_start_of_street, stack_tracker_my_turn_on_turn,
+                                                                     fold_tracker)
 
         guy_to_right_bet_size = check_real_bet(biggest_bet, pot_size, stack_tracker_start_of_street,
                                                hand_ratings_turn1_summary, hand_ratings_turn2_summary, my_position,
@@ -925,7 +932,8 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
     pot_size = 2.1 if pot_size == 210 else pot_size
     if any(chips_detection.values()):
         biggest_bet, has_it_been_three_bet = biggest_bet_calculation(total_pot_incl_bets, pot_size, chips_detection,
-                                                                     stack_tracker_start_of_street, stack_tracker_my_turn_on_river)
+                                                                     stack_tracker_start_of_street, stack_tracker_my_turn_on_river,
+                                                                     fold_tracker)
 
         guy_to_right_bet_size = check_real_bet(biggest_bet, pot_size, stack_tracker_start_of_street,
                                                my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
