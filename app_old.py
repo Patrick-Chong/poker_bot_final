@@ -783,6 +783,7 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
     chips_detection = detect_chips_in_front_of_players(my_position)
 
     pos_of_bettor_on_flop = extra_information.get('pos_of_bettor_on_flop')
+    # TODO: if no one bet do you need to redetect all of this?? I don't think so
     stack_tracker_my_turn_on_turn, pot_size, fold_tracker, total_pot_incl_bets= get_stack_sizes_and_pot_size_and_fold_tracker(
         my_position, big_blind, chips_detection=chips_detection, stack_tracker_start_of_street=stack_tracker_start_of_street)
     stack_tracker_start_of_street, stack_tracker_my_turn_on_turn = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_turn,
@@ -911,6 +912,7 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
     chips_detection = detect_chips_in_front_of_players(my_position)
 
     pos_of_bettor_on_turn = extra_information.get('pos_of_bettor_on_turn')
+    # TODO: if no one bet do you need to redetect all of this?? I don't think so
     stack_tracker_my_turn_on_river, pot_size, fold_tracker, total_pot_incl_bets = get_stack_sizes_and_pot_size_and_fold_tracker(
         my_position, big_blind, chips_detection=chips_detection, stack_tracker_start_of_street=stack_tracker_start_of_street)
     stack_tracker_start_of_street, stack_tracker_my_turn_on_river = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_river,
@@ -1232,8 +1234,8 @@ def run_new_hand(extra_information={},
                  street_to_num_mapper = {'first_run': -1, 'pre_flop_play': 0, 'on_flop': 1, 'on_turn': 2, 'on_river': 3}):
 
     # Our hand should be live here
+    # For each hand, we are inside this while loop and don't break out until new hand is detected
     while True:
-        # For each hand, we are inside this while loop
         action = None
         street_we_are_on = determine_on_what_street()
         while street_we_are_on not in ('on_flop', 'on_turn', 'on_river'):
@@ -1251,6 +1253,7 @@ def run_new_hand(extra_information={},
             street_we_are_on = determine_on_what_street()
             if street_to_num_mapper[street_we_are_on] > latest_street:
                 print('moving on to next street')
+                logging.info('moving on to next street')
                 break
             # Previous street detected, FOLD and start a new hand
             if check_if_previous_street_detected(street_to_num_mapper, streets_completed, street_we_are_on):
@@ -1276,6 +1279,11 @@ def run_new_hand(extra_information={},
         # Fill in strength of my hand on each street; we run through here if it is our first time on this street
         if not streets_completed[street_we_are_on]:
 
+            # Only need to detect this once if we are on the flop (since we only play bomb pot so no pre-flop)
+            if street_we_are_on == 'on_flop':
+                # static information; running all the coordinates scripts
+                my_position, num_list, suit_list = generate_print_and_log_static_info()
+
             # FIRST DETECTION OF STACK_TRACKER
             big_ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png",
                                           region=(588, 448, 810, 1030))
@@ -1285,9 +1293,6 @@ def run_new_hand(extra_information={},
             big_ss_back_up = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss_back_up.png",
                                                   region=(588, 448, 810, 1030))
             first_street_stacks = get_stack_tracker_first_time_on_street()
-
-            # static information; running all the coordinates scripts
-            my_position, num_list, suit_list = generate_print_and_log_static_info()
 
             stack_tracker_start_of_street, pot_size, fold_tracker, total_pot_incl_bets = get_stack_sizes_and_pot_size_and_fold_tracker(
                 my_position, big_blind, first_run_stacks=first_street_stacks, first_time_on_street=True)

@@ -267,12 +267,6 @@ class FillMyHandOnRiver:
         hand_ratings_river2_summary['sth_strong_nothing_completed_on_river'] = True if any([card for card in hand_ratings_river2['sth_strong_nothing_completed_on_river'].values()]) else False
         hand_ratings_river2_summary['sth_strong_completed_on_river'] = True if any([card for card in hand_ratings_river2['sth_strong_completed_on_river'].values()]) else False
 
-        # print and log what both my hand ratings look like
-        # print(f'hand_ratings_river1 looks like: {hand_ratings_river1}')
-        # logging.error(f'hand_ratings_river1 looks like: {hand_ratings_river1}')
-        # print(f'hand_ratings_river2 looks like: {hand_ratings_river2}')
-        # logging.error(f'hand_ratings_river2 looks like: {hand_ratings_river2}')
-
         return hand_ratings_river1, hand_ratings_river2, hand_ratings_river1_summary, hand_ratings_river2_summary
 
     def did_board_pair_on_river(self):
