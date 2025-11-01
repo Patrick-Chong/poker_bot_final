@@ -407,6 +407,9 @@ class FillMyHandOnTurn:
         self.tcp_turn1 = True if self.turn1_nums[0] == self.turn1_nums[1] else False
         self.tcp_turn2 = True if self.turn2_nums[0] == self.turn2_nums[1] else False
 
+        self.turned_trips_tcp_turn1 = True if self.turned_trips_turn1 and self.tcp_turn1 else False
+        self.turned_trips_tcp_turn2 = True if self.turned_trips_turn2 and self.tcp_turn2 else False
+
         self.turned_trips_tcp_with_overcards_on_turn = self.turned_trips_tcp_with_overcards()
         self.turned_trips_tcp_with_overcards_turn1 = self.turned_trips_tcp_with_overcards_on_turn[0]
         self.turned_trips_tcp_with_overcards_turn2 = self.turned_trips_tcp_with_overcards_on_turn[1]
@@ -473,6 +476,9 @@ class FillMyHandOnTurn:
         self.flush_completed_paired_turn2 = self.flush_completed_paired_turn_gen[1]
         self.turned_flush_on_board_paired_turn1 = self.flush_completed_paired_turn_gen[2]
         self.turned_flush_on_board_paired_turn2 = self.flush_completed_paired_turn_gen[3]
+
+        # inspiration old_bot_run7_scenario10; and seen a few times now
+        self.flush_completed_seven_flush_cards_accounted_for = self.flush_completed_seven_flush_cards_accounted_for_gen()
 
         # Did straight completed on board paired turn
         self.straight_completed_paired_turn_gen = self.straight_completed_paired_turn()
@@ -1184,6 +1190,13 @@ class FillMyHandOnTurn:
         turned_flush_on_board_paired_turn1 = True if flush_suit_turn1 and self.suit_list.count(flush_suit_turn1[0]) >= 2 else False
         turned_flush_on_board_paired_turn2 = True if flush_suit_turn2 and self.suit_list.count(flush_suit_turn2[0]) >= 2 else False
         return flush_completed_paired_turn1, flush_completed_paired_turn2, turned_flush_on_board_paired_turn1, turned_flush_on_board_paired_turn2
+
+    def flush_completed_seven_flush_cards_accounted_for_gen(self):
+        """Simply if seven flush cards are accounted for between two turns and my hand, and flush is completed"""
+        if self.suit_list.count(self.nut_flush_suit_turn1) + self.turn1_suit.count(self.nut_flush_suit_turn1) + self.turn2_suit.count(self.nut_flush_suit_turn1) >= 7:
+            return True
+        else:
+            return False
 
     def straight_completed_paired_turn(self):
         straight_completed_paired_turn1 = False

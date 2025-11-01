@@ -211,6 +211,19 @@ class AnalyseTurnDecision:
                     if my_SPR_before_any_betting >= 12 and not guy_to_right_bet_size:
                         return 'BET', False
 
+        # SIMILAR to above but other turn also paired (bcp)
+        # old_bot_run7_scenario8;
+        # trips tcp non-shared and other board is bcp with my trips card on it too of course
+        if (AMHOT.turned_trips_non_shared_tcp_turn1 and AMHOT.did_board_pair_on_turn2) or \
+                (AMHOT.turned_trips_non_shared_tcp_turn2 and AMHOT.did_board_pair_on_turn1):
+            if no_players_in_pot == 2 and no_players_to_act_ahead_of_me == 0 and my_SPR_before_any_betting >= 2:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+            # Wasn't part of the scenario but how I would/should play I think if more players in pot
+            if in_position and my_SPR_before_any_betting >= 4:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+
         # TODO: come back to the below later on; I considered removing this general code
         # TODO: see new_bot_run21_scenario1 where it went through this code and BET when I prefer a CALL.
         # I am IP
@@ -1090,7 +1103,12 @@ class AnalyseTurnDecision:
                     (AMHOT.turned_some_set_turn2 and AMHOT.turned_nut_straight_on_board_paired_turn1):
                 return 'BET', False
 
-        # new_bot_run16_scenario6
+        # BLUFF CATCHER with decent equity and good play
+        if extra_information.get('checked_on_flop'):
+            if (AMHOT.turned_trips_tcp_turn1 and not AMHOF.is_board_paired_on_flop1 and AMHOT.flush_completed_seven_flush_cards_accounted_for and AMHOT.turned_flush_above_ten_turn2) or \
+                (AMHOT.turned_trips_tcp_turn2 and not AMHOF.is_board_paired_on_flop2 and AMHOT.flush_completed_seven_flush_cards_accounted_for and AMHOT.turned_flush_above_ten_turn1):
+                if guy_to_right_bet_size and not has_it_been_three_bet:
+                    return 'CALL', False
 
         # Check folding, my hand is not strong enough
         if not guy_to_right_bet_size:
@@ -2376,6 +2394,15 @@ class AnalyseTurnDecision:
                 (AMHOT.turned_second_nut_straight_turn2 and AMHOT.turned_some_straight_turn1 and AMHOT.two_nut_straight_blockers_accounted_for_turn2):
                 if not guy_to_right_bet_size and extra_information.get('checked_on_flop'):
                     return 'BET', False
+
+        # old_bot_run7 scenario9;
+        # Very specific situation where multi-way and small bet and I am drawing to nuts
+        # top twp pair on straight completed board and second nut wrap (or can code open-ended straight draw to nut straight)
+        if (AMHOT.turned_top_two_pair_turn1 and AMHOT.turned_nut_straight_draw_turn2) or \
+              (AMHOT.turned_top_two_pair_turn2 and AMHOT.turned_nut_straight_draw_turn1):
+            if [chips_detection[pos] for pos in chips_detection if pos != my_position].count(True) >= 2:
+                if my_SPR_before_any_betting >= 9 and guy_to_right_bet_size and not has_it_been_three_bet:
+                    return 'CALL', False
 
         if guy_to_right_bet_size:
             return 'FOLD', False
