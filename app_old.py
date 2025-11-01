@@ -1348,8 +1348,7 @@ while True:
             # TODO: should only click where IT IS MY TURN! Also, if I can add somehow that if it was checked, then check behind
             # TODO: that would be much more ideal, because the fold button doesn't actually fold if no one bet, it pops up
             # TODO: with that extra message thingy where you have to 'confirm' that you want to FOLD.
-            click_fold_call_bet('FOLD', 10, 1, {},
-                                it_is_my_turn=False)
+            click_fold_call_bet('FOLD', 10, 1, {}, it_is_my_turn=False)
 
         except ValueError:
             # THIS IS USED TO CAPTURE MISDETECTS; as I want to NOT say anything out loud if board is being run out
@@ -1364,8 +1363,7 @@ while True:
         except Exception as err:
             os.system("echo 'An error has been hit, folding hand and re-starting the bot!!'")
             os.system("say 'An error has been hit, folding hand and re-starting the bot!!'")
-            click_fold_call_bet('FOLD', 10, 1, {},
-                                it_is_my_turn=False)
+            click_fold_call_bet('FOLD', 10, 1, {}, it_is_my_turn=False)
             logging.exception('Hit an Exception in code, see test2.txt for more details')
             print(f'Exception in code hit, it looks like: {err}')
 
