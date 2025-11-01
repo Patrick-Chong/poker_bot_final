@@ -442,12 +442,12 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         if no_players_in_pot <= 3:
             if all([1 <= spr or spr >= 3 for spr in SPR_of_table_not_including_me if spr != 0]):
                 # IMPORTANTLY same straights should be on river
-                if AMHOT.turned_some_set_with_something_completed_turn1 and AMHOT.did_straight_complete_on_turn1 and \
+                if AMHOT.turned_some_set_with_something_completed_turn1 and AMHOT.did_straight_complete_on_turn1 and AMHOR.two_card_combi_completing_straight_on_river1 and \
                     AMHOT.two_card_combi_completing_straight_on_turn1[0] == AMHOR.two_card_combi_completing_straight_on_river1[0]:
                     if AMHOT.did_straight_complete_on_turn2 and AMHOR.did_i_river_quads_or_house_on_river2 in ('trips_tcp' or 'trips_bcp'):
                         if not guy_to_right_bet_size:
                             return 'BET', False
-                if AMHOT.turned_some_set_with_something_completed_turn2 and AMHOT.did_straight_complete_on_turn2 and \
+                if AMHOT.turned_some_set_with_something_completed_turn2 and AMHOT.did_straight_complete_on_turn2 and AMHOR.two_card_combi_completing_straight_on_river2 and \
                     AMHOT.two_card_combi_completing_straight_on_turn2[0] == AMHOR.two_card_combi_completing_straight_on_river2[0]:
                     if AMHOT.did_straight_complete_on_turn1 and AMHOR.did_i_river_quads_or_house_on_river1 in ('trips_tcp' or 'trips_bcp'):
                         if not guy_to_right_bet_size:
@@ -717,6 +717,19 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     (AMHOF.trips_bcp_not_shared_flop2 and AMHOR.no_flush_completed_with_board_pair_on_river2 and (AMHOF.is_flop1_rainbow or (AMHOF.nut_flush_suit_flop1 !=AMHOR.nut_flush_suit_river1))):
                 if not guy_to_right_bet_size and my_SPR_before_any_betting <= 4 and higest_SPR_of_other_players_in_pot <= 4:
                     return 'BET', False
+
+        # Bluff catcher with good equity new_bot_run7_scenario2
+        # TODO: check board is not paired with same top card? or card that completes one straight
+        if no_players_in_pot == 2:
+            if not AMHOT.did_board_pair_on_turn1 and not AMHOT.did_board_pair_on_turn2:
+                if (((AMHOR.rivered_nut_straight_on_board_paired_river1 and (AMHOR.rivered_nut_straight_on_board_paired_river2 or AMHOT.turned_nut_straight_turn2)) or \
+                        (AMHOR.rivered_nut_straight_on_board_paired_river2 and (AMHOR.rivered_nut_straight_on_board_paired_river1 or AMHOT.turned_nut_straight_turn1)))
+                        and not AMHOR.flush_completed_on_board_paired_river1 and not AMHOR.flush_completed_on_board_paired_river2):
+                    if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
+                        if not guy_to_right_bet_size:
+                            return 'BET', False
+                        else:
+                            return 'CALL', False
 
         if guy_to_right_bet_size:
             return 'FOLD', False

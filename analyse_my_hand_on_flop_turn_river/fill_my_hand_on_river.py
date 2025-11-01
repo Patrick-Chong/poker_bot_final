@@ -180,9 +180,9 @@ class FillMyHandOnRiver:
         self.flush_completed_on_board_paired_river2 = self.flush_completed_on_board_paired_river_gen[1]
 
         # rivered straight on board paired river
-        self.rivered_straight_on_board_paired_river_gen = self.rivered_straight_on_board_paired_river()
-        self.rivered_straight_on_board_paired_river1 = self.rivered_straight_on_board_paired_river_gen[0]
-        self.rivered_straight_on_board_paired_river2 = self.rivered_straight_on_board_paired_river_gen[1]
+        self.rivered_nut_straight_on_board_paired_river_gen = self.rivered_nut_straight_on_board_paired_river()
+        self.rivered_nut_straight_on_board_paired_river1 = self.rivered_nut_straight_on_board_paired_river_gen[0]
+        self.rivered_nut_straight_on_board_paired_river2 = self.rivered_nut_straight_on_board_paired_river_gen[1]
 
 
     def my_hand_ratings_on_both_rivers(self):
@@ -411,114 +411,119 @@ class FillMyHandOnRiver:
         two_card_completing_straights_river_1 = []
         two_card_completing_straights_river_2 = []
 
+        # remove duplicates because I use two_card_straight_completing_combis for board pair too
+        river1_nums_no_dups = sorted(set(self.river1_nums), reverse=True)
+        river2_nums_no_dups = sorted(set(self.river2_nums), reverse=True)
+
         if self.river1_nums[0] == 14:
-            self.river1_nums += [1]
+            river1_nums_no_dups += [1]
         if self.river2_nums[0] == 14:
-            self.river2_nums += [1]
+            river2_nums_no_dups += [1]
 
         # river 1
         # N.B. we don't care about edge case going over 14, because later on I will just never have it, so no issue here if I don't code
         # something separate for it.
-        for i in range(len(self.river1_nums)-2):
-            curr_three = [self.river1_nums[i], self.river1_nums[i+1], self.river1_nums[i+2]]
-            total_gap = (self.river1_nums[i] - self.river1_nums[i+1]) + (self.river1_nums[i+1] - self.river1_nums[i+2])
-            if total_gap == 4:  # 9 6 5
-                two_card_completing_straights_river_1.append(sorted([num for num in range(self.river1_nums[i+2], self.river1_nums[i]) if num not in curr_three], reverse=True))
-            if total_gap == 3:  # 9 7 6
-                if self.river1_nums[i] - self.river1_nums[i+1] == 2:  # 9 7 6
-                    two_card_completing_straights_river_1.append([self.river1_nums[i]+1, self.river1_nums[i]-1])
-                    two_card_completing_straights_river_1.append([self.river1_nums[i]-1, self.river1_nums[i+2]-1])
-                elif self.river1_nums[i] - self.river1_nums[i+1] == 1:  # 9 8 6
-                    two_card_completing_straights_river_1.append([self.river1_nums[i]+1, self.river1_nums[i+1]-1])
-                    two_card_completing_straights_river_1.append([self.river1_nums[i+1]-1, self.river1_nums[i+2]-1])
-            if total_gap == 2:  # 9 8 7
-                two_card_completing_straights_river_1.append([self.river1_nums[i]+2, self.river1_nums[i]+1])
-                two_card_completing_straights_river_1.append([self.river1_nums[i]+1, self.river1_nums[i+2]-1])
-                two_card_completing_straights_river_1.append([self.river1_nums[i+2]-1, self.river1_nums[i+2]-2])
+        if len(river1_nums_no_dups) >= 3:
+            for i in range(len(river1_nums_no_dups)-2):
+                curr_three = [river1_nums_no_dups[i], river1_nums_no_dups[i+1], river1_nums_no_dups[i+2]]
+                total_gap = (river1_nums_no_dups[i] - river1_nums_no_dups[i+1]) + (river1_nums_no_dups[i+1] - river1_nums_no_dups[i+2])
+                if total_gap == 4:  # 9 6 5
+                    two_card_completing_straights_river_1.append(sorted([num for num in range(river1_nums_no_dups[i+2], river1_nums_no_dups[i]) if num not in curr_three], reverse=True))
+                if total_gap == 3:  # 9 7 6
+                    if river1_nums_no_dups[i] - river1_nums_no_dups[i+1] == 2:  # 9 7 6
+                        two_card_completing_straights_river_1.append([river1_nums_no_dups[i]+1, river1_nums_no_dups[i]-1])
+                        two_card_completing_straights_river_1.append([river1_nums_no_dups[i]-1, river1_nums_no_dups[i+2]-1])
+                    elif river1_nums_no_dups[i] - river1_nums_no_dups[i+1] == 1:  # 9 8 6
+                        two_card_completing_straights_river_1.append([river1_nums_no_dups[i]+1, river1_nums_no_dups[i+1]-1])
+                        two_card_completing_straights_river_1.append([river1_nums_no_dups[i+1]-1, river1_nums_no_dups[i+2]-1])
+                if total_gap == 2:  # 9 8 7
+                    two_card_completing_straights_river_1.append([river1_nums_no_dups[i]+2, river1_nums_no_dups[i]+1])
+                    two_card_completing_straights_river_1.append([river1_nums_no_dups[i]+1, river1_nums_no_dups[i+2]-1])
+                    two_card_completing_straights_river_1.append([river1_nums_no_dups[i+2]-1, river1_nums_no_dups[i+2]-2])
 
         # river 2
-        for i in range(len(self.river2_nums)-2):
-            curr_three = [self.river2_nums[i], self.river2_nums[i+1], self.river2_nums[i+2]]
-            total_gap = (self.river2_nums[i] - self.river2_nums[i+1]) + (self.river2_nums[i+1] - self.river2_nums[i+2])
-            if total_gap == 4:  # 9 6 5
-                two_card_completing_straights_river_2.append(sorted([num for num in range(self.river2_nums[i+2], self.river2_nums[i]) if num not in curr_three], reverse=True))
-            if total_gap == 3:  # 9 7 6
-                if self.river2_nums[i] - self.river2_nums[i+1] == 2:  # 9 7 6
-                    two_card_completing_straights_river_2.append([self.river2_nums[i]+1, self.river2_nums[i]-1])
-                    two_card_completing_straights_river_2.append([self.river2_nums[i]-1, self.river2_nums[i+2]-1])
-                elif self.river2_nums[i] - self.river2_nums[i+1] == 1:  # 9 8 6
-                    two_card_completing_straights_river_2.append([self.river2_nums[i]+1, self.river2_nums[i+1]-1])
-                    two_card_completing_straights_river_2.append([self.river2_nums[i+1]-1, self.river2_nums[i+2]-1])
-            if total_gap == 2:  # 9 8 7
-                two_card_completing_straights_river_2.append([self.river2_nums[i]+2, self.river2_nums[i]+1])
-                two_card_completing_straights_river_2.append([self.river2_nums[i]+1, self.river2_nums[i+2]-1])
-                two_card_completing_straights_river_2.append([self.river2_nums[i+2]-1, self.river2_nums[i+2]-2])
+        if len(river2_nums_no_dups) >= 3:
+            for i in range(len(river2_nums_no_dups)-2):
+                curr_three = [river2_nums_no_dups[i], river2_nums_no_dups[i+1], river2_nums_no_dups[i+2]]
+                total_gap = (river2_nums_no_dups[i] - river2_nums_no_dups[i+1]) + (river2_nums_no_dups[i+1] - river2_nums_no_dups[i+2])
+                if total_gap == 4:  # 9 6 5
+                    two_card_completing_straights_river_2.append(sorted([num for num in range(river2_nums_no_dups[i+2], river2_nums_no_dups[i]) if num not in curr_three], reverse=True))
+                if total_gap == 3:  # 9 7 6
+                    if river2_nums_no_dups[i] - river2_nums_no_dups[i+1] == 2:  # 9 7 6
+                        two_card_completing_straights_river_2.append([river2_nums_no_dups[i]+1, river2_nums_no_dups[i]-1])
+                        two_card_completing_straights_river_2.append([river2_nums_no_dups[i]-1, river2_nums_no_dups[i+2]-1])
+                    elif river2_nums_no_dups[i] - river2_nums_no_dups[i+1] == 1:  # 9 8 6
+                        two_card_completing_straights_river_2.append([river2_nums_no_dups[i]+1, river2_nums_no_dups[i+1]-1])
+                        two_card_completing_straights_river_2.append([river2_nums_no_dups[i+1]-1, river2_nums_no_dups[i+2]-1])
+                if total_gap == 2:  # 9 8 7
+                    two_card_completing_straights_river_2.append([river2_nums_no_dups[i]+2, river2_nums_no_dups[i]+1])
+                    two_card_completing_straights_river_2.append([river2_nums_no_dups[i]+1, river2_nums_no_dups[i+2]-1])
+                    two_card_completing_straights_river_2.append([river2_nums_no_dups[i+2]-1, river2_nums_no_dups[i+2]-2])
 
         # edge case, if there are 4 straight making cards on the river with one gap, e.g. 8 6 5 4,
-        # then any of these cards with a 7 makes 'some' straight!
+        # then any of these cards with 7 makes 'some' straight!
         # But the above code doesn't capture all of them, so capture them here.
         # consider first 4 river1_num cards
         gap_river1 = None
-        if len(set(self.river1_nums[:4])) == 4:
-            if self.river1_nums[0] - self.river1_nums[3] == 4:
-                # The above two condition guarantees there is ONLY one gap between the four cards!
-                for num in range(3):
-                    if self.river1_nums[num] - self.river1_nums[num+1] == 2:
-                        gap_river1 = self.river1_nums[num] - 1
-                        break
-                # add the combis
-                two_card_completing_straights_river_1.append([self.river1_nums[0], gap_river1])
-                two_card_completing_straights_river_1.append([self.river1_nums[1], gap_river1])
-                two_card_completing_straights_river_1.append([self.river1_nums[2], gap_river1])
-                two_card_completing_straights_river_1.append([self.river1_nums[3], gap_river1])
-        # consider second 4 river1_num cards
-        gap_river1 = None
-        if len(set(self.river1_nums[1:5])) == 4:
-            if self.river1_nums[1] - self.river1_nums[4] == 4:
-                # The above two condition guarantees there is ONLY one gap between the four cards!
-                for num in range(3):
-                    if self.river1_nums[num+1] - self.river1_nums[num+2] == 2:
-                        gap_river1 = self.river1_nums[num+1] - 1
-                        break
-                # add the combis
-                two_card_completing_straights_river_1.append([self.river1_nums[1], gap_river1])
-                two_card_completing_straights_river_1.append([self.river1_nums[2], gap_river1])
-                two_card_completing_straights_river_1.append([self.river1_nums[3], gap_river1])
-                two_card_completing_straights_river_1.append([self.river1_nums[4], gap_river1])
+        if len(river1_nums_no_dups) >= 3:
+            if len(set(river1_nums_no_dups[:4])) == 4:
+                if river1_nums_no_dups[0] - river1_nums_no_dups[3] == 4:
+                    # The above two condition guarantees there is ONLY one gap between the four cards!
+                    for num in range(3):
+                        if river1_nums_no_dups[num] - river1_nums_no_dups[num+1] == 2:
+                            gap_river1 = river1_nums_no_dups[num] - 1
+                            break
+                    # add the combis
+                    two_card_completing_straights_river_1.append([river1_nums_no_dups[0], gap_river1])
+                    two_card_completing_straights_river_1.append([river1_nums_no_dups[1], gap_river1])
+                    two_card_completing_straights_river_1.append([river1_nums_no_dups[2], gap_river1])
+                    two_card_completing_straights_river_1.append([river1_nums_no_dups[3], gap_river1])
+            # consider second 4 river1_num cards
+            gap_river1 = None
+            if len(set(river1_nums_no_dups[1:5])) == 4:
+                if river1_nums_no_dups[1] - river1_nums_no_dups[4] == 4:
+                    # The above two condition guarantees there is ONLY one gap between the four cards!
+                    for num in range(3):
+                        if river1_nums_no_dups[num+1] - river1_nums_no_dups[num+2] == 2:
+                            gap_river1 = river1_nums_no_dups[num+1] - 1
+                            break
+                    # add the combis
+                    two_card_completing_straights_river_1.append([river1_nums_no_dups[1], gap_river1])
+                    two_card_completing_straights_river_1.append([river1_nums_no_dups[2], gap_river1])
+                    two_card_completing_straights_river_1.append([river1_nums_no_dups[3], gap_river1])
+                    two_card_completing_straights_river_1.append([river1_nums_no_dups[4], gap_river1])
 
-        # consider first 4 river2_num cards
+        # river 2 same as above
         gap_river2 = None
-        if len(set(self.river2_nums[:4])) == 4:
-            if self.river2_nums[0] - self.river2_nums[3] == 4:
-                # The above two condition guarantees there is ONLY one gap between the four cards!
-                for num in range(3):
-                    if self.river2_nums[num] - self.river2_nums[num + 1] == 2:
-                        gap_river2 = self.river2_nums[num] - 1
-                        break
-                # add the combis
-                two_card_completing_straights_river_2.append([self.river2_nums[0], gap_river2])
-                two_card_completing_straights_river_2.append([self.river2_nums[1], gap_river2])
-                two_card_completing_straights_river_2.append([self.river2_nums[2], gap_river2])
-                two_card_completing_straights_river_2.append([self.river2_nums[3], gap_river2])
+        if len(river2_nums_no_dups) >= 3:
+            if len(set(river2_nums_no_dups[:4])) == 4:
+                if river2_nums_no_dups[0] - river2_nums_no_dups[3] == 4:
+                    # The above two condition guarantees there is ONLY one gap between the four cards!
+                    for num in range(3):
+                        if river2_nums_no_dups[num] - river2_nums_no_dups[num+1] == 2:
+                            gap_river2 = river2_nums_no_dups[num] - 1
+                            break
+                    # add the combis
+                    two_card_completing_straights_river_2.append([river2_nums_no_dups[0], gap_river2])
+                    two_card_completing_straights_river_2.append([river2_nums_no_dups[1], gap_river2])
+                    two_card_completing_straights_river_2.append([river2_nums_no_dups[2], gap_river2])
+                    two_card_completing_straights_river_2.append([river2_nums_no_dups[3], gap_river2])
+            # consider second 4 river2_num cards
+            gap_river2 = None
+            if len(set(river2_nums_no_dups[1:5])) == 4:
+                if river2_nums_no_dups[1] - river2_nums_no_dups[4] == 4:
+                    # The above two condition guarantees there is ONLY one gap between the four cards!
+                    for num in range(3):
+                        if river2_nums_no_dups[num+1] - river2_nums_no_dups[num+2] == 2:
+                            gap_river2 = river2_nums_no_dups[num+1] - 1
+                            break
+                    # add the combis
+                    two_card_completing_straights_river_2.append([river2_nums_no_dups[1], gap_river2])
+                    two_card_completing_straights_river_2.append([river2_nums_no_dups[2], gap_river2])
+                    two_card_completing_straights_river_2.append([river2_nums_no_dups[3], gap_river2])
+                    two_card_completing_straights_river_2.append([river2_nums_no_dups[4], gap_river2])
 
-        # consider second 4 river2_num cards
-        gap_river2 = None
-        if len(set(self.river2_nums[1:5])) == 4:
-            if self.river2_nums[1] - self.river2_nums[4] == 4:
-                # The above two condition guarantees there is ONLY one gap between the four cards!
-                
-                for num in range(3):
-                    if self.river2_nums[num+1] - self.river2_nums[num+2] == 2:
-                        gap_river2 = self.river2_nums[num+1] - 1
-                        break
-                
-                # add the combis
-                two_card_completing_straights_river_2.append([self.river2_nums[1], gap_river2])
-                two_card_completing_straights_river_2.append([self.river2_nums[2], gap_river2])
-                two_card_completing_straights_river_2.append([self.river2_nums[3], gap_river2])
-                two_card_completing_straights_river_2.append([self.river2_nums[4], gap_river2])
-
-        # N.B. No need to nullify here, see did_i_river_straight_on_river() function, where I nullify any straights that I have
+        # N.B. No need to nullify two_card_straight_completing combis, see did_i_river_straight_on_river(), I nullify any straights that I have
 
         # Sort the two_card_combis
         two_card_completing_straights_river_1 = sorted(two_card_completing_straights_river_1, reverse=True)
@@ -543,11 +548,6 @@ class FillMyHandOnRiver:
 
         straight_completed_on_river1 = True if two_card_completing_straights_river_1 else False
         straight_completed_on_river2 = True if two_card_completing_straights_river_2 else False
-
-        if 1 in self.river1_nums:
-            self.river1_nums.remove(1)
-        if 1 in self.river2_nums:
-            self.river2_nums.remove(1)
 
         return (straight_completed_on_river1, final_two_card_completing_straights_river_1,
                 straight_completed_on_river2, final_two_card_completing_straights_river_2)
@@ -1148,8 +1148,14 @@ class FillMyHandOnRiver:
         flush_completed_on_board_paired_river2 = True if self.did_board_pair_on_river2 and self.did_flush_completed_on_river2 else False
         return flush_completed_on_board_paired_river1, flush_completed_on_board_paired_river2
 
-    def rivered_straight_on_board_paired_river(self):
-        rivered_straight_on_board_paired_river1 = False
-        rivered_straight_on_board_paired_river2 = False
+    def rivered_nut_straight_on_board_paired_river(self):
+        rivered_nut_straight_on_board_paired_river1 = False
+        rivered_nut_straight_on_board_paired_river2 = False
+        if self.did_board_pair_on_river1 and self.two_card_combi_completing_straight_on_river1:
+            if all(card in self.num_list for card in self.two_card_combi_completing_straight_on_river1[0]):
+                rivered_nut_straight_on_board_paired_river1 = True
+        if self.did_board_pair_on_river2 and self.two_card_combi_completing_straight_on_river2:
+            if all(card in self.num_list for card in self.two_card_combi_completing_straight_on_river2[0]):
+                rivered_nut_straight_on_board_paired_river2 = True
 
-        return 'to_be_completed', 'to_be_completed'
+        return rivered_nut_straight_on_board_paired_river1, rivered_nut_straight_on_board_paired_river2

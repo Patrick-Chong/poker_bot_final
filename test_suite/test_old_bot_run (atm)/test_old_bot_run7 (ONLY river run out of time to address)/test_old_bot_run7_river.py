@@ -108,9 +108,18 @@ class TestScenarios(TestFlopScenarios):
 
         It is calling or betting because of the low (0.46 SPR) that I have.
 
-        TODO:
-            If I change the river so that one of them the flush DOES NOT come in, then I should call for sure.
-            especially if it is heads up!
+        CODEWISE:
+        - if I have nut straight both boards (and they both paired on river and no flush completed on either).
+        OR nut straight on the turn on one of them and nut straight on river on the other.
+        Heads up, and someone bets, then call
+        - HEADS UP
+        - If checked to me on river and SPR <= 1.5 -> BET.
+
+        # TODO: check board is not paired with same top card? or similar cards that complete the straight?
+
+
+        ADDED: no_players_in_pot; add that if someone's stack is 0 and they have no chips in front of them,
+        do not consider them as a player in pot, as it will affect my decision.
         """
         my_position = 3
         num_list = [12, 10, 10, 9, 8, 6]
@@ -125,7 +134,7 @@ class TestScenarios(TestFlopScenarios):
         has_it_been_three_bet = False
         fold_tracker = {4: False, 5: True, 6: True, 1: False, 2: True, 3: False}
         no_players_to_act_ahead_of_me = 1
-        no_players_in_pot = 3
+        no_players_in_pot = 2
         my_SPR_before_any_betting = 1
         SPR_of_table_not_including_me = {4: 0.0, 5: 0.0, 6: 0.0, 1: 3.45, 2: 0.0}
         stack_tracker_start_of_street = {3: 13.05, 4: 0, 5: 0, 6: 0, 1: 97.58, 2: 0}
@@ -138,7 +147,7 @@ class TestScenarios(TestFlopScenarios):
 
         flop1, flop2 = [[11, 'S'], [10, 'H'], [4, 'H']], [[11, 'C'], [7, 'H'], [5, 'D']]
         turn1, turn2 = [[11, 'S'], [10, 'H'], [8, 'S'], [4, 'H']], [[11, 'C'], [9, 'C'], [7, 'H'], [5, 'D']]
-        river1, river2 = [[13, 'S'], [11, 'S'], [10, 'H'], [8, 'S'], [4, 'H']], [[11, 'C'], [9, 'C'], [9, 'S'], [7, 'H'], [5, 'D']]
+        river1, river2 = [[13, 'S'], [13, 'S'], [10, 'H'], [8, 'C'], [4, 'H']], [[11, 'C'], [9, 'C'], [9, 'S'], [7, 'H'], [5, 'D']]
 
         pos_of_bettor_on_turn = None
         AMHOF = FillHandOnFlop(num_list, suit_list, flop1, flop2, my_position, extra_information)
