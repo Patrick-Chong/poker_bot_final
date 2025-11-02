@@ -665,8 +665,12 @@ def no_players_in_pot_calc(fold_tracker, chips_detection, stack_tracker_my_turn)
         # If they have cards in their hands,
         # and if their stack is not 0 or they have chips in front of them
         if not fold_tracker[pos]:
-            if stack_tracker_my_turn[pos] != 0 or chips_detection[pos]:
-                no_players_in_pot += 1
+            try:
+                if stack_tracker_my_turn[pos] != 0 or chips_detection[pos]:
+                    no_players_in_pot += 1
+            except:
+                breakpoint()
+
 
     return no_players_in_pot
 
