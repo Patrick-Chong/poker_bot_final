@@ -46,6 +46,10 @@ class TestScenarios(TestFlopScenarios):
 
         FIXED: I have put stuff in so that it doesn't need to run detection for pot_size and total_pot_incl_bets
         if it wasn't bet on previous street, but in this case it was... hmmm not sure
+
+        Yepp most recent bot run when I watched it just about made it.
+        But not sure if someone was aggressor on prev street, because if they were then river takes a bti more
+        time since it calc pot_size and total_pot_size_incl_bets
         """
         my_position = 2
         num_list = [13, 12, 11, 5, 3, 2]

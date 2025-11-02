@@ -7,6 +7,7 @@ from PIL import Image
 
 from all_steps_with_coordinates_new_laptop.step_7_detect_whos_turn_to_act.whos_turn_to_act import is_it_my_turn_to_act
 from all_steps_with_coordinates_new_laptop.step_2_my_hand.is_my_hand_folded import check_if_my_cards_are_live
+from all_steps_with_coordinates_new_laptop.step_10_chips_detection.chips_detection import detect_chips_in_front_of_players
 
 logging.basicConfig(filename='test2.txt',
                     filemode='a',
@@ -75,6 +76,23 @@ def click_fold_call_bet(big_blind, action, chips_detection, my_position, has_it_
     to False, because it means I will be raising their bet anyway.
     And whether someone bets behind me or in front of me, the computer treats it the same.
     """
+    ### ONLY here if it is FOLDING because we have moved to older street OR
+    # something went wrong in detection; hence IT IS NOT MY TURN!
+    if not it_is_my_turn:
+        while not is_it_my_turn_to_act():
+            if not check_if_my_cards_are_live():
+                # Means I have folded! So nothing to click. Wait for next hand to start
+                return
+            print('#### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####')
+            logging.info('#### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####')
+            time.sleep(1)
+
+        # Check if someone has BET, if they have, then FOLD. Otherwise, CALL/CHECK
+        chips_detection = detect_chips_in_front_of_players(my_position)
+        if any(chips_detection.values()):
+            action = 'FOLD'
+        else:
+            action = 'CALL'
 
     # highest_SPR_of_other_players_in_pot use this and my_SPR_before_betting to make better decisions
     # As opp's SPR could be < 1, not just my SPR.
@@ -86,21 +104,6 @@ def click_fold_call_bet(big_blind, action, chips_detection, my_position, has_it_
         print('##### I AM CHECK RAISING, my_action set to CALL ######')
         logger.info('##### I AM CHECK RAISING, my_action set to CALL ######')
         action = 'CALL'  # this is a CHECK
-
-    #### ONLY here if it is FOLDING because we have moved to older street OR something went wrong in detection
-    if not it_is_my_turn:
-        while not is_it_my_turn_to_act():
-            if not check_if_my_cards_are_live():
-                # Means I have folded! So nothing to click. Wait for next hand to start
-                return
-            print('#### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####')
-            logger.info('#### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####')
-            time.sleep(1)
-
-        # Check if someone has BET, if they have, then FOLD. Otherwise, CALL/CHECK
-        from all_steps_with_coordinates_new_laptop.step_3_stack_and_pot_sizes.my_stack import get_stack_sizes_and_pot_size_and_fold_tracker
-        (stack_tracker_start_of_street, pot_size, fold_tracker,
-         total_pot_incl_bets) = get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_run_stacks=None, first_time_on_street=False)
 
     ### Run the clicking of whatever the action is determined to be
     if action == 'FOLD':

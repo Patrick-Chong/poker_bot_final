@@ -901,6 +901,11 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_top_two_pair_on_straight_completed_flop1 = self.top_two_pair_on_straight_completed_flop[0]
         self.flopped_top_two_pair_on_straight_completed_flop2 = self.top_two_pair_on_straight_completed_flop[1]
 
+        # three pair
+        self.flopped_three_pair_generator = self.flopped_three_pair()
+        self.flopped_three_pair_flop1 = self.flopped_three_pair_generator[0]
+        self.flopped_three_pair_flop2 = self.flopped_three_pair_generator[1]
+
         # Flopped Sets
         # Overpair helper, check if I have an overpair to the board
         self.overpair_on_flop_generator = self.overpair_on_flop()
@@ -2434,10 +2439,10 @@ class FillHandOnFlop(FlopHelper):
 
         # Nullify - I believe I should, yes we should dr16_scenario2, can create another function if I want top two pair with something completed
         # Nullify if board paired or flush completed
-        if self.flop1_straight_flush_board_paired_nullified:
-            top_two_pair_flop1, top_two_pair_cards_flop1 = False, None
-        if self.flop2_straight_flush_board_paired_nullified:
-            top_two_pair_flop2, top_two_pair_cards_flop2 = False, None
+        # if self.flop1_straight_flush_board_paired_nullified:
+        #     top_two_pair_flop1, top_two_pair_cards_flop1 = False, None
+        # if self.flop2_straight_flush_board_paired_nullified:
+        #     top_two_pair_flop2, top_two_pair_cards_flop2 = False, None
 
         return top_two_pair_flop1, top_two_pair_flop2, top_two_pair_cards_flop1, top_two_pair_cards_flop2
     
@@ -2450,6 +2455,15 @@ class FillHandOnFlop(FlopHelper):
         flopped_top_two_pair_on_straight_completed_flop1 = True if self.flop1_nums[0] in self.num_list and self.flop1_nums[1] in self.num_list and self.is_straight_completed_on_flop1 else False
         flopped_top_two_pair_on_straight_completed_flop2 = True if self.flop2_nums[0] in self.num_list and self.flop2_nums[1] in self.num_list and self.is_straight_completed_on_flop2 else False
         return flopped_top_two_pair_on_straight_completed_flop1, flopped_top_two_pair_on_straight_completed_flop2
+
+    def flopped_three_pair(self):
+        flopped_three_pair_flop1 = False
+        flopped_three_pair_flop2 = False
+        if not self.is_board_paired_on_flop1 and all(num in self.num_list for num in self.flop1_nums):
+            flopped_three_pair_flop1 = True
+        if not self.is_board_paired_on_flop2 and all(num in self.num_list for num in self.flop2_nums):
+            flopped_three_pair_flop2 = True
+        return flopped_three_pair_flop1, flopped_three_pair_flop2
 
     def overpair_on_flop(self):
         """
@@ -3029,7 +3043,10 @@ class FillHandOnFlop(FlopHelper):
 
 
         LATER on added (from new_bot_run5_scenario7).
-        7 6 3 on the flop, and I have 5 5 in my hadn, and actually there is a 5 on the other board too.
+        7 6 3 on the flop, and I have 5 5 in my hand, and actually there is a 5 on the other board too.
+
+        N.B. LATER old_bot_run6_1; I'm changing it so that 2 blockers in my hand or on other flop;
+        does it make any difference? I don't think so.
         """
         two_straight_blockers_in_my_hand_flop1 = False
         two_straight_blockers_in_my_hand_flop2 = False
@@ -3038,60 +3055,63 @@ class FillHandOnFlop(FlopHelper):
 
         if self.flop1_nums[0] - self.flop1_nums[1] == 2 and self.flop1_nums[1] - self.flop1_nums[2] == 1:
             # 10 8 7 on flop, and I have two 9's in my hand
-            if self.num_list.count(self.flop1_nums[1] + 1) >= 2:
+            if self.num_list.count(self.flop1_nums[1] + 1) + self.flop2_nums.count(self.flop1_nums[1] + 1) >= 2:
                 two_straight_blockers_in_my_hand_flop1 = True
                 num_blocker_flop1 = self.flop1_nums[1] + 1
         if self.flop2_nums[0] - self.flop2_nums[1] == 2 and self.flop2_nums[1] - self.flop2_nums[2] == 1:
             # 10 8 7 on flop, and I have two 9's in my hand
-            if self.num_list.count(self.flop2_nums[1] + 1) >= 2:
+            if self.num_list.count(self.flop2_nums[1] + 1) + self.flop1_nums.count(self.flop2_nums[1] + 1) >= 2:
                 two_straight_blockers_in_my_hand_flop2 = True
                 num_blocker_flop2 = self.flop2_nums[1] + 1
         if self.flop1_nums[0] - self.flop1_nums[1] == 1 and self.flop1_nums[1] - self.flop1_nums[2] == 2:
             # 10 9 7 on flop, and I have two 8's in my hand
-            if self.num_list.count(self.flop1_nums[1] - 1) >= 2:
+            if self.num_list.count(self.flop1_nums[1] - 1) + self.flop2_nums.count(self.flop1_nums[1] - 1) >= 2:
                 two_straight_blockers_in_my_hand_flop1 = True
                 num_blocker_flop1 = self.flop1_nums[1] - 1
         if self.flop2_nums[0] - self.flop2_nums[1] == 1 and self.flop2_nums[1] - self.flop2_nums[2] == 2:
             # 10 9 7 on flop, and I have two 8's in my hand
-            if self.num_list.count(self.flop2_nums[1] - 1) >= 2:
+            if self.num_list.count(self.flop2_nums[1] - 1) + self.flop1_nums.count(self.flop2_nums[1] - 1) >= 2:
                 two_straight_blockers_in_my_hand_flop2 = True
                 num_blocker_flop2 = self.flop2_nums[1] - 1
 
         # see comments, this was added later
         if self.flop1_nums[0] - self.flop1_nums[1] == 1 and self.flop1_nums[1] - self.flop1_nums[2] == 3:
             # 7 6 3 on flop and 5 5 in my hand
-            if self.num_list.count(self.flop1_nums[1] - 1) >= 2:
+            if self.num_list.count(self.flop1_nums[1] - 1) + self.flop2_nums.count(self.flop1_nums[1] - 1) >= 2:
                 two_straight_blockers_in_my_hand_flop1 = True
                 num_blocker_flop1 = self.flop1_nums[1] - 1
-            if  self.num_list.count(self.flop1_nums[1] - 2) >= 2:
+            if  self.num_list.count(self.flop1_nums[1] - 2) + self.flop2_nums.count(self.flop1_nums[1] - 2) >= 2:
                 two_straight_blockers_in_my_hand_flop1 = True
                 num_blocker_flop1 = self.flop1_nums[1] - 2
         if self.flop2_nums[0] - self.flop2_nums[1] == 1 and self.flop2_nums[1] - self.flop2_nums[2] == 3:
             # 7 6 3 on flop and 5 5 in my hand
-            if self.num_list.count(self.flop2_nums[1] - 1) >= 2:
+            if self.num_list.count(self.flop2_nums[1] - 1) + self.flop1_nums.count(self.flop2_nums[1] - 1) >= 2:
                 two_straight_blockers_in_my_hand_flop2 = True
                 num_blocker_flop2 = self.flop2_nums[1] - 1
-            if self.num_list.count(self.flop2_nums[1] - 2) >= 2:
+            if self.num_list.count(self.flop2_nums[1] - 2) + self.flop1_nums.count(self.flop2_nums[1] - 2) >= 2:
+                two_straight_blockers_in_my_hand_flop2 = True
                 num_blocker_flop2 = self.flop2_nums[1] - 2
 
         # see comments, this was added even later than above
         if self.flop1_nums[0] - self.flop1_nums[1] == 3 and self.flop1_nums[1] - self.flop1_nums[2] == 1:
             # 14 11 10 and 13 13 in my hand
-            if self.num_list.count(self.flop1_nums[0] - 1) >= 2:
+            if self.num_list.count(self.flop1_nums[0] - 1) + self.flop2_nums.count(self.flop1_nums[0] - 1)  >= 2:
                 two_straight_blockers_in_my_hand_flop1 = True
                 num_blocker_flop1 = self.flop1_nums[0] - 1
-            if self.num_list.count(self.flop1_nums[0] - 2) >= 2:
+            if self.num_list.count(self.flop1_nums[0] - 2) + self.flop2_nums.count(self.flop1_nums[0] - 2)  >= 2:
                 two_straight_blockers_in_my_hand_flop1 = True
                 num_blocker_flop1 = self.flop1_nums[0] - 2
         if self.flop2_nums[0] - self.flop2_nums[1] == 3 and self.flop2_nums[1] - self.flop2_nums[2] == 1:
             # 14 11 10 and 13 13 in my hand
-            if self.num_list.count(self.flop2_nums[0] - 1) >= 2:
+            if self.num_list.count(self.flop2_nums[0] - 1) + self.flop1_nums.count(self.flop2_nums[0] - 1)  >= 2:
                 two_straight_blockers_in_my_hand_flop2 = True
                 num_blocker_flop2 = self.flop2_nums[0] - 1
-            if self.num_list.count(self.flop2_nums[0] - 2) >= 2:
+            if self.num_list.count(self.flop2_nums[0] - 2) + self.flop1_nums.count(self.flop2_nums[0] - 2)  >= 2:
+                two_straight_blockers_in_my_hand_flop2 = True
                 num_blocker_flop2 = self.flop2_nums[0] - 2
 
-        return two_straight_blockers_in_my_hand_flop1, two_straight_blockers_in_my_hand_flop2, num_blocker_flop1, num_blocker_flop2
+        return (two_straight_blockers_in_my_hand_flop1, two_straight_blockers_in_my_hand_flop2,
+                num_blocker_flop1, num_blocker_flop2)
 
     def flopped_backdoor_wrap_on_flop(self):
         """

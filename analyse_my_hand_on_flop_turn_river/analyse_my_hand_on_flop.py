@@ -1,5 +1,11 @@
 import logging
 
+from sqlalchemy.sql.operators import in_op
+
+from test_suite.test_analyse_my_hand_on_flop_turn_river.test_analyse_my_hand_on_flop import no_players_in_pot
+from test_suite.test_analyse_my_hand_on_flop_turn_river.test_analyse_my_hand_on_river import \
+    no_players_to_act_ahead_of_me
+
 logging.basicConfig(filename='test2.txt',
                     filemode='a',
                     format='%(levelname)s: %(message)s',
@@ -450,11 +456,17 @@ class AnalyseFlopDecision:
         # Semi-bluff/Value; - very similar to above
         # new_bot_run23_scenario8; bottom set with second nut flush draw on non-paired flop
         # and trips bcp (with one over but no need to code this)
-        if (AMHOF.flopped_what_set_flop1 and AMHOF.flopped_second_nut_flush_draw_flop1 and AMHOF.flopped_trips_bcp_flop2) or \
-                (AMHOF.flopped_what_set_flop2 and AMHOF.flopped_second_nut_flush_draw_flop2 and AMHOF.flopped_trips_bcp_flop1):
-            if my_SPR_before_any_betting >= 9:
+        # old_bot_run6_1_scenario2 trips bcp other flop top set nothing complete
+        if (AMHOF.flopped_trips_bcp_flop2 and (
+                AMHOF.flopped_what_set_flop1 and AMHOF.flopped_second_nut_flush_draw_flop1) or AMHOF.flopped_top_set_no_made_flush_straight_flop1) or \
+           (AMHOF.flopped_trips_bcp_flop1 and (
+                AMHOF.flopped_what_set_flop2 and AMHOF.flopped_second_nut_flush_draw_flop2) or AMHOF.flopped_top_set_no_made_flush_straight_flop2):
+            if my_SPR_before_any_betting >= 9 and am_i_in_position_to_bettor:
                 if not guy_to_right_bet_size:
                     return 'BET', False
+                else:
+                    if not has_it_been_three_bet:
+                        return 'CALL', False
 
         # Trips top card paired 3 or more overs + nut flush or nut wrap draws other board
         # bot_run113_scenario1 I have trips tcp one flop and other I have above 10 high flush draw with inside straight draw
@@ -1082,6 +1094,20 @@ class AnalyseFlopDecision:
                 # At least two players already in pot, OR two players left to act ahead of me
                 if no_players_to_act_ahead_of_me >= 2 or [chips_detection[pos] for pos in chips_detection if pos != my_position].count(True) >=2:
                     return 'CALL', False
+
+        # old_bot_run6_1; I have three pair or set on flush completed flop
+        # other flop closed straight and two of the nut straight nums accounted for (N.B. two of the SAME ones)
+        if (AMHOF.is_flush_completed_on_flop1 and AMHOF.flopped_three_pair_flop1 and AMHOF.flopped_nut_straight_flop2 and
+                AMHOF.open_or_closed_straight_flop2 and AMHOF.two_straight_blockers_in_my_hand_flop2) or \
+            (AMHOF.is_flush_completed_on_flop2 and AMHOF.flopped_three_pair_flop2 and AMHOF.flopped_nut_straight_flop1 and
+                AMHOF.open_or_closed_straight_flop1 and AMHOF.two_straight_blockers_in_my_hand_flop1):
+            if in_position or (no_players_in_pot > 3 and no_players_to_act_ahead_of_me <= 2):
+                if my_SPR_before_any_betting >= 11:
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+                    else:
+                        if not has_it_been_three_bet:
+                            return 'CALL', False
 
         # Check/Folding
         if guy_to_right_bet_size:
@@ -2177,19 +2203,15 @@ class AnalyseFlopDecision:
 
         # bot_run119_scenario3 A2345 straight completed and is closed, and I have nut wrap on
         # other flop which is rainbow, checked to me IP -> BET
-        if (
-                AMHOF.A2345_straight_completed_flop1 and AMHOF.open_or_closed_straight_flop1 == 'C' and AMHOF.flopped_nut_wrap_on_rainbow_flop2) or \
-                (
-                        AMHOF.A2345_straight_completed_flop2 and AMHOF.open_or_closed_straight_flop2 == 'C' and AMHOF.flopped_nut_wrap_on_rainbow_flop1):
+        if (AMHOF.A2345_straight_completed_flop1 and AMHOF.open_or_closed_straight_flop1 == 'C' and AMHOF.flopped_nut_wrap_on_rainbow_flop2) or \
+                (AMHOF.A2345_straight_completed_flop2 and AMHOF.open_or_closed_straight_flop2 == 'C' and AMHOF.flopped_nut_wrap_on_rainbow_flop1):
             if no_players_in_pot <= 3 and no_players_to_act_ahead_of_me == 0:
                 if not guy_to_right_bet_size:
                     return 'BET', False
 
         # rr1_flop scenario3 inside straight draw to nut straight AKQJ10 nut flush draw, other board top two pair above 10, nothing completed
-        if (
-                AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_inside_straight_draw_on_flop1 and AMHOF.flopped_top_two_pair_flop2 and AMHOF.nothing_completed_flop2) or \
-                (
-                        AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.flopped_inside_straight_draw_on_flop2 and AMHOF.flopped_top_two_pair_flop1 and AMHOF.nothing_completed_flop1):
+        if (AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_inside_straight_draw_on_flop1 and AMHOF.flopped_top_two_pair_flop2 and AMHOF.nothing_completed_flop2) or \
+                (AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.flopped_inside_straight_draw_on_flop2 and AMHOF.flopped_top_two_pair_flop1 and AMHOF.nothing_completed_flop1):
             if guy_to_right_bet_size and not has_it_been_three_bet and (
                     higest_SPR_of_other_players_in_pot >= 3 or lowest_spr_of_bettors_and_callers >= 3):
                 return 'CALL', False
@@ -2232,16 +2254,29 @@ class AnalyseFlopDecision:
                 if not guy_to_right_bet_size:
                     return 'BET', False
 
-        # Semi-bluff IP;
-        # new_coord_bot_run1
-        # Closed straight with flush draw on one flop, which I have nothing on
-        # Other flop I have top two pair with AKQJ10 wrap on rainbow flop.
-        # Checked to me in position full ring -> I SHOULD BET
-        if (AMHOF.is_straight_completed_on_flop1 and AMHOF.is_flush_draw_on_flop1 and AMHOF.flopped_top_two_pair_above_ten_flop2 and AMHOF.flopped_nut_wrap_on_rainbow_flop2) or \
-                (AMHOF.is_straight_completed_on_flop2 and AMHOF.is_flush_draw_on_flop2 and AMHOF.flopped_top_two_pair_above_ten_flop1 and AMHOF.flopped_nut_wrap_on_rainbow_flop1):
-            if in_position:
+        # new_bot_run5_scenario5; short handed I am last to act
+        # One flop is dry with ace (I don't have anything on that flop)
+        # Other flop is rainbow, and I have second nut straight
+        # Checked to me -> BET
+        if no_players_in_pot <= 3 and no_players_to_act_ahead_of_me == 0:
+            if (AMHOF.is_flop1_rainbow and AMHOF.flopped_second_nut_straight_flop1 and AMHOF.flop2_nums[
+                0] == 14 and AMHOF.dry_flop2) or \
+                    (AMHOF.is_flop2_rainbow and AMHOF.flopped_second_nut_straight_flop2 and AMHOF.flop1_nums[
+                        0] == 14 and AMHOF.dry_flop1):
                 if not guy_to_right_bet_size:
                     return 'BET', False
+
+        # old_bor_run6_1 third nut straight (any straight basically) with top two pair
+        # other flop I have top set on straight completed flop
+        # I am last to act short handed.
+        if no_players_in_pot <= 3:
+            if (AMHOF.flopped_what_set_flop1=='top' and AMHOF.is_straight_completed_on_flop2 and (AMHOF.flopped_top_two_pair_flop2 and (AMHOF.flopped_some_straight_flop2 or AMHOF.flopped_any_flush_draw_flop2))) or \
+                (AMHOF.flopped_what_set_flop2=='top' and AMHOF.is_straight_completed_on_flop1 and (AMHOF.flopped_top_two_pair_flop1 and (AMHOF.flopped_some_straight_flop1 or AMHOF.flopped_any_flush_draw_flop1))):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    if not has_it_been_three_bet:
+                        return 'CALL', False
 
         # new_bot_run16_scenario7; I have nut wrap on a straight completed flop and nut flush draw
         # And other flop I have second nut flush draw and inside straight draw nothing completed; can just code nut flush draw
@@ -2252,13 +2287,14 @@ class AnalyseFlopDecision:
                 if not guy_to_right_bet_size:
                     return 'BET', False
 
-        # new_bot_run5_scenario5; short handed I am last to act
-        # One flop is dry with ace (I don't have anything on that flop)
-        # Other flop is rainbow, and I have second nut straight
-        # Checked to me -> BET
-        if no_players_in_pot <= 3 and no_players_to_act_ahead_of_me == 0:
-            if (AMHOF.is_flop1_rainbow and AMHOF.flopped_second_nut_straight_flop1 and AMHOF.flop2_nums[0] == 14 and AMHOF.dry_flop2) or \
-                (AMHOF.is_flop2_rainbow and AMHOF.flopped_second_nut_straight_flop2 and AMHOF.flop1_nums[0] == 14 and AMHOF.dry_flop1):
+        # Semi-bluff IP;
+        # new_coord_bot_run1
+        # Closed straight with flush draw on one flop, which I have nothing on
+        # Other flop I have top two pair with AKQJ10 wrap on rainbow flop.
+        # Checked to me in position full ring -> I SHOULD BET
+        if (AMHOF.is_straight_completed_on_flop1 and AMHOF.is_flush_draw_on_flop1 and AMHOF.flopped_top_two_pair_above_ten_flop2 and AMHOF.flopped_nut_wrap_on_rainbow_flop2) or \
+                (AMHOF.is_straight_completed_on_flop2 and AMHOF.is_flush_draw_on_flop2 and AMHOF.flopped_top_two_pair_above_ten_flop1 and AMHOF.flopped_nut_wrap_on_rainbow_flop1):
+            if in_position:
                 if not guy_to_right_bet_size:
                     return 'BET', False
 

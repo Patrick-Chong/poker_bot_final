@@ -52,11 +52,13 @@ def calculate_no_players_to_act(fold_tracker, my_position, chips_detection, guy_
     """
     # if someone min_bets or bets less than 30% pot, set chips_detection to 0
     if not guy_to_right_bet_size:
-        chips_detection = {pos: False for pos in chips_detection}
+        temp_chips_detection = {chips_detection[pos]: False for pos in chips_detection}
+    else:
+        temp_chips_detection = chips_detection
 
     no_of_players_to_act_ahead_of_me = 0
     # If no one BET
-    if not any(chips_detection[opp] for opp in chips_detection):
+    if not any(temp_chips_detection[opp] for opp in temp_chips_detection):
         if my_position == 6:
             return 0
         # Gather positions between me and button
@@ -72,7 +74,7 @@ def calculate_no_players_to_act(fold_tracker, my_position, chips_detection, guy_
         potential_orange = my_position -1
         if potential_orange == 0:
             potential_orange = 6
-        while not chips_detection.get(potential_orange):
+        while not temp_chips_detection.get(potential_orange):
             potential_orange -= 1
             if potential_orange == 0:
                 potential_orange = 6
@@ -83,7 +85,7 @@ def calculate_no_players_to_act(fold_tracker, my_position, chips_detection, guy_
         if pos == 7:
             pos = 1
         while pos != potential_orange:
-            if not fold_tracker[pos] and not chips_detection[pos]:
+            if not fold_tracker[pos] and not temp_chips_detection[pos]:
                 no_of_players_to_act_ahead_of_me += 1
             pos += 1
             if pos == 7:
