@@ -46,9 +46,9 @@ class TheFlop:
 		flop1, flop2 = TheFlop.detect_flop_nums_and_suit()
 		flop1 = list(map(list,sorted(flop1, key=lambda x: x[0], reverse=True)))  # Sorting from largest to smallest, hence reverse=True
 		flop2 = list(map(list,sorted(flop2, key=lambda x: x[0], reverse=True)))  # Sorting from largest to smallest, hence reverse=True
-		print(f'flop1 = {flop1}'
-			  f'\nflop2 = {flop2}')
-		logging.info(f'flop1, flop2 = {flop1}, {flop2}')
+		# print(f'flop1 = {flop1}'
+		# 	  f'\nflop2 = {flop2}')
+		# logging.info(f'flop1, flop2 = {flop1}, {flop2}')
 		return flop1, flop2
 
 	@staticmethod
@@ -406,9 +406,9 @@ class TheTurn(TheFlop):
 		# Sort the turn cards with flop so everything is in descending order
 		turn1 = sorted(turn1, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
 		turn2 = sorted(turn2, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
-		print(f'turn1 = {turn1}, '
-			  f'\n turn2 = {turn2}')
-		logging.info(f'turn1, turn2 = {turn1}, {turn2}')
+		# print(f'turn1 = {turn1}, '
+		# 	  f'\n turn2 = {turn2}')
+		# logging.info(f'turn1, turn2 = {turn1}, {turn2}')
 		return turn1, turn2
 
 
@@ -522,9 +522,9 @@ class TheRiver(TheTurn):
 		# Sort the turn cards with flop so everything is in descending order
 		river1 = sorted(river1, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
 		river2 = sorted(river2, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
-		print(f'river1 = {river1},'
-			  f'\nriver2 = {river2}')
-		logging.info(f'river1, river2 = {river1}, {river2}')
+		# print(f'river1 = {river1},'
+		# 	  f'\nriver2 = {river2}')
+		# logging.info(f'river1, river2 = {river1}, {river2}')
 		return river1, river2
 
 

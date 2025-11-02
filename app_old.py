@@ -754,7 +754,9 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
                 f'\nSPR_of_table_not_including_me ={SPR_of_table_not_including_me} '
                 f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
                 f'\nextra_information = {extra_information}'
-                f'\n # action_on_flop = {action_on_flop}')
+                f'\n # action_on_flop = {action_on_flop}'
+                f'\nflop1 = {AMHOF.flop1}'
+			    f'\nflop1 = {AMHOF.flop1}')
 
     print(f'\npot_size = {pot_size} '
           f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
@@ -769,7 +771,9 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
           f'\nSPR_of_table_not_including_me ={SPR_of_table_not_including_me} '
           f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
           f'\nextra_information = {extra_information}'
-          f'\n # action_on_flop = {action_on_flop}')
+          f'\n # action_on_flop = {action_on_flop}'
+          f'\nflop1 = {AMHOF.flop1}'
+          f'\nflop1 = {AMHOF.flop1}')
     return action_on_flop, extra_information, stack_tracker_my_turn_on_flop
 
 
@@ -885,7 +889,9 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
                 f'\nstack_tracker_my_turn_on_turn = {stack_tracker_my_turn_on_turn} '
                 f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
                 f'\nextra_information = {extra_information}'
-                f'\n # action_on_turn = {action_on_turn}')
+                f'\n # action_on_turn = {action_on_turn}'
+                f'\nturn1 = {AMHOT.turn1}'
+                f'\nturn2 = {AMHOT.turn2}')
     print(f'\npot_size = {pot_size} '
           f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
           f'\nbiggest_bet = {biggest_bet} '
@@ -901,7 +907,9 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
           f'\nstack_tracker_my_turn_on_turn = {stack_tracker_my_turn_on_turn} '
           f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
           f'\nextra_information = {extra_information}'
-          f'\n action_on_turn = {action_on_turn}')
+          f'\n action_on_turn = {action_on_turn}'
+          f'\nturn1 = {AMHOT.turn1}'
+          f'\nturn2 = {AMHOT.turn2}')
     return action_on_turn, extra_information, stack_tracker_my_turn_on_turn
 
 
@@ -1011,7 +1019,9 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
                 f'\nstack_tracker_my_turn_on_river = {stack_tracker_my_turn_on_river} '
                 f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
                 f'\nextra_information = {extra_information}'
-                f'\naction_on_river = {action_on_river}')
+                f'\n # action_on_river = {action_on_river}'
+                f'\nriver1 = {AMHOR.river1}'
+                f'\nriver2 = {AMHOR.river2}')
     print(f'\npot_size = {pot_size} '
           f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
           f'\nbiggest_bet = {biggest_bet} '
@@ -1027,7 +1037,9 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
           f'\nstack_tracker_my_turn_on_river = {stack_tracker_my_turn_on_river} '
           f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
           f'\nextra_information = {extra_information}'
-          f'\naction_on_river = {action_on_river}')
+          f'\naction_on_river = {action_on_river}'
+          f'\nriver1 = {AMHOR.river1}'
+          f'\nriver2 = {AMHOR.river2}')
     return action_on_river, extra_information, stack_tracker_my_turn_on_river
 
 
