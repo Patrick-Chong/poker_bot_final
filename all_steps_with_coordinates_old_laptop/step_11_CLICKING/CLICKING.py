@@ -77,20 +77,30 @@ def click_fold_call_bet(action, chips_detection, my_position, has_it_been_three_
     ### ONLY here if it is FOLDING because we have moved to older street OR
     # something went wrong in detection; hence IT IS NOT MY TURN!
     if not it_is_my_turn:
-        while not is_it_my_turn_to_act():
-            if not check_if_my_cards_are_live():
-                # Means I have folded! So nothing to click. Wait for next hand to start
-                return
-            print('#### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####')
-            logging.info('#### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####')
-            time.sleep(1)
+        if is_it_my_turn_to_act():
+            # Check if someone has BET, if they have, then FOLD. Otherwise, CALL/CHECK
+            chips_detection = detect_chips_in_front_of_players(my_position)
+            if any(chips_detection.values()):
+                action = 'FOLD'
+            else:
+                action = 'CALL'
 
-        # Check if someone has BET, if they have, then FOLD. Otherwise, CALL/CHECK
-        chips_detection = detect_chips_in_front_of_players(my_position)
-        if any(chips_detection.values()):
-            action = 'FOLD'
         else:
-            action = 'CALL'
+            while not is_it_my_turn_to_act():
+                if not check_if_my_cards_are_live():
+                    # Means I have folded! So nothing to click. Wait for next hand to start
+                    return
+                print(
+                    '#### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####')
+                logging.info(
+                    '#### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####')
+                time.sleep(1)
+            # Check if someone has BET, if they have, then FOLD. Otherwise, CALL/CHECK
+            chips_detection = detect_chips_in_front_of_players(my_position)
+            if any(chips_detection.values()):
+                action = 'FOLD'
+            else:
+                action = 'CALL'
 
     #### Consider changing action from BET to CHECK if check raise conditions are met.
     if action == 'BET' and check_raise_conditions_met:
