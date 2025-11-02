@@ -1237,7 +1237,7 @@ def get_stack_tracker_first_time_on_street(second_attempt=False):
         print(f'first_street_stacks in app.py does not have 6 items, looks like {first_street_stacks}')
         logging.info(f'first_street_stacks in app.py does not have 6 items, looks like {first_street_stacks}')
         breakpoint()
-    print(f'first_street_stacks looks like: {first_street_stacks}')
+    print(f'first_street_stacks looks like: \n{first_street_stacks}')
     logging.info(f'first_street_stacks looks like: {first_street_stacks}')
     return first_street_stacks
 
