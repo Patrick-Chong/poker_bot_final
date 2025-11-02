@@ -1,11 +1,5 @@
 import logging
 
-from sqlalchemy.sql.operators import in_op
-
-from test_suite.test_analyse_my_hand_on_flop_turn_river.test_analyse_my_hand_on_flop import no_players_in_pot
-from test_suite.test_analyse_my_hand_on_flop_turn_river.test_analyse_my_hand_on_river import \
-    no_players_to_act_ahead_of_me
-
 logging.basicConfig(filename='test2.txt',
                     filemode='a',
                     format='%(levelname)s: %(message)s',
