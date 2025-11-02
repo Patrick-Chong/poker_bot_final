@@ -683,12 +683,14 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
                                                hand_ratings_flop1_summary, hand_ratings_flop2_summary, my_position,
                                                street_we_are_on, total_pot_incl_bets=total_pot_incl_bets, AMHOF=AMHOF)
 
-    if pot_size > 1000*big_blind:
-        print(f'pot_size looks like: {pot_size}')
-        logging.info(f'pot_size looks like: {pot_size}')
-        os.system("echo 'pot size is one thousand times big blind please look'")
-        os.system("say 'pot size is one thousand times big blind please look'")
-        breakpoint()
+    if pot_size > 1000 * big_blind:
+        pot_size = pot_size / 100
+        print(f'pot size 1000x big blind, dividing it by 100, after division pot_size = {pot_size}')
+        logging.info(f'pot size 1000x big blind, dividing it by 100, after division pot_size = {pot_size}')
+    if total_pot_incl_bets > 1000 * big_blind:
+        total_pot_incl_bets = total_pot_incl_bets / 100
+        print(f'total pot incl bets 1000x big blind, dividing it by 100, after division total_pot_incl_bets = {total_pot_incl_bets}')
+        logging.info(f'total pot incl bets 1000x big blind, dividing it by 100, after division total_pot_incl_bets = {total_pot_incl_bets}')
     # Returning pos_of_bettor from this function- it will return a value only if someone bets, then on next street you have
     # more info on whether this person bets again - this is extremely handy if you are in position to them!
     am_i_in_position_to_bettor, pos_of_bettor = False, None
@@ -804,10 +806,14 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
                                                hand_ratings_turn1_summary, hand_ratings_turn2_summary, my_position,
                                                street_we_are_on, total_pot_incl_bets=total_pot_incl_bets, AMHOT=AMHOT)
 
-    if pot_size > 1000*big_blind:
-        os.system("echo 'pot size is one thousand times big blind please look'")
-        os.system("say 'pot size is one thousand times big blind please look'")
-        breakpoint()
+    if pot_size > 1000 * big_blind:
+        pot_size = pot_size / 100
+        print(f'pot size 1000x big blind, dividing it by 100, after division pot_size = {pot_size}')
+        logging.info(f'pot size 1000x big blind, dividing it by 100, after division pot_size = {pot_size}')
+    if total_pot_incl_bets > 1000 * big_blind:
+        total_pot_incl_bets = total_pot_incl_bets / 100
+        print(f'total pot incl bets 1000x big blind, dividing it by 100, after division total_pot_incl_bets = {total_pot_incl_bets}')
+        logging.info(f'total pot incl bets 1000x big blind, dividing it by 100, after division total_pot_incl_bets = {total_pot_incl_bets}')
 
     # Returning pos_of_bettor from this function- it will return a value only if someone bets, then on next street you have
     # more info on whether this person bets again - this is extremely handy if you are in position to them!
@@ -942,9 +948,15 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
                                                my_position,
                                                street_we_are_on, total_pot_incl_bets=total_pot_incl_bets, AMHOT=AMHOT)
     if pot_size > 1000*big_blind:
-        os.system("echo 'pot size is one thousand times big blind please look'")
-        os.system("say 'pot size is one thousand times big blind please look'")
-        breakpoint()
+        pot_size = pot_size / 100
+        print(f'pot size 1000x big blind, dividing it by 100, after division pot_size = {pot_size}')
+        logging.info(f'pot size 1000x big blind, dividing it by 100, after division pot_size = {pot_size}')
+    if total_pot_incl_bets > 1000*big_blind:
+        total_pot_incl_bets = total_pot_incl_bets / 100
+        print(f'total pot incl bets 1000x big blind, dividing it by 100, after division total_pot_incl_bets = {total_pot_incl_bets}')
+        logging.info(f'total pot incl bets 1000x big blind, dividing it by 100, after division total_pot_incl_bets = {total_pot_incl_bets}')
+
+
     am_i_in_position_to_bettor, pos_of_bettor = False, None
     if guy_to_right_bet_size:
         am_i_in_position_to_bettor, pos_of_bettor = am_i_in_position_to_bettor_calculator(chips_detection,

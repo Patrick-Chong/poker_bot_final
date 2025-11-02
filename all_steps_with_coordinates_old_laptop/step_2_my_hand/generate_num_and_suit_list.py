@@ -204,6 +204,8 @@ def generate_num_list_from_my_hand():
             num_list[pos] = '5'
         elif num == '5)':
             num_list[pos] = '5'
+        elif num == 'b)':
+            num_list[pos] = '5'
         elif num == 'Ul':
             num_list[pos] = '7'
         elif num == 'i':
