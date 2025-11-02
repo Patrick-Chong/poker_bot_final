@@ -661,16 +661,18 @@ def no_players_in_pot_calc(fold_tracker, chips_detection, stack_tracker_my_turn)
     """One adjustment to make is if someone has gone all in on previous street, should not consider
     them as another player in the pot, because this affects things like whether we are heads up for example."""
     no_players_in_pot = 0
-    for pos in fold_tracker:
-        # If they have cards in their hands,
-        # and if their stack is not 0 or they have chips in front of them
-        if not fold_tracker[pos]:
-            try:
-                if stack_tracker_my_turn[pos] != 0 or chips_detection[pos]:
-                    no_players_in_pot += 1
-            except:
-                breakpoint()
-
+    if stack_tracker_my_turn:
+        for pos in fold_tracker:
+            # If they have cards in their hands,
+            # and if their stack is not 0 or they have chips in front of them
+            if not fold_tracker[pos]:
+                try:
+                    if stack_tracker_my_turn[pos] != 0 or chips_detection[pos]:
+                        no_players_in_pot += 1
+                except:
+                    breakpoint()
+    else:
+        no_players_in_pot = sum(chips_detection.values())
 
     return no_players_in_pot
 
