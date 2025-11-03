@@ -1,7 +1,6 @@
 from analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop import FillHandOnFlop
 from analyse_my_hand_on_flop_turn_river.fill_my_hand_on_turn import FillMyHandOnTurn
 from analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_turn import AnalyseTurnDecision
-from test_suite.test_analyse_my_hand_on_flop_turn_river.test_analyse_my_hand_on_flop import total_pot_including_bets
 
 
 class TestTurnScenarios:

@@ -1075,6 +1075,11 @@ class FillHandOnFlop(FlopHelper):
         self.two_straight_blockers_num_flop1 = self.two_straight_blockers_flop_gen[2]
         self.two_straight_blockers_num_flop2 = self.two_straight_blockers_flop_gen[3]
 
+        # Inspo: old_bot_run5_scenario1
+        self.three_straight_blockers_same_num_flop_gen = self.three_straight_blockers_same_num_flop()
+        self.three_straight_blockers_same_num_in_my_hand_flop1 = self.three_straight_blockers_same_num_flop_gen[0]
+        self.three_straight_blockers_same_num_in_my_hand_flop2 = self.three_straight_blockers_same_num_flop_gen[1]
+
         self.open_ended_straight_flop1_non_rainbow = self.any_straight_or_wrap_draw_in_my_hand_generator[0]
         self.open_ended_straight_flop2_non_rainbow = self.any_straight_or_wrap_draw_in_my_hand_generator[1]
 
@@ -2270,11 +2275,14 @@ class FillHandOnFlop(FlopHelper):
         non_top_card_paired_trips_three_more_overcards_flop2 = False
         non_top_card_paired_trips_less_than_three_overcards_flop1 = False
         non_top_card_paired_trips_less_than_three_overcards_flop2 = False
+
+        num_list_set = set(self.num_list)
+
         # Check if I have trips on a 'high' paired board
         if self.high_or_low_paired_board_flop1 == 'high':
             overcards_flop1_count = 0
             top_card_paired_trips_flop1 = True if self.flop1_nums[0] in self.num_list else False
-            for card in self.num_list:
+            for card in num_list_set:
                 if card > self.flop1_nums[2]:
                     overcards_flop1_count += 1
 
@@ -2283,7 +2291,7 @@ class FillHandOnFlop(FlopHelper):
         if self.high_or_low_paired_board_flop2 == 'high':
             overcards_flop2_count = 0
             top_card_paired_trips_flop2 = True if self.flop2_nums[0] in self.num_list else False
-            for card in self.num_list:
+            for card in num_list_set:
                 if card > self.flop2_nums[2]:
                     overcards_flop2_count += 1
             top_card_paired_trips_three_more_overcards_flop2 = True if overcards_flop2_count >= 3 and top_card_paired_trips_flop2 else False
@@ -2291,7 +2299,7 @@ class FillHandOnFlop(FlopHelper):
         # Check if I have trips on a 'low' paired board
         if self.high_or_low_paired_board_flop1 == 'low':
             overcards_to_non_top_card_paired_flop1 = 0
-            for card in set(self.num_list):
+            for card in num_list_set:
                 if card > self.flop1_nums[0]:
                     overcards_to_non_top_card_paired_flop1 += 1
             non_top_card_paired_trips_flop1 = True if self.flop1_nums[1] in self.num_list else False
@@ -2299,7 +2307,7 @@ class FillHandOnFlop(FlopHelper):
             non_top_card_paired_trips_less_than_three_overcards_flop1 = True if overcards_to_non_top_card_paired_flop1 < 3 and non_top_card_paired_trips_flop1 else False
         if self.high_or_low_paired_board_flop2 == 'low':
             overcards_to_non_top_card_paired_flop2 = 0
-            for card in set(self.num_list):
+            for card in num_list_set:
                 if card > self.flop2_nums[0]:
                     overcards_to_non_top_card_paired_flop2 += 1
             non_top_card_paired_trips_flop2 = True if self.flop2_nums[1] in self.num_list else False
@@ -2330,8 +2338,11 @@ class FillHandOnFlop(FlopHelper):
         Note in check below I check that I have trips tcp with 3 or more overcards,
         because that saved me the work of having to check that I have trips and that the
         board is paired on the flop."""
-        flopped_trips_tcp_four_more_overcards_flop1 = True if sum(num > self.flop1_nums[2] for num in self.num_list) >= 4 and self.flopped_trips_tcp_three_more_overcards_flop1 else False
-        flopped_trips_tcp_four_more_overcards_flop2 = True if sum(num > self.flop2_nums[2] for num in self.num_list) >= 4 and self.flopped_trips_tcp_three_more_overcards_flop2 else False
+        # Remove duplicated cards; e.g. if I have A Q Q Q in my hand, the 3 Q's should not be counted as 3 overcards
+        num_list_set = set(self.num_list)
+
+        flopped_trips_tcp_four_more_overcards_flop1 = True if sum(num > self.flop1_nums[2] for num in num_list_set if num != self.flop1_nums[0]) >= 4 and self.flopped_trips_tcp_three_more_overcards_flop1 else False
+        flopped_trips_tcp_four_more_overcards_flop2 = True if sum(num > self.flop2_nums[2] for num in num_list_set if num != self.flop2_nums[0]) >= 4 and self.flopped_trips_tcp_three_more_overcards_flop2 else False
         return flopped_trips_tcp_four_more_overcards_flop1, flopped_trips_tcp_four_more_overcards_flop2
 
     def nut_straight_on_closed_rainbow_board(self):
@@ -3032,6 +3043,26 @@ class FillHandOnFlop(FlopHelper):
                 flopped_non_nutted_straight_draw_on_straight_completed_flop2 = flopped_non_nutted_straight_draw_on_straight_completed_flop
         
         return flopped_non_nutted_straight_draw_on_straight_completed_flop1, flopped_non_nutted_straight_draw_on_straight_completed_flop2
+
+    def three_straight_blockers_same_num_flop(self):
+        """ Returns True if I have three of the same num straight blockers,
+        e.g. if flop is 9 10 11 and I hold Q Q Q, then this returns true."""
+        three_straight_blockers_same_num_flop1 = False
+        three_straight_blockers_same_num_flop2 = False
+        if self.two_card_combis_that_complete_the_straight_on_flop1:
+            if (self.num_list.count(self.two_card_combis_that_complete_the_straight_on_flop1[0][0]) + self.flop2_nums.count(
+                    self.two_card_combis_that_complete_the_straight_on_flop1[0][0]) >= 3) or \
+                (self.num_list.count(self.two_card_combis_that_complete_the_straight_on_flop1[0][1]) + self.flop2_nums.count(
+                    self.two_card_combis_that_complete_the_straight_on_flop1[0][1]) >= 3):
+                three_straight_blockers_same_num_flop1 = True
+        if self.two_card_combis_that_complete_the_straight_on_flop2:
+            if (self.num_list.count(self.two_card_combis_that_complete_the_straight_on_flop2[0][0]) + self.flop1_nums.count(
+                    self.two_card_combis_that_complete_the_straight_on_flop2[0][0]) >= 3) or \
+                (self.num_list.count(self.two_card_combis_that_complete_the_straight_on_flop2[0][1]) + self.flop1_nums.count(
+                    self.two_card_combis_that_complete_the_straight_on_flop2[0][1]) >= 3):
+                three_straight_blockers_same_num_flop2 = True
+        return three_straight_blockers_same_num_flop1, three_straight_blockers_same_num_flop2
+
 
     def two_straight_blockers_flop(self):
         """
