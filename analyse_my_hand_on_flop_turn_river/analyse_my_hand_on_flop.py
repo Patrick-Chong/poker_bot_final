@@ -896,9 +896,18 @@ class AnalyseFlopDecision:
         # new_bot_run_scenario2 trips bcp both flops, the one I have trips on is closed,
         # i.e. non-paired card is 10 or higher
         # do only if last to act, be a bit tighter since if someone IP to you can make it difficult
-        if (AMHOF.flopped_trips_bcp_flop1 and AMHOF.flop1_nums[0] >= 11 and AMHOF.flop2_nums[1]==AMHOF.flop2_nums[2]) or \
-            (AMHOF.flopped_trips_bcp_flop2 and AMHOF.flop2_nums[0] >= 11 and AMHOF.flop1_nums[1]==AMHOF.flop1_nums[2]):
+        if (AMHOF.flopped_trips_bcp_flop1 and AMHOF.flop1_nums[0] >= 11 and AMHOF.high_or_low_paired_board_flop2=='low') or \
+            (AMHOF.flopped_trips_bcp_flop2 and AMHOF.flop2_nums[0] >= 11 and AMHOF.high_or_low_paired_board_flop1=='low'):
             if no_players_to_act_ahead_of_me == 0:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+
+        # SEMI-BLUFF;
+        # old_bot_run5_scenario12; trips bcp and non-paired card is A or K
+        # other board is paired too, <= 4 players in pot I am last to act and checked to me
+        if (AMHOF.flopped_trips_bcp_flop1 and AMHOF.flop1_nums[0] in [14, 13] and AMHOF.is_board_paired_on_flop2) or \
+            (AMHOF.flopped_trips_bcp_flop2 and AMHOF.flop2_nums[0] in [14, 13] and AMHOF.is_board_paired_on_flop1):
+            if no_players_in_pot <=4 and no_players_to_act_ahead_of_me == 0:
                 if not guy_to_right_bet_size:
                     return 'BET', False
 

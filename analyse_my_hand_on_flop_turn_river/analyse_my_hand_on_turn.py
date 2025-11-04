@@ -2477,8 +2477,8 @@ class AnalyseTurnDecision:
         # Very similar to above scenario
         # one turn I have some set nut flush draw on straight completed turn,
         # other turn I have top set some flush draw on straight completed turn
-        if (AMHOT.turned_nut_flush_draw_some_set_with_straight_compl_turn1 and AMHOT.top_set_some_flush_draw_straight_completed_turn2) or \
-                (AMHOT.turned_nut_flush_draw_some_set_with_straight_compl_turn2 and AMHOT.top_set_some_flush_draw_straight_completed_turn1):
+        if (AMHOT.turned_nut_flush_draw_some_set_with_straight_compl_turn1 and AMHOT.turned_top_set_some_flush_draw_straight_completed_turn2) or \
+                (AMHOT.turned_nut_flush_draw_some_set_with_straight_compl_turn2 and AMHOT.turned_top_set_some_flush_draw_straight_completed_turn1):
             return True, 'BET', True
 
         # some set and nut flush draw on straight completed turn,
@@ -2566,8 +2566,8 @@ class AnalyseTurnDecision:
         # test5 top set some flush on straight completed turn
         # other turn I have some straight draw and some flush draw
         # old_bot_run7_scenario6_2; TODO: consider adding something more specific? As I have nut flush draw inside straight draw and other more specific stuff
-        if (AMHOT.top_set_some_flush_draw_straight_completed_turn1 and AMHOT.turned_some_straight_and_flush_draw_turn2) or \
-                (AMHOT.top_set_some_flush_draw_straight_completed_turn2 and AMHOT.turned_some_straight_and_flush_draw_turn1):
+        if (AMHOT.turned_top_set_some_flush_draw_straight_completed_turn1 and AMHOT.turned_some_straight_and_flush_draw_turn2) or \
+                (AMHOT.turned_top_set_some_flush_draw_straight_completed_turn2 and AMHOT.turned_some_straight_and_flush_draw_turn1):
             if in_position:
                 if not guy_to_right_bet_size:
                     return True, 'BET', False
@@ -2585,8 +2585,8 @@ class AnalyseTurnDecision:
         # test5 top set some flush on straight completed turn
         # other turn I have two pair with top pair and straight draw
         # Too much equity to do anything else
-        if (AMHOT.top_set_some_flush_draw_straight_completed_turn1 and AMHOT.turned_two_pair_with_top_pair_and_straight_draw_turn2) or \
-            (AMHOT.top_set_some_flush_draw_straight_completed_turn2 and AMHOT.turned_two_pair_with_top_pair_and_straight_draw_turn1):
+        if (AMHOT.turned_top_set_some_flush_draw_straight_completed_turn1 and AMHOT.turned_two_pair_with_top_pair_and_straight_draw_turn2) or \
+            (AMHOT.turned_top_set_some_flush_draw_straight_completed_turn2 and AMHOT.turned_two_pair_with_top_pair_and_straight_draw_turn1):
             if extra_information.get('opp_bet_on_flop'):
                 # The exception to getting it in, since opp may have top set on non-completed turn
                 if guy_to_right_bet_size:
@@ -2595,8 +2595,8 @@ class AnalyseTurnDecision:
 
         # test5 top set some flush on straight completed turn
         # other turn I have set on completed straight
-        if (AMHOT.top_set_some_flush_draw_straight_completed_turn1 and AMHOT.turned_some_set_with_something_completed_turn2) or \
-            (AMHOT.top_set_some_flush_draw_straight_completed_turn2 and AMHOT.turned_some_set_with_something_completed_turn1):
+        if (AMHOT.turned_top_set_some_flush_draw_straight_completed_turn1 and AMHOT.turned_some_set_with_something_completed_turn2) or \
+            (AMHOT.turned_top_set_some_flush_draw_straight_completed_turn2 and AMHOT.turned_some_set_with_something_completed_turn1):
             if in_position:
                 if not guy_to_right_bet_size:
                     return True, 'BET', False
