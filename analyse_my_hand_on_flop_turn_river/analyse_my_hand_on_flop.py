@@ -225,8 +225,8 @@ class AnalyseFlopDecision:
                 AMHOF.flopped_nut_house_lower_card_paired_flop1, AMHOF.flopped_nut_house_lower_card_paired_flop2,
                 AMHOF.flopped_nut_house_on_flop1, AMHOF.flopped_nut_house_on_flop2,
                 AMHOF.flopped_locked_nut_house_on_flop1, AMHOF.flopped_locked_nut_house_on_flop2,
-                AMHOF.trips_tcp_not_shared_flop1, AMHOF.trips_tcp_not_shared_flop2,
-                AMHOF.trips_bcp_not_shared_flop1, AMHOF.trips_bcp_not_shared_flop2,
+                AMHOF.flopped_trips_tcp_not_shared_flop1, AMHOF.flopped_trips_tcp_not_shared_flop2,
+                AMHOF.flopped_trips_bcp_not_shared_flop1, AMHOF.flopped_trips_bcp_not_shared_flop2,
                 AMHOF.flopped_trips_bcp_flop1, AMHOF.flopped_trips_bcp_flop2
             ]):
                 return 'BET', False
@@ -263,8 +263,8 @@ class AnalyseFlopDecision:
 
         # bot_run8 scenario2_trips_top_card_paired_fourth_card_on_other_flop
         # I am only losing if someone has the under-house on the flop I have trips on
-        if (AMHOF.trips_tcp_not_shared_flop1 and (AMHOF.nothing_completed_flop2 or any([hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary]))) or \
-                (AMHOF.trips_tcp_not_shared_flop2 and (AMHOF.nothing_completed_flop1 or any([hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop1_summary]))):
+        if (AMHOF.flopped_trips_tcp_not_shared_flop1 and (AMHOF.nothing_completed_flop2 or any([hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary]))) or \
+                (AMHOF.flopped_trips_tcp_not_shared_flop2 and (AMHOF.nothing_completed_flop1 or any([hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop1_summary]))):
             # I have trips on top card paired flop and the fourth card to make trips is on the other flop!
             # I think the only caution is if other flop is completed. But even then I'd get it in.
             if in_position:
@@ -278,14 +278,14 @@ class AnalyseFlopDecision:
                     else:
                         return 'BET', True  # if I am OOP to bettor I prefer a raise than call.
         # Same as above but IF OTHER FLOP IS completed, play with more caution and hit the house first before going ham
-        if (AMHOF.trips_tcp_not_shared_flop1 and (AMHOF.is_board_paired_on_flop2 or AMHOF.is_flush_completed_on_flop2)) or \
-                (AMHOF.trips_tcp_not_shared_flop2 and (AMHOF.is_board_paired_on_flop1 or AMHOF.is_flush_completed_on_flop1)):
+        if (AMHOF.flopped_trips_tcp_not_shared_flop1 and (AMHOF.is_board_paired_on_flop2 or AMHOF.is_flush_completed_on_flop2)) or \
+                (AMHOF.flopped_trips_tcp_not_shared_flop2 and (AMHOF.is_board_paired_on_flop1 or AMHOF.is_flush_completed_on_flop1)):
             if in_position:
                 if not guy_to_right_bet_size:
                     return 'BET', False
                 # I have trips one flop and something rated on other flop that is completed
-                if (AMHOF.trips_tcp_not_shared_flop1 and (any([hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary])) or AMHOF.flopped_any_flush_flop2) or \
-                        (AMHOF.trips_tcp_not_shared_flop2 and (any([hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop2_summary]) or AMHOF.flopped_any_flush_flop1)):
+                if (AMHOF.flopped_trips_tcp_not_shared_flop1 and (any([hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary])) or AMHOF.flopped_any_flush_flop2) or \
+                        (AMHOF.flopped_trips_tcp_not_shared_flop2 and (any([hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop2_summary]) or AMHOF.flopped_any_flush_flop1)):
                     if not guy_to_right_bet_size:
                         return 'BET', False
                     else:
@@ -298,7 +298,7 @@ class AnalyseFlopDecision:
         # something strong but don't think I want to unless SPR is low.
         # Final thoughts are that this is a small/medium pot hand.
         # I don't want to go crazy as I could be dominated.
-        if AMHOF.trips_bcp_not_shared_flop1 or AMHOF.trips_bcp_not_shared_flop2:
+        if AMHOF.flopped_trips_bcp_not_shared_flop1 or AMHOF.flopped_trips_bcp_not_shared_flop2:
             if in_position:
                 if not guy_to_right_bet_size:
                     # If not in position, check, and once it has checked around, on the turn you can BET

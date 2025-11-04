@@ -148,13 +148,6 @@ class FlopHelper:
         self.low_closed_straight_on_flop_gen = self.low_closed_straight_on_flop()
         self.low_closed_straight_on_flop1 = self.low_closed_straight_on_flop_gen[0]
         self.low_closed_straight_on_flop2 = self.low_closed_straight_on_flop_gen[1]
-        
-        # flopped top pair with overs that do not complete straight, other two flop cards are low
-        # e.g. J 3 4 and I have A Q J 10 7 5
-        # Inspiration for this is nbr_23_scenario9
-        self.flopped_top_pair_with_three_overs_to_two_low_nums_gen = self.flopped_top_pair_with_three_overs_to_two_low_nums()
-        self.flopped_top_pair_with_three_overs_to_two_low_nums_flop1 = self.flopped_top_pair_with_three_overs_to_two_low_nums_gen[0]
-        self.flopped_top_pair_with_three_overs_to_two_low_nums_flop2 = self.flopped_top_pair_with_three_overs_to_two_low_nums_gen[1]
 
 
     def nullify_straight_flush_board_pair(self):
@@ -1228,6 +1221,13 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_top_pair_with_4_overcards_do_not_complete_straight_flop1 = self.flopped_top_pair_with_4_overcards_do_not_complete_straight[0]
         self.flopped_top_pair_with_4_overcards_do_not_complete_straight_flop2 = self.flopped_top_pair_with_4_overcards_do_not_complete_straight[1]
 
+        # flopped top pair with overs that do not complete straight, other two flop cards are low
+        # e.g. J 3 4 and I have A Q J 10 7 5
+        # Inspiration for this is nbr_23_scenario9
+        self.flopped_top_pair_with_three_overs_to_two_low_nums_gen = self.flopped_top_pair_with_three_overs_to_two_low_nums()
+        self.flopped_top_pair_with_three_overs_to_two_low_nums_flop1 = self.flopped_top_pair_with_three_overs_to_two_low_nums_gen[0]
+        self.flopped_top_pair_with_three_overs_to_two_low_nums_flop2 = self.flopped_top_pair_with_three_overs_to_two_low_nums_gen[1]
+
         # Flopped made flushes
         self.how_nutted_is_my_flush_generator = self.how_nutted_is_my_flush()
         self.how_nutted_is_my_flush_flop1 = self.how_nutted_is_my_flush_generator[0]
@@ -1315,13 +1315,13 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_locked_house_bcp_above_queen_flop2 = self.flopped_locked_house_bcp_above_queen_gen[1]
 
         # trips top card paired non-shared
-        self.trips_tcp_not_shared_flop_generator = self.trips_tcp_not_shared_flop()
-        self.trips_tcp_not_shared_flop1 = self.trips_tcp_not_shared_flop_generator[0]
-        self.trips_tcp_not_shared_flop2 = self.trips_tcp_not_shared_flop_generator[1]
+        self.flopped_trips_tcp_not_shared_flop_gen = self.trips_tcp_not_shared_flop()
+        self.flopped_trips_tcp_not_shared_flop1 = self.flopped_trips_tcp_not_shared_flop_gen[0]
+        self.flopped_trips_tcp_not_shared_flop2 = self.flopped_trips_tcp_not_shared_flop_gen[1]
         # trips bottom card paired non-shared
-        self.trips_bcp_not_shared_flop_generator = self.trips_bcp_not_shared_flop()
-        self.trips_bcp_not_shared_flop1 = self.trips_bcp_not_shared_flop_generator[0]
-        self.trips_bcp_not_shared_flop2 = self.trips_bcp_not_shared_flop_generator[1]
+        self.flopped_trips_bcp_not_shared_flop_gen = self.trips_bcp_not_shared_flop()
+        self.flopped_trips_bcp_not_shared_flop1 = self.flopped_trips_bcp_not_shared_flop_gen[0]
+        self.flopped_trips_bcp_not_shared_flop2 = self.flopped_trips_bcp_not_shared_flop_gen[1]
 
         # house bottom card paired non-shared e.g. 8 5 5 on flop and I have 8 5, and 5 on other flop
         self.house_bcp_not_shared_flop_generator = self.house_bcp_not_shared_flop()
@@ -1394,14 +1394,12 @@ class FillHandOnFlop(FlopHelper):
 
         # nut straight on non-rainbow or OPEN straight; but not both (if both then straight is very weak)
         self.flopped_nut_straight_on_open_or_non_rainbow_flop_gen = self.flopped_nut_straight_on_open_or_non_rainbow_flop()
-        self.flopped_nut_straight_on_open_or_non_rainbow_flop1 = \
-        self.flopped_nut_straight_on_open_or_non_rainbow_flop_gen[0]
-        self.flopped_nut_straight_on_open_or_non_rainbow_flop2 = \
-        self.flopped_nut_straight_on_open_or_non_rainbow_flop_gen[1]
+        self.flopped_nut_straight_on_open_or_non_rainbow_flop1 = self.flopped_nut_straight_on_open_or_non_rainbow_flop_gen[0]
+        self.flopped_nut_straight_on_open_or_non_rainbow_flop2 = self.flopped_nut_straight_on_open_or_non_rainbow_flop_gen[1]
 
-        self.nut_straight_closed_non_rainbow_flop_no_flush_redraw_generator = self.nut_straight_closed_non_rainbow_flop_no_flush_redraw()
-        self.nut_straight_closed_non_rainbow_flop1_no_flush_redraw = self.nut_straight_closed_non_rainbow_flop_no_flush_redraw_generator[0]
-        self.nut_straight_closed_non_rainbow_flop2_no_flush_redraw = self.nut_straight_closed_non_rainbow_flop_no_flush_redraw_generator[1]
+        self.flopped_nut_straight_closed_non_rainbow_flop_no_flush_redraw_gen = self.nut_straight_closed_non_rainbow_flop_no_flush_redraw()
+        self.flopped_nut_straight_closed_non_rainbow_flop1_no_flush_redraw = self.flopped_nut_straight_closed_non_rainbow_flop_no_flush_redraw_gen[0]
+        self.flopped_nut_straight_closed_non_rainbow_flop2_no_flush_redraw = self.flopped_nut_straight_closed_non_rainbow_flop_no_flush_redraw_gen[1]
 
         # Straight helper for semi-bluff I have set on one flop
         # which completes CLOSED straight on other flop
@@ -1425,13 +1423,13 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_nut_flush_nut_wrap_flop1 = self.flopped_nut_flush_nut_wrap_gen[0]
         self.flopped_nut_flush_nut_wrap_flop2 = self.flopped_nut_flush_nut_wrap_gen[1]
 
-        self.open_ended_nut_straight_draw_flop_gen = self.open_ended_nut_straight_draw_flop()
-        self.flopped_open_ended_nut_straight_draw_flop1 = self.open_ended_nut_straight_draw_flop_gen[0]
-        self.flopped_open_ended_nut_straight_draw_flop2 = self.open_ended_nut_straight_draw_flop_gen[1]
+        self.flopped_open_ended_nut_straight_draw_flop_gen = self.open_ended_nut_straight_draw_flop()
+        self.flopped_open_ended_nut_straight_draw_flop1 = self.flopped_open_ended_nut_straight_draw_flop_gen[0]
+        self.flopped_open_ended_nut_straight_draw_flop2 = self.flopped_open_ended_nut_straight_draw_flop_gen[1]
 
-        self.nut_flush_draw_and_open_ended_straight_generator = self.nut_flush_draw_and_open_ended_straight()
-        self.flopped_nut_flush_draw_and_open_ended_straight_flop1 = self.nut_flush_draw_and_open_ended_straight_generator[0]
-        self.flopped_nut_flush_draw_and_open_ended_straight_flop2 = self.nut_flush_draw_and_open_ended_straight_generator[1]
+        self.flopped_nut_flush_draw_and_open_ended_straight_gen = self.nut_flush_draw_and_open_ended_straight()
+        self.flopped_nut_flush_draw_and_open_ended_straight_flop1 = self.flopped_nut_flush_draw_and_open_ended_straight_gen[0]
+        self.flopped_nut_flush_draw_and_open_ended_straight_flop2 = self.flopped_nut_flush_draw_and_open_ended_straight_gen[1]
 
         self.AKQJ10_wrap_nut_flush_draw_generator = self.AKQJ10_wrap_nut_flush_draw()
         self.AKQJ10_wrap_nut_flush_draw_flop1 = self.AKQJ10_wrap_nut_flush_draw_generator[0]
@@ -1590,14 +1588,14 @@ class FillHandOnFlop(FlopHelper):
         # MADE NUTS BUT LIKELY TO CHANGE
         # flop1
         hand_ratings_flop1_made['made_nuts_but_likely_to_change']['flopped_top_set_two_toned_flop1'] = self.flopped_top_set_two_toned_flop1
-        hand_ratings_flop1_made['made_nuts_but_likely_to_change']['nut_straight_closed_non_rainbow_flop1_no_flush_redraw'] = self.nut_straight_closed_non_rainbow_flop1_no_flush_redraw
+        hand_ratings_flop1_made['made_nuts_but_likely_to_change']['flopped_nut_straight_closed_non_rainbow_flop1_no_flush_redraw'] = self.flopped_nut_straight_closed_non_rainbow_flop1_no_flush_redraw
         hand_ratings_flop1_made['made_nuts_but_likely_to_change']['nut_AKQJ10_straight_non_rainbow_flop1_no_flush_redraw'] = self.nut_AKQJ10_straight_non_rainbow_flop1_no_flush_redraw
         hand_ratings_flop1_made['made_nuts_but_likely_to_change']['flopped_nut_house_on_flop1'] = self.flopped_nut_house_on_flop1
         hand_ratings_flop1_made['made_nuts_but_likely_to_change']['flopped_nut_straight_on_open_or_non_rainbow_flop1'] = self.flopped_nut_straight_on_open_or_non_rainbow_flop1
 
         # flop2
         hand_ratings_flop2_made['made_nuts_but_likely_to_change']['flopped_top_set_two_toned_flop2'] = self.flopped_top_set_two_toned_flop2
-        hand_ratings_flop2_made['made_nuts_but_likely_to_change']['nut_straight_closed_non_rainbow_flop2_no_flush_redraw'] = self.nut_straight_closed_non_rainbow_flop2_no_flush_redraw
+        hand_ratings_flop2_made['made_nuts_but_likely_to_change']['flopped_nut_straight_closed_non_rainbow_flop2_no_flush_redraw'] = self.flopped_nut_straight_closed_non_rainbow_flop2_no_flush_redraw
         hand_ratings_flop2_made['made_nuts_but_likely_to_change']['nut_AKQJ10_straight_non_rainbow_flop2_no_flush_redraw'] = self.nut_AKQJ10_straight_non_rainbow_flop2_no_flush_redraw
         hand_ratings_flop2_made['made_nuts_but_likely_to_change']['flopped_nut_house_on_flop2'] = self.flopped_nut_house_on_flop2
         hand_ratings_flop2_made['made_nuts_but_likely_to_change']['flopped_nut_straight_on_open_or_non_rainbow_flop2'] = self.flopped_nut_straight_on_open_or_non_rainbow_flop2
