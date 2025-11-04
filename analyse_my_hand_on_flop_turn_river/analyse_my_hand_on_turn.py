@@ -955,9 +955,9 @@ class AnalyseTurnDecision:
         # Not necessarily <= 4, but do check if flush draw, straight is not completed and that I AM last to act.
         if extra_information.get('checked_on_flop') and not guy_to_right_bet_size:
             if in_position:
-                if (AMHOT.did_board_pair_on_turn1 and not AMHOT.board_pair_top_card_turn1 and AMHOT.board_paired_turn1_card_on_turn2 and \
+                if (AMHOT.did_board_pair_on_turn1 and not AMHOT.board_pair_top_card_turn1 and AMHOT.board_paired_turn1_card_on_turn2 and
                         ((AMHOT.turned_flush_draw_above_ten_turn2 and not AMHOT.did_straight_complete_on_turn2) or AMHOT.turned_any_straight_draw_turn2)) or \
-                    (AMHOT.did_board_pair_on_turn2 and not AMHOT.board_pair_top_card_turn2 and AMHOT.board_paired_turn2_card_on_turn1 and \
+                    (AMHOT.did_board_pair_on_turn2 and not AMHOT.board_pair_top_card_turn2 and AMHOT.board_paired_turn2_card_on_turn1 and
                         ((AMHOT.turned_flush_draw_above_ten_turn1 and not AMHOT.did_straight_complete_on_turn1) or AMHOT.turned_any_straight_draw_turn1)):
                     if not guy_to_right_bet_size and in_position:
                         return 'BET', False
@@ -1540,8 +1540,8 @@ class AnalyseTurnDecision:
         # completed board - this is crucial; if not, then take free card if you are OOP especially
         # bot_run60_scenario2
         # Top set nothing completely one turn, and other turn any flush draw and any two pairs on straight completed turn -> BET GET IT IN
-        if (AMHOT.turned_top_set_nothing_completed_turn1 and AMHOT.did_straight_complete_on_turn2 and ((AMHOT.turned_nut_flush_draw_turn2 or AMHOT.turned_some_flush_draw_on_turn2) and (AMHOT.turned_some_set_turn2 or AMHOT.any_two_pair_in_my_hand_turn2))) or \
-            (AMHOT.turned_top_set_nothing_completed_turn2 and AMHOT.did_straight_complete_on_turn1 and ((AMHOT.turned_nut_flush_draw_turn1 or AMHOT.turned_some_flush_draw_on_turn1) and (AMHOT.turned_some_set_turn1 or AMHOT.any_two_pair_in_my_hand_turn1))):
+        if (AMHOT.turned_top_set_nothing_completed_turn1 and AMHOT.did_straight_complete_on_turn2 and ((AMHOT.turned_nut_flush_draw_turn2 or AMHOT.turned_some_flush_draw_on_turn2) and (AMHOT.turned_some_set_turn2 or AMHOT.turned_any_two_pair_in_my_hand_turn2))) or \
+            (AMHOT.turned_top_set_nothing_completed_turn2 and AMHOT.did_straight_complete_on_turn1 and ((AMHOT.turned_nut_flush_draw_turn1 or AMHOT.turned_some_flush_draw_on_turn1) and (AMHOT.turned_some_set_turn1 or AMHOT.turned_any_two_pair_in_my_hand_turn1))):
             return 'BET', False
         # Similar to above but on other turn I have only a set or nut/second nut flush draw on straight completed board
         # If full ring I prefer a check? so no need to code it, unless someone bets?
@@ -1601,9 +1601,9 @@ class AnalyseTurnDecision:
         # N.B. I don't add condition that I have flush draw on top set board because of low SPR
         # TODO:maybe: add later weird straight completing on other board because that's what happened in the scenario.
         if (AMHOT.turned_top_set_nothing_completed_turn1 and not AMHOF.is_straight_completed_on_flop2 and AMHOT.turned_some_flush_draw_on_turn2 and (
-                AMHOT.turned_some_set_turn2 or AMHOT.any_two_pair_in_my_hand_turn2 or AMHOT.turned_any_straight_draw_turn2 or AMHOT.turned_some_wrap_draw_turn2)) or \
+                AMHOT.turned_some_set_turn2 or AMHOT.turned_any_two_pair_in_my_hand_turn2 or AMHOT.turned_any_straight_draw_turn2 or AMHOT.turned_some_wrap_draw_turn2)) or \
             (AMHOT.turned_top_set_nothing_completed_turn2 and not AMHOF.is_straight_completed_on_flop1 and AMHOT.turned_some_flush_draw_on_turn1 and (
-                AMHOT.turned_some_set_turn1 or AMHOT.any_two_pair_in_my_hand_turn1 or AMHOT.turned_any_straight_draw_turn1 or AMHOT.turned_some_wrap_draw_turn1)):
+                AMHOT.turned_some_set_turn1 or AMHOT.turned_any_two_pair_in_my_hand_turn1 or AMHOT.turned_any_straight_draw_turn1 or AMHOT.turned_some_wrap_draw_turn1)):
             # do not change 2.2
             # TODO: make sure follow on river, I go all in no matter what from here
             if my_SPR_before_any_betting <= 2.2 or higest_SPR_of_other_players_in_pot <= 2.2:
@@ -1711,11 +1711,11 @@ class AnalyseTurnDecision:
         # to check that the nums are different in order to get it in, otherwise better to CALL or FOLD to a bet (CALL I reckon too much equity).
         # As someone having two nut straights is not unlikely.
         if (AMHOT.turned_nut_straight_turn1 and (AMHOT.turned_nut_flush_draw_turn1 or AMHOT.turned_second_nut_flush_draw_turn1 or AMHOT.turned_some_set_turn1) and
-                (AMHOT.turned_nut_flush_draw_turn2 or AMHOT.turned_second_nut_flush_draw_turn2) and (AMHOT.turned_top_two_pair_regardless_of_straight_compl_turn2 or
-                    AMHOT.turned_two_pair_with_top_pair_regardless_of_straight_compl_turn2)) or \
+                (AMHOT.turned_nut_flush_draw_turn2 or AMHOT.turned_second_nut_flush_draw_turn2) and (AMHOT.turned_top_two_pair_turn2 or
+                    AMHOT.turned_two_pair_with_top_pair_turn2)) or \
             (AMHOT.turned_nut_straight_turn2 and (AMHOT.turned_nut_flush_draw_turn2 or AMHOT.turned_second_nut_flush_draw_turn2 or AMHOT.turned_some_set_turn2) and
-                (AMHOT.turned_nut_flush_draw_turn1 or AMHOT.turned_second_nut_flush_draw_turn1) and (AMHOT.turned_top_two_pair_regardless_of_straight_compl_turn1 or
-                     AMHOT.turned_two_pair_with_top_pair_regardless_of_straight_compl_turn1)):
+                (AMHOT.turned_nut_flush_draw_turn1 or AMHOT.turned_second_nut_flush_draw_turn1) and (AMHOT.turned_top_two_pair_turn1 or
+                     AMHOT.turned_two_pair_with_top_pair_turn1)):
             if not AMHOT.nut_straight_nums_made_up_of_all_different_nums_gen:
                 if guy_to_right_bet_size:
                     # N.B. Worth reconsidering if this goes wrong, but I am going to continue if ppl three-bet too.
@@ -1958,9 +1958,9 @@ class AnalyseTurnDecision:
         # N.B. can make this a 'catch-all' where I have nut straight on one turn, and SPR is high
         # ************
         if (AMHOT.turned_nut_straight_turn1 and AMHOT.open_or_closed_straight_turn1=='C' and AMHOT.turned_flush_draw_above_ten_turn2 and (
-                AMHOT.turned_overpair_to_any_turn2 or AMHOT.any_two_pair_in_my_hand_turn2 or AMHOT.turned_any_straight_draw_turn2 or AMHOT.turned_inside_straight_draw_turn2)) or \
+                AMHOT.turned_overpair_to_any_turn2 or AMHOT.turned_any_two_pair_in_my_hand_turn2 or AMHOT.turned_any_straight_draw_turn2 or AMHOT.turned_inside_straight_draw_turn2)) or \
             (AMHOT.turned_nut_straight_turn2 and AMHOT.open_or_closed_straight_turn2=='C' and AMHOT.turned_flush_draw_above_ten_turn1 and (
-                    AMHOT.turned_overpair_to_any_turn1 or AMHOT.any_two_pair_in_my_hand_turn1 or AMHOT.turned_any_straight_draw_turn1 or AMHOT.turned_inside_straight_draw_turn1)):
+                    AMHOT.turned_overpair_to_any_turn1 or AMHOT.turned_any_two_pair_in_my_hand_turn1 or AMHOT.turned_any_straight_draw_turn1 or AMHOT.turned_inside_straight_draw_turn1)):
             if guy_to_right_bet_size:
                 if not has_it_been_three_bet and my_SPR_before_any_betting >= 6:
                     return 'CALL', False
@@ -2177,17 +2177,17 @@ class AnalyseTurnDecision:
         # SPR's are quite high and we are short-handed 3-ways.
         # my spr is about 9, but can code about 6 for a call.
         if (AMHOT.open_or_closed_straight_turn1=='O' and AMHOT.turned_nut_straight_draw_turn1 and AMHOT.turn1_rainbow and
-                AMHOT.any_two_pair_in_my_hand_turn2 and AMHOT.turned_some_flush_draw_on_turn2) or \
+                AMHOT.turned_any_two_pair_in_my_hand_turn2 and AMHOT.turned_some_flush_draw_on_turn2) or \
             (AMHOT.open_or_closed_straight_turn2=='O' and AMHOT.turned_nut_straight_draw_turn2 and AMHOT.turn2_rainbow and
-                AMHOT.any_two_pair_in_my_hand_turn1 and AMHOT.turned_some_flush_draw_on_turn1):
+                AMHOT.turned_any_two_pair_in_my_hand_turn1 and AMHOT.turned_some_flush_draw_on_turn1):
             if my_SPR_before_any_betting >= 6 and no_players_in_pot <= 3: # no need to check other's SPR as long as mine is high enough?
                 if guy_to_right_bet_size and not has_it_been_three_bet:
                     return 'CALL', False
         # Exactly same as above, but I have nut wrap instead of just flush draw!
         if (AMHOT.open_or_closed_straight_turn1=='O' and AMHOT.turned_nut_wrap_draw_turn1 and AMHOT.turn1_rainbow and
-                AMHOT.any_two_pair_in_my_hand_turn2 and AMHOT.turned_some_flush_draw_on_turn2) or \
+                AMHOT.turned_any_two_pair_in_my_hand_turn2 and AMHOT.turned_some_flush_draw_on_turn2) or \
             (AMHOT.open_or_closed_straight_turn2=='O' and AMHOT.turned_nut_wrap_draw_turn2 and AMHOT.turn2_rainbow and
-                AMHOT.any_two_pair_in_my_hand_turn1 and AMHOT.turned_some_flush_draw_on_turn1):
+                AMHOT.turned_any_two_pair_in_my_hand_turn1 and AMHOT.turned_some_flush_draw_on_turn1):
             if my_SPR_before_any_betting >= 6: # no need to check other's SPR as long as mine is high enough?
                 if guy_to_right_bet_size and not has_it_been_three_bet:
                     return 'CALL', False
@@ -3000,8 +3000,8 @@ class AnalyseTurnDecision:
         # new_bot_run23_scenario5;
         # Either multi-way and more than one shown interest in pot or I am IP; SPR >= 8 (so bet is not so big)
         # Nut wrap on any turn, and other turn I have any two pair with inside nut straight draw OR two pair with top pair
-        if (AMHOT.turned_nut_wrap_draw_turn1 and ((AMHOT.any_two_pair_in_my_hand_turn2 and AMHOT.turned_inside_straight_draw_turn2) or AMHOT.turned_two_pair_with_top_pair_turn2)) or \
-            (AMHOT.turned_nut_wrap_draw_turn2 and ((AMHOT.any_two_pair_in_my_hand_turn1 and AMHOT.turned_inside_straight_draw_turn1) or AMHOT.turned_two_pair_with_top_pair_turn1)):
+        if (AMHOT.turned_nut_wrap_draw_turn1 and ((AMHOT.turned_any_two_pair_in_my_hand_turn2 and AMHOT.turned_inside_straight_draw_turn2) or AMHOT.turned_two_pair_with_top_pair_turn2)) or \
+            (AMHOT.turned_nut_wrap_draw_turn2 and ((AMHOT.turned_any_two_pair_in_my_hand_turn1 and AMHOT.turned_inside_straight_draw_turn1) or AMHOT.turned_two_pair_with_top_pair_turn1)):
             if my_SPR_before_any_betting >= 8 and guy_to_right_bet_size and not has_it_been_three_bet:
                 if in_position or [chips_detection[pos] for pos in chips_detection if pos != my_position].count(True) >= 2:
                     return 'CALL', False

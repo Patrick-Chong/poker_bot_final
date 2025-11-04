@@ -37,12 +37,12 @@ class AnalyseFlopDecision:
         # Can't think of a scenario where I would want to raise? Draw heavy heads up maybe?
         # I think overall better to call.
         # After some thought if SPR between 1 and 6, and heads up, then raise and try get it in
-        if AMHOF.nut_house_not_shared_flop1 or AMHOF.nut_house_not_shared_flop2:
+        if AMHOF.flopped_nut_house_not_shared_flop1 or AMHOF.flopped_nut_house_not_shared_flop2:
             if no_players_in_pot == 2:
                 if my_SPR_before_any_betting <= 6 and highest_SPR_of_other_players_in_pot <= 6:
                     # Idea here is to raise and get it in before turn changes or completes something on other board, where opp is drawing!
-                    if (AMHOF.nut_house_not_shared_flop1 and AMHOF.nothing_completed_flop2) or \
-                            (AMHOF.nut_house_not_shared_flop2 and AMHOF.nothing_completed_flop1):
+                    if (AMHOF.flopped_nut_house_not_shared_flop1 and AMHOF.nothing_completed_flop2) or \
+                            (AMHOF.flopped_nut_house_not_shared_flop2 and AMHOF.nothing_completed_flop1):
                         return 'BET', False
             if no_players_in_pot > 2 and guy_to_right_bet_size:
                 return 'CALL', False
@@ -187,9 +187,9 @@ class AnalyseFlopDecision:
         # NOTE: WE ARE IN THIS FUNCTION if my_SPR_before_any_bet or the highest_SPR_of_opp in pot is <= 4.5
 
         # dr4 scenario2 nut straight closed one flop, other flop rainbow flop with top pair (or any two pair) and open-ended straight draw
-        if (AMHOF.flopped_nut_straight_flop1 and AMHOF.open_or_closed_straight_flop1=='C' and AMHOF.is_flop2_rainbow and AMHOF.open_ended_nut_straight_draw_flop2 and
+        if (AMHOF.flopped_nut_straight_flop1 and AMHOF.open_or_closed_straight_flop1=='C' and AMHOF.is_flop2_rainbow and AMHOF.flopped_open_ended_nut_straight_draw_flop2 and
                 (AMHOF.flopped_any_two_pair_flop2 or AMHOF.flop2_nums[0] in self.num_list)) or \
-            (AMHOF.flopped_nut_straight_flop2 and AMHOF.open_or_closed_straight_flop2 == 'C' and AMHOF.is_flop1_rainbow and AMHOF.open_ended_nut_straight_draw_flop1 and
+            (AMHOF.flopped_nut_straight_flop2 and AMHOF.open_or_closed_straight_flop2 == 'C' and AMHOF.is_flop1_rainbow and AMHOF.flopped_open_ended_nut_straight_draw_flop1 and
                 (AMHOF.flopped_any_two_pair_flop1 or AMHOF.flop1_nums[0] in self.num_list)):
             if not guy_to_right_bet_size:
                 return True, 'BET', False
@@ -254,7 +254,7 @@ class AnalyseFlopDecision:
                     return 'CALL', False
 
         # I have non-shared nut house on flop (i.e. absolute nuts non-shared)
-        if AMHOF.nut_house_not_shared_flop1 or AMHOF.nut_house_not_shared_flop2:
+        if AMHOF.flopped_nut_house_not_shared_flop1 or AMHOF.flopped_nut_house_not_shared_flop2:
             # later can add more complex stuff if other board is completed etc, but for now bet/check-raise and get it in.
             if guy_to_right_bet_size and am_i_in_position_to_bettor:
                 # PRINT more money by calling and letting him bet and others behind me also come in
@@ -592,8 +592,8 @@ class AnalyseFlopDecision:
 
         # SEMI-Bluff
         # late_December_2024 Scenario2; trips one board and nut flush draw other
-        if (AMHOF.flopped_trips_flop1 and AMHOF.nut_flush_draw_flop2) or \
-                (AMHOF.flopped_trips_flop2 and AMHOF.nut_flush_draw_flop1):
+        if (AMHOF.flopped_trips_flop1 and AMHOF.flopped_nut_flush_draw_flop2) or \
+                (AMHOF.flopped_trips_flop2 and AMHOF.flopped_nut_flush_draw_flop1):
             if in_position:
                 if not guy_to_right_bet_size:
                     return 'BET', False
@@ -2273,9 +2273,9 @@ class AnalyseFlopDecision:
         # other flop I have AKQJ10 wrap but there is a flush draw on flop that I do not have
         # N.B. Some food for thought; I like this BET because I am in position so even if someone calls I have advantage
         # going into future streets, so make it strict that I am last to act.
-        if (AMHOF.flopped_second_nut_straight_flop1 and AMHOF.is_flop1_rainbow and AMHOF.open_or_closed_straight_flop1=='C' and \
+        if (AMHOF.flopped_second_nut_straight_flop1 and AMHOF.is_flop1_rainbow and AMHOF.open_or_closed_straight_flop1=='C' and
             AMHOF.nut_AKQJ10_straight_non_rainbow_flop2_no_flush_redraw) or \
-            (AMHOF.flopped_second_nut_straight_flop2 and AMHOF.is_flop2_rainbow and AMHOF.open_or_closed_straight_flop2=='C' and \
+            (AMHOF.flopped_second_nut_straight_flop2 and AMHOF.is_flop2_rainbow and AMHOF.open_or_closed_straight_flop2=='C' and
             AMHOF.nut_AKQJ10_straight_non_rainbow_flop1_no_flush_redraw):
             if no_players_to_act_ahead_of_me == 0:
                 if not guy_to_right_bet_size:
@@ -2440,8 +2440,8 @@ class AnalyseFlopDecision:
         # inspo old_bot_run_7_scenario6;
         # overhouse one flop, other flop top set; I am IP checked to me, I should check too to faint weakness
         # Betting doesn't achieve much
-        if (AMHOF.overhouse_on_flop1 and AMHOF.flopped_what_set_flop2=='top') or \
-              (AMHOF.overhouse_on_flop2 and AMHOF.flopped_what_set_flop1 =='top'):
+        if (AMHOF.flopped_overhouse_on_flop1 and AMHOF.flopped_what_set_flop2=='top') or \
+              (AMHOF.flopped_overhouse_on_flop2 and AMHOF.flopped_what_set_flop1 =='top'):
             if in_position and not guy_to_right_bet_size and no_players_in_pot > 2:
                 print('my hand is too strong, checking to faint weakness')
                 logging.info('my hand is too strong, checking to faint weakness')
@@ -3129,7 +3129,7 @@ class AnalyseFlopDecision:
         # top two pair one flop where second card is >= 10 ; rainbow flop
         # Other flop I have second nut flush draw with inside straight draw, just top pair.
         if ((AMHOF.flopped_top_two_pair_flop1 and 14 in AMHOF.flop1_nums and AMHOF.is_flop1_rainbow and 14 in AMHOF.flop2_nums and
-             AMHOF.flopped_second_nut_flush_draw_flop2 and (AMHOF.flopped_inside_straight_draw_on_flop2 or AMHOF.flopped_any_straight_or_wrap_draw_flop2)) or \
+             AMHOF.flopped_second_nut_flush_draw_flop2 and (AMHOF.flopped_inside_straight_draw_on_flop2 or AMHOF.flopped_any_straight_or_wrap_draw_flop2)) or
             (AMHOF.flopped_top_two_pair_flop2 and 14 in AMHOF.flop2_nums and AMHOF.is_flop2_rainbow and 14 in AMHOF.flop1_nums and
              AMHOF.flopped_second_nut_flush_draw_flop1 and (AMHOF.flopped_inside_straight_draw_on_flop1 or AMHOF.flopped_any_straight_or_wrap_draw_flop1))):
             if in_position:
@@ -3194,7 +3194,7 @@ class AnalyseFlopDecision:
 
         # new_bot_run5_scenario6 second nut wrap, but it makes the nut wrap with lowest card on rainbow flop
         # Other flop one toned-flush draw, I have top two pair and the top pair is K
-        if (AMHOF.flopped_second_nut_wrap_making_nut_wrap_with_lowest_flop1 and AMHOF.is_flop1_rainbow and AMHOF.top_two_pair_with_ace_or_king_flop2 or \
+        if (AMHOF.flopped_second_nut_wrap_making_nut_wrap_with_lowest_flop1 and AMHOF.is_flop1_rainbow and AMHOF.top_two_pair_with_ace_or_king_flop2 or
                 (AMHOF.flopped_second_nut_wrap_making_nut_wrap_with_lowest_flop2 and AMHOF.is_flop2_rainbow and AMHOF.top_two_pair_with_ace_or_king_flop1)):
             if no_players_in_pot <= 3 and no_players_to_act_ahead_of_me <= 1:
                 if not guy_to_right_bet_size:

@@ -420,35 +420,30 @@ class TestScenarios(TestTurnScenarios):
 # scenario9 45:43
     def test_old_bot_run_scenario9(self):
         """
-        TODO: change below.
-
         Check I am getting it in even against higher SPR.
-        """
-        my_position = 4
-        num_list = [12, 7, 7, 6, 5, 2]
-        suit_list = ['D', 'S', 'H', 'H', 'C', 'S']
-        big_blind = 0.2
 
-        turn1, turn2 = [[10, 'S'], [7, 'D'], [5, 'H'], [3, 'S']], [[8, 'D'], [7, 'C'], [6, 'D'], [4, 'C']]
-        pot_size = 4.5
-        total_pot_incl_bets = 9
-        biggest_bet = 4.5
-        chips_detection = {4: False, 5: False, 6: False, 1: False, 2: True, 3: False}
+        It's betting at this SPR, and at higher SPR :)
+        It is getting it in :)
+        """
+        my_position = 3
+        num_list = [14, 12, 11, 10, 5, 4]
+        suit_list = ['H', 'H', 'C', 'D', 'C', 'S']
+        big_blind = 0.4
+
+        turn1, turn2 = [[14, 'C'], [14, 'S'], [12, 'D'], [5, 'H']], [[12, 'C'], [11, 'H'], [8, 'C'], [4, 'D']]
+        pot_size = 21
+        chips_detection = {4: False, 5: False, 6: True, 1: False, 2: False, 3: False}
         guy_to_right_bet_size = True
         has_it_been_three_bet = False
-        fold_tracker = {5: True, 6: True, 1: True, 2: False, 3: True, 4: False}
-        no_players_to_act_ahead_of_me = 0
+        no_players_to_act_ahead_of_me = 1
         no_players_in_pot = 2
-        my_SPR_before_any_betting = 5.39
+        my_SPR_before_any_betting = 4.6
         SPR_of_table_not_including_me = {5: 0.0, 6: 0.0, 1: 0.0, 2: 5.53, 3: 0.0}
-        stack_tracker_start_of_street = {4: 24.25, 5: 0, 6: 0, 1: 0, 2: 24.89, 3: 0}
-        stack_tracker_my_turn_on_turn = {4: 0.0, 5: 0, 6: 0, 1: 0, 2: 0.0, 3: 0}
-        am_i_in_position_to_bettor = True
-        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': True,
-                             'checked_on_flop': False, 'pos_of_bettor_on_flop': 2, 'i_bet_on_turn': False,
-                             'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 2}
+        am_i_in_position_to_bettor = False
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': True, 'opp_bet_on_flop': True,
+                             'checked_on_flop': False, 'pos_of_bettor_on_flop': 2}
 
-        AMHOF = FillHandOnFlop(num_list, suit_list, [[10, 'S'], [5, 'H'], [3, 'S']], [[7, 'C'], [6, 'D'], [4, 'C']], my_position, extra_information)
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[14, 'S'], [12, 'D'], [5, 'H']], [[12, 'C'], [11, 'H'], [4, 'D']], my_position, extra_information)
 
 
         hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
