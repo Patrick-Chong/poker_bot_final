@@ -1144,7 +1144,6 @@ class AnalyseFlopDecision:
                                                   highest_SPR_of_other_players_in_pot, no_players_in_pot, chips_detection,
                                                   am_i_in_position_to_bettor, lowest_spr_of_bettors_and_callers, highest_spr_of_bettors_and_callers,
                                                   in_position):
-        breakpoint()
         # THis was sitting outside this function, so moving it in
         if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flopped_nut_straight_draw_flop2 and AMHOF.is_flop2_rainbow) or \
                 (AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.flopped_nut_straight_draw_flop1 and AMHOF.is_flop1_rainbow):
