@@ -603,7 +603,7 @@ class TestScenarios(TestFlopScenarios):
 
         It is betting in any situation if it is checked to me (it should not be so easily).
         TODO; change it! You should have something strong on BOTH or other should be dry and you have something
-        TODO: ALL GOOD, I AM ONLY BETTING IF SHORT-HANDED. SHOULD I?
+        TODO: ALL GOOD NOTHING TO DO, I AM ONLY BETTING IF SHORT-HANDED. SHOULD I? In position I think yes
         I don't like the BET out, unless it is against a short stack.
         Because I have nothing strong on the other flop; and my top set is on two toned; look at his hand, I wouldn't like my hand so
         much against his, if his SPR is higher.
@@ -660,9 +660,9 @@ class TestScenarios(TestFlopScenarios):
 
         If you look on it bets it on the turn bet I like the flop?
         """
-        my_position = 6
-        num_list = [13, 8, 7, 7, 6, 2]
-        suit_list = ['D', 'C', 'H', 'C', 'D', 'D']
+        my_position = 5
+        num_list = [14, 12, 7, 7, 6, 4]
+        suit_list = ['S', 'D', 'H', 'C', 'D', 'C']
         big_blind = 0.4
 
         flop1, flop2 = [[9, 'C'], [9, 'H'], [8, 'H']], [[14, 'C'], [13, 'H'], [13, 'C']]

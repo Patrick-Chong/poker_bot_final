@@ -731,6 +731,18 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                         else:
                             return 'CALL', False
 
+        # BLUFF catcher with good equity heads up; checked on flop and opp bet on turn, I am IP to him, heads up.
+        # old_bot_run5_scenario1; nut house with overhouse avail on turn,
+        # on river other board I hit some straight (non-nut); and board paired river I have second nut house with overhouses avail
+        # should call a bet (I THINK)
+        if extra_information.get('checked_on_flop') and extra_information.get('opp_bet_on_turn') and no_players_in_pot == 2 and am_i_in_position_to_bettor:
+            if (AMHOT.turned_nut_house_with_overhouse_avail_turn1 and
+                    (AMHOR.did_i_river_straight_on_river2 in ('some_straight', 'second_nut_straight'))) or \
+                (AMHOT.turned_nut_house_with_overhouse_avail_turn2 and
+                    (AMHOR.did_i_river_straight_on_river1 in ('some_straight', 'second_nut_straight'))):
+                if guy_to_right_bet_size:
+                    return 'CALL', False
+
         if guy_to_right_bet_size:
             return 'FOLD', False
         else:

@@ -459,8 +459,8 @@ class FillMyHandOnTurn:
 
         # overpair
         self.turned_overpair_to_any_turn_gen = self.turned_overpair_to_any_turn()
-        self.turned_overpair_to_any_turn1 = self.turned_any_houses_on_turn_gen[0]
-        self.turned_overpair_to_any_turn2 = self.turned_any_houses_on_turn_gen[1]
+        self.turned_overpair_to_any_turn1 = self.turned_overpair_to_any_turn_gen[0]
+        self.turned_overpair_to_any_turn2 = self.turned_overpair_to_any_turn_gen[1]
 
         # Did flush completed on board paired turn
         self.flush_completed_paired_turn_gen = self.flush_completed_paired_turn()
@@ -489,6 +489,9 @@ class FillMyHandOnTurn:
         self.turned_top_pair_with_overcards_that_do_not_complete_any_straight_turn2 = self.turned_top_pair_with_overcards_that_do_not_complete_any_straight_gen[2]
         self.overcards_in_num_list_do_not_complete_straight_turn2 = self.turned_top_pair_with_overcards_that_do_not_complete_any_straight_gen[3]
 
+        # inspo: old_bot_run5_scenario7; second nut flush draw + overpair + nothing completed -> rate it weaker_draw
+        self.turned_second_nut_flush_draw_overpair_noth_complete_turn1 = True if self.turned_second_nut_flush_draw_turn1 and self.turned_overpair_to_any_turn1 and self.nothing_completed_turn1 else False
+        self.turned_second_nut_flush_draw_overpair_noth_complete_turn2 = True if self.turned_second_nut_flush_draw_turn2 and self.turned_overpair_to_any_turn2 and self.nothing_completed_turn2 else False
 
     def my_hand_ratings_on_both_turns(self):
         hand_ratings_turn1_made = dict()
@@ -555,6 +558,8 @@ class FillMyHandOnTurn:
         hand_ratings_turn1_draw['weaker_draw']['turned_nut_flush_draw_inside_straight_draw_turn1'] = self.turned_nut_flush_draw_inside_straight_draw_turn1
         # bot_run40_scenario4turned_second_nut_flush_draw_straight_draw_turn1
         hand_ratings_turn1_draw['weaker_draw']['turned_second_nut_flush_draw_straight_draw_turn1'] = self.turned_second_nut_flush_draw_straight_draw_turn1
+        # old_bot_run5_scenario7;
+        hand_ratings_turn1_draw['weaker_draw']['turned_second_nut_flush_draw_overpair_noth_complete_turn1'] = self.turned_second_nut_flush_draw_overpair_noth_complete_turn1
         # bot_run42_scenario4
         hand_ratings_turn1_draw['weaker_draw']['turned_inside_straight_draw_two_pair_second_nut_flush_draw_turn1'] = self.turned_inside_straight_draw_two_pair_second_nut_flush_draw_turn1
         # bot_run40_scenario3
@@ -571,6 +576,7 @@ class FillMyHandOnTurn:
         hand_ratings_turn2_draw['weaker_draw']['turned_some_straight_and_flush_draw_turn2'] = self.turned_some_straight_and_flush_draw_turn2
         hand_ratings_turn2_draw['weaker_draw']['turned_nut_flush_draw_inside_straight_draw_turn2'] = self.turned_nut_flush_draw_inside_straight_draw_turn2
         hand_ratings_turn2_draw['weaker_draw']['turned_second_nut_flush_draw_straight_draw_turn2'] = self.turned_second_nut_flush_draw_straight_draw_turn2
+        hand_ratings_turn2_draw['weaker_draw']['turned_second_nut_flush_draw_overpair_noth_complete_turn2'] = self.turned_second_nut_flush_draw_overpair_noth_complete_turn2
         hand_ratings_turn2_draw['weaker_draw']['turned_inside_straight_draw_two_pair_second_nut_flush_draw_turn2'] = self.turned_inside_straight_draw_two_pair_second_nut_flush_draw_turn2
         hand_ratings_turn2_draw['weaker_draw']['turned_straight_draw_two_pair_with_top_pair_open_straight_complete_checked_on_flop_turn2'] = self.turned_straight_draw_two_pair_with_top_pair_open_straight_complete_checked_on_flop_turn2
         hand_ratings_turn2_draw['weaker_draw']['turned_trips_tcp_with_overcards_turn2'] = self.turned_trips_tcp_with_overcards_turn2
@@ -1564,6 +1570,11 @@ class FillMyHandOnTurn:
 
         I would say, and AKQJ10 where there is an Ace and another card on the flop, and turn completed the straight.
         TODO: come back to see if this works in scenarios.
+
+        (SCENARIO 4) - old_bot_run5_scenario5;
+        K J 8 on the flop, and 7 on the turn;
+        Non-obvious because first two cards make up a straight draw that the turn DOES NOT complete.
+        i.e. someone must've been drawing to a dominated straight.
         """
         not_obvious_straight_completed_on_turn1 = False
         not_obvious_straight_completed_on_turn2 = False
@@ -1593,6 +1604,16 @@ class FillMyHandOnTurn:
                 not_obvious_straight_completed_on_turn1 = True
         if AMHOF.flop2_nums[0] == 14 and any(num >= 10 for num in AMHOF.flop2_nums if num != 14) and any(num < 10 for num in AMHOF.flop2_nums):
             if sum(num >= 10 for num in self.turn2_nums) == 3:
+                not_obvious_straight_completed_on_turn2 = True
+
+        # SCENARIO 4
+        # turn1
+        if self.turn1_nums[0] - self.turn1_nums[1] == 2 and self.turn1_nums[1] - self.turn1_nums[2] == 3:
+            if self.turn1_nums[3] == self.turn1_nums[2] - 1:
+                not_obvious_straight_completed_on_turn1 = True
+        # turn2
+        if self.turn2_nums[0] - self.turn2_nums[1] == 2 and self.turn2_nums[1] - self.turn2_nums[2] == 3:
+            if self.turn2_nums[3] == self.turn2_nums[2] - 1:
                 not_obvious_straight_completed_on_turn2 = True
 
         return not_obvious_straight_completed_on_turn1, not_obvious_straight_completed_on_turn2
@@ -2688,8 +2709,8 @@ class FillMyHandOnTurn:
         # Find pairs in your hand
         pairs = [num for num in set(self.num_list) if self.num_list.count(num) == 2]
         # Check if any pair is higher than all turn cards
-        turned_overpair_to_any_turn1 = True if any(num > self.turn1_nums[0] for num in pairs) else False
-        turned_overpair_to_any_turn2 = True if any(num > self.turn2_nums[0] for num in pairs) else False
+        turned_overpair_to_any_turn1 = True if any([num > self.turn1_nums[0] for num in pairs]) else False
+        turned_overpair_to_any_turn2 = True if any([num > self.turn2_nums[0] for num in pairs]) else False
         return turned_overpair_to_any_turn1, turned_overpair_to_any_turn2
 
 
