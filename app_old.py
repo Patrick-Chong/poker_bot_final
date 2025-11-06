@@ -623,8 +623,7 @@ def biggest_bet_calculation(total_pot_incl_bets, pot_size, chips_detection,
             return pot_size + excess_bet_over_pot_size_bet, False
 
 
-def pot_size_adjustment(pot_size, biggest_bet, big_blind, total_pot_incl_bets):
-    pot_size = pot_size * 100 if (((pot_size * 10 < biggest_bet) and big_blind > 0.1) or pot_size < 1) else pot_size
+def pot_size_adjustment(pot_size, big_blind, total_pot_incl_bets):
     pot_size = pot_size * 100 if (pot_size < 1 and big_blind > 0.1) else pot_size
     if pot_size >= 1000 * big_blind:
         pot_size = pot_size / 100
@@ -676,7 +675,10 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
     # account for the fact that we are only capturing stacks of those who have BET.
     stack_tracker_my_turn_on_flop, pot_size, fold_tracker, total_pot_incl_bets = get_stack_sizes_and_pot_size_and_fold_tracker(
         my_position, big_blind, chips_detection=chips_detection, stack_tracker_start_of_street=stack_tracker_start_of_street)
-
+    # dr18_8:51 see logs; often pot is detected as 100X less than it is
+    # new_bot_run22 1:16
+    # DO NOT move it any further down, or biggest_bet is miscalculated below!
+    pot_size = pot_size_adjustment(pot_size, big_blind, total_pot_incl_bets)
     stack_tracker_start_of_street, stack_tracker_my_turn_on_flop = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_flop,
                                                                                            my_position, fold_tracker, total_pot_incl_bets=total_pot_incl_bets)
     no_players_in_pot = no_players_in_pot_calc(fold_tracker, chips_detection, stack_tracker_my_turn_on_flop)
@@ -688,11 +690,6 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
                                                                      stack_tracker_start_of_street, stack_tracker_my_turn_on_flop,
                                                                      fold_tracker)
 
-    # dr18_8:51 see logs; often pot is detected as 100X less than it is
-    # new_bot_run22 1:16
-    # DO NOT move it any further down, or biggest_bet is miscalculated below!
-    pot_size = pot_size_adjustment(pot_size, biggest_bet, big_blind,
-                                   total_pot_incl_bets)  # DO NOT move below biggest_bet calculation below
     total_pot_incl_bets = 2.1 if total_pot_incl_bets == 210 else total_pot_incl_bets
     pot_size = 2.1 if pot_size == 210 else pot_size
 
@@ -801,6 +798,7 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
 def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_information, AMHOF, AMHOT,
                                     hand_ratings_turn1_summary, hand_ratings_turn2_summary,
                                     street_we_are_on, stack_tracker_start_of_street):
+    biggest_bet = 0
     # Before running my turn stack, check if anyone bet
     chips_detection = detect_chips_in_front_of_players(my_position)
 
@@ -808,18 +806,19 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
     stack_tracker_my_turn_on_turn, pot_size, fold_tracker, total_pot_incl_bets= get_stack_sizes_and_pot_size_and_fold_tracker(
         my_position, big_blind, chips_detection=chips_detection, stack_tracker_start_of_street=stack_tracker_start_of_street,
         extra_information=extra_information, street_we_are_on='on_turn')
+    # DO NOT move pot_size below biggest_bet calculation below
+    pot_size = pot_size_adjustment(pot_size, big_blind, total_pot_incl_bets)
     stack_tracker_start_of_street, stack_tracker_my_turn_on_turn = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_turn,
                                                                                            my_position, fold_tracker, total_pot_incl_bets=total_pot_incl_bets)
     no_players_in_pot = no_players_in_pot_calc(fold_tracker, chips_detection, stack_tracker_my_turn_on_turn)
-    biggest_bet = 0
+
     if any(chips_detection.values()):
         biggest_bet, has_it_been_three_bet = biggest_bet_calculation(total_pot_incl_bets, pot_size, chips_detection,
                                                                      stack_tracker_start_of_street, stack_tracker_my_turn_on_turn,
                                                                      fold_tracker)
 
     guy_to_right_bet_size, has_it_been_three_bet = False, False
-    pot_size = pot_size_adjustment(pot_size, biggest_bet, big_blind,
-                                   total_pot_incl_bets)  # DO NOT move below biggest_bet calculation below
+
 
     if any(chips_detection.values()):
         guy_to_right_bet_size = check_real_bet(biggest_bet, pot_size, stack_tracker_start_of_street,
@@ -945,6 +944,7 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
                                      my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
                                      hand_ratings_river1_summary, hand_ratings_river2_summary,
                                      street_we_are_on, stack_tracker_start_of_street):
+    biggest_bet = 0
     # Before running my turn stack, check if anyone bet
     chips_detection = detect_chips_in_front_of_players(my_position)
 
@@ -952,12 +952,13 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
     stack_tracker_my_turn_on_river, pot_size, fold_tracker, total_pot_incl_bets = get_stack_sizes_and_pot_size_and_fold_tracker(
         my_position, big_blind, chips_detection=chips_detection, stack_tracker_start_of_street=stack_tracker_start_of_street,
         extra_information=extra_information, street_we_are_on='on_river')
+    # DO NOT move below biggest_bet calculation below
+    pot_size = pot_size_adjustment(pot_size, big_blind, total_pot_incl_bets)
     stack_tracker_start_of_street, stack_tracker_my_turn_on_river = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_river,
                                                                                             my_position, fold_tracker, total_pot_incl_bets=total_pot_incl_bets)
     no_players_in_pot = no_players_in_pot_calc(fold_tracker, chips_detection, stack_tracker_my_turn_on_river)
-    biggest_bet = 0
     guy_to_right_bet_size, has_it_been_three_bet = False, False
-    pot_size = pot_size_adjustment(pot_size, biggest_bet, big_blind, total_pot_incl_bets)  # DO NOT move below biggest_bet calculation below
+
     total_pot_incl_bets = 2.1 if total_pot_incl_bets == 210 else total_pot_incl_bets
     pot_size = 2.1 if pot_size == 210 else pot_size
     if any(chips_detection.values()):
