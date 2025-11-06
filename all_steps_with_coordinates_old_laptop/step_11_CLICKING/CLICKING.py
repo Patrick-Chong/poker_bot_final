@@ -5,8 +5,8 @@ import sys
 import os
 from PIL import Image
 
-from all_steps_with_coordinates_new_laptop.step_7_detect_whos_turn_to_act.whos_turn_to_act import is_it_my_turn_to_act
-from all_steps_with_coordinates_new_laptop.step_2_my_hand.is_my_hand_folded import check_if_my_cards_are_live
+from all_steps_with_coordinates_old_laptop.step_7_detect_whos_turn_to_act.whos_turn_to_act import is_it_my_turn_to_act
+from all_steps_with_coordinates_old_laptop.step_2_my_hand.is_my_hand_folded import check_if_my_cards_are_live
 from all_steps_with_coordinates_old_laptop.step_10_chips_detection.chips_detection import detect_chips_in_front_of_players
 
 logging.basicConfig(filename='test2.txt',
@@ -90,10 +90,8 @@ def click_fold_call_bet(action, chips_detection, my_position, has_it_been_three_
                 if not check_if_my_cards_are_live():
                     # Means I have folded! So nothing to click. Wait for next hand to start
                     return
-                print(
-                    '#### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####')
-                logging.info(
-                    '#### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####')
+                print('#### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####')
+                logging.info('#### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####')
                 time.sleep(1)
             # Check if someone has BET, if they have, then FOLD. Otherwise, CALL/CHECK
             chips_detection = detect_chips_in_front_of_players(my_position)

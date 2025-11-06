@@ -1003,8 +1003,8 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_second_nut_flush_draw_flop2 = self.flopped_nut_flush_draw_generator[3]
 
         self.flopped_any_flush_draw_gen = self.any_flush_draw()
-        self.flopped_any_flush_draw_flop1 = self.flopped_any_flush_draw_gen[0]
-        self.flopped_any_flush_draw_flop2 = self.flopped_any_flush_draw_gen[1]
+        self.flopped_any_flush_draw_flop1 = True if self.flopped_nut_flush_draw_flop2 or self.flopped_any_flush_draw_gen[0] else False
+        self.flopped_any_flush_draw_flop2 = True if self.flopped_nut_flush_draw_flop2 or self.flopped_any_flush_draw_gen[1] else False
 
         # flopped 10 high flush draw
         self.flopped_flush_draw_ten_high_at_least = self.flopped_flush_draw_ten_high_at_least_flop()
@@ -1746,6 +1746,7 @@ class FillHandOnFlop(FlopHelper):
         num_suit_list = list(map(list,zip(self.num_list, self.suit_list)))
         flopped_nut_flush_draw_flop1 = True if [self.nut_flush_draw_nums_on_flop1, self.nut_flush_draw_suit_on_flop1] in num_suit_list else False
         flopped_nut_flush_draw_flop2 = True if [self.nut_flush_draw_nums_on_flop2, self.nut_flush_draw_suit_on_flop2] in num_suit_list else False
+
         flopped_second_nut_flush_draw_flop1 = True if [self.second_nut_flush_draw_nums_flop1, self.second_nut_flush_draw_suit_flop1] in num_suit_list else False
         flopped_second_nut_flush_draw_flop2 = True if [self.second_nut_flush_draw_nums_flop2, self.second_nut_flush_draw_suit_flop2] in num_suit_list else False
 

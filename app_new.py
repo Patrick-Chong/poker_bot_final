@@ -94,6 +94,22 @@ def calculate_no_players_to_act(fold_tracker, my_position, chips_detection, guy_
     return no_of_players_to_act_ahead_of_me
 
 
+def short_stack_all_in_bet_gen(SPR_of_table_not_including_me, pot_size, biggest_bet, my_SPR_before_any_betting,
+                               chips_detection, street_we_are_on):
+    """Inspiration: old_bot_run6_2 scenario2
+    Opp bet 3.74 into pot of 12 and my stack is 25.35 and someone else has 60 in stack.
+
+    So say if opp bets < 50% pot and my SPR is >= 1.5. and opp is all in with that bet, then return True
+    """
+    if street_we_are_on == 'on_turn':
+        if biggest_bet <= 0.5*pot_size and my_SPR_before_any_betting >= 1.5*pot_size:
+            pos_of_bettors = [pos for pos in chips_detection if chips_detection[pos]]
+            # if any of bettor's stack is 0 -> they are all in
+            if any(not SPR_of_table_not_including_me[pos] for pos in pos_of_bettors):
+                return True
+    return False
+
+
 def am_i_in_position_to_bettor_calculator(chips_detection, guy_to_right_bet_size, my_position=None):
     """
     To calculate this, I need to check between me and the button, going backwards
@@ -846,14 +862,16 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
 
     no_players_to_act_ahead_of_me = calculate_no_players_to_act(fold_tracker, my_position, chips_detection, guy_to_right_bet_size)
 
+    short_stack_all_in_bet = short_stack_all_in_bet_gen(SPR_of_table_not_including_me, pot_size, biggest_bet,
+                                                        my_SPR_before_any_betting, chips_detection, street_we_are_on)
+
     ATD = AnalyseTurnDecision(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind)
     action_on_turn, check_raise_hand_condition = ATD.analyse_action_on_turn(hand_ratings_turn1_summary, hand_ratings_turn2_summary,
                                                                             extra_information, AMHOF, AMHOT, my_SPR_before_any_betting,
                                                                             no_players_to_act_ahead_of_me, guy_to_right_bet_size,
                                                                             has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor,
                                                                             SPR_of_table_not_including_me, pos_of_bettor_on_flop, my_position,
-                                                                            chips_detection)
-
+                                                                            chips_detection, short_stack_all_in_bet)
     # Add check raise check here
     check_raise_conditions = False
     if action_on_turn == 'BET':
@@ -906,6 +924,7 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
                 f'\nstack_tracker_start_of_street = {stack_tracker_start_of_street} '
                 f'\nstack_tracker_my_turn_on_turn = {stack_tracker_my_turn_on_turn} '
                 f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
+                f'\nshort_stack_all_in_bet ={short_stack_all_in_bet} '
                 f'\nextra_information = {extra_information}'
                 f'\n # action_on_turn = {action_on_turn}'
                 f'\nturn1 = {AMHOT.turn1}'
@@ -924,6 +943,7 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
           f'\nstack_tracker_start_of_street = {stack_tracker_start_of_street} '
           f'\nstack_tracker_my_turn_on_turn = {stack_tracker_my_turn_on_turn} '
           f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
+          f'\nshort_stack_all_in_bet ={short_stack_all_in_bet} '
           f'\nextra_information = {extra_information}'
           f'\n action_on_turn = {action_on_turn}'
           f'\nturn1 = {AMHOT.turn1}'

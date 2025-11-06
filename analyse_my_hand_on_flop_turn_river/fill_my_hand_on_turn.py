@@ -237,11 +237,17 @@ class FillMyHandOnTurn:
         self.straight_blocker_num_in_my_hand_turn1 = self.turned_two_straight_blockers_in_my_hand_gen[2]
         self.straight_blocker_num_in_my_hand_turn2 = self.turned_two_straight_blockers_in_my_hand_gen[3]
 
-        # two NUT straight num blockers accounts for
+        # two SAME NUT straight num blockers accounts for
         # e.g. Q 10 9 6, and either K K or J J accounted for by being in my hand / on other turn
-        self.two_nut_straight_blockers_accounted_for_gen = self.two_nut_straight_blockers_accounted_for()
-        self.two_nut_straight_blockers_accounted_for_turn1 = self.two_nut_straight_blockers_accounted_for_gen[0]
-        self.two_nut_straight_blockers_accounted_for_turn2 = self.two_nut_straight_blockers_accounted_for_gen[1]
+        self.two_same_nut_straight_blockers_accounted_for_gen = self.two_nut_straight_blockers_accounted_for()
+        self.two_same_nut_straight_blockers_accounted_for_turn1 = self.two_same_nut_straight_blockers_accounted_for_gen[0]
+        self.two_same_nut_straight_blockers_accounted_for_turn2 = self.two_same_nut_straight_blockers_accounted_for_gen[1]
+
+        # two ANY NUT straight num blockers accounts for
+        # e.g. Q 10 9 6, and two of any K J accounted for by being in my hand / on other turn
+        self.two_mixed_nut_straight_blockers_accounted_for_gen = self.two_mixed_straight_blockers_accounted_for()
+        self.two_mixed_nut_straight_blockers_accounted_for_turn1 = self.two_mixed_nut_straight_blockers_accounted_for_gen[0]
+        self.two_mixed_nut_straight_blockers_accounted_for_turn2 = self.two_mixed_nut_straight_blockers_accounted_for_gen[1]
 
         # three straight blockers accounted for e.g. K 10 9, and I have Q Q in my hand and Q on the other turn
         self.three_straight_blockers_accounted_for_turn1 = True if self.straight_blocker_num_in_my_hand_turn1 in self.turn2_nums else False
@@ -447,6 +453,10 @@ class FillMyHandOnTurn:
         self.turned_weak_house_turn1 = self.turned_any_houses_on_turn_gen[5]
         self.turned_weak_house_turn2 = self.turned_any_houses_on_turn_gen[13]
 
+        # inspo: old_bot_run6_1 scenario4;
+        self.turned_any_house_turn1 = True if any([self.turned_nut_house_turn1, self.turned_second_nut_house_turn1, self.turned_weak_house_turn1, self.turned_underhouse_turn1]) else False
+        self.turned_any_house_turn2 = True if any([self.turned_nut_house_turn2, self.turned_second_nut_house_turn2, self.turned_weak_house_turn2, self.turned_underhouse_turn2]) else False
+
         # helper - don't move them up they rely on things above
         # any straight + flush draw (N.B. if you have wrap you have straight draw so no need to add wrap)
         self.turned_some_straight_and_flush_draw_turn1 = True if self.turned_some_flush_draw_on_turn1 and self.turned_any_straight_draw_turn1 else False
@@ -471,6 +481,8 @@ class FillMyHandOnTurn:
 
         # inspiration old_bot_run7_scenario10; and seen a few times now
         self.flush_completed_seven_flush_cards_accounted_for = self.flush_completed_seven_flush_cards_accounted_for_gen()
+        self.flush_completed_seven_flush_cards_accounted_for_turn1 = self.flush_completed_seven_flush_cards_accounted_for[0]
+        self.flush_completed_seven_flush_cards_accounted_for_turn2 = self.flush_completed_seven_flush_cards_accounted_for[1]
 
         # Did straight completed on board paired turn
         self.straight_completed_paired_turn_gen = self.straight_completed_paired_turn()
@@ -1073,6 +1085,7 @@ class FillMyHandOnTurn:
         return two_straight_blockers_turn1, two_straight_blockers_turn2, straight_blocker_card_in_my_hand_turn1, straight_blocker_card_in_my_hand_turn2
 
     def two_nut_straight_blockers_accounted_for(self):
+        """ e.g. 10 9 7 2 on turn and 8 8 or J J accounted for between my hand and other turn."""
         two_nut_straight_blockers_accounted_for_turn1 = False
         two_nut_straight_blockers_accounted_for_turn2 = False
         if self.two_card_combi_completing_straight_on_turn1:
@@ -1089,6 +1102,25 @@ class FillMyHandOnTurn:
             (self.num_list.count(self.two_card_combi_completing_straight_on_turn2[0][1]) + self.turn1_nums.count(self.two_card_combi_completing_straight_on_turn2[0][1]) >= 2) else False
 
         return two_nut_straight_blockers_accounted_for_turn1, two_nut_straight_blockers_accounted_for_turn2
+
+    def two_mixed_straight_blockers_accounted_for(self):
+        """Difference to above function is that e.g. 10 9 7 2 on turn and 8 J accounted for between my hand and other turn
+        whereas above function two of same num had to be accounted for, wereas here one 8 and one J between my hand and other turn will return True """
+        two_mixed_straight_blockers_accounted_for_turn1 = False
+        two_mixed_straight_blockers_accounted_for_turn2 = False
+        if self.two_card_combi_completing_straight_on_turn1:
+            count_blocker1 = self.num_list.count(self.two_card_combi_completing_straight_on_turn1[0][0]) + self.turn2_nums.count(self.two_card_combi_completing_straight_on_turn1[0][0])
+            count_blocker2 = self.num_list.count(self.two_card_combi_completing_straight_on_turn1[0][1]) + self.turn2_nums.count(self.two_card_combi_completing_straight_on_turn1[0][1])
+            if count_blocker1 + count_blocker2 >= 2:
+                two_mixed_straight_blockers_accounted_for_turn1 = True
+
+        if self.two_card_combi_completing_straight_on_turn2:
+            count_blocker1 = self.num_list.count(self.two_card_combi_completing_straight_on_turn2[0][0]) + self.turn1_nums.count(self.two_card_combi_completing_straight_on_turn2[0][0])
+            count_blocker2 = self.num_list.count(self.two_card_combi_completing_straight_on_turn2[0][1]) + self.turn1_nums.count(self.two_card_combi_completing_straight_on_turn2[0][1])
+            if count_blocker1 + count_blocker2 >= 2:
+                two_mixed_straight_blockers_accounted_for_turn2 = True
+
+        return two_mixed_straight_blockers_accounted_for_turn1, two_mixed_straight_blockers_accounted_for_turn2
 
 
     def flush_completed_on_turn(self):
@@ -1186,10 +1218,14 @@ class FillMyHandOnTurn:
 
     def flush_completed_seven_flush_cards_accounted_for_gen(self):
         """Simply if seven flush cards are accounted for between two turns and my hand, and flush is completed"""
+        flush_completed_seven_flush_cards_accounted_for_turn1 = False
+        flush_completed_seven_flush_cards_accounted_for_turn2 = False
         if self.suit_list.count(self.nut_flush_suit_turn1) + self.turn1_suit.count(self.nut_flush_suit_turn1) + self.turn2_suit.count(self.nut_flush_suit_turn1) >= 7:
-            return True
-        else:
-            return False
+            flush_completed_seven_flush_cards_accounted_for_turn1 = True
+        if self.suit_list.count(self.nut_flush_suit_turn2) + self.turn1_suit.count(self.nut_flush_suit_turn2) + self.turn2_suit.count(self.nut_flush_suit_turn2) >= 7:
+            flush_completed_seven_flush_cards_accounted_for_turn2 = True
+
+        return flush_completed_seven_flush_cards_accounted_for_turn1, flush_completed_seven_flush_cards_accounted_for_turn2
 
     def straight_completed_paired_turn(self):
         straight_completed_paired_turn1 = False
