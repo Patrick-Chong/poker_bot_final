@@ -136,6 +136,11 @@ class FlopHelper:
         self.flop1_one_toned = self.one_toned_flop_generator[0]
         self.flop2_one_toned = self.one_toned_flop_generator[1]
 
+        # Inspiration: old_bot_run6_2_scenario6; 4 gapper at least between all the flop nums
+        self.flop_four_gapper_between_all_nums_flop_gen = self.flop_four_gapper_between_all_nums_flop()
+        self.flop_four_gapper_between_all_nums_flop1 = self.flop_four_gapper_between_all_nums_flop_gen[0]
+        self.flop_four_gapper_between_all_nums_flop2 = self.flop_four_gapper_between_all_nums_flop_gen[1]
+
         # new_bot_run14_scenario13; but came across it a few times before
         # e.g. J 6 3 rainbow; where two gapper between bottom two cards; it is rated one_toned but it is 'weaker' one toned?
         # TODO: ADD IT LATER, maybe no need
@@ -832,6 +837,13 @@ class FlopHelper:
         flop2_two_toned = False if self.flop2_straight_flush_board_paired_nullified else flop2_two_toned
         return flop1_two_toned, flop2_two_toned
 
+    def flop_four_gapper_between_all_nums_flop(self):
+        """There is a gap of 4 between first two and second two nums on the flop
+        e.g. K 6 2"""
+        flop_four_gapper_between_all_nums_flop1 = True if (self.flop1_nums[0] - self.flop1_nums[1] >=4) and (self.flop1_nums[1] - self.flop1_nums[2] >=4) else False
+        flop_four_gapper_between_all_nums_flop2 = True if (self.flop2_nums[0] - self.flop2_nums[1] >=4) and (self.flop2_nums[1] - self.flop2_nums[2] >=4) else False
+        return flop_four_gapper_between_all_nums_flop1, flop_four_gapper_between_all_nums_flop2
+
 
 class FillHandOnFlop(FlopHelper):
 
@@ -991,8 +1003,8 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_second_nut_flush_draw_flop2 = self.flopped_nut_flush_draw_generator[3]
 
         self.flopped_any_flush_draw_gen = self.any_flush_draw()
-        self.flopped_any_flush_draw_flop1 = self.flopped_any_flush_draw_gen[0]
-        self.flopped_any_flush_draw_flop2 = self.flopped_any_flush_draw_gen[1]
+        self.flopped_any_flush_draw_flop1 = True if self.flopped_nut_flush_draw_flop2 or self.flopped_any_flush_draw_gen[0] else False
+        self.flopped_any_flush_draw_flop2 = True if self.flopped_nut_flush_draw_flop2 or self.flopped_any_flush_draw_gen[1] else False
 
         # flopped 10 high flush draw
         self.flopped_flush_draw_ten_high_at_least = self.flopped_flush_draw_ten_high_at_least_flop()
@@ -1734,6 +1746,7 @@ class FillHandOnFlop(FlopHelper):
         num_suit_list = list(map(list,zip(self.num_list, self.suit_list)))
         flopped_nut_flush_draw_flop1 = True if [self.nut_flush_draw_nums_on_flop1, self.nut_flush_draw_suit_on_flop1] in num_suit_list else False
         flopped_nut_flush_draw_flop2 = True if [self.nut_flush_draw_nums_on_flop2, self.nut_flush_draw_suit_on_flop2] in num_suit_list else False
+
         flopped_second_nut_flush_draw_flop1 = True if [self.second_nut_flush_draw_nums_flop1, self.second_nut_flush_draw_suit_flop1] in num_suit_list else False
         flopped_second_nut_flush_draw_flop2 = True if [self.second_nut_flush_draw_nums_flop2, self.second_nut_flush_draw_suit_flop2] in num_suit_list else False
 

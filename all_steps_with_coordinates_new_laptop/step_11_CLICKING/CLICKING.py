@@ -102,11 +102,6 @@ def click_fold_call_bet(big_blind, action, chips_detection, my_position, has_it_
             else:
                 action = 'CALL'
 
-    # highest_SPR_of_other_players_in_pot use this and my_SPR_before_betting to make better decisions
-    # As opp's SPR could be < 1, not just my SPR.
-    if SPR_of_table_not_including_me:
-        higest_SPR_of_other_players_in_pot = max(SPR_of_table_not_including_me.values())
-
     #### Consider changing action from BET to CHECK if check raise conditions are met.
     if action == 'BET' and check_raise_conditions_met:
         print('##### I AM CHECK RAISING, my_action set to CALL ######')

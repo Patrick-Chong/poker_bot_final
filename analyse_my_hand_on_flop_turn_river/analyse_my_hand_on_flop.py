@@ -2192,6 +2192,17 @@ class AnalyseFlopDecision:
                 if not guy_to_right_bet_size:
                     return 'BET', False
 
+        # SEMI-BLUFF last to act full ring;
+        # A2345 straight complete, there is flush draw on it that I don't necessarily have, but I do have two pair with the Ace
+        # Other board is one toned flush and I have ten or higher flush draw, or can say rainbow, and I have top pair
+        # Crucially there is a 4 gapper between all the cards so it is dry in this sense.
+        if (AMHOF.A2345_straight_completed_flop1 and AMHOF.flopped_two_pair_with_top_pair_flop1 and (
+                AMHOF.is_flop2_rainbow or AMHOF.flopped_flush_draw_above_ten_flop2) and AMHOF.flop_four_gapper_between_all_nums_flop2 and AMHOF.flop2_nums[0] in self.num_list) or \
+                (AMHOF.A2345_straight_completed_flop2 and AMHOF.flopped_two_pair_with_top_pair_flop2 and (
+                        AMHOF.is_flop1_rainbow or AMHOF.flopped_flush_draw_above_ten_flop1) and AMHOF.flop_four_gapper_between_all_nums_flop1 and AMHOF.flop1_nums[0] in self.num_list):
+            if no_players_to_act_ahead_of_me == 0 and not guy_to_right_bet_size:
+                return 'BET', False
+
         # rr1_flop scenario3 inside straight draw to nut straight AKQJ10 nut flush draw, other board top two pair above 10, nothing completed
         if (AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_inside_straight_draw_on_flop1 and AMHOF.flopped_top_two_pair_flop2 and AMHOF.nothing_completed_flop2) or \
                 (AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.flopped_inside_straight_draw_on_flop2 and AMHOF.flopped_top_two_pair_flop1 and AMHOF.nothing_completed_flop1):
