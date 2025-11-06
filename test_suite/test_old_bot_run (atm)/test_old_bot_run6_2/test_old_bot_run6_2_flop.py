@@ -267,6 +267,10 @@ class TestScenarios(TestFlopScenarios):
 
         ADDING new attribute: two inside nut straight draws; reason being I think sometimes my
         inside straight draw is NOT to the nuts.
+
+        TODO: JUST A NOTE, if you want to be tighter since we are on the flop; you can code it
+            such that if it is a rainbow flop, or flush draw flop but you have the flush draw then
+            get it in otherwise call to be sure.
         """
         my_position = 1
         num_list = [14, 12, 11, 11, 8, 7]
@@ -313,16 +317,21 @@ class TestScenarios(TestFlopScenarios):
 # scenario6 35:14
     def test_bot_run_scenario6(self):
         """
-        TODO: Change below
-
         In position you can torture others, can BET this if checked to me.
+
+        CODEWISE:
+        - A2345 straight completed and I have two pair with Ace pair.
+        - Other flop one-toned flush and I have flush draw above ten and top pair;
+        should add that all the cards are at least 4 away from each other - it is dry in this sense.
+
+        ADDING new attribute to say that all three cards have a gap of 4 between each or more.
         """
         my_position = 6
-        num_list = [13, 12, 11, 9, 4, 3]
-        suit_list = ['D', 'H', 'C', 'S', 'C', 'S']
+        num_list = [14, 13, 10, 8, 5, 4]
+        suit_list = ['H', 'H', 'S', 'S', 'S', 'S']
         big_blind = 0.2
 
-        flop1, flop2 = [[12, 'C'], [8, 'S'], [4, 'D']], [[13, 'C'], [9, 'D'], [8, 'H']]
+        flop1, flop2 = [[14, 'C'], [4, 'C'], [3, 'S']], [[13, 'S'], [6, 'C'], [2, 'S']]
         pot_size = 1.2
         total_pot_incl_bets = 1.2
         biggest_bet = 0
@@ -332,13 +341,13 @@ class TestScenarios(TestFlopScenarios):
         fold_tracker = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False}
         no_players_to_act_ahead_of_me = 0
         no_players_in_pot = 6
-        my_SPR_before_any_betting = 39.85
-        SPR_of_table_not_including_me = {1: 25.32, 2: 8.83, 3: 17.62, 4: 8.17, 5: 11.68}
+        my_SPR_before_any_betting = 23.98
+        SPR_of_table_not_including_me = {1: 65.14, 2: 26.77, 3: 8.55, 4: 26.31, 5: 8.08}
         am_i_in_position_to_bettor = False
         extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
-                             'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False,
-                             'opp_bet_on_turn': False, 'checked_on_turn': True, 'pos_of_bettor_on_turn': None,
-                             'my_on_river_action': 'CALL'}
+                             'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': True,
+                             'opp_bet_on_turn': False, 'checked_on_turn': False, 'pos_of_bettor_on_turn': None,
+                             'my_on_river_action': 'BET'}
         # action_on_flop = CALL
 
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list,
@@ -362,33 +371,41 @@ class TestScenarios(TestFlopScenarios):
 # scenario7 39:33
     def test_bot_run_scenario7(self):
         """
-        TODO: Change below
+        TODO: COME BACK, not sure. I don't hate the fold here, there are better spots.
+            below has been changed.
 
         Interesting one.
+
+        I have nut straight closed with higher straight draw, and 10 or higher flush draw.
+        And other fop I have nothing but nut flush blocker (I don't actually have the flush draw).
+
+        Last guy BET. I think folding is okay.
+
+        I don't hate a call if IN POSITION, but OOP is awkward hard to continue if he say bets when flush completes.
         """
-        my_position = 6
-        num_list = [13, 12, 11, 9, 4, 3]
-        suit_list = ['D', 'H', 'C', 'S', 'C', 'S']
+        my_position = 3
+        num_list = [13, 12, 9, 7, 5, 2]
+        suit_list = ['D', 'C', 'H', 'C', 'S', 'C']
         big_blind = 0.2
 
-        flop1, flop2 = [[12, 'C'], [8, 'S'], [4, 'D']], [[13, 'C'], [9, 'D'], [8, 'H']]
-        pot_size = 1.2
-        total_pot_incl_bets = 1.2
-        biggest_bet = 0
-        chips_detection = {6: False, 1: False, 2: False, 3: False, 4: False, 5: False}
-        guy_to_right_bet_size = False
+        flop1, flop2 = [[8, 'C'], [6, 'S'], [4, 'C']], [[14, 'D'], [9, 'S'], [6, 'D']]
+        pot_size = 1.5
+        total_pot_incl_bets = 2.5
+        biggest_bet = 1.0
+        chips_detection = {3: False, 4: False, 5: False, 6: True, 1: False, 2: False}
+        guy_to_right_bet_size = True
         has_it_been_three_bet = False
-        fold_tracker = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False}
-        no_players_to_act_ahead_of_me = 0
-        no_players_in_pot = 6
-        my_SPR_before_any_betting = 39.85
-        SPR_of_table_not_including_me = {1: 25.32, 2: 8.83, 3: 17.62, 4: 8.17, 5: 11.68}
+        fold_tracker = {4: False, 5: False, 6: False, 1: True, 2: True, 3: False}
+        no_players_to_act_ahead_of_me = 2
+        no_players_in_pot = 4
+        my_SPR_before_any_betting = 22.27
+        SPR_of_table_not_including_me = {4: 51.28, 5: 20.85, 6: 9.18, 1: 18.61, 2: 3.31}
         am_i_in_position_to_bettor = False
-        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
-                             'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False,
-                             'opp_bet_on_turn': False, 'checked_on_turn': True, 'pos_of_bettor_on_turn': None,
-                             'my_on_river_action': 'CALL'}
-        # action_on_flop = CALL
+        extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
+                             'checked_on_flop': False, 'pos_of_bettor_on_flop': 6, 'i_bet_on_turn': False,
+                             'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 2,
+                             'my_on_river_action': 'BET'}
+        # action_on_flop = FOLD
 
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list,
                                                                                                         flop1, flop2,

@@ -136,6 +136,11 @@ class FlopHelper:
         self.flop1_one_toned = self.one_toned_flop_generator[0]
         self.flop2_one_toned = self.one_toned_flop_generator[1]
 
+        # Inspiration: old_bot_run6_2_scenario6; 4 gapper at least between all the flop nums
+        self.flop_four_gapper_between_all_nums_flop_gen = self.flop_four_gapper_between_all_nums_flop()
+        self.flop_four_gapper_between_all_nums_flop1 = self.flop_four_gapper_between_all_nums_flop_gen[0]
+        self.flop_four_gapper_between_all_nums_flop2 = self.flop_four_gapper_between_all_nums_flop_gen[1]
+
         # new_bot_run14_scenario13; but came across it a few times before
         # e.g. J 6 3 rainbow; where two gapper between bottom two cards; it is rated one_toned but it is 'weaker' one toned?
         # TODO: ADD IT LATER, maybe no need
@@ -831,6 +836,13 @@ class FlopHelper:
         flop1_two_toned = False if self.flop1_straight_flush_board_paired_nullified else flop1_two_toned
         flop2_two_toned = False if self.flop2_straight_flush_board_paired_nullified else flop2_two_toned
         return flop1_two_toned, flop2_two_toned
+
+    def flop_four_gapper_between_all_nums_flop(self):
+        """There is a gap of 4 between first two and second two nums on the flop
+        e.g. K 6 2"""
+        flop_four_gapper_between_all_nums_flop1 = True if (self.flop1_nums[0] - self.flop1_nums[1] >=4) and (self.flop1_nums[1] - self.flop1_nums[2] >=4) else False
+        flop_four_gapper_between_all_nums_flop2 = True if (self.flop2_nums[0] - self.flop2_nums[1] >=4) and (self.flop2_nums[1] - self.flop2_nums[2] >=4) else False
+        return flop_four_gapper_between_all_nums_flop1, flop_four_gapper_between_all_nums_flop2
 
 
 class FillHandOnFlop(FlopHelper):

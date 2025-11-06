@@ -1142,6 +1142,15 @@ class AnalyseTurnDecision:
                     if not guy_to_right_bet_size:
                         return 'BET', False
 
+        # SEMI-BLUFF old_bot_run6_2_scenario1;
+        # checked on flop and on turn to me, in position, full-ring.
+        # bottom card paired on one turn where straight was completed on flop
+        # And on other turn I turned nut AKQJ10 straight and I have K Q Q in my hand; crucially code that I have two of the nums blocked off, Q Q in this case
+        if (AMHOT.AKQJ10_nut_straight_in_my_hand_turn1 and AMHOT.two_nut_straight_blockers_accounted_for_turn1 and not AMHOF.is_board_paired_on_flop2 and not AMHOT.board_pair_top_card_turn2 and AMHOT.did_board_pair_on_turn2) or \
+              (AMHOT.AKQJ10_nut_straight_in_my_hand_turn2 and AMHOT.two_nut_straight_blockers_accounted_for_turn2 and not AMHOF.is_board_paired_on_flop1 and not AMHOT.board_pair_top_card_turn1 and AMHOT.did_board_pair_on_turn1):
+            if extra_information.get('checked_on_flop') and in_position and not guy_to_right_bet_size:
+                return 'BET', False
+
         # Check folding, my hand is not strong enough
         if not guy_to_right_bet_size:
             return 'CALL', False
