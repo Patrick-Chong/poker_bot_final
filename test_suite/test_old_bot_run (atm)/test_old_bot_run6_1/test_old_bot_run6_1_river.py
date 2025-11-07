@@ -102,39 +102,45 @@ class TestScenarios(TestFlopScenarios):
 # scenario1 26:17
     def test_bot_run_scenario1(self):
         """
+        TODO: POTENTIALLY COME BACK TO BELOW; some reason for calling but a fold isn't aweful
+            since I have absolutely nothing on other board, so it is literally a bluff catcher
+            one thing worth considering is that it is the LAST guy who bet, and that I am closing the action.
         Not sure about this one, I bet the turn, not even sure I should be betting the turn;
-        if I was LAST to act, then I don't mind turn bet.
-        But if not last to act, I end up in this guessing situation which sucks.
+        if I was LAST to act, then I don't mind turn bet. CHANGED IT****** to exactly this; the next day when I thought about it.
 
         I added a turn scenario, it should NOT be betting. I think because it was IP.
         Yeah I defo don't like the bet, unless I was LAST to act, even then not loving it but acceptable.
+        See note above, I changed it to only bet if I am last to act and short-handed/heads up.
+
+        So I wouldn't really be in this position.
         """
-        my_position = 2
-        num_list = [13, 12, 11, 5, 3, 2]
-        suit_list = ['C', 'D', 'S', 'C', 'D', 'C']
+        my_position = 4
+        num_list = [9, 7, 6, 5, 5, 2]
+        suit_list = ['H', 'S', 'S', 'H', 'C', 'H']
         big_blind = 0.2
 
-        pot_size = 9.9
-        total_pot_incl_bets = 10.6
-        biggest_bet = 0.6999999999999993
-        chips_detection = {2: False, 3: False, 4: False, 5: False, 6: False, 1: True}
-        guy_to_right_bet_size = False
+        pot_size = 16.8
+        total_pot_incl_bets = 33.6
+        biggest_bet = 16.8
+        chips_detection = {4: False, 5: True, 6: False, 1: False, 2: False, 3: False}
+        guy_to_right_bet_size = True
         has_it_been_three_bet = False
-        fold_tracker = {3: True, 4: True, 5: False, 6: True, 1: False, 2: False}
-        no_players_to_act_ahead_of_me = 1
-        no_players_in_pot = 3
-        my_SPR_before_any_betting = 4.45
-        SPR_of_table_not_including_me = {3: 0.0, 4: 0.0, 5: 1.85, 6: 0.0, 1: 1.04}
-        stack_tracker_start_of_street = {2: 44.08, 3: 0, 4: 0, 5: 18.35, 6: 0, 1: 10.28}
-        stack_tracker_my_turn_on_river = {2: 44.08, 3: 0, 4: 0, 5: 18.35, 6: 0, 1: 9.58}
+        fold_tracker = {5: False, 6: True, 1: True, 2: True, 3: True, 4: False}
+        no_players_to_act_ahead_of_me = 0
+        no_players_in_pot = 2
+        my_SPR_before_any_betting = 2.17
+        SPR_of_table_not_including_me = {5: 1.4, 6: 0.0, 1: 0.0, 2: 1.8, 3: 0.0}
+        stack_tracker_start_of_street = {4: 36.5, 5: 23.48, 6: 0, 1: 0, 2: 30.18, 3: 0}
+        stack_tracker_my_turn_on_river = {4: 0.0, 5: 30.18, 6: 0, 1: 0, 2: 0, 3: 0}
         am_i_in_position_to_bettor = False
         extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
-                             'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False,
-                             'opp_bet_on_turn': False, 'checked_on_turn': True, 'pos_of_bettor_on_turn': None}
+                             'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': True,
+                             'opp_bet_on_turn': False, 'checked_on_turn': False, 'pos_of_bettor_on_turn': None,
+                             'my_on_river_action': 'FOLD'}
 
-        flop1, flop2 = [[13, 'S'], [12, 'C'], [6, 'H']], [[9, 'D'], [8, 'S'], [8, 'C']]
-        turn1, turn2 = [[13, 'S'], [12, 'C'], [6, 'H'], [4, 'C']], [[9, 'D'], [9, 'S'], [8, 'S'], [8, 'C']]
-        river1, river2 = [[13, 'S'], [12, 'H'], [12, 'C'], [6, 'H'], [4, 'C'], ], [[9, 'D'], [9, 'S'], [8, 'S'], [8, 'C'], [3, 'C']]
+        flop1, flop2 = [[9, 'S'], [8, 'S'], [3, 'H']], [[12, 'H'], [10, 'D'], [6, 'C']]
+        turn1, turn2 = [[13, 'C'], [9, 'S'], [8, 'S'], [3, 'H']], [[12, 'H'], [10, 'D'], [6, 'C'], [5, 'D']]
+        river1, river2 = [[14, 'D'], [13, 'C'], [9, 'S'], [8, 'S'], [3, 'H']], [[12, 'H'], [10, 'D'], [10, 'S'], [6, 'C'], [5, 'D']]
 
         pos_of_bettor_on_turn = None
         AMHOF = FillHandOnFlop(num_list, suit_list, flop1, flop2, my_position, extra_information)

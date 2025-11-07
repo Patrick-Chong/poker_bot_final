@@ -3124,6 +3124,18 @@ class AnalyseTurnDecision:
                 if guy_to_right_bet_size and not has_it_been_three_bet:
                     return 'CALL', False
 
+        # old_bot_run6_1_scenario8;
+        # short-handed or heads up, checked on flop and to me on turn
+        # I am last to act. I have bottom set one turn and flush + straight draw on other nothing is completed
+        # TODO: I won't code out nothing is completed; I don't think any hard if straight is completed tbf
+        #   I think worth checking straight not completed on both? - but it is checked on flop and turn so pot will be small-ish
+        if (AMHOT.turned_some_set_turn1 and AMHOT.turned_some_straight_and_flush_draw_turn2) or \
+            (AMHOT.turned_some_set_turn2 and AMHOT.turned_some_straight_and_flush_draw_turn1):
+            if extra_information.get('checked_on_flop'):
+                if no_players_in_pot <= 3 and no_players_to_act_ahead_of_me == 0:
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+
         # new_bot_run8_scenario3; checked on flop and turn, I am IP
         # I have nut wrap one flop (non-rainbow and I don't have flush draw)
         # Other flop I have open-ended straight draw to the nuts (second nut wrap actually) and flush draw above 10.

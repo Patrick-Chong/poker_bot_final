@@ -539,6 +539,8 @@ class FillMyHandOnTurn:
         hand_ratings_turn1_draw['stronger_draw']['turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn1'] = self.turned_nut_flush_draw_top_two_pair_or_top_pair_with_any_with_straight_compl_turn1
         hand_ratings_turn1_draw['stronger_draw']['turned_nut_flush_draw_both_turns_different_suit_turn1'] = self.turned_nut_flush_draw_both_turns_different_suit_turn1
         hand_ratings_turn1_draw['stronger_draw']['turned_nut_flush_draw_top_set_straight_completed_turn1'] = self.turned_nut_flush_draw_top_set_straight_completed_turn1
+        # old_bot_run6_1 scenario8; removing lowest nut wrap if it is like this: 8 9 on turn and I have 5 6 7
+        # because that is NOT a strong draw.
         hand_ratings_turn1_draw['stronger_draw']['turned_any_wrap_and_any_flush_gen_turn1'] = self.turned_any_wrap_and_any_flush_gen_turn1
         # bot_run32_scenario1
         hand_ratings_turn1_draw['stronger_draw']['turned_any_set_flush_draw_higher_straight_on_straight_completed_turn1'] = self.turned_any_set_flush_draw_higher_straight_on_straight_completed_turn1
@@ -2310,6 +2312,21 @@ class FillMyHandOnTurn:
         any_wrap_in_my_hand_turn2 = False
         indx_of_last_3_card_combi_first_wrap_turn1 = None
         indx_of_last_3_card_combi_first_wrap_turn2 = None
+
+        # TODO: JUST TO EMPHASIZE I AM REMOVING THE SPECIFIC WORST NUT WRAP WHERE E.G. 8 9 ON BOARD AND I HAVE 5 6 7
+        #   couldn't think of a scenario where I would reference this and it would make any difference; it would be rated as straight draw anyway.
+        if len(self.list_of_all_three_card_wrap_combi_turn1) > 1:
+            for combi in self.list_of_all_three_card_wrap_combi_turn1[:]:
+                if combi != self.list_of_all_three_card_wrap_combi_turn1[0]:
+                    if combi[0] - combi[1] == 1 and combi[1] - combi[2] == 1:
+                        self.list_of_all_three_card_wrap_combi_turn1.remove(combi)
+                        break
+        if len(self.list_of_all_three_card_wrap_combi_turn2) > 1:
+            for combi in self.list_of_all_three_card_wrap_combi_turn2[:]:
+                if combi != self.list_of_all_three_card_wrap_combi_turn2[0]:
+                    if combi[0] - combi[1] == 1 and combi[1] - combi[2] == 1:
+                        self.list_of_all_three_card_wrap_combi_turn2.remove(combi)
+                        break
 
         # See note in function description above, do some work here to determine if there are two 'separate' nut wraps
         # I think simply by comparing 3-card wrap combis, and if the last num of one combi is BIGGER than the
