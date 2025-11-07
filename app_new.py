@@ -1065,7 +1065,7 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
           f'\nstack_tracker_my_turn_on_river = {stack_tracker_my_turn_on_river} '
           f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
           f'\nextra_information = {extra_information}'
-          f'\naction_on_river = {action_on_river}'
+          f'\n # action_on_river = {action_on_river}'
           f'\nriver1 = {AMHOR.river1}'
           f'\nriver2 = {AMHOR.river2}')
     return action_on_river, extra_information, stack_tracker_my_turn_on_river

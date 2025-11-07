@@ -428,3 +428,68 @@ class TestScenarios(TestTurnScenarios):
         breakpoint()
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition
+
+
+# scenario8 25:30
+    def test_new_bot_run_scenario8(self):
+        """
+        Why is it betting? On second thought I don't hate the bet - not loving it but don't hate it either, but let's see why.
+
+        N.B. Other scenarios similar to this one, but I need to BE LAST TO ACT OR
+        Have something decent; though it isn't bad actually; on other board I have open ended straight draw + flush draw;
+        but non are to the nuts.
+
+        Ahh it's because I have a wrap, but the worst possible one - need to change it.
+
+        NOTE*****
+        ADDING (OR RATHER REMOVING) IF MORE THAN ONE WRAPS AND ANY OF THE HAVE GAP OF ONE BETWEEN EACH (THIS IS HOW YOU IDENTIFY THE LOWEST NUT WRAP)
+        Then REMOVE IT FROM ANY WRAPS; don't need it.
+
+        Perfect, it is checking after the change- but I like a bet if it is short-handed or heads up and I am last to act
+        So let's add that. And I have any straight draw and flush draw on other board.
+        And bottom set on one, and nothing completed on other and checked on flop and checked to me on turn.
+
+        CALL down on the river?
+        """
+        my_position = 4
+        num_list = [9, 7, 6, 5, 5, 2]
+        suit_list = ['H', 'S', 'S', 'H', 'C', 'H']
+        big_blind = 0.2
+
+        turn1, turn2 = [[13, 'C'], [9, 'S'], [8, 'S'], [3, 'H']], [[12, 'H'], [10, 'D'], [6, 'C'], [5, 'D']]
+        pot_size = 4.2
+        total_pot_incl_bets = 4.2
+        biggest_bet = 0
+        chips_detection = {4: False, 5: False, 6: False, 1: False, 2: False, 3: False}
+        guy_to_right_bet_size = False
+        has_it_been_three_bet = False
+        fold_tracker = {5: False, 6: True, 1: True, 2: False, 3: True, 4: False}
+        no_players_to_act_ahead_of_me = 0
+        no_players_in_pot = 3
+        my_SPR_before_any_betting = 9.69
+        SPR_of_table_not_including_me = {5: 6.59, 6: 0.0, 1: 0.0, 2: 8.19, 3: 0.0}
+        stack_tracker_start_of_street = {4: 40.7, 5: 27.68, 6: 0, 1: 0, 2: 34.38, 3: 0}
+        stack_tracker_my_turn_on_turn = {}
+        am_i_in_position_to_bettor = False
+        short_stack_all_in_bet = False
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
+                             'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': True,
+                             'opp_bet_on_turn': False, 'checked_on_turn': False, 'pos_of_bettor_on_turn': None,
+                             'my_on_river_action': 'FOLD'}
+        # action_on_turn = BET
+
+        AMHOF = FillHandOnFlop(num_list, suit_list,  [[9, 'S'], [8, 'S'], [3, 'H']], [[12, 'H'], [10, 'D'], [6, 'C']], my_position, extra_information)
+
+
+        hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
+
+        action_on_turn, check_raise_hand_condition = self.analyse_turn(
+            guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+             hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT,
+             extra_information, no_players_to_act_ahead_of_me,
+             my_SPR_before_any_betting, has_it_been_three_bet,
+             no_players_in_pot, am_i_in_position_to_bettor, AMHOF, SPR_of_table_not_including_me,
+             extra_information.get('pos_of_bettor_on_flop'), chips_detection, short_stack_all_in_bet)
+        breakpoint()
+        assert action_on_turn == 'BET'
+        assert not check_raise_hand_condition

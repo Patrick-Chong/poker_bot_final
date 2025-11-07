@@ -743,6 +743,19 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                 if guy_to_right_bet_size:
                     return 'CALL', False
 
+        # BLUFF CATCHER; checked on flop and turn, on river it is short-handed or heads up
+        # old_bot_run6_1 scenario2; opponent bets;
+        # I have second nut house with overhouse avail, where board paired on river.
+        # other river I rivered trips
+        # TODO: add that on the board where I have trips no straight or flush completed? - I prefer this.
+        #   because in this scenario the flush completes and I don't love the call
+        if extra_information.get('checked_on_flop') and extra_information.get('checked_on_turn'):
+            if (not AMHOT.did_board_pair_on_turn1 and AMHOR.rivered_second_nut_house_with_overhouse_avail_river1 and AMHOR.did_i_river_quads_or_house_on_river2 in ('trips_tcp', 'trips_bcp')) or \
+                    (not AMHOT.did_board_pair_on_turn2 and AMHOR.rivered_second_nut_house_with_overhouse_avail_river2 and AMHOR.did_i_river_quads_or_house_on_river1 in ('trips_tcp', 'trips_bcp')):
+                if no_players_in_pot <= 3:
+                    if guy_to_right_bet_size and not has_it_been_three_bet:
+                        return 'CALL', False
+
         if guy_to_right_bet_size:
             return 'FOLD', False
         else:
