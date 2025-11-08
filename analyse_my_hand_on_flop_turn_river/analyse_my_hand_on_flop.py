@@ -2446,11 +2446,27 @@ class AnalyseFlopDecision:
 
         return 'BET', True
 
+    def did_short_stack_bet(self, SPR_of_table_not_including_me, my_SPR_before_any_betting, chips_detection):
+        """
+        Inspo: old_bot_run6_2 scenario3; guy with SPR 2.01 bet. My spr is 9.01
+
+        N.B. importantly it should be first person who bets that is short stack.
+        Way to figue this is to collect pos of all the bettors/callers and look at the one with the lowest POSITION numerically.
+        """
+        min_pos_of_bettors_and_callers = min([opp for opp in chips_detection if chips_detection[opp]])
+        if SPR_of_table_not_including_me.get(min_pos_of_bettors_and_callers) <= 2.5:
+            if my_SPR_before_any_betting >= 8.5:
+                return True
+        return False
+
     def analyse_action_on_flop(self, hand_ratings_flop1_summary, hand_ratings_flop2_summary,
                                AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                my_SPR_before_any_betting, extra_information, has_it_been_three_bet,
                                SPR_of_table_not_including_me, my_position, chips_detection, no_players_in_pot,
                                pot_size, am_i_in_position_to_bettor, ):
+        short_stack_bet = False
+        if guy_to_right_bet_size:
+            short_stack_bet = self.did_short_stack_bet(SPR_of_table_not_including_me, my_SPR_before_any_betting, chips_detection)
 
         # These are just to say that I have literally anything on one flop of the flops, which could turn
         # into something decent on turn; it is to help situation where I have monster on other board.
@@ -2797,25 +2813,6 @@ class AnalyseFlopDecision:
                     return 'CALL', False
             # Better to take a free card if I am OOP
 
-        # bot_run47_scenario2 AKQJ10 nut wrap with second nut flush draw + something rated other flop
-        # should bet in any position if not bet, and call BET or even 3-bet, but call any resistance don't get it in
-        # TODO: split out below so that if other board it is something strong, then go with it.
-        if (AMHOF.flopped_nut_wrap_on_any_flop1 and AMHOF.flopped_second_nut_flush_draw_flop1 and any(hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary)) or \
-                (AMHOF.flopped_nut_wrap_on_any_flop2 and AMHOF.flopped_second_nut_flush_draw_flop2 and any(hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop1_summary)):
-            if in_position:
-                if not guy_to_right_bet_size:
-                    return 'BET', False
-                else:
-                    if not has_it_been_three_bet:
-                        # TODO: add that if other board rated 'weak' then FOLD, not strong enough for sure
-                        return 'CALL', False
-            else:
-                # I am OOP
-                # Equity wise it is not super super good, depending on what the other board rating is
-                if guy_to_right_bet_size and not has_it_been_three_bet:
-                    if my_SPR_before_any_betting >= 10 and highest_SPR_of_other_players_in_pot >= 10:
-                        return 'CALL', False
-
         # old_bot_run6_1_scenario12; second nut flush draw on both flops (same one)
         # I am IP checked to me.
         # And either 7 flush suits cards accounted for OR I have straight draw on either flop or inside straight draw on both
@@ -3037,6 +3034,27 @@ class AnalyseFlopDecision:
                     # I have 44% equity on both flops if I assume that my aces are good if I hit a set.
                     # SO even if 3-bet I would call.
                     return 'CALL', False
+
+        # bot_run47_scenario2 AKQJ10 nut wrap with second nut flush draw + something rated other flop
+        # should bet in any position if not bet, and call BET or even 3-bet, but call any resistance don't get it in
+        # TODO: split out below so that if other board it is something strong, then go with it.
+        if (AMHOF.flopped_nut_wrap_on_any_flop1 and AMHOF.flopped_second_nut_flush_draw_flop1 and any(
+                hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary)) or \
+                (AMHOF.flopped_nut_wrap_on_any_flop2 and AMHOF.flopped_second_nut_flush_draw_flop2 and any(
+                    hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop1_summary)):
+            if in_position:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    if not has_it_been_three_bet:
+                        # TODO: add that if other board rated 'weak' then FOLD, not strong enough for sure
+                        return 'CALL', False
+            else:
+                # I am OOP
+                # Equity wise it is not super super good, depending on what the other board rating is
+                if guy_to_right_bet_size and not has_it_been_three_bet:
+                    if my_SPR_before_any_betting >= 10 and highest_SPR_of_other_players_in_pot >= 10:
+                        return 'CALL', False
         
         # bot_run42_scenario5 nut wrap draw with backdoor nut flush draw one flop, other flop anything
         if (AMHOF.flopped_nut_wrap_on_any_flop1 and AMHOF.flopped_backdoor_nut_flush_draw_flop1 and any([hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary])) or \
@@ -3053,6 +3071,64 @@ class AnalyseFlopDecision:
                 return 'CALL', False
             if not guy_to_right_bet_size:
                 return 'BET', False
+
+        # bot_run91 scenario1 nut wrap on both flops one rainbow other flush draw where I have baby flush draw
+        # I am OOP with full ring table
+        if (AMHOF.flopped_nut_wrap_on_rainbow_flop1 and (AMHOF.flopped_nut_wrap_on_rainbow_flop2 or (
+                AMHOF.flopped_nut_wrap_on_any_flop2 and AMHOF.flopped_any_flush_draw_flop2))) or \
+                (AMHOF.flopped_nut_wrap_on_rainbow_flop2 and (AMHOF.flopped_nut_wrap_on_rainbow_flop1 or (
+                        AMHOF.flopped_nut_wrap_on_any_flop1 and AMHOF.flopped_any_flush_draw_flop1))):
+            if not guy_to_right_bet_size:
+                return 'BET', False
+            else:
+                if not has_it_been_three_bet:
+                    # TODO: would I get it in if I had more, because I have quite a lot :)
+                    # Or at least continue if someone 3bets, depending on SPR?
+                    return 'CALL', False
+
+        # bot_run21_1_recent scenario2 nut flush draw with nut wrap one flop
+        # other flop I have wrap with higher than 10 flush draw
+        # Full-ring I am first to act; I want to build a pot, and I have enough equity to put it in if necessary so defo want to BET.
+        if (AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_nut_wrap_on_any_flop1 and AMHOF.flopped_second_nut_wrap_flop2 and AMHOF.flopped_flush_draw_above_ten_flop2) or \
+                (AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.flopped_nut_wrap_on_any_flop2 and AMHOF.flopped_second_nut_wrap_flop1 and AMHOF.flopped_flush_draw_above_ten_flop1):
+            if not guy_to_right_bet_size:
+                return 'BET', False
+            else:
+                # My equity is too good to fold against any BET.
+                return 'CALL', False
+
+        # new_bot_run4 very similar to above, nut flush draw with second nut wrap/kinda nut wrap; J 9 8 on A 10 7 flop.
+        # Other board is one-toned and I have two pair with top pair
+        # Full-ring I am IP (second last to act) and checked to me -> BET
+        if (AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_nut_wrap_on_any_flop1 and AMHOF.flopped_second_nut_wrap_flop2 and AMHOF.flopped_flush_draw_above_ten_flop2) or \
+                (AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.flopped_nut_wrap_on_any_flop2 and AMHOF.flopped_second_nut_wrap_flop1 and AMHOF.flopped_flush_draw_above_ten_flop1):
+            if in_position:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+            if guy_to_right_bet_size and am_i_in_position_to_bettor and not has_it_been_three_bet:
+                # TODO: should I call OOP to bettor? Can add here
+                # TODO: if I bet and someone raises?
+                return 'CALL', False
+
+        # new_bot_run5_scenario6 second nut wrap, but it makes the nut wrap with lowest card on rainbow flop
+        # Other flop one toned-flush draw, I have top two pair and the top pair is K
+        if (AMHOF.flopped_second_nut_wrap_making_nut_wrap_with_lowest_flop1 and AMHOF.is_flop1_rainbow and AMHOF.top_two_pair_with_ace_or_king_flop2 or
+                (AMHOF.flopped_second_nut_wrap_making_nut_wrap_with_lowest_flop2 and AMHOF.is_flop2_rainbow and AMHOF.top_two_pair_with_ace_or_king_flop1)):
+            if no_players_in_pot <= 3 and no_players_to_act_ahead_of_me <= 1:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+
+        # old_bot_run6_2_scenario3
+        # top two pair above 10, high pair is ace.
+        # Other flop nut wrap, both flops rainbow. BET
+        # In this case there is a shorty who bet, and I would like to raise
+        if (AMHOF.top_two_pair_with_ace_or_king_flop1 and AMHOF.is_flop1_rainbow and AMHOF.flopped_nut_wrap_on_rainbow_flop2) or \
+                (AMHOF.top_two_pair_with_ace_or_king_flop2 and AMHOF.is_flop2_rainbow and AMHOF.flopped_nut_wrap_on_rainbow_flop1):
+            if short_stack_bet and not has_it_been_three_bet:
+                return 'BET', False
+            if in_position:
+                return 'BET', False
+
 
         # new_bot_run4_scenario3; nut straight draw (unorthodox see test function comments) on rainbow flop
         # Other flop nut straight with second nut flush draw (but coding up 10 or higher flush draw)
@@ -3103,18 +3179,6 @@ class AnalyseFlopDecision:
                 if not guy_to_right_bet_size:
                     return 'BET', False
 
-        # bot_run91 scenario1 nut wrap on both flops one rainbow other flush draw where I have baby flush draw
-        # I am OOP with full ring table
-        if (AMHOF.flopped_nut_wrap_on_rainbow_flop1 and (AMHOF.flopped_nut_wrap_on_rainbow_flop2 or (AMHOF.flopped_nut_wrap_on_any_flop2 and AMHOF.flopped_any_flush_draw_flop2))) or \
-                (AMHOF.flopped_nut_wrap_on_rainbow_flop2 and (AMHOF.flopped_nut_wrap_on_rainbow_flop1 or (AMHOF.flopped_nut_wrap_on_any_flop1 and AMHOF.flopped_any_flush_draw_flop1))):
-            if not guy_to_right_bet_size:
-                return 'BET', False
-            else:
-                if not has_it_been_three_bet:
-                    # TODO: would I get it in if I had more, because I have quite a lot :)
-                    # Or at least continue if someone 3bets, depending on SPR?
-                    return 'CALL', False
-
         # SEMI-bluffing BLANKET
         # See bot_run120_scenario2 of why you only want to make it 3-ways max to run this SEMI BLUFF
         # Above I cover scenarios with combis of strong and monster and weak draws, here mainly is for made_hand_but_pot_dominated
@@ -3146,30 +3210,6 @@ class AnalyseFlopDecision:
                 # and this is NOT the right play, better to take free card if checked to you, even if IP
                 if guy_to_right_bet_size and not has_it_been_three_bet:
                     return 'CALL', False
-
-        # bot_run21_1_recent scenario2 nut flush draw with nut wrap one flop
-        # other flop I have wrap with higher than 10 flush draw
-        # Full-ring I am first to act; I want to build a pot, and I have enough equity to put it in if necessary so defo want to BET.
-        if (AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_nut_wrap_on_any_flop1 and AMHOF.flopped_second_nut_wrap_flop2 and AMHOF.flopped_flush_draw_above_ten_flop2) or \
-                (AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.flopped_nut_wrap_on_any_flop2 and AMHOF.flopped_second_nut_wrap_flop1 and AMHOF.flopped_flush_draw_above_ten_flop1):
-            if not guy_to_right_bet_size:
-                return 'BET', False
-            else:
-                # My equity is too good to fold against any BET.
-                return 'CALL', False
-
-        # new_bot_run4 very similar to above, nut flush draw with second nut wrap/kinda nut wrap; J 9 8 on A 10 7 flop.
-        # Other board is one-toned and I have two pair with top pair
-        # Full-ring I am IP (second last to act) and checked to me -> BET
-        if (AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_nut_wrap_on_any_flop1 and AMHOF.flopped_second_nut_wrap_flop2 and AMHOF.flopped_flush_draw_above_ten_flop2) or \
-                (AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.flopped_nut_wrap_on_any_flop2 and AMHOF.flopped_second_nut_wrap_flop1 and AMHOF.flopped_flush_draw_above_ten_flop1):
-            if in_position:
-                if not guy_to_right_bet_size:
-                    return 'BET', False
-            if guy_to_right_bet_size and am_i_in_position_to_bettor and not has_it_been_three_bet:
-                # TODO: should I call OOP to bettor? Can add here
-                # TODO: if I bet and someone raises?
-                return 'CALL', False
 
         # dr16_scenario1 nut flush draw on one flop, one-toned flush.
         # Other flop open-ended nut straight draw with top pair
@@ -3276,14 +3316,6 @@ class AnalyseFlopDecision:
                     if no_players_to_act_ahead_of_me ==0:
                         if not guy_to_right_bet_size and my_SPR_before_any_betting >= 7:
                             return 'BET', False
-
-        # new_bot_run5_scenario6 second nut wrap, but it makes the nut wrap with lowest card on rainbow flop
-        # Other flop one toned-flush draw, I have top two pair and the top pair is K
-        if (AMHOF.flopped_second_nut_wrap_making_nut_wrap_with_lowest_flop1 and AMHOF.is_flop1_rainbow and AMHOF.top_two_pair_with_ace_or_king_flop2 or
-                (AMHOF.flopped_second_nut_wrap_making_nut_wrap_with_lowest_flop2 and AMHOF.is_flop2_rainbow and AMHOF.top_two_pair_with_ace_or_king_flop1)):
-            if no_players_in_pot <= 3 and no_players_to_act_ahead_of_me <= 1:
-                if not guy_to_right_bet_size:
-                    return 'BET', False
 
         # new_bot_run9_2_scenario1
         # nut flush draw one flop one-toned flush, other flop I have second nut flush draw with inside straight draw

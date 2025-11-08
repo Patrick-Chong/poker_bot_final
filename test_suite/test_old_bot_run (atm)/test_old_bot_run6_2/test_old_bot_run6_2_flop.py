@@ -145,7 +145,6 @@ class TestScenarios(TestFlopScenarios):
 # scenario3 24:09
     def test_bot_run_scenario3(self):
         """
-        TODO: add scenario below
         Same spot as previously where short stack BET, and I would ordinarily BET this if checked to me I think
         (check that I do).
 
@@ -155,9 +154,8 @@ class TestScenarios(TestFlopScenarios):
         V IMP, need to be careful not to do this with SEMI-BLUFFS;
         TODO: add semi-bluff distinction, there is for sure an appetite for this.
 
-        ADDING; adding if I am SEMI-BLUFFING***
+        ADDED a flag in flop_analysis function that if short stack BET and it hasn't been three bet, then I will raise in this case.
 
-        Have a think about the best way to organise it.
         """
         my_position = 4
         num_list = [14, 12, 11, 10, 9, 5]
