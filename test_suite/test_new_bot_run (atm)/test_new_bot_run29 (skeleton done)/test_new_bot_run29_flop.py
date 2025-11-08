@@ -305,7 +305,13 @@ class TestScenarios(TestFlopScenarios):
 # scenario6 12:51
     def test_bot_run_scenario6(self):
         """
-        TODO: EMERGENCY - why is the bet not being detected
+        TODO: EMERGENCY (FIXED) - why is the 3-bet not being detected
+            Weird I do get the "THREE BET DETECTED,HERE ARE THE DETAILS#"
+            But then in the actual logs it says has_it_been_three_bet = False
+
+            Ahhhhh it's because I reinitialise it after setting it...
+
+            FIXED NOW.
 
         ALSO NOTE THE HAND AND THINK WHETHER IT'S WORTH CALLING ACTUALLY.
         SPR is not super with others in pot.
@@ -315,24 +321,21 @@ class TestScenarios(TestFlopScenarios):
         suit_list = ['D', 'H', 'C', 'S', 'C', 'S']
         big_blind = 0.2
 
-        flop1, flop2 = [[12, 'C'], [8, 'S'], [4, 'D']], [[13, 'C'], [9, 'D'], [8, 'H']]
+        flop1, flop2 = [[12, 'H'], [4, 'H'], [2, 'C']]
         pot_size = 1.2
-        total_pot_incl_bets = 1.2
-        biggest_bet = 0
-        chips_detection = {6: False, 1: False, 2: False, 3: False, 4: False, 5: False}
-        guy_to_right_bet_size = False
+        total_pot_incl_bets = 7.2
+        biggest_bet = 4.8
+        chips_detection = {3: False, 4: False, 5: False, 6: False, 1: True, 2: True}
+        guy_to_right_bet_size = True
         has_it_been_three_bet = False
-        fold_tracker = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False}
-        no_players_to_act_ahead_of_me = 0
+        fold_tracker = {4: False, 5: False, 6: False, 1: False, 2: False, 3: False}
+        no_players_to_act_ahead_of_me = 3
         no_players_in_pot = 6
-        my_SPR_before_any_betting = 39.85
-        SPR_of_table_not_including_me = {1: 25.32, 2: 8.83, 3: 17.62, 4: 8.17, 5: 11.68}
-        am_i_in_position_to_bettor = False
-        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
-                             'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False,
-                             'opp_bet_on_turn': False, 'checked_on_turn': True, 'pos_of_bettor_on_turn': None,
-                             'my_on_river_action': 'CALL'}
-        # action_on_flop = CALL
+        my_SPR_before_any_betting = 53.06
+        SPR_of_table_not_including_me ={4: 33.12, 5: 20.43, 6: 31.71, 1: 10.78, 2: 5.55}
+        am_i_in_position_to_bettor =True
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': True, 'checked_on_flop': False, 'pos_of_bettor_on_flop': 2, 'pot_size_on_flop': 1.2, 'total_pot_incl_bets_on_flop': 7.2}
+         # action_on_flop = CALL
 
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list, suit_list,
                                                                                                         flop1, flop2,
@@ -356,6 +359,14 @@ class TestScenarios(TestFlopScenarios):
     def test_bot_run_scenario7(self):
         """
         TODO: EMERGENCY - negative biggest_bet if you go forward a few secs.
+            Yepp because of misdetection.. guy start of street stack is 19.1, then on my turn it is detected as 117 rather than 17 after calling bet of 2.1.
+            ADDING:
+            AFTER SOME THOUGHT;
+                you can actually work out quite a lot without stacks, stacks should be the last thing to rely on.
+
+
+        ADDING: biggest_bet as the smallest positive stack difference, and if none detected then set it to POT_SIZE
+
         """
         my_position = 6
         num_list = [13, 12, 11, 9, 4, 3]

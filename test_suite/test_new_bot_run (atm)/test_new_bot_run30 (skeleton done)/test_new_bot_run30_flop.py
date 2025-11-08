@@ -282,20 +282,23 @@ class TestScenarios(TestFlopScenarios):
  # scenario6 27:07
     def test_bot_run_scenario6(self):
         """
-        TODO: CHANGE BELOW
+        TODO: FIXED (ever negative biggest_bet detected I'll set it to pot_size)
             EMERGENCY!!! - IT IS NOT DETECTING BIGGEST_BET CORRECTLY I BELIEVE
+            Yes another negative bet, which has been fixed.
 
         Indeed it is. otherwise it 100% would not call there.
         """
-        my_position = 6
-        num_list = [13, 12, 11, 9, 4, 3]
-        suit_list = ['D', 'H', 'C', 'S', 'C', 'S']
-        big_blind = 0.2
+        my_position = 3
+        num_list = [14, 9, 7, 4, 3, 2]
+        suit_list = ['S', 'C', 'C', 'H', 'H', 'H']
+        big_blind = 0.6
 
         flop1, flop2 = [[12, 'C'], [8, 'S'], [4, 'D']], [[13, 'C'], [9, 'D'], [8, 'H']]
         pot_size = 1.2
         total_pot_incl_bets = 1.2
         biggest_bet = 0
+        # stack_tracker_start_of_street is: {3: 57.3, 4: 0, 5: 0, 6: 78.74, 1: 2.0, 2: 127.92}
+        # stack_tracker_my_turn is: {3: 57.3, 4: 0, 5: 0, 6: 78.74, 1: 11.32, 2: 0}
         chips_detection = {6: False, 1: False, 2: False, 3: False, 4: False, 5: False}
         guy_to_right_bet_size = False
         has_it_been_three_bet = False
@@ -653,9 +656,12 @@ class TestScenarios(TestFlopScenarios):
 # scenario13 56:04
     def test_bot_run_scenario13(self):
         """
-        TODO: CHANGE BELOW - EMERGENCY
+        TODO: CHANGE BELOW - FIXED, MONITOR! but provision put in place
 
-        BIGGEST BET MISDETECTED AGAIN? Why is it calling.
+            CHIPS DETECTION DID NOT DETECT BET.
+
+            ADDING, a check at the end- see the function bet_check() in app.py
+
         """
         my_position = 6
         num_list = [13, 12, 11, 9, 4, 3]
