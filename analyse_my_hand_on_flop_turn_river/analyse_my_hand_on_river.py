@@ -444,12 +444,12 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                 # IMPORTANTLY same straights should be on river
                 if AMHOT.turned_some_set_with_something_completed_turn1 and AMHOT.did_straight_complete_on_turn1 and AMHOR.two_card_combi_completing_straight_on_river1 and \
                     AMHOT.two_card_combi_completing_straight_on_turn1[0] == AMHOR.two_card_combi_completing_straight_on_river1[0]:
-                    if AMHOT.did_straight_complete_on_turn2 and AMHOR.did_i_river_quads_or_house_on_river2 in ('trips_tcp' or 'trips_bcp'):
+                    if AMHOT.did_straight_complete_on_turn2 and AMHOR.did_i_river_quads_or_house_on_river2 in ('trips_tcp', 'trips_bcp'):
                         if not guy_to_right_bet_size:
                             return 'BET', False
                 if AMHOT.turned_some_set_with_something_completed_turn2 and AMHOT.did_straight_complete_on_turn2 and AMHOR.two_card_combi_completing_straight_on_river2 and \
                     AMHOT.two_card_combi_completing_straight_on_turn2[0] == AMHOR.two_card_combi_completing_straight_on_river2[0]:
-                    if AMHOT.did_straight_complete_on_turn1 and AMHOR.did_i_river_quads_or_house_on_river1 in ('trips_tcp' or 'trips_bcp'):
+                    if AMHOT.did_straight_complete_on_turn1 and AMHOR.did_i_river_quads_or_house_on_river1 in ('trips_tcp', 'trips_bcp'):
                         if not guy_to_right_bet_size:
                             return 'BET', False
 
