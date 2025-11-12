@@ -3258,8 +3258,14 @@ class FillHandOnFlop(FlopHelper):
         suit_count_higher_than_two_in_my_hand = set([suit for suit in self.suit_list if self.suit_list.count(suit) >= 2])
         potential_nut_flush_draw_num_suit = []
         if suit_count_higher_than_two_in_my_hand:
-            potential_nut_flush_draw_num_suit = [[self.num_list[self.suit_list.index(suit)], suit] for suit in suit_count_higher_than_two_in_my_hand]
-        
+            # TODO: bot errored out here once - with index out of range error in the below line
+            try:
+                potential_nut_flush_draw_num_suit = [[self.num_list[self.suit_list.index(suit)], suit] for suit in suit_count_higher_than_two_in_my_hand]
+            except:
+                print('fix error, see where we are in breakpoint')
+                breakpoint()
+
+
         nut_flush_num_suits_flop1 = []
         nut_flush_num_suits_flop2 = []
 
