@@ -294,9 +294,9 @@ def are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
 
 def bet_check(pot_size, total_pot_incl_bets):
     """Inspiration- new_bot_run30_scenario13; where chips detection did not detect chips in front of someone"""
-    if total_pot_incl_bets - pot_size >= 0:
-        os.system("echo no bets detected in chips detection but total pot size is greater than pot size, PLEASE LOOK'")
-        os.system("say 'no bets detected in chips detection but total pot size is greater than pot size, PLEASE LOOK'")
+    # if total_pot_incl_bets - pot_size >= 0:
+    #     os.system("echo no bets detected in chips detection but total pot size is greater than pot size, PLEASE LOOK'")
+    #     os.system("say 'no bets detected in chips detection but total pot size is greater than pot size, PLEASE LOOK'")
 
 
 def check_real_bet(biggest_bet, pot_size, stack_tracker_start_of_street,
@@ -317,6 +317,7 @@ def check_real_bet(biggest_bet, pot_size, stack_tracker_start_of_street,
             print('Fake bet detected, total_bets is less than a third of pot_size')
             logging.info('Fake bet detected, total_bets is less than a third of pot_size')
             return False
+
 
     # If anyone BET, check if it is 'real'
     if biggest_bet:
