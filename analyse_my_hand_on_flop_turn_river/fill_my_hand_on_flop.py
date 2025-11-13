@@ -926,11 +926,15 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_two_overpairs_on_flop1 = self.overpair_on_flop_generator[2]
         self.flopped_two_overpairs_on_flop2 = self.overpair_on_flop_generator[3]
 
-        self.flopped_set_generator = self.helper_set_checker()
-        self.flopped_what_set_flop1 = self.flopped_set_generator[0]
-        self.flopped_what_set_flop2 = self.flopped_set_generator[1]
-        self.num_of_set_flopped_flop1 = self.flopped_set_generator[2]
-        self.num_of_set_flopped_flop2 = self.flopped_set_generator[3]
+        self.flopped_what_set_gen = self.flopped_what_set()
+        self.flopped_what_set_flop1 = self.flopped_what_set_gen[0]
+        self.flopped_what_set_flop2 = self.flopped_what_set_gen[1]
+        self.num_of_set_flopped_flop1 = self.flopped_what_set_gen[2]
+        self.num_of_set_flopped_flop2 = self.flopped_what_set_gen[3]
+
+        self.flopped_middle_set_with_top_set_blockers_gen = self.flopped_middle_set_with_top_set_blockers()
+        self.flopped_middle_set_with_top_set_blockers_flop1 = self.flopped_middle_set_with_top_set_blockers_gen[0]
+        self.flopped_middle_set_with_top_set_blockers_flop2 = self.flopped_middle_set_with_top_set_blockers_gen[1]
 
         # Top set nothing completed helper
         self.top_set_no_made_flush_straight_generator = self.top_set_no_made_flush_straight_checker()
@@ -1764,7 +1768,7 @@ class FillHandOnFlop(FlopHelper):
             flopped_second_nut_flush_draw_flop2 = False
         return flopped_nut_flush_draw_flop1, flopped_nut_flush_draw_flop2, flopped_second_nut_flush_draw_flop1, flopped_second_nut_flush_draw_flop2
 
-    def helper_set_checker(self):
+    def flopped_what_set(self):
         """
         This function will return what set we have on the flop: top, middle, bottom, None.
         It will do this for both flops.
@@ -1780,15 +1784,15 @@ class FillHandOnFlop(FlopHelper):
         num_of_set_flopped_flop2 = None
         if self.num_list.count(self.flop1_nums[0]) >= 2:
             flopped_what_set_flop1 = 'top'
-        # TODO: I have commented out below because of old_bot_run6_1_flop_scenario10; create a new attribute for it, much easier to manage.
-        # I have middle set with top set blocker -> rating my hand top set
-        # OR the top card is on both flops
-        # It's a cooler if they have top set on both; equally/more likely they have top pair on both!
-        # elif self.num_list.count(self.flop1_nums[1]) >= 2 and ((self.flop1_nums[0] in self.num_list) or self.flop1_nums[0] == self.flop2_nums[0]):
-        #     flopped_what_set_flop1 = 'top'
+        # TODO: REMINDER; removed rating top set if I have middle set and there are some blockers,
+        #  because it can get me into real trouble if and when someone really has top set
+        #  e.g. old_bot_run6_1_flop_scenario10; created a new attribute flopped_middle_set_with_top_set_blocked
+
             num_of_set_flopped_flop1 = self.flop1_nums[1]
         elif self.num_list.count(self.flop1_nums[1]) >= 2:
             flopped_what_set_flop1 = 'middle'
+            if self.num_list.count(self.flop1_nums[0]) + self.flop2_nums.count(self.flop1_nums[0]) >= 2:
+                flopped_what_set_flop1 = 'top'
             num_of_set_flopped_flop1 = self.flop1_nums[1]
         elif self.num_list.count(self.flop1_nums[2]) >= 2:
             flopped_what_set_flop1 = 'bottom'
@@ -1796,12 +1800,10 @@ class FillHandOnFlop(FlopHelper):
         if self.num_list.count(self.flop2_nums[0]) >= 2:
             flopped_what_set_flop2 = 'top'
             num_of_set_flopped_flop2 = self.flop2_nums[0]
-        # I have middle set with top set blocker -> rating my hand top set
-        # elif self.num_list.count(self.flop2_nums[1]) >= 2 and ((self.flop2_nums[0] in self.num_list) or self.flop1_nums[0] == self.flop2_nums[0]):
-        #     flopped_what_set_flop2 = 'top'
-            num_of_set_flopped_flop2 = self.flop2_nums[1]
         elif self.num_list.count(self.flop2_nums[1]) >= 2:
             flopped_what_set_flop2 = 'middle'
+            if self.num_list.count(self.flop2_nums[0]) + self.flop1_nums.count(self.flop2_nums[0]) >= 2:
+                flopped_what_set_flop2 = 'top'
             num_of_set_flopped_flop2 = self.flop2_nums[1]
         elif self.num_list.count(self.flop2_nums[2]) >= 2:
             flopped_what_set_flop2 = 'bottom'
@@ -1824,6 +1826,13 @@ class FillHandOnFlop(FlopHelper):
 
         return (flopped_what_set_flop1, flopped_what_set_flop2,
                 num_of_set_flopped_flop1, num_of_set_flopped_flop2)
+
+    def flopped_middle_set_with_top_set_blockers(self):
+        """Returns true if I flopped middle set, and there is a blocker in my hand
+        or on other flop of the top card, i.e. makes it less likely someone has top set."""
+        flopped_middle_set_with_top_set_blocked_flop1 = True if self.flopped_what_set_flop1 == 'middle' and (self.flop1_nums[0] in self.num_list or self.flop1_nums[0] in self.flop2_nums) else False
+        flopped_middle_set_with_top_set_blocked_flop2 = True if self.flopped_what_set_flop2 == 'middle' and (self.flop2_nums[0] in self.num_list or self.flop2_nums[0] in self.flop1_nums) else False
+        return flopped_middle_set_with_top_set_blocked_flop1, flopped_middle_set_with_top_set_blocked_flop2
 
     def over_house_check(self):
         """
@@ -2066,11 +2075,11 @@ class FillHandOnFlop(FlopHelper):
         # Note where I have and self.flop1_nums[1] - self.flop1_nums[2] >= 4; it is the second and third card, that is correct- think about it
         if not self.is_straight_completed_on_flop1:
             if 14 in self.flop1_nums and any(num in self.flop1_nums for num in [2,3,4,5]) and self.flop1_nums[1] - self.flop1_nums[2] >= 4:
-                flopped_nut_wrap_on_any_flop1 = True if all(num in self.num_list for num in [2,3,4,5] if num not in self.flop1_nums) else False
+                flopped_nut_wrap_on_any_flop1 = True if all(num in self.num_list for num in [2,3,4,5] if num not in self.flop1_nums) else flopped_nut_wrap_on_any_flop1
                 flopped_nut_wrap_on_rainbow_flop1 = True if flopped_nut_wrap_on_any_flop1 and self.is_flop1_rainbow else False
         if not self.is_straight_completed_on_flop2:
             if 14 in self.flop2_nums and any(num in self.flop2_nums for num in [2,3,4,5]) and self.flop2_nums[1] - self.flop2_nums[2] >= 4:
-                flopped_nut_wrap_on_any_flop2 = True if all(num in self.num_list for num in [2,3,4,5] if num not in self.flop2_nums) else False
+                flopped_nut_wrap_on_any_flop2 = True if all(num in self.num_list for num in [2,3,4,5] if num not in self.flop2_nums) else flopped_nut_wrap_on_any_flop2
                 flopped_nut_wrap_on_rainbow_flop2 = True if flopped_nut_wrap_on_any_flop2 and self.is_flop2_rainbow else False
 
         return flopped_nut_wrap_on_rainbow_flop1, flopped_nut_wrap_on_rainbow_flop2, \
@@ -3258,8 +3267,14 @@ class FillHandOnFlop(FlopHelper):
         suit_count_higher_than_two_in_my_hand = set([suit for suit in self.suit_list if self.suit_list.count(suit) >= 2])
         potential_nut_flush_draw_num_suit = []
         if suit_count_higher_than_two_in_my_hand:
-            potential_nut_flush_draw_num_suit = [[self.num_list[self.suit_list.index(suit)], suit] for suit in suit_count_higher_than_two_in_my_hand]
-        
+            # TODO: bot errored out here once - with index out of range error in the below line
+            try:
+                potential_nut_flush_draw_num_suit = [[self.num_list[self.suit_list.index(suit)], suit] for suit in suit_count_higher_than_two_in_my_hand]
+            except:
+                print('fix error, see where we are in breakpoint')
+                breakpoint()
+
+
         nut_flush_num_suits_flop1 = []
         nut_flush_num_suits_flop2 = []
 

@@ -255,11 +255,11 @@ def are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
         # so check raise does not apply here. Just 'BET' will raise it.
         print('someone BET, so not check raising')
         return False
-    if no_players_in_pot >= 2 and no_players_to_act_ahead_of_me <= 1:
-        # see bot_run42_flop_scenario_10
-        print('only one person to act ahead of me and we are heads up, so not check raising???- need more than this to decide')
-        return False
-    if pot_size >= big_blind * 10.5:
+    # if no_players_in_pot >= 2 and no_players_to_act_ahead_of_me <= 1:
+    #     # see bot_run42_flop_scenario_10
+    #     print('only one person to act ahead of me and we are heads up, so not check raising???- need more than this to decide')
+    #     return False
+    if (pot_size >= big_blind * 10.5) and street_we_are_on=='on_flop':
         # See dr1 at time 4:58
         # 0.6 BB and pot is 6.3 ; I would bet in real life.
         # TODO: if I find any smaller, add it here and change the condition
@@ -272,19 +272,18 @@ def are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
     # TODO: consider removing the below, once I have the figure for turn and river where I want to BET rather than check raise
     # ON TURN it is definitely less than 13.5 (was 13.5 changed to 4.5);
     # something like if I BET and there is 1.5 SPR on the river, then I should BET out on turn, so 4.5?
-    if street_we_are_on == 'flop' and (my_SPR_before_any_betting >= 7 and higest_SPR_of_other_players_in_pot >= 7):
+    if street_we_are_on == 'on_flop' and (my_SPR_before_any_betting >= 7 and higest_SPR_of_other_players_in_pot >= 7):
         # See test_recent_plays rr1_flop scenario1
         # If you bet with SPR of 6 and there is just one caller, SPR on turn will be around 1.67777; enough for a BET for any decent hand.
         logging.info('##### CHECK RAISE CONDITIONS ARE MET ON FLOP######')
         return True
 
-    if (street_we_are_on == 'turn' and (4 < my_SPR_before_any_betting and my_SPR_before_any_betting <= 4.5) and
-            (4 < higest_SPR_of_other_players_in_pot and higest_SPR_of_other_players_in_pot <= 4.5)):
+    if street_we_are_on == 'on_turn' and my_SPR_before_any_betting > 3.5 and higest_SPR_of_other_players_in_pot > 3.5:
         logging.info('##### CHECK RAISE CONDITIONS ARE MET ON TURN######')
         return True
 
     # I've made up 4 but can change it. I think it makes sense
-    if street_we_are_on == 'river' and (my_SPR_before_any_betting >= 4 and higest_SPR_of_other_players_in_pot >= 4):
+    if street_we_are_on == 'on_river' and (my_SPR_before_any_betting >= 4 and higest_SPR_of_other_players_in_pot >= 4):
         print('##### CHECK RAISE CONDITIONS ARE MET ON RIVER######')
         logging.info('##### CHECK RAISE CONDITIONS ARE MET ON RIVER######')
         return True
@@ -294,9 +293,9 @@ def are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
 
 def bet_check(pot_size, total_pot_incl_bets):
     """Inspiration- new_bot_run30_scenario13; where chips detection did not detect chips in front of someone"""
-    if total_pot_incl_bets - pot_size >= 0:
-        os.system("echo no bets detected in chips detection but total pot size is greater than pot size, PLEASE LOOK'")
-        os.system("say 'no bets detected in chips detection but total pot size is greater than pot size, PLEASE LOOK'")
+    # if total_pot_incl_bets - pot_size >= 0:
+    #     os.system("echo no bets detected in chips detection but total pot size is greater than pot size, PLEASE LOOK'")
+    #     os.system("say 'no bets detected in chips detection but total pot size is greater than pot size, PLEASE LOOK'")
 
 
 def check_real_bet(biggest_bet, pot_size, stack_tracker_start_of_street,
@@ -317,6 +316,7 @@ def check_real_bet(biggest_bet, pot_size, stack_tracker_start_of_street,
             print('Fake bet detected, total_bets is less than a third of pot_size')
             logging.info('Fake bet detected, total_bets is less than a third of pot_size')
             return False
+
 
     # If anyone BET, check if it is 'real'
     if biggest_bet:
@@ -689,7 +689,7 @@ def no_players_in_pot_calc(fold_tracker, chips_detection, stack_tracker_my_turn)
     """One adjustment to make is if someone has gone all in on previous street, should not consider
     them as another player in the pot, because this affects things like whether we are heads up for example."""
     no_players_in_pot = 0
-    if stack_tracker_my_turn:
+    if not all(stack_tracker_my_turn[pos] for pos in stack_tracker_my_turn):
         for pos in fold_tracker:
             # If they have cards in their hands,
             # and if their stack is not 0 or they have chips in front of them
@@ -698,6 +698,8 @@ def no_players_in_pot_calc(fold_tracker, chips_detection, stack_tracker_my_turn)
                     if stack_tracker_my_turn[pos] != 0 or chips_detection[pos]:
                         no_players_in_pot += 1
                 except:
+                    os.system("echo 'number players in pot could not be calculated please look'")
+                    os.system("say 'number players in pot could not be calculated please look'")
                     breakpoint()
     else:
         no_players_in_pot = sum(chips_detection.values())
