@@ -294,9 +294,9 @@ def are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
 
 def bet_check(pot_size, total_pot_incl_bets):
     """Inspiration- new_bot_run30_scenario13; where chips detection did not detect chips in front of someone"""
-    if total_pot_incl_bets - pot_size >= 0:
-        os.system("echo no bets detected in chips detection but total pot size is greater than pot size, PLEASE LOOK'")
-        os.system("say 'no bets detected in chips detection but total pot size is greater than pot size, PLEASE LOOK'")
+    # if total_pot_incl_bets - pot_size >= 0:
+        # os.system("echo no bets detected in chips detection but total pot size is greater than pot size, PLEASE LOOK'")
+        # os.system("say 'no bets detected in chips detection but total pot size is greater than pot size, PLEASE LOOK'")
 
 
 def check_real_bet(biggest_bet, pot_size, stack_tracker_start_of_street,
