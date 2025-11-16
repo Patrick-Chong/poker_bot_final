@@ -123,8 +123,8 @@ class AnalyseTurnDecision:
 
         # See bot_run12_scenario1_turned_nut_house_on_turn; other turned paired/completed opp bet on flop and turn
         # I turned a nut house, which wasn't there on the flop
-        if ((AMHOT.turned_nut_house_turn1 and not AMHOF.nut_house_on_flop1) or
-                (AMHOT.turned_nut_house_turn2 and not AMHOF.nut_house_on_flop2)):
+        if ((AMHOT.turned_nut_house_turn1 and not AMHOF.flopped_nut_house_on_flop1) or
+                (AMHOT.turned_nut_house_turn2 and not AMHOF.flopped_nut_house_on_flop2)):
             if not guy_to_right_bet_size:
                 return 'BET', False
             else:
@@ -2898,7 +2898,7 @@ class AnalyseTurnDecision:
                 if no_players_to_act_ahead_of_me == 0:
                     return 'BET', False
                 else:
-                    if extra_information.get('checked_on_flop') and (AMHOF.did_board_pair_on_flop1 or AMHOF.did_board_pair_on_flop2):
+                    if extra_information.get('checked_on_flop') and (AMHOF.is_board_paired_on_flop1 or AMHOF.is_board_paired_on_flop2):
                         # if board was paired on the flop and no one bet unlikely someone will be ont he turn, so let's bet if it is checked to me.
                         return 'BET', False
                     # TODO: could dig a bit deeper and checked if anyone bet on the flop and if flop was paired on the flop
