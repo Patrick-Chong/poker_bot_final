@@ -756,6 +756,27 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     if guy_to_right_bet_size and not has_it_been_three_bet:
                         return 'CALL', False
 
+        # Continuation from new_bot_run30_turn_scenario3;
+        # checked or opp bet on turn when it was checked on flop and top card paired on turn
+        # and on turn I have top set noth completed, and on river straight completed with ONE combi
+        # I am copying the turn code right into below
+        if (AMHOT.board_pair_top_card_turn1 and not AMHOF.is_board_paired_on_flop1 and AMHOT.turn1_nums[2] <= 7 and
+            AMHOT.turned_top_set_nothing_completed_turn2) or \
+            (AMHOT.board_pair_top_card_turn2 and not AMHOF.is_board_paired_on_flop2 and AMHOT.turn2_nums[2] <= 7
+             and AMHOT.turned_top_set_nothing_completed_turn1):
+            # Weird way of checking river card non-paired is higher than highest non-paired turn card, but it works
+            if (AMHOT.board_pair_top_card_turn1 and sum(AMHOR.river1_nums[:3]) > sum(AMHOT.turn1_nums[:3]) and (AMHOR.nothing_completed_river2 or len(AMHOR.two_card_combi_completing_straight_on_river2) == 1)) or \
+                (AMHOT.board_pair_top_card_turn2 and sum(AMHOR.river2_nums[:3]) > sum(AMHOT.turn2_nums[:3]) and (AMHOR.nothing_completed_river1 or len(AMHOR.two_card_combi_completing_straight_on_river1) == 1)):
+                if extra_information.get('opp_bet_on_turn') and not guy_to_right_bet_size:
+                    if no_players_in_pot == 2 and in_position:
+                        return 'BET', False
+                elif guy_to_right_bet_size:
+                    # IMPORTANT*****
+                    # Check that the trips card is not part of the one combi of straight combination
+                    if (AMHOR.two_card_combi_completing_straight_on_river1 and AMHOT.turn2_nums[0] not in AMHOR.two_card_combi_completing_straight_on_river1[0]) or \
+                        (AMHOR.two_card_combi_completing_straight_on_river2 and AMHOT.turn1_nums[0] not in AMHOR.two_card_combi_completing_straight_on_river2[0]):
+                        return 'CALL', False
+
         if guy_to_right_bet_size:
             return 'FOLD', False
         else:

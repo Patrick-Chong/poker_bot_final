@@ -83,6 +83,9 @@ class FillMyHandOnTurn:
         self.is_flush_draw_on_turn2 = self.flush_draw_on_turn_generator[2]
         self.list_of_nut_flush_draw_num_suit_on_turn2 = self.flush_draw_on_turn_generator[3]
 
+        self.is_double_flush_draw_on_turn1 = True if len(self.list_of_nut_flush_draw_num_suit_on_turn1) == 2 else False
+        self.is_double_flush_draw_on_turn2 = True if len(self.list_of_nut_flush_draw_num_suit_on_turn2) == 2 else False
+
         # Any wrap draws on turn
         self.wrap_draw_on_turn_generator = self.any_wrap_draw_on_turn()
         self.is_wrap_draw_on_turn1 = self.wrap_draw_on_turn_generator[0]
@@ -364,6 +367,10 @@ class FillMyHandOnTurn:
         self.turned_overhouse_turn1 = self.turned_any_houses_on_turn_gen[2]
         self.turned_overhouse_turn2 = self.turned_any_houses_on_turn_gen[10]
 
+        self.turned_nut_overhouse_gen = self.turned_nut_overhouse()
+        self.turned_nut_overhouse_turn1 = self.turned_nut_overhouse_gen[0]
+        self.turned_nut_overhouse_turn2 = self.turned_nut_overhouse_gen[1]
+
         self.turned_nut_house_turn1 = self.turned_any_houses_on_turn_gen[1]
         self.turned_nut_house_turn2 = self.turned_any_houses_on_turn_gen[9]
 
@@ -598,13 +605,13 @@ class FillMyHandOnTurn:
         # ABSOLUTE NUTS
         # turn1
         hand_ratings_turn1_made['absolute_nuts']['turned_quads_turn1'] = self.turned_quads_turn1
-        hand_ratings_turn1_made['absolute_nuts']['turned_overhouse_turn1'] = self.turned_overhouse_turn1
+        hand_ratings_turn1_made['absolute_nuts']['turned_nut_overhouse_turn1'] = self.turned_nut_overhouse_turn1
         hand_ratings_turn1_made['absolute_nuts']['turned_nut_flush_turn1'] = self.turned_nut_flush_turn1
         hand_ratings_turn1_made['absolute_nuts']['turned_straight_flush_on_turn1'] = self.turned_straight_flush_on_turn1
         hand_ratings_turn1_made['absolute_nuts']['turned_non_shared_nut_house_turn1'] = self.turned_non_shared_nut_house_turn1
         # turn2
         hand_ratings_turn2_made['absolute_nuts']['turned_quads_turn2'] = self.turned_quads_turn2
-        hand_ratings_turn2_made['absolute_nuts']['turned_overhouse_turn2'] = self.turned_overhouse_turn2
+        hand_ratings_turn2_made['absolute_nuts']['turned_nut_overhouse_turn2'] = self.turned_nut_overhouse_turn2
         hand_ratings_turn2_made['absolute_nuts']['turned_nut_flush_turn2'] = self.turned_nut_flush_turn2
         hand_ratings_turn2_made['absolute_nuts']['turned_straight_flush_on_turn2'] = self.turned_straight_flush_on_turn2
         hand_ratings_turn2_made['absolute_nuts']['turned_non_shared_nut_house_turn2'] = self.turned_non_shared_nut_house_turn2
@@ -1578,6 +1585,12 @@ class FillMyHandOnTurn:
             if self.turn2_nums[0] == 14 and self.turn2_nums[1] - self.turn2_nums[2] >= 4 and self.turn2_nums[2] == 4 and self.turn2_nums[3] == 2:
                 open_or_closed_straight_turn2 = 'C'
 
+        # Special case if straight completed is AKQJ10; then closed by default, but with above will be open
+        if len(set(num for num in self.turn1_nums if num >= 10)) >= 3:
+            open_or_closed_straight_turn1 = 'C'
+        if len(set(num for num in self.turn2_nums if num >= 10)) >= 3:
+            open_or_closed_straight_turn2 = 'C'
+
         return open_or_closed_straight_turn1, open_or_closed_straight_turn2
 
 
@@ -1740,6 +1753,7 @@ class FillMyHandOnTurn:
 
         return (is_any_flush_draw_on_turn1, list_of_nut_flush_draw_num_suit_on_turn1,
                 is_any_flush_draw_on_turn2, list_of_nut_flush_draw_num_suit_on_turn2)
+
 
     def any_wrap_draw_on_turn(self):
         """
@@ -2050,6 +2064,19 @@ class FillMyHandOnTurn:
                turned_second_nut_house_turn1, turned_weak_house_turn1, turned_trips_turn1, turned_underhouse_turn1, \
                turned_quads_turn2, turned_nut_house_turn2, turned_overhouse_turn2, turned_nut_house_with_overhouse_avail_turn2, \
                turned_second_nut_house_turn2, turned_weak_house_turn2, turned_trips_turn2, turned_underhouse_turn2
+
+    def turned_nut_overhouse(self):
+        turned_nut_overhouse_turn1 = True if self.turned_overhouse_turn1 and self.num_list.count(self.turn1_nums[0]) >= 2 else False
+        turned_nut_overhouse_turn2 = True if self.turned_overhouse_turn2 and self.num_list.count(self.turn2_nums[0]) >= 2 else False
+
+        # e.g. 10 8 2 2 on turn, and I have 8 8 and two other tens accounted for between my hand and other turn
+        if self.turn1_nums[0] != self.turn1_nums[1] and (self.turn2_nums.count(self.turn1_nums[0]) + self.num_list.count(self.turn1_nums[0]) >=2):
+            if self.num_list.count(self.turn1_nums[1]) >= 2:
+                turned_nut_overhouse_turn1 = True
+        if self.turn2_nums[0] != self.turn2_nums[1] and (self.turn1_nums.count(self.turn2_nums[0]) + self.num_list.count(self.turn2_nums[0]) >=2):
+            if self.num_list.count(self.turn2_nums[1]) >= 2:
+                turned_nut_overhouse_turn2 = True
+        return turned_nut_overhouse_turn1, turned_nut_overhouse_turn2
 
     def turned_second_nut_house_with_one_overhouse_avail_turn(self):
         """
