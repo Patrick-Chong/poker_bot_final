@@ -24,8 +24,6 @@ def all_in_detection(stack_tracker_my_turn_on_flop, biggest_bet, my_position, gu
             if biggest_bet * 4 > stack_tracker_my_turn_on_flop.get[my_position]:
                 return all_in_likely_detected(streets_completed, street_we_are_on)
 
-    # When all of opp's are likely all-in
-
     return False
 
 
