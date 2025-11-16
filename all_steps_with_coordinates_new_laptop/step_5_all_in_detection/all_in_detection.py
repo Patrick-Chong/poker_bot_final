@@ -1,6 +1,9 @@
 import time
 from all_steps_with_coordinates_new_laptop.step_7_detect_whos_turn_to_act.whos_turn_to_act import is_it_my_turn_to_act
 from all_steps_with_coordinates_new_laptop.step_6_number_of_players_in_pot.num_of_players_in_pot import all_in_white_card_detection
+from old_test_suites.test_analyse_my_hand_on_flop_turn_river.test_analyse_my_hand_on_river import fold_tracker
+from test_suite.test_app import pot_size
+
 
 def all_in_detection(stack_tracker_my_turn_on_flop, biggest_bet, my_position, guy_to_right_bet_size,
                      has_it_been_three_bet, my_action, street_we_are_on, streets_completed):
@@ -13,16 +16,23 @@ def all_in_detection(stack_tracker_my_turn_on_flop, biggest_bet, my_position, gu
 
     2) OPPONENT IS ALL-IN
     """
+    pos_of_players_not_folded = [pos for pos in fold_tracker if not fold_tracker[pos]]
+
     # When I am likely all-in
-    if has_it_been_three_bet and biggest_bet > stack_tracker_my_turn_on_flop.get[my_position]:
+    if has_it_been_three_bet and biggest_bet > stack_tracker_my_turn_on_flop.get(my_position):
         return all_in_likely_detected(streets_completed, street_we_are_on)
     if guy_to_right_bet_size:
         if my_action == 'CALL':
-            if biggest_bet * 1.5 > stack_tracker_my_turn_on_flop.get[my_position]:
+            if biggest_bet * 1.5 > stack_tracker_my_turn_on_flop.get(my_position):
                 return all_in_likely_detected(streets_completed, street_we_are_on)
         if my_action == 'BET':
-            if biggest_bet * 4 > stack_tracker_my_turn_on_flop.get[my_position]:
+            if biggest_bet * 4 > stack_tracker_my_turn_on_flop.get(my_position):
                 return all_in_likely_detected(streets_completed, street_we_are_on)
+    else:
+        if my_action == 'BET':
+            if all(pot_size * 3 >= stack_tracker_my_turn_on_flop[opp_pos] for opp_pos in stack_tracker_my_turn_on_flop if opp_pos in pos_of_players_not_folded):
+                return all_in_likely_detected(streets_completed, street_we_are_on)
+
 
     return False
 
@@ -60,5 +70,3 @@ def all_in_likely_detected(streets_completed, street_we_are_on):
 
     # We are on the next street if here, and no all-in detected
     return False
-
-

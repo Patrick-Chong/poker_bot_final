@@ -826,7 +826,7 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
     all_in_likely = False
     if not action_on_flop == 'FOLD':
         all_in_likely = all_in_detection(stack_tracker_my_turn_on_flop, biggest_bet, my_position, guy_to_right_bet_size,
-                         has_it_been_three_bet, action_on_flop, 'on_flop', streets_completed)
+                         has_it_been_three_bet, action_on_flop, 'on_flop', streets_completed, pot_size)
     return action_on_flop, extra_information, stack_tracker_my_turn_on_flop, all_in_likely
 
 
@@ -967,7 +967,8 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
     all_in_likely = False
     if not action_on_turn == 'FOLD':
         all_in_likely = all_in_detection(stack_tracker_my_turn_on_turn, biggest_bet, my_position, guy_to_right_bet_size,
-                                         has_it_been_three_bet, action_on_turn, 'on_turn', streets_completed)
+                                         has_it_been_three_bet, action_on_turn, 'on_turn', streets_completed,
+                                         pot_size)
     return action_on_turn, extra_information, stack_tracker_my_turn_on_turn, all_in_likely
 
 

@@ -98,19 +98,17 @@ def all_in_white_card_detection():
 	# big_ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/big_ss.png",
 	#                               region=(545, 375, 815, 1030))
 
-	test_my_cards_image_path = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/big_ss.png",
+	my_cards_white_detect_image_path = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/big_ss.png",
 			region=(858, 1303, 155, 90))
-	test_my_cards_image_path.show()
-	test_my_cards_image_path = f"{sys.path[0]}/photo_dump/big_ss.png"
+	my_cards_white_detect_image_path.show()
+	my_cards_white_detect_image_path = f"{sys.path[0]}/photo_dump/big_ss.png"
 
-	image = Image.open(test_my_cards_image_path)
+	image = Image.open(my_cards_white_detect_image_path)
 	pixels = list(image.getdata())
 	individual_white_pix_count = 0
 	for pixel in pixels:
-		# if more than 2 of RGB are greater than 245, then it is a white pix
 		if all(pxl > 200 for pxl in pixel):
 			individual_white_pix_count += 1
-			# this is the button image, we have found the butto
 	if individual_white_pix_count >= 2500:
 		return True
 
