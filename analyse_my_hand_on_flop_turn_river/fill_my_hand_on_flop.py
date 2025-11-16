@@ -1098,16 +1098,21 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_non_nutted_straight_draw_on_straight_completed_flop1 = self.flopped_non_nutted_straight_draw_on_straight_completed_flop_gen[0]
         self.flopped_non_nutted_straight_draw_on_straight_completed_flop2 = self.flopped_non_nutted_straight_draw_on_straight_completed_flop_gen[1]
 
-        self.two_straight_blockers_flop_gen = self.two_straight_blockers_flop()
-        self.two_straight_blockers_in_my_hand_flop1 = self.two_straight_blockers_flop_gen[0]
-        self.two_straight_blockers_in_my_hand_flop2 = self.two_straight_blockers_flop_gen[1]
-        self.two_straight_blockers_num_flop1 = self.two_straight_blockers_flop_gen[2]
-        self.two_straight_blockers_num_flop2 = self.two_straight_blockers_flop_gen[3]
+        # Straight blockers
+        self.two_same_straight_blockers_flop_gen = self.two_straight_blockers_flop()
+        self.two_same_straight_blockers_accounted_for_flop1 = self.two_same_straight_blockers_flop_gen[0]
+        self.two_same_straight_blockers_accounted_for_flop2 = self.two_same_straight_blockers_flop_gen[1]
+        self.two_straight_blockers_num_flop1 = self.two_same_straight_blockers_flop_gen[2]
+        self.two_straight_blockers_num_flop2 = self.two_same_straight_blockers_flop_gen[3]
 
         # Inspo: old_bot_run5_scenario1
         self.three_straight_blockers_same_num_flop_gen = self.three_straight_blockers_same_num_flop()
         self.three_straight_blockers_same_num_in_my_hand_flop1 = self.three_straight_blockers_same_num_flop_gen[0]
         self.three_straight_blockers_same_num_in_my_hand_flop2 = self.three_straight_blockers_same_num_flop_gen[1]
+
+        self.any_two_straight_blockers_flop_gen = self.any_two_straight_blockers_flop()
+        self.any_two_straight_blockers_accounted_for_flop1 = self.any_two_straight_blockers_flop_gen[0]
+        self.any_two_straight_blockers_accounted_for_flop2 = self.any_two_straight_blockers_flop_gen[1]
 
         self.open_ended_straight_flop1_non_rainbow = self.any_straight_or_wrap_draw_in_my_hand_generator[0]
         self.open_ended_straight_flop2_non_rainbow = self.any_straight_or_wrap_draw_in_my_hand_generator[1]
@@ -3065,6 +3070,55 @@ class FillHandOnFlop(FlopHelper):
                     self.two_card_combis_that_complete_the_straight_on_flop2[0][1]) >= 3):
                 three_straight_blockers_same_num_flop2 = True
         return three_straight_blockers_same_num_flop1, three_straight_blockers_same_num_flop2
+
+    def any_two_straight_blockers_flop(self):
+        """
+        Inspo: new_bot_run30 scenario12;
+        3 4 7 and e.g. one 5 in my hand and one 5 on other flop.
+        """
+        any_two_straight_blockers_in_my_hand_flop1 = False
+        any_two_straight_blockers_in_my_hand_flop2 = False
+
+        # 10 8 7 on flop, and any two of 11 or 9 in my hand or on other flop
+        if self.flop1_nums[0] - self.flop1_nums[1] == 2 and self.flop1_nums[1] - self.flop1_nums[2] == 1:
+            if (self.num_list.count(self.flop1_nums[1] + 1) + self.flop2_nums.count(self.flop1_nums[1] + 1) +
+                    self.num_list.count(self.flop1_nums[0] + 1) + self.flop2_nums.count(self.flop1_nums[0] + 1)>= 2):
+                any_two_straight_blockers_in_my_hand_flop1 = True
+        if self.flop2_nums[0] - self.flop2_nums[1] == 2 and self.flop2_nums[1] - self.flop2_nums[2] == 1:
+            if (self.num_list.count(self.flop2_nums[1] + 1) + self.flop1_nums.count(self.flop2_nums[1] + 1) +
+                self.num_list.count(self.flop2_nums[0] + 1) + self.flop1_nums.count(self.flop2_nums[0] + 1) >= 2):
+                any_two_straight_blockers_in_my_hand_flop2 = True
+        # 10 9 7
+        if self.flop1_nums[0] - self.flop1_nums[1] == 1 and self.flop1_nums[1] - self.flop1_nums[2] == 2:
+            if (self.num_list.count(self.flop1_nums[1] - 1) + self.flop2_nums.count(self.flop1_nums[1] - 1) +
+                    self.num_list.count(self.flop1_nums[0] + 1) + self.flop2_nums.count(self.flop1_nums[0] + 1)>= 2):
+                any_two_straight_blockers_in_my_hand_flop1 = True
+        if self.flop2_nums[0] - self.flop2_nums[1] == 1 and self.flop2_nums[1] - self.flop2_nums[2] == 2:
+            if (self.num_list.count(self.flop2_nums[1] - 1) + self.flop1_nums.count(self.flop2_nums[1] - 1) +
+                    self.num_list.count(self.flop2_nums[0] + 1) + self.flop1_nums.count(self.flop2_nums[0] + 1)>= 2):
+                any_two_straight_blockers_in_my_hand_flop2 = True
+
+        # 7 6 3
+        if self.flop1_nums[0] - self.flop1_nums[1] == 1 and self.flop1_nums[1] - self.flop1_nums[2] == 3:
+            if (self.num_list.count(self.flop1_nums[1] - 1) + self.flop2_nums.count(self.flop1_nums[1] - 1) +
+                self.num_list.count(self.flop1_nums[1] - 2) + self.flop2_nums.count(self.flop1_nums[1] - 2)>= 2):
+                any_two_straight_blockers_in_my_hand_flop1 = True
+        if self.flop2_nums[0] - self.flop2_nums[1] == 1 and self.flop2_nums[1] - self.flop2_nums[2] == 3:
+            if (self.num_list.count(self.flop2_nums[1] - 1) + self.flop1_nums.count(self.flop2_nums[1] - 1) +
+                self.num_list.count(self.flop2_nums[1] - 2) + self.flop1_nums.count(self.flop2_nums[1] - 2)>= 2):
+                any_two_straight_blockers_in_my_hand_flop2 = True
+
+        # 14 11 10
+        if self.flop1_nums[0] - self.flop1_nums[1] == 3 and self.flop1_nums[1] - self.flop1_nums[2] == 1:
+            if (self.num_list.count(self.flop1_nums[0] - 1) + self.flop2_nums.count(self.flop1_nums[0] - 1) +
+                self.num_list.count(self.flop1_nums[0] - 2) + self.flop2_nums.count(self.flop1_nums[0] - 2) >= 2):
+                any_two_straight_blockers_in_my_hand_flop1 = True
+        if self.flop2_nums[0] - self.flop2_nums[1] == 3 and self.flop2_nums[1] - self.flop2_nums[2] == 1:
+            if (self.num_list.count(self.flop2_nums[0] - 1) + self.flop1_nums.count(self.flop2_nums[0] - 1) +
+                self.num_list.count(self.flop2_nums[0] - 2) + self.flop1_nums.count(self.flop2_nums[0] - 2) >= 2):
+                any_two_straight_blockers_in_my_hand_flop2 = True
+
+        return any_two_straight_blockers_in_my_hand_flop1, any_two_straight_blockers_in_my_hand_flop2
 
 
     def two_straight_blockers_flop(self):
