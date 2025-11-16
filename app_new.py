@@ -354,7 +354,7 @@ def go_to_the_right_street(my_position, num_list, suit_list, action, street_we_a
                            hand_ratings_board1_summary, hand_ratings_board2_summary,
                            flop_turn_river_cards_board_1, flop_turn_river_cards_board_2,
                            AMHOF, AMHOT, AMHOR, stack_tracker_start_of_street, streets_completed):
-
+    all_in_detected = False
 
     if street_we_are_on == 'on_flop':
         print('Running analysis on_flop to see what action to take')
@@ -366,7 +366,7 @@ def go_to_the_right_street(my_position, num_list, suit_list, action, street_we_a
         print('Running analysis on_turn to see what action to take')
         if not AMHOT:
             print('broke in app.py like 100 running turn analysis without filling in my turn hand ratings??? ')
-        action, extra_information, stack_tracker_my_turn = run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list,
+        action, extra_information, stack_tracker_my_turn, all_in_detected = run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list,
                                                                             extra_information, AMHOF, AMHOT,
                                                                             hand_ratings_board1_summary, hand_ratings_board2_summary,
                                                                             street_we_are_on, stack_tracker_start_of_street,
@@ -964,7 +964,11 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
           f'\nextra_information = {extra_information}'
           f'\n action_on_turn = {action_on_turn}'
           f'\nturn1, turn2 = {AMHOT.turn1}, {AMHOT.turn2}')
-    return action_on_turn, extra_information, stack_tracker_my_turn_on_turn
+    all_in_likely = False
+    if not action_on_turn == 'FOLD':
+        all_in_likely = all_in_detection(stack_tracker_my_turn_on_turn, biggest_bet, my_position, guy_to_right_bet_size,
+                                         has_it_been_three_bet, action_on_turn, 'on_turn', streets_completed)
+    return action_on_turn, extra_information, stack_tracker_my_turn_on_turn, all_in_likely
 
 
 def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_information, river1, river2, AMHOF, AMHOT, AMHOR,
@@ -1154,7 +1158,7 @@ def new_num_list_detected(current_num_list):
     num_suit_list_generator = generate_num_list_from_my_hand()
     num_list = num_suit_list_generator[0]
     while current_num_list == num_list:
-        time.sleep(1)
+        time.sleep(1.5)
         num_suit_list_generator = generate_num_list_from_my_hand()
         num_list = num_suit_list_generator[0]
         print('all in detected, waiting for new hand to begin...')
