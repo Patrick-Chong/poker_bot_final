@@ -90,42 +90,34 @@ def detect_if_cards_in_hand(my_position):
 
 
 def all_in_white_card_detection():
-    """
-    Easiest way is to scan myself, because on other people's cards, their cards before all-in has some white,
-    so may not detect properly, but on me there is NO white if I am not all-in.
-    """
-    # (LEFT, UPPER, RIGHT, LOWER).
-    # big_ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/big_ss.png",
-    #                               region=(545, 375, 815, 1030))
+	"""
+	Easiest way is to scan myself, because on other people's cards, their cards before all-in has some white,
+	so may not detect properly, but on me there is NO white if I am not all-in.
+	"""
+	# (LEFT, UPPER, RIGHT, LOWER).
+	# big_ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/big_ss.png",
+	#                               region=(545, 375, 815, 1030))
 
-    test_my_cards_image_path = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/big_ss.png",
-                                  region=(400, 200, 700, 600))
+	test_my_cards_image_path = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/big_ss.png",
+			region=(858, 1303, 155, 90))
+	test_my_cards_image_path.show()
+	test_my_cards_image_path = f"{sys.path[0]}/photo_dump/big_ss.png"
 
-    test_my_cards_image_path.show()
-    breakpoint()
+	image = Image.open(test_my_cards_image_path)
+	pixels = list(image.getdata())
+	individual_white_pix_count = 0
+	for pixel in pixels:
+		# if more than 2 of RGB are greater than 245, then it is a white pix
+		if all(pxl > 200 for pxl in pixel):
+			individual_white_pix_count += 1
+			# this is the button image, we have found the butto
+	if individual_white_pix_count >= 2500:
+		return True
 
-    # Grab stacks from each position in the ssAdd commentMore actions
-    image_all_stacks = Image.open(f"{sys.path[0]}/photo_dump/big_ss.png")
-    # (LEFT, UPPER, RIGHT, LOWER).
+	return False
 
-    image = Image.open(test_my_cards_image_path)
-    pixels = list(image.getdata())
-    white_pix_count = 0
-    breakpoint()
 
-    for pixel in pixels:
-        # if more than 2 of RGB are greater than 245, then it is a white pix
-        individual_white_pix_count = 0
-        for individual_pixel in pixel:
-            if individual_pixel >= 245:
-                individual_white_pix_count += 1
-        if individual_white_pix_count >= 3:
-            white_pix_count += 1
-        if white_pix_count >= 100:
-            # this is the button image, we have found the button
-            return True
-
-all_in_white_card_detection()
+# all_in_white_card_detection()
 
 # print(f"fold_tracker is"
 # 	  f"{detect_if_cards_in_hand(3)}")
