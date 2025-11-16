@@ -1180,9 +1180,9 @@ class AnalyseFlopDecision:
         # old_bot_run6_1; I have three pair or set on flush completed flop
         # other flop closed straight and two of the nut straight nums accounted for (N.B. two of the SAME ones)
         if (AMHOF.is_flush_completed_on_flop1 and AMHOF.flopped_three_pair_flop1 and AMHOF.flopped_nut_straight_flop2 and
-                AMHOF.open_or_closed_straight_flop2 and AMHOF.two_straight_blockers_in_my_hand_flop2) or \
+                AMHOF.open_or_closed_straight_flop2 and AMHOF.two_same_straight_blockers_accounted_for_flop2) or \
             (AMHOF.is_flush_completed_on_flop2 and AMHOF.flopped_three_pair_flop2 and AMHOF.flopped_nut_straight_flop1 and
-                AMHOF.open_or_closed_straight_flop1 and AMHOF.two_straight_blockers_in_my_hand_flop1):
+                AMHOF.open_or_closed_straight_flop1 and AMHOF.two_same_straight_blockers_accounted_for_flop1):
             if in_position or (no_players_in_pot > 3 and no_players_to_act_ahead_of_me <= 2):
                 if my_SPR_before_any_betting >= 11:
                     if not guy_to_right_bet_size:
@@ -1553,9 +1553,9 @@ class AnalyseFlopDecision:
         # bot_run24_recent scenario1 top set noth completed one-toned straight,
         # other flop closed straight completed (rainbow flop) and I am blocking two of the straight completing cards, and I have
         # a straight draw; 8 8 7 in my hand and 9 7 6 on flop
-        if (AMHOF.flopped_non_nutted_straight_draw_on_straight_completed_flop1 and AMHOF.two_straight_blockers_in_my_hand_flop1 and AMHOF.is_flop1_rainbow and
+        if (AMHOF.flopped_non_nutted_straight_draw_on_straight_completed_flop1 and AMHOF.two_same_straight_blockers_accounted_for_flop1 and AMHOF.is_flop1_rainbow and
                 AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOF.is_flop2_rainbow) or \
-            (AMHOF.flopped_non_nutted_straight_draw_on_straight_completed_flop2 and AMHOF.two_straight_blockers_in_my_hand_flop2 and AMHOF.is_flop2_rainbow and
+            (AMHOF.flopped_non_nutted_straight_draw_on_straight_completed_flop2 and AMHOF.two_same_straight_blockers_accounted_for_flop2 and AMHOF.is_flop2_rainbow and
                 AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.is_flop1_rainbow):
             if not guy_to_right_bet_size:
                 return 'BET', False
@@ -1594,6 +1594,8 @@ class AnalyseFlopDecision:
         # other flop I have an overpair to the rainbow flop; two backdoor flush draw and one backdoor wrap;
         # code that if I have any two of them, including overpair, then BET / CALL a bet.
         # After above, new one found new_bot_run16_scenario8; would just BET no check raise.
+        # new_bot_run30 scenario11 same as above basically, maybe a tad weaker; n.b. I didn't include rainbow below
+        # TODO: I'm sure more will run through here - so keep an eye out if things need to change, as nbr30 above on the fence
         if (AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOF.flop1_one_toned and
                 ([AMHOF.overpair_on_flop2, AMHOF.flopped_backdoor_wrap_on_flop2, AMHOF.flopped_backdoor_some_flush_draw_flop2,
          ].count(True) >= 2 or AMHOF.flopped_two_backdoor_flush_draws_flop2)) or \
@@ -1659,6 +1661,15 @@ class AnalyseFlopDecision:
             (AMHOF.flopped_nut_straight_flop2 and AMHOF.AKQJ10_wrap_flop2 and ((AMHOF.AKQJ10_wrap_flop1 and AMHOF.is_flop1_rainbow) or
                 (AMHOF.AKQJ10_wrap_flop1 and (AMHOF.overpair_on_flop1 or AMHOF.flopped_backdoor_some_flush_draw_flop1 or AMHOF.flopped_two_pair_with_top_pair_flop1)))):
             return 'BET', False
+
+        # Similar to above
+        if (AMHOF.flopped_nut_straight_flop1 and AMHOF.AKQJ10_wrap_flop1 and AMHOF.any_two_straight_blockers_accounted_for_flop2 and AMHOF.flopped_inside_straight_draw_on_flop2) or \
+            (AMHOF.flopped_nut_straight_flop2 and AMHOF.AKQJ10_wrap_flop2 and AMHOF.any_two_straight_blockers_accounted_for_flop1 and AMHOF.flopped_inside_straight_draw_on_flop1):
+            if not guy_to_right_bet_size:
+                return 'BET', False
+            else:
+                if not has_it_been_three_bet:
+                    return 'CALL', False
 
         # dr17_scenario1 nut straight closed with 10 or higher flush draw one flop.
         # Other I have open-ended straight draw on rainbow flop
@@ -2082,10 +2093,10 @@ class AnalyseFlopDecision:
         # straight completed (open) and I have two blockers in my hand and there is a third one on the other flop;
         # And I have middle set on the other flop, which is one-toned flush draw.
         # The flop where straight completed; either it is rainbow, I have bare ace flush draw blocker or I have a higher straight draw
-        if (AMHOF.is_straight_completed_on_flop1 and AMHOF.two_straight_blockers_in_my_hand_flop1 and (
+        if (AMHOF.is_straight_completed_on_flop1 and AMHOF.two_same_straight_blockers_accounted_for_flop1 and (
                 AMHOF.is_flop1_rainbow or AMHOF.flopped_nut_flush_blocker_flop1 or AMHOF.flopped_any_straight_draw_straight_completed_flop1) and
             AMHOF.flopped_what_set_flop2 and AMHOF.flop2_one_toned) or \
-                (AMHOF.is_straight_completed_on_flop2 and AMHOF.two_straight_blockers_in_my_hand_flop2 and (
+                (AMHOF.is_straight_completed_on_flop2 and AMHOF.two_same_straight_blockers_accounted_for_flop2 and (
                         AMHOF.is_flop2_rainbow or AMHOF.flopped_nut_flush_blocker_flop2 or AMHOF.flopped_any_straight_draw_straight_completed_flop2) and
                  AMHOF.flopped_what_set_flop1 and AMHOF.flop1_one_toned):
             if in_position:
@@ -3351,6 +3362,19 @@ class AnalyseFlopDecision:
                 if not guy_to_right_bet_size:
                     return 'BET', False
             # TODO: not so keen on continuing if someone bets, my hand isn't strong. THINK about it.
+
+        # new_bot_run30_scenario14
+        # full-ring ip (actually only 4 players including me), checked to me
+        # I have top two pair on DRY-flop.
+        # other flop I have any set (lowest in this case) with flush draw and nothing completed, it is one toned.
+        if (AMHOF.flopped_what_set_flop1 and AMHOF.flopped_any_flush_draw_flop1 and AMHOF.dry_flop2 and
+            AMHOF.flopped_top_two_pair_flop2 and AMHOF.nothing_completed_flop2) or \
+            (AMHOF.flopped_what_set_flop2 and AMHOF.flopped_any_flush_draw_flop2 and AMHOF.dry_flop1 and
+                AMHOF.flopped_top_two_pair_flop1 and AMHOF.nothing_completed_flop1):
+            if in_position:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+
 
         # bot_run23_recent_scenario3; top two pair above 10 on rainbow flop (top pait is A or K).
         # Other flop I have second nut flush draw with overpair and inside straight draw to nut straight.

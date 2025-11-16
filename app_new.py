@@ -1,8 +1,9 @@
 from all_steps_with_coordinates_new_laptop.step_1_my_button.my_button import take_ss_and_determine_position
 from all_steps_with_coordinates_new_laptop.step_2_my_hand.is_my_hand_folded import check_if_my_cards_are_live
 from all_steps_with_coordinates_new_laptop.step_2_my_hand.generate_num_and_suit_list import generate_num_list_from_my_hand
-from all_steps_with_coordinates_new_laptop.step_4_determine_street.flop_turn_river import determine_on_what_street
 from all_steps_with_coordinates_new_laptop.step_3_stack_and_pot_sizes.my_stack import get_stack_sizes_and_pot_size_and_fold_tracker
+from all_steps_with_coordinates_new_laptop.step_4_determine_street.flop_turn_river import determine_on_what_street
+from all_steps_with_coordinates_new_laptop.step_5_all_in_detection.all_in_detection import all_in_detection
 from all_steps_with_coordinates_new_laptop.step_7_detect_whos_turn_to_act.whos_turn_to_act import is_it_my_turn_to_act
 from all_steps_with_coordinates_new_laptop.step_8_flop_turn_river_cards.flop_turn_river_cards import TheFlop, TheTurn, TheRiver
 from all_steps_with_coordinates_new_laptop.step_10_chips_detection.chips_detection import detect_chips_in_front_of_players
@@ -352,15 +353,15 @@ def go_to_the_right_street(my_position, num_list, suit_list, action, street_we_a
                            my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
                            hand_ratings_board1_summary, hand_ratings_board2_summary,
                            flop_turn_river_cards_board_1, flop_turn_river_cards_board_2,
-                           AMHOF, AMHOT, AMHOR, stack_tracker_start_of_street):
+                           AMHOF, AMHOT, AMHOR, stack_tracker_start_of_street, streets_completed):
 
 
     if street_we_are_on == 'on_flop':
         print('Running analysis on_flop to see what action to take')
-        action, extra_information, stack_tracker_my_turn = run_this_on_the_flop_app_dot_py(
-                                                                    my_position, num_list, suit_list, extra_information, AMHOF,
-                                                                    hand_ratings_board1_summary, hand_ratings_board2_summary,
-                                                                    street_we_are_on, stack_tracker_start_of_street)
+        action, extra_information, stack_tracker_my_turn, all_in_detected = run_this_on_the_flop_app_dot_py(
+                                                                            my_position, num_list, suit_list, extra_information, AMHOF,
+                                                                            hand_ratings_board1_summary, hand_ratings_board2_summary,
+                                                                            street_we_are_on, stack_tracker_start_of_street, streets_completed)
     elif street_we_are_on == 'on_turn':
         print('Running analysis on_turn to see what action to take')
         if not AMHOT:
@@ -369,7 +370,7 @@ def go_to_the_right_street(my_position, num_list, suit_list, action, street_we_a
                                                                             extra_information, AMHOF, AMHOT,
                                                                             hand_ratings_board1_summary, hand_ratings_board2_summary,
                                                                             street_we_are_on, stack_tracker_start_of_street,
-                                                                            )
+                                                                            streets_completed)
     elif street_we_are_on == 'on_river':
         print('Running analysis on_river to see what action to take')
         # Note signature of run_this_on_the_river_app_dot_py is different from flop and turn, do NOT change it.
@@ -378,7 +379,7 @@ def go_to_the_right_street(my_position, num_list, suit_list, action, street_we_a
                                                                      AMHOF, AMHOT, AMHOR, my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
                                                                      hand_ratings_board1_summary, hand_ratings_board2_summary, street_we_are_on,
                                                                      stack_tracker_start_of_street)
-    return action, extra_information, stack_tracker_my_turn
+    return action, extra_information, stack_tracker_my_turn, all_in_detected
 
 
 def check_real_raise(biggest_bet, pot_size, has_it_been_three_bet):
@@ -709,7 +710,8 @@ def no_players_in_pot_calc(fold_tracker, chips_detection, stack_tracker_my_turn)
 
 def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_information, AMHOF,
                                     hand_ratings_flop1_summary, hand_ratings_flop2_summary,
-                                    street_we_are_on, stack_tracker_start_of_street):
+                                    street_we_are_on, stack_tracker_start_of_street,
+                                    streets_completed):
     biggest_bet = 0
     # Before running my turn stack, check if anyone bet
     chips_detection = detect_chips_in_front_of_players(my_position)
@@ -821,12 +823,16 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
                 f'\nextra_information = {extra_information}'
                 f'\n # action_on_flop = {action_on_flop}'
                 f'\nflop1, flop2 = {AMHOF.flop1}, {AMHOF.flop2}')
-    return action_on_flop, extra_information, stack_tracker_my_turn_on_flop
+    all_in_likely = False
+    if not action_on_flop == 'FOLD':
+        all_in_likely = all_in_detection(stack_tracker_my_turn_on_flop, biggest_bet, my_position, guy_to_right_bet_size,
+                         has_it_been_three_bet, action_on_flop, 'on_flop', streets_completed)
+    return action_on_flop, extra_information, stack_tracker_my_turn_on_flop, all_in_likely
 
 
 def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_information, AMHOF, AMHOT,
                                     hand_ratings_turn1_summary, hand_ratings_turn2_summary,
-                                    street_we_are_on, stack_tracker_start_of_street):
+                                    street_we_are_on, stack_tracker_start_of_street, streets_completed):
     biggest_bet = 0
     # Before running my turn stack, check if anyone bet
     chips_detection = detect_chips_in_front_of_players(my_position)
@@ -1144,6 +1150,18 @@ def check_if_previous_street_detected(street_to_num_mapper, streets_completed, s
         return True
     return False
 
+def new_num_list_detected(current_num_list):
+    num_suit_list_generator = generate_num_list_from_my_hand()
+    num_list = num_suit_list_generator[0]
+    while current_num_list == num_list:
+        time.sleep(1)
+        num_suit_list_generator = generate_num_list_from_my_hand()
+        num_list = num_suit_list_generator[0]
+        print('all in detected, waiting for new hand to begin...')
+        logging.info('all in detected, waiting for new hand to begin...')
+        os.system("echo 'all in detected, waiting for new hand to begin'")
+        os.system("say 'all in detected, waiting for new hand to begin'")
+
 
 def analyse_current_street(my_position, num_list, suit_list, streets_completed, street_we_are_on, action, extra_information, my_hand_rating_made_on_board1,
                            my_hand_rating_made_on_board2,
@@ -1168,17 +1186,24 @@ def analyse_current_street(my_position, num_list, suit_list, streets_completed, 
                 # comes back to me to act, then this ensures I have the latest stack_tracker
                 stack_tracker_start_of_street = stack_tracker_my_turn
 
-            action, extra_information, stack_tracker_my_turn = go_to_the_right_street(my_position, num_list, suit_list,
-                                                                                      action, street_we_are_on,
-                                                                                      extra_information,
-                                                                                      my_hand_rating_made_on_board1,
-                                                                                      my_hand_rating_made_on_board2,
-                                                                                      hand_ratings_board1_summary,
-                                                                                      hand_ratings_board2_summary,
-                                                                                      flop_turn_river_cards_board_1,
-                                                                                      flop_turn_river_cards_board_2,
-                                                                                      AMHOF, AMHOT, AMHOR,
-                                                                                      stack_tracker_start_of_street)
+            # In here it is my turn and I will act, i.e. BET/CALL/FOLD/CHECK
+            action, extra_information, stack_tracker_my_turn, all_in_detected = go_to_the_right_street(my_position, num_list, suit_list,
+                                                                                                      action, street_we_are_on,
+                                                                                                      extra_information,
+                                                                                                      my_hand_rating_made_on_board1,
+                                                                                                      my_hand_rating_made_on_board2,
+                                                                                                      hand_ratings_board1_summary,
+                                                                                                      hand_ratings_board2_summary,
+                                                                                                      flop_turn_river_cards_board_1,
+                                                                                                      flop_turn_river_cards_board_2,
+                                                                                                      AMHOF, AMHOT, AMHOR,
+                                                                                                      stack_tracker_start_of_street,
+                                                                                                      streets_completed)
+
+            if all_in_detected:
+                # Wait until new hand detected based on num_list changing
+                new_num_list_detected(num_list)
+                return 'FOLD', {}, 'all_in_detected'
 
             if action == 'FOLD':
                 return 'FOLD', extra_information, False

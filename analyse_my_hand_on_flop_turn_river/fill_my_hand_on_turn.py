@@ -250,8 +250,8 @@ class FillMyHandOnTurn:
         self.two_mixed_nut_straight_blockers_accounted_for_turn2 = self.two_mixed_nut_straight_blockers_accounted_for_gen[1]
 
         # three straight blockers accounted for e.g. K 10 9, and I have Q Q in my hand and Q on the other turn
-        self.three_straight_blockers_accounted_for_turn1 = True if self.straight_blocker_num_in_my_hand_turn1 in self.turn2_nums else False
-        self.three_straight_blockers_accounted_for_turn2 = True if self.straight_blocker_num_in_my_hand_turn2 in self.turn1_nums else False
+        self.three_same_num_straight_blockers_accounted_for_turn1 = True if self.straight_blocker_num_in_my_hand_turn1 in self.turn2_nums else False
+        self.three_same_num_straight_blockers_accounted_for_turn2 = True if self.straight_blocker_num_in_my_hand_turn2 in self.turn1_nums else False
 
 
         # WEAKER DRAW (flush OR straight draw)    - REMINDER: THIS NEEDS TO BE FIRST BECAUSE OTHER FUNCTIONS CALL ON THESE FUNCTIONS
@@ -1069,6 +1069,7 @@ class FillMyHandOnTurn:
                 straight_blocker_card_in_my_hand_turn2 = self.turn2_nums[0] + 2
 
         # 10 7 6
+
         if self.turn1_nums[0] - self.turn1_nums[1] == 3 and self.turn1_nums[1] - self.turn1_nums[2] == 1:
             if self.num_list.count(self.turn1_nums[0] - 1) >= 2:
                 two_straight_blockers_turn1 = True
@@ -1083,6 +1084,23 @@ class FillMyHandOnTurn:
             elif self.num_list.count(self.turn2_nums[0] - 2) >= 2:
                 two_straight_blockers_turn2 = True
                 straight_blocker_card_in_my_hand_turn2 = self.turn2_nums[0] - 2
+        # same as above but with last three cards, condition is that the first two have to be far enough apart
+        if self.turn1_nums[0] - self.turn1_nums[1] >= 4:
+            if self.turn1_nums[1] - self.turn1_nums[2] == 3 and self.turn1_nums[2] - self.turn1_nums[3] == 1:
+                if self.num_list.count(self.turn1_nums[1] - 1) >= 2:
+                    two_straight_blockers_turn1 = True
+                    straight_blocker_card_in_my_hand_turn1 = self.turn1_nums[1] - 1
+                elif self.num_list.count(self.turn1_nums[1] - 2) >= 2:
+                    two_straight_blockers_turn1 = True
+                    straight_blocker_card_in_my_hand_turn1 = self.turn1_nums[1] - 2
+        if self.turn2_nums[0] - self.turn2_nums[1] >= 4:
+            if self.turn2_nums[1] - self.turn2_nums[2] == 3 and self.turn2_nums[2] - self.turn2_nums[3] == 1:
+                if self.num_list.count(self.turn2_nums[1] - 1) >= 2:
+                    two_straight_blockers_turn2 = True
+                    straight_blocker_card_in_my_hand_turn2 = self.turn2_nums[1] - 1
+                elif self.num_list.count(self.turn2_nums[1] - 2) >= 2:
+                    two_straight_blockers_turn2 = True
+                    straight_blocker_card_in_my_hand_turn2 = self.turn2_nums[1] - 2
 
         return two_straight_blockers_turn1, two_straight_blockers_turn2, straight_blocker_card_in_my_hand_turn1, straight_blocker_card_in_my_hand_turn2
 

@@ -1,0 +1,64 @@
+import time
+from all_steps_with_coordinates_new_laptop.step_7_detect_whos_turn_to_act.whos_turn_to_act import is_it_my_turn_to_act
+from all_steps_with_coordinates_new_laptop.step_6_number_of_players_in_pot.num_of_players_in_pot import all_in_white_card_detection
+
+def all_in_detection(stack_tracker_my_turn_on_flop, biggest_bet, my_position, guy_to_right_bet_size,
+                     has_it_been_three_bet, my_action, street_we_are_on, streets_completed):
+    """
+    Two cases to cover: 
+    1) IF I AM ALL-IN:
+        it is my turn and I am calling or betting, and the call/bet amount is equal to or greater than my stack.
+        Should go into a loop to simply wait until num/suit list is different, i.e. we are on next hand.
+        Note that other players may not be all in yet, so you cannot rely on running any detection.
+
+    2) OPPONENT IS ALL-IN
+    """
+    # When I am likely all-in
+    if has_it_been_three_bet and biggest_bet > stack_tracker_my_turn_on_flop.get[my_position]:
+        return all_in_likely_detected(streets_completed, street_we_are_on)
+    if guy_to_right_bet_size:
+        if my_action == 'CALL':
+            if biggest_bet * 1.5 > stack_tracker_my_turn_on_flop.get[my_position]:
+                return all_in_likely_detected(streets_completed, street_we_are_on)
+        if my_action == 'BET':
+            if biggest_bet * 4 > stack_tracker_my_turn_on_flop.get[my_position]:
+                return all_in_likely_detected(streets_completed, street_we_are_on)
+
+    # When all of opp's are likely all-in
+
+    return False
+
+
+def all_in_likely_detected(streets_completed, street_we_are_on):
+    """
+    ****
+    REMINDER: we only need to run this on flop and turn?
+
+    Because on river it will just go into the next street, I THINK.
+    It's on flop and turn where cards run out that misdetection happens.
+    ****
+
+    We are in here after I have acted, and determine on the most recent street that we are likely
+    in a an all-in situation, i.e. either myself or everyone else in the pot or both.
+
+    So every few seconds, scam for all-in;
+    - CRUCIALLY, way I will detect is to take a screenshot and check if all but one stack for players not folded is 0.
+    Then we know we are all in.
+    This works because I've checked even if we are on turn, it takes ages for next street to come up, i.e. I have a lot
+    of time.
+    """
+    # So we remain in this loop to check if all-in has been detected until either it is my turn to act again (on current street)
+    # Or the next street has been detected.
+    while streets_completed[street_we_are_on]:
+        if is_it_my_turn_to_act():
+            # if we are all in, it will never be my turn to act, as there won't be
+            # that yellow countdown running down.
+            # Adding this in case we are NOT all in and it is my turn to act again.
+            return False
+
+        if all_in_white_card_detection():
+            return True
+        time.sleep(2)
+
+    # We are on the next street if here, and no all-in detected
+    return False
