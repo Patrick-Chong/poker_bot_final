@@ -1442,11 +1442,11 @@ while True:
         except Exception as err:
             os.system("echo 'An error has been hit, folding hand and re-starting the bot!!'")
             os.system("say 'An error has been hit, folding hand and re-starting the bot!!'")
+            print(f'Exception in code hit, it looks like: {err}')
+            logging.error(f'Exception in code hit, it looks like: {err}')
             click_fold_call_bet(big_blind, 'FOLD', 10, 1, {},
                                 it_is_my_turn=False)
-            logging.exception('Hit an Exception in code, see test2.txt for more details')
-            print(f'Exception in code hit, it looks like: {err}')
-
+            
     else:
         time.sleep(2)
 
