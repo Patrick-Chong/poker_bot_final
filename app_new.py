@@ -635,7 +635,7 @@ def biggest_bet_calculation(total_pot_incl_bets, pot_size, chips_detection,
         logging.info(f'biggest_bet calculated is negative, setting it to pot_size')
         biggest_bet = pot_size
 
-    if biggest_bet > 2 * pot_size:
+    if biggest_bet > 2.5 * pot_size:
         logging.info(f'##### THREE BET DETECTED,HERE ARE THE DETAILS########')
         logging.info(f'biggest_bet calculated via stack_tracker difference = {biggest_bet}')
         logging.info(f'total_pot_incl_bets = {total_pot_incl_bets}')

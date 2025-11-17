@@ -730,10 +730,18 @@ class AnalyseFlopDecision:
                     if am_i_in_position_to_bettor:
                         return 'CALL', False
                     else:
-                        # Initially was going to raise here, but
-                        # you don't want to hit the scenario where someone behind you has a large stack and raises it
-                        # if they do then you can get away from it; and we won't be here because the SPR of bettors and callers will be > 3
-                        return 'CALL', False
+                        if has_it_been_three_bet:
+                            # Initially was going to raise here, but
+                            # you don't want to hit the scenario where someone behind you has a large stack and raises it
+                            # if they do then you can get away from it; and we won't be here because the SPR of bettors and callers will be > 3
+                            # TODO: ADDED later: new_bot_run29_scenario3; i lost quite a bit because of this
+                            #   I think if it has been 3-bet I need to have something rated or fold. SO ADDING THIS
+                            if ((any(hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary) and AMHOF.flopped_house_with_overhouse_avail_flop1) or
+                                    (any(hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop1_summary) and AMHOF.flopped_house_with_overhouse_avail_flop2)):
+                                return 'CALL', False
+                        else:
+                            return 'CALL', False
+
             else:
                 return 'BET', False
 
@@ -3511,6 +3519,17 @@ class AnalyseFlopDecision:
                 # else:
                     # TODO: come back to add 3-bet; should have something strong here on board where I don't have 4 card wrap
                     #   especially on flop where two cards to come!
+
+        # new_bot_run29_scenario2 middle set with top set blockers on two-toned flop
+        # other flop I have open-ended straight draw on rainbow flop
+        # it has been BET, I should for sure CALL (argument for raising, but I prefer a CALL)
+        if (AMHOF.flopped_middle_set_with_top_set_blockers_flop1 and (AMHOF.is_flop2_rainbow or AMHOF.flopped_flush_draw_above_ten_flop2) and AMHOF.flopped_nut_straight_draw_flop2) or \
+                (AMHOF.flopped_middle_set_with_top_set_blockers_flop2 and (AMHOF.is_flop1_rainbow or AMHOF.flopped_flush_draw_above_ten_flop1) and AMHOF.flopped_nut_straight_draw_flop1):
+            if guy_to_right_bet_size and not has_it_been_three_bet and am_i_in_position_to_bettor:
+                return 'CALL', False
+            if in_position:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
 
         # old_bot_run5_scenario7;
         if (AMHOF.flopped_top_two_pair_above_ten_flop1 and AMHOF.flopped_top_two_pair_above_ten_flop2 and AMHOF.is_flop1_rainbow and AMHOF.is_flop2_rainbow and

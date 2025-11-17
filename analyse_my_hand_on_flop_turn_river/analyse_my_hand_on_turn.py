@@ -2616,7 +2616,7 @@ class AnalyseTurnDecision:
         if extra_information.get('checked_on_flop'):
             if ((AMHOT.open_or_closed_straight_turn1 == 'C' and AMHOT.open_or_closed_straight_turn2 == 'C' and
                 len(AMHOT.two_card_combi_completing_straight_on_turn1) == 1 and
-                    (AMHOT.turned_top_set_turn1 or AMHOF.flopped_middle_set_with_top_set_blockers_flop1)) or \
+                    (AMHOT.turned_top_set_turn1 or AMHOF.flopped_middle_set_with_top_set_blockers_flop1)) or
                 (AMHOT.open_or_closed_straight_turn2 == 'C' and AMHOT.open_or_closed_straight_turn1 == 'C' and
                  len(AMHOT.two_card_combi_completing_straight_on_turn2) == 1 and
                     (AMHOT.turned_top_set_turn2 or AMHOF.flopped_middle_set_with_top_set_blockers_flop2))):
@@ -2930,6 +2930,7 @@ class AnalyseTurnDecision:
         # dr17_scenario1 / old_bot_run7_scenario7 ;
         # Making it more logical / tighter where other flop DID NOT CHANGE and is 'closed' to some degree;
         # OR rather I have decent equity like straight and flush draw on other turn
+        # ADDED later: new_bot_run29_scenario2; I wasn't in the scenario but pretending I am one of the players
         if no_players_in_pot == 2:
             if no_players_to_act_ahead_of_me == 0:
                 if extra_information.get('i_bet_on_flop') and not guy_to_right_bet_size:
