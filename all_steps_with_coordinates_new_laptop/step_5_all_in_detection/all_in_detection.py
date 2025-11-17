@@ -5,7 +5,7 @@ from all_steps_with_coordinates_new_laptop.step_6_number_of_players_in_pot.num_o
 
 
 def all_in_detection(stack_tracker_my_turn_on_flop, biggest_bet, my_position, guy_to_right_bet_size,
-                     has_it_been_three_bet, my_action, street_we_are_on, streets_completed):
+                     has_it_been_three_bet, my_action, street_we_are_on, streets_completed, fold_tracker, pot_size):
     """
     Two cases to cover: 
     1) IF I AM ALL-IN:

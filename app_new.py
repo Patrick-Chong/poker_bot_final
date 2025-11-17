@@ -826,7 +826,7 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
     all_in_likely = False
     if not action_on_flop == 'FOLD':
         all_in_likely = all_in_detection(stack_tracker_my_turn_on_flop, biggest_bet, my_position, guy_to_right_bet_size,
-                         has_it_been_three_bet, action_on_flop, 'on_flop', streets_completed, pot_size)
+                                         has_it_been_three_bet, action_on_flop, street_we_are_on, streets_completed, fold_tracker, pot_size)
     return action_on_flop, extra_information, stack_tracker_my_turn_on_flop, all_in_likely
 
 
@@ -967,8 +967,8 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
     all_in_likely = False
     if not action_on_turn == 'FOLD':
         all_in_likely = all_in_detection(stack_tracker_my_turn_on_turn, biggest_bet, my_position, guy_to_right_bet_size,
-                                         has_it_been_three_bet, action_on_turn, 'on_turn', streets_completed,
-                                         pot_size)
+                                         has_it_been_three_bet, action_on_turn, street_we_are_on, streets_completed, fold_tracker, pot_size)
+
     return action_on_turn, extra_information, stack_tracker_my_turn_on_turn, all_in_likely
 
 
@@ -1192,18 +1192,11 @@ def analyse_current_street(my_position, num_list, suit_list, streets_completed, 
                 stack_tracker_start_of_street = stack_tracker_my_turn
 
             # In here it is my turn and I will act, i.e. BET/CALL/FOLD/CHECK
-            action, extra_information, stack_tracker_my_turn, all_in_detected = go_to_the_right_street(my_position, num_list, suit_list,
-                                                                                                      action, street_we_are_on,
-                                                                                                      extra_information,
-                                                                                                      my_hand_rating_made_on_board1,
-                                                                                                      my_hand_rating_made_on_board2,
-                                                                                                      hand_ratings_board1_summary,
-                                                                                                      hand_ratings_board2_summary,
-                                                                                                      flop_turn_river_cards_board_1,
-                                                                                                      flop_turn_river_cards_board_2,
-                                                                                                      AMHOF, AMHOT, AMHOR,
-                                                                                                      stack_tracker_start_of_street,
-                                                                                                      streets_completed)
+            action, extra_information, stack_tracker_my_turn, all_in_detected = go_to_the_right_street(my_position, num_list, suit_list, action, street_we_are_on, extra_information,
+                                                                                                       my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
+                                                                                                       hand_ratings_board1_summary, hand_ratings_board2_summary,
+                                                                                                       flop_turn_river_cards_board_1, flop_turn_river_cards_board_2,
+                                                                                                       AMHOF, AMHOT, AMHOR, stack_tracker_start_of_street, streets_completed)
 
             if all_in_detected:
                 # Wait until new hand detected based on num_list changing
@@ -1446,7 +1439,7 @@ while True:
             logging.error(f'Exception in code hit, it looks like: {err}')
             click_fold_call_bet(big_blind, 'FOLD', 10, 1, {},
                                 it_is_my_turn=False)
-            
+
     else:
         time.sleep(2)
 
