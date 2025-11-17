@@ -15,6 +15,7 @@ def all_in_detection(stack_tracker_my_turn_on_flop, biggest_bet, my_position, gu
 
     2) OPPONENT IS ALL-IN
     """
+    
     pos_of_players_not_folded = [pos for pos in fold_tracker if not fold_tracker[pos]]
 
     # When I am likely all-in
@@ -31,8 +32,6 @@ def all_in_detection(stack_tracker_my_turn_on_flop, biggest_bet, my_position, gu
         if my_action == 'BET':
             if all(pot_size * 3 >= stack_tracker_my_turn_on_flop[opp_pos] for opp_pos in stack_tracker_my_turn_on_flop if opp_pos in pos_of_players_not_folded):
                 return all_in_likely_detected(streets_completed, street_we_are_on)
-
-
     return False
 
 

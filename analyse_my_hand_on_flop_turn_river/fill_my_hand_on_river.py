@@ -428,7 +428,10 @@ class FillMyHandOnRiver:
                 curr_three = [river1_nums_no_dups[i], river1_nums_no_dups[i+1], river1_nums_no_dups[i+2]]
                 total_gap = (river1_nums_no_dups[i] - river1_nums_no_dups[i+1]) + (river1_nums_no_dups[i+1] - river1_nums_no_dups[i+2])
                 if total_gap == 4:  # 9 6 5
-                    two_card_completing_straights_river_1.append(sorted([num for num in range(river1_nums_no_dups[i+2], river1_nums_no_dups[i]) if num not in curr_three], reverse=True))
+                    if river1_nums_no_dups[i] - river1_nums_no_dups[i+1] == 2 and river1_nums_no_dups[i+1] - river1_nums_no_dups[i+2] == 1:  # 9 7 6
+                        two_card_completing_straights_river_1.append(sorted([num for num in range(river1_nums_no_dups[i+2], river1_nums_no_dups[i]) if num not in curr_three], reverse=True))
+                    elif river1_nums_no_dups[i] - river1_nums_no_dups[i+1] == 1 and river1_nums_no_dups[i+1] - river1_nums_no_dups[i+2] == 3:  # 9 8 5
+                        two_card_completing_straights_river_1.append([river1_nums_no_dups[i]-1, river1_nums_no_dups[i]-2])
                 if total_gap == 3:  # 9 7 6
                     if river1_nums_no_dups[i] - river1_nums_no_dups[i+1] == 2:  # 9 7 6
                         two_card_completing_straights_river_1.append([river1_nums_no_dups[i]+1, river1_nums_no_dups[i]-1])
@@ -447,7 +450,10 @@ class FillMyHandOnRiver:
                 curr_three = [river2_nums_no_dups[i], river2_nums_no_dups[i+1], river2_nums_no_dups[i+2]]
                 total_gap = (river2_nums_no_dups[i] - river2_nums_no_dups[i+1]) + (river2_nums_no_dups[i+1] - river2_nums_no_dups[i+2])
                 if total_gap == 4:  # 9 6 5
-                    two_card_completing_straights_river_2.append(sorted([num for num in range(river2_nums_no_dups[i+2], river2_nums_no_dups[i]) if num not in curr_three], reverse=True))
+                    if river2_nums_no_dups[i] - river2_nums_no_dups[i+1] == 2 and river2_nums_no_dups[i+1] - river2_nums_no_dups[i+2] == 1:  # 9 7 6
+                        two_card_completing_straights_river_2.append(sorted([num for num in range(river2_nums_no_dups[i+2], river2_nums_no_dups[i]) if num not in curr_three], reverse=True))
+                    elif river2_nums_no_dups[i] - river2_nums_no_dups[i+1] == 1 and river2_nums_no_dups[i+1] - river2_nums_no_dups[i+2] == 3:  # 9 8 5
+                        two_card_completing_straights_river_2.append([river2_nums_no_dups[i]-1, river2_nums_no_dups[i]-2])
                 if total_gap == 3:  # 9 7 6
                     if river2_nums_no_dups[i] - river2_nums_no_dups[i+1] == 2:  # 9 7 6
                         two_card_completing_straights_river_2.append([river2_nums_no_dups[i]+1, river2_nums_no_dups[i]-1])
