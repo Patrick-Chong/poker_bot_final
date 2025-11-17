@@ -149,8 +149,6 @@ class TestScenarios(TestTurnScenarios):
 # scenario3 5:33
     def test_new_bot_run_scenario3(self):
         """
-        TODO: change below.
-
         Check that I am raising.
 
         Many times hit this scenario where I have nut straight closed
@@ -162,34 +160,39 @@ class TestScenarios(TestTurnScenarios):
         would want to get it in.
 
         Check that I am getting it in.
+
+        It is already indeed getting it in :)
         """
-        my_position = 2
-        num_list = [14, 13, 11, 8, 6, 2]
-        suit_list = ['S', 'D', 'C', 'D', 'C', 'H']
+        my_position = 3
+        num_list = [14, 14, 13, 12, 11, 4]
+        suit_list = ['S', 'C', 'D', 'C', 'D', 'D']
         big_blind = 0.2
 
-        turn1, turn2 = [[8, 'H'], [6, 'S'], [4, 'C'], [3, 'D']], [[13, 'H'], [11, 'D'], [7, 'D'], [6, 'H']]
-        pot_size = 1.8
-        total_pot_incl_bets = 5.4
-        biggest_bet = 3.6000000000000005
-        chips_detection = {2: False, 3: False, 4: False, 5: True, 6: True, 1: False}
+        turn1 = [[12, 'D'], [6, 'D'], [5, 'H'], [4, 'H']]
+        turn2 = [[12, 'S'], [10, 'D'], [9, 'C'], [8, 'H']]
+        pot_size = 1.5
+        total_pot_incl_bets = 2.25
+        biggest_bet = 0.75
+        chips_detection = {3: False, 4: False, 5: False, 6: False, 1: False, 2: True}
         guy_to_right_bet_size = True
-        has_it_been_three_bet = False
-        fold_tracker = {3: False, 4: False, 5: False, 6: False, 1: True, 2: False}
-        no_players_to_act_ahead_of_me = 2
-        no_players_in_pot = 5
-        my_SPR_before_any_betting = 25.46
-        SPR_of_table_not_including_me = {3: 11.49, 4: 10.98, 5: 10.64, 6: 8.93, 1: 13.31}
-        stack_tracker_start_of_street = {2: 45.82, 3: 20.69, 4: 19.76, 5: 19.15, 6: 16.07, 1: 23.96}
-        stack_tracker_my_turn_on_turn = {2: 45.82, 3: 20.69, 4: 19.76, 5: 17.35, 6: 14.27, 1: 0}
-        am_i_in_position_to_bettor = False
+        has_it_been_three_bet = True
+        fold_tracker = {4: False, 5: False, 6: False, 1: False, 2: False, 3: False}
+        no_players_to_act_ahead_of_me = 4
+        no_players_in_pot = 6
+        my_SPR_before_any_betting = 18.5
+        SPR_of_table_not_including_me = {4: 26.77, 5: 8.26, 6: 33.25, 1: 10.67, 2: 20.85}
+        stack_tracker_start_of_street = {3: 27.75, 4: 40.15, 5: 12.39, 6: 49.88, 1: 16.01, 2: 31.27}
+        stack_tracker_my_turn_on_turn = {3: 27.75, 4: 40.15, 5: 12.39, 6: 49.88, 1: 16.01, 2: 30.52}
+        am_i_in_position_to_bettor = True
         extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
-                             'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False,
-                             'opp_bet_on_turn': True, 'checked_on_turn': False, 'pos_of_bettor_on_turn': 6,
-                             'my_on_river_action': 'CALL'}
-        # action_on_turn = FOLD
+                             'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'pot_size_on_flop': 1.5,
+                             'total_pot_incl_bets_on_flop': 1.5, 'i_bet_on_turn': True, 'opp_bet_on_turn': True,
+                             'checked_on_turn': False, 'pos_of_bettor_on_turn': 2, 'pot_size_on_turn': 1.5,
+                             'total_pot_incl_bets_on_turn': 2.25}
+        # action_on_turn = BET
+        short_stack_all_in_bet = False
 
-        AMHOF = FillHandOnFlop(num_list, suit_list, [[8, 'H'], [6, 'S'], [4, 'C']], [[13, 'H'], [11, 'D'], [6, 'H']], my_position, extra_information)
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[12, 'D'], [6, 'D'], [4, 'H']], [[12, 'S'], [9, 'C'], [8, 'H']], my_position, extra_information)
 
 
         hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
@@ -200,7 +203,7 @@ class TestScenarios(TestTurnScenarios):
              extra_information, no_players_to_act_ahead_of_me,
              my_SPR_before_any_betting, has_it_been_three_bet,
              no_players_in_pot, am_i_in_position_to_bettor, AMHOF, SPR_of_table_not_including_me,
-             extra_information.get('pos_of_bettor_on_flop'), chips_detection)
+             extra_information.get('pos_of_bettor_on_flop'), chips_detection, short_stack_all_in_bet)
         breakpoint()
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition
