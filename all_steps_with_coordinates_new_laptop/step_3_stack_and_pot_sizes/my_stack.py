@@ -400,10 +400,10 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
                     raise Exception(f'tried to detect first_street_stacks twice but could not, looks '
                                     f'like this the second time: {first_run_stacks}, raising exception')
 
-    print(f'stacks from MY TURN TO ACT looks like:\n'
-          f'{first_run_stacks}')
-    logging.info(f'stacks from MY TURN TO ACT looks like:\n'
-                 f'{first_run_stacks}')
+        print(f'stacks from MY TURN TO ACT looks like:\n'
+              f'{first_run_stacks}')
+        logging.info(f'stacks from MY TURN TO ACT looks like:\n'
+                     f'{first_run_stacks}')
 
     # # first_run_stacks is a list where I append each stack starting from mine going clockwise
     current_pos = my_position
