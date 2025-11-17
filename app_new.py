@@ -619,6 +619,11 @@ def biggest_bet_calculation(total_pot_incl_bets, pot_size, chips_detection,
         - e.g. new_bot_run29_scenario7; start of stack is 19.1 then on my turn after calling a bet of 2.1 stack detected as 117 rather than 17.
         - e.g. new_bot_run30_scenario6; start of stack is 2.0 (it is actually 20 in stack) then on my turn after he bet 11.32
     """
+
+    # TODO: to make it better consider relying first on chips_detection, e.g. if only one person bet, then biggest_bet must be pot_size
+    #   if more than one person, then you can start looking at stack differences and determine if e.g.
+    #   someone min bet then someone raised, or someone bet pot and next person called; i.e. get the nuance right.
+
     # N.B. We only enter this function is someone has bet.
     biggest_bet = 0
     for pos in stack_tracker_start_of_street:
@@ -645,27 +650,6 @@ def biggest_bet_calculation(total_pot_incl_bets, pot_size, chips_detection,
     else:
         return biggest_bet, False
 
-
-    total_bet = total_pot_incl_bets - pot_size
-    no_players_who_bet_or_call = sum(bet for bet in chips_detection.values() if bet)
-    each_plyr_potential_bet = total_bet / no_players_who_bet_or_call
-
-    if each_plyr_potential_bet <= pot_size:
-        return each_plyr_potential_bet, False
-    else:
-        total_bet_if_everyone_pot_bets = pot_size * no_players_who_bet_or_call
-        excess_bet_over_pot_size_bet = total_pot_incl_bets - total_bet_if_everyone_pot_bets
-        if excess_bet_over_pot_size_bet >= 2 * pot_size:  # could change this to 2.5 or 1.5?
-            logging.info(f'##### THREE BET DETECTED, HERE ARE THE DETAILS########')
-            logging.info(f'excess_bet_over_pot_size_bet = {excess_bet_over_pot_size_bet}')
-            logging.info(f'total_pot_incl_bets = {total_pot_incl_bets}')
-            logging.info(f'total_bet_if_everyone_pot_bets = {total_bet_if_everyone_pot_bets}')
-            logging.info(f'no_players_who_bet_or_call = {no_players_who_bet_or_call}')
-            logging.info(f'pot_size = {pot_size}')
-            logging.info('####################################################')
-            return pot_size + excess_bet_over_pot_size_bet, True
-        else:
-            return pot_size + excess_bet_over_pot_size_bet, False
 
 
 def pot_size_adjustment(pot_size, big_blind, total_pot_incl_bets):

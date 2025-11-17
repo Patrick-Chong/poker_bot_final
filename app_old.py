@@ -590,7 +590,7 @@ def biggest_bet_calculation(total_pot_incl_bets, pot_size, chips_detection,
         if chips_detection[pos] and not fold_tracker[pos]:
             if stack_tracker_start_of_street[pos]:
                 try:
-                    biggest_bet = stack_tracker_start_of_street[pos] - stack_tracker_my_turn[pos]
+                    biggest_bet = max(stack_tracker_start_of_street[pos] - stack_tracker_my_turn[pos], biggest_bet)
                 except:
                     print(f'error calculating diff in stacks start of street and my turn for pos {pos} in biggest_bet_calculation')
                     logging.info(f'error calculating diff in stacks start of street and my turn for pos {pos} in biggest_bet_calculation')
