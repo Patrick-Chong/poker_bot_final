@@ -162,7 +162,6 @@ class TestScenarios(TestFlopScenarios):
 # scenario3 58:28
     def test_bot_run_scenario3(self):
         """
-        TODO: add below scenario, it has been changed
         Continuation from turn scenario9 and flop scenario 14.
 
         In actual scenario all in, but say my bet was called on the turn.
@@ -175,7 +174,10 @@ class TestScenarios(TestFlopScenarios):
         on one river.
 
         Ohh damn but if SPR was a bit higher, I would fold to a bet, which is not right.
-        TODO: need to correct this. Then I am happy it plays it quite right
+        ADDED on river if I hit nut straight on river that wasn't there on turn and it has been bet but not 3-bet, then call.
+
+        CODEWISE:
+        - if hit nut straight on the river that wasn't there on the turn, and it has been bet, CALL (can deal with 3-bets later)
         """
         my_position = 4
         num_list = [11, 10, 8, 6, 4, 4]

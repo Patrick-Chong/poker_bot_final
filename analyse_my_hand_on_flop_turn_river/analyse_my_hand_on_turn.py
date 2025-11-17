@@ -553,6 +553,21 @@ class AnalyseTurnDecision:
                         if (AMHOF.is_flush_completed_on_flop1 and AMHOT.turned_some_flush_turn1) or (AMHOF.is_flush_completed_on_flop2 and AMHOT.turned_some_flush_turn2):
                             return 'CALL', False
 
+        # SIMILAR TO ABOVE; but other turn I have something rated or blockers to nut straight
+        # new_bot_run30 scenario3; checked on flop, full ring (4 ways in this case), checked to me on turn, I am OOP
+        # turned second nut house, other turn I have nut flush draw on straight completed turn, but crucially 3 (can code 2) of the same nums accounted for
+        # TODO: add more to having something on non-paired turn?
+        if extra_information.get('checked_on_flop'):
+            if (AMHOT.turned_second_nut_house_turn1 and (
+                    any(hand_ratings_turn2_summary[rated] for rated in hand_ratings_turn2_summary) or AMHOT.three_same_num_straight_blockers_accounted_for_turn2)) or \
+                (AMHOT.turned_second_nut_house_turn2 and (
+                    any(hand_ratings_turn1_summary[rated] for rated in hand_ratings_turn1_summary) or AMHOT.three_same_num_straight_blockers_accounted_for_turn1)):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    if am_i_in_position_to_bettor:
+                        return 'CALL', False
+
         ######################
         # semi-bluffs
         ######################

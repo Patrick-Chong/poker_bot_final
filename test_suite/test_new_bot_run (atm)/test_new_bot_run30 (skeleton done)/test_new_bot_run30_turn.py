@@ -160,26 +160,30 @@ class TestScenarios(TestTurnScenarios):
         """
 
 
-# scenario3 14:07
+# scenario3 14:00
     def test_new_bot_run_scenario3(self):
         """
-        TODO: add below scenario
         Should be betting this, I intervened manually to bet as it wa checking.
 
         Codewise;
         - second nut house tcp
         - checked around on the flop
-        BET, if I have anything rated/weak on other turn.
+        BET, if I have anything rated/weak on other turn OR if two + nut straight cards blocked.
 
-        - if I am IP, then BET even if nothing rated on other turn.
+        - if I am IP, then BET even if nothing rated or blocking on other turn.
+        (It was already betting IP :) )
+
+        TODO: add follow on for river?
+
+        # TODO: add more to having something on non-paired turn?
         """
         my_position = 3
         num_list = [14, 12, 10, 7, 4, 2]
         suit_list = ['S', 'D', 'D', 'S', 'H', 'S']
         big_blind = 0.6
 
-        turn1 = [[11, 'S'], [11, 'C'], [5, 'C'], [4, 'H']]
-        turn2 = [[10, 'C'], [7, 'D'], [3, 'H'], [2, 'C']]
+        turn1 = [[12, 'S'], [12, 'H'], [9, 'H'], [2, 'C']]
+        turn2 = [[10, 'S'], [9, 'S'], [8, 'C'], [5, 'C']]
         pot_size = 8.4
         total_pot_incl_bets = 8.4
         biggest_bet = 0
@@ -188,7 +192,7 @@ class TestScenarios(TestTurnScenarios):
         has_it_been_three_bet = False
         fold_tracker = {4: False, 5: True, 6: False, 1: True, 2: False, 3: False}
         no_players_to_act_ahead_of_me = 2
-        no_players_in_pot = 0
+        no_players_in_pot = 4
         my_SPR_before_any_betting = 6.89
         SPR_of_table_not_including_me = {4: 4.03, 5: 0.0, 6: 7.98, 1: 0.0, 2: 7.37}
         stack_tracker_start_of_street = {3: 57.9, 4: 33.83, 5: 0, 6: 67.04, 1: 0, 2: 61.93}
@@ -197,12 +201,10 @@ class TestScenarios(TestTurnScenarios):
         short_stack_all_in_bet = False
         extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
                              'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'pot_size_on_flop': 8.4,
-                             'total_pot_incl_bets_on_flop': 8.4, 'i_bet_on_turn': False, 'opp_bet_on_turn': False,
-                             'checked_on_turn': True, 'pos_of_bettor_on_turn': None, 'pot_size_on_turn': 8.4,
-                             'total_pot_incl_bets_on_turn': 8.4}
+                             'total_pot_incl_bets_on_flop': 8.4}
         # action_on_turn = CALL
 
-        AMHOF = FillHandOnFlop(num_list, suit_list, [[11, 'S'], [5, 'C'], [4, 'H']], [[10, 'C'], [3, 'H'], [2, 'C']], my_position, extra_information)
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[12, 'S'], [12, 'H'], [9, 'H']], [[9, 'S'], [8, 'C'], [5, 'C']], my_position, extra_information)
 
 
         hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2, extra_information, AMHOF)

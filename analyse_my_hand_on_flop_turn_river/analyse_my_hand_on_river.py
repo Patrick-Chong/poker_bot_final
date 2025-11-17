@@ -877,6 +877,20 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         else:
             return 'FOLD', False
 
+    def straight_completed_play(self, AMHOF, AMHOR, AMHOT, hand_ratings_river1_summary,
+                                hand_ratings_river2_summary, guy_to_right_bet_size,
+                                extra_information, has_it_been_three_bet, no_players_to_act_ahead_of_me,
+                                higest_SPR_of_other_players_in_pot, my_SPR_before_any_betting,
+                                no_players_in_pot, in_position):
+        # new_bot_run30_scenario3;
+        # If I hit nut straight on the river that wasn't there on the turn, I should call ANY bet, in 99% of cases.
+        if (AMHOR.did_i_river_straight_on_river1 == 'nut_straight' and not AMHOT.turned_nut_straight_turn1) or \
+            (AMHOR.did_i_river_straight_on_river2 == 'nut_straight' and not AMHOT.turned_nut_straight_turn2):
+            if guy_to_right_bet_size and not has_it_been_three_bet:
+                return 'CALL', False, True
+
+        return 'filler', 'filler', False
+
     def special_case_checker(self, AMHOF, AMHOR, AMHOT, hand_ratings_river1_summary,
                              hand_ratings_river2_summary, guy_to_right_bet_size,
                              extra_information, has_it_been_three_bet, no_players_to_act_ahead_of_me,
@@ -1081,6 +1095,17 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                                             extra_information, has_it_been_three_bet, no_players_to_act_ahead_of_me,
                                             higest_SPR_of_other_players_in_pot, my_SPR_before_any_betting,
                                             no_players_in_pot, in_position)
+
+        # if straight flush completed on river
+        if AMHOR.did_straight_complete_on_river1 or AMHOR.did_straight_complete_on_river2:
+            action_on_river, check_raise, condition_met = self.straight_completed_play(AMHOF, AMHOR, AMHOT, hand_ratings_river1_summary,
+                                                                                        hand_ratings_river2_summary, guy_to_right_bet_size,
+                                                                                        extra_information, has_it_been_three_bet, no_players_to_act_ahead_of_me,
+                                                                                        higest_SPR_of_other_players_in_pot, my_SPR_before_any_betting,
+                                                                                        no_players_in_pot, in_position)
+            if condition_met:
+                return action_on_river, check_raise
+
 
         # shared nuts on one board and SPR <= 1 on river
         if hand_ratings_river1_summary.get('shared_nuts') or hand_ratings_river2_summary.get('shared_nuts'):

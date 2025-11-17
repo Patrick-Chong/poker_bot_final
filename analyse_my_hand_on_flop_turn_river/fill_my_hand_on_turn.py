@@ -253,8 +253,9 @@ class FillMyHandOnTurn:
         self.two_mixed_nut_straight_blockers_accounted_for_turn2 = self.two_mixed_nut_straight_blockers_accounted_for_gen[1]
 
         # three straight blockers accounted for e.g. K 10 9, and I have Q Q in my hand and Q on the other turn
-        self.three_same_num_straight_blockers_accounted_for_turn1 = True if self.straight_blocker_num_in_my_hand_turn1 in self.turn2_nums else False
-        self.three_same_num_straight_blockers_accounted_for_turn2 = True if self.straight_blocker_num_in_my_hand_turn2 in self.turn1_nums else False
+        self.three_same_num_straight_blockers_accounted_for_gen = self.three_straight_blockers_accounted_for()
+        self.three_same_num_straight_blockers_accounted_for_turn1 = self.three_same_num_straight_blockers_accounted_for_gen[0]
+        self.three_same_num_straight_blockers_accounted_for_turn2 = self.three_same_num_straight_blockers_accounted_for_gen[1]
 
 
         # WEAKER DRAW (flush OR straight draw)    - REMINDER: THIS NEEDS TO BE FIRST BECAUSE OTHER FUNCTIONS CALL ON THESE FUNCTIONS
@@ -1149,6 +1150,19 @@ class FillMyHandOnTurn:
 
         return two_mixed_straight_blockers_accounted_for_turn1, two_mixed_straight_blockers_accounted_for_turn2
 
+    def three_straight_blockers_accounted_for(self):
+        three_straight_blockers_accounted_for_turn1 = False
+        three_straight_blockers_accounted_for_turn2 = False
+
+        if self.two_card_combi_completing_straight_on_turn1:
+            if (self.num_list.count(self.two_card_combi_completing_straight_on_turn1[0][0]) + self.turn2_nums.count(self.two_card_combi_completing_straight_on_turn1[0][0]) >= 3) or \
+                    (self.num_list.count(self.two_card_combi_completing_straight_on_turn1[0][1]) + self.turn2_nums.count(self.two_card_combi_completing_straight_on_turn1[0][1]) >= 3):
+                three_straight_blockers_accounted_for_turn1 = True
+        if self.two_card_combi_completing_straight_on_turn2:
+            if (self.num_list.count(self.two_card_combi_completing_straight_on_turn2[0][0]) + self.turn1_nums.count(self.two_card_combi_completing_straight_on_turn2[0][0]) >= 3) or \
+                    (self.num_list.count(self.two_card_combi_completing_straight_on_turn2[0][1]) + self.turn1_nums.count(self.two_card_combi_completing_straight_on_turn2[0][1]) >= 3):
+                three_straight_blockers_accounted_for_turn2 = True
+        return three_straight_blockers_accounted_for_turn1, three_straight_blockers_accounted_for_turn2
 
     def flush_completed_on_turn(self):
         """
