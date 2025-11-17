@@ -1,8 +1,7 @@
 import time
 from all_steps_with_coordinates_new_laptop.step_7_detect_whos_turn_to_act.whos_turn_to_act import is_it_my_turn_to_act
 from all_steps_with_coordinates_new_laptop.step_6_number_of_players_in_pot.num_of_players_in_pot import all_in_white_card_detection
-from old_test_suites.test_analyse_my_hand_on_flop_turn_river.test_analyse_my_hand_on_river import fold_tracker
-from test_suite.test_app import pot_size
+
 
 
 def all_in_detection(stack_tracker_my_turn_on_flop, biggest_bet, my_position, guy_to_right_bet_size,

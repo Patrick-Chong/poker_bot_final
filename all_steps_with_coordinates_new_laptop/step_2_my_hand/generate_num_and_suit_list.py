@@ -214,12 +214,13 @@ def generate_num_list_from_my_hand():
 			num_list[pos] = num.replace(',', '')
 
 	if not all(card in common_num_cards for card in num_list) or len(num_list) < 6:
+		breakpoint()
 		print('######## Misdetected num_list, folding hand #########')
 		print(f'######## num_list detected looks like {num_list} #########')
 		logging.error('######## Misdetected a card on board, folding hand #########')
 		logging.error(f'######## num_list detected looks like {num_list} #########')
-		# ss_of_my_hand.show()
-		# breakpoint()
+		ss_of_my_hand.show()
+
 
 	# in here num_list gets turned into integers
 	num_list = convert_J_Q_K_A(num_list)

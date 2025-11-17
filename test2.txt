@@ -1,0 +1,223 @@
+2025-11-17,15:26:37, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:26:37, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:26:37, we are all in and the board is being run out
+2025-11-17,15:26:39, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:26:39, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:26:39, we are all in and the board is being run out
+2025-11-17,15:26:40, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:26:40, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:26:40, we are all in and the board is being run out
+2025-11-17,15:26:43, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:26:43, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:26:43, we are all in and the board is being run out
+2025-11-17,15:29:20, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:29:20, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:29:20, we are all in and the board is being run out
+2025-11-17,15:29:34, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:29:34, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:29:34, we are all in and the board is being run out
+2025-11-17,15:29:36, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:29:36, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:29:36, we are all in and the board is being run out
+2025-11-17,15:29:38, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:29:38, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:29:38, we are all in and the board is being run out
+2025-11-17,15:31:33, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:31:33, ######## num_list detected looks like ['al'] #########
+2025-11-17,15:31:33, we are all in and the board is being run out
+2025-11-17,15:31:35, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:31:35, ######## num_list detected looks like ['al'] #########
+2025-11-17,15:31:35, we are all in and the board is being run out
+2025-11-17,15:31:37, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:31:37, ######## num_list detected looks like ['al'] #########
+2025-11-17,15:31:37, we are all in and the board is being run out
+2025-11-17,15:31:39, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:31:39, ######## num_list detected looks like ['al'] #########
+2025-11-17,15:31:39, we are all in and the board is being run out
+2025-11-17,15:31:41, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:31:41, ######## num_list detected looks like ['al'] #########
+2025-11-17,15:31:41, we are all in and the board is being run out
+2025-11-17,15:34:29, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:34:29, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:34:29, we are all in and the board is being run out
+2025-11-17,15:34:30, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:34:30, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:34:30, we are all in and the board is being run out
+2025-11-17,15:34:32, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:34:32, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:34:32, we are all in and the board is being run out
+2025-11-17,15:34:34, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:34:34, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:34:34, we are all in and the board is being run out
+2025-11-17,15:34:36, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:34:36, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:34:36, we are all in and the board is being run out
+2025-11-17,15:34:38, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:34:38, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:34:38, we are all in and the board is being run out
+2025-11-17,15:34:40, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:34:40, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:34:40, we are all in and the board is being run out
+2025-11-17,15:34:42, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:34:42, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:34:42, we are all in and the board is being run out
+2025-11-17,15:34:44, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:34:44, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:34:44, we are all in and the board is being run out
+2025-11-17,15:34:46, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:34:46, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:34:46, we are all in and the board is being run out
+2025-11-17,15:34:48, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:34:48, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:34:48, we are all in and the board is being run out
+2025-11-17,15:34:50, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:34:50, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:34:50, we are all in and the board is being run out
+2025-11-17,15:34:51, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:34:51, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:34:51, we are all in and the board is being run out
+2025-11-17,15:34:53, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:34:53, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:34:53, we are all in and the board is being run out
+2025-11-17,15:34:55, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:34:55, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:34:55, we are all in and the board is being run out
+2025-11-17,15:34:57, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:34:57, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:34:57, we are all in and the board is being run out
+2025-11-17,15:34:59, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:34:59, ######## num_list detected looks like [] #########
+2025-11-17,15:34:59, 
+my_position = error_detecting_button
+num_list = []
+suit_list = ['S', 'S', 'S', 'S', 'S', 'S']
+big_blind = 0.1
+2025-11-17,15:35:01, first_street_stacks looks like: [0, 0, 0, 0, 0, 0]
+2025-11-17,15:35:06, Hit an Exception in code, see test2.txt for more details
+Traceback (most recent call last):
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_old.py", line 1427, in <module>
+    return_sth_to_help_unit_testing = run_new_hand(num_list=[],
+  File "/Users/patrickchong/Desktop/poker_bot_final/app_old.py", line 1380, in run_new_hand
+    stack_tracker_start_of_street, pot_size, fold_tracker, total_pot_incl_bets = get_stack_sizes_and_pot_size_and_fold_tracker(
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_old_laptop/step_3_stack_and_pot_sizes/my_stack.py", line 333, in get_stack_sizes_and_pot_size_and_fold_tracker
+    fold_tracker = detect_if_cards_in_hand(my_position)
+  File "/Users/patrickchong/Desktop/poker_bot_final/all_steps_with_coordinates_old_laptop/step_3_stack_and_pot_sizes/my_stack.py", line 58, in detect_if_cards_in_hand
+    pointer = my_position + 1
+TypeError: can only concatenate str (not "int") to str
+2025-11-17,15:35:39, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:35:39, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:35:39, we are all in and the board is being run out
+2025-11-17,15:35:40, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:35:40, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:35:40, we are all in and the board is being run out
+2025-11-17,15:35:42, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:35:42, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:35:42, we are all in and the board is being run out
+2025-11-17,15:35:44, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:35:44, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:35:44, we are all in and the board is being run out
+2025-11-17,15:36:30, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:36:30, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:36:30, we are all in and the board is being run out
+2025-11-17,15:36:32, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:36:32, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:36:32, we are all in and the board is being run out
+2025-11-17,15:36:34, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:36:34, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:36:34, we are all in and the board is being run out
+2025-11-17,15:36:36, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:36:36, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:36:36, we are all in and the board is being run out
+2025-11-17,15:39:19, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:39:19, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:39:19, we are all in and the board is being run out
+2025-11-17,15:39:21, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:39:21, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:39:21, we are all in and the board is being run out
+2025-11-17,15:39:23, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:39:23, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:39:23, we are all in and the board is being run out
+2025-11-17,15:42:22, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:42:22, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:42:22, we are all in and the board is being run out
+2025-11-17,15:42:24, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:42:24, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:42:24, we are all in and the board is being run out
+2025-11-17,15:42:26, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:42:26, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:42:26, we are all in and the board is being run out
+2025-11-17,15:46:29, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:46:29, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:46:29, we are all in and the board is being run out
+2025-11-17,15:46:31, ######## Misdetected num_list, folding hand #########
+2025-11-17,15:46:31, ######## num_list detected looks like ['af'] #########
+2025-11-17,15:46:31, we are all in and the board is being run out
+2025-11-17,18:36:59, 
+my_position = 1
+num_list = [13, 11, 9, 8, 7, 5]
+suit_list = ['S', 'H', 'S', 'D', 'H', 'C']
+big_blind = 0.1
+2025-11-17,18:37:01, first_street_stacks looks like: ['22.83', '13.25', 0, '19.19', '14.83', '20.26']
+2025-11-17,18:37:02, stacks from MY TURN TO ACT looks like:
+['22.83', '13.25', 0, '19.19', '14.83', '20.26']
+2025-11-17,18:37:02, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {2: False, 3: True, 4: False, 5: False, 6: False, 1: False},
+stack_tracker_start_of_street looks like: {1: 22.83, 2: 13.25, 3: 0, 4: 19.19, 5: 14.83, 6: 20.26},
+pot_size looks like: None
+2025-11-17,19:27:48, 
+my_position = 5
+num_list = [12, 11, 9, 9, 6, 2]
+suit_list = ['H', 'D', 'C', 'D', 'H', 'D']
+big_blind = 0.4
+2025-11-17,19:27:50, first_street_stacks looks like: ['46.40', '60.37', '41.69', '22.43', '1|7/', '217.69']
+2025-11-17,19:27:51, stacks from MY TURN TO ACT looks like:
+['46.40', '60.37', '41.69', '22.43', '1|7/', '217.69']
+2025-11-17,19:27:51, 
+FIRST TIME ON STREET DETAILS:
+fold_tracker looks like: {6: False, 1: False, 2: False, 3: False, 4: False, 5: False},
+stack_tracker_start_of_street looks like: {5: 46.4, 6: 60.37, 1: 41.69, 2: 22.43, 3: 17.0, 4: 217.69},
+pot_size looks like: None
+2025-11-17,19:28:14, stacks from MY TURN TO ACT looks like:
+None
+2025-11-17,19:28:14, # everyone checked behind me, so I am checking
+2025-11-17,19:28:16, ##### FLOP ANALYSIS RESULTS #####
+2025-11-17,19:28:16, 
+pot_size = 9.6 
+total_pot_incl_bets = 9.6 
+biggest_bet = 0 
+chips_detection = {5: False, 6: False, 1: False, 2: False, 3: False, 4: False} 
+guy_to_right_bet_size = False 
+has_it_been_three_bet = False 
+fold_tracker = {6: False, 1: False, 2: False, 3: False, 4: False, 5: False} 
+no_players_to_act_ahead_of_me = 1 
+no_players_in_pot = 0 
+my_SPR_before_any_betting = 4.83 
+SPR_of_table_not_including_me ={6: 6.29, 1: 4.34, 2: 2.34, 3: 1.77, 4: 22.68} 
+am_i_in_position_to_bettor =False 
+extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False, 'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'pot_size_on_flop': 9.6, 'total_pot_incl_bets_on_flop': 9.6}
+ # action_on_flop = CALL
+flop1, flop2 = [[13, 'C'], [7, 'S'], [5, 'S']], [[12, 'S'], [11, 'S'], [2, 'H']]
+2025-11-17,19:28:21, #### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####
+2025-11-17,19:28:23, #### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####
+2025-11-17,19:28:24, #### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####
+2025-11-17,19:28:26, #### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####
+2025-11-17,19:28:27, #### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####
+2025-11-17,19:28:29, #### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####
+2025-11-17,19:28:31, #### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####
+2025-11-17,19:28:32, #### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####
+2025-11-17,19:28:34, #### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####
+2025-11-17,19:28:35, #### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####
+2025-11-17,19:28:37, #### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####
+2025-11-17,19:28:39, #### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####
+2025-11-17,19:28:40, #### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####
+2025-11-17,19:28:42, #### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####
+2025-11-17,19:28:43, #### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####
+2025-11-17,19:28:45, #### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####
+2025-11-17,19:28:47, #### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####
+2025-11-17,19:28:48, #### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####
+2025-11-17,19:28:50, #### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####
+2025-11-17,19:28:51, #### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####
+2025-11-17,19:28:53, #### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####
+2025-11-17,19:28:55, #### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####
+2025-11-17,19:28:56, #### click_fold_call_bet entered NOT from street analysis; waiting for my turn, then clicking CHECK or FOLD depending if someone has BET! #####
