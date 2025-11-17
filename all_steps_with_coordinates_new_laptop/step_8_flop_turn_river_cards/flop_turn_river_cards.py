@@ -15,23 +15,6 @@ logging.basicConfig(filename='../../test2.txt',
 logger = logging.getLogger('something1')
 
 
-def all_in_detected():
-	"""
-	This function will return True if the all in is detected, and False otherwise.
-	"""
-	# print('We are in an all in situation, card is being misdetected as expected, nothing to do, move to next hand after this')
-	# logger.info('We are in an all in situation, card is being misdetected as expected, nothing to do, move to next hand after this')
-	# TODO: below is all ChatGPT code, I have not tested it yet
-	# all_in_button = pyautogui.locateOnScreen(f"{sys.path[0]}/photo_dump/all_in_button.png", confidence=0.8)
-	# if all_in_button:
-	# 	print('All in button detected, we are in an all in situation')
-	# 	logger.info('All in button detected, we are in an all in situation')
-	# 	return True
-	# else:
-	# 	return False#
-	return False
-
-
 class TheFlop:
 
     def __init__(self):
@@ -254,10 +237,7 @@ class TheFlop:
 
         flop1_num, misdetected_flop = TheFlop.number_corrector(flop1_num)
         if misdetected_flop:
-            if all_in_detected():
-                raise ValueError('We are in an all in situation, card is being misdetected as expected, nothing to do, move to next hand after this')
-            else:
-                raise Exception(f'misdetected flop1_num could not recognise num, flop1_num looks like: {flop1_num}'
+            raise Exception(f'misdetected flop1_num could not recognise num, flop1_num looks like: {flop1_num}'
                                 f'For reference, flop2_num looks like: {flop2_num}')
 
         for pos, num in enumerate(flop1_num):
@@ -290,10 +270,7 @@ class TheFlop:
 
         flop2_num, misdetected_flop = TheFlop.number_corrector(flop2_num)
         if misdetected_flop:
-            if all_in_detected():
-                raise ValueError('We are in an all in situation, card is being misdetected as expected, nothing to do, move to next hand after this')
-            else:
-                raise Exception(f'misdetected flop2_num could not recognise num, flop2_num looks like: {flop2_num}')
+            raise Exception(f'misdetected flop2_num could not recognise num, flop2_num looks like: {flop2_num}')
 
         for pos, num in enumerate(flop2_num):
             if len(num) != 1 and num != '10':
@@ -369,17 +346,11 @@ class TheTurn(TheFlop):
         turn1_num, misdetected_turn_num1 = TheFlop.number_corrector(turn1_num)
         turn2_num, misdetected_turn_num2 = TheFlop.number_corrector(turn2_num)
         if misdetected_turn_num1:
-            if all_in_detected():
-                raise ValueError('We are in an all in situation, card is being misdetected as expected, nothing to do, move to next hand after this')
-            else:
-                turn1_image.show()
-                raise Exception(f'misdetected turn1_num when trying to correct numbers: turn1_num looks like: {turn1_num}')
+            turn1_image.show()
+            raise Exception(f'misdetected turn1_num when trying to correct numbers: turn1_num looks like: {turn1_num}')
         if misdetected_turn_num2:
-            if all_in_detected():
-                raise ValueError('We are in an all in situation, card is being misdetected as expected, nothing to do, move to next hand after this')
-            else:
-                turn2_image.show()
-                raise Exception(f'misdetected turn2_num when trying to correct numbers: turn2_num looks like: {turn2_num}')
+            turn2_image.show()
+            raise Exception(f'misdetected turn2_num when trying to correct numbers: turn2_num looks like: {turn2_num}')
 
         # convert the turn num to number if it is a face card
         turn1_num, misdetected_turn1_num = self.convert_j_q_k_a(turn1_num)
@@ -390,17 +361,11 @@ class TheTurn(TheFlop):
 
         # misdetected card, save image of board to misdetected_hand and raise Exception so we fold our current hand
         if misdetected_turn_num1:
-            if all_in_detected():
-                raise ValueError('We are in an all in situation, card is being misdetected as expected, nothing to do, move to next hand after this')
-            else:
-                turn1_image.show()
-                raise Exception(f'misdetected turn1_num when trying to correct numbers: turn1_num looks like: {turn1_num}')
+            turn1_image.show()
+            raise Exception(f'misdetected turn1_num when trying to correct numbers: turn1_num looks like: {turn1_num}')
         if misdetected_turn_num2:
-            if all_in_detected():
-                raise ValueError('We are in an all in situation, card is being misdetected as expected, nothing to do, move to next hand after this')
-            else:
-                turn2_image.show()
-                raise Exception(f'misdetected turn2_num when trying to correct numbers: turn2_num looks like: {turn2_num}')
+            turn2_image.show()
+            raise Exception(f'misdetected turn2_num when trying to correct numbers: turn2_num looks like: {turn2_num}')
 
         return turn1_card, turn2_card
 

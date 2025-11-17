@@ -1337,7 +1337,6 @@ def run_new_hand(extra_information={},
         # We do this because if it is our turn to act twice but in the same street, then we don't need to run fill_my_hand again,
         # simply run analyse_my_hand...
         while streets_completed[street_we_are_on]:
-
             street_we_are_on = determine_on_what_street()
             if street_to_num_mapper[street_we_are_on] > latest_street:
                 print('moving on to next street')
@@ -1439,17 +1438,7 @@ while True:
             # TODO: with that extra message thingy where you have to 'confirm' that you want to FOLD.
             click_fold_call_bet(big_blind, 'FOLD', 10, 1, {},
                                 it_is_my_turn=False)
-
-        except ValueError:
-            # THIS IS USED TO CAPTURE MISDETECTS; as I want to NOT say anything out loud if board is being run out
-            # and someone is all in, as there is nothing wrong with this.
-            # TODO: think about how to identify if it is a misdetect or someone has gone all in.
-            # I THOUGHT DETECT STACKS, BUT IT WON'T WORK IF SCREEN GOES DARK AS IT DOES WHEN PPL ALL IN.
-            #
-            # SIMPLE WAY I CAN THINK OF IS TO CHECK IF THE SCREEN IS BLACK, WHICH IS WHAT HAPPENS WHEN PPL ARE ALL IN
-            print('we are all in and the board is being run out')
-            logging.info('we are all in and the board is being run out')
-            os.system("we are all in and the board is being run out, REMOVE THIS VOICE NOTE ONCE IT IS WORKING as expected")
+        
         except Exception as err:
             os.system("echo 'An error has been hit, folding hand and re-starting the bot!!'")
             os.system("say 'An error has been hit, folding hand and re-starting the bot!!'")
