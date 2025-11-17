@@ -100,7 +100,7 @@ def all_in_white_card_detection():
 
 	my_cards_white_detect_image_path = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/big_ss.png",
 			region=(858, 1303, 155, 90))
-	my_cards_white_detect_image_path.show()
+	# my_cards_white_detect_image_path.show()
 	my_cards_white_detect_image_path = f"{sys.path[0]}/photo_dump/big_ss.png"
 
 	image = Image.open(my_cards_white_detect_image_path)
