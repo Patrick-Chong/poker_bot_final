@@ -375,11 +375,11 @@ def go_to_the_right_street(my_position, num_list, suit_list, action, street_we_a
     elif street_we_are_on == 'on_river':
         print('Running analysis on_river to see what action to take')
         # Note signature of run_this_on_the_river_app_dot_py is different from flop and turn, do NOT change it.
-        action, extra_information, stack_tracker_my_turn = run_this_on_the_river_app_dot_py(
+        action, extra_information, stack_tracker_my_turn, all_in_detected = run_this_on_the_river_app_dot_py(
                                                                     my_position, num_list, suit_list, extra_information, flop_turn_river_cards_board_1, flop_turn_river_cards_board_2,
                                                                      AMHOF, AMHOT, AMHOR, my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
                                                                      hand_ratings_board1_summary, hand_ratings_board2_summary, street_we_are_on,
-                                                                     stack_tracker_start_of_street)
+                                                                     stack_tracker_start_of_street, streets_completed)
     return action, extra_information, stack_tracker_my_turn, all_in_detected
 
 
@@ -960,7 +960,7 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
 def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_information, river1, river2, AMHOF, AMHOT, AMHOR,
                                      my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
                                      hand_ratings_river1_summary, hand_ratings_river2_summary,
-                                     street_we_are_on, stack_tracker_start_of_street):
+                                     street_we_are_on, stack_tracker_start_of_street, streets_completed):
     biggest_bet = 0
     # Before running my turn stack, check if anyone bet
     chips_detection = detect_chips_in_front_of_players(my_position)
@@ -1081,9 +1081,8 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
           f'\nextra_information = {extra_information}'
           f'\n # action_on_river = {action_on_river}'
           f'\nriver1, river2 = {AMHOR.river1}, {AMHOR.river2}')
-    all_in_likely = False
-    all_in_likely = all_in_detection(stack_tracker_my_turn_on_flop, biggest_bet, my_position, guy_to_right_bet_size,
-                                     has_it_been_three_bet, action_on_flop, street_we_are_on, streets_completed,
+    all_in_likely = all_in_detection(stack_tracker_my_turn_on_river, biggest_bet, my_position, guy_to_right_bet_size,
+                                     has_it_been_three_bet, action_on_river, street_we_are_on, streets_completed,
                                      fold_tracker, pot_size)
     return action_on_river, extra_information, stack_tracker_my_turn_on_river, all_in_likely
 
