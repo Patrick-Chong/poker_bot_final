@@ -1413,18 +1413,21 @@ while True:
     if check_if_my_cards_are_live():
         print('#################### NOW STARTING A NEW HAND ###############')
         try:
-            return_sth_to_help_unit_testing = run_new_hand(num_list=[],
-                                                           suit_list=[],
-                                                           my_position=None,
-                                                           streets_completed={'pre_flop_play': False, 'on_flop': False, 'on_turn': False, 'on_river': False, 'first_run': True})  # ENTRY POINT!!!!
-            # I don't want to raise an Exception each time we come to an end of street,
-            # So simply fold if we are here - it means the current hand has ended, since we
-            # are returning out of run_new_hand() function
-            # TODO: should only click where IT IS MY TURN! Also, if I can add somehow that if it was checked, then check behind
-            # TODO: that would be much more ideal, because the fold button doesn't actually fold if no one bet, it pops up
-            # TODO: with that extra message thingy where you have to 'confirm' that you want to FOLD.
-            click_fold_call_bet(big_blind, 'FOLD', 10, 1, {},
-                                it_is_my_turn=False)
+            reason_for_ending_hand = run_new_hand(num_list=[],
+                                                   suit_list=[],
+                                                   my_position=None,
+                                                   streets_completed={'pre_flop_play': False, 'on_flop': False, 'on_turn': False, 'on_river': False, 'first_run': True})  # ENTRY POINT!!!!
+
+            # Higher up, depending on why we have ended the hand, it may have already clicked fold!
+            # So you don't want to click it again, instead you just want to wait for new hand,
+            # which is what this function will do automatically, by running check_if_my_cards_are_live()
+            if reason_for_ending_hand in ('end_of_current_hand_previous_street_detected_so_new_hand',
+                                          'end_of_current_hand_we_folded_after_analyse_current_street',
+                                          'all_in_detected'):
+                pass
+            else:
+                click_fold_call_bet(big_blind, 'FOLD', 10, 1, {},
+                                    it_is_my_turn=False)
         
         except Exception as err:
             os.system("echo 'An error has been hit, folding hand and re-starting the bot!!'")
