@@ -274,47 +274,59 @@ def back_up_stack_detection(stack_tracker, current_pos, fold_tracker, my_positio
 	return stack_tracker
 
 
-def screenshot_to_float(current_stack):
-	"""Code below was in the main get_stack_sizes_and_pot_size_and_fold_tracker
-	function, but moving it out to make things clearer.
+def screenshot_to_float(screenshot_stack):
+    """
+    Take the stack that is detected by the screenshot, and remove any non-numerical chars.
+    And do some cleanup, potentially adding a decimal place if needed.
 
-	Food for thought: ignore the '.' and place it myself after collecting all the digits?
-	"""
+    Food for thought: ignore the '.' and place it myself after collecting all the digits?
+    """
 
-	# Very often a weird char is detected in stack, but the numbers are all correct,
-	# so what I'll do is keep all the numbers and remove everything else, and
-	# if 4-digit number I'll place decimal in the middle.
-	# if 5-digit number, I'll place it after the third number: 543.21
-	temp_stack = ''
-	for potential_num in current_stack:
-		if potential_num.isdigit():
-			temp_stack += potential_num
-		if potential_num == '.':
-			if '.' not in temp_stack:  # just add one, sometimes two detected
-				temp_stack += potential_num
+    # Very often a weird char is detected in stack, but the numbers are all correct,
+    # so what I'll do is keep all the numbers and remove everything else, and
+    # if 4-digit number I'll place decimal in the middle.
+    # if 5-digit number, I'll place it after the third number: 543.21
+    cleaned_stack = ''
+    for potential_num in screenshot_stack:
+        if potential_num.isdigit():
+            cleaned_stack += potential_num
+        if potential_num == '.':
+            if '.' not in cleaned_stack:  # just add one decimal; sometimes two detected in screenshot stack
+                cleaned_stack += potential_num
 
-	if '.' not in temp_stack:
-		if len(temp_stack) == 1:
-			# Initial worry with 1 or 2 char is that 87 is actually 0.87, however
-			# then it will usually detect 087, so no worries here :)
-			current_stack = temp_stack
-		if len(temp_stack) == 2:
-			current_stack = temp_stack
-		if len(temp_stack) == 3:
-			current_stack = temp_stack[:1] + '.' + temp_stack[1:]
-		if len(temp_stack) == 4:
-			current_stack = temp_stack[:2] + '.' + temp_stack[2:]
-		elif len(temp_stack) == 5:
-			current_stack = temp_stack[:3] + '.' + temp_stack[3:]
+    # Adding decimal if screenshot stack is missing it- though sometimes the whole number is correct;
+    # I deal with this below just after logic of adding missing decimal.
+    if '.' not in cleaned_stack:
+        if len(cleaned_stack) == 1:
+            # Initial worry with 1 or 2 char is that 87 is actually 0.87, however
+            # then it will usually detect 087, so no worries here :)
+            pass
+        if len(cleaned_stack) == 2:
+            pass
+        if len(cleaned_stack) == 3:
+            cleaned_stack = cleaned_stack[:1] + '.' + cleaned_stack[1:]
+        if len(cleaned_stack) == 4:
+            cleaned_stack = cleaned_stack[:2] + '.' + cleaned_stack[2:]
+        elif len(cleaned_stack) == 5:
+            cleaned_stack = cleaned_stack[:3] + '.' + cleaned_stack[3:]
 
-	# As per comment above, we know 86 vs. 0.86 if 0 is leading digit
-	if temp_stack:
-		if temp_stack[0] == 0:
-			current_stack = temp_stack[0] + '.' + temp_stack[1:3]
-	if '.' in current_stack:
-		decimal_index = current_stack.index('.')
-		current_stack = current_stack[:decimal_index + 3]
-	return current_stack
+    # As per comment above, we know 86 vs. 0.86 if 0 is leading digit, then we know stack is < 0 is correct
+    if cleaned_stack:
+        if cleaned_stack[0] == '0':
+            cleaned_stack = cleaned_stack[0] + '.' + cleaned_stack[1:3]
+        else:
+            # Sometimes the stack is exactly a whole number, and adding a decimal towards the top of this function
+            # is not correct and causes issues, since we use stack diff to calculate biggest_bet
+            # - see new_bot_run37_scenario4
+            # So putting provisions in to check whether we want to add decimal or if likely the whole number stack is correct
+            if int(cleaned_stack) < 1:
+                cleaned_stack = cleaned_stack.replace('.', '')
+
+    # Rounding stack to 2 decimal places
+    if '.' in cleaned_stack:
+        decimal_index = cleaned_stack.index('.')
+        cleaned_stack = cleaned_stack[:decimal_index + 3]
+    return cleaned_stack
 
 
 def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_run_stacks=None, first_time_on_street=False,
