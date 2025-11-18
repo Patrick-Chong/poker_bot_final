@@ -1191,6 +1191,8 @@ def analyse_current_street(my_position, num_list, suit_list, streets_completed, 
                     #   And just all printing and logging instead.
                     os.system("echo 'All in detected, waiting for new hand to begin'")
                     os.system("say 'All in detected, waiting for new hand to begin'")
+                    print('All in detected, waiting for new hand by detecting whites on my hand')
+                    logging.info('All in detected, waiting for new hand by detecting whites on my hand')
                     time.sleep(1.5)
 
                 return 'FOLD', {}, 'all_in_detected'

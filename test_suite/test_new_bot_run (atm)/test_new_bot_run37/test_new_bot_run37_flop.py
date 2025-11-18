@@ -393,3 +393,112 @@ class TestScenarios(TestFlopScenarios):
         breakpoint()
         assert action_on_flop == 'BET'
         assert not check_raise_hand_condition
+
+
+# scenario7 33:05
+    def test_bot_run_scenario7(self):
+        """
+        TODO: change below
+
+        Very specific one to add, if you are full-ring last to act.
+
+        Think about blockers if you had that you would BET this with.
+        Look at guy betting, everyone folded; it's because it's so hard to have something
+        super strong here unless you have the nut striaght with the nut flush re-draw.
+        """
+        my_position = 1
+        num_list = [13, 11, 9, 6, 6, 5]
+        suit_list = ['H', 'D', 'C', 'S', 'D', 'D']
+        big_blind = 0.6
+
+        flop1, flop2 = [[11, 'S'], [6, 'C'], [4, 'C']], [[12, 'S'], [9, 'S'], [4, 'H']]
+        pot_size = 2.4
+        total_pot_incl_bets = 4.8
+        biggest_bet = 2.3999999999999915
+        chips_detection = {1: False, 2: False, 3: False, 4: False, 5: False, 6: True}
+        guy_to_right_bet_size = True
+        has_it_been_three_bet = False
+        fold_tracker = {2: True, 3: True, 4: False, 5: False, 6: False, 1: False}
+        no_players_to_act_ahead_of_me = 2
+        no_players_in_pot = 4
+        my_SPR_before_any_betting = 26.25
+        SPR_of_table_not_including_me = {2: 0.0, 3: 0.0, 4: 23.15, 5: 30.01, 6: 40.88}
+        am_i_in_position_to_bettor = False
+        extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
+                             'checked_on_flop': False, 'pos_of_bettor_on_flop': 6, 'pot_size_on_flop': 2.4,
+                             'total_pot_incl_bets_on_flop': 4.8, 'i_bet_on_turn': False, 'opp_bet_on_turn': True,
+                             'checked_on_turn': False, 'pos_of_bettor_on_turn': 5, 'pot_size_on_turn': 12.0,
+                             'total_pot_incl_bets_on_turn': 24.0}
+        # action_on_flop = FOLD
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list,
+                                                                                                        suit_list,
+                                                                                                        flop1, flop2,
+                                                                                                        my_position,
+                                                                                                        extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position,
+                                                                       num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary,
+                                                                       hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information, no_players_to_act_ahead_of_me,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet,
+                                                                       no_players_in_pot, SPR_of_table_not_including_me,
+                                                                       am_i_in_position_to_bettor, chips_detection)
+        breakpoint()
+        assert action_on_flop == 'BET'
+        assert not check_raise_hand_condition
+
+
+# scenario8 39:23
+    def test_bot_run_scenario8(self):
+        """
+        TODO: change below
+
+        Code roughly this SPR on the flop, <= 5?
+
+        SHould get it in - middle set with top set blocker.
+        Other flop top pair, flush draw higher than 10, inside straight draw.
+        """
+        my_position = 1
+        num_list = [13, 11, 9, 6, 6, 5]
+        suit_list = ['H', 'D', 'C', 'S', 'D', 'D']
+        big_blind = 0.6
+
+        flop1, flop2 = [[11, 'S'], [6, 'C'], [4, 'C']], [[12, 'S'], [9, 'S'], [4, 'H']]
+        pot_size = 2.4
+        total_pot_incl_bets = 4.8
+        biggest_bet = 2.3999999999999915
+        chips_detection = {1: False, 2: False, 3: False, 4: False, 5: False, 6: True}
+        guy_to_right_bet_size = True
+        has_it_been_three_bet = False
+        fold_tracker = {2: True, 3: True, 4: False, 5: False, 6: False, 1: False}
+        no_players_to_act_ahead_of_me = 2
+        no_players_in_pot = 4
+        my_SPR_before_any_betting = 26.25
+        SPR_of_table_not_including_me = {2: 0.0, 3: 0.0, 4: 23.15, 5: 30.01, 6: 40.88}
+        am_i_in_position_to_bettor = False
+        extra_information = {'my_on_flop_action': 'FOLD', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
+                             'checked_on_flop': False, 'pos_of_bettor_on_flop': 6, 'pot_size_on_flop': 2.4,
+                             'total_pot_incl_bets_on_flop': 4.8, 'i_bet_on_turn': False, 'opp_bet_on_turn': True,
+                             'checked_on_turn': False, 'pos_of_bettor_on_turn': 5, 'pot_size_on_turn': 12.0,
+                             'total_pot_incl_bets_on_turn': 24.0}
+        # action_on_flop = FOLD
+
+        hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list,
+                                                                                                        suit_list,
+                                                                                                        flop1, flop2,
+                                                                                                        my_position,
+                                                                                                        extra_information)
+
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position,
+                                                                       num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary,
+                                                                       hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information, no_players_to_act_ahead_of_me,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet,
+                                                                       no_players_in_pot, SPR_of_table_not_including_me,
+                                                                       am_i_in_position_to_bettor, chips_detection)
+        breakpoint()
+        assert action_on_flop == 'BET'
+        assert not check_raise_hand_condition

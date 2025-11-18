@@ -2,6 +2,11 @@ import time
 from all_steps_with_coordinates_new_laptop.step_7_detect_whos_turn_to_act.whos_turn_to_act import is_it_my_turn_to_act
 from all_steps_with_coordinates_new_laptop.step_6_number_of_players_in_pot.num_of_players_in_pot import all_in_white_card_detection
 
+import logging
+logging.basicConfig(filename='test2.txt',
+                    filemode='a',
+                    format='%(levelname)s: %(message)s',
+                    level=logging.INFO)
 
 
 def all_in_detection(stack_tracker_my_turn_on_flop, biggest_bet, my_position, guy_to_right_bet_size,
@@ -63,6 +68,8 @@ def all_in_likely_detected(streets_completed, street_we_are_on):
             return False
 
         if all_in_white_card_detection():
+            print('All in detected due to white cards on my hand.')
+            logging.info('All in detected due to white cards on my hand.')
             return True
         time.sleep(2)
 

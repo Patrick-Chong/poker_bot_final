@@ -145,16 +145,133 @@ class TestScenarios(TestTurnScenarios):
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition
 
-    # scenario3 23:01
+    # scenario3 38:10
     def test_new_bot_run_scenario3(self):
         """
         TODO: change below
 
-        EMERGENCY - BET WAS NOT DETECTED. check why and fix it.
+        After it is checked on the flop, I like a bet here, think about if I was first to act,
+        I still think betting is good as a semi-bluff.
+        Good players will call is all.
+        """
+        my_position = 1
+        num_list = [10, 8, 8, 7, 5, 4]
+        suit_list = ['H', 'S', 'H', 'H', 'H', 'H']
+        big_blind = 0.6
 
-        Ahh, total_pot_incl_bets = 18
-        pot_size = 3
-        biggest_bet = 0.12 ????
+        turn1, turn2 = [[8, 'D'], [7, 'D'], [3, 'S'], [3, 'D']], [[11, 'S'], [7, 'S'], [4, 'D'], [2, 'H']]
+        pot_size = 15.0
+        total_pot_incl_bets = 15.0
+        biggest_bet = 0
+        chips_detection = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False}
+        guy_to_right_bet_size = False
+        has_it_been_three_bet = False
+        fold_tracker = {2: True, 3: False, 4: True, 5: False, 6: False, 1: False}
+        no_players_to_act_ahead_of_me = 3
+        no_players_in_pot = 0
+        my_SPR_before_any_betting = 3.75
+        SPR_of_table_not_including_me = {2: 0.0, 3: 2.65, 4: 0.0, 5: 5.29, 6: 6.4}
+        stack_tracker_start_of_street = {1: 56.25, 2: 0, 3: 39.68, 4: 0, 5: 79.37, 6: 96.01}
+        stack_tracker_my_turn_on_turn = {}
+        am_i_in_position_to_bettor = False
+        short_stack_all_in_bet = False
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': True,
+                             'checked_on_flop': False, 'pos_of_bettor_on_flop': 6, 'pot_size_on_flop': 3.0,
+                             'total_pot_incl_bets_on_flop': 9.0, 'i_bet_on_turn': True, 'opp_bet_on_turn': False,
+                             'checked_on_turn': False, 'pos_of_bettor_on_turn': None, 'pot_size_on_turn': 15.0,
+                             'total_pot_incl_bets_on_turn': 15.0}
+        # action_on_turn = BET
+
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[8, 'D'], [7, 'D'], [3, 'S']], [[11, 'S'], [7, 'S'], [2, 'H']],
+                               my_position, extra_information)
+
+        hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list,
+                                                                                                      suit_list, turn1,
+                                                                                                      turn2,
+                                                                                                      extra_information,
+                                                                                                      AMHOF)
+
+        action_on_turn, check_raise_hand_condition = self.analyse_turn(
+            guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+            hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT,
+            extra_information, no_players_to_act_ahead_of_me,
+            my_SPR_before_any_betting, has_it_been_three_bet,
+            no_players_in_pot, am_i_in_position_to_bettor, AMHOF, SPR_of_table_not_including_me,
+            extra_information.get('pos_of_bettor_on_flop'), chips_detection, short_stack_all_in_bet)
+        breakpoint()
+        assert action_on_turn == 'BET'
+        assert not check_raise_hand_condition
+
+
+# scenario3 39:53
+    def test_new_bot_run_scenario4(self):
+        """
+        TODO: change below
+
+        On the turn, continuation from flop scenario 8;
+        check that I am BETTING this and getting it in if possible.
+        """
+        my_position = 1
+        num_list = [10, 8, 8, 7, 5, 4]
+        suit_list = ['H', 'S', 'H', 'H', 'H', 'H']
+        big_blind = 0.6
+
+        turn1, turn2 = [[8, 'D'], [7, 'D'], [3, 'S'], [3, 'D']], [[11, 'S'], [7, 'S'], [4, 'D'], [2, 'H']]
+        pot_size = 15.0
+        total_pot_incl_bets = 15.0
+        biggest_bet = 0
+        chips_detection = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False}
+        guy_to_right_bet_size = False
+        has_it_been_three_bet = False
+        fold_tracker = {2: True, 3: False, 4: True, 5: False, 6: False, 1: False}
+        no_players_to_act_ahead_of_me = 3
+        no_players_in_pot = 0
+        my_SPR_before_any_betting = 3.75
+        SPR_of_table_not_including_me = {2: 0.0, 3: 2.65, 4: 0.0, 5: 5.29, 6: 6.4}
+        stack_tracker_start_of_street = {1: 56.25, 2: 0, 3: 39.68, 4: 0, 5: 79.37, 6: 96.01}
+        stack_tracker_my_turn_on_turn = {}
+        am_i_in_position_to_bettor = False
+        short_stack_all_in_bet = False
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': True,
+                             'checked_on_flop': False, 'pos_of_bettor_on_flop': 6, 'pot_size_on_flop': 3.0,
+                             'total_pot_incl_bets_on_flop': 9.0, 'i_bet_on_turn': True, 'opp_bet_on_turn': False,
+                             'checked_on_turn': False, 'pos_of_bettor_on_turn': None, 'pot_size_on_turn': 15.0,
+                             'total_pot_incl_bets_on_turn': 15.0}
+        # action_on_turn = BET
+
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[8, 'D'], [7, 'D'], [3, 'S']], [[11, 'S'], [7, 'S'], [2, 'H']],
+                               my_position, extra_information)
+
+        hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list,
+                                                                                                      suit_list, turn1,
+                                                                                                      turn2,
+                                                                                                      extra_information,
+                                                                                                      AMHOF)
+
+        action_on_turn, check_raise_hand_condition = self.analyse_turn(
+            guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+            hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT,
+            extra_information, no_players_to_act_ahead_of_me,
+            my_SPR_before_any_betting, has_it_been_three_bet,
+            no_players_in_pot, am_i_in_position_to_bettor, AMHOF, SPR_of_table_not_including_me,
+            extra_information.get('pos_of_bettor_on_flop'), chips_detection, short_stack_all_in_bet)
+        breakpoint()
+        assert action_on_turn == 'BET'
+        assert not check_raise_hand_condition
+
+
+# scenario5 41:13
+    def test_new_bot_run_scenario5(self):
+        """
+        TODO: change below
+
+        I like a hold here, think about what hands you would have raised if you were in his position.
+        And what hands I will get it in with.
+
+        A 5 6 I think I get it in? (I think).
+
+        Of course if I had A A or Q Q WITH THE FLUSH DRAW i WOULD GET IT IN.
+        That hand dominates a lo.
         """
         my_position = 1
         num_list = [10, 8, 8, 7, 5, 4]
