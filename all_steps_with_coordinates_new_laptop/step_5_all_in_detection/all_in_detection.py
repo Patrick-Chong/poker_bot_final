@@ -1,6 +1,7 @@
 import time
-from all_steps_with_coordinates_new_laptop.step_7_detect_whos_turn_to_act.whos_turn_to_act import is_it_my_turn_to_act
+from all_steps_with_coordinates_new_laptop.step_4_determine_street.flop_turn_river import determine_on_what_street
 from all_steps_with_coordinates_new_laptop.step_6_number_of_players_in_pot.num_of_players_in_pot import all_in_white_card_detection
+from all_steps_with_coordinates_new_laptop.step_7_detect_whos_turn_to_act.whos_turn_to_act import is_it_my_turn_to_act
 
 import logging
 logging.basicConfig(filename='test2.txt',
@@ -20,6 +21,8 @@ def all_in_detection(stack_tracker_my_turn_on_flop, biggest_bet, my_position, gu
 
     2) OPPONENT IS ALL-IN
     """
+    if street_we_are_on == 'on_river':
+        return all_in_likely_detected(streets_completed, street_we_are_on)
     
     pos_of_players_not_folded = [pos for pos in fold_tracker if not fold_tracker[pos]]
 
@@ -58,6 +61,16 @@ def all_in_likely_detected(streets_completed, street_we_are_on):
     This works because I've checked even if we are on turn, it takes ages for next street to come up, i.e. I have a lot
     of time.
     """
+    # SPECIAL PROVISION ON RIVER, simply check if we are on flop,
+    # if not and it is my turn to act, then break out.
+    # This has been causing issues with the next hand quite often; where it would break so handling it here better.
+    while street_we_are_on == 'on_river':
+        if is_it_my_turn_to_act():
+            return False
+        street_we_are_on = determine_on_what_street()
+        if street_we_are_on == 'on_flop':
+            return True
+
     # So we remain in this loop to check if all-in has been detected until either it is my turn to act again (on current street)
     # Or the next street has been detected.
     while streets_completed[street_we_are_on]:

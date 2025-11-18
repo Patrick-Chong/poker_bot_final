@@ -1081,7 +1081,11 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
           f'\nextra_information = {extra_information}'
           f'\n # action_on_river = {action_on_river}'
           f'\nriver1, river2 = {AMHOR.river1}, {AMHOR.river2}')
-    return action_on_river, extra_information, stack_tracker_my_turn_on_river
+    all_in_likely = False
+    all_in_likely = all_in_detection(stack_tracker_my_turn_on_flop, biggest_bet, my_position, guy_to_right_bet_size,
+                                     has_it_been_three_bet, action_on_flop, street_we_are_on, streets_completed,
+                                     fold_tracker, pot_size)
+    return action_on_river, extra_information, stack_tracker_my_turn_on_river, all_in_likely
 
 
 def fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information, AMHOF, AMHOT, AMHOR,
