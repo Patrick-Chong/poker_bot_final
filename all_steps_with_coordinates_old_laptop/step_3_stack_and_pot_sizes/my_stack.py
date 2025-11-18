@@ -213,68 +213,7 @@ def adjust_pot_size(stack_tracker, pot_size, total_pot_incl_bets):
 	return pot_size
 
 
-def back_up_stack_detection(stack_tracker, current_pos, fold_tracker, my_position):
-	back_up_stacks = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss_back_up.png"
-	image_all_stacks = Image.open(back_up_stacks)
-	stack_segments = [(278, 934, 362, 965),
-					  (0, 644, 78, 670),
-					  (47, 248, 118, 273),
-					  (286, 14, 358, 39),
-					  (526, 248, 598, 273),
-					  (572, 643, 647, 672),
-					  ]
-	first_run_stacks = []
-	for pos, stack_position in enumerate(stack_segments, 1):
-		# if pos == 1:
-		# start with my stack and go round clockwise
-		cropped_im = image_all_stacks.crop(stack_position)
-		# cropped_im.show()
-
-		cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png")
-		cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png"
-		im = Image.open(cropped_im_path)
-		new_im = im.resize((140, 45))
-		current_stack = pytesseract.image_to_string(new_im, config='--psm 6')
-
-		if current_stack:
-			current_stack = current_stack[:len(current_stack) - 1]
-		else:
-			current_stack = ''
-		first_run_stacks.append(current_stack)
-
-	current_pos = my_position
-	for current_stack in first_run_stacks:
-		fold_tracker_pos = current_pos
-		if fold_tracker[fold_tracker_pos]:  # N.B. because of indexing, fold_tracker's pos is one behind
-			stack_tracker[current_pos] = 0
-		else:
-			if current_stack:
-				# Edge case, people with 0 in stack because they've gone all in seems to be detected as (@) always
-				if ('@' in current_stack) or (('(' and ')') in current_stack):
-					stack_tracker[current_pos] = 0
-				else:
-					print(f'current_stack first time on street: {current_stack}')
-
-					current_stack = screenshot_to_float(current_stack)
-					try:
-						stack_tracker[current_pos] = float(current_stack)
-					except:
-						print(f'tried detecting stack in pos {current_pos} looks like {current_stack} twice but failed, setting it to 0')
-						logging.info(f'tried detecting stack in pos {current_pos} looks like {current_stack} twice but failed, setting it to 0')
-						raise Exception(f'tried detecting stack in position {current_pos} twice, it looks like this the second time {current_stack}')
-			else:
-				# Note that I set stacks = '' in app.py if an empty is found; i.e. empty seat for example
-				# So set the stack to 0 here
-				stack_tracker[current_pos] = 0
-		current_pos += 1  # moving current_pos clockwise starting from my position (as this is how the screenshot collects stacks!)
-		current_pos = current_pos % 7
-		if current_pos == 0:
-			current_pos = 1
-
-	return stack_tracker
-
-
-def screenshot_to_float(screenshot_stack):
+def screenshot_to_float(screenshot_stack, first_run_stacks, big_blind):
     """
     Take the stack that is detected by the screenshot, and remove any non-numerical chars.
     And do some cleanup, potentially adding a decimal place if needed.
@@ -287,6 +226,7 @@ def screenshot_to_float(screenshot_stack):
     # if 4-digit number I'll place decimal in the middle.
     # if 5-digit number, I'll place it after the third number: 543.21
     cleaned_stack = ''
+    decimal_added = False
     for potential_num in screenshot_stack:
         if potential_num.isdigit():
             cleaned_stack += potential_num
@@ -305,22 +245,114 @@ def screenshot_to_float(screenshot_stack):
             pass
         if len(cleaned_stack) == 3:
             cleaned_stack = cleaned_stack[:1] + '.' + cleaned_stack[1:]
+            decimal_added = True
         if len(cleaned_stack) == 4:
             cleaned_stack = cleaned_stack[:2] + '.' + cleaned_stack[2:]
+            decimal_added = True
         elif len(cleaned_stack) == 5:
             cleaned_stack = cleaned_stack[:3] + '.' + cleaned_stack[3:]
+            decimal_added = True
 
     # As per comment above, we know 86 vs. 0.86 if 0 is leading digit, then we know stack is < 0 is correct
     if cleaned_stack:
         if cleaned_stack[0] == '0':
             cleaned_stack = cleaned_stack[0] + '.' + cleaned_stack[1:3]
         else:
-            # Sometimes the stack is exactly a whole number, and adding a decimal towards the top of this function
-            # is not correct and causes issues, since we use stack diff to calculate biggest_bet
-            # - see new_bot_run37_scenario4
-            # So putting provisions in to check whether we want to add decimal or if likely the whole number stack is correct
-            if int(cleaned_stack) < 1:
-                cleaned_stack = cleaned_stack.replace('.', '')
+            if big_blind <= 0.1:
+                # unlikely to have stacks in the 100's, so dividing by 100 likely right
+                pass
+            else:
+                if decimal_added:
+                    # Sometimes the stack is exactly a whole number, and adding a decimal towards the top of this function
+                    # is not correct and causes issues, since we use stack diff to calculate biggest_bet
+                    # - see new_bot_run37_scenario4
+                    # So putting provisions in to check whether we want to add decimal or if likely the whole number stack is correct
+                    if int(cleaned_stack) < 1:
+                        cleaned_stack = cleaned_stack.replace('.', '')
+                    else:
+                        stack_before_adding_decimal = int(cleaned_stack.replace('.', ''))
+                        stacks_greater_10x_stack_before_adding_decimal = 0
+                        for stack in first_run_stacks:
+                            try:
+                                pot_stack = float(stack)
+                                if pot_stack >= stack_before_adding_decimal / 10:
+                                    stacks_greater_10x_stack_before_adding_decimal += 1
+                            except:
+                                pass
+                        if stacks_greater_10x_stack_before_adding_decimal >= 2:
+                            cleaned_stack = cleaned_stack.replace('.', '')
+
+    # Rounding stack to 2 decimal places
+    if '.' in cleaned_stack:
+        decimal_index = cleaned_stack.index('.')
+        cleaned_stack = cleaned_stack[:decimal_index + 3]
+    return cleaned_stack
+
+
+def screenshot_to_float(screenshot_stack, first_run_stacks, big_blind):
+    """
+    Take the stack that is detected by the screenshot, and remove any non-numerical chars.
+    And do some cleanup, potentially adding a decimal place if needed.
+
+    Food for thought: ignore the '.' and place it myself after collecting all the digits?
+    """
+
+    # Very often a weird char is detected in stack, but the numbers are all correct,
+    # so what I'll do is keep all the numbers and remove everything else, and
+    # if 4-digit number I'll place decimal in the middle.
+    # if 5-digit number, I'll place it after the third number: 543.21
+    cleaned_stack = ''
+    decimal_added = False
+    for potential_num in screenshot_stack:
+        if potential_num.isdigit():
+            cleaned_stack += potential_num
+        if potential_num == '.':
+            if '.' not in cleaned_stack:  # just add one decimal; sometimes two detected in screenshot stack
+                cleaned_stack += potential_num
+
+    # Adding decimal if screenshot stack is missing it- though sometimes the whole number is correct;
+    # I deal with this below just after logic of adding missing decimal.
+    if '.' not in cleaned_stack:
+        if len(cleaned_stack) == 1:
+            # Initial worry with 1 or 2 char is that 87 is actually 0.87, however
+            # then it will usually detect 087, so no worries here :)
+            pass
+        if len(cleaned_stack) == 2:
+            pass
+        if len(cleaned_stack) == 3:
+            cleaned_stack = cleaned_stack[:1] + '.' + cleaned_stack[1:]
+            decimal_added = True
+        if len(cleaned_stack) == 4:
+            cleaned_stack = cleaned_stack[:2] + '.' + cleaned_stack[2:]
+            decimal_added = True
+        elif len(cleaned_stack) == 5:
+            cleaned_stack = cleaned_stack[:3] + '.' + cleaned_stack[3:]
+            decimal_added = True
+
+    # As per comment above, we know 86 vs. 0.86 if 0 is leading digit, then we know stack is < 0 is correct
+    if cleaned_stack:
+        if cleaned_stack[0] == '0':
+            cleaned_stack = cleaned_stack[0] + '.' + cleaned_stack[1:3]
+        else:
+            if decimal_added:
+                # Sometimes the stack is exactly a whole number, and adding a decimal towards the top of this function
+                # is not correct and causes issues, since we use stack diff to calculate biggest_bet
+                # - see new_bot_run37_scenario4
+                # So putting provisions in to check whether we want to add decimal or if likely the whole number stack is correct
+                if int(cleaned_stack) < 1:
+                    cleaned_stack = cleaned_stack.replace('.', '')
+                else:
+                    stack_before_adding_decimal = int(cleaned_stack.replace('.', ''))
+                    stacks_greater_10x_stack_before_adding_decimal = 0
+                    for stack in first_run_stacks:
+                        try:
+                            pot_stack = float(stack)
+                            if pot_stack >= stack_before_adding_decimal / 10:
+                                stacks_greater_10x_stack_before_adding_decimal += 1
+                        except:
+                            pass
+                    if stacks_greater_10x_stack_before_adding_decimal >= 2:
+                        cleaned_stack = cleaned_stack.replace('.', '')
 
     # Rounding stack to 2 decimal places
     if '.' in cleaned_stack:
@@ -450,7 +482,7 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
                         current_stack = ''.join(current_stack)
                         stack_tracker[current_pos] = float(current_stack)
                     else:
-                        current_stack = screenshot_to_float(current_stack)
+                        current_stack = screenshot_to_float(current_stack, first_run_stacks, big_blind)
 
                         try:
                             stack_tracker[current_pos] = float(current_stack)
@@ -464,7 +496,7 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 
                             # Below we try to detect all the stacks again, so after finished if it worked, break out of the for loop we are in
                             stack_tracker = back_up_stack_detection(stack_tracker, current_pos, fold_tracker,
-                                                                    my_position)
+                                                                    my_position, big_blind)
                             # If we are here, second detection must have worked, so break out of for loop
                             break
                 else:
