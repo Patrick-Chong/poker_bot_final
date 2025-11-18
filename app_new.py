@@ -4,6 +4,7 @@ from all_steps_with_coordinates_new_laptop.step_2_my_hand.generate_num_and_suit_
 from all_steps_with_coordinates_new_laptop.step_3_stack_and_pot_sizes.my_stack import get_stack_sizes_and_pot_size_and_fold_tracker
 from all_steps_with_coordinates_new_laptop.step_4_determine_street.flop_turn_river import determine_on_what_street
 from all_steps_with_coordinates_new_laptop.step_5_all_in_detection.all_in_detection import all_in_detection
+from all_steps_with_coordinates_new_laptop.step_6_number_of_players_in_pot.num_of_players_in_pot import all_in_white_card_stop_being_detection
 from all_steps_with_coordinates_new_laptop.step_7_detect_whos_turn_to_act.whos_turn_to_act import is_it_my_turn_to_act
 from all_steps_with_coordinates_new_laptop.step_8_flop_turn_river_cards.flop_turn_river_cards import TheFlop, TheTurn, TheRiver
 from all_steps_with_coordinates_new_laptop.step_10_chips_detection.chips_detection import detect_chips_in_front_of_players
@@ -1184,7 +1185,14 @@ def analyse_current_street(my_position, num_list, suit_list, streets_completed, 
 
             if all_in_detected:
                 # Wait until new hand detected based on num_list changing
-                new_num_list_detected(num_list)
+                while not all_in_white_card_stop_being_detection():
+                    # TODO: once you know the below works and it says it out loud at the right time,
+                    #  remove it from saying it
+                    #   And just all printing and logging instead.
+                    os.system("echo 'All in detected, waiting for new hand to begin'")
+                    os.system("say 'All in detected, waiting for new hand to begin'")
+                    time.sleep(1.5)
+
                 return 'FOLD', {}, 'all_in_detected'
 
             if action == 'FOLD':
