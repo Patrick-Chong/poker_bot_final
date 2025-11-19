@@ -1,6 +1,9 @@
 import time
+import os
+
 from all_steps_with_coordinates_new_laptop.step_4_determine_street.flop_turn_river import determine_on_what_street
-from all_steps_with_coordinates_new_laptop.step_6_number_of_players_in_pot.num_of_players_in_pot import all_in_white_card_detection
+from all_steps_with_coordinates_new_laptop.step_6_number_of_players_in_pot.num_of_players_in_pot import (all_in_white_card_detection,
+                                                                                                         all_in_white_card_stop_being_detection)
 from all_steps_with_coordinates_new_laptop.step_7_detect_whos_turn_to_act.whos_turn_to_act import is_it_my_turn_to_act
 
 import logging
@@ -81,10 +84,14 @@ def all_in_likely_detected(streets_completed, street_we_are_on):
             return False
 
         if all_in_white_card_detection():
-            print('All in detected due to white cards on my hand.')
-            logging.info('All in detected due to white cards on my hand.')
+            # CARDS are turned over here on flop or turn, so we wait until new hand detected based on same white detection
+            print('All in white card has been detected, moving to detect NOT white right after')
+            logging.info('All in white card has been detected, moving to detect NOT white right after')
+
+            # Wait until new hand detected based on same white detection NOT being detected, and then simply move to new hand
+            while not all_in_white_card_stop_being_detection():
+                print('Waiting for all-in to be over by detecting NON WHITE on my hand')
+                logging.info('Waiting for all-in to be over by detecting NON WHITE on my hand')
+                time.sleep(1.5)
             return True
         time.sleep(2)
-
-    # We are on the next street if here, and no all-in detected
-    return False
