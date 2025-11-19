@@ -17,8 +17,12 @@ logger = logging.getLogger('something1')
 
 class TheFlop:
 
-    def __init__(self):
-        self.flop1, self.flop2 = self.organise_flop()
+    def __init__(self, flop1=None, flop2=None):
+        if flop1 is not None and flop2 is not None:
+            self.flop1 = flop1
+            self.flop2 = flop2
+        else:
+            self.flop1, self.flop2 = self.organise_flop()
 
     def organise_flop(self):
         """
@@ -32,9 +36,6 @@ class TheFlop:
         flop1, flop2 = TheFlop.detect_flop_nums_and_suit()
         flop1 = list(map(list,sorted(flop1, key=lambda x: x[0], reverse=True)))  # Sorting from largest to smallest, hence reverse=True
         flop2 = list(map(list,sorted(flop2, key=lambda x: x[0], reverse=True)))  # Sorting from largest to smallest, hence reverse=True
-        # print(f'flop1 = {flop1}'
-        # 	  f'\nflop2 = {flop2}')
-        # logger.info(f'flop1, flop2 = {flop1}, {flop2}')
         return flop1, flop2
 
     @staticmethod
@@ -296,10 +297,13 @@ class TheFlop:
 
 
 class TheTurn(TheFlop):
-
-    def __init__(self):
-        TheFlop.__init__(self)
-        self.turn1, self.turn2 = self.organise_turn()
+    def __init__(self, flop1, flop2, turn1=None, turn2=None):
+        super().__init__(flop1, flop2)
+        if turn1 is not None and turn2 is not None:
+            self.turn1 = turn1
+            self.turn2 = turn2
+        else:
+            self.turn1, self.turn2 = self.organise_turn()
 
     def detect_turn_nums_and_suit(self):
         """
@@ -384,16 +388,13 @@ class TheTurn(TheFlop):
         # Sort the turn cards with flop so everything is in descending order
         turn1 = sorted(turn1, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
         turn2 = sorted(turn2, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
-        # print(f'turn1 = {turn1}, '
-        # 	  f'\n turn2 = {turn2}')
-        # logger.info(f'turn1, turn2 = {turn1}, {turn2}')
         return turn1, turn2
 
 
 class TheRiver(TheTurn):
 
-    def __init__(self):
-        TheTurn.__init__(self)
+    def __init__(self, flop1=None, flop2=None, turn1=None, turn2=None):
+        super().__init__(flop1=flop1, flop2=flop2, turn1=turn1, turn2=turn2)
         self.river1, self.river2 = self.organise_river()
 
     def detect_river_nums_and_suit(self):
@@ -481,7 +482,6 @@ class TheRiver(TheTurn):
 
         river1_card, river2_card = self.detect_river_nums_and_suit()
 
-        # breakpoint()
         river1 = self.turn1 + [river1_card]
         river2 = self.turn2 + [river2_card]
 
@@ -501,9 +501,6 @@ class TheRiver(TheTurn):
         # Sort the turn cards with flop so everything is in descending order
         river1 = sorted(river1, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
         river2 = sorted(river2, key=lambda x: x[0], reverse=True)  # Sorting from largest to smallest, hence reverse=True
-        # print(f'river1 = {river1},'
-        # 	  f'\nriver2 = {river2}')
-        # logger.info(f'river1, river2 = {river1}, {river2}')
         return river1, river2
 
 
