@@ -243,13 +243,13 @@ def screenshot_to_float(screenshot_stack, first_run_stacks, big_blind):
             pass
         if len(cleaned_stack) == 2:
             pass
-        if len(cleaned_stack) == 3:
+        if len(cleaned_stack) == 3 and '.' not in cleaned_stack:
             cleaned_stack = cleaned_stack[:1] + '.' + cleaned_stack[1:]
             decimal_added = True
-        if len(cleaned_stack) == 4:
+        if len(cleaned_stack) == 4 and '.' not in cleaned_stack:
             cleaned_stack = cleaned_stack[:2] + '.' + cleaned_stack[2:]
             decimal_added = True
-        elif len(cleaned_stack) == 5:
+        elif len(cleaned_stack) == 5 and '.' not in cleaned_stack:
             cleaned_stack = cleaned_stack[:3] + '.' + cleaned_stack[3:]
             decimal_added = True
 
