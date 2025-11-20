@@ -358,7 +358,7 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
     image_all_stacks = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/big_ss.png",
                                             region=(600, 448, 810, 1030))
 
-    if not any(chips_detection.values()):
+    if not any(chips_detection.values()) and stack_tracker_start_of_street:
         stack_tracker = stack_tracker_start_of_street
         first_run_stacks = []  # setting this here so that we don't go through assigning stacks to player pos below
     else:
