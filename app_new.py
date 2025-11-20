@@ -23,6 +23,7 @@ from PIL import Image
 
 import time
 import logging
+import traceback
 logging.basicConfig(filename='test2.txt',
                     filemode='a',
                     format='%(levelname)s: %(message)s',
@@ -777,6 +778,8 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
                 f'\npot_size = {pot_size} '
                 f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
                 f'\nbiggest_bet = {biggest_bet} '
+                f'\nstack_tracker_start_of_street = {stack_tracker_start_of_street} '
+                f'\nstack_tracker_my_turn_on_flop = {stack_tracker_my_turn_on_flop} '
                 f'\nchips_detection = {chips_detection} '
                 f'\nguy_to_right_bet_size = {guy_to_right_bet_size} '
                 f'\nhas_it_been_three_bet = {has_it_been_three_bet} '
@@ -793,6 +796,8 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
                 f'\npot_size = {pot_size} '
                 f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
                 f'\nbiggest_bet = {biggest_bet} '
+                f'\nstack_tracker_start_of_street = {stack_tracker_start_of_street} '
+                f'\nstack_tracker_my_turn_on_flop = {stack_tracker_my_turn_on_flop} '
                 f'\nchips_detection = {chips_detection} '
                 f'\nguy_to_right_bet_size = {guy_to_right_bet_size} '
                 f'\nhas_it_been_three_bet = {has_it_been_three_bet} '
@@ -914,6 +919,8 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
                 f'\npot_size = {pot_size} '
                 f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
                 f'\nbiggest_bet = {biggest_bet} '
+                f'\nstack_tracker_start_of_street = {stack_tracker_start_of_street} '
+                f'\nstack_tracker_my_turn_on_turn = {stack_tracker_my_turn_on_turn} '
                 f'\nchips_detection = {chips_detection} '
                 f'\nguy_to_right_bet_size = {guy_to_right_bet_size} '
                 f'\nhas_it_been_three_bet = {has_it_been_three_bet} '
@@ -922,8 +929,6 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
                 f'\nno_players_in_pot = {no_players_in_pot} '
                 f'\nmy_SPR_before_any_betting = {my_SPR_before_any_betting} '
                 f'\nSPR_of_table_not_including_me ={SPR_of_table_not_including_me} '
-                f'\nstack_tracker_start_of_street = {stack_tracker_start_of_street} '
-                f'\nstack_tracker_my_turn_on_turn = {stack_tracker_my_turn_on_turn} '
                 f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
                 f'\nshort_stack_all_in_bet ={short_stack_all_in_bet} '
                 f'\nextra_information = {extra_information}'
@@ -933,6 +938,8 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
           f'\npot_size = {pot_size} '
           f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
           f'\nbiggest_bet = {biggest_bet} '
+          f'\nstack_tracker_start_of_street = {stack_tracker_start_of_street} '
+          f'\nstack_tracker_my_turn_on_turn = {stack_tracker_my_turn_on_turn} '
           f'\nchips_detection = {chips_detection} '
           f'\nguy_to_right_bet_size = {guy_to_right_bet_size} '
           f'\nhas_it_been_three_bet = {has_it_been_three_bet} '
@@ -941,8 +948,6 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
           f'\nno_players_in_pot = {no_players_in_pot} '
           f'\nmy_SPR_before_any_betting = {my_SPR_before_any_betting} '
           f'\nSPR_of_table_not_including_me ={SPR_of_table_not_including_me} '
-          f'\nstack_tracker_start_of_street = {stack_tracker_start_of_street} '
-          f'\nstack_tracker_my_turn_on_turn = {stack_tracker_my_turn_on_turn} '
           f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
           f'\nshort_stack_all_in_bet ={short_stack_all_in_bet} '
           f'\nextra_information = {extra_information}'
@@ -1049,6 +1054,8 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
                 f'\npot_size = {pot_size} '
                 f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
                 f'\nbiggest_bet = {biggest_bet} '
+                f'\nstack_tracker_start_of_street = {stack_tracker_start_of_street} '
+                f'\nstack_tracker_my_turn_on_river = {stack_tracker_my_turn_on_river} '
                 f'\nchips_detection = {chips_detection} '
                 f'\nguy_to_right_bet_size = {guy_to_right_bet_size} '
                 f'\nhas_it_been_three_bet = {has_it_been_three_bet} '
@@ -1057,8 +1064,6 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
                 f'\nno_players_in_pot = {no_players_in_pot} '
                 f'\nmy_SPR_before_any_betting = {my_SPR_before_any_betting} '
                 f'\nSPR_of_table_not_including_me ={SPR_of_table_not_including_me} '
-                f'\nstack_tracker_start_of_street = {stack_tracker_start_of_street} '
-                f'\nstack_tracker_my_turn_on_river = {stack_tracker_my_turn_on_river} '
                 f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
                 f'\nextra_information = {extra_information}'
                 f'\n # action_on_river = {action_on_river}'
@@ -1067,6 +1072,8 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
           f'\npot_size = {pot_size} '
           f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
           f'\nbiggest_bet = {biggest_bet} '
+          f'\nstack_tracker_start_of_street = {stack_tracker_start_of_street} '
+          f'\nstack_tracker_my_turn_on_river = {stack_tracker_my_turn_on_river} '
           f'\nchips_detection = {chips_detection} '
           f'\nguy_to_right_bet_size = {guy_to_right_bet_size} '
           f'\nhas_it_been_three_bet = {has_it_been_three_bet} '
@@ -1075,8 +1082,6 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
           f'\nno_players_in_pot = {no_players_in_pot} '
           f'\nmy_SPR_before_any_betting = {my_SPR_before_any_betting} '
           f'\nSPR_of_table_not_including_me ={SPR_of_table_not_including_me} '
-          f'\nstack_tracker_start_of_street = {stack_tracker_start_of_street} '
-          f'\nstack_tracker_my_turn_on_river = {stack_tracker_my_turn_on_river} '
           f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
           f'\nextra_information = {extra_information}'
           f'\n # action_on_river = {action_on_river}'
@@ -1348,16 +1353,6 @@ def run_new_hand(extra_information={},
             stack_tracker_start_of_street, pot_size, fold_tracker, total_pot_incl_bets = get_stack_sizes_and_pot_size_and_fold_tracker(
                 my_position, big_blind, first_run_stacks=first_street_stacks, first_time_on_street=True)
 
-            print(f'\nFIRST TIME ON STREET {street_we_are_on} DETAILS:'
-                  f'\nfold_tracker looks like: {fold_tracker},'
-                  f'\npot_size looks like: {pot_size}')
-            for pos in stack_tracker_start_of_street:
-                print(f'pos {pos} stack_tracker_start_of_street {stack_tracker_start_of_street[pos]}')
-            logging.info(f'\nFIRST TIME ON STREET DETAILS:'
-                        f'\nfold_tracker looks like: {fold_tracker},'
-                        f'\nstack_tracker_start_of_street looks like: {stack_tracker_start_of_street},'
-                        f'\npot_size looks like: {pot_size}')
-
             (my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
              my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
             hand_ratings_board1_summary, hand_ratings_board2_summary,
@@ -1410,10 +1405,15 @@ while True:
                                     it_is_my_turn=False)
         
         except Exception as err:
+            tb = traceback.extract_tb(err.__traceback__)[-1]
             os.system("echo 'An error has been hit, folding hand and re-starting the bot!!'")
             os.system("say 'An error has been hit, folding hand and re-starting the bot!!'")
-            print(f'Exception in code hit, it looks like: {err}')
+            print(f'Exception in code hit, it looks like: {err}')  ### remove these two lines, once below works
             logging.error(f'Exception in code hit, it looks like: {err}')
+            filename = tb.filename
+            line = tb.lineno
+            print(f"Exception in {filename} at line {line}: {err}")
+            logging.error(f"Exception in {filename} at line {line}: {err}")
             click_fold_call_bet(big_blind, 'FOLD', 10, 1, {},
                                 it_is_my_turn=False)
 
