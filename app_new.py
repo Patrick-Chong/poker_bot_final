@@ -456,11 +456,13 @@ def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn
     between my turn and start of street.
     """
     if not any(chips_detection.values()):  # if no one bets, stacks on my turn should be same as start of street
+        print('stack_tracker_my_turn same as stack_tracker_start_of_street as no one bet')
+        logging.info('stack_tracker_my_turn same as stack_tracker_start_of_street as no one bet')
         return stack_tracker_start_of_street, stack_tracker_my_turn
-    print(f'stack_tracker_start_of_street is: {stack_tracker_start_of_street}')
-    print(f'stack_tracker_my_turn is: {stack_tracker_my_turn}')
-    logging.info(f'stack_tracker_start_of_street is: {stack_tracker_start_of_street}')
-    logging.info(f'stack_tracker_my_turn is: {stack_tracker_my_turn}')
+    print(f'stack_tracker_start_of_street before adjustments in validate_stack_trackers: {stack_tracker_start_of_street}')
+    print(f'stack_tracker_my_turn before adjustments in validate_stack_trackers: {stack_tracker_my_turn}')
+    logging.info(f'stack_tracker_start_of_street before adjustments in validate_stack_trackers: {stack_tracker_start_of_street}')
+    logging.info(f'stack_tracker_my_turn before adjustments in validate_stack_trackers: {stack_tracker_my_turn}')
 
     # TODO: see bot_run8_scenario1 on flop, it went the wrong way by multiplying by 100 when it should have divided by 100.
     # SO we should compare the stack to other stacks to decide whether to multiply the smaller one by 100 or,
@@ -663,23 +665,26 @@ def pot_size_adjustment(pot_size, big_blind, total_pot_incl_bets):
 
 
 def no_players_in_pot_calc(fold_tracker, chips_detection, stack_tracker_my_turn):
-    """One adjustment to make is if someone has gone all in on previous street, should not consider
+    """
+    BELOW CALCULATION IS BASED ON THE FOLLOWING IMPORTANT POINT:
+    One adjustment to make is if someone has gone all in on previous street, should not consider
     them as another player in the pot, because this affects things like whether we are heads up for example."""
     no_players_in_pot = 0
-    if not all(stack_tracker_my_turn[pos] for pos in stack_tracker_my_turn):
+    if any(not fold_tracker[pos] for pos in fold_tracker if not stack_tracker_my_turn[pos]):  # anyone in hand with 0 stack (i.e. all in)
+        # at least one player is detected to be all-in
         for pos in fold_tracker:
-            # If they have cards in their hands,
-            # and if their stack is not 0 or they have chips in front of them
             if not fold_tracker[pos]:
                 try:
                     if stack_tracker_my_turn[pos] != 0 or chips_detection[pos]:
+                        # N.B. if they have bet and are all in (stack=0), then if you think about it, I would consider them in the pot? I think so
                         no_players_in_pot += 1
                 except:
                     os.system("echo 'number players in pot could not be calculated please look'")
                     os.system("say 'number players in pot could not be calculated please look'")
                     breakpoint()
     else:
-        no_players_in_pot = sum(chips_detection.values())
+        # if no one is all-in, fold_tracker shows the correct number of players in pot
+        no_players_in_pot = sum(1 for pos in fold_tracker if not fold_tracker[pos])
 
     return no_players_in_pot
 
@@ -768,7 +773,8 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
     extra_information['pot_size_on_flop'] = pot_size
     extra_information['total_pot_incl_bets_on_flop'] = total_pot_incl_bets
     logging.info('##### FLOP ANALYSIS RESULTS #####')
-    logging.info(f'\npot_size = {pot_size} '
+    logging.info(f'\nflop1, flop2 = {AMHOF.flop1}, {AMHOF.flop2}'
+                f'\npot_size = {pot_size} '
                 f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
                 f'\nbiggest_bet = {biggest_bet} '
                 f'\nchips_detection = {chips_detection} '
@@ -781,10 +787,10 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
                 f'\nSPR_of_table_not_including_me ={SPR_of_table_not_including_me} '
                 f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
                 f'\nextra_information = {extra_information}'
-                f'\n # action_on_flop = {action_on_flop}'
-                f'\nflop1, flop2 = {AMHOF.flop1}, {AMHOF.flop2}')
+                f'\n # action_on_flop = {action_on_flop}')
 
-    print(      f'\npot_size = {pot_size} '
+    print(      f'\nflop1, flop2 = {AMHOF.flop1}, {AMHOF.flop2}'      
+                f'\npot_size = {pot_size} '
                 f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
                 f'\nbiggest_bet = {biggest_bet} '
                 f'\nchips_detection = {chips_detection} '
@@ -798,7 +804,7 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
                 f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
                 f'\nextra_information = {extra_information}'
                 f'\n # action_on_flop = {action_on_flop}'
-                f'\nflop1, flop2 = {AMHOF.flop1}, {AMHOF.flop2}')
+                )
     all_in_likely = False
     if not action_on_flop == 'FOLD':
         all_in_likely = all_in_detection(stack_tracker_my_turn_on_flop, biggest_bet, my_position, guy_to_right_bet_size,
@@ -904,7 +910,8 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
     extra_information['pot_size_on_turn'] = pot_size
     extra_information['total_pot_incl_bets_on_turn'] = total_pot_incl_bets
     logging.info('##### TURN ANALYSIS RESULTS #####')
-    logging.info(f'\npot_size = {pot_size} '
+    logging.info( f'\nturn1, turn2 = {AMHOT.turn1}, {AMHOT.turn2}'
+                f'\npot_size = {pot_size} '
                 f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
                 f'\nbiggest_bet = {biggest_bet} '
                 f'\nchips_detection = {chips_detection} '
@@ -921,8 +928,9 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
                 f'\nshort_stack_all_in_bet ={short_stack_all_in_bet} '
                 f'\nextra_information = {extra_information}'
                 f'\n # action_on_turn = {action_on_turn}'
-                f'\nturn1, turn2 = {AMHOT.turn1}, {AMHOT.turn2}')
-    print(f'\npot_size = {pot_size} '
+                )
+    print(f'\nturn1, turn2 = {AMHOT.turn1}, {AMHOT.turn2}'
+          f'\npot_size = {pot_size} '
           f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
           f'\nbiggest_bet = {biggest_bet} '
           f'\nchips_detection = {chips_detection} '
@@ -938,8 +946,7 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
           f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
           f'\nshort_stack_all_in_bet ={short_stack_all_in_bet} '
           f'\nextra_information = {extra_information}'
-          f'\n action_on_turn = {action_on_turn}'
-          f'\nturn1, turn2 = {AMHOT.turn1}, {AMHOT.turn2}')
+          f'\n action_on_turn = {action_on_turn}')
     all_in_likely = False
     if not action_on_turn == 'FOLD':
         all_in_likely = all_in_detection(stack_tracker_my_turn_on_turn, biggest_bet, my_position, guy_to_right_bet_size,
@@ -1038,7 +1045,8 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
 
     extra_information['my_on_river_action'] = action_on_river
     logging.info('##### RIVER ANALYSIS RESULTS #####')
-    logging.info(f'\npot_size = {pot_size} '
+    logging.info(f'\nriver1, river2 = {AMHOR.river1}, {AMHOR.river2}'
+                f'\npot_size = {pot_size} '
                 f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
                 f'\nbiggest_bet = {biggest_bet} '
                 f'\nchips_detection = {chips_detection} '
@@ -1054,8 +1062,9 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
                 f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
                 f'\nextra_information = {extra_information}'
                 f'\n # action_on_river = {action_on_river}'
-                f'\nriver1, river2 = {AMHOR.river1}, {AMHOR.river2}')
-    print(f'\npot_size = {pot_size} '
+                )
+    print(f'\nriver1, river2 = {AMHOR.river1}, {AMHOR.river2}'
+          f'\npot_size = {pot_size} '
           f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
           f'\nbiggest_bet = {biggest_bet} '
           f'\nchips_detection = {chips_detection} '
@@ -1071,7 +1080,7 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
           f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
           f'\nextra_information = {extra_information}'
           f'\n # action_on_river = {action_on_river}'
-          f'\nriver1, river2 = {AMHOR.river1}, {AMHOR.river2}')
+          )
     all_in_likely = all_in_detection(stack_tracker_my_turn_on_river, biggest_bet, my_position, guy_to_right_bet_size,
                                      has_it_been_three_bet, action_on_river, street_we_are_on, streets_completed,
                                      fold_tracker, pot_size)
