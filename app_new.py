@@ -671,21 +671,24 @@ def no_players_in_pot_calc(fold_tracker, chips_detection, stack_tracker_my_turn)
     One adjustment to make is if someone has gone all in on previous street, should not consider
     them as another player in the pot, because this affects things like whether we are heads up for example."""
     no_players_in_pot = 0
-    if any(not fold_tracker[pos] for pos in fold_tracker if not stack_tracker_my_turn[pos]):  # anyone in hand with 0 stack (i.e. all in)
-        # at least one player is detected to be all-in
-        for pos in fold_tracker:
-            if not fold_tracker[pos]:
-                try:
-                    if stack_tracker_my_turn[pos] != 0 or chips_detection[pos]:
-                        # N.B. if they have bet and are all in (stack=0), then if you think about it, I would consider them in the pot? I think so
-                        no_players_in_pot += 1
-                except:
-                    os.system("echo 'number players in pot could not be calculated please look'")
-                    os.system("say 'number players in pot could not be calculated please look'")
-                    breakpoint()
-    else:
-        # if no one is all-in, fold_tracker shows the correct number of players in pot
-        no_players_in_pot = sum(1 for pos in fold_tracker if not fold_tracker[pos])
+    try:
+        if any(not fold_tracker[pos] for pos in fold_tracker if not stack_tracker_my_turn[pos]):  # anyone in hand with 0 stack (i.e. all in)
+            # at least one player is detected to be all-in
+            for pos in fold_tracker:
+                if not fold_tracker[pos]:
+                    try:
+                        if stack_tracker_my_turn[pos] != 0 or chips_detection[pos]:
+                            # N.B. if they have bet and are all in (stack=0), then if you think about it, I would consider them in the pot? I think so
+                            no_players_in_pot += 1
+                    except:
+                        os.system("echo 'number players in pot could not be calculated please look'")
+                        os.system("say 'number players in pot could not be calculated please look'")
+                        breakpoint()
+        else:
+            # if no one is all-in, fold_tracker shows the correct number of players in pot
+            no_players_in_pot = sum(1 for pos in fold_tracker if not fold_tracker[pos])
+    except:
+        breakpoint()
 
     return no_players_in_pot
 
