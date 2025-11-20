@@ -1174,17 +1174,17 @@ def analyse_current_street(my_position, num_list, suit_list, streets_completed, 
     """
     if check_if_previous_street_detected(street_to_num_mapper, streets_completed, street_we_are_on):
         return 'FOLD', {}, 'previous_street_detected'
-    # stack_tracker_my_turn = None
+    stack_tracker_my_turn = None
     while streets_completed[street_we_are_on]:
         # We only break out of this for loop when a NEW street is detected;
         # whether it is a street ahead, or a street behind (new hand entirely)
         if is_it_my_turn_to_act():
             street_we_are_on = determine_on_what_street()
 
-            # if stack_tracker_my_turn:
-            #     # This will be true if it is my turn to act twice, e.g. if someone after me bet or raised and it
-            #     # comes back to me to act, then this ensures I have the latest stack_tracker
-            #     stack_tracker_start_of_street = stack_tracker_my_turn
+            if stack_tracker_my_turn:
+                # This will be true if it is my turn to act twice, e.g. if someone after me bet or raised and it
+                # comes back to me to act, then this ensures I have the latest stack_tracker
+                stack_tracker_start_of_street = stack_tracker_my_turn
 
             # In here it is my turn and I will act, i.e. BET/CALL/FOLD/CHECK
             action, extra_information, stack_tracker_my_turn, all_in_detected = go_to_the_right_street(my_position, num_list, suit_list, action, street_we_are_on, extra_information,
@@ -1367,7 +1367,8 @@ def run_new_hand(extra_information={},
 
             stack_tracker_start_of_street, pot_size, fold_tracker, total_pot_incl_bets = get_stack_sizes_and_pot_size_and_fold_tracker(
                 my_position, big_blind, first_run_stacks=first_street_stacks, first_time_on_street=True)
-
+            if stack_tracker_start_of_street == {}:
+                breakpoint()
             (my_hand_rating_made_on_board1, my_hand_rating_made_on_board2,
              my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,
             hand_ratings_board1_summary, hand_ratings_board2_summary,
