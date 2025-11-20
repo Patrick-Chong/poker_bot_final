@@ -756,6 +756,27 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     if guy_to_right_bet_size and not has_it_been_three_bet:
                         return 'CALL', False
 
+        # Continuation from new_bot_run30_turn_scenario3;
+        # checked or opp bet on turn when it was checked on flop and top card paired on turn
+        # and on turn I have top set noth completed, and on river straight completed with ONE combi
+        # I am copying the turn code right into below
+        if (AMHOT.board_pair_top_card_turn1 and not AMHOF.is_board_paired_on_flop1 and AMHOT.turn1_nums[2] <= 7 and
+            AMHOT.turned_top_set_nothing_completed_turn2) or \
+            (AMHOT.board_pair_top_card_turn2 and not AMHOF.is_board_paired_on_flop2 and AMHOT.turn2_nums[2] <= 7
+             and AMHOT.turned_top_set_nothing_completed_turn1):
+            # Weird way of checking river card non-paired is higher than highest non-paired turn card, but it works
+            if (AMHOT.board_pair_top_card_turn1 and sum(AMHOR.river1_nums[:3]) > sum(AMHOT.turn1_nums[:3]) and (AMHOR.nothing_completed_river2 or len(AMHOR.two_card_combi_completing_straight_on_river2) == 1)) or \
+                (AMHOT.board_pair_top_card_turn2 and sum(AMHOR.river2_nums[:3]) > sum(AMHOT.turn2_nums[:3]) and (AMHOR.nothing_completed_river1 or len(AMHOR.two_card_combi_completing_straight_on_river1) == 1)):
+                if extra_information.get('opp_bet_on_turn') and not guy_to_right_bet_size:
+                    if no_players_in_pot == 2 and in_position:
+                        return 'BET', False
+                elif guy_to_right_bet_size:
+                    # IMPORTANT*****
+                    # Check that the trips card is not part of the one combi of straight combination
+                    if (AMHOR.two_card_combi_completing_straight_on_river1 and AMHOT.turn2_nums[0] not in AMHOR.two_card_combi_completing_straight_on_river1[0]) or \
+                        (AMHOR.two_card_combi_completing_straight_on_river2 and AMHOT.turn1_nums[0] not in AMHOR.two_card_combi_completing_straight_on_river2[0]):
+                        return 'CALL', False
+
         if guy_to_right_bet_size:
             return 'FOLD', False
         else:
@@ -855,6 +876,20 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
             return 'CALL', False
         else:
             return 'FOLD', False
+
+    def straight_completed_play(self, AMHOF, AMHOR, AMHOT, hand_ratings_river1_summary,
+                                hand_ratings_river2_summary, guy_to_right_bet_size,
+                                extra_information, has_it_been_three_bet, no_players_to_act_ahead_of_me,
+                                higest_SPR_of_other_players_in_pot, my_SPR_before_any_betting,
+                                no_players_in_pot, in_position):
+        # new_bot_run30_scenario3;
+        # If I hit nut straight on the river that wasn't there on the turn, I should call ANY bet, in 99% of cases.
+        if (AMHOR.did_i_river_straight_on_river1 == 'nut_straight' and not AMHOT.turned_nut_straight_turn1) or \
+            (AMHOR.did_i_river_straight_on_river2 == 'nut_straight' and not AMHOT.turned_nut_straight_turn2):
+            if guy_to_right_bet_size and not has_it_been_three_bet:
+                return 'CALL', False, True
+
+        return 'filler', 'filler', False
 
     def special_case_checker(self, AMHOF, AMHOR, AMHOT, hand_ratings_river1_summary,
                              hand_ratings_river2_summary, guy_to_right_bet_size,
@@ -1060,6 +1095,17 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                                             extra_information, has_it_been_three_bet, no_players_to_act_ahead_of_me,
                                             higest_SPR_of_other_players_in_pot, my_SPR_before_any_betting,
                                             no_players_in_pot, in_position)
+
+        # if straight flush completed on river
+        if AMHOR.did_straight_complete_on_river1 or AMHOR.did_straight_complete_on_river2:
+            action_on_river, check_raise, condition_met = self.straight_completed_play(AMHOF, AMHOR, AMHOT, hand_ratings_river1_summary,
+                                                                                        hand_ratings_river2_summary, guy_to_right_bet_size,
+                                                                                        extra_information, has_it_been_three_bet, no_players_to_act_ahead_of_me,
+                                                                                        higest_SPR_of_other_players_in_pot, my_SPR_before_any_betting,
+                                                                                        no_players_in_pot, in_position)
+            if condition_met:
+                return action_on_river, check_raise
+
 
         # shared nuts on one board and SPR <= 1 on river
         if hand_ratings_river1_summary.get('shared_nuts') or hand_ratings_river2_summary.get('shared_nuts'):

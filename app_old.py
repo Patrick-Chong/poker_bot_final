@@ -590,7 +590,7 @@ def biggest_bet_calculation(total_pot_incl_bets, pot_size, chips_detection,
         if chips_detection[pos] and not fold_tracker[pos]:
             if stack_tracker_start_of_street[pos]:
                 try:
-                    biggest_bet = stack_tracker_start_of_street[pos] - stack_tracker_my_turn[pos]
+                    biggest_bet = max(stack_tracker_start_of_street[pos] - stack_tracker_my_turn[pos], biggest_bet)
                 except:
                     print(f'error calculating diff in stacks start of street and my turn for pos {pos} in biggest_bet_calculation')
                     logging.info(f'error calculating diff in stacks start of street and my turn for pos {pos} in biggest_bet_calculation')
@@ -600,7 +600,7 @@ def biggest_bet_calculation(total_pot_incl_bets, pot_size, chips_detection,
         logging.info(f'biggest_bet calculated is negative, setting it to pot_size')
         biggest_bet = pot_size
 
-    if biggest_bet > 2 * pot_size:
+    if biggest_bet > 2.5 * pot_size:
         logging.info(f'##### THREE BET DETECTED,HERE ARE THE DETAILS########')
         logging.info(f'biggest_bet calculated via stack_tracker difference = {biggest_bet}')
         logging.info(f'total_pot_incl_bets = {total_pot_incl_bets}')
@@ -657,23 +657,26 @@ def pot_size_adjustment(pot_size, big_blind, total_pot_incl_bets):
 
 
 def no_players_in_pot_calc(fold_tracker, chips_detection, stack_tracker_my_turn):
-    """One adjustment to make is if someone has gone all in on previous street, should not consider
+    """
+    BELOW CALCULATION IS BASED ON THE FOLLOWING IMPORTANT POINT:
+    One adjustment to make is if someone has gone all in on previous street, should not consider
     them as another player in the pot, because this affects things like whether we are heads up for example."""
     no_players_in_pot = 0
-    if not all(stack_tracker_my_turn[pos] for pos in stack_tracker_my_turn):
+    if any(not fold_tracker[pos] for pos in fold_tracker if not stack_tracker_my_turn[pos]):  # anyone in hand with 0 stack (i.e. all in)
+        # at least one player is detected to be all-in
         for pos in fold_tracker:
-            # If they have cards in their hands,
-            # and if their stack is not 0 or they have chips in front of them
             if not fold_tracker[pos]:
                 try:
                     if stack_tracker_my_turn[pos] != 0 or chips_detection[pos]:
+                        # N.B. if they have bet and are all in (stack=0), then if you think about it, I would consider them in the pot? I think so
                         no_players_in_pot += 1
                 except:
                     os.system("echo 'number players in pot could not be calculated please look'")
                     os.system("say 'number players in pot could not be calculated please look'")
                     breakpoint()
     else:
-        no_players_in_pot = sum(chips_detection.values())
+        # if no one is all-in, fold_tracker shows the correct number of players in pot
+        no_players_in_pot = sum(1 for pos in fold_tracker if not fold_tracker[pos])
 
     return no_players_in_pot
 
@@ -776,7 +779,8 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
     extra_information['pot_size_on_flop'] = pot_size
     extra_information['total_pot_incl_bets_on_flop'] = total_pot_incl_bets
     logging.info('##### FLOP ANALYSIS RESULTS #####')
-    logging.info(f'\npot_size = {pot_size} '
+    logging.info(f'\nflop1, flop2 = {AMHOF.flop1}, {AMHOF.flop2}'
+                f'\npot_size = {pot_size} '
                 f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
                 f'\nbiggest_bet = {biggest_bet} '
                 f'\nchips_detection = {chips_detection} '
@@ -790,9 +794,10 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
                 f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
                 f'\nextra_information = {extra_information}'
                 f'\n # action_on_flop = {action_on_flop}'
-                f'\nflop1, flop2 = {AMHOF.flop1}, {AMHOF.flop2}')
+                )
 
-    print(f'\npot_size = {pot_size} '
+    print(f'\nflop1, flop2 = {AMHOF.flop1}, {AMHOF.flop2}'
+          f'\npot_size = {pot_size} '
           f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
           f'\nbiggest_bet = {biggest_bet} '
           f'\nchips_detection = {chips_detection} '
@@ -917,7 +922,8 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
     extra_information['total_pot_incl_bets_on_turn'] = total_pot_incl_bets
 
     logging.info('##### TURN ANALYSIS RESULTS #####')
-    logging.info(f'\npot_size = {pot_size} '
+    logging.info(f'\nturn1, turn2 = {AMHOT.turn1}, {AMHOT.turn2}'
+                f'\npot_size = {pot_size} '
                 f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
                 f'\nbiggest_bet = {biggest_bet} '
                 f'\nchips_detection = {chips_detection} '
@@ -934,8 +940,9 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
                 f'\nshort_stack_all_in_bet ={short_stack_all_in_bet} '
                 f'\nextra_information = {extra_information}'
                 f'\n # action_on_turn = {action_on_turn}'
-                f'\nturn1, turn2 = {AMHOT.turn1}, {AMHOT.turn2}')
-    print(f'\npot_size = {pot_size} '
+                )
+    print(f'\nturn1, turn2 = {AMHOT.turn1}, {AMHOT.turn2}'
+          f'\npot_size = {pot_size} '
           f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
           f'\nbiggest_bet = {biggest_bet} '
           f'\nchips_detection = {chips_detection} '
@@ -951,8 +958,7 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
           f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
           f'\nshort_stack_all_in_bet ={short_stack_all_in_bet} '
           f'\nextra_information = {extra_information}'
-          f'\n action_on_turn = {action_on_turn}'
-          f'\nturn1, turn2 = {AMHOT.turn1}, {AMHOT.turn2}')
+          f'\n action_on_turn = {action_on_turn}')
     return action_on_turn, extra_information, stack_tracker_my_turn_on_turn
 
 
@@ -1058,7 +1064,8 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
 
     extra_information['my_on_river_action'] = action_on_river
     logging.info('##### RIVER ANALYSIS RESULTS #####')
-    logging.info(f'\npot_size = {pot_size} '
+    logging.info(f'\nriver1, river2 = {AMHOR.river1}, {AMHOR.river2}'
+                f'\npot_size = {pot_size} '
                 f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
                 f'\nbiggest_bet = {biggest_bet} '
                 f'\nchips_detection = {chips_detection} '
@@ -1074,8 +1081,9 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
                 f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
                 f'\nextra_information = {extra_information}'
                 f'\n # action_on_river = {action_on_river}'
-                f'\nriver1, river2 = {AMHOR.river1}, {AMHOR.river2}')
-    print(f'\npot_size = {pot_size} '
+                )
+    print(f'\nriver1, river2 = {AMHOR.river1}, {AMHOR.river2}'
+          f'\npot_size = {pot_size} '
           f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
           f'\nbiggest_bet = {biggest_bet} '
           f'\nchips_detection = {chips_detection} '
@@ -1090,8 +1098,7 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
           f'\nstack_tracker_my_turn_on_river = {stack_tracker_my_turn_on_river} '
           f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
           f'\nextra_information = {extra_information}'
-          f'\naction_on_river = {action_on_river}'
-          f'\nriver1, river2 = {AMHOR.river1}, {AMHOR.river2}')
+          f'\naction_on_river = {action_on_river}')
     return action_on_river, extra_information, stack_tracker_my_turn_on_river
 
 
@@ -1424,17 +1431,19 @@ while True:
     if check_if_my_cards_are_live():
         print('#################### NOW STARTING A NEW HAND ###############')
         try:
-            return_sth_to_help_unit_testing = run_new_hand(num_list=[],
+            reason_for_ending_hand = run_new_hand(num_list=[],
                                                            suit_list=[],
                                                            my_position=None,
                                                            streets_completed={'pre_flop_play': False, 'on_flop': False, 'on_turn': False, 'on_river': False, 'first_run': True})  # ENTRY POINT!!!!
-            # I don't want to raise an Exception each time we come to an end of street,
-            # So simply fold if we are here - it means the current hand has ended, since we
-            # are returning out of run_new_hand() function
-            # TODO: should only click where IT IS MY TURN! Also, if I can add somehow that if it was checked, then check behind
-            # TODO: that would be much more ideal, because the fold button doesn't actually fold if no one bet, it pops up
-            # TODO: with that extra message thingy where you have to 'confirm' that you want to FOLD.
-            click_fold_call_bet('FOLD', 10, 1, {}, it_is_my_turn=False)
+            # Higher up, depending on why we have ended the hand, it may have already clicked fold!
+            # So you don't want to click it again, instead you just want to wait for new hand,
+            # which is what this function will do automatically, by running check_if_my_cards_are_live()
+            if reason_for_ending_hand in ('end_of_current_hand_previous_street_detected_so_new_hand',
+                                          'end_of_current_hand_we_folded_after_analyse_current_street',
+                                          'all_in_detected'):
+                pass
+            else:
+                click_fold_call_bet('FOLD', 10, 1, {}, it_is_my_turn=False)
 
         except ValueError:
             # THIS IS USED TO CAPTURE MISDETECTS; as I want to NOT say anything out loud if board is being run out

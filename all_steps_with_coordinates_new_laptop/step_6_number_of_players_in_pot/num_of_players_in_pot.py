@@ -89,5 +89,52 @@ def detect_if_cards_in_hand(my_position):
 	return fold_tracker
 
 
+def all_in_white_card_detection():
+	"""
+	Easiest way is to scan myself, because on other people's cards, their cards before all-in has some white,
+	so may not detect properly, but on me there is NO white if I am not all-in.
+	"""
+	# (LEFT, UPPER, RIGHT, LOWER).
+
+	my_cards_white_detect_image_path = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/big_ss.png",
+			region=(858, 1303, 155, 90))
+	# my_cards_white_detect_image_path.show()
+	my_cards_white_detect_image_path = f"{sys.path[0]}/photo_dump/big_ss.png"
+
+	image = Image.open(my_cards_white_detect_image_path)
+	pixels = list(image.getdata())
+	individual_white_pix_count = 0
+	for pixel in pixels:
+		if all(pxl > 200 for pxl in pixel):
+			individual_white_pix_count += 1
+	if individual_white_pix_count >= 2500:
+		return True
+	return False
+
+
+def all_in_white_card_stop_being_detection():
+	"""
+	Similar to function above, I use this to check when the all-in has finished.
+	"""
+	# (LEFT, UPPER, RIGHT, LOWER).
+
+	my_cards_white_detect_image_path = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/big_ss.png",
+			region=(858, 1303, 155, 90))
+	# my_cards_white_detect_image_path.show()
+	my_cards_white_detect_image_path = f"{sys.path[0]}/photo_dump/big_ss.png"
+
+	image = Image.open(my_cards_white_detect_image_path)
+	pixels = list(image.getdata())
+	individual_white_pix_count = 0
+	for pixel in pixels:
+		if all(pxl > 200 for pxl in pixel):
+			individual_white_pix_count += 1
+	if individual_white_pix_count < 300:
+		return True
+	return False
+
+
+# all_in_white_card_detection()
+
 # print(f"fold_tracker is"
 # 	  f"{detect_if_cards_in_hand(3)}")

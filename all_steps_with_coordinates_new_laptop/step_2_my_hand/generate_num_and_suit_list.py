@@ -219,7 +219,7 @@ def generate_num_list_from_my_hand():
 		logging.error('######## Misdetected a card on board, folding hand #########')
 		logging.error(f'######## num_list detected looks like {num_list} #########')
 		# ss_of_my_hand.show()
-		# breakpoint()
+
 
 	# in here num_list gets turned into integers
 	num_list = convert_J_Q_K_A(num_list)

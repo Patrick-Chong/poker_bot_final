@@ -1,8 +1,5 @@
 import logging
 
-from old_test_suites.test_analyse_my_hand_on_flop_turn_river.test_analyse_my_hand_on_flop import \
-    my_SPR_before_any_betting
-
 logging.basicConfig(filename='test2.txt',
                     filemode='a',
                     format='%(levelname)s: %(message)s',
@@ -123,8 +120,8 @@ class AnalyseTurnDecision:
 
         # See bot_run12_scenario1_turned_nut_house_on_turn; other turned paired/completed opp bet on flop and turn
         # I turned a nut house, which wasn't there on the flop
-        if ((AMHOT.turned_nut_house_turn1 and not AMHOF.nut_house_on_flop1) or
-                (AMHOT.turned_nut_house_turn2 and not AMHOF.nut_house_on_flop2)):
+        if ((AMHOT.turned_nut_house_turn1 and not AMHOF.flopped_nut_house_on_flop1) or
+                (AMHOT.turned_nut_house_turn2 and not AMHOF.flopped_nut_house_on_flop2)):
             if not guy_to_right_bet_size:
                 return 'BET', False
             else:
@@ -148,7 +145,6 @@ class AnalyseTurnDecision:
         Note the best hand I have in this function is mediocre like trips, underhouse, second/third nut house.
         If I had any of the nutted houses, it is dealt with before this function overhouse, quads, etc.
         """
-
         # N.B. in app.py on_turn analysis I have generic if SPRs <= 1 and I have anything rated and I was aggressor on flop -> BET
         if extra_information.get('checked_on_flop') and (my_SPR_before_any_betting <= 1 or higest_SPR_of_other_players_in_pot <= 1):
             # made_hand_but_pot_dominated contains all weaker houses
@@ -557,6 +553,21 @@ class AnalyseTurnDecision:
                         if (AMHOF.is_flush_completed_on_flop1 and AMHOT.turned_some_flush_turn1) or (AMHOF.is_flush_completed_on_flop2 and AMHOT.turned_some_flush_turn2):
                             return 'CALL', False
 
+        # SIMILAR TO ABOVE; but other turn I have something rated or blockers to nut straight
+        # new_bot_run30 scenario3; checked on flop, full ring (4 ways in this case), checked to me on turn, I am OOP
+        # turned second nut house, other turn I have nut flush draw on straight completed turn, but crucially 3 (can code 2) of the same nums accounted for
+        # TODO: add more to having something on non-paired turn?
+        if extra_information.get('checked_on_flop'):
+            if (AMHOT.turned_second_nut_house_turn1 and (
+                    any(hand_ratings_turn2_summary[rated] for rated in hand_ratings_turn2_summary) or AMHOT.three_same_num_straight_blockers_accounted_for_turn2)) or \
+                (AMHOT.turned_second_nut_house_turn2 and (
+                    any(hand_ratings_turn1_summary[rated] for rated in hand_ratings_turn1_summary) or AMHOT.three_same_num_straight_blockers_accounted_for_turn1)):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    if am_i_in_position_to_bettor:
+                        return 'CALL', False
+
         ######################
         # semi-bluffs
         ######################
@@ -691,6 +702,31 @@ class AnalyseTurnDecision:
                 if lowest_spr_of_bettors_and_callers >= 3 and my_SPR_before_any_betting >= 3:
                     if not has_it_been_three_bet:
                         return 'CALL', False
+
+        # SEMI-bluff calling with equity
+        # new_bot_run30_scenario4;  on turn heads up I am in position to bettor
+        # I turned top set nothing completed one flop, other turn top pair paired
+        # And non-paired card is <= 7, i.e. so likely to change on river
+        if (AMHOT.board_pair_top_card_turn1 and not AMHOF.is_board_paired_on_flop1 and AMHOT.turn1_nums[2] <= 7 and AMHOT.turned_top_set_nothing_completed_turn2) or \
+                (AMHOT.board_pair_top_card_turn2 and not AMHOF.is_board_paired_on_flop2 and AMHOT.turn2_nums[2] <= 7 and AMHOT.turned_top_set_nothing_completed_turn1):
+            if no_players_in_pot == 2:
+                if guy_to_right_bet_size:
+                    if not has_it_been_three_bet:
+                        if my_SPR_before_any_betting >= 3.5:
+                            return 'CALL', False
+                else:
+                    if in_position:
+                        return 'BET', False
+            # multi-way
+            if no_players_to_act_ahead_of_me == 0:
+                if guy_to_right_bet_size and [chips_detection[pos] for pos in chips_detection if pos != my_position].count(True) >= 2:
+                    if not has_it_been_three_bet:
+                        if my_SPR_before_any_betting >= 3.5:
+                            return 'CALL', False
+                # SEMI-BLUFF
+                if not guy_to_right_bet_size and extra_information.get('checked_on_flop'):
+                    return 'BET', False
+
 
         # bot_run119_scenario2 checked on flop I have trips tcp on one turn
         # other turn I have top set with flush draw (code without flush draw too) where straight is completed.
@@ -2088,6 +2124,24 @@ class AnalyseTurnDecision:
                     if not has_it_been_three_bet:
                         return 'CALL', False
 
+        # Quite specific scenario
+        # new_bot_run30 scenario9
+        # I was aggressor on flop, on turn I am IP and checked to me
+        # On flop I have top two pair on dry flop, other flop I have ANY set and ANY flush draw
+        # On turn both straights completed, the one where I have two pair on dry flop, it is closed straight and 3 straight blockers of same card accounted for
+        # on other turn I have set and flush draw and straight completed (closed)
+        if extra_information.get('i_bet_on_flop'):
+            if (AMHOT.turned_some_flush_draw_on_turn1 and AMHOT.turned_some_set_turn1 and not (AMHOT.did_flush_completed_on_turn1 and AMHOT.did_board_pair_on_turn1) and
+                AMHOT.turned_top_two_pair_turn2 and AMHOF.flopped_top_two_pair_flop2 and AMHOF.dry_flop2 and AMHOT.three_same_num_straight_blockers_accounted_for_turn2) or \
+                (AMHOT.turned_some_flush_draw_on_turn2 and AMHOT.turned_some_set_turn2 and not (AMHOT.did_flush_completed_on_turn2 and AMHOT.did_board_pair_on_turn2) and
+                    AMHOT.turned_top_two_pair_turn1 and AMHOF.flopped_top_two_pair_flop1 and AMHOF.dry_flop1 and AMHOT.three_same_num_straight_blockers_accounted_for_turn1):
+                if my_SPR_before_any_betting <= 5:
+                    if no_players_in_pot <= 3:
+                        return 'BET', False
+                else:
+                    if no_players_to_act_ahead_of_me == 0 and not guy_to_right_bet_size:
+                        return 'BET', False
+
         # bot_run23_scenario6 I was aggressor on flop heads up, checked to me on turn.
         # I had top two pair on flop and still on turn (above 10, A or K as top card) with second nut flush draw; same on turn
         # on other flop non-obv straight completed, and I now have second nut flus draw and inside straight draw to the nuts on that turn.
@@ -2253,9 +2307,9 @@ class AnalyseTurnDecision:
         # (N.B. IMPORTANT, I am only looking at the first 3 cards to make the straight, if it's lower 3 it won't be covered here)
         # in this way I check and ensure same nut straight on flop and turn, which is important.
         # If heads up and SPR >= 2 for both myself and opp -> BET.
-        if (AMHOT.turned_nut_flush_draw_turn1 and AMHOT.turned_inside_straight_draw_turn1 and AMHOT.three_straight_blockers_accounted_for_turn1 and
+        if (AMHOT.turned_nut_flush_draw_turn1 and AMHOT.turned_inside_straight_draw_turn1 and AMHOT.three_same_num_straight_blockers_accounted_for_turn1 and
             AMHOF.flopped_top_set_no_made_flush_straight_flop2 and AMHOT.not_obvious_straight_completed_on_turn2) or \
-            (AMHOT.turned_nut_flush_draw_turn2 and AMHOT.turned_inside_straight_draw_turn2 and AMHOT.three_straight_blockers_accounted_for_turn2 and
+            (AMHOT.turned_nut_flush_draw_turn2 and AMHOT.turned_inside_straight_draw_turn2 and AMHOT.three_same_num_straight_blockers_accounted_for_turn2 and
              AMHOF.flopped_top_set_no_made_flush_straight_flop1 and AMHOT.not_obvious_straight_completed_on_turn1):
             if no_players_in_pot == 2 and not guy_to_right_bet_size:
                 if my_SPR_before_any_betting >= 2 and higest_SPR_of_other_players_in_pot >= 2:
@@ -2330,8 +2384,8 @@ class AnalyseTurnDecision:
         # IP I would bet OOP if checked on flop.
         if in_position or (
                 extra_information.get('checked_on_flop') or (no_players_in_pot==2 and no_players_to_act_ahead_of_me == 0)):
-            if ((AMHOT.turned_top_set_nothing_completed_turn1 or AMHOT.turned_some_set_turn1) and AMHOT.three_straight_blockers_accounted_for_turn2) or \
-                ((AMHOT.turned_top_set_nothing_completed_turn2 or AMHOT.turned_some_set_turn2) and AMHOT.three_straight_blockers_accounted_for_turn1):
+            if ((AMHOT.turned_top_set_nothing_completed_turn1 or AMHOT.turned_some_set_turn1) and AMHOT.three_same_num_straight_blockers_accounted_for_turn2) or \
+                ((AMHOT.turned_top_set_nothing_completed_turn2 or AMHOT.turned_some_set_turn2) and AMHOT.three_same_num_straight_blockers_accounted_for_turn1):
                 if not guy_to_right_bet_size:
                     return 'BET', False
 
@@ -2440,9 +2494,9 @@ class AnalyseTurnDecision:
         # I 99% have the best hand on the straight turn and other one where I have set most likely best
         # since it wasn't bet on flop- it was min bet actually.
         # SPR is high, like 8+ for everyone, but let's say >= 5 for me
-        if (AMHOT.three_straight_blockers_accounted_for_turn1 and AMHOT.turned_second_nut_straight_turn1 and
+        if (AMHOT.three_same_num_straight_blockers_accounted_for_turn1 and AMHOT.turned_second_nut_straight_turn1 and
                 AMHOT.turned_some_set_turn2 and AMHOT.nothing_completed_turn2) or \
-            (AMHOT.three_straight_blockers_accounted_for_turn2 and AMHOT.turned_second_nut_straight_turn2 and
+            (AMHOT.three_same_num_straight_blockers_accounted_for_turn2 and AMHOT.turned_second_nut_straight_turn2 and
                 AMHOT.turned_some_set_turn1 and AMHOT.nothing_completed_turn1):
             if not guy_to_right_bet_size:
                 return 'BET', False
@@ -2540,6 +2594,34 @@ class AnalyseTurnDecision:
             (AMHOT.turned_top_set_turn2 and AMHOT.did_straight_complete_on_turn2 and AMHOT.turned_second_nut_flush_draw_overpair_noth_complete_turn1):
             if no_players_in_pot == 2 and guy_to_right_bet_size and not has_it_been_three_bet:
                 return 'CALL', False
+
+        # new_bot_run30;
+        # full-ring, checked on flop on turn someone bet and I am IP to them
+        # I have set on one turn (any set, second lowest in this case), nothing completed
+        # on other turn straight completed with double flush draw and I have a nut flush draw (or can code double flush draw)
+        # CALL
+        if extra_information.get('checked_on_flop'):
+            if (AMHOT.turned_some_set_turn1 and AMHOT.nothing_completed_turn1 and AMHOT.did_straight_complete_on_turn2 and
+                    (AMHOT.turned_double_flush_draw_turn2 or AMHOT.turned_nut_flush_draw_turn2)) or \
+                (AMHOT.turned_some_set_turn2 and AMHOT.nothing_completed_turn2 and AMHOT.did_straight_complete_on_turn1 and
+                    (AMHOT.turned_double_flush_draw_turn1 or AMHOT.turned_nut_flush_draw_turn1)):
+                if guy_to_right_bet_size and not has_it_been_three_bet and am_i_in_position_to_bettor:
+                    return 'CALL', False
+
+        # new_bot_run30_scenario7; checked on flop both straights completed and closed
+        # nothing changed on turn, and on one turn I have top set or middle set with top set blocker
+        # We are 4 ways; code this. And it is checked to me -> BET (even if not IP)
+        # plan is to call on the river if
+        # Crucially board where I have set only one combi of straight completion possible (Q J in this case)
+        if extra_information.get('checked_on_flop'):
+            if ((AMHOT.open_or_closed_straight_turn1 == 'C' and AMHOT.open_or_closed_straight_turn2 == 'C' and
+                len(AMHOT.two_card_combi_completing_straight_on_turn1) == 1 and
+                    (AMHOT.turned_top_set_turn1 or AMHOF.flopped_middle_set_with_top_set_blockers_flop1)) or
+                (AMHOT.open_or_closed_straight_turn2 == 'C' and AMHOT.open_or_closed_straight_turn1 == 'C' and
+                 len(AMHOT.two_card_combi_completing_straight_on_turn2) == 1 and
+                    (AMHOT.turned_top_set_turn2 or AMHOF.flopped_middle_set_with_top_set_blockers_flop2))):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
 
         if guy_to_right_bet_size:
             return 'FOLD', False
@@ -2776,6 +2858,27 @@ class AnalyseTurnDecision:
 
         return False, 'filler', 'filler'
 
+    def check_to_faint_weakness_with_nuts(self, AMHOF, AMHOT, in_position, guy_to_right_bet_size, no_players_in_pot,
+                                          am_i_in_position_to_bettor, my_position, extra_information):
+        """
+        new_bot_run30_turn_scenario1 inspired this following logic:
+        - IF I HAVE A BIG DRAW on other turn or something rated, then check and faint weakness.
+        But if I have NOTHING, then BET, because I WANT FOLDS!!!
+        """
+
+        # A made up scenario based on new_bot_run30_turn_scenario1; where on other flop I have flush draw and straight draw,
+        # then should go for check raise - but special one where it guarantees it regardless of other things like SPR
+        # I can do this by checking if everyone checks and raising if someone bet :) ... clever
+        if (AMHOT.turned_overhouse_turn1 and not AMHOF.is_board_paired_on_flop1 and AMHOT.turned_some_straight_and_flush_draw_turn2) or \
+            (AMHOT.turned_overhouse_turn2 and not AMHOF.is_board_paired_on_flop2 and AMHOT.turned_some_straight_and_flush_draw_turn1):
+            if extra_information.get('opp_bet_on_flop') and extra_information.get('pos_of_bettor_on_flop') > my_position:
+                # notice the MANUAL CHECK RAISE - clever.
+                if not guy_to_right_bet_size:
+                    return 'CALL', False
+                else:
+                    return 'BET', False
+        return 'BET', True
+
 
     def analyse_action_on_turn(self, hand_ratings_turn1_summary, hand_ratings_turn2_summary, extra_information,
                                AMHOF, AMHOT, my_SPR_before_any_betting, no_players_to_act_ahead_of_me,
@@ -2827,6 +2930,7 @@ class AnalyseTurnDecision:
         # dr17_scenario1 / old_bot_run7_scenario7 ;
         # Making it more logical / tighter where other flop DID NOT CHANGE and is 'closed' to some degree;
         # OR rather I have decent equity like straight and flush draw on other turn
+        # ADDED later: new_bot_run29_scenario2; I wasn't in the scenario but pretending I am one of the players
         if no_players_in_pot == 2:
             if no_players_to_act_ahead_of_me == 0:
                 if extra_information.get('i_bet_on_flop') and not guy_to_right_bet_size:
@@ -2898,7 +3002,7 @@ class AnalyseTurnDecision:
                 if no_players_to_act_ahead_of_me == 0:
                     return 'BET', False
                 else:
-                    if extra_information.get('checked_on_flop') and (AMHOF.did_board_pair_on_flop1 or AMHOF.did_board_pair_on_flop2):
+                    if extra_information.get('checked_on_flop') and (AMHOF.is_board_paired_on_flop1 or AMHOF.is_board_paired_on_flop2):
                         # if board was paired on the flop and no one bet unlikely someone will be ont he turn, so let's bet if it is checked to me.
                         return 'BET', False
                     # TODO: could dig a bit deeper and checked if anyone bet on the flop and if flop was paired on the flop
@@ -2911,7 +3015,8 @@ class AnalyseTurnDecision:
             # N.B. if there are people behind, worth calling to get more peeps in the pot?
             # Weighing that up with getting it in with someone who is on a draw and misses and you stack them... hmmmm
             # Or if you don't have anything on other board.
-            return 'BET', True
+            return self.check_to_faint_weakness_with_nuts(AMHOF, AMHOT, in_position, guy_to_right_bet_size, no_players_in_pot,
+                                                          am_i_in_position_to_bettor, my_position, extra_information)
         
         # I have nut straight on both turns
         if hand_ratings_turn1_summary.get('shared_nuts') and hand_ratings_turn2_summary.get('shared_nuts'):

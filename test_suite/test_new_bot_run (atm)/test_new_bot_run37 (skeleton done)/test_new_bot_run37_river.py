@@ -18,7 +18,7 @@ class TestFlopScenarios:
                      my_SPR_before_any_betting, has_it_been_three_bet,
                      no_players_in_pot, river1, river2,
                      flop1, flop2, turn1, turn2, SPR_of_table_not_including_me, am_i_in_position_to_bettor,
-                     pos_of_bettor_on_turn, chips_detection, biggest_bet):
+                     pos_of_bettor_on_turn, chips_detection, biggest_bet, short_stack_all_in_bet):
         # below are not relevant to what I am testing, so 'mock' them out
         AMHOF = FillHandOnFlop(num_list, suit_list, flop1, flop2, my_position, extra_information)
         AMHOT = FillMyHandOnTurn(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
@@ -31,17 +31,20 @@ class TestFlopScenarios:
                                                                                       has_it_been_three_bet, no_players_in_pot,
                                                                                       my_SPR_before_any_betting, SPR_of_table_not_including_me,
                                                                                       am_i_in_position_to_bettor, pos_of_bettor_on_turn, chips_detection,
-                                                                                      biggest_bet)
+                                                                                      biggest_bet, short_stack_all_in_bet)
 
         return action_on_flop, check_raise_hand_condition
 
 
 class TestScenarios(TestFlopScenarios):
 
-    # scenario1 12:33
+    # scenario1 26:25
     def test_bot_run_scenario1(self):
         """
-        TODO: ERROR hit, check why, look a few seconds after this.
+        TODO: change below
+
+        Consider bluffing here with the nut flush blocker and the board paired on the other river.
+        Crucially, SPR is around 4.
         """
         my_position = 2
         num_list = [13, 12, 11, 5, 3, 2]
@@ -97,12 +100,138 @@ class TestScenarios(TestFlopScenarios):
         assert not check_raise_hand_condition
 
 
-# scenario2 22:28
+# scenario2 37:14
     def test_bot_run_scenario2(self):
         """
-        TODO: CHANGE below
+        TODO: change below
 
-        Check that I am just calling.
+        Check that bot would be calling on the river given how it was played on the flop and turn
+        particularly the turn.
+        """
+        my_position = 2
+        num_list = [13, 12, 11, 5, 3, 2]
+        suit_list = ['C', 'D', 'S', 'C', 'D', 'C']
+        big_blind = 0.2
+
+        pot_size = 9.9
+        total_pot_incl_bets = 10.6
+        biggest_bet = 0.6999999999999993
+        chips_detection = {2: False, 3: False, 4: False, 5: False, 6: False, 1: True}
+        guy_to_right_bet_size = False
+        has_it_been_three_bet = False
+        fold_tracker = {3: True, 4: True, 5: False, 6: True, 1: False, 2: False}
+        no_players_to_act_ahead_of_me = 1
+        no_players_in_pot = 3
+        my_SPR_before_any_betting = 4.45
+        SPR_of_table_not_including_me = {3: 0.0, 4: 0.0, 5: 1.85, 6: 0.0, 1: 1.04}
+        stack_tracker_start_of_street = {2: 44.08, 3: 0, 4: 0, 5: 18.35, 6: 0, 1: 10.28}
+        stack_tracker_my_turn_on_river = {2: 44.08, 3: 0, 4: 0, 5: 18.35, 6: 0, 1: 9.58}
+        am_i_in_position_to_bettor = False
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
+                             'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False,
+                             'opp_bet_on_turn': False, 'checked_on_turn': True, 'pos_of_bettor_on_turn': None}
+
+        flop1, flop2 = [[13, 'S'], [12, 'C'], [6, 'H']], [[9, 'D'], [8, 'S'], [8, 'C']]
+        turn1, turn2 = [[13, 'S'], [12, 'C'], [6, 'H'], [4, 'C']], [[9, 'D'], [9, 'S'], [8, 'S'], [8, 'C']]
+        river1, river2 = [[13, 'S'], [12, 'H'], [12, 'C'], [6, 'H'], [4, 'C'], ], [[9, 'D'], [9, 'S'], [8, 'S'], [8, 'C'], [3, 'C']]
+
+        pos_of_bettor_on_turn = None
+        AMHOF = FillHandOnFlop(num_list, suit_list, flop1, flop2, my_position, extra_information)
+        AMHOT = FillMyHandOnTurn(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
+        hand_ratings_river1, hand_ratings_river2, hand_ratings_river1_summary, hand_ratings_river2_summary = self.set_up_fill_river_ratings(
+            num_list, suit_list, river1, river2, my_position, extra_information, AMHOT, AMHOF)
+
+        action_on_river, check_raise_hand_condition = self.analyse_river(guy_to_right_bet_size, pot_size,
+                                                                         my_position, num_list, suit_list,
+                                                                         big_blind,
+                                                                         hand_ratings_river1, hand_ratings_river2,
+                                                                         hand_ratings_river1_summary,
+                                                                         hand_ratings_river2_summary,
+                                                                         extra_information,
+                                                                         no_players_to_act_ahead_of_me,
+                                                                         my_SPR_before_any_betting,
+                                                                         has_it_been_three_bet,
+                                                                         no_players_in_pot, river1, river2,
+                                                                         flop1, flop2, turn1, turn2,
+                                                                         SPR_of_table_not_including_me,
+                                                                         am_i_in_position_to_bettor,
+                                                                         pos_of_bettor_on_turn, chips_detection,
+                                                                         biggest_bet)
+        breakpoint()
+        assert action_on_river == 'BET'
+        assert not check_raise_hand_condition
+
+# scenario3 38:49
+    def test_bot_run_scenario3(self):
+        """
+        TODO: change below
+
+        Check that I am betting.
+        """
+        my_position = 2
+        num_list = [13, 12, 11, 5, 3, 2]
+        suit_list = ['C', 'D', 'S', 'C', 'D', 'C']
+        big_blind = 0.2
+
+        pot_size = 9.9
+        total_pot_incl_bets = 10.6
+        biggest_bet = 0.6999999999999993
+        chips_detection = {2: False, 3: False, 4: False, 5: False, 6: False, 1: True}
+        guy_to_right_bet_size = False
+        has_it_been_three_bet = False
+        fold_tracker = {3: True, 4: True, 5: False, 6: True, 1: False, 2: False}
+        no_players_to_act_ahead_of_me = 1
+        no_players_in_pot = 3
+        my_SPR_before_any_betting = 4.45
+        SPR_of_table_not_including_me = {3: 0.0, 4: 0.0, 5: 1.85, 6: 0.0, 1: 1.04}
+        stack_tracker_start_of_street = {2: 44.08, 3: 0, 4: 0, 5: 18.35, 6: 0, 1: 10.28}
+        stack_tracker_my_turn_on_river = {2: 44.08, 3: 0, 4: 0, 5: 18.35, 6: 0, 1: 9.58}
+        am_i_in_position_to_bettor = False
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
+                             'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'i_bet_on_turn': False,
+                             'opp_bet_on_turn': False, 'checked_on_turn': True, 'pos_of_bettor_on_turn': None}
+
+        flop1, flop2 = [[13, 'S'], [12, 'C'], [6, 'H']], [[9, 'D'], [8, 'S'], [8, 'C']]
+        turn1, turn2 = [[13, 'S'], [12, 'C'], [6, 'H'], [4, 'C']], [[9, 'D'], [9, 'S'], [8, 'S'], [8, 'C']]
+        river1, river2 = [[13, 'S'], [12, 'H'], [12, 'C'], [6, 'H'], [4, 'C'], ], [[9, 'D'], [9, 'S'], [8, 'S'], [8, 'C'], [3, 'C']]
+
+        pos_of_bettor_on_turn = None
+        AMHOF = FillHandOnFlop(num_list, suit_list, flop1, flop2, my_position, extra_information)
+        AMHOT = FillMyHandOnTurn(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
+        hand_ratings_river1, hand_ratings_river2, hand_ratings_river1_summary, hand_ratings_river2_summary = self.set_up_fill_river_ratings(
+            num_list, suit_list, river1, river2, my_position, extra_information, AMHOT, AMHOF)
+
+        action_on_river, check_raise_hand_condition = self.analyse_river(guy_to_right_bet_size, pot_size,
+                                                                         my_position, num_list, suit_list,
+                                                                         big_blind,
+                                                                         hand_ratings_river1, hand_ratings_river2,
+                                                                         hand_ratings_river1_summary,
+                                                                         hand_ratings_river2_summary,
+                                                                         extra_information,
+                                                                         no_players_to_act_ahead_of_me,
+                                                                         my_SPR_before_any_betting,
+                                                                         has_it_been_three_bet,
+                                                                         no_players_in_pot, river1, river2,
+                                                                         flop1, flop2, turn1, turn2,
+                                                                         SPR_of_table_not_including_me,
+                                                                         am_i_in_position_to_bettor,
+                                                                         pos_of_bettor_on_turn, chips_detection,
+                                                                         biggest_bet)
+        breakpoint()
+        assert action_on_river == 'BET'
+        assert not check_raise_hand_condition
+
+
+# scenario4 1:17:45
+    def test_bot_run_scenario4(self):
+        """
+        TODO: EMERGENCY - great example of how the river handling is still an issue and affects the
+            next hand. i.e. if no one goes all in and we get to the river, and it is either checked on the river
+            or check called, whatever, but it goes to showdown is the point.
+            THIS NEEDS TO BE HANDLED. because it is currently breaking the next street.
+
+            IDEA: Can add the same white card detection after river is finished?
+
         """
         my_position = 2
         num_list = [13, 12, 11, 5, 3, 2]

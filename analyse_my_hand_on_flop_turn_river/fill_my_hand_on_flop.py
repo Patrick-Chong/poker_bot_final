@@ -1098,16 +1098,21 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_non_nutted_straight_draw_on_straight_completed_flop1 = self.flopped_non_nutted_straight_draw_on_straight_completed_flop_gen[0]
         self.flopped_non_nutted_straight_draw_on_straight_completed_flop2 = self.flopped_non_nutted_straight_draw_on_straight_completed_flop_gen[1]
 
-        self.two_straight_blockers_flop_gen = self.two_straight_blockers_flop()
-        self.two_straight_blockers_in_my_hand_flop1 = self.two_straight_blockers_flop_gen[0]
-        self.two_straight_blockers_in_my_hand_flop2 = self.two_straight_blockers_flop_gen[1]
-        self.two_straight_blockers_num_flop1 = self.two_straight_blockers_flop_gen[2]
-        self.two_straight_blockers_num_flop2 = self.two_straight_blockers_flop_gen[3]
+        # Straight blockers
+        self.two_same_straight_blockers_flop_gen = self.two_straight_blockers_flop()
+        self.two_same_straight_blockers_accounted_for_flop1 = self.two_same_straight_blockers_flop_gen[0]
+        self.two_same_straight_blockers_accounted_for_flop2 = self.two_same_straight_blockers_flop_gen[1]
+        self.two_straight_blockers_num_flop1 = self.two_same_straight_blockers_flop_gen[2]
+        self.two_straight_blockers_num_flop2 = self.two_same_straight_blockers_flop_gen[3]
 
         # Inspo: old_bot_run5_scenario1
         self.three_straight_blockers_same_num_flop_gen = self.three_straight_blockers_same_num_flop()
         self.three_straight_blockers_same_num_in_my_hand_flop1 = self.three_straight_blockers_same_num_flop_gen[0]
         self.three_straight_blockers_same_num_in_my_hand_flop2 = self.three_straight_blockers_same_num_flop_gen[1]
+
+        self.any_two_straight_blockers_flop_gen = self.any_two_straight_blockers_flop()
+        self.any_two_straight_blockers_accounted_for_flop1 = self.any_two_straight_blockers_flop_gen[0]
+        self.any_two_straight_blockers_accounted_for_flop2 = self.any_two_straight_blockers_flop_gen[1]
 
         self.open_ended_straight_flop1_non_rainbow = self.any_straight_or_wrap_draw_in_my_hand_generator[0]
         self.open_ended_straight_flop2_non_rainbow = self.any_straight_or_wrap_draw_in_my_hand_generator[1]
@@ -1121,8 +1126,8 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_any_flush_with_inside_straight_draw_flop1 = self.flopped_any_flush_inside_straight_flop_gen[0]
         self.flopped_any_flush_with_inside_straight_draw_flop2 = self.flopped_any_flush_inside_straight_flop_gen[1]
 
-        self.flopped_second_nut_flush_draw_and_straight_draw_flop1 = True if self.flopped_second_nut_flush_draw_flop1 and self.flopped_any_straight_or_wrap_draw_flop1 else False
-        self.flopped_second_nut_flush_draw_and_straight_draw_flop2 = True if self.flopped_second_nut_flush_draw_flop2 and self.flopped_any_straight_or_wrap_draw_flop2 else False
+        self.flopped_second_nut_flush_draw_and_nut_straight_draw_flop1 = True if self.flopped_second_nut_flush_draw_flop1 and self.flopped_nut_straight_draw_flop1 else False
+        self.flopped_second_nut_flush_draw_and_nut_straight_draw_flop2 = True if self.flopped_second_nut_flush_draw_flop2 and self.flopped_nut_straight_draw_flop2 else False
 
         self.flopped_second_nut_flush_draw_and_inside_straight_draw_flop1 = True if self.flopped_second_nut_flush_draw_flop1 and self.flopped_inside_straight_draw_on_flop1 else False
         self.flopped_second_nut_flush_draw_and_inside_straight_draw_flop2 = True if self.flopped_second_nut_flush_draw_flop2 and self.flopped_inside_straight_draw_on_flop2 else False
@@ -1293,6 +1298,10 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_nut_flush_blocker_gen = self.flopped_nut_flush_blocker()
         self.flopped_nut_flush_blocker_flop1 = self.flopped_nut_flush_blocker_gen[0]
         self.flopped_nut_flush_blocker_flop2 = self.flopped_nut_flush_blocker_gen[1]
+
+        self.flopped_nut_flush_draw_blocker_gen = self.flopped_nut_flush_draw_blocker()
+        self.flopped_nut_flush_draw_blocker_flop1 = self.flopped_nut_flush_draw_blocker_gen[0]
+        self.flopped_nut_flush_draw_blocker_flop2 = self.flopped_nut_flush_draw_blocker_gen[1]
 
         self.flopped_second_nut_flush_draw_with_two_pair_with_top_pair_flop1 = True if self.flopped_second_nut_flush_draw_flop1 and self.flopped_two_pair_with_top_pair_flop1 else False
         self.flopped_second_nut_flush_draw_with_two_pair_with_top_pair_flop2 = True if self.flopped_second_nut_flush_draw_flop2 and self.flopped_two_pair_with_top_pair_flop2 else False
@@ -1556,7 +1565,7 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop1_draw['strong_draw']['AKQJ10_wrap_with_flush_draw_flop1'] = True if self.AKQJ10_wrap_flop1 and self.flopped_any_flush_draw_flop1 else False
         hand_ratings_flop1_draw['strong_draw']['flopped_nut_flush_draw_two_pair_with_top_pair_flop1'] = self.flopped_nut_flush_draw_two_pair_with_top_pair_flop1
         hand_ratings_flop1_draw['strong_draw']['top_set_on_made_straight_flop1'] = self.flopped_top_set_on_made_straight_flop1
-        hand_ratings_flop1_draw['strong_draw']['flopped_second_nut_flush_draw_and_straight_flop1'] = self.flopped_second_nut_flush_draw_and_straight_draw_flop1
+        hand_ratings_flop1_draw['strong_draw']['flopped_second_nut_flush_draw_and_straight_flop1'] = self.flopped_second_nut_flush_draw_and_nut_straight_draw_flop1
         hand_ratings_flop1_draw['strong_draw']['nut_flush_draw_top_two_higher_than_ten_or_top_two_with_ace_flop1'] = self.nut_flush_draw_top_two_higher_than_ten_or_top_two_with_ace_flop1
         #  scenario5_strong_and_weak_draw_last_to_act_bet_but_not_three_bet
         hand_ratings_flop1_draw['strong_draw']['flopped_flush_and_wrap_draws_above_ten_flop1'] = self.flopped_flush_and_wrap_draws_above_ten_flop1
@@ -1573,7 +1582,7 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop2_draw['strong_draw']['AKQJ10_wrap_with_flush_draw_flop2'] = True if self.AKQJ10_wrap_flop2 and self.flopped_any_flush_draw_flop2 else False
         hand_ratings_flop2_draw['strong_draw']['flopped_nut_flush_draw_two_pair_with_top_pair_flop2'] = self.flopped_nut_flush_draw_two_pair_with_top_pair_flop2
         hand_ratings_flop2_draw['strong_draw']['top_set_on_made_straight_flop2'] = self.flopped_top_set_on_made_straight_flop2
-        hand_ratings_flop2_draw['strong_draw']['flopped_second_nut_flush_draw_and_straight_flop2'] = self.flopped_second_nut_flush_draw_and_straight_draw_flop2
+        hand_ratings_flop2_draw['strong_draw']['flopped_second_nut_flush_draw_and_straight_flop2'] = self.flopped_second_nut_flush_draw_and_nut_straight_draw_flop2
         hand_ratings_flop2_draw['strong_draw']['nut_flush_draw_top_two_higher_than_ten_or_top_two_with_ace_flop2'] = self.nut_flush_draw_top_two_higher_than_ten_or_top_two_with_ace_flop2
         # Scenario5_strong_and_weak_draw_last_to_act_bet_but_not_three_bet
         hand_ratings_flop2_draw['strong_draw']['flopped_flush_and_wrap_draws_above_ten_flop2'] = self.flopped_flush_and_wrap_draws_above_ten_flop2
@@ -1662,6 +1671,7 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop1_made['made_hand_but_pot_dominated']['flopped_top_two_pair_one_toned_or_rainbow_with_ace_or_king_flop1'] = self.flopped_top_two_pair_one_toned_or_rainbow_with_ace_or_king_flop1
         # bot_run47_scenario8
         hand_ratings_flop1_made['made_hand_but_pot_dominated']['flopped_top_two_pair_top_pair_other_flop_flop1'] = self.flopped_top_two_pair_top_pair_other_flop_flop1
+        hand_ratings_flop1_made['made_hand_but_pot_dominated']['flopped_middle_set_with_top_set_blockers_flop1'] = self.flopped_middle_set_with_top_set_blockers_flop1
 
         # flop2
         hand_ratings_flop2_made['made_hand_but_pot_dominated']['flopped_house_with_overhouse_avail_flop2'] = self.flopped_house_with_overhouse_avail_flop2
@@ -1681,8 +1691,8 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop2_made['made_hand_but_pot_dominated']['flopped_second_nut_flush_flop2'] = self.flopped_second_nut_flush_flop2
         hand_ratings_flop2_made['made_hand_but_pot_dominated']['flopped_top_two_pair_one_toned_or_rainbow_with_ace_or_king_flop2'] = self.flopped_top_two_pair_one_toned_or_rainbow_with_ace_or_king_flop2
         hand_ratings_flop2_made['made_hand_but_pot_dominated']['flopped_top_two_pair_top_pair_other_flop_flop2'] = self.flopped_top_two_pair_top_pair_other_flop_flop2
+        hand_ratings_flop2_made['made_hand_but_pot_dominated']['flopped_middle_set_with_top_set_blockers_flop2'] = self.flopped_middle_set_with_top_set_blockers_flop2
 
-        
         # MONSTER DRAW
         # flop1
         hand_ratings_flop1_draw['monster_draw']['flopped_nut_flush_draw_any_wrap_flop1'] = self.flopped_nut_flush_draw_any_wrap_flop1
@@ -3066,6 +3076,55 @@ class FillHandOnFlop(FlopHelper):
                 three_straight_blockers_same_num_flop2 = True
         return three_straight_blockers_same_num_flop1, three_straight_blockers_same_num_flop2
 
+    def any_two_straight_blockers_flop(self):
+        """
+        Inspo: new_bot_run30 scenario12;
+        3 4 7 and e.g. one 5 in my hand and one 5 on other flop.
+        """
+        any_two_straight_blockers_in_my_hand_flop1 = False
+        any_two_straight_blockers_in_my_hand_flop2 = False
+
+        # 10 8 7 on flop, and any two of 11 or 9 in my hand or on other flop
+        if self.flop1_nums[0] - self.flop1_nums[1] == 2 and self.flop1_nums[1] - self.flop1_nums[2] == 1:
+            if (self.num_list.count(self.flop1_nums[1] + 1) + self.flop2_nums.count(self.flop1_nums[1] + 1) +
+                    self.num_list.count(self.flop1_nums[0] + 1) + self.flop2_nums.count(self.flop1_nums[0] + 1)>= 2):
+                any_two_straight_blockers_in_my_hand_flop1 = True
+        if self.flop2_nums[0] - self.flop2_nums[1] == 2 and self.flop2_nums[1] - self.flop2_nums[2] == 1:
+            if (self.num_list.count(self.flop2_nums[1] + 1) + self.flop1_nums.count(self.flop2_nums[1] + 1) +
+                self.num_list.count(self.flop2_nums[0] + 1) + self.flop1_nums.count(self.flop2_nums[0] + 1) >= 2):
+                any_two_straight_blockers_in_my_hand_flop2 = True
+        # 10 9 7
+        if self.flop1_nums[0] - self.flop1_nums[1] == 1 and self.flop1_nums[1] - self.flop1_nums[2] == 2:
+            if (self.num_list.count(self.flop1_nums[1] - 1) + self.flop2_nums.count(self.flop1_nums[1] - 1) +
+                    self.num_list.count(self.flop1_nums[0] + 1) + self.flop2_nums.count(self.flop1_nums[0] + 1)>= 2):
+                any_two_straight_blockers_in_my_hand_flop1 = True
+        if self.flop2_nums[0] - self.flop2_nums[1] == 1 and self.flop2_nums[1] - self.flop2_nums[2] == 2:
+            if (self.num_list.count(self.flop2_nums[1] - 1) + self.flop1_nums.count(self.flop2_nums[1] - 1) +
+                    self.num_list.count(self.flop2_nums[0] + 1) + self.flop1_nums.count(self.flop2_nums[0] + 1)>= 2):
+                any_two_straight_blockers_in_my_hand_flop2 = True
+
+        # 7 6 3
+        if self.flop1_nums[0] - self.flop1_nums[1] == 1 and self.flop1_nums[1] - self.flop1_nums[2] == 3:
+            if (self.num_list.count(self.flop1_nums[1] - 1) + self.flop2_nums.count(self.flop1_nums[1] - 1) +
+                self.num_list.count(self.flop1_nums[1] - 2) + self.flop2_nums.count(self.flop1_nums[1] - 2)>= 2):
+                any_two_straight_blockers_in_my_hand_flop1 = True
+        if self.flop2_nums[0] - self.flop2_nums[1] == 1 and self.flop2_nums[1] - self.flop2_nums[2] == 3:
+            if (self.num_list.count(self.flop2_nums[1] - 1) + self.flop1_nums.count(self.flop2_nums[1] - 1) +
+                self.num_list.count(self.flop2_nums[1] - 2) + self.flop1_nums.count(self.flop2_nums[1] - 2)>= 2):
+                any_two_straight_blockers_in_my_hand_flop2 = True
+
+        # 14 11 10
+        if self.flop1_nums[0] - self.flop1_nums[1] == 3 and self.flop1_nums[1] - self.flop1_nums[2] == 1:
+            if (self.num_list.count(self.flop1_nums[0] - 1) + self.flop2_nums.count(self.flop1_nums[0] - 1) +
+                self.num_list.count(self.flop1_nums[0] - 2) + self.flop2_nums.count(self.flop1_nums[0] - 2) >= 2):
+                any_two_straight_blockers_in_my_hand_flop1 = True
+        if self.flop2_nums[0] - self.flop2_nums[1] == 3 and self.flop2_nums[1] - self.flop2_nums[2] == 1:
+            if (self.num_list.count(self.flop2_nums[0] - 1) + self.flop1_nums.count(self.flop2_nums[0] - 1) +
+                self.num_list.count(self.flop2_nums[0] - 2) + self.flop1_nums.count(self.flop2_nums[0] - 2) >= 2):
+                any_two_straight_blockers_in_my_hand_flop2 = True
+
+        return any_two_straight_blockers_in_my_hand_flop1, any_two_straight_blockers_in_my_hand_flop2
+
 
     def two_straight_blockers_flop(self):
         """
@@ -3363,6 +3422,7 @@ class FillHandOnFlop(FlopHelper):
         flopped_nut_straight_draw_flop1 = False
         flopped_nut_straight_draw_flop2 = False
         flopped_nut_straight_draw_flop = False
+
         for flop_nums in [self.flop1_nums, self.flop2_nums]:
             if flop_nums[0] - flop_nums[1] == 1:
                 if flop_nums[0] + 1 in self.num_list and flop_nums[0] + 2 in self.num_list:
@@ -3688,8 +3748,16 @@ class FillHandOnFlop(FlopHelper):
             flopped_nut_flush_blocker_flop1 = True
         if (self.nut_flush_nums_flop2, self.nut_flush_suit_flop2) in list(zip(self.num_list, self.suit_list)):
             flopped_nut_flush_blocker_flop2 = True
-
         return flopped_nut_flush_blocker_flop1, flopped_nut_flush_blocker_flop2
+
+    def flopped_nut_flush_draw_blocker(self):
+        flopped_nut_flush_draw_blocker_flop1 = False
+        flopped_nut_flush_draw_blocker_flop2 = False
+        if (self.nut_flush_draw_nums_on_flop1, self.nut_flush_draw_suit_on_flop1) in list(zip(self.num_list, self.suit_list)):
+            flopped_nut_flush_draw_blocker_flop1 = True
+        if (self.nut_flush_draw_nums_on_flop2, self.nut_flush_draw_suit_on_flop2) in list(zip(self.num_list, self.suit_list)):
+            flopped_nut_flush_draw_blocker_flop2 = True
+        return flopped_nut_flush_draw_blocker_flop1, flopped_nut_flush_draw_blocker_flop2
 
     def flopped_any_flush(self):
         flopped_any_flush_flop1 = False
