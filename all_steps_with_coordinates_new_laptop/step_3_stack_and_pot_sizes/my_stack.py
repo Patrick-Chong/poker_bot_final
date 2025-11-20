@@ -311,7 +311,7 @@ def screenshot_to_float(screenshot_stack, first_run_stacks, big_blind):
                     # is not correct and causes issues, since we use stack diff to calculate biggest_bet
                     # - see new_bot_run37_scenario4
                     # So putting provisions in to check whether we want to add decimal or if likely the whole number stack is correct
-                    if int(cleaned_stack) < 1:
+                    if float(cleaned_stack) < 1:
                         cleaned_stack = cleaned_stack.replace('.', '')
                     else:
                         stack_before_adding_decimal = int(cleaned_stack.replace('.', ''))
