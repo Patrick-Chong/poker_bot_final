@@ -470,6 +470,20 @@ def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn
     logging.info(f'stack_tracker_start_of_street before adjustments in validate_stack_trackers: {stack_tracker_start_of_street}')
     logging.info(f'stack_tracker_my_turn before adjustments in validate_stack_trackers: {stack_tracker_my_turn}')
 
+    # new_bot_run41_scenario3; if we have 4 digits no matter what table, you know that is the stack that is too big,
+    # So let's adjust it here first before going into the below
+    for pos in stack_tracker_start_of_street:
+        if float(stack_tracker_start_of_street[
+                     pos]) > 1000:  # initially had the condition that '.' not in the stack, but it detected 73327.0
+            stack_tracker_start_of_street[pos] = stack_tracker_start_of_street[pos].replace('.',
+                                                                                            '')  # remove decimal first, it is wrongly placed
+            stack_tracker_start_of_street[pos] = stack_tracker_start_of_street[pos] + '.' + \
+                                                 stack_tracker_start_of_street[pos]
+    for pos in stack_tracker_my_turn:
+        if float(stack_tracker_my_turn[pos]) > 1000:
+            stack_tracker_my_turn[pos] = stack_tracker_my_turn[pos].replace('.', '')
+            stack_tracker_my_turn[pos] = stack_tracker_my_turn[pos] + '.' + stack_tracker_my_turn[pos]
+
     # TODO: see bot_run8_scenario1 on flop, it went the wrong way by multiplying by 100 when it should have divided by 100.
     # SO we should compare the stack to other stacks to decide whether to multiply the smaller one by 100 or,
     # dividing the larger one by 100.

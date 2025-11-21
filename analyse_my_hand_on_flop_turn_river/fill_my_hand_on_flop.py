@@ -2665,13 +2665,13 @@ class FillHandOnFlop(FlopHelper):
         flopped_nut_straight_higher_straight_redraw_on_rainbow_flop2 = False
         flopped_nut_straight_higher_straight_redraw_on_any_flop1 = False
         flopped_nut_straight_higher_straight_redraw_on_any_flop2 = False
-        if self.flopped_any_wrap_draw_flop1 and self.flopped_nut_straight_flop1:
+        if self.flopped_nut_wrap_on_any_flop1 and self.flopped_nut_straight_flop1:
             if self.is_flop1_rainbow:
                 flopped_nut_straight_higher_straight_redraw_on_rainbow_flop1 = True
             else:
                 flopped_nut_straight_higher_straight_redraw_on_any_flop1 = True
 
-        if self.flopped_any_wrap_draw_flop2 and self.flopped_nut_straight_flop2:
+        if self.flopped_nut_wrap_on_any_flop2 and self.flopped_nut_straight_flop2:
             if self.is_flop2_rainbow:
                 flopped_nut_straight_higher_straight_redraw_on_rainbow_flop2 = True
             else:
