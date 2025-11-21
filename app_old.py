@@ -16,6 +16,7 @@ from analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_flop import AnalyseFl
 from analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_turn import AnalyseTurnDecision
 from analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_river import AnalyseRiverDecision
 
+import traceback
 import sys, pytesseract, os, pyautogui
 from PIL import Image
 
@@ -294,9 +295,9 @@ def are_check_raise_conditions_met(fold_tracker, no_players_to_act_ahead_of_me,
 
 def bet_check(pot_size, total_pot_incl_bets):
     """Inspiration- new_bot_run30_scenario13; where chips detection did not detect chips in front of someone"""
-    if total_pot_incl_bets - pot_size >= 0:
-        os.system("echo no bets detected in chips detection but total pot size is greater than pot size, PLEASE LOOK'")
-        os.system("say 'no bets detected in chips detection but total pot size is greater than pot size, PLEASE LOOK'")
+    # if total_pot_incl_bets - pot_size >= 0:
+        # os.system("echo no bets detected in chips detection but total pot size is greater than pot size, PLEASE LOOK'")
+        # os.system("say 'no bets detected in chips detection but total pot size is greater than pot size, PLEASE LOOK'")
 
 
 def check_real_bet(biggest_bet, pot_size, stack_tracker_start_of_street,
@@ -1449,22 +1450,18 @@ while True:
             else:
                 click_fold_call_bet('FOLD', 10, 1, {}, it_is_my_turn=False)
 
-        except ValueError:
-            # THIS IS USED TO CAPTURE MISDETECTS; as I want to NOT say anything out loud if board is being run out
-            # and someone is all in, as there is nothing wrong with this.
-            # TODO: think about how to identify if it is a misdetect or someone has gone all in.
-            # I THOUGHT DETECT STACKS, BUT IT WON'T WORK IF SCREEN GOES DARK AS IT DOES WHEN PPL ALL IN.
-            #
-            # SIMPLE WAY I CAN THINK OF IS TO CHECK IF THE SCREEN IS BLACK, WHICH IS WHAT HAPPENS WHEN PPL ARE ALL IN
-            print('we are all in and the board is being run out')
-            logging.info('we are all in and the board is being run out')
-            os.system("we are all in and the board is being run out, REMOVE THIS VOICE NOTE ONCE IT IS WORKING as expected")
         except Exception as err:
+            tb = traceback.extract_tb(err.__traceback__)[-1]
             os.system("echo 'An error has been hit, folding hand and re-starting the bot!!'")
             os.system("say 'An error has been hit, folding hand and re-starting the bot!!'")
-            click_fold_call_bet('FOLD', 10, 1, {}, it_is_my_turn=False)
-            logging.exception('Hit an Exception in code, see test2.txt for more details')
-            print(f'Exception in code hit, it looks like: {err}')
+            print(f'Exception in code hit, it looks like: {err}')  ### remove these two lines, once below works
+            logging.error(f'Exception in code hit, it looks like: {err}')
+            filename = tb.filename
+            line = tb.lineno
+            print(f"Exception in {filename} at line {line}: {err}")
+            logging.error(f"Exception in {filename} at line {line}: {err}")
+            click_fold_call_bet(big_blind, 'FOLD', 10, 1, {},
+                                it_is_my_turn=False)
 
     else:
         time.sleep(2)
