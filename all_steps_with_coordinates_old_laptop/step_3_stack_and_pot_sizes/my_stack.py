@@ -386,7 +386,7 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
 
     # We ENTER HERE IF it is MY TURN TO ACT and someone has bet
     # (if no one bet stack_tracker on my turn is set to same as at start of street)
-    if not any(chips_detection.values()):
+    if not any(chips_detection.values()) and stack_tracker_start_of_street:
         stack_tracker = stack_tracker_start_of_street
         first_run_stacks = []  # setting this here so that we don't go through assigning stacks to player pos below
     else:

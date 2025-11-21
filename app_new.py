@@ -707,13 +707,9 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
     stack_tracker_my_turn_on_flop, pot_size, fold_tracker, total_pot_incl_bets = get_stack_sizes_and_pot_size_and_fold_tracker(
         my_position, big_blind, chips_detection=chips_detection, stack_tracker_start_of_street=stack_tracker_start_of_street)
     pot_size = pot_size_adjustment(pot_size, big_blind, total_pot_incl_bets)  # DO NOT move below biggest_bet calculation below
-    if stack_tracker_my_turn_on_flop == {}:
-        breakpoint()
 
     stack_tracker_start_of_street, stack_tracker_my_turn_on_flop = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_flop,
                                                                                            my_position, fold_tracker, chips_detection, pot_size, total_pot_incl_bets=total_pot_incl_bets)
-    if stack_tracker_my_turn_on_flop == {}:
-        breakpoint()
     no_players_in_pot = no_players_in_pot_calc(fold_tracker, chips_detection, stack_tracker_my_turn_on_flop)
     guy_to_right_bet_size, has_it_been_three_bet = False, False  # DONT MOVE THIS DOWN
     if any(chips_detection.values()):
@@ -835,14 +831,10 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
     stack_tracker_my_turn_on_turn, pot_size, fold_tracker, total_pot_incl_bets= get_stack_sizes_and_pot_size_and_fold_tracker(
         my_position, big_blind, chips_detection=chips_detection, stack_tracker_start_of_street=stack_tracker_start_of_street,
         extra_information=extra_information, street_we_are_on='on_turn')
-    if stack_tracker_my_turn_on_turn == {}:
-        breakpoint()
     # DO NOT move pot_size_adjustment any further down any further down, keep it towards top.
     pot_size = pot_size_adjustment(pot_size, big_blind, total_pot_incl_bets)
     stack_tracker_start_of_street, stack_tracker_my_turn_on_turn = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_turn,
                                                                                            my_position, fold_tracker, chips_detection, pot_size, total_pot_incl_bets=total_pot_incl_bets)
-    if stack_tracker_my_turn_on_turn == {}:
-        breakpoint()
     no_players_in_pot = no_players_in_pot_calc(fold_tracker, chips_detection, stack_tracker_my_turn_on_turn)
     guy_to_right_bet_size, has_it_been_three_bet = False, False
 
@@ -983,12 +975,8 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
     stack_tracker_my_turn_on_river, pot_size, fold_tracker, total_pot_incl_bets = get_stack_sizes_and_pot_size_and_fold_tracker(
         my_position, big_blind, chips_detection=chips_detection, stack_tracker_start_of_street=stack_tracker_start_of_street,
         extra_information=extra_information, street_we_are_on='on_river')
-    if stack_tracker_my_turn_on_river == {}:
-        breakpoint()
     stack_tracker_start_of_street, stack_tracker_my_turn_on_river = validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn_on_river,
                                                                                             my_position, fold_tracker, chips_detection, pot_size, total_pot_incl_bets=total_pot_incl_bets)
-    if stack_tracker_my_turn_on_river == {}:
-        breakpoint()
     # DO NOT move pot_size any further down, or biggest_bet is miscalculated below!
     pot_size = pot_size_adjustment(pot_size, big_blind, total_pot_incl_bets)
     no_players_in_pot = no_players_in_pot_calc(fold_tracker, chips_detection, stack_tracker_my_turn_on_river)

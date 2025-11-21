@@ -3,6 +3,7 @@ from all_steps_with_coordinates_old_laptop.step_2_my_hand.is_my_hand_folded impo
 from all_steps_with_coordinates_old_laptop.step_2_my_hand.generate_num_and_suit_list import generate_num_list_from_my_hand
 from all_steps_with_coordinates_old_laptop.step_4_determine_street.flop_turn_river import determine_on_what_street
 from all_steps_with_coordinates_old_laptop.step_3_stack_and_pot_sizes.my_stack import get_stack_sizes_and_pot_size_and_fold_tracker
+from all_steps_with_coordinates_old_laptop.step_5_all_in_detection.all_in_detection import all_in_detection
 from all_steps_with_coordinates_old_laptop.step_7_detect_whos_turn_to_act.whos_turn_to_act import is_it_my_turn_to_act
 from all_steps_with_coordinates_old_laptop.step_8_flop_turn_river_cards.flop_turn_river_cards import TheFlop, TheTurn, TheRiver
 from all_steps_with_coordinates_old_laptop.step_10_chips_detection.chips_detection import detect_chips_in_front_of_players
@@ -1099,6 +1100,9 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
           f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
           f'\nextra_information = {extra_information}'
           f'\naction_on_river = {action_on_river}')
+    all_in_likely = all_in_detection(stack_tracker_my_turn_on_river, biggest_bet, my_position, guy_to_right_bet_size,
+                                     has_it_been_three_bet, action_on_river, street_we_are_on, streets_completed,
+                                     fold_tracker, pot_size)
     return action_on_river, extra_information, stack_tracker_my_turn_on_river
 
 
