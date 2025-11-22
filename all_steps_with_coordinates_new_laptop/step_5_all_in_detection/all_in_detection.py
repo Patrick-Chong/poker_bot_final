@@ -41,7 +41,13 @@ def all_in_detection(stack_tracker_my_turn_on_flop, biggest_bet, my_position, gu
                 return all_in_likely_detected(streets_completed, street_we_are_on)
     else:
         if my_action == 'BET':
-            if all(pot_size * 3 >= stack_tracker_my_turn_on_flop[opp_pos] for opp_pos in stack_tracker_my_turn_on_flop if opp_pos in pos_of_players_not_folded):
+            # TODO: See in old bot run 23; below was not being detected when it should have been;
+            #   I changed the below a bit
+            if all(pot_size * 3 >= stack_tracker_my_turn_on_flop[opp_pos] for opp_pos in
+                   pos_of_players_not_folded):
+                return all_in_likely_detected(streets_completed, street_we_are_on)
+            elif all(biggest_bet >= stack_tracker_my_turn_on_flop[opp_pos] for opp_pos in
+                     pos_of_players_not_folded):
                 return all_in_likely_detected(streets_completed, street_we_are_on)
     return False
 
