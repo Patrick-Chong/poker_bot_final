@@ -73,13 +73,23 @@ def all_in_likely_detected(streets_completed, street_we_are_on):
     # SPECIAL PROVISION ON RIVER, simply check if we are on flop,
     # if not and it is my turn to act, then break out.
     # This has been causing issues with the next hand quite often; where it would break so handling it here better.
+    been_on_river = False
     while street_we_are_on == 'on_river':
+        been_on_river = True
         if is_it_my_turn_to_act():
             # FIXED - what if it moves to the flop, and it is my turn to act without finishing hand? it has happened recently
             street_we_are_on = determine_on_what_street()
             if street_we_are_on == 'on_flop':
                 return True
             return False
+        street_we_are_on = determine_on_what_street()
+        if street_we_are_on == 'on_flop':
+            return True
+        os.system("echo 'On river, waiting for flop or my turn to act'")
+        os.system("say 'On river, waiting for flop or my turn to act'")
+        time.sleep(1)
+    if street_we_are_on == 'on_flop' and been_on_river:
+        return True
 
     # So we remain in this loop to check if all-in has been detected until either it is my turn to act again (on current street)
     # Or the next street has been detected.
