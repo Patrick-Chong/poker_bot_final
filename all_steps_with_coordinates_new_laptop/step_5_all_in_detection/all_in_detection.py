@@ -41,7 +41,13 @@ def all_in_detection(stack_tracker_my_turn_on_flop, biggest_bet, my_position, gu
                 return all_in_likely_detected(streets_completed, street_we_are_on)
     else:
         if my_action == 'BET':
-            if all(pot_size * 3 >= stack_tracker_my_turn_on_flop[opp_pos] for opp_pos in stack_tracker_my_turn_on_flop if opp_pos in pos_of_players_not_folded):
+            # TODO: See in old bot run 23; below was not being detected when it should have been;
+            #   I changed the below a bit
+            if all(pot_size * 3 >= stack_tracker_my_turn_on_flop[opp_pos] for opp_pos in
+                   pos_of_players_not_folded):
+                return all_in_likely_detected(streets_completed, street_we_are_on)
+            elif all(biggest_bet >= stack_tracker_my_turn_on_flop[opp_pos] for opp_pos in
+                     pos_of_players_not_folded):
                 return all_in_likely_detected(streets_completed, street_we_are_on)
     return False
 
@@ -67,12 +73,28 @@ def all_in_likely_detected(streets_completed, street_we_are_on):
     # SPECIAL PROVISION ON RIVER, simply check if we are on flop,
     # if not and it is my turn to act, then break out.
     # This has been causing issues with the next hand quite often; where it would break so handling it here better.
+    been_on_river = False
     while street_we_are_on == 'on_river':
+        been_on_river = True
         if is_it_my_turn_to_act():
+            # FIXED - what if it moves to the flop, and it is my turn to act without finishing hand? it has happened recently
+            street_we_are_on = determine_on_what_street()
+            if street_we_are_on == 'on_flop':
+                return True
             return False
         street_we_are_on = determine_on_what_street()
         if street_we_are_on == 'on_flop':
             return True
+        os.system("echo 'On river, waiting for flop or my turn to act'")
+        os.system("say 'On river, waiting for flop or my turn to act'")
+        time.sleep(1)
+    if been_on_river:
+        while street_we_are_on != 'on_flop':
+            os.system("echo 'Waiting for flop'")
+            os.system("say 'Waiting for flop'")
+            street_we_are_on = determine_on_what_street()
+            time.sleep(1)
+        return True
 
     # So we remain in this loop to check if all-in has been detected until either it is my turn to act again (on current street)
     # Or the next street has been detected.
@@ -85,13 +107,17 @@ def all_in_likely_detected(streets_completed, street_we_are_on):
 
         if all_in_white_card_detection():
             # CARDS are turned over here on flop or turn, so we wait until new hand detected based on same white detection
-            print('All in white card has been detected, moving to detect NOT white right after')
-            logging.info('All in white card has been detected, moving to detect NOT white right after')
+            # print('All in white card has been detected, moving to detect NOT white right after')
+            # logging.info('All in white card has been detected, moving to detect NOT white right after')
+            os.system("echo 'All in white card has been detected, moving to detect NOT white right after'")
+            os.system("say 'All in white card has been detected, moving to detect NOT white right after'")
 
             # Wait until new hand detected based on same white detection NOT being detected, and then simply move to new hand
             while not all_in_white_card_stop_being_detection():
-                print('Waiting for all-in to be over by detecting NON WHITE on my hand')
-                logging.info('Waiting for all-in to be over by detecting NON WHITE on my hand')
+                # print('Waiting for all-in to be over by detecting NON WHITE on my hand')
+                # logging.info('Waiting for all-in to be over by detecting NON WHITE on my hand')
+                os.system("echo 'Waiting for all-in to be over by detecting NON WHITE on my hand'")
+                os.system("say 'Waiting for all-in to be over by detecting NON WHITE on my hand'")
                 time.sleep(1.5)
             return True
         time.sleep(2)

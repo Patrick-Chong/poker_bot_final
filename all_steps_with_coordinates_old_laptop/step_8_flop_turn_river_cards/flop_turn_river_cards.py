@@ -31,8 +31,12 @@ def all_in_detected():
 
 class TheFlop:
 
-    def __init__(self):
-        self.flop1, self.flop2 = self.organise_flop()
+    def __init__(self, flop1=None, flop2=None):
+        if flop1 is not None and flop2 is not None:
+            self.flop1 = flop1
+            self.flop2 = flop2
+        else:
+            self.flop1, self.flop2 = self.organise_flop()
 
     def organise_flop(self):
         """
@@ -311,10 +315,13 @@ class TheFlop:
 
 
 class TheTurn(TheFlop):
-
-    def __init__(self):
-        TheFlop.__init__(self)
-        self.turn1, self.turn2 = self.organise_turn()
+    def __init__(self, flop1, flop2, turn1=None, turn2=None):
+        super().__init__(flop1, flop2)
+        if turn1 is not None and turn2 is not None:
+            self.turn1 = turn1
+            self.turn2 = turn2
+        else:
+            self.turn1, self.turn2 = self.organise_turn()
 
     def detect_turn_nums_and_suit(self):
         """
@@ -419,8 +426,8 @@ class TheTurn(TheFlop):
 
 class TheRiver(TheTurn):
 
-    def __init__(self):
-        TheTurn.__init__(self)
+    def __init__(self, flop1=None, flop2=None, turn1=None, turn2=None):
+        super().__init__(flop1=flop1, flop2=flop2, turn1=turn1, turn2=turn2)
         self.river1, self.river2 = self.organise_river()
 
     def detect_river_nums_and_suit(self):

@@ -1225,6 +1225,30 @@ class AnalyseFlopDecision:
                         if not has_it_been_three_bet:
                             return 'CALL', False
 
+        # SEMI BLUFF
+        # new_bot_run41
+        # I have THIRD nut flush, and other board I have nut straight with higher straight redraw and nut flush draw, closed flop.
+        # Add scenario that I have top set, get it in.
+        if (AMHOF.flopped_nut_straight_flop1 and AMHOF.flopped_nut_wrap_on_any_flop1 and AMHOF.flopped_nut_flush_draw_flop1 and
+                AMHOF.flopped_flush_above_ten_flop2 and AMHOF.num_list[AMHOF.suit_list.index(AMHOF.nut_flush_suit_flop2)] >= 12) or \
+            (AMHOF.flopped_nut_straight_flop2 and AMHOF.flopped_nut_wrap_on_any_flop2 and AMHOF.flopped_nut_flush_draw_flop2 and
+                AMHOF.flopped_flush_above_ten_flop1 and AMHOF.num_list[AMHOF.suit_list.index(AMHOF.nut_flush_suit_flop1)] >= 12):
+            if not guy_to_right_bet_size:
+                return 'BET', False
+
+        # Same as above but I have top set on the flush completed board
+        if (AMHOF.flopped_nut_straight_flop1 and AMHOF.flopped_nut_wrap_on_any_flop1 and AMHOF.flopped_nut_flush_draw_flop1 and
+                AMHOF.flopped_what_set_flop2=='top') or \
+            (AMHOF.flopped_nut_straight_flop2 and AMHOF.flopped_nut_wrap_on_any_flop2 and AMHOF.flopped_nut_flush_draw_flop2 and
+                AMHOF.flopped_what_set_flop1=='top'):
+            if not guy_to_right_bet_size:
+                return 'BET', False
+            else:
+                # I don't love it if three-bet (I think) or maybe I do have enough, you are drawing to the nuts
+                # TODO: consider calling even if 3-bet.
+                if not has_it_been_three_bet:
+                    return 'CALL', False
+
         # Check/Folding
         if guy_to_right_bet_size:
             return 'FOLD', False
@@ -3364,6 +3388,22 @@ class AnalyseFlopDecision:
                 # and this is NOT the right play, better to take free card if checked to you, even if IP
                 if guy_to_right_bet_size and not has_it_been_three_bet:
                     return 'CALL', False
+
+        # new_bot_run41 AKQJ10 wrap on both flops; one is rainbow other not.
+        # I have two pair too on rainbow and overpair on other.
+        if ((AMHOF.AKQJ10_wrap_on_rainbow_flop1_board and AMHOF.AKQJ10_wrap_flop2) or (AMHOF.AKQJ10_wrap_on_rainbow_flop2_board and AMHOF.AKQJ10_wrap_flop1) and
+                (AMHOF.flopped_any_two_pair_flop1 and AMHOF.overpair_on_flop2) or (AMHOF.flopped_any_two_pair_flop2 and AMHOF.overpair_on_flop1)):
+            if not guy_to_right_bet_size:
+                return 'BET', False
+            else:
+                # TODO: consider 3-bet? if SPR higher. In particular if I call and there is SPR of say >= 4 (I think) then should call
+                #   or any SPR where a bet and call on the turn will leave an SPR of 1 on the river.
+                if not has_it_been_three_bet:
+                    return 'CALL', False
+                else:
+                    if my_SPR_before_any_betting <= 4 or highest_SPR_of_other_players_in_pot <= 4:
+                        return 'CALL', False
+
 
         # dr16_scenario1 nut flush draw on one flop, one-toned flush.
         # Other flop open-ended nut straight draw with top pair

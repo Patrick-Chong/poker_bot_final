@@ -60,7 +60,7 @@ def all_in_checker():
     """
 
 
-def click_fold_call_bet(big_blind, action, chips_detection, my_position, has_it_been_three_bet,
+def click_fold_call_bet(action, chips_detection, my_position, has_it_been_three_bet,
                         check_raise_conditions_met=False, guy_to_right_bet_size=0,
                         expected_street=None, SPR_of_table_not_including_me={}, it_is_my_turn=False,
                         biggest_bet=0, pot_size=0, fold_tracker={}):

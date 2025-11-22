@@ -2797,22 +2797,15 @@ class AnalyseTurnDecision:
                         if sum(chips_detection[opp] for opp in chips_detection if opp != my_position) >= 2:
                             return True, 'CALL', False
 
-        # Bot_run41_scenario1; same nut flush draw both turns, set as well on one
+        # Bot_run41_scenario1; same nut flush draw both turns, set as well on one but straight completed on it;
+        # other turn nothing completed.
+        # IMPORTANTLY the guy who did the real bet has SPR >=3/3.5, and so do I - i.e. I need implied odds to make this call!
         if AMHOT.turned_nut_flush_draw_turn1 and AMHOT.turned_nut_flush_draw_turn2:
-            if guy_to_right_bet_size:
-                if AMHOT.turned_some_set_turn1 or AMHOT.turned_some_set_turn2:
-                    return True, 'BET', False
-                # Prepared to CALL it off, but CALL if normal bet, better than raising as you still only have a draw.
-                if not has_it_been_three_bet:
-                    return True, 'CALL', False
-            else:
-                # If I am OOP, if no one bet on the flop, then I think it's okay to BET on the turn.
-                # If there was a bettor on the flop, I prefer calling a BET.
-                if AMHOT.turned_some_wrap_draw_turn1 or AMHOT.turned_some_wrap_draw_turn2 or AMHOT.turned_any_straight_draw_turn1 or AMHOT.turned_any_straight_draw_turn2:
-                    if in_position:
-                        return True, 'BET', False
-                    if extra_information.get('checked_on_flop'):
-                        return True, 'BET', False
+            if (AMHOT.turned_some_set_turn1 and AMHOT.did_straight_complete_on_turn1) or (AMHOT.turned_some_set_turn2 and AMHOT.did_straight_complete_on_turn2):
+                if guy_to_right_bet_size and not has_it_been_three_bet:
+                    if higest_SPR_of_other_players_in_pot >= 3 and my_SPR_before_any_betting >= 3:
+                        return True, 'CALL', False
+
 
         # VERY SIMILAR TO ABOVE SCENARIO
         # bot_run21_2_scenario1 nut flush draw both turns, and nut wrap one turn, other

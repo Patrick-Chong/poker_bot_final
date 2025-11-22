@@ -32,9 +32,8 @@ def detect_if_cards_in_hand(my_position):
 	"""
 	# App coordinates
 	big_ss = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/big_ss.png",
-								  region=(545, 375, 815, 1030))
+			region=(545, 375, 815, 1030))
 	# big_ss.show()
-	# breakpoint()
 
 	# Grab stacks from each position in the ssAdd commentMore actions
 	image_all_stacks = Image.open(f"{sys.path[0]}/photo_dump/big_ss.png")
@@ -118,8 +117,13 @@ def get_total_pot_including_bets(image_all_stacks, big_blind):
         logging.info(f'total_pot_size looks like {total_pot_size}')
         return total_pot_size
     except:
-        print(f'total_pot_size could not be detected, it looks like {total_pot_size}')
-        return None
+        os.system(f"echo 'total_pot_size could not be detected, please look at what it is detected as in logs'")
+        os.system(f"say 'total_pot_size could not be detected, please look at what it is detected as in logs'")
+
+        print(f'total_pot_size detected as {total_pot_size}')
+        logging.info(f'total_pot_size detected as {total_pot_size}')
+
+        return 9
 
 
 def get_pot_size(image_all_stacks):
@@ -190,7 +194,7 @@ def adjust_pot_size(stack_tracker, pot_size, total_pot_incl_bets):
 			return pot_size / 100
 
 	# see new_bot_run14_scenario3
-	if pot_size*80 <= total_pot_incl_bets:
+	if pot_size * 80 <= total_pot_incl_bets:
 		pot_size = pot_size * 100
 	return pot_size
 
@@ -326,7 +330,6 @@ def screenshot_to_float(screenshot_stack, first_run_stacks, big_blind):
                         if stacks_greater_10x_stack_before_adding_decimal >= 2:
                             cleaned_stack = cleaned_stack.replace('.', '')
 
-
     # Rounding stack to 2 decimal places
     if '.' in cleaned_stack:
         decimal_index = cleaned_stack.index('.')
@@ -384,7 +387,6 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
                 cropped_im = image_all_stacks.crop(stack_position)
                 # cropped_im.show()
 
-
                 cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png")
                 cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/stack{pos}.png"
                 im = Image.open(cropped_im_path)
@@ -426,8 +428,7 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
                               f'like this the FIRST time: {first_run_stacks}, trying to detect a second time')
                         logging.info(f'first_street_stacks could not be detected first time, looks '
                                      f'like this the FIRST time: {first_run_stacks}, trying to detect a second time')
-                        first_run_stacks = get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind,
-                                                                                         second_attempt=True)
+                        first_run_stacks = get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind,second_attempt=True)
                         break
                     else:
                         print(f'tried to detect first_street_stacks twice but could not, looks '
