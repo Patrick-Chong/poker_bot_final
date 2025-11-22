@@ -1007,7 +1007,7 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_second_nut_flush_draw_flop2 = self.flopped_nut_flush_draw_generator[3]
 
         self.flopped_any_flush_draw_gen = self.any_flush_draw()
-        self.flopped_any_flush_draw_flop1 = True if self.flopped_nut_flush_draw_flop2 or self.flopped_any_flush_draw_gen[0] else False
+        self.flopped_any_flush_draw_flop1 = True if self.flopped_nut_flush_draw_flop1 or self.flopped_any_flush_draw_gen[0] else False
         self.flopped_any_flush_draw_flop2 = True if self.flopped_nut_flush_draw_flop2 or self.flopped_any_flush_draw_gen[1] else False
 
         # flopped 10 high flush draw
