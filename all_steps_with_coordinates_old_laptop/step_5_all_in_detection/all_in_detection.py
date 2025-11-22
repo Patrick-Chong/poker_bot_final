@@ -80,6 +80,9 @@ def all_in_likely_detected(streets_completed, street_we_are_on):
             if street_we_are_on  == 'on_flop':
                 return True
             return False
+        # TODO: remove below once I know that it works;
+        #   should run through it quite often because anytime we get to river
+        #   without me folding.
         street_we_are_on = determine_on_what_street()
         if street_we_are_on == 'on_flop':
             return True
@@ -88,8 +91,8 @@ def all_in_likely_detected(streets_completed, street_we_are_on):
         time.sleep(1)
     if been_on_river:
         while street_we_are_on != 'on_flop':
-            os.system("echo 'Waiting for flop'")
-            os.system("say 'Waiting for flop'")
+            os.system("echo 'River has ended Waiting for flop'")
+            os.system("say 'River has ended Waiting for flop'")
             street_we_are_on = determine_on_what_street()
             time.sleep(1)
         return True
@@ -105,17 +108,13 @@ def all_in_likely_detected(streets_completed, street_we_are_on):
 
         if all_in_white_card_detection():
             # CARDS are turned over here on flop or turn, so we wait until new hand detected based on same white detection
-            # print('All in white card has been detected, moving to detect NOT white right after')
-            # logging.info('All in white card has been detected, moving to detect NOT white right after')
-            os.system("echo 'All in white card has been detected, moving to detect NOT white right after'")
-            os.system("say 'All in white card has been detected, moving to detect NOT white right after'")
+            print('All in white card has been detected, moving to detect NOT white right after')
+            logging.info('All in white card has been detected, moving to detect NOT white right after')
 
             # Wait until new hand detected based on same white detection NOT being detected, and then simply move to new hand
             while not all_in_white_card_stop_being_detection():
-                # print('Waiting for all-in to be over by detecting NON WHITE on my hand')
-                # logging.info('Waiting for all-in to be over by detecting NON WHITE on my hand')
-                os.system("echo 'Waiting for all-in to be over by detecting NON WHITE on my hand'")
-                os.system("say 'Waiting for all-in to be over by detecting NON WHITE on my hand'")
+                print('Waiting for all-in to be over by detecting NON WHITE on my hand')
+                logging.info('Waiting for all-in to be over by detecting NON WHITE on my hand')
                 time.sleep(1.5)
             return True
         time.sleep(2)
