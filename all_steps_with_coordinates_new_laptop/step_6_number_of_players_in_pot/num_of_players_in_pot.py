@@ -134,6 +134,8 @@ def all_in_white_card_stop_being_detection():
 	return False
 
 
+all_in_white_card_stop_being_detection()
+
 # all_in_white_card_detection()
 
 # print(f"fold_tracker is"
