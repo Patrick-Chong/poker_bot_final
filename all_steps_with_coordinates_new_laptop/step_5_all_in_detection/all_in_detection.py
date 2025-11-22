@@ -88,7 +88,12 @@ def all_in_likely_detected(streets_completed, street_we_are_on):
         os.system("echo 'On river, waiting for flop or my turn to act'")
         os.system("say 'On river, waiting for flop or my turn to act'")
         time.sleep(1)
-    if street_we_are_on == 'on_flop' and been_on_river:
+    if been_on_river:
+        while street_we_are_on != 'on_flop':
+            os.system("echo 'Waiting for flop'")
+            os.system("say 'Waiting for flop'")
+            street_we_are_on = determine_on_what_street()
+            time.sleep(1)
         return True
 
     # So we remain in this loop to check if all-in has been detected until either it is my turn to act again (on current street)
