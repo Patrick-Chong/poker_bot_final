@@ -1120,9 +1120,11 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
           f'\nam_i_in_position_to_bettor ={am_i_in_position_to_bettor} '
           f'\nextra_information = {extra_information}'
           f'\naction_on_river = {action_on_river}')
-    all_in_likely = all_in_detection(stack_tracker_my_turn_on_river, biggest_bet, my_position, guy_to_right_bet_size,
-                                     has_it_been_three_bet, action_on_river, street_we_are_on, streets_completed,
-                                     fold_tracker, pot_size)
+    all_in_likely = False
+    if action_on_river != 'FOLD':
+        all_in_likely = all_in_detection(stack_tracker_my_turn_on_river, biggest_bet, my_position, guy_to_right_bet_size,
+                                         has_it_been_three_bet, action_on_river, street_we_are_on, streets_completed,
+                                         fold_tracker, pot_size)
     return action_on_river, extra_information, stack_tracker_my_turn_on_river, all_in_likely
 
 
