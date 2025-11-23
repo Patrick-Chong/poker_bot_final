@@ -85,18 +85,15 @@ def all_in_likely_detected(streets_completed, street_we_are_on):
         street_we_are_on = determine_on_what_street()
         if street_we_are_on == 'on_flop':
             return True
-        # TODO: remove below once I know that it works;
-        #   should run through it quite often because anytime we get to river
-        #   without me folding.
-        os.system("echo 'On river, waiting for flop or my turn to act'")
-        os.system("say 'On river, waiting for flop or my turn to act'")
-        time.sleep(1)
+        print('On river, waiting for flop or my turn to act')
+        logging.info('On river, waiting for flop or my turn to act')
+        time.sleep(0.5)
     if been_on_river:
         while street_we_are_on != 'on_flop':
-            os.system("echo 'River has ended Waiting for flop'")
-            os.system("say 'River has ended Waiting for flop'")
+            print('River has ended Waiting for flop')
+            logging.info('River has ended Waiting for flop')
             street_we_are_on = determine_on_what_street()
-            time.sleep(1)
+            time.sleep(0.5)
         return True
 
     # So we remain in this loop to check if all-in has been detected until either it is my turn to act again (on current street)
