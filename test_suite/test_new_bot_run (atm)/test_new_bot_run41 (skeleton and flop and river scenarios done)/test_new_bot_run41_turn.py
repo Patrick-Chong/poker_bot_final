@@ -101,7 +101,7 @@ class TestScenarios(TestTurnScenarios):
 
         It is now folding after correcting the above.
 
-        TODO: NEED TO GO OVER ALL OF THE EXISTING SCENARIOS CODED AND MAKE SURE THEY ARE 'CORRECT' WITH MY MOST RECENT KNOWLEDGE.
+        TODO: NEED TO GO OVER ALL OF THE EXISTING SCENARIOS CODED AND MAKE SURE THEY ARE 'CORRECT' WITH MY CURRENT KNOWLEDGE.
         """
         my_position = 2
         num_list = [14, 14, 14, 9, 9, 5]

@@ -944,7 +944,8 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
     extra_information['pot_size_on_turn'] = pot_size
     extra_information['total_pot_incl_bets_on_turn'] = total_pot_incl_bets
     logging.info('##### TURN ANALYSIS RESULTS #####')
-    logging.info( f'\nturn1, turn2 = {AMHOT.turn1}, {AMHOT.turn2}'
+    logging.info(f'\nflop1, flop2 = {AMHOF.flop1}, {AMHOF.flop2}'
+                f'\nturn1, turn2 = {AMHOT.turn1}, {AMHOT.turn2}'
                 f'\npot_size = {pot_size} '
                 f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
                 f'\nbiggest_bet = {biggest_bet} '
@@ -963,7 +964,8 @@ def run_this_on_the_turn_app_dot_py(my_position, num_list, suit_list, extra_info
                 f'\nextra_information = {extra_information}'
                 f'\n # action_on_turn = {action_on_turn}'
                 )
-    print(f'\nturn1, turn2 = {AMHOT.turn1}, {AMHOT.turn2}'
+    print(f'\nflop1, flop2 = {AMHOF.flop1}, {AMHOF.flop2}'
+          f'\nturn1, turn2 = {AMHOT.turn1}, {AMHOT.turn2}'
           f'\npot_size = {pot_size} '
           f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
           f'\nbiggest_bet = {biggest_bet} '
@@ -1079,7 +1081,9 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
 
     extra_information['my_on_river_action'] = action_on_river
     logging.info('##### RIVER ANALYSIS RESULTS #####')
-    logging.info(f'\nriver1, river2 = {AMHOR.river1}, {AMHOR.river2}'
+    logging.info(f'\nflop1, flop2 = {AMHOF.flop1}, {AMHOF.flop2}'
+                f'\nturn1, turn2 = {AMHOT.turn1}, {AMHOT.turn2}'
+                f'\nriver1, river2 = {AMHOR.river1}, {AMHOR.river2}'
                 f'\npot_size = {pot_size} '
                 f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
                 f'\nbiggest_bet = {biggest_bet} '
@@ -1097,7 +1101,9 @@ def run_this_on_the_river_app_dot_py(my_position, num_list, suit_list, extra_inf
                 f'\nextra_information = {extra_information}'
                 f'\n # action_on_river = {action_on_river}'
                 )
-    print(f'\nriver1, river2 = {AMHOR.river1}, {AMHOR.river2}'
+    print(f'\nflop1, flop2 = {AMHOF.flop1}, {AMHOF.flop2}'
+          f'\nturn1, turn2 = {AMHOT.turn1}, {AMHOT.turn2}'
+          f'\nriver1, river2 = {AMHOR.river1}, {AMHOR.river2}'
           f'\npot_size = {pot_size} '
           f'\ntotal_pot_incl_bets = {total_pot_incl_bets} '
           f'\nbiggest_bet = {biggest_bet} '

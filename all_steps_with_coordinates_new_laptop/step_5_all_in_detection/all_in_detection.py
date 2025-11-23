@@ -77,7 +77,8 @@ def all_in_likely_detected(streets_completed, street_we_are_on):
     while street_we_are_on == 'on_river':
         been_on_river = True
         if is_it_my_turn_to_act():
-            # FIXED - what if it moves to the flop, and it is my turn to act without finishing hand? it has happened recently
+            # FIXED - what if it moves to the flop,
+            # and it is my turn to act without finishing hand? it has happened recently
             street_we_are_on = determine_on_what_street()
             if street_we_are_on == 'on_flop':
                 return True
@@ -89,11 +90,14 @@ def all_in_likely_detected(streets_completed, street_we_are_on):
         logging.info('On river, waiting for flop or my turn to act')
         time.sleep(0.5)
     if been_on_river:
+        count_log = 0
         while street_we_are_on == 'on_river':
+            if count_log == 0:
+                print('River has ended Waiting for flop')
+                logging.info('River has ended Waiting for flop')
             street_we_are_on = determine_on_what_street()
-            if street_we_are_on != 'on_river':
-                return True
-            time.sleep(0.5)
+            time.sleep(0.2)
+            count_log += 1
         return True
 
     # So we remain in this loop to check if all-in has been detected until either it is my turn to act again (on current street)

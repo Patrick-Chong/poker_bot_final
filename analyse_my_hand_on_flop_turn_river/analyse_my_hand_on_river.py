@@ -871,6 +871,20 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
             if guy_to_right_bet_size and not has_it_been_three_bet and extra_information.get('checked_on_turn'):
                 return 'CALL', False
 
+        # new_bot_run41_scenario1;
+        # Second nut straight on the turn and flush completed on other turn, it was checked short-handed.
+        # someone bet on the river, I should call for sure; in this case my SPR is just shy of 2.5
+        # TODO: I can see hwo I could be dominated if someone had nut straight and nut flush on turn and checking to faint weakness
+        #   need to add something to prevent this -> SPR check? But IDK
+        if (AMHOR.rivered_second_nut_straight_river1 and AMHOR.did_i_river_flush_on_river2 == 'some'
+            and AMHOT.turned_second_nut_straight_turn1 and AMHOT.turned_some_flush_turn2) or \
+                (AMHOR.rivered_second_nut_straight_river2 and AMHOR.did_i_river_flush_on_river1 == 'some'
+                 and AMHOT.turned_second_nut_straight_turn2 and AMHOT.turned_some_flush_turn1):
+            if extra_information.get('checked_on_turn'):
+                if no_players_in_pot <= 3:
+                    if guy_to_right_bet_size and not has_it_been_three_bet:
+                        return 'CALL', False
+
         # check/fold - I don't have a strong enough hand
         if not guy_to_right_bet_size:
             return 'CALL', False
