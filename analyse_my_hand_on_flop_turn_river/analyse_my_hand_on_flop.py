@@ -3397,8 +3397,8 @@ class AnalyseFlopDecision:
 
         # new_bot_run41 AKQJ10 wrap on both flops; one is rainbow other not.
         # I have two pair too on rainbow and overpair on other.
-        if ((AMHOF.AKQJ10_wrap_on_rainbow_flop1_board and AMHOF.AKQJ10_wrap_flop2) or (AMHOF.AKQJ10_wrap_on_rainbow_flop2_board and AMHOF.AKQJ10_wrap_flop1) and
-                (AMHOF.flopped_any_two_pair_flop1 and AMHOF.overpair_on_flop2) or (AMHOF.flopped_any_two_pair_flop2 and AMHOF.overpair_on_flop1)):
+        if (((AMHOF.AKQJ10_wrap_on_rainbow_flop1_board and AMHOF.AKQJ10_wrap_flop2) or (AMHOF.AKQJ10_wrap_on_rainbow_flop2_board and AMHOF.AKQJ10_wrap_flop1)) and
+                ((AMHOF.flopped_any_two_pair_flop1 and AMHOF.overpair_on_flop2) or (AMHOF.flopped_any_two_pair_flop2 and AMHOF.overpair_on_flop1))):
             if not guy_to_right_bet_size:
                 return 'BET', False
             else:
