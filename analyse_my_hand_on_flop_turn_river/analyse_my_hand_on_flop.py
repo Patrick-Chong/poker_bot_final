@@ -2345,9 +2345,9 @@ class AnalyseFlopDecision:
         # Should call at least once, say SPR is higher than 5 in code.
         if (AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_top_two_pair_flop2 and AMHOF.nothing_completed_flop2) or \
                 (AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.flopped_top_two_pair_flop1 and AMHOF.nothing_completed_flop1):
-            if my_SPR_before_any_betting >= 5 and lowest_spr_of_bettors_and_callers >= 5:
-                if number_of_bettors_and_callers >= 2:
-                    if guy_to_right_bet_size and not has_it_been_three_bet:
+            if guy_to_right_bet_size and not has_it_been_three_bet:
+                if my_SPR_before_any_betting >= 5 and lowest_spr_of_bettors_and_callers >= 5:
+                    if number_of_bettors_and_callers >= 2:
                         return True, 'CALL', False
                 elif number_of_bettors_and_callers == 1:  # heads up; less value so check SPR is higher
                     if my_SPR_before_any_betting >= 13 and lowest_spr_of_bettors_and_callers >= 13:

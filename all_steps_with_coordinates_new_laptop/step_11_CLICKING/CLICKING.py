@@ -76,6 +76,14 @@ def click_fold_call_bet(action, chips_detection, my_position, has_it_been_three_
     to False, because it means I will be raising their bet anyway.
     And whether someone bets behind me or in front of me, the computer treats it the same.
     """
+    if guy_to_right_bet_size and action == 'CALL':
+        os.system("echo 'Calling a bet please look'")
+        os.system("echo 'Calling a bet please look'")
+
+    if action == 'BET':
+        os.system("echo 'Betting please look'")
+        os.system("echo 'Betting please look'")
+
     ### ONLY here if it is FOLDING because we have moved to older street OR
     # something went wrong in detection; hence IT IS NOT MY TURN!
     if not it_is_my_turn:
