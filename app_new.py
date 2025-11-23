@@ -446,6 +446,24 @@ def check_real_raise(biggest_bet, pot_size, has_it_been_three_bet):
     return True
 
 
+def fix_stack_more_than_thousand(v):
+    """If a stack is more than 1000, something is not right - don't think I've seen this ever, or extremely rarely on 3/6 tables
+    stack_trackers are floats, so need conversion to string to play around with the decimals"""
+    # Convert float to string
+    if isinstance(v, float):
+        v = str(v)
+    # Fix values over 1000
+    try:
+        if float(v) > 1000:
+            v = v.replace('.', '')
+            v = v[:2] + '.' + v[2:]
+        v = float(v)
+    except Exception:
+        pass
+    return v
+
+
+
 def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn, my_position,
                             fold_tracker, chips_detection, pot_size, second_attempt=False, total_pot_incl_bets=0):
     """
@@ -472,17 +490,8 @@ def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn
 
     # new_bot_run41_scenario3; if we have 4 digits no matter what table, you know that is the stack that is too big,
     # So let's adjust it here first before going into the below
-    # for pos in stack_tracker_start_of_street:
-    #     if float(stack_tracker_start_of_street[
-    #                  pos]) > 1000:  # initially had the condition that '.' not in the stack, but it detected 73327.0
-    #         stack_tracker_start_of_street[pos] = stack_tracker_start_of_street[pos].replace('.',
-    #                                                                                         '')  # remove decimal first, it is wrongly placed
-    #         stack_tracker_start_of_street[pos] = stack_tracker_start_of_street[pos] + '.' + \
-    #                                              stack_tracker_start_of_street[pos]
-    # for pos in stack_tracker_my_turn:
-    #     if float(stack_tracker_my_turn[pos]) > 1000:
-    #         stack_tracker_my_turn[pos] = stack_tracker_my_turn[pos].replace('.', '')
-    #         stack_tracker_my_turn[pos] = stack_tracker_my_turn[pos] + '.' + stack_tracker_my_turn[pos]
+    stack_tracker_start_of_street = {k: fix_stack_more_than_thousand(v) for k, v in stack_tracker_start_of_street.items()}
+    stack_tracker_my_turn = {k: fix_stack_more_than_thousand(v) for k, v in stack_tracker_my_turn.items()}
 
     # TODO: see bot_run8_scenario1 on flop, it went the wrong way by multiplying by 100 when it should have divided by 100.
     # SO we should compare the stack to other stacks to decide whether to multiply the smaller one by 100 or,
