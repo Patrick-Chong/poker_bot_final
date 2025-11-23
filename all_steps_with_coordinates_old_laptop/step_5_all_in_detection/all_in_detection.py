@@ -75,27 +75,24 @@ def all_in_likely_detected(streets_completed, street_we_are_on):
     while street_we_are_on == 'on_river':
         been_on_river = True
         if is_it_my_turn_to_act():
-            # FIXED - what if it moves to the flop, and it is my turn to act without finishing hand? it has happened recently
+            # FIXED - what if it moves to the flop,
+            # and it is my turn to act without finishing hand? it has happened recently
             street_we_are_on = determine_on_what_street()
-            if street_we_are_on  == 'on_flop':
+            if street_we_are_on == 'on_flop':
                 return True
             return False
         street_we_are_on = determine_on_what_street()
         if street_we_are_on == 'on_flop':
             return True
-        os.system(
-            f"echo 'On river, waiting for flop or my turn to act'")
-        os.system(
-            f"say 'On river, waiting for flop or my turn to act'")
+        print('On river, waiting for flop or my turn to act')
+        logging.info('On river, waiting for flop or my turn to act')
         time.sleep(0.5)
     if been_on_river:
         count_log = 0
-        while street_we_are_on != 'on_flop':
+        while street_we_are_on == 'on_river':
             if count_log == 0:
-                os.system(
-                    f"echo 'River has ended Waiting for flop'")
-                os.system(
-                    f"say 'River has ended Waiting for flop'")
+                print('River has ended Waiting for flop')
+                logging.info('River has ended Waiting for flop')
             street_we_are_on = determine_on_what_street()
             time.sleep(0.2)
             count_log += 1
