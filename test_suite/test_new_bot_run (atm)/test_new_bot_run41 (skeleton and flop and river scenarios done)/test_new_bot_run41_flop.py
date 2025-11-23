@@ -139,13 +139,15 @@ class TestScenarios(TestFlopScenarios):
 
 
 
-# scenario3 24:27
+# scenario3 23:45
     def test_bot_run_scenario3(self):
         """
-        TODO: change below - 2) done, need to do 1)
+        TODO: change below - 2) done, need to do 1) (BOTH FIXED)
         TWO THINGS:
         1)
-        Pointless calling if both flops are completed and I have nothing on either flops
+        Pointless calling if both flops are completed and I have nothing on either flops;
+        WEIRD I do have provisions that says if both flops completed and I have nothing rated then treat it as a BET, even if it is min bet.
+        OKAY logic was a bit off, but got it right now.
 
         2)
         Why is 3-bet being detected???
@@ -157,9 +159,7 @@ class TestScenarios(TestFlopScenarios):
     # scenario4 39:53
     def test_bot_run_scenario4(self):
         """
-        TODO: change below
-
-        Add to special scenario.
+        Add to special scenario. ADDED.
 
         N.B.
         CODEWISE:
@@ -170,24 +170,30 @@ class TestScenarios(TestFlopScenarios):
         it's just a cooler, on the flop look how good you were, if the act did not hit on the turn, the guy
         would for sure continue too.
         """
-        my_position = 3
-        num_list = [14, 13, 13, 11, 10, 8]
-        suit_list = ['S', 'S', 'H', 'C', 'S', 'H']
+        my_position = 2
+        num_list = [13, 10, 10, 5, 4, 3]
+        suit_list = ['D', 'C', 'D', 'D', 'S', 'C']
         big_blind = 0.2
 
-        flop1, flop2 = [[12, 'S'], [11, 'H'], [8, 'C']], [[12, 'D'], [10, 'D'], [7, 'C']]
-        pot_size = 4.2
-        total_pot_incl_bets = 5.1
+        flop1, flop2 = [[11, 'H'], [10, 'H'], [5, 'C']], [[14, 'D'], [12, 'D'], [9, 'D']]
+        pot_size = 1.5
+        total_pot_incl_bets = 1.5
         biggest_bet = 0
-        chips_detection = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False}
+        stack_tracker_start_of_street = {2: 45.94, 3: 27.44, 4: 120.54, 5: 31.12, 6: 29.85, 1: 72.48}
+        stack_tracker_my_turn_on_flop = {2: 45.94, 3: 27.44, 4: 120.54, 5: 31.12, 6: 29.85, 1: 72.48}
+        chips_detection = {2: False, 3: False, 4: False, 5: False, 6: False, 1: False}
         guy_to_right_bet_size = False
         has_it_been_three_bet = False
-        no_players_to_act_ahead_of_me = 3
-        no_players_in_pot = 5
-        my_SPR_before_any_betting = 6.3
-        SPR_of_table_not_including_me = {2: 0.0, 3: 0.0, 4: 23.15, 5: 30.01, 6: 40.88}
+        fold_tracker = {3: False, 4: False, 5: False, 6: False, 1: False, 2: False}
+        no_players_to_act_ahead_of_me = 4
+        no_players_in_pot = 6
+        my_SPR_before_any_betting = 30.63
+        SPR_of_table_not_including_me = {3: 18.29, 4: 80.36, 5: 20.75, 6: 19.9, 1: 48.32}
         am_i_in_position_to_bettor = False
-        extra_information = {}
+        extra_information = {'my_on_flop_action': 'BET', 'i_bet_on_flop': True, 'opp_bet_on_flop': False,
+                             'checked_on_flop': False, 'pos_of_bettor_on_flop': None, 'pot_size_on_flop': 1.5,
+                             'total_pot_incl_bets_on_flop': 1.5}
+        # action_on_flop = BET
 
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list,
                                                                                                         suit_list,
@@ -210,31 +216,42 @@ class TestScenarios(TestFlopScenarios):
     # scenario5 47:01
     def test_bot_run_scenario5(self):
         """
-        TODO: change below
-
         Interesting 3-bet call, I don't hate it, I don't love it.
         I would call in real life tbf.
 
         Though I would prefer the nut wrap.
+
+        It is running through general code where strong_draw + strong_draw -> CALL a three-bet.
+        TBF it's rating non-dominated rap on rainbow flop as strong draw, which is arguable.
+
+        I've removed it from calling three-bets I want to have something made if money is likely going in.
         """
-        my_position = 3
-        num_list = [14, 13, 13, 11, 10, 8]
-        suit_list = ['S', 'S', 'H', 'C', 'S', 'H']
+        my_position = 1
+        num_list = [11, 10, 6, 6, 5, 2]
+        suit_list = ['H', 'S', 'S', 'H', 'D', 'C']
         big_blind = 0.2
 
-        flop1, flop2 = [[12, 'S'], [11, 'H'], [8, 'C']], [[12, 'D'], [10, 'D'], [7, 'C']]
-        pot_size = 4.2
-        total_pot_incl_bets = 5.1
-        biggest_bet = 0
-        chips_detection = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False}
-        guy_to_right_bet_size = False
-        has_it_been_three_bet = False
-        no_players_to_act_ahead_of_me = 3
-        no_players_in_pot = 5
-        my_SPR_before_any_betting = 6.3
-        SPR_of_table_not_including_me = {2: 0.0, 3: 0.0, 4: 23.15, 5: 30.01, 6: 40.88}
+        flop1, flop2 = [[13, 'H'], [4, 'D'], [3, 'C']], [[11, 'C'], [4, 'S'], [3, 'D']]
+        pot_size = 2.4
+        total_pot_incl_bets = 14.4
+        biggest_bet = 9.600000000000001
+        stack_tracker_start_of_street = {1: 43.59, 2: 20.84, 3: 9.6, 4: 29.53, 5: 24.55, 6: 83.11}
+        stack_tracker_my_turn_on_flop = {1: 43.59, 2: 20.84, 3: 7.2, 4: 19.93, 5: 0, 6: 0}
+        chips_detection = {1: False, 2: False, 3: True, 4: True, 5: False, 6: False}
+        guy_to_right_bet_size = True
+        has_it_been_three_bet = True
+        fold_tracker = {2: False, 3: False, 4: False, 5: True, 6: True, 1: False}
+        no_players_to_act_ahead_of_me = 1
+        no_players_in_pot = 4
+        my_SPR_before_any_betting = 18.16
+        SPR_of_table_not_including_me = {2: 8.68, 3: 4.0, 4: 12.3, 5: 10.23, 6: 34.63}
         am_i_in_position_to_bettor = False
-        extra_information = {}
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': True,
+                             'checked_on_flop': False, 'pos_of_bettor_on_flop': 4, 'pot_size_on_flop': 2.4,
+                             'total_pot_incl_bets_on_flop': 14.4, 'i_bet_on_turn': False, 'opp_bet_on_turn': True,
+                             'checked_on_turn': False, 'pos_of_bettor_on_turn': 4, 'pot_size_on_turn': 4.5,
+                             'total_pot_incl_bets_on_turn': 7.5}
+        # action_on_flop = CALL
 
         hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOF = self.set_up_fill_flop_ratings(num_list,
                                                                                                         suit_list,

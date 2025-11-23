@@ -326,25 +326,31 @@ def check_real_bet(biggest_bet, pot_size, stack_tracker_start_of_street,
             logging.info(f'Real bet detected on {street_we_are_on}')
             return True
         else:
-            # Bet is less than 30% of the pot, so check if I have anything rated to continue
-            if not any(hand_ratings_board1_summary[rated] for rated in hand_ratings_board1_summary) and not any(
-                    hand_ratings_board2_summary[rated] for rated in hand_ratings_board2_summary):
-
-                if street_we_are_on=='on_flop' and (not AMHOF.nothing_completed_flop1 and not AMHOF.nothing_completed_flop2):
+            # Bet is less than 30% of the pot, if BOTH flops are completed then check if I have anything rated, otherwise no point continuing
+            if street_we_are_on == 'on_flop' and (
+                    not AMHOF.nothing_completed_flop1 and not AMHOF.nothing_completed_flop2):
+                if not any(hand_ratings_board1_summary[rated] for rated in hand_ratings_board1_summary) and not any(
+                        hand_ratings_board2_summary[rated] for rated in hand_ratings_board2_summary):
                     print('# Fake bet detected, but I have nothing rated and both flops completed, FOLDING')
                     logging.info('# Fake bet detected, but I have nothing rated and both flops completed, FOLDING')
                     return True
-                elif street_we_are_on=='on_turn' and (not AMHOT.nothing_completed_turn1 and not AMHOT.nothing_completed_turn2):
+            elif street_we_are_on == 'on_turn' and (
+                    not AMHOT.nothing_completed_turn1 and not AMHOT.nothing_completed_turn2):
+                if not any(hand_ratings_board1_summary[rated] for rated in hand_ratings_board1_summary) and not any(
+                        hand_ratings_board2_summary[rated] for rated in hand_ratings_board2_summary):
                     print('# Fake bet detected, but I have nothing rated and both turns completed, FOLDING')
                     logging.info('# Fake bet detected, but I have nothing rated and both turns completed, FOLDING')
                     return True
-                elif street_we_are_on=='on_river' and (not AMHOR.nothing_completed_river1 and not AMHOR.nothing_completed_river2):
+            elif street_we_are_on == 'on_river' and (
+                    not AMHOR.nothing_completed_river1 and not AMHOR.nothing_completed_river2):
+                if not any(hand_ratings_board1_summary[rated] for rated in hand_ratings_board1_summary) and not any(
+                        hand_ratings_board2_summary[rated] for rated in hand_ratings_board2_summary):
                     print('# Fake bet detected, but I have nothing rated and both river completed, FOLDING')
                     logging.info('# Fake bet detected, but I have nothing rated and both river completed, FOLDING')
                     return True
 
-            print('Fake bet detected and either I have something rated or nothing completed, so continue')
-            logging.info('Fake bet detected and either I have something rated or nothing completed, so continue')
+            print('Fake bet detected and either I have something rated or nothing completed on at least one flop, so continue')
+            logging.info('Fake bet detected and either I have something rated or nothing completed on at least one flop, so continue')
             return False
     return False
 
@@ -445,6 +451,23 @@ def check_real_raise(biggest_bet, pot_size, has_it_been_three_bet):
     return True
 
 
+def fix_stack_more_than_thousand(v):
+    """If a stack is more than 1000, something is not right - don't think I've seen this ever, or extremely rarely on 3/6 tables
+    stack_trackers are floats, so need conversion to string to play around with the decimals"""
+    # Convert float to string
+    if isinstance(v, float):
+        v = str(v)
+    # Fix values over 1000
+    try:
+        if float(v) > 1000:
+            v = v.replace('.', '')
+            v = v[:2] + '.' + v[2:]
+        v = float(v)
+    except Exception:
+        pass
+    return v
+
+
 def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn, my_position,
                             fold_tracker, chips_detection, pot_size, second_attempt=False, total_pot_incl_bets=0):
     """
@@ -469,15 +492,8 @@ def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn
 
     # new_bot_run41_scenario3; if we have 4 digits no matter what table, you know that is the stack that is too big,
     # So let's adjust it here first before going into the below
-    for pos in stack_tracker_start_of_street:
-        if float(stack_tracker_start_of_street[pos]) > 1000:  # initially had the condition that '.' not in the stack, but it detected 73327.0
-            stack_tracker_start_of_street[pos] = stack_tracker_start_of_street[pos].replace('.', '')  # remove decimal first, it is wrongly placed
-            stack_tracker_start_of_street[pos] = stack_tracker_start_of_street[pos] + '.' + stack_tracker_start_of_street[pos]
-    for pos in stack_tracker_my_turn:
-        if float(stack_tracker_my_turn[pos]) > 1000:
-            stack_tracker_my_turn[pos] = stack_tracker_my_turn[pos].replace('.', '')
-            stack_tracker_my_turn[pos] = stack_tracker_my_turn[pos] + '.' + stack_tracker_my_turn[pos]
-
+    stack_tracker_start_of_street = {k: fix_stack_more_than_thousand(v) for k, v in stack_tracker_start_of_street.items()}
+    stack_tracker_my_turn = {k: fix_stack_more_than_thousand(v) for k, v in stack_tracker_my_turn.items()}
 
     # REMINDER: see bot_run8_scenario1 on flop, it went the wrong way by multiplying by 100 when it should have divided by 100.
     # SO we should compare the stack to other stacks to decide whether to multiply the smaller one by 100 or,

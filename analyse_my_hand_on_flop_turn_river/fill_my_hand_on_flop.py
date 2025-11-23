@@ -2574,7 +2574,6 @@ class FillHandOnFlop(FlopHelper):
         """
         This function will check if I have the nut flush.
         """
-        
         # N.B. zip() returns tupled items, so don't change the () below
         flop1_nut_flush = True if (self.nut_flush_nums_flop1, self.nut_flush_suit_flop1) in list(zip(self.num_list,self.suit_list)) else False
         flop2_nut_flush = True if (self.nut_flush_nums_flop2, self.nut_flush_suit_flop2) in list(zip(self.num_list,self.suit_list)) else False
@@ -3295,11 +3294,20 @@ class FillHandOnFlop(FlopHelper):
         flush_draw_flop1_above_ten = False
         flush_draw_flop2_above_ten = False
         if self.flopped_any_flush_draw_flop1:
-            flush_suit_index = self.suit_list.index(self.nut_flush_draw_suit_on_flop1)
-            flush_draw_flop1_above_ten = True if self.num_list[flush_suit_index] >= 10 else False
+            try:
+                flush_suit_index = self.suit_list.index(self.nut_flush_draw_suit_on_flop1)
+                flush_draw_flop1_above_ten = True if self.num_list[flush_suit_index] >= 10 else False
+            except:
+                # None is not in list** error hit, but it should not
+                # how can I have any flush draw and for nut_flush_draw suit be None??
+                breakpoint()
         if self.flopped_any_flush_draw_flop2:
-            flush_suit_index = self.suit_list.index(self.nut_flush_draw_suit_on_flop2)
-            flush_draw_flop2_above_ten = True if self.num_list[flush_suit_index] >= 10 else False
+            try:
+                flush_suit_index = self.suit_list.index(self.nut_flush_draw_suit_on_flop2)
+                flush_draw_flop2_above_ten = True if self.num_list[flush_suit_index] >= 10 else False
+            except:
+                # see comment above
+                breakpoint()
 
         # wrap draw with num above 10, and wrap in my hand
         for wrap_combi in self.three_card_wrap_combis_on_flop1:
@@ -3330,6 +3338,11 @@ class FillHandOnFlop(FlopHelper):
             try:
                 potential_nut_flush_draw_num_suit = [[self.num_list[self.suit_list.index(suit)], suit] for suit in suit_count_higher_than_two_in_my_hand]
             except:
+                import os
+                os.system(
+                    f"echo 'breakpoint hit pleasae look'")
+                os.system(
+                    "say 'breakpoint hit pleasae look'")
                 print('fix error, see where we are in breakpoint')
                 breakpoint()
 
