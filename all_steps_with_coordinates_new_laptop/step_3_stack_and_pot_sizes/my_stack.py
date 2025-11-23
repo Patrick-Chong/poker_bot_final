@@ -454,6 +454,12 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
                 stack_tracker[current_pos] = 0
             else:
                 if current_stack:
+                    # new_bot_run41_scenario3; if we have 4 digits no matter what table, you know that is the stack that is too big,
+                    # So let's adjust it here first before going into the below
+                    if float(current_stack) > 1000:
+                        current_stack.replace('.','')  # remove decimal first, it is wrongly placed
+                        current_stack = current_stack + '.' + current_stack
+
                     one_to_nine_string_and_dec = '1234567890.'
                     # Edge case, people with 0 in stack because they've gone all in seems to be detected as (@) always
                     if ('@' in current_stack) or (('(' and ')') in current_stack) or (not current_stack):
