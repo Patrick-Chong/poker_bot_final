@@ -77,7 +77,7 @@ def all_in_likely_detected(streets_completed, street_we_are_on):
         if is_it_my_turn_to_act():
             # FIXED - what if it moves to the flop, and it is my turn to act without finishing hand? it has happened recently
             street_we_are_on = determine_on_what_street()
-            if street_we_are_on  == 'on_flop':
+            if street_we_are_on == 'on_flop':
                 return True
             return False
         street_we_are_on = determine_on_what_street()
@@ -87,10 +87,10 @@ def all_in_likely_detected(streets_completed, street_we_are_on):
         logging.info('On river, waiting for flop or my turn to act')
         time.sleep(0.5)
     if been_on_river:
-        while street_we_are_on != 'on_flop':
-            print('River has ended Waiting for flop')
-            logging.info('River has ended Waiting for flop')
+        while street_we_are_on == 'on_river':
             street_we_are_on = determine_on_what_street()
+            if street_we_are_on != 'on_river':
+                return True
             time.sleep(0.5)
         return True
 
