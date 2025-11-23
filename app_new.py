@@ -327,25 +327,28 @@ def check_real_bet(biggest_bet, pot_size, stack_tracker_start_of_street,
             logging.info(f'Real bet detected on {street_we_are_on}')
             return True
         else:
-            # Bet is less than 30% of the pot, so check if I have anything rated to continue
-            if not any(hand_ratings_board1_summary[rated] for rated in hand_ratings_board1_summary) and not any(
-                    hand_ratings_board2_summary[rated] for rated in hand_ratings_board2_summary):
-
-                if street_we_are_on=='on_flop' and (not AMHOF.nothing_completed_flop1 and not AMHOF.nothing_completed_flop2):
+            # Bet is less than 30% of the pot, if BOTH flops are completed then check if I have anything rated, otherwise no point continuing
+            if street_we_are_on=='on_flop' and (not AMHOF.nothing_completed_flop1 and not AMHOF.nothing_completed_flop2):
+                if not any(hand_ratings_board1_summary[rated] for rated in hand_ratings_board1_summary) and not any(
+                        hand_ratings_board2_summary[rated] for rated in hand_ratings_board2_summary):
                     print('# Fake bet detected, but I have nothing rated and both flops completed, FOLDING')
                     logging.info('# Fake bet detected, but I have nothing rated and both flops completed, FOLDING')
                     return True
-                elif street_we_are_on=='on_turn' and (not AMHOT.nothing_completed_turn1 and not AMHOT.nothing_completed_turn2):
+            elif street_we_are_on=='on_turn' and (not AMHOT.nothing_completed_turn1 and not AMHOT.nothing_completed_turn2):
+                if not any(hand_ratings_board1_summary[rated] for rated in hand_ratings_board1_summary) and not any(
+                        hand_ratings_board2_summary[rated] for rated in hand_ratings_board2_summary):
                     print('# Fake bet detected, but I have nothing rated and both turns completed, FOLDING')
                     logging.info('# Fake bet detected, but I have nothing rated and both turns completed, FOLDING')
                     return True
-                elif street_we_are_on=='on_river' and (not AMHOR.nothing_completed_river1 and not AMHOR.nothing_completed_river2):
+            elif street_we_are_on=='on_river' and (not AMHOR.nothing_completed_river1 and not AMHOR.nothing_completed_river2):
+                if not any(hand_ratings_board1_summary[rated] for rated in hand_ratings_board1_summary) and not any(
+                        hand_ratings_board2_summary[rated] for rated in hand_ratings_board2_summary):
                     print('# Fake bet detected, but I have nothing rated and both river completed, FOLDING')
                     logging.info('# Fake bet detected, but I have nothing rated and both river completed, FOLDING')
                     return True
 
-            print('Fake bet detected and either I have something rated or nothing completed, so continue')
-            logging.info('Fake bet detected and either I have something rated or nothing completed, so continue')
+            print('Fake bet detected and either I have something rated or nothing completed on at least one flop, so continue')
+            logging.info('Fake bet detected and either I have something rated or nothing completed on at least one flop, so continue')
             return False
     return False
 
@@ -461,7 +464,6 @@ def fix_stack_more_than_thousand(v):
     except Exception:
         pass
     return v
-
 
 
 def validate_stack_trackers(stack_tracker_start_of_street, stack_tracker_my_turn, my_position,

@@ -1058,7 +1058,6 @@ class AnalyseFlopDecision:
             - flush completed
             - straight completed
         """
-
         # I have SECOND nut flush and something decent on other board
         if AMHOF.how_nutted_is_my_flush_flop1 == 'second' and any([
                          hand_ratings_flop2_summary.get('made_hand_unlikely_to_change'),
@@ -2590,6 +2589,14 @@ class AnalyseFlopDecision:
             logging.info('my hand is too strong, calling a bet to faint weakness')
             return 'CALL', False
 
+        # new_bot_run41_scenario4; nut flush one flop and middle set (10's) on other nothing completed
+        # 4 players ahead of me; but should faint weakness no matter how many players, BET on turn and then on river if my flush is in tact
+        if (AMHOF.flopped_nut_flush_flop1 and AMHOF.flopped_what_set_flop2 and AMHOF.nothing_completed_flop2) or \
+            (AMHOF.flopped_nut_flush_flop2 and AMHOF.flopped_what_set_flop1 and AMHOF.nothing_completed_flop1):
+            print('my hand is too strong, checking to faint weakness')
+            logging.info('my hand is too strong, checking to faint weakness')
+            return 'CALL', False
+
         return 'BET', True
 
     def did_short_stack_bet(self, SPR_of_table_not_including_me, my_SPR_before_any_betting, chips_detection, my_position):
@@ -2940,8 +2947,7 @@ class AnalyseFlopDecision:
 
         # monster_draw + strong_draw / monster_draw / strong_draw + strong_draw
         if (hand_ratings_flop1_summary.get('monster_draw') and (hand_ratings_flop2_summary.get('strong_draw') or hand_ratings_flop2_summary.get('made_hand_but_pot_dominated'))) or\
-                (hand_ratings_flop2_summary.get('monster_draw') and (hand_ratings_flop1_summary.get('strong_draw') or hand_ratings_flop1_summary.get('made_hand_but_pot_dominated'))) or\
-                    (hand_ratings_flop1_summary.get('strong_draw') and (hand_ratings_flop2_summary.get('strong_draw'))):
+                (hand_ratings_flop2_summary.get('monster_draw') and (hand_ratings_flop1_summary.get('strong_draw') or hand_ratings_flop1_summary.get('made_hand_but_pot_dominated'))):
             if in_position:
                 if not guy_to_right_bet_size:
                     return 'BET', False

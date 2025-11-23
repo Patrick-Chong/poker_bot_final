@@ -2574,7 +2574,6 @@ class FillHandOnFlop(FlopHelper):
         """
         This function will check if I have the nut flush.
         """
-        
         # N.B. zip() returns tupled items, so don't change the () below
         flop1_nut_flush = True if (self.nut_flush_nums_flop1, self.nut_flush_suit_flop1) in list(zip(self.num_list,self.suit_list)) else False
         flop2_nut_flush = True if (self.nut_flush_nums_flop2, self.nut_flush_suit_flop2) in list(zip(self.num_list,self.suit_list)) else False
