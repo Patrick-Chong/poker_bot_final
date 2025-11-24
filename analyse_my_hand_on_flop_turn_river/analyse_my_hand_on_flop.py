@@ -1748,8 +1748,11 @@ class AnalyseFlopDecision:
                 (AMHOF.flopped_nut_straight_flop2 and AMHOF.open_or_closed_straight_flop2 == 'C' and
                  AMHOF.flopped_flush_draw_above_ten_flop2 and AMHOF.flopped_any_straight_draw_flop1 and
                  AMHOF.is_flop1_rainbow):
-            if my_SPR_before_any_betting <= 6 or highest_SPR_of_other_players_in_pot <= 6 or highest_spr_of_bettors_and_callers <= 6:
+            if my_SPR_before_any_betting <= 6 or SPR_of_table_not_including_me <= 6:
                 return 'BET', True
+            if guy_to_right_bet_size:
+                if highest_SPR_of_other_players_in_pot <= 6 or highest_spr_of_bettors_and_callers <= 6:
+                    return 'BET', False
 
         # VERY SIMILAR TO ABOVE BUT BIT DIFFERENT
         # bot_run23_scenario2 both flops rainbow I have nut straight closed on flop other i have
@@ -3357,8 +3360,8 @@ class AnalyseFlopDecision:
         # old_bot_run6_2_scenario1
         # nut flush draw inside straight draw one flop and top two pair on rainbow flop nothing completed;
         # 6 players in pot and I am third last to act, checked to me -> BET
-        if (AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_inside_straight_draw_on_flop1 and AMHOF.flopped_top_two_pair_flop2 and AMHOF.rainbow_flop2 and AMHOF.nothing_completed_flop2) or \
-                (AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.flopped_inside_straight_draw_on_flop2 and AMHOF.flopped_top_two_pair_flop1 and AMHOF.rainbow_flop1 and AMHOF.nothing_completed_flop1):
+        if (AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_inside_straight_draw_on_flop1 and AMHOF.flopped_top_two_pair_flop2 and AMHOF.is_flop2_rainbow and AMHOF.nothing_completed_flop2) or \
+                (AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.flopped_inside_straight_draw_on_flop2 and AMHOF.flopped_top_two_pair_flop1 and AMHOF.is_flop1_rainbow and AMHOF.nothing_completed_flop1):
             if no_players_in_pot >=6 and no_players_to_act_ahead_of_me <= 2:
                 if not guy_to_right_bet_size:
                     return 'BET', False
