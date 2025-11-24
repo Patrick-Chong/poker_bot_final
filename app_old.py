@@ -1355,7 +1355,8 @@ def run_new_hand(extra_information={},
                  num_list=[],
                  suit_list=[],
                  my_position=6,
-                 street_to_num_mapper = {'first_run': -1, 'pre_flop_play': 0, 'on_flop': 1, 'on_turn': 2, 'on_river': 3}):
+                 street_to_num_mapper = {'first_run': -1, 'pre_flop_play': 0, 'on_flop': 1, 'on_turn': 2, 'on_river': 3},
+                 TF=None, TT=None):
 
     # Our hand should be live here
     # For each hand, we are inside this while loop and don't break out until new hand is detected
@@ -1423,7 +1424,7 @@ def run_new_hand(extra_information={},
             hand_ratings_board1_summary, hand_ratings_board2_summary,
             flop_turn_river_cards_board_1, flop_turn_river_cards_board_2, street_we_are_on,
             streets_completed,
-            AMHOF, AMHOT, AMHOR) = fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information, AMHOF, AMHOT, AMHOR,
+            AMHOF, AMHOT, AMHOR, TF, TT) = fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information, AMHOF, AMHOT, AMHOR, TF, TT,
                                                                           num_list=num_list, suit_list=suit_list, my_position=my_position)
 
             print(f'finished filling in my hand rating on street: {street_we_are_on}, waiting for my turn to act.')

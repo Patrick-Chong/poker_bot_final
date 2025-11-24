@@ -1748,8 +1748,11 @@ class AnalyseFlopDecision:
                 (AMHOF.flopped_nut_straight_flop2 and AMHOF.open_or_closed_straight_flop2 == 'C' and
                  AMHOF.flopped_flush_draw_above_ten_flop2 and AMHOF.flopped_any_straight_draw_flop1 and
                  AMHOF.is_flop1_rainbow):
-            if my_SPR_before_any_betting <= 6 or highest_SPR_of_other_players_in_pot <= 6 or highest_spr_of_bettors_and_callers <= 6:
+            if my_SPR_before_any_betting <= 6 or SPR_of_table_not_including_me <= 6:
                 return 'BET', True
+            if guy_to_right_bet_size:
+                if highest_SPR_of_other_players_in_pot <= 6 or highest_spr_of_bettors_and_callers <= 6:
+                    return 'BET', False
 
         # VERY SIMILAR TO ABOVE BUT BIT DIFFERENT
         # bot_run23_scenario2 both flops rainbow I have nut straight closed on flop other i have
