@@ -451,11 +451,15 @@ class TheRiver(TheTurn):
             else:
                 river2_num = river2_string[0]
         except:
-            os.system("echo 'River misdetected, someone could be all in, please have a look'")
-            os.system("say 'River misdetected, someone could be all in, please have a look'")
-            logger.info(f'river1_num looks like: {river1_string}')
-            logger.info(f'river2_num looks like: {river2_string}')
-            raise Exception('River misdetected, someone could be all in, please have a look')
+            if all_in_white_card_detection():
+                raise ValueError(
+                    'We are in an all in situation, card is being misdetected as expected, nothing to do, move to next hand after this')
+            else:
+                os.system("echo 'River misdetected, someone could be all in, please have a look'")
+                os.system("say 'River misdetected, someone could be all in, please have a look'")
+                logger.info(f'river1_num looks like: {river1_string}')
+                logger.info(f'river2_num looks like: {river2_string}')
+                raise Exception('River misdetected, someone could be all in, please have a look')
 
         # get suit of the card
         river1_suit = TheFlop.determine_black_spades(river1_image_path)
@@ -465,11 +469,19 @@ class TheRiver(TheTurn):
         river1_num, misdetected_river1 = TheFlop.number_corrector(river1_num)
         river2_num, misdetected_river2 = TheFlop.number_corrector(river2_num)
         if misdetected_river1:
-            river1_image.show()
-            raise Exception(f'misdetected river1_num when trying to correct numbers: river1_num looks like: {river1_num}')
+            if all_in_white_card_detection():
+                raise ValueError(
+                    'We are in an all in situation, card is being misdetected as expected, nothing to do, move to next hand after this')
+            else:
+                river1_image.show()
+                raise Exception(f'misdetected river1_num when trying to correct numbers: river1_num looks like: {river1_num}')
         if misdetected_river2:
-            river2_image.show()
-            raise Exception(f'misdetected river2_num when trying to correct numbers: river2_num looks like: {river2_num}')
+            if all_in_white_card_detection():
+                raise ValueError(
+                    'We are in an all in situation, card is being misdetected as expected, nothing to do, move to next hand after this')
+            else:
+                river2_image.show()
+                raise Exception(f'misdetected river2_num when trying to correct numbers: river2_num looks like: {river2_num}')
 
         if misdetected_river2 and river2_suit == 'C':
             # twice 9 of 'C' misdetected on second river nums, so set it
