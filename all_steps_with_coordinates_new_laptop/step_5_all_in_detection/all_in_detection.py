@@ -1,9 +1,10 @@
 import time
 import os
+import pyautogui
+import sys
+from PIL import Image
 
 from all_steps_with_coordinates_new_laptop.step_4_determine_street.flop_turn_river import determine_on_what_street
-from all_steps_with_coordinates_new_laptop.step_6_number_of_players_in_pot.num_of_players_in_pot import (all_in_white_card_detection,
-                                                                                                         all_in_white_card_stop_being_detection)
 from all_steps_with_coordinates_new_laptop.step_7_detect_whos_turn_to_act.whos_turn_to_act import is_it_my_turn_to_act
 
 import logging
@@ -11,6 +12,51 @@ logging.basicConfig(filename='test2.txt',
                     filemode='a',
                     format='%(levelname)s: %(message)s',
                     level=logging.INFO)
+
+
+def all_in_white_card_detection():
+	"""
+	Easiest way is to scan myself, because on other people's cards, their cards before all-in has some white,
+	so may not detect properly, but on me there is NO white if I am not all-in.
+	"""
+	# (LEFT, UPPER, RIGHT, LOWER).
+
+	my_cards_white_detect_image_path = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/big_ss.png",
+			region=(858, 1303, 155, 90))
+	# my_cards_white_detect_image_path.show()
+	my_cards_white_detect_image_path = f"{sys.path[0]}/photo_dump/big_ss.png"
+
+	image = Image.open(my_cards_white_detect_image_path)
+	pixels = list(image.getdata())
+	individual_white_pix_count = 0
+	for pixel in pixels:
+		if all(pxl > 200 for pxl in pixel):
+			individual_white_pix_count += 1
+	if individual_white_pix_count >= 2500:
+		return True
+	return False
+
+
+def all_in_white_card_stop_being_detection():
+	"""
+	Similar to function above, I use this to check when the all-in has finished.
+	"""
+	# (LEFT, UPPER, RIGHT, LOWER).
+
+	my_cards_white_detect_image_path = pyautogui.screenshot(f"{sys.path[0]}/photo_dump/big_ss.png",
+			region=(858, 1303, 155, 90))
+	# my_cards_white_detect_image_path.show()
+	my_cards_white_detect_image_path = f"{sys.path[0]}/photo_dump/big_ss.png"
+
+	image = Image.open(my_cards_white_detect_image_path)
+	pixels = list(image.getdata())
+	individual_white_pix_count = 0
+	for pixel in pixels:
+		if all(pxl > 200 for pxl in pixel):
+			individual_white_pix_count += 1
+	if individual_white_pix_count < 300:
+		return True
+	return False
 
 
 def all_in_detection(stack_tracker_my_turn_on_flop, biggest_bet, my_position, guy_to_right_bet_size,

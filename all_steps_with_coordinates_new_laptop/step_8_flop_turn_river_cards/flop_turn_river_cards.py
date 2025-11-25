@@ -8,7 +8,7 @@ import time
 import os
 from pytesseract import pytesseract
 
-from all_steps_with_coordinates_new_laptop.step_6_number_of_players_in_pot.num_of_players_in_pot import all_in_white_card_detection
+from all_steps_with_coordinates_new_laptop.step_5_all_in_detection.all_in_detection import all_in_white_card_detection
 
 logging.basicConfig(filename='../../test2.txt',
                     filemode='a',
