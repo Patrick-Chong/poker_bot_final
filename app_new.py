@@ -1179,8 +1179,8 @@ def fill_my_hand_rating_on_flop_turn_river(streets_completed, extra_information,
 def check_if_previous_street_detected(street_to_num_mapper, streets_completed, street_we_are_on):
     latest_street = max(street_to_num_mapper[street] for street in streets_completed if streets_completed[street])
     if street_to_num_mapper[street_we_are_on] < latest_street:
-        print('previous_street_detected, moving to next one')
-        logging.info('previous_street_detected, moving to next one')
+        print('previous_street_detected, moving to next hand')
+        logging.info('previous_street_detected, moving to next hand')
         return True
     return False
 
@@ -1432,6 +1432,7 @@ while True:
             # which is what this function will do automatically, by waiting for my cards to be live again
             if reason_for_ending_hand in ('end_of_current_hand_previous_street_detected_so_new_hand',
                                           'end_of_current_hand_we_folded_after_analyse_current_street',
+                                          'previous_street_detected',  # if previous street detected we are on next street so NO clicking needed!
                                           'folding_to_a_bet',
                                           'all_in_detected'):
                 pass
@@ -1441,14 +1442,15 @@ while True:
         
         except Exception as err:
             tb = traceback.extract_tb(err.__traceback__)[-1]
+            func_name = tb.name
             os.system("echo 'An error has been hit, folding hand and re-starting the bot!!'")
             os.system("say 'An error has been hit, folding hand and re-starting the bot!!'")
             print(f'Exception in code hit, it looks like: {err}')  ### remove these two lines, once below works
             logging.error(f'Exception in code hit, it looks like: {err}')
             filename = tb.filename
             line = tb.lineno
-            print(f"Exception in {filename} at line {line}: {err}")
-            logging.error(f"Exception in {filename} at line {line}: {err}")
+            print(f"Exception in {filename} at line {line} in function {func_name}: {err}")
+            logging.error(f"Exception in {filename} at line {line} in function {func_name}: {err}")
             click_fold_call_bet( 'FOLD', 10, 1, {},
                                 it_is_my_turn=False)
 

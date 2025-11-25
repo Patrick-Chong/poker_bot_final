@@ -24,7 +24,8 @@ class AnalyseFlopDecision:
                           AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                           extra_information, flopped_something_weak_flop1, flopped_something_weak_flop2,
                           has_it_been_three_bet, no_players_in_pot, my_SPR_before_any_betting,
-                          highest_SPR_of_other_players_in_pot, in_position, highest_spr_of_bettors_and_callers):
+                          highest_SPR_of_other_players_in_pot, in_position, highest_spr_of_bettors_and_callers,
+                          ):
 
         # I have nut house on at least one flop, SPR shallow, definitely just go with it.
         # N.B. On the flop SPR of 2.5 is generally very shallow, so get it in with nut house.
@@ -130,8 +131,13 @@ class AnalyseFlopDecision:
             # There are better spots where I have something strong on BOTH boards.
             if guy_to_right_bet_size and am_i_in_position_to_bettor and not has_it_been_three_bet:
                 return 'CALL', True
-            if highest_spr_of_bettors_and_callers <= 4:  # short-stack, I should go all in.
-                return 'BET', False
+            if guy_to_right_bet_size:
+                if highest_spr_of_bettors_and_callers <= 4:  # short-stack, I should go all in.
+                    return 'BET', False
+            else:
+                if in_position:
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
 
         # new_bot_run13_scenario2; it was running through code directly below this;
         # Nut house with 4 or more overs;
@@ -141,7 +147,7 @@ class AnalyseFlopDecision:
                 self.num_list[0] == 14 and AMHOF.flopped_two_pair_with_top_pair_flop2 and AMHOF.is_flop2_rainbow) or \
               (AMHOF.flopped_nut_house_on_flop2 and sum(num >= AMHOF.flop2_nums[2] for num in self.num_list) >= 4 and
                 self.num_list[0] == 14 and AMHOF.flopped_two_pair_with_top_pair_flop1 and AMHOF.is_flop1_rainbow):
-            if my_SPR_before_any_betting <= 7 or highest_spr_of_bettors_and_callers <= 7:
+            if my_SPR_before_any_betting <= 7 or highest_SPR_of_other_players_in_pot <= 7:
                 return 'BET', False
             if in_position:
                 if not guy_to_right_bet_size:
@@ -243,7 +249,8 @@ class AnalyseFlopDecision:
                                           AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
                                           extra_information, flopped_something_weak_flop1, flopped_something_weak_flop2,
                                           has_it_been_three_bet, no_players_in_pot, my_SPR_before_any_betting,
-                                          highest_SPR_of_other_players_in_pot, in_position, highest_spr_of_bettors_and_callers)
+                                          highest_SPR_of_other_players_in_pot, in_position, highest_spr_of_bettors_and_callers,
+                                          )
 
         # dr3_scenario8 locked_nut_house_with_overhouse_avail, high SPR both myself and opp, should call once and see what happens on the turn
         # TODO: add considerations on other flop too; in this scenario other board paired too but i have second nut flush draw on it, if it is good.
@@ -271,8 +278,7 @@ class AnalyseFlopDecision:
         # I am only losing if someone has the under-house on the flop I have trips on
         if (AMHOF.flopped_trips_tcp_not_shared_flop1 and (AMHOF.nothing_completed_flop2 or any([hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary]))) or \
                 (AMHOF.flopped_trips_tcp_not_shared_flop2 and (AMHOF.nothing_completed_flop1 or any([hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop1_summary]))):
-
-            if my_SPR_before_any_betting <= 3 or highest_spr_of_bettors_and_callers <= 3:
+            if my_SPR_before_any_betting <= 3 or highest_SPR_of_other_players_in_pot <= 3:
                 return 'BET', False
 
             # I have trips on top card paired flop and the fourth card to make trips is on the other flop!
@@ -449,7 +455,7 @@ class AnalyseFlopDecision:
         # The takeaway is that if SPR <= 4, then just get it in.
         if (AMHOF.flopped_trips_tcp_four_more_overcards_flop1 and AMHOF.flopped_any_straight_or_wrap_draw_flop2 and AMHOF.is_flop2_rainbow) or \
                 (AMHOF.flopped_trips_tcp_four_more_overcards_flop2 and AMHOF.flopped_any_straight_or_wrap_draw_flop1 and AMHOF.is_flop1_rainbow):
-            if my_SPR_before_any_betting <= 4 or highest_spr_of_bettors_and_callers <= 4:
+            if my_SPR_before_any_betting <= 4 or highest_SPR_of_other_players_in_pot <= 4:
                 return 'BET', False
             # Not folding even to 3-bet, happy to get it in equity wise
             if guy_to_right_bet_size and am_i_in_position_to_bettor:
@@ -570,7 +576,7 @@ class AnalyseFlopDecision:
                         (AMHOF.nothing_completed_flop2 or flopped_something_weak_flop2 or any([hand_ratings_flop2_summary[rated] for rated in hand_ratings_flop2_summary])) or \
                    (AMHOF.flopped_trips_tcp_three_more_overcards_flop2 or AMHOF.flopped_house_with_overhouse_avail_flop2) and \
                         (AMHOF.nothing_completed_flop1 or flopped_something_weak_flop1 or any([hand_ratings_flop1_summary[rated] for rated in hand_ratings_flop1_summary])):
-                    if am_i_in_position_to_bettor and not has_it_been_three_bet:
+                    if am_i_in_position_to_bettor and guy_to_right_bet_size and not has_it_been_three_bet:
                         if my_SPR_before_any_betting >= 3.5 and (highest_spr_of_bettors_and_callers >= 3.5 or lowest_spr_of_bettors_and_callers >= 3.5):
                             # Play tighter; fold to any 3-bets, someone most likely has house
                             # FOLD if opp bets again on turn

@@ -71,7 +71,7 @@ def take_ss_and_determine_position():
             # Remember, image_path1 is always me
             return 7 - pos
 
-    return 'error_detecting_button'
+    raise Exception('error_detecting_button')
 
 
 # print(take_ss_and_determine_position())

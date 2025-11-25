@@ -139,63 +139,67 @@ def get_total_pot_including_bets(image_all_stacks, big_blind):
 
 
 def get_pot_size(image_all_stacks):
-	"""
-	This function simply returns the size of the pot; post flop it takes a ss of the pot.
-	Pre_flop it will simply sum the action_so_far dictionary values.
-	I need to calculate it pre-flop because of the SPR tracker, which uses the pot size to calculate SPR.
-	crop_rectangle tuple represents (LEFT, UPPER, RIGHT, LOWER).
+    """
+    This function simply returns the size of the pot; post flop it takes a ss of the pot.
+    Pre_flop it will simply sum the action_so_far dictionary values.
+    I need to calculate it pre-flop because of the SPR tracker, which uses the pot size to calculate SPR.
+    crop_rectangle tuple represents (LEFT, UPPER, RIGHT, LOWER).
 
-	N.B. The pot size is the number that's higher up; it won't change as people bet on the current street.
-	Whereas the number that's just below it is the 'total current bet' and includes the bets/calls currently
-	out there.
+    N.B. The pot size is the number that's higher up; it won't change as people bet on the current street.
+    Whereas the number that's just below it is the 'total current bet' and includes the bets/calls currently
+    out there.
 
-	N.B. / (R) CORRECTING POT_SIZE
-	See bot_run64_flop scenario5, pot_size was detected as 210 instead of 2.10.
-	Big_blind was 0.2.
-	Max buy in is 20.
+    N.B. / (R) CORRECTING POT_SIZE
+    See bot_run64_flop scenario5, pot_size was detected as 210 instead of 2.10.
+    Big_blind was 0.2.
+    Max buy in is 20.
 
-	if pot_size >= 6 X big_blinds X100 (120 in this case) -> divide pot_size by 100.
+    if pot_size >= 6 X big_blinds X100 (120 in this case) -> divide pot_size by 100.
 
-	(LEFT, UPPER, RIGHT, LOWER).
-	"""
-	pot_size_segment = (289, 150, 361, 180)
+    (LEFT, UPPER, RIGHT, LOWER).
+    """
+    pot_size_segment = (289, 150, 361, 180)
 
-	# image_all_stacks.show()
-	cropped_im = image_all_stacks.crop(pot_size_segment)
-	# cropped_im.show()
-	# breakpoint()
-	cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/pot_size.png")
-	cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/pot_size.png"
-	im = Image.open(cropped_im_path)
-	# new_im = im.resize((140, 45))
-	# im.show()
-	# breakpoint()
+    # image_all_stacks.show()
+    cropped_im = image_all_stacks.crop(pot_size_segment)
+    # cropped_im.show()
+    # breakpoint()
+    cropped_im.save(f"{sys.path[0]}/photo_dump/screenshots_of_stacks/pot_size.png")
+    cropped_im_path = f"{sys.path[0]}/photo_dump/screenshots_of_stacks/pot_size.png"
+    im = Image.open(cropped_im_path)
+    # new_im = im.resize((140, 45))
+    # im.show()
+    # breakpoint()
 
-	pot_size = pytesseract.image_to_string(cropped_im, config='--psm 6')
-	pot_size = pot_size[:len(pot_size)-1]  # remove \n at the end
-	if pot_size == 'i)':
-		pot_size = '5'
+    pot_size = pytesseract.image_to_string(cropped_im, config='--psm 6')
+    pot_size = pot_size[:len(pot_size)-1]  # remove \n at the end
+    if pot_size == 'i)':
+        pot_size = '5'
 
-	final_pot_size = [char for char in pot_size if char.isdigit()]
-	final_pot_size = ''.join(final_pot_size)  # it is a string here
-	if final_pot_size:
-		if final_pot_size[0] == '0' and len(final_pot_size) >= 2:
-			return float(final_pot_size[0] + '.' + final_pot_size[1:])
+    final_pot_size = [char for char in pot_size if char.isdigit()]
+    final_pot_size = ''.join(final_pot_size)  # it is a string here
+    if final_pot_size:
+        if final_pot_size[0] == '0' and len(final_pot_size) >= 2:
+            return float(final_pot_size[0] + '.' + final_pot_size[1:])
 
-	# TODO: monitor: I am going to assume that decimal place is always detected.
-	# If not, then need to think of a way around knowing when it is actually there and when it is not.
-	if '.' in pot_size:
-		if len(final_pot_size) == 3:
-			return float(final_pot_size[0] + '.' + final_pot_size[1:])
-		elif len(final_pot_size) == 4:
-			return float(final_pot_size[:2] + '.' + final_pot_size[2:])
-		elif len(final_pot_size) == 5:
-			return float(final_pot_size[:3] + '.' + final_pot_size[3:])
-		else:
-			raise Exception(
-				f'More than 5 digits detected for final_pot_size, final_pot_size looks like {final_pot_size}')
-	else:
-		return float(final_pot_size)
+    # TODO: monitor: I am going to assume that decimal place is always detected.
+    # If not, then need to think of a way around knowing when it is actually there and when it is not.
+    if '.' in pot_size:
+        if len(final_pot_size) == 3:
+            return float(final_pot_size[0] + '.' + final_pot_size[1:])
+        elif len(final_pot_size) == 4:
+            return float(final_pot_size[:2] + '.' + final_pot_size[2:])
+        elif len(final_pot_size) == 5:
+            return float(final_pot_size[:3] + '.' + final_pot_size[3:])
+        else:
+            raise Exception(
+                f'More than 5 digits detected for final_pot_size, final_pot_size looks like {final_pot_size}')
+    else:
+        if final_pot_size:
+            return float(final_pot_size)
+        else:
+            im.show()
+            raise ('pot size detected as empty string')
 
 
 def adjust_pot_size(stack_tracker, pot_size, total_pot_incl_bets):
@@ -465,6 +469,7 @@ def get_stack_sizes_and_pot_size_and_fold_tracker(my_position, big_blind, first_
                 stack_tracker[current_pos] = 0
             else:
                 if current_stack:
+                    current_stack = current_stack.replace("..", ".")
                     one_to_nine_string_and_dec = '1234567890.'
                     # Edge case, people with 0 in stack because they've gone all in seems to be detected as (@) always
                     if ('@' in current_stack) or (('(' and ')') in current_stack) or (not current_stack):

@@ -1460,6 +1460,7 @@ while True:
             # which is what this function will do automatically, by running check_if_my_cards_are_live()
             if reason_for_ending_hand in ('end_of_current_hand_previous_street_detected_so_new_hand',
                                           'end_of_current_hand_we_folded_after_analyse_current_street',
+                                          'previous_street_detected',  # if previous street detected we are on next street so NO clicking needed!
                                           'folding_to_a_bet',
                                           'all_in_detected'):
                 pass
@@ -1474,14 +1475,15 @@ while True:
 
         except Exception as err:
             tb = traceback.extract_tb(err.__traceback__)[-1]
+            func_name = tb.name
             os.system("echo 'An error has been hit, folding hand and re-starting the bot!!'")
             os.system("say 'An error has been hit, folding hand and re-starting the bot!!'")
             print(f'Exception in code hit, it looks like: {err}')  ### remove these two lines, once below works
             logging.error(f'Exception in code hit, it looks like: {err}')
             filename = tb.filename
             line = tb.lineno
-            print(f"Exception in {filename} at line {line}: {err}")
-            logging.error(f"Exception in {filename} at line {line}: {err}")
+            print(f"Exception in {filename} at line {line} in function {func_name}: {err}")
+            logging.error(f"Exception in {filename} at line {line} in function {func_name}: {err}")
             click_fold_call_bet(big_blind, 'FOLD', 10, 1, {},
                                 it_is_my_turn=False)
 
