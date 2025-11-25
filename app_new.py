@@ -1219,7 +1219,7 @@ def analyse_current_street(my_position, num_list, suit_list, streets_completed, 
                 return 'FOLD', {}, 'all_in_detected'
 
             if action == 'FOLD':
-                return 'FOLD', extra_information, False
+                return 'FOLD', {}, 'folding_to_a_bet'
             street_we_are_on = determine_on_what_street()
             if check_if_previous_street_detected(street_to_num_mapper, streets_completed, street_we_are_on):
                 return 'FOLD', {}, 'previous_street_detected'
@@ -1368,9 +1368,6 @@ def run_new_hand(extra_information={},
                     logging.info(f'ending current hand because: {end_hand_reason}')
                     return end_hand_reason
 
-                if action == 'FOLD':
-                    return 'end_of_current_hand_we_folded_after_analyse_current_street'
-
         # Fill in strength of my hand on each street; we run through here if it is our first time on this street
         if not streets_completed[street_we_are_on]:
 
@@ -1430,11 +1427,12 @@ while True:
                                                    my_position=None,
                                                    streets_completed={'pre_flop_play': False, 'on_flop': False, 'on_turn': False, 'on_river': False, 'first_run': True})  # ENTRY POINT!!!!
 
-            # Higher up, depending on why we have ended the hand, it may have already clicked fold!
+            # Higher up, depending on why we have ended the hand, it may have already DONE the FOLD clicking!
             # So you don't want to click it again, instead you just want to wait for new hand,
-            # which is what this function will do automatically, by running check_if_my_cards_are_live()
+            # which is what this function will do automatically, by waiting for my cards to be live again
             if reason_for_ending_hand in ('end_of_current_hand_previous_street_detected_so_new_hand',
                                           'end_of_current_hand_we_folded_after_analyse_current_street',
+                                          'folding_to_a_bet',
                                           'all_in_detected'):
                 pass
             else:

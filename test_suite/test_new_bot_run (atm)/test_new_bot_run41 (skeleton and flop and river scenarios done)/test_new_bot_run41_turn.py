@@ -165,14 +165,9 @@ class TestScenarios(TestTurnScenarios):
 
         turn1, turn2 = [[10, 'S'], [7, 'S'], [6, 'D'], [2, 'D']], [[13, 'H'], [6, 'C'], [4, 'C'], [3, 'S']]
         pot_size = 27.0
-        total_pot_incl_bets = 75.67
-        biggest_bet = 30.67
-        stack_tracker_start_of_street = {2: 33.66, 3: 39.14, 4: 0, 5: 30.67, 6: 0, 1: 47.08}
-        stack_tracker_my_turn_on_turn = {2: 33.66, 3: 21.14, 4: 0, 5: 0, 6: 0, 1: 0}
         chips_detection = {2: False, 3: True, 4: False, 5: True, 6: False, 1: False}
         guy_to_right_bet_size = True
         has_it_been_three_bet = False
-        fold_tracker = {3: False, 4: True, 5: False, 6: True, 1: True, 2: False}
         no_players_to_act_ahead_of_me = 0
         no_players_in_pot = 3
         my_SPR_before_any_betting = 1.25
