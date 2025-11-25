@@ -1,6 +1,5 @@
 from collections import Counter
 import logging
-import itertools
 logging.basicConfig(filename='test2.txt',
                     filemode='a',
                     format='%(levelname)s: %(message)s',

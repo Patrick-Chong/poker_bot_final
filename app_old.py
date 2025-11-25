@@ -734,16 +734,15 @@ def run_this_on_the_flop_app_dot_py(my_position, num_list, suit_list, extra_info
                                                                                            my_position, fold_tracker, chips_detection, pot_size, total_pot_incl_bets=total_pot_incl_bets)
     no_players_in_pot = no_players_in_pot_calc(fold_tracker, chips_detection, stack_tracker_my_turn_on_flop)
 
+    total_pot_incl_bets = 2.1 if total_pot_incl_bets == 210 else total_pot_incl_bets
+    pot_size = 2.1 if pot_size == 210 else pot_size
+
     guy_to_right_bet_size, has_it_been_three_bet, biggest_bet = False, False, 0
     if any(chips_detection.values()):  # We can skip a lot of the detection if no one bet!
         biggest_bet, has_it_been_three_bet = biggest_bet_calculation(total_pot_incl_bets, pot_size, chips_detection,
                                                                      stack_tracker_start_of_street, stack_tracker_my_turn_on_flop,
                                                                      fold_tracker)
 
-    total_pot_incl_bets = 2.1 if total_pot_incl_bets == 210 else total_pot_incl_bets
-    pot_size = 2.1 if pot_size == 210 else pot_size
-
-    if any(chips_detection.values()):
         # Below can easily be calculated by comparing stack sizes as described above
         guy_to_right_bet_size = check_real_bet(biggest_bet, pot_size, stack_tracker_start_of_street,
                                                hand_ratings_flop1_summary, hand_ratings_flop2_summary, my_position,
