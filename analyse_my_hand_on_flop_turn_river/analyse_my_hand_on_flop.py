@@ -1,8 +1,5 @@
 import logging
 
-from old_test_suites.test_analyse_my_hand_on_flop_turn_river.test_analyse_my_hand_on_turn import \
-    am_i_in_position_to_bettor
-
 logging.basicConfig(filename='test2.txt',
                     filemode='a',
                     format='%(levelname)s: %(message)s',
@@ -25,6 +22,7 @@ class AnalyseFlopDecision:
                           extra_information, flopped_something_weak_flop1, flopped_something_weak_flop2,
                           has_it_been_three_bet, no_players_in_pot, my_SPR_before_any_betting,
                           highest_SPR_of_other_players_in_pot, in_position, highest_spr_of_bettors_and_callers,
+                          am_i_in_position_to_bettor,
                           ):
 
         # I have nut house on at least one flop, SPR shallow, definitely just go with it.
@@ -250,7 +248,7 @@ class AnalyseFlopDecision:
                                           extra_information, flopped_something_weak_flop1, flopped_something_weak_flop2,
                                           has_it_been_three_bet, no_players_in_pot, my_SPR_before_any_betting,
                                           highest_SPR_of_other_players_in_pot, in_position, highest_spr_of_bettors_and_callers,
-                                          )
+                                          am_i_in_position_to_bettor)
 
         # dr3_scenario8 locked_nut_house_with_overhouse_avail, high SPR both myself and opp, should call once and see what happens on the turn
         # TODO: add considerations on other flop too; in this scenario other board paired too but i have second nut flush draw on it, if it is good.
