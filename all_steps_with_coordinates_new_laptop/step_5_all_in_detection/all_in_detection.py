@@ -120,6 +120,7 @@ def all_in_likely_detected(streets_completed, street_we_are_on):
     # if not and it is my turn to act, then break out.
     # This has been causing issues with the next hand quite often; where it would break so handling it here better.
     been_on_river = False
+    count_log_river = 0
     while street_we_are_on == 'on_river':
         been_on_river = True
         if is_it_my_turn_to_act():
@@ -132,8 +133,10 @@ def all_in_likely_detected(streets_completed, street_we_are_on):
         street_we_are_on = determine_on_what_street()
         if street_we_are_on == 'on_flop':
             return True
-        print('On river, waiting for flop or my turn to act')
-        logging.info('On river, waiting for flop or my turn to act')
+        if count_log_river == 0:
+            print('On river, waiting for flop or my turn to act')
+            logging.info('On river, waiting for flop or my turn to act')
+        count_log_river += 1
         time.sleep(0.5)
     if been_on_river:
         count_log = 0
