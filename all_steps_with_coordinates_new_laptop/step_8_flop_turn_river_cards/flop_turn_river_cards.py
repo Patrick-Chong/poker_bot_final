@@ -7,6 +7,9 @@ import pyautogui
 import time
 import os
 from pytesseract import pytesseract
+
+from all_steps_with_coordinates_new_laptop.step_6_number_of_players_in_pot.num_of_players_in_pot import all_in_white_card_detection
+
 logging.basicConfig(filename='../../test2.txt',
                     filemode='a',
                     format='%(asctime)s, %(message)s',
@@ -289,9 +292,15 @@ class TheFlop:
 
         # Misdetected card
         if misdetected_num_on_flop1:
-            raise Exception(f'misdetected flop1_num when trying to convert AKQJ to numbers: flop1_num looks like: {flop1_num}')
+            if all_in_white_card_detection():
+                raise ValueError('We are in an all in situation, card is being misdetected as expected, nothing to do, move to next hand after this')
+            else:
+                raise Exception(f'misdetected flop1_num when trying to convert AKQJ to numbers: flop1_num looks like: {flop1_num}')
         if misdetected_num_on_flop2:
-            raise Exception(f'misdetected flop2_num when trying to convert AKQJ to numbers: flop2_num looks like: {flop2_num}')
+            if all_in_white_card_detection():
+                raise ValueError('We are in an all in situation, card is being misdetected as expected, nothing to do, move to next hand after this')
+            else:
+                raise Exception(f'misdetected flop2_num when trying to convert AKQJ to numbers: flop2_num looks like: {flop2_num}')
 
         return flop1, flop2
 
@@ -338,9 +347,13 @@ class TheTurn(TheFlop):
             else:
                 turn2_num = turn2_string[0]
         except:
-            os.system("echo 'Turn misdetected, someone could be all in, please have a look'")
-            os.system("say 'Turn misdetected, someone could be all in, please have a look'")
-            raise Exception('Turn misdetected, someone could be all in, please have a look')
+            if all_in_white_card_detection():
+                raise ValueError(
+                    'We are in an all in situation, card is being misdetected as expected, nothing to do, move to next hand after this')
+            else:
+                os.system("echo 'Turn misdetected, someone could be all in, please have a look'")
+                os.system("say 'Turn misdetected, someone could be all in, please have a look'")
+                raise Exception('Turn misdetected, someone could be all in, please have a look')
 
         # get suit of the card
         turn1_suit = TheFlop.determine_black_spades(turn1_image_path)
@@ -365,11 +378,21 @@ class TheTurn(TheFlop):
 
         # misdetected card, save image of board to misdetected_hand and raise Exception so we fold our current hand
         if misdetected_turn_num1:
-            turn1_image.show()
-            raise Exception(f'misdetected turn1_num when trying to correct numbers: turn1_num looks like: {turn1_num}')
+            if all_in_white_card_detection():
+                raise ValueError(
+                    'We are in an all in situation, card is being misdetected as expected, nothing to do, move to next hand after this')
+            else:
+                turn1_image.show()
+                raise Exception(
+                    f'misdetected turn1_num when trying to correct numbers: turn1_num looks like: {turn1_num}')
         if misdetected_turn_num2:
-            turn2_image.show()
-            raise Exception(f'misdetected turn2_num when trying to correct numbers: turn2_num looks like: {turn2_num}')
+            if all_in_white_card_detection():
+                raise ValueError(
+                    'We are in an all in situation, card is being misdetected as expected, nothing to do, move to next hand after this')
+            else:
+                turn2_image.show()
+                raise Exception(
+                    f'misdetected turn2_num when trying to correct numbers: turn2_num looks like: {turn2_num}')
 
         return turn1_card, turn2_card
 

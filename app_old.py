@@ -1467,6 +1467,11 @@ while True:
                 click_fold_call_bet('FOLD', 10, 1, {},
                                     it_is_my_turn=False)
 
+        except ValueError:
+            # We arrive here from misdetecting flop/turn/river cardsl; when we are all in, we throw a ValueError so it is captured here
+            print('we are all in and the board is being run out, no need to throw exception from board misdetect')
+            logging.info('we are all in and the board is being run out, no need to throw exception from board misdetect')
+
         except Exception as err:
             tb = traceback.extract_tb(err.__traceback__)[-1]
             os.system("echo 'An error has been hit, folding hand and re-starting the bot!!'")
