@@ -1099,16 +1099,17 @@ class FillHandOnFlop(FlopHelper):
         self.flopped_non_nutted_straight_draw_on_straight_completed_flop2 = self.flopped_non_nutted_straight_draw_on_straight_completed_flop_gen[1]
 
         # Straight blockers
-        self.two_same_straight_blockers_flop_gen = self.two_straight_blockers_flop()
+        self.two_same_straight_blockers_flop_gen = self.two_same_straight_blockers_flop()
         self.two_same_straight_blockers_accounted_for_flop1 = self.two_same_straight_blockers_flop_gen[0]
         self.two_same_straight_blockers_accounted_for_flop2 = self.two_same_straight_blockers_flop_gen[1]
         self.two_straight_blockers_num_flop1 = self.two_same_straight_blockers_flop_gen[2]
         self.two_straight_blockers_num_flop2 = self.two_same_straight_blockers_flop_gen[3]
 
         # Inspo: old_bot_run5_scenario1
+        # snips2_scenario3
         self.three_straight_blockers_same_num_flop_gen = self.three_straight_blockers_same_num_flop()
-        self.three_straight_blockers_same_num_in_my_hand_flop1 = self.three_straight_blockers_same_num_flop_gen[0]
-        self.three_straight_blockers_same_num_in_my_hand_flop2 = self.three_straight_blockers_same_num_flop_gen[1]
+        self.three_straight_blockers_same_num_flop1 = self.three_straight_blockers_same_num_flop_gen[0]
+        self.three_straight_blockers_same_num_flop2 = self.three_straight_blockers_same_num_flop_gen[1]
 
         self.any_two_straight_blockers_flop_gen = self.any_two_straight_blockers_flop()
         self.any_two_straight_blockers_accounted_for_flop1 = self.any_two_straight_blockers_flop_gen[0]
@@ -1523,39 +1524,22 @@ class FillHandOnFlop(FlopHelper):
         hand_ratings_flop1_draw['weak_draw']['flopped_any_straight_draw_flop1'] = self.flopped_any_straight_draw_flop1
         hand_ratings_flop1_draw['weak_draw']['flopped_nut_flush_draw_flop1'] = self.flopped_nut_flush_draw_flop1
         hand_ratings_flop1_draw['weak_draw']['any_wrap_flopped_any_flush_draw_flop1'] = self.any_wrap_flopped_any_flush_draw_flop1
-        hand_ratings_flop1_draw['weak_draw']['any_set_on_made_straight_flop1'] = self.flopped_any_set_on_made_straight_flop1
-        hand_ratings_flop1_draw['weak_draw']['flopped_any_flush_with_inside_straight_draw_flop1'] = self.flopped_any_flush_with_inside_straight_draw_flop1
         hand_ratings_flop1_draw['weak_draw']['flopped_any_straight_draw_straight_completed_flop1'] = self.flopped_any_straight_draw_straight_completed_flop1
+        # TODO: change below such that hitting your top set won't complete any straights****
         hand_ratings_flop1_draw['weak_draw']['flopped_inside_straight_draw_and_overpair_one_toned_flop1'] = self.flopped_inside_straight_draw_and_overpair_one_toned_flop1
-        # bot_run42_scenario9
-        hand_ratings_flop1_draw['weak_draw']['flopped_second_nut_flush_draw_and_inside_straight_draw_flop1'] = self.flopped_second_nut_flush_draw_and_inside_straight_draw_flop1
-        # bot_run113_scenario1
-        hand_ratings_flop1_draw['weak_draw']['flopped_inside_straight_draw_with_flush_draw_above_ten_flop1'] = self.flopped_inside_straight_draw_with_flush_draw_above_ten_flop1
-        # bot_run46 scenario5
-        hand_ratings_flop1_draw['weak_draw']['flopped_non_nut_straight_draw_on_straight_complete_flop_with_flush_draw_above_ten_flop1'] = self.flopped_non_nut_straight_draw_on_straight_complete_flop_with_flush_draw_above_ten_flop1
-        # bot_run47_scenario2
-        hand_ratings_flop1_draw['weak_draw']['flopped_second_nut_flush_draw_one_toned_flush_backdoor_wrap_flop1'] = self.flopped_second_nut_flush_draw_one_toned_flush_backdoor_wrap_flop1
-        # bot_run47_scenario5
-        hand_ratings_flop1_draw['weak_draw']['flopped_second_nut_flush_draw_on_straight_completed_flop1'] = self.flopped_second_nut_flush_draw_on_straight_completed_flop1
-        # bot_run97 57:46 folded to min/fake bet, I have trips with 3 overs
-        hand_ratings_flop1_draw['weak_draw']['flopped_trips_tcp_three_more_overcards_flop1'] = self.flopped_trips_tcp_three_more_overcards_flop1
-        # bot_run111_scenario2 second nut flush draw with top pair with top pair
+        # PLAYING THIS FOR THE TWO PAIR TO PAIR? I LIKE IT, AS LONG AS I HAVE TOP PAIR IT IS DRAWING TO THE NUTS****ish
         hand_ratings_flop1_draw['weak_draw']['flopped_second_nut_flush_draw_with_two_pair_with_top_pair_flop1'] = self.flopped_second_nut_flush_draw_with_two_pair_with_top_pair_flop1
+
         # flop2
         hand_ratings_flop2_draw['weak_draw']['flopped_nut_wrap_on_non_rainbow_board_flop2'] = self.flopped_nut_wrap_on_non_rainbow_board_flop2
         hand_ratings_flop2_draw['weak_draw']['flopped_any_straight_draw_flop2'] = self.flopped_any_straight_draw_flop2
         hand_ratings_flop2_draw['weak_draw']['flopped_nut_flush_draw_flop2'] = self.flopped_nut_flush_draw_flop2
         hand_ratings_flop2_draw['weak_draw']['any_wrap_flopped_any_flush_draw_flop2'] = self.any_wrap_flopped_any_flush_draw_flop2
-        hand_ratings_flop2_draw['weak_draw']['any_set_on_made_straight_flop2'] = self.flopped_any_set_on_made_straight_flop2
-        hand_ratings_flop2_draw['weak_draw']['flopped_any_flush_with_inside_straight_draw_flop2'] = self.flopped_any_flush_with_inside_straight_draw_flop2
         hand_ratings_flop2_draw['weak_draw']['flopped_any_straight_draw_straight_completed_flop2'] = self.flopped_any_straight_draw_straight_completed_flop2
+        # TODO: change below such that hitting your top set won't complete any straights****
         hand_ratings_flop2_draw['weak_draw']['flopped_inside_straight_draw_and_overpair_one_toned_flop2'] = self.flopped_inside_straight_draw_and_overpair_one_toned_flop2
-        hand_ratings_flop2_draw['weak_draw']['flopped_second_nut_flush_draw_and_inside_straight_draw_flop2'] = self.flopped_second_nut_flush_draw_and_inside_straight_draw_flop2
-        hand_ratings_flop2_draw['weak_draw']['flopped_non_nut_straight_draw_on_straight_complete_flop_with_flush_draw_above_ten_flop2'] = self.flopped_non_nut_straight_draw_on_straight_complete_flop_with_flush_draw_above_ten_flop2
-        hand_ratings_flop2_draw['weak_draw']['flopped_second_nut_flush_draw_one_toned_flush_backdoor_wrap_flop2'] = self.flopped_second_nut_flush_draw_one_toned_flush_backdoor_wrap_flop2
-        hand_ratings_flop2_draw['weak_draw']['flopped_inside_straight_draw_with_flush_draw_above_ten_flop2'] = self.flopped_second_nut_flush_draw_and_inside_straight_draw_flop2
-        hand_ratings_flop2_draw['weak_draw']['flopped_second_nut_flush_draw_on_straight_completed_flop2'] = self.flopped_second_nut_flush_draw_on_straight_completed_flop2
-        hand_ratings_flop2_draw['weak_draw']['flopped_trips_tcp_three_more_overcards_flop2'] = self.flopped_trips_tcp_three_more_overcards_flop2
+        # PLAYING THIS FOR THE TWO PAIR TO PAIR? I LIKE IT, AS LONG AS I HAVE TOP PAIR IT IS DRAWING TO THE NUTS****ish
+        hand_ratings_flop2_draw['weak_draw']['flopped_second_nut_flush_draw_with_two_pair_with_top_pair_flop2'] = self.flopped_second_nut_flush_draw_with_two_pair_with_top_pair_flop2
         
         # STRONG DRAW
         # flop1
@@ -3125,7 +3109,7 @@ class FillHandOnFlop(FlopHelper):
         return any_two_straight_blockers_in_my_hand_flop1, any_two_straight_blockers_in_my_hand_flop2
 
 
-    def two_straight_blockers_flop(self):
+    def two_same_straight_blockers_flop(self):
         """
         Inspiration is bot_run24 recent scenario1.
 
@@ -3201,6 +3185,20 @@ class FillHandOnFlop(FlopHelper):
             if self.num_list.count(self.flop2_nums[0] - 2) + self.flop1_nums.count(self.flop2_nums[0] - 2)  >= 2:
                 two_straight_blockers_in_my_hand_flop2 = True
                 num_blocker_flop2 = self.flop2_nums[0] - 2
+
+        # Special case if AKQJ10 straight completed; then any of the straight blockers will be nut straight blockers :)
+        if self.is_straight_completed_on_flop1:
+            if self.two_card_combis_that_complete_the_straight_on_flop1 and all(num in [10, 11, 12, 13, 14] for num in self.flop1_nums):
+                for num in self.two_card_combis_that_complete_the_straight_on_flop1[0]:  # there should only be one combi completing straight :)
+                    if self.num_list.count(num) + self.flop2_nums.count(num) >=2:
+                        two_straight_blockers_in_my_hand_flop1 = True
+                        num_blocker_flop1 = num
+        if self.is_straight_completed_on_flop2:
+            if self.two_card_combis_that_complete_the_straight_on_flop2 and all(num in [10, 11, 12, 13, 14] for num in self.flop2_nums):
+                for num in self.two_card_combis_that_complete_the_straight_on_flop2[0]:  # there should only be one combi completing straight :)
+                    if self.num_list.count(num) + self.flop1_nums.count(num) >=2:
+                        two_straight_blockers_in_my_hand_flop2 = True
+                        num_blocker_flop2 = num
 
         return (two_straight_blockers_in_my_hand_flop1, two_straight_blockers_in_my_hand_flop2,
                 num_blocker_flop1, num_blocker_flop2)
@@ -3294,20 +3292,12 @@ class FillHandOnFlop(FlopHelper):
         flush_draw_flop1_above_ten = False
         flush_draw_flop2_above_ten = False
         if self.flopped_any_flush_draw_flop1:
-            try:
-                flush_suit_index = self.suit_list.index(self.nut_flush_draw_suit_on_flop1)
-                flush_draw_flop1_above_ten = True if self.num_list[flush_suit_index] >= 10 else False
-            except:
-                # None is not in list** error hit, but it should not
-                # how can I have any flush draw and for nut_flush_draw suit be None??
-                breakpoint()
+            flush_suit_index = self.suit_list.index(self.nut_flush_draw_suit_on_flop1)
+            flush_draw_flop1_above_ten = True if self.num_list[flush_suit_index] >= 10 else False
+
         if self.flopped_any_flush_draw_flop2:
-            try:
-                flush_suit_index = self.suit_list.index(self.nut_flush_draw_suit_on_flop2)
-                flush_draw_flop2_above_ten = True if self.num_list[flush_suit_index] >= 10 else False
-            except:
-                # see comment above
-                breakpoint()
+            flush_suit_index = self.suit_list.index(self.nut_flush_draw_suit_on_flop2)
+            flush_draw_flop2_above_ten = True if self.num_list[flush_suit_index] >= 10 else False
 
         # wrap draw with num above 10, and wrap in my hand
         for wrap_combi in self.three_card_wrap_combis_on_flop1:

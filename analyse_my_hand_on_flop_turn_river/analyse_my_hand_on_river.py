@@ -398,6 +398,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         # I was aggressor on prev street -> SHOULD GET IT IN.
         # I am writing out the three scenarios I described in the test function
         # N.B. if multi-way I prefer calling a BET than raising, as my house is not nutted.
+        # snips_scenario4; I was aggressor on turn with any house, on river I hit nut straight on other river and still have any house on other river
         if AMHOR.did_i_river_straight_on_river1=='nut_straight' and AMHOR.did_i_river_quads_or_house_on_river2:
             if not extra_information.get('opp_bet_on_turn'):
                 if no_players_in_pot > 2:
@@ -793,7 +794,6 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         # SEMI-BLUFF/equity specific scenario; heads up OOP
         # opp bet on flop where no board paired and I called, on turn some board paired and checked around
         # on river I have some house on board paired, and other river I have blockers to straight completed or nothing completed or weird straight completed
-        breakpoint()
         if extra_information.get('opp_bet_on_flop') and extra_information.get('checked_on_turn'):
             if not AMHOF.is_board_paired_on_flop1 and not AMHOF.is_board_paired_on_flop2:
                 if (AMHOT.did_board_pair_on_turn1 and AMHOR.did_i_river_quads_or_house_on_river1 and AMHOR.two_nut_straight_nums_accounted_for_river2) or \
@@ -801,7 +801,6 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     if no_players_in_pot == 2:
                         if not guy_to_right_bet_size:
                             return 'BET', False
-
 
         if guy_to_right_bet_size:
             return 'FOLD', False
@@ -928,6 +927,34 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
             (AMHOR.did_i_river_straight_on_river2 == 'nut_straight' and not AMHOT.turned_nut_straight_turn2):
             if guy_to_right_bet_size and not has_it_been_three_bet:
                 return 'CALL', False, True
+
+        # snips2_scenario3; I was aggressor on turn with second nut straight
+        # on river nothing changed and I hit nut straight on other board;
+        # I should be willing to get it in or calling a 3-bet at the very least.
+        if extra_information.get('i_bet_on_turn'):
+            if (AMHOT.turned_second_nut_straight_turn1 and AMHOR.did_i_river_straight_on_river2 == 'nut_straight' and not AMHOR.rivered_second_nut_straight_river1) or \
+                (AMHOT.turned_second_nut_straight_turn2 and AMHOR.did_i_river_straight_on_river1 == 'nut_straight' and not AMHOR.rivered_second_nut_straight_river2):
+                if not guy_to_right_bet_size:
+                    return 'BET', True, True
+                else:
+                    if not has_it_been_three_bet:
+                        return 'BET', False, True
+                    else:
+                        # if 3-bet I like to call. as I technically don't have nut nut, but opp likely doesn't either given I was aggressor on turn with second nuts that didn't change
+                        return 'CALL', False, True
+        # Same as above but let's say it checked on the turn and on the river I hit second nut straight and nut straight
+        # TODO: before calling something big off, check that the nut straights DO NOT compose of the same cards
+        if extra_information.get('checked_on_turn'):
+            if (AMHOR.did_i_river_straight_on_river2 == 'nut_straight' and AMHOR.rivered_second_nut_straight_river1) or \
+                (AMHOR.did_i_river_straight_on_river1 == 'nut_straight' and AMHOR.rivered_second_nut_straight_river2):
+                if not guy_to_right_bet_size:
+                    return 'BET', True, True
+                else:
+                    if not has_it_been_three_bet:
+                        return 'BET', False, True
+                    else:
+                        # TODO: check here nut straights are not made up of same nums**
+                        return 'CALL', False, True
 
         return 'filler', 'filler', False
 
@@ -1270,12 +1297,12 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
 
         # From running bot - if I hit any house/trips on BOTH RIVERS, at least call if not bet myself!
         if any([hand_ratings_river1['sth_strong_nothing_completed_on_river']['any_set_nothing_complete'] or
-                hand_ratings_river1['sth_strong_nothing_completed_on_river']['top_two_pair_nothing_complete'] or
+                hand_ratings_river1['sth_strong_nothing_completed_on_river']['rivered_top_two_pair_nothing_complete_river1'] or
                 hand_ratings_river1['sth_strong_completed_on_river']['trips_bcp'] or
                 hand_ratings_river1['sth_strong_completed_on_river']['trips_tcp'] or
                 hand_ratings_river1['sth_strong_completed_on_river']['some_house']]) and \
             any([hand_ratings_river2['sth_strong_nothing_completed_on_river']['any_set_nothing_complete'] or
-                hand_ratings_river2['sth_strong_nothing_completed_on_river']['top_two_pair_nothing_complete'] or
+                hand_ratings_river2['sth_strong_nothing_completed_on_river']['rivered_top_two_pair_nothing_complete_river2'] or
                 hand_ratings_river2['sth_strong_completed_on_river']['trips_bcp'] or
                  hand_ratings_river2['sth_strong_completed_on_river']['trips_tcp'] or
                 hand_ratings_river2['sth_strong_completed_on_river']['some_house']]):
@@ -1469,7 +1496,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
         # VERY SIMILAR to above, but heads up; other board I have two pair and straight is completed, and I bet on turn in this case
         # TODO: COME BACK LATER IF SHORT STACK RAISES? or someone has SPR of 3 raises
         if (AMHOR.did_i_river_straight_on_river1 == 'nut_straight' and not AMHOT.turned_nut_straight_turn1) or \
-                (AMHOR.did_i_river_straight_on_river2 == 'nut_straight' and not AMHOT.urned_nut_straight_turn2):
+                (AMHOR.did_i_river_straight_on_river2 == 'nut_straight' and not AMHOT.turned_nut_straight_turn2):
             if extra_information.get('i_bet_on_turn') or extra_information.get('opp_bet_on_turn'):
                 if no_players_in_pot == 2 and higest_SPR_of_other_players_in_pot <= 3 and my_SPR_before_any_betting >= 7:  # my_spr is crucial, ensures pot isn't huge*
                     if not guy_to_right_bet_size:

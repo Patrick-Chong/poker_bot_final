@@ -79,7 +79,7 @@ class FillMyHandOnRiver:
         self.three_nut_straight_nums_accounted_for_river1 = self.three_nut_straight_nums_accounted_for_river_gen[0]
         self.three_nut_straight_nums_accounted_for_river2 = self.three_nut_straight_nums_accounted_for_river_gen[1]
 
-        # Inspo snips2_scenario2; same as above but 2 of same nums accounted for
+        # Inspo snips2_scenario2; same as above but 2 of SAME NUMS accounted for
         self.two_nut_straight_nums_accounted_for_river_gen = self.two_nut_straight_nums_accounted_for_river()
         self.two_nut_straight_nums_accounted_for_river1 = self.two_nut_straight_nums_accounted_for_river_gen[0]
         self.two_nut_straight_nums_accounted_for_river2 = self.two_nut_straight_nums_accounted_for_river_gen[1]
@@ -707,12 +707,17 @@ class FillMyHandOnRiver:
     def two_nut_straight_nums_accounted_for_river(self):
         two_nut_straight_nums_accounted_for_river1 = False
         two_nut_straight_nums_accounted_for_river2 = False
-
         if self.two_card_combi_completing_straight_on_river1:
             if self.num_list.count(self.two_card_combi_completing_straight_on_river1[0][0]) + \
                                     self.river2_nums.count(self.two_card_combi_completing_straight_on_river1[0][0]) >= 2:
                 two_nut_straight_nums_accounted_for_river1 = True
+            if self.num_list.count(self.two_card_combi_completing_straight_on_river1[0][1]) + \
+                    self.river2_nums.count(self.two_card_combi_completing_straight_on_river1[0][1]) >= 2:
+                two_nut_straight_nums_accounted_for_river1 = True
         if self.two_card_combi_completing_straight_on_river2:
+            if self.num_list.count(self.two_card_combi_completing_straight_on_river2[0][0]) + \
+                                    self.river1_nums.count(self.two_card_combi_completing_straight_on_river2[0][0]):
+                two_nut_straight_nums_accounted_for_river2 = True
             if self.num_list.count(self.two_card_combi_completing_straight_on_river2[0][1]) + \
                                     self.river1_nums.count(self.two_card_combi_completing_straight_on_river2[0][1]) >= 2:
                 two_nut_straight_nums_accounted_for_river2 = True

@@ -2499,6 +2499,18 @@ class AnalyseTurnDecision:
                     if guy_to_right_bet_size and not has_it_been_three_bet and am_i_in_position_to_bettor:
                         return 'CALL', False
 
+        # snips2_scenario3; heads up OOP, checked on flop
+        # I turned second nut straight on closed straight; other turn nothing completed I have nut open-ended straight draw (on rainbow in this case turn)
+        # SPR is >= 6 for both of us
+        # TODO: add 'weaker/nut draw' ratings for other board. NEED TO CHANGE WEAKER_DRAW TO NUT DRAWS.
+        if (AMHOT.turned_second_nut_straight_turn1 and not AMHOF.is_straight_completed_on_flop1 and AMHOT.open_or_closed_straight_turn1=='C' and AMHOT.turned_nut_straight_draw_turn2) or \
+            (AMHOT.turned_second_nut_straight_turn2 and not AMHOF.is_straight_completed_on_flop2 and AMHOT.open_or_closed_straight_turn2=='C' and AMHOT.turned_nut_straight_draw_turn1):
+            # I'd run this IP too of course, so no need to code up position in this case
+            if extra_information.get('checked_on_flop') and no_players_in_pot == 2:
+                if my_SPR_before_any_betting >= 5 or higest_SPR_of_other_players_in_pot >= 5:
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+
         # new_bot_run22_scenario1
         # I have two nut straight blockers on the flop (only one straight avail) and another one is on other flop
         # I have second set on other turn nothing completed (two flush draws though).
@@ -2559,6 +2571,24 @@ class AnalyseTurnDecision:
                             return 'BET', False
                         if not has_it_been_three_bet:
                             return 'CALL', False
+
+        # VERY SIMILAR situation to above
+        # snips2_scenario4; I was aggressor on flop, and IP, and checked to me on turn
+        # I have set on A2345 straight that completed on turn, and other board I turned weakest (any) straight, I have flush draw too in this case.
+        # SPR between opp and myself is around 3
+        # TODO: check straights not completed with same nums**
+        # TODO: check non-obv straight completed on turn where I do NOT have set.
+        if no_players_in_pot == 2 and in_position and extra_information.get('i_bet_on_flop'):
+            if (AMHOT.turned_some_set_turn1 and (AMHOT.A2345_straight_completed_on_turn1 or AMHOT.nothing_completed_turn1) and
+                AMHOT.turned_some_straight_turn2 and not AMHOF.is_straight_completed_on_flop2 and AMHOT.not_obvious_straight_completed_on_turn2) or \
+               (AMHOT.turned_some_set_turn2 and (AMHOT.A2345_straight_completed_on_turn2 or AMHOT.nothing_completed_turn2) and
+                 AMHOT.turned_some_straight_turn1 and not AMHOF.is_straight_completed_on_flop1 and AMHOT.not_obvious_straight_completed_on_turn1):
+                if in_position:
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+                    else:
+                        if my_SPR_before_any_betting <= 3 or higest_SPR_of_other_players_in_pot <= 3:
+                            return 'BET', False
 
         # old_bot_run7 scenario9;
         # Very specific situation where multi-way and small bet and I am drawing to nuts

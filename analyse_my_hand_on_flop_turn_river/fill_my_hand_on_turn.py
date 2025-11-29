@@ -1657,6 +1657,9 @@ class FillMyHandOnTurn:
         K J 8 on the flop, and 7 on the turn;
         Non-obvious because first two cards make up a straight draw that the turn DOES NOT complete.
         i.e. someone must've been drawing to a dominated straight.
+
+        (SCENARIO 5) - snips_scenario4;
+        11 6 5 on flop and then 7 hit on turn
         """
         not_obvious_straight_completed_on_turn1 = False
         not_obvious_straight_completed_on_turn2 = False
@@ -1696,6 +1699,26 @@ class FillMyHandOnTurn:
         # turn2
         if self.turn2_nums[0] - self.turn2_nums[1] == 2 and self.turn2_nums[1] - self.turn2_nums[2] == 3:
             if self.turn2_nums[3] == self.turn2_nums[2] - 1:
+                not_obvious_straight_completed_on_turn2 = True
+
+        # SCENARIO 5 - in snips two the straight was between the last 3 cards, so I'll cover first 3 and last 3,
+        # whereas above SCENARIOS only first 3 cards covered.
+        # last 3 nums straight completed
+        if self.turn1_nums[0] - self.turn1_nums[1] >= 4:
+            if self.turn1_nums[1] - self.turn1_nums[2] == 1 and self.turn1_nums[2] - self.turn1_nums[3] == 1:
+                if self.turn1_nums[3] in AMHOF.flop1_nums and self.turn1_nums[2] in AMHOF.flop1_nums and self.turn1_nums[1] not in AMHOF.flop1_nums:
+                    not_obvious_straight_completed_on_turn1 = True
+        if self.turn2_nums[0] - self.turn2_nums[1] >= 4:
+            if self.turn2_nums[1] - self.turn2_nums[2] == 1 and self.turn2_nums[2] - self.turn2_nums[3] == 1:
+                if self.turn2_nums[3] in AMHOF.flop2_nums and self.turn2_nums[2] in AMHOF.flop2_nums and self.turn2_nums[1] not in AMHOF.flop2_nums:
+                    not_obvious_straight_completed_on_turn2 = True
+        # SCENARIO 5
+        # first 3 nums straight completed
+        if self.turn1_nums[0] - self.turn1_nums[1] == 1 and self.turn1_nums[1] - self.turn1_nums[2] == 1:
+            if self.turn1_nums[1] in AMHOF.flop1_nums and self.turn1_nums[2] in AMHOF.flop1_nums and self.turn1_nums[0] not in AMHOF.flop1_nums:
+                not_obvious_straight_completed_on_turn1 = True
+        if self.turn2_nums[0] - self.turn2_nums[1] == 1 and self.turn2_nums[1] - self.turn2_nums[2] == 1:
+            if self.turn2_nums[1] in AMHOF.flop2_nums and self.turn2_nums[2] in AMHOF.flop2_nums and self.turn2_nums[0] not in AMHOF.flop2_nums:
                 not_obvious_straight_completed_on_turn2 = True
 
         return not_obvious_straight_completed_on_turn1, not_obvious_straight_completed_on_turn2
