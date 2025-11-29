@@ -1044,6 +1044,14 @@ class AnalyseFlopDecision:
                 if not has_it_been_three_bet:
                     return 'CALL', False
 
+        # SEMI-BLUFF; snips2_scenario1, similar to above scenario but I have trips bcp on other flop
+        # it is heads up and checked to me.
+        if (AMHOF.three_straight_blockers_same_num_in_my_hand_flop1 and AMHOF.flopped_trips_flop2) or \
+                (AMHOF.three_straight_blockers_same_num_in_my_hand_flop2 and AMHOF.flopped_trips_flop1):
+            if no_players_in_pot <= 3 and no_players_to_act_ahead_of_me == 0:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+
         # Check/Folding
         if guy_to_right_bet_size:
             return 'FOLD', False
@@ -3279,6 +3287,13 @@ class AnalyseFlopDecision:
             else:
                 # My equity is too good to fold against any BET.
                 return 'CALL', False
+
+        # snips2_scneario2; heads up, but happy to do this multiway.
+        # Same as above but other board I have top two pair above 10 with nut straight draw on any flop
+        # I believe what makes this hand stronger is I have something 'made' on the flop
+        if (AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_nut_wrap_on_any_flop1 and AMHOF.flopped_top_two_pair_above_ten_flop2 and AMHOF.flopped_nut_straight_draw_flop2) or \
+                (AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.flopped_nut_wrap_on_any_flop2 and AMHOF.flopped_top_two_pair_above_ten_flop1 and AMHOF.flopped_nut_straight_draw_flop1):
+            return 'BET', True
 
         # new_bot_run4 very similar to above, nut flush draw with second nut wrap/kinda nut wrap; J 9 8 on A 10 7 flop.
         # Other board is one-toned and I have two pair with top pair

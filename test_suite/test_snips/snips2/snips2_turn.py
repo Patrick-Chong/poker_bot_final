@@ -1,0 +1,174 @@
+from analyse_my_hand_on_flop_turn_river.fill_my_hand_on_flop import FillHandOnFlop
+from analyse_my_hand_on_flop_turn_river.fill_my_hand_on_turn import FillMyHandOnTurn
+from analyse_my_hand_on_flop_turn_river.analyse_my_hand_on_turn import AnalyseTurnDecision
+
+class TestTurnScenarios:
+
+    def set_up_fill_turn_ratings(self, num_list, suit_list, turn1, turn2, extra_information, AMHOF):
+        AMHOT = FillMyHandOnTurn(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
+        my_hand_rating_made_on_board1, my_hand_rating_made_on_board2, \
+        my_hand_rating_draw_on_board1, my_hand_rating_draw_on_board2,\
+        hand_ratings_board1_summary, hand_ratings_board2_summary = AMHOT.my_hand_ratings_on_both_turns()
+        return hand_ratings_board1_summary, hand_ratings_board2_summary, AMHOT
+
+    def analyse_turn(self, guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+                     hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT,
+                     extra_information, no_players_to_act_ahead_of_me,
+                     my_SPR_before_any_betting, has_it_been_three_bet,
+                     no_players_in_pot, am_i_in_position_to_bettor, AMHOF, SPR_of_table_not_including_me,
+                     pos_of_bettor_on_flop, chips_detection, short_stack_all_in_bet):
+
+        ATD = AnalyseTurnDecision(guy_to_right_bet_size,pot_size, my_position, num_list, suit_list, big_blind)
+        action_on_turn, check_raise_hand_condition = ATD.analyse_action_on_turn(hand_ratings_turn1_summary, hand_ratings_turn2_summary, extra_information,
+                                                                                AMHOF, AMHOT, my_SPR_before_any_betting, no_players_to_act_ahead_of_me,
+                                                                                guy_to_right_bet_size, has_it_been_three_bet, no_players_in_pot, am_i_in_position_to_bettor,
+                                                                                SPR_of_table_not_including_me, pos_of_bettor_on_flop, my_position, chips_detection,
+                                                                                short_stack_all_in_bet)
+
+        return action_on_turn, check_raise_hand_condition
+
+class TestScenarios(TestTurnScenarios):
+
+    # scenario1 continuation flop scenario1
+    def test_new_bot_run_scenario1(self):
+        """
+        Continuation from scenario1;
+        I have trips which blocks 3 of the same nut straight closed on other flop.
+
+        Checked to me in position heads up and I bet the flop.
+
+        On the turn I hit second nut house bcp; and other board still same nut straight completed.
+        But not I have a flush draw to go with it.
+
+        Checked to me again -> CHECK THAT I AM BETTING.
+
+        VERY NICE, it is betting
+
+        Ahh it's running through some generic code heads up, which i don't hate, but let's see if it is betting if I removed that.
+        Lots of generic code that is safe.
+
+        I realised I turned lower straight on other straight completed board.
+
+        TODO: want to add second nut house bcp? To be a bit more precise rather than weak house?
+            it already exists: turned_second_nut_house_with_one_overhouse_avail_turn1
+
+        ADDING, if it was full ring, and I was last to act, I would still like a BET; especially since I was aggressor on flop or checked on flop.
+        And i Have 3 same straight blockers to nut straight closed and hit 'second nut house bcp' on turn.
+
+        Let's remove the fact that I have a straight, because I would like to play like this without that straight.
+
+
+        CODEWISE:
+        - last to act, either checked on flop all round or I was aggressor;
+        - SPR >= 3 for everyone? Or maybe not, any SPR BET if checked to me, and fold to a proper 3-bet.
+        - have 3 of same straight blockers to nut straight closed on one turn, and other turn I hit second nut house bcp.
+
+        Hmm after some thought, I don't really care about the three-straight blockers as much per-se.
+        I am SEMI-bluffing more on the second nut house bcp. Given the weakness, so let's do that.
+        And can do IP rather than last to act, it is a SEMI-bluff; can code if nothing completed or I am blocking 2-3 same nut straight blockers.
+        """
+        my_position = 6
+        num_list = [3, 9, 6, 3, 12, 3]
+        suit_list = ['H', 'S', 'S', 'D', 'D', 'S']
+        big_blind = 2
+
+        turn1, turn2 = [[13, 'H'], [12, 'H'], [12, 'S'], [6, 'D']], [[11, 'D'], [9, 'S'], [8, 'C'], [7, 'S']]
+        pot_size = 32.66
+        total_pot_incl_bets = 32.66
+        biggest_bet = 0
+        chips_detection = {1: False, 2:False , 3: False, 4: False, 5: False, 6: False}
+        guy_to_right_bet_size = False
+        has_it_been_three_bet = False
+        no_players_to_act_ahead_of_me = 0
+        no_players_in_pot = 4
+        my_SPR_before_any_betting = 6
+        SPR_of_table_not_including_me = {5: 0, 2: 8, 1: 0, 4: 0, 3: 0}
+        am_i_in_position_to_bettor = False
+        short_stack_all_in_bet = False
+        extra_information = {'my_on_flop_action': 'BET', 'i_bet_on_flop': True, 'opp_bet_on_flop': False,
+                             'checked_on_flop': False, 'pos_of_bettor_on_flop': 6, 'pot_size_on_flop': 14,
+                             'total_pot_incl_bets_on_flop': 14, }
+        # action_on_turn = BET
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[13, 'D'], [12, 'S'], [12, 'H']], [[11, 'S'], [9, 'D'], [8, 'C']], my_position, extra_information)
+
+
+        hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
+
+        action_on_turn, check_raise_hand_condition = self.analyse_turn(
+            guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+             hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT,
+             extra_information, no_players_to_act_ahead_of_me,
+             my_SPR_before_any_betting, has_it_been_three_bet,
+             no_players_in_pot, am_i_in_position_to_bettor, AMHOF, SPR_of_table_not_including_me,
+             extra_information.get('pos_of_bettor_on_flop'), chips_detection, short_stack_all_in_bet)
+        breakpoint()
+        assert action_on_turn == 'BET'
+        assert not check_raise_hand_condition
+
+
+
+# scenario2 continuation flop scenario2
+    def test_new_bot_run_scenario2(self):
+        """
+        Continuation from flop_scenario2.
+
+        On the flop I have nut flush draw nut wrap one flop.
+        Other top two pair above ten with nut straight draw.
+
+        On the turn nothing completed on the board where I had top two pair above ten.
+
+        And nothing completed on board where I have monster draw.
+
+        On the turn if BET into me, I would call.
+        If I am OOP I would BET out.
+
+        It is check folding if SPR is 1.
+
+
+        CODEWISE:
+        - I would call ANY bet with this hand no matter how it was played on flop.
+
+        - If I Have nut flush draw and nut wrap
+        - and other board I have any straight + flush draw; or top two pair or two pair with top pair on non-complete baord
+        CALL a BET.
+        Or BET if checked to me; if I was aggressor on the flop or checked on the flop IP.
+
+        TODO: add consideration for river? Where I bricked the big draw but my top two pair is still top two pair, but some straights got there!
+        """
+        my_position = 4
+        num_list = [13, 12, 11, 10, 4, 3]
+        suit_list = ['S', 'C', 'S', 'C', 'C', 'S']
+        big_blind = 2
+
+        turn1, turn2 = [[12, 'D'], [10, 'S'], [7, 'H'], [5, 'D']],  [[14, 'S'], [13, 'C'], [9, 'S'], [4, 'C']]
+        pot_size = 126
+        total_pot_incl_bets = 126
+        biggest_bet = 0
+        chips_detection = {1: True, 2:False , 3: False, 4: False, 5: False, 6: False}
+        guy_to_right_bet_size = False
+        has_it_been_three_bet = False
+        no_players_to_act_ahead_of_me = 1
+        no_players_in_pot = 2
+        my_SPR_before_any_betting = 1.5
+        SPR_of_table_not_including_me = {6: 1, 2: 0, 1: 0, 4: 0, 3: 0}
+        am_i_in_position_to_bettor = False
+        short_stack_all_in_bet = False
+        extra_information = {'my_on_flop_action': 'BET', 'i_bet_on_flop': True, 'opp_bet_on_flop': False,
+                             'checked_on_flop': False, 'pos_of_bettor_on_flop': 6, 'pot_size_on_flop': 14,
+                             'total_pot_incl_bets_on_flop': 14, }
+        # action_on_turn = BET
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[12, 'D'], [10, 'S'], [5, 'D']],  [[14, 'S'], [13, 'C'], [9, 'S']], my_position, extra_information)
+
+
+        hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
+
+        action_on_turn, check_raise_hand_condition = self.analyse_turn(
+            guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind,
+             hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT,
+             extra_information, no_players_to_act_ahead_of_me,
+             my_SPR_before_any_betting, has_it_been_three_bet,
+             no_players_in_pot, am_i_in_position_to_bettor, AMHOF, SPR_of_table_not_including_me,
+             extra_information.get('pos_of_bettor_on_flop'), chips_detection, short_stack_all_in_bet)
+        breakpoint()
+        assert action_on_turn == 'BET'
+        assert not check_raise_hand_condition

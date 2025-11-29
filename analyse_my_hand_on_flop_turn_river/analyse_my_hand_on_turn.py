@@ -145,6 +145,7 @@ class AnalyseTurnDecision:
         Note the best hand I have in this function is mediocre like trips, underhouse, second/third nut house.
         If I had any of the nutted houses, it is dealt with before this function overhouse, quads, etc.
         """
+
         # N.B. in app.py on_turn analysis I have generic if SPRs <= 1 and I have anything rated and I was aggressor on flop -> BET
         if extra_information.get('checked_on_flop') and (my_SPR_before_any_betting <= 1 or higest_SPR_of_other_players_in_pot <= 1):
             # made_hand_but_pot_dominated contains all weaker houses
@@ -393,6 +394,7 @@ class AnalyseTurnDecision:
                         return 'CALL', False
 
         # Turned any weak house
+        # snips2_scenario1
         if AMHOT.turned_weak_house_turn1 or AMHOT.turned_weak_house_turn2:
             if extra_information.get('checked_on_flop') or extra_information.get('i_bet_on_flop'):
                 if no_players_in_pot <= 3 and no_players_to_act_ahead_of_me == 0:
@@ -1148,6 +1150,16 @@ class AnalyseTurnDecision:
                     else:
                         if guy_to_right_bet_size and not has_it_been_three_bet:
                             return 'CALL', False
+
+        # snips2_turn_scenario1; similar to above but blanket
+        # second nut house bcp; checked on flop or I bet on flop and checked to me on turn and I am IP
+        # SEMI-BLUFF bet
+        if extra_information.get('checked_on_flop') or extra_information.get('i_bet_on_flop'):
+            if (AMHOT.turned_second_nut_house_with_one_overhouse_avail_turn1 and (AMHOT.nothing_completed_turn2 or AMHOT.two_same_nut_straight_blockers_accounted_for_turn2)) or \
+                    (AMHOT.turned_second_nut_house_with_one_overhouse_avail_turn2 and (AMHOT.nothing_completed_turn1 or AMHOT.two_same_nut_straight_blockers_accounted_for_turn1)):
+                if in_position:
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
         
         # new_bot_run16_scneario2;
         # I was aggressor on flop, on turn SPR <= 0.5 between myself and opp, I hit flush draw one turn.
@@ -3263,6 +3275,26 @@ class AnalyseTurnDecision:
             if no_players_in_pot <= 3 and no_players_to_act_ahead_of_me <= 1:
                 if not guy_to_right_bet_size and extra_information.get('checked_on_flop'):
                     return 'BET', False
+
+        # snips2_scenario2 nut flush draw nut wrap one turn
+        # and other turn two pairs/set nothing completed
+        if (AMHOT.turned_nut_flush_draw_turn1 and AMHOT.turned_nut_wrap_draw_turn1 and
+                ((AMHOT.turned_top_two_pair_turn2 or AMHOT.turned_two_pair_with_top_pair_turn2 or AMHOT.turned_some_set_turn2) and
+                 AMHOT.nothing_completed_turn2)) or \
+            (AMHOT.turned_nut_flush_draw_turn2 and AMHOT.turned_nut_wrap_draw_turn2 and
+                ((AMHOT.turned_top_two_pair_turn1 or AMHOT.turned_two_pair_with_top_pair_turn1 or AMHOT.turned_some_set_turn1) and
+                 AMHOT.nothing_completed_turn1)):
+            if no_players_to_act_ahead_of_me == 0 and not guy_to_right_bet_size:
+                return 'BET', False
+            if guy_to_right_bet_size and not has_it_been_three_bet:
+                return 'CALL', False
+            if my_SPR_before_any_betting <= 1.5 or higest_SPR_of_other_players_in_pot <= 1.5:
+                return 'BET', False
+        # Same as above but straight+flush draw instead of set/two pair, prefer to check/call this and take free card, as it is purely drawing
+        if (AMHOT.turned_nut_flush_draw_turn1 and AMHOT.turned_nut_wrap_draw_turn1 and AMHOT.turned_some_straight_and_flush_draw_turn2) or \
+            (AMHOT.turned_nut_flush_draw_turn2 and AMHOT.turned_nut_wrap_draw_turn2 and AMHOT.turned_some_straight_and_flush_draw_turn1):
+            if guy_to_right_bet_size and not has_it_been_three_bet:
+                return 'CALL', False
 
         # I hit nothing strong enough, check/fold
         if not guy_to_right_bet_size:

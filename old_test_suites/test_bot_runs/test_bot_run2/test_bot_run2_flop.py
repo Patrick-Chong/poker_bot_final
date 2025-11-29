@@ -19,14 +19,16 @@ class TestFlopScenarios:
         # I don't think any of the made or draw variables actually are used, so set them to empty dicts
         my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2 = {}, {}
         my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2 = {}, {}
+        SPR_of_table_not_including_me = {5: 2.11, 6: 7.67, 1: 805.67, 2: 9.78, 3: 2.52}
         AFD = AnalyseFlopDecision(guy_to_right_bet_size, pot_size, my_position, num_list, suit_list, big_blind)
-        action_on_flop, check_raise_hand_condition = AFD.analyse_action_on_flop(my_hand_rating_made_on_flop1, my_hand_rating_made_on_flop2,
-                                                                                my_hand_rating_draw_on_flop1, my_hand_rating_draw_on_flop2,
-                                                                                hand_ratings_board1_summary, hand_ratings_board2_summary,
-                                                                                AMHOF, guy_to_right_bet_size, no_players_to_act_ahead_of_me,
-                                                                                my_SPR, my_SPR_before_any_betting, extra_information,
-                                                                                has_it_been_three_bet, SPR_of_table, my_position, player_plaques,
-                                                                                no_players_in_pot, pot_size, total_pot_including_bets)
+        action_on_flop, check_raise_hand_condition = self.analyse_flop(guy_to_right_bet_size, pot_size, my_position,
+                                                                       num_list, suit_list, big_blind,
+                                                                       hand_ratings_board1_summary,
+                                                                       hand_ratings_board2_summary, AMHOF,
+                                                                       extra_information, no_players_to_act_ahead_of_me,
+                                                                       my_SPR_before_any_betting, has_it_been_three_bet,
+                                                                       no_players_in_pot, SPR_of_table_not_including_me,
+                                                                       am_i_in_position_to_bettor, chips_detection)
 
         return action_on_flop, check_raise_hand_condition
 
