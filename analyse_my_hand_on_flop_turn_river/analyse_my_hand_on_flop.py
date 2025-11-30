@@ -203,6 +203,12 @@ class AnalyseFlopDecision:
             if not guy_to_right_bet_size:
                 return True, 'BET', False
 
+        # new_bot_run13_scenario8 nut flush draw on both flops, and second nut straight,
+        # but just code both nut flush draws; as long as SPR >= 4, keep calling because you have enough equity
+        # if drawing to nut flush on BOTH boards.
+        if AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_nut_flush_draw_flop2:
+            return True, 'BET', False
+
         return False, '', ''
 
 
@@ -2352,7 +2358,7 @@ class AnalyseFlopDecision:
 
         # bot_run7_recent, I have nut flush draws on both flops (different suit), I have second nut straight one flop.
         # Other flop nothing is completed, and I have overpair as well.
-        if AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_nut_flush_draw_flop1 and (
+        if AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_nut_flush_draw_flop2 and (
                 AMHOF.flopped_second_nut_straight_flop1 or AMHOF.flopped_second_nut_straight_flop2) and (
                     AMHOF.nothing_completed_flop1 or AMHOF.nothing_completed_flop2):
             if not guy_to_right_bet_size:
@@ -2442,14 +2448,6 @@ class AnalyseFlopDecision:
                 # if heads up prefer seeing next streets.
                 return True, 'CALL', False
 
-        # new_bot_run13_scenario8 nut flush draw on both flops, and second nut straight,
-        # but just code both nut flush draws; as long as SPR >= 4, keep calling because you have enough equity
-        # if drawing to nut flush on BOTH boards.
-        if AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_nut_flush_draw_flop2:
-            if my_SPR_before_any_betting >= 3.5:
-                if guy_to_right_bet_size and not has_it_been_three_bet:
-                    return True, 'CALL', False
-
         # new_bot_run16_scenario3
         # I am IP to bettor, SPR of both us is >= 5;
         # I have top two pair with nut flush draw on straight completed flop, other flop nothing completed
@@ -2476,6 +2474,20 @@ class AnalyseFlopDecision:
                 if no_players_to_act_ahead_of_me >= 3 or [chips_detection[pos] for pos in chips_detection if pos != my_position].count(True) >= 2:
                     if guy_to_right_bet_size and not has_it_been_three_bet:
                         return True, 'CALL', False
+
+        # snips2_scenario5; short-handed I am last to act;
+        # I have a num that completes both nut straights, both are closed.
+        # I two pair with top pair one, and other inside straight draw; can code any set or two pair
+        # I want some pairs on at least one board so I have something made.
+        # TODO: check both nut straights are not made of the same two cards? Does it matter in this case?
+        if no_players_in_pot <= 3 and no_players_to_act_ahead_of_me == 0:
+            if AMHOF.one_num_shared_by_nut_straights and AMHOF.num_that_is_in_both_nut_straights in self.num_list:
+                if (AMHOF.flopped_what_set_flop1 or (AMHOF.flopped_two_pair_with_top_pair_flop1 and AMHOF.flopped_inside_straight_draw_on_flop2)) or \
+                    (AMHOF.flopped_what_set_flop2 or (AMHOF.flopped_two_pair_with_top_pair_flop2 and AMHOF.flopped_inside_straight_draw_on_flop1)):
+                    if not guy_to_right_bet_size:
+                        return True, 'BET', False
+
+
 
 
         return False, 'filler', 'filler'
@@ -2881,6 +2893,40 @@ class AnalyseFlopDecision:
         # Below covers combinations of 1) monster_draw 2) strong_draw 3) made_hand_but_pot_dominated 4) weak_draw
         ################
 
+        # snips4_nut_flush_draw on both flops different flush draws;
+        # on one I have second nut wrap and other some set;
+        # Codewise any wrap or straight draw on one, and set or two pair with top pair combi
+        # I want to get all the money in.
+        if AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_nut_flush_draw_flop2:
+            if ((AMHOF.flopped_any_straight_or_wrap_draw_flop1 or AMHOF.flopped_what_set_flop1 or AMHOF.flopped_two_pair_with_top_pair_flop1) and
+                    (AMHOF.flopped_any_straight_or_wrap_draw_flop2 or AMHOF.flopped_what_set_flop2 or AMHOF.flopped_two_pair_with_top_pair_flop2)):
+                if not guy_to_right_bet_size:
+                    return 'BET', True
+                else:
+                    return 'BET', False
+
+        # bot_run42_scenario13_nut_flush_draw different suit on flops with an overpair of aces
+        # bot_run7_recent_scenario2 exactly the same scenario.
+        if AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.nothing_completed_flop1 and AMHOF.nothing_completed_flop2:
+            if self.num_list.count(14) == 2:
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    # I have 44% equity on both flops if I assume that my aces are good if I hit a set.
+                    # SO even if 3-bet I would call.
+                    return 'CALL', False
+
+        # SPECIAL CASE - same nut flush draw on both boards;
+        # bot_run7 scenario1_nut_flush_both_boards_nut_wrap_one_and_top_pair_ob
+        # TODO: add if I have anything else with it like straight or wrap draw, then I have enough
+        # equity to go in no matter what
+        if AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_nut_flush_draw_flop2 and \
+                AMHOF.nut_flush_draw_suit_on_flop1 == AMHOF.nut_flush_draw_suit_on_flop2:
+            if not guy_to_right_bet_size:
+                return 'BET', False
+            else:
+                return 'CALL', False
+
         # monster_draw + monster_draw
         if hand_ratings_flop1_summary.get('monster_draw') and hand_ratings_flop2_summary.get('monster_draw'):
             if my_SPR_before_any_betting <= 1.5 or highest_SPR_of_other_players_in_pot <= 1.5:
@@ -3017,17 +3063,6 @@ class AnalyseFlopDecision:
                 if not guy_to_right_bet_size:
                     return 'BET', False
 
-        # SPECIAL CASE - same nut flush draw on both boards;
-        # bot_run7 scenario1_nut_flush_both_boards_nut_wrap_one_and_top_pair_ob
-        # TODO: add if I have anything else with it like straight or wrap draw, then I have enough
-        # equity to go in no matter what
-        if AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_nut_flush_draw_flop2 and \
-                AMHOF.nut_flush_draw_suit_on_flop1 == AMHOF.nut_flush_draw_suit_on_flop2:
-            if not guy_to_right_bet_size:
-                return 'BET', False
-            else:
-                return 'CALL', False
-
         # late_December_2024 video Scenario1; top two with ace on both boards; both boards one-toned - checked
         # TODO: Consider change below such that the top card is on both flops and in my hand, then can be more aggro.
         if AMHOF.flopped_top_two_pair_flop1 and AMHOF.flopped_top_two_pair_flop2:
@@ -3152,17 +3187,6 @@ class AnalyseFlopDecision:
             if ((highest_SPR_of_other_players_in_pot >= 3 and my_SPR_before_any_betting >= 3) or (highest_SPR_of_other_players_in_pot <= 1 and my_SPR_before_any_betting <= 1)):
                 if not guy_to_right_bet_size:
                     return 'BET', False
-
-        # bot_run42_scenario13_nut_flush_draw different suit on flops with an overpair of aces
-        # bot_run7_recent_scenario2 exactly the same scenario.
-        if AMHOF.flopped_nut_flush_draw_flop1 and AMHOF.flopped_nut_flush_draw_flop2 and AMHOF.nothing_completed_flop1 and AMHOF.nothing_completed_flop2:
-            if self.num_list.count(14) == 2:
-                if not guy_to_right_bet_size:
-                    return 'BET', False
-                else:
-                    # I have 44% equity on both flops if I assume that my aces are good if I hit a set.
-                    # SO even if 3-bet I would call.
-                    return 'CALL', False
 
         # bot_run47_scenario2 AKQJ10 nut wrap with second nut flush draw + something rated other flop
         # should bet in any position if not bet, and call BET or even 3-bet, but call any resistance don't get it in

@@ -1237,6 +1237,17 @@ class AnalyseTurnDecision:
                                      higest_SPR_of_other_players_in_pot, am_i_in_position_to_bettor, lowest_SPR_of_other_players_in_pot,
                                      lowest_spr_of_bettors_and_callers, highest_spr_of_bettors_and_callers, in_position):
 
+        # snips2_scenario10; heads up I am OOP, I was aggressor on flop, my SPR is 3.2 his is a bit larger
+        # on flop I had top set with nut flush blocker, and two pair with top pair on other flop;
+        # on turn flush completed, and straight completed on other board, but there is a flush draw on it. Non-obv straight imo completed.
+        # TODO: could add that there is one or more nut blockers accounted for? 9 in this case is accounted
+        #  for on other turn OR that I have the nut flush blocker on other board or some flush draw even
+        #   ANOTHER thought: extend this to 3-ways?
+        if no_players_in_pot == 2 and not guy_to_right_bet_size and extra_information.get('i_bet_on_flop'):
+            if (AMHOT.turned_nut_flush_blocker_flop1 and AMHOT.did_straight_complete_on_turn2 and AMHOT.is_flush_draw_on_turn2) or \
+                (AMHOT.turned_nut_flush_blocker_flop2 and AMHOT.did_straight_complete_on_turn1 and AMHOT.is_flush_draw_on_turn1):
+                return 'BET', False
+
         # bot_run47_scenario4 hit second nut flush on both boards, checked on flop, call a bet on turn and river
         # as long as it has NOT been 3-bet
         if AMHOT.turned_second_nut_flush_turn1 and AMHOT.turned_second_nut_flush_turn2:
@@ -3056,7 +3067,7 @@ class AnalyseTurnDecision:
         # I have nut straight on both turns
         if hand_ratings_turn1_summary.get('shared_nuts') and hand_ratings_turn2_summary.get('shared_nuts'):
             return 'BET', True
-        
+
         # helper, if I hit anything in hand_ratings_board1 or hand_ratings_board2
         hit_anything_rated_turn1 = True if any([hand for hand in (hand_ratings_turn1_summary[level] for level in hand_ratings_turn1_summary)]) else False
         hit_anything_rated_turn2 = True if any([hand for hand in (hand_ratings_turn2_summary[level] for level in hand_ratings_turn2_summary)]) else False

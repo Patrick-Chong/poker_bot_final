@@ -123,6 +123,11 @@ class FillMyHandOnTurn:
         self.turned_second_nut_flush_turn1 = self.did_i_turn_any_flush_gen[4]
         self.turned_second_nut_flush_turn2 = self.did_i_turn_any_flush_gen[5]
 
+        # turned nut flush blocker (not draw but flush completed and I have the nut flush blocker in my hand)
+        self.turned_nut_flush_blocker_gen = self.turned_nut_flush_blocker()
+        self.turned_nut_flush_blocker_flop1 = self.turned_nut_flush_blocker_gen[0]
+        self.turned_nut_flush_blocker_flop2 = self.turned_nut_flush_blocker_gen[1]
+
         # helpers for DRAWS
         # flush draw
         self.turned_flush_draw_on_turn_gen = self.turned_flush_draw_on_turn()
@@ -2185,7 +2190,6 @@ class FillMyHandOnTurn:
                 turned_nut_flush_turn2 = True
             elif self.suit_list.count(self.nut_flush_suit_turn2) >= 2:
                 turned_some_flush_turn2 = True
-        
 
         # Check if I have second nut flush
         if self.did_flush_completed_on_turn1:
@@ -2209,6 +2213,16 @@ class FillMyHandOnTurn:
 
         return (turned_nut_flush_turn1, turned_some_flush_turn1, turned_nut_flush_turn2, turned_some_flush_turn2,
                 turned_second_nut_flush_turn1, turned_second_nut_flush_turn2)
+
+    def turned_nut_flush_blocker(self):
+        turned_nut_flush_blocker_flop1 = False
+        turned_nut_flush_blocker_flop2 = False
+        if (self.nut_flush_nums_turn1, self.nut_flush_suit_turn1) in list(zip(self.num_list, self.suit_list)):
+            turned_nut_flush_blocker_flop1 = True
+        if (self.nut_flush_nums_turn2, self.nut_flush_suit_turn2) in list(zip(self.num_list, self.suit_list)):
+            turned_nut_flush_blocker_flop2 = True
+        return turned_nut_flush_blocker_flop1, turned_nut_flush_blocker_flop2
+
 
     def turned_second_nut_straight_turn(self):
         turned_second_nut_straight_turn1 = False

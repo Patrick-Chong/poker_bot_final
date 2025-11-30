@@ -61,6 +61,12 @@ class FlopHelper:
         self.two_card_combis_that_complete_the_straight_on_flop2 = self.made_straight_on_flop_generator[4]
         self.open_or_closed_straight_flop2 = self.made_straight_on_flop_generator[5]  # open: 2,5,6  ; closed: 2 3 6
 
+        # One num shared between both nut straight on flop
+        # inspiration: snips_scenario5
+        self.is_there_num_shared_both_nut_straights_on_flop = self.nut_straight_num_shared()
+        self.one_num_shared_by_nut_straights = self.is_there_num_shared_both_nut_straights_on_flop[0]
+        self.num_that_is_in_both_nut_straights = self.is_there_num_shared_both_nut_straights_on_flop[1]
+
         # Inspo: bot_run119_scenario3 /dr16_scenario2
         self.A2345_straight_completed = self.A2345_straight_completed_on_flop()
         self.A2345_straight_completed_flop1 = self.A2345_straight_completed[0]
@@ -431,6 +437,24 @@ class FlopHelper:
         A2345_straight_completed_on_flop1 = True if all([num in A2345_straight_cards for num in self.flop1_nums]) and 14 in self.flop1_nums else False
         A2345_straight_completed_on_flop2 = True if all([num in A2345_straight_cards for num in self.flop2_nums]) and 14 in self.flop2_nums else False
         return A2345_straight_completed_on_flop1, A2345_straight_completed_on_flop2
+
+    def nut_straight_num_shared(self):
+        """Note that you only need to check it one way, i.e. checking if either or both nut straight nums in
+        the two nut straight combis in flop1, if they are in flop2 is enough, no need to check the other way,
+        as it is covered if you think about it; one cannot be true without the other being true."""
+        one_num_shared_by_nut_straights = False
+        num_that_is_in_both_nut_straights = None
+        if self.two_card_combis_that_complete_the_straight_on_flop1 and self.two_card_combis_that_complete_the_straight_on_flop2:
+            first_nut_straight_num_flop1 = self.two_card_combis_that_complete_the_straight_on_flop1[0][0]
+            second_nut_straight_num_flop1 = self.two_card_combis_that_complete_the_straight_on_flop1[0][1]
+            if first_nut_straight_num_flop1 in self.two_card_combis_that_complete_the_straight_on_flop2[0] and second_nut_straight_num_flop1 not in self.two_card_combis_that_complete_the_straight_on_flop2[0]:
+                one_num_shared_by_nut_straights = True
+                num_that_is_in_both_nut_straights = first_nut_straight_num_flop1
+            if second_nut_straight_num_flop1 in self.two_card_combis_that_complete_the_straight_on_flop2[0] and first_nut_straight_num_flop1 not in self.two_card_combis_that_complete_the_straight_on_flop2[0]:
+                one_num_shared_by_nut_straights = True
+                num_that_is_in_both_nut_straights = second_nut_straight_num_flop1
+        return one_num_shared_by_nut_straights, num_that_is_in_both_nut_straights
+
 
     # DRAWS
     def flush_draw_on_flop(self):
