@@ -806,6 +806,14 @@ class FlopHelper:
         flop1_one_toned = True if (self.is_flush_draw_on_flop1 or self.two_card_straight_draw_combi_flop1) and (not self.flop1_two_toned or self.dry_flop1) else False
         flop2_one_toned = True if (self.is_flush_draw_on_flop2 or self.two_card_straight_draw_combi_flop2) and (not self.flop2_two_toned or self.dry_flop2) else False
 
+        # inspo; snips2_scenario5 on turn; if two of the cards are <= 5, then I think worth making it one-toned
+        if self.is_flush_draw_on_flop1:
+            if self.flop1_nums[0] - self.flop1_nums[1] >= 4 and self.flop1_nums[1] <= 5 and self.flop1_nums[2] <= 5:
+                flop1_one_toned = True
+        if self.is_flush_draw_on_flop2:
+            if self.flop2_nums[0] - self.flop2_nums[1] >= 4 and self.flop2_nums[1] <= 5 and self.flop2_nums[2] <= 5:
+                flop2_one_toned = True
+
         # Nullify
         flop1_one_toned = False if self.flop1_straight_flush_board_paired_nullified else flop1_one_toned
         flop2_one_toned = False if self.flop2_straight_flush_board_paired_nullified else flop2_one_toned

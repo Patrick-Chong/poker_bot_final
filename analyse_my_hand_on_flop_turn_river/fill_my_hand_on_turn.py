@@ -208,6 +208,13 @@ class FillMyHandOnTurn:
         self.turn1_rainbow = True if len(set(self.turn1_suit)) == 4 else False
         self.turn2_rainbow = True if len(set(self.turn2_suit)) == 4 else False
 
+        # Loose definition of one-toned; but it works I believe
+        # inspiration snips2_scenario5;
+        # (Way to check is if flop was one-toned, then turn card is like >= 4 than highest flop card or <= 4 lowest flop card
+        self.one_toned_turn_gen = self.one_toned_turn()
+        self.one_toned_turn1 = self.one_toned_turn_gen[0]
+        self.one_toned_turn2 = self.one_toned_turn_gen[1]
+
         # top set nothing completed
         self.turned_top_set_no_made_straight_or_flush_turn_gen = self.top_set_no_made_straight_or_flush_turn()
         self.turned_top_set_nothing_completed_turn1 = self.turned_top_set_no_made_straight_or_flush_turn_gen[0]
@@ -1531,6 +1538,8 @@ class FillMyHandOnTurn:
             open_or_closed_straight_turn1 = 'C'
         if self.turn1_nums[0] - self.turn1_nums[1] == 1 and self.turn1_nums[1] - self.turn1_nums[2] == 3:  # 10 9 6
             open_or_closed_straight_turn1 = 'O'
+        if self.turn1_nums[0] - self.turn1_nums[1] == 1 and self.turn1_nums[1] - self.turn1_nums[2] == 2:  # 10 9 7
+            open_or_closed_straight_turn1 = 'O'
         if not open_or_closed_straight_turn1 and self.turn1_nums[0] - self.turn1_nums[1] >= 4:
             # second three cards turn1
             if self.turn1_nums[1] - self.turn1_nums[2] == 1 and self.turn1_nums[2] - self.turn1_nums[3] == 1:
@@ -1542,6 +1551,8 @@ class FillMyHandOnTurn:
             if self.turn1_nums[1] - self.turn1_nums[2] == 2 and self.turn1_nums[2] - self.turn1_nums[3] == 1:
                 open_or_closed_straight_turn1 = 'C'
             if self.turn1_nums[1] - self.turn1_nums[2] == 1 and self.turn1_nums[2] - self.turn1_nums[3] == 3:  # 10 9 6
+                open_or_closed_straight_turn1 = 'O'
+            if self.turn1_nums[1] - self.turn1_nums[2] == 1 and self.turn1_nums[2] - self.turn1_nums[3] == 2:  # 10 9 7
                 open_or_closed_straight_turn1 = 'O'
         # second three cards if first one is far away, e.g. 12 6 3 2 or 11 5 4 2
         # let's say 4 spaces away, so for 11 5 4 2, then 9 in this case, because 8 completes 6 7
@@ -2776,6 +2787,15 @@ class FillMyHandOnTurn:
             if (sum(combi in self.turn1 for combi in suit_combi) == 3 or sum(combi in self.turn2 for combi in suit_combi)==3) and sum(combi in num_suit_list_combined for combi in suit_combi) == 2:
                 straight_flush_turn1, straight_flush_turn2 = True, True
         return straight_flush_turn1, straight_flush_turn2
+
+    def one_toned_turn(self):
+        one_toned_turn1 = False
+        one_toned_turn2 = False
+        if self.AMHOF.flop1_one_toned and self.turn1_nums[0] >= self.AMHOF.flop1_nums[0]:
+            one_toned_turn1 = True
+        if self.AMHOF.flop2_one_toned and self.turn2_nums[0] >= self.AMHOF.flop2_nums[0]:
+            one_toned_turn2 = True
+        return one_toned_turn1, one_toned_turn2
 
     def turned_non_shared_nut_house_on_turn(self):
         turned_non_shared_nut_house_on_turn1 = False

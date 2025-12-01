@@ -900,12 +900,6 @@ class AnalyseTurnDecision:
                     # I have too much equity to fold I believe
                     return 'CALL', False
 
-        # SEMI-BLUFFish
-        # new_bot_run9_2_scenario4 checked to me on flop and turn full-ring I am OOP
-        # I have trips tcp on flop and turn, and other turn non-tcp on turn that wasn't paired on flop
-        # BET
-        # if AMHOF.flopped_trip
-
         # Similar to the above, in that person betting is short-stacked
         # new_bot_run9_1_scenario4 I have trips tcp with 4 overcards one flop and still on turn
         # Other flop I have top two pair, and have nut house with overhouse avail on the turn
@@ -1202,6 +1196,18 @@ class AnalyseTurnDecision:
                 else:
                     if no_players_to_act_ahead_of_me == 0:
                         return 'BET', False
+
+        # SEMI-BLUFF borderline pure bluff
+        # heads up or shoft-handed any position if checked to me
+        # On flop bottom card paired and non paired card > 10, and on turn higher non-paired card hit
+        # On turn I have top two pair A or K one-toned flush draw flop (or say set)
+        if extra_information.get('checked_on_flop') and no_players_in_pot <= 3:
+            if (AMHOF.high_or_low_paired_board_flop1 == 'low' and AMHOT.turn1_nums[0] >= 10 and AMHOT.turn1_nums[0] > AMHOF.flop1_nums[0] and
+                (AMHOT.turned_top_two_pair_turn2 or AMHOT.turned_some_set_turn2) and AMHOT.one_toned_turn2) or \
+                (AMHOF.high_or_low_paired_board_flop2 == 'low' and AMHOT.turn2_nums[0] >= 10 and AMHOT.turn2_nums[0] > AMHOF.flop2_nums[0] and
+                 (AMHOT.turned_top_two_pair_turn1 or AMHOT.turned_some_set_turn1) and AMHOT.one_toned_turn1):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
 
         # PURE BLUFF
         # old_bot_run5_scenario1;
@@ -2309,6 +2315,28 @@ class AnalyseTurnDecision:
             if my_SPR_before_any_betting >= 6: # no need to check other's SPR as long as mine is high enough?
                 if guy_to_right_bet_size and not has_it_been_three_bet:
                     return 'CALL', False
+
+        # SIMILAR to above but I have nut flush draw as well
+        # snips_scenario6; straight completed, and I have nut straight draw 6 8 9 and I Have 10 11 with nut flush draw
+        # other board I have two pair above 10, one which is A on rainbow
+        # FULL RING I AM OOP, it was checked on the flop
+        if (AMHOT.open_or_closed_straight_turn1 == 'O' and AMHOT.turned_nut_straight_draw_turn1 and AMHOT.turned_nut_flush_draw_turn1 and
+            AMHOT.turned_top_two_pair_above_ten_turn2 and AMHOT.turn2_nums[0] == 14 and AMHOT.turn2_rainbow and AMHOT.nothing_completed_turn2) or \
+            (AMHOT.open_or_closed_straight_turn2 == 'O' and AMHOT.turned_nut_straight_draw_turn2 and AMHOT.turned_nut_flush_draw_turn2 and
+                AMHOT.turned_top_two_pair_above_ten_turn1 and AMHOT.turn1_nums[0] == 14 and AMHOT.turn1_rainbow and AMHOT.nothing_completed_turn1):
+            if extra_information.get('checked_on_flop'):
+                if not guy_to_right_bet_size:
+                    return 'BET', False
+                else:
+                    # TODO: if considering calling a 3-bet you want to check it leaves an SPR of 1 at least on the river
+                    #   of it more than one player in pot.
+                    #   Why I like calling is likely someone has nut straight, which I am rolling, as my hand is likely good on other turn.
+                    if not has_it_been_three_bet:
+                        return 'CALL', False
+                    else:
+                        # See the end of the TODO above
+                        return 'CALL', False
+
 
         # bot_run24_recent scenario2 nut flush draw both flops, and open-ended nut straight draw on of the turn.
         # Calling regardless of SPR? - I have 37%ish equity; in this scenario it has been 3-bet.

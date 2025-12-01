@@ -292,42 +292,44 @@ class TestScenarios(TestTurnScenarios):
 # scenario5 1:05
     def test_new_bot_run_scenario5(self):
         """
-        TODO: change below
-
         SHORT-handed, I like this play;
 
-        Checked round on the flop and checked to me on the turn;
+        Checked round on the flop and checked to me on the turn, LAST TO ACT.
         I have top two pair on one-toned flush turn where (in this case I have second nut flush) but can code above 10 flush draw.
+        Say top pair is A or K
 
         Other board was bcp paired on turn where non-paired card was J, and a higher A hit on the turn -> BET.
 
         TODO: add general where I have something strongish on one turn and other one got tighter on the turn, and it was checked on flop
             BET if I am IP full ring.
             If short-handed BET from any position as long as it has been checked to me.
+
+        CODEWISE:
+        - set or top two pair  nut second nut lfush draw
         """
-        my_position = 6
-        num_list = [14, 9, 6, 4, 3, 3]
-        suit_list = ['D', 'S', 'D', 'S', 'S', 'H']
+        my_position = 4
+        num_list = [13, 11, 10, 8, 6, 5]
+        suit_list = ['D', 'D', 'S', 'S', 'H', 'S']
         big_blind = 2
 
-        turn1, turn2 = [[14, 'S'], [9, 'H'], [4, 'D'], [3, 'C']],  [[11, 'S'], [7, 'S'], [6, 'H'], [5, 'H']]
-        pot_size = 30
-        total_pot_incl_bets = 30
+        turn1, turn2 = [[13, "C"], [8, "D"], [4, "H"], [2, "D"]],  [[14, "S"], [11, "H"], [3, "S"], [3, "D"]]
+        pot_size = 18
+        total_pot_incl_bets = 18
         biggest_bet = 0
         chips_detection = {1: False, 2:False , 3: False, 4: False, 5: False, 6: False}
         guy_to_right_bet_size = False
         has_it_been_three_bet = False
-        no_players_to_act_ahead_of_me = 0
+        no_players_to_act_ahead_of_me = 1
         no_players_in_pot = 2
-        my_SPR_before_any_betting = 6.5
-        SPR_of_table_not_including_me = {2: 2.9, 1: 0, 4: 0, 3: 0}  # if opp SPR <= 3 then it goes through generic
+        my_SPR_before_any_betting = 20
+        SPR_of_table_not_including_me = {2: 0, 1: 0, 4: 0, 6: 10}
         am_i_in_position_to_bettor = False
         short_stack_all_in_bet = False
-        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': True, 'opp_bet_on_flop': False,
-                             'checked_on_flop': False, 'pos_of_bettor_on_flop': 6, 'pot_size_on_flop': 10,
-                             'total_pot_incl_bets_on_flop': 10, }
+        extra_information = {'my_on_flop_action': 'CALL', 'i_bet_on_flop': False, 'opp_bet_on_flop': False,
+                             'checked_on_flop': True, 'pos_of_bettor_on_flop': None, 'pot_size_on_flop': 18,
+                             'total_pot_incl_bets_on_flop': 18, }
         # action_on_turn = BET
-        AMHOF = FillHandOnFlop(num_list, suit_list, [[14, 'S'], [9, 'H'], [3, 'C']],  [[11, 'S'], [6, 'H'], [5, 'H']], my_position, extra_information)
+        AMHOF = FillHandOnFlop(num_list, suit_list, [[8, "D"], [4, "H"], [2, "D"]],  [[11, "H"], [3, "S"], [3, "D"]], my_position, extra_information)
 
 
         hand_ratings_turn1_summary, hand_ratings_turn2_summary, AMHOT = self.set_up_fill_turn_ratings(num_list, suit_list, turn1, turn2, extra_information, AMHOF)
@@ -347,7 +349,6 @@ class TestScenarios(TestTurnScenarios):
 # scenario6 2:10
     def test_new_bot_run_scenario6(self):
         """
-        TODO: below has been changed, need to add scenario, as it is checking at the moment*
         Check that i am BETTING here. I love it. And calling any 3-bet.
         But if someone before me BET, and I am in position to bettor, then I like a CALL.
 
@@ -358,6 +359,12 @@ class TestScenarios(TestTurnScenarios):
         - and top two pair on other flop that is rainbow (or I have flush draw), and top pair is A, and two pair is above 10, nothing completed.
         (Straight is completed in this case where I have open-ended higher straight draw)
         - check that straight completed is OPEN indeed.
+
+        On second thought I don't love a raise, bet if checked to me, otherwise call a BET or even a 3-bet
+        TODO: I would add considerations about how big the SPR is, when calling a 3-bet because I want to leave
+            at least one SPR by the river, OR if it is multiway I don't mind either, because I am getting pot odds.
+            WHy I like calling a 3-bet even if that someone likely has the nut straight on other board, which I am drawing heavily to
+            and I am likely good on the other turn.
 
 
         TODO: add river scenario heads up, and make sure I am BETTING*** if SPR >= 1 for BOTH of us, I am IP and checked to me.

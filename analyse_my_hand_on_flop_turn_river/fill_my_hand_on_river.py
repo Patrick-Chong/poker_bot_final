@@ -437,6 +437,8 @@ class FillMyHandOnRiver:
                         two_card_completing_straights_river_1.append(sorted([num for num in range(river1_nums_no_dups[i+2], river1_nums_no_dups[i]) if num not in curr_three], reverse=True))
                     elif river1_nums_no_dups[i] - river1_nums_no_dups[i+1] == 1 and river1_nums_no_dups[i+1] - river1_nums_no_dups[i+2] == 3:  # 9 8 5
                         two_card_completing_straights_river_1.append([river1_nums_no_dups[i]-1, river1_nums_no_dups[i]-2])
+                    elif river1_nums_no_dups[i] - river1_nums_no_dups[i+1] == 2 and river1_nums_no_dups[i+1] - river1_nums_no_dups[i+2] == 2:  # 9 7 5
+                        two_card_completing_straights_river_1.append([river1_nums_no_dups[i] - 1, river1_nums_no_dups[i] - 3])
                 if total_gap == 3:  # 9 7 6
                     if river1_nums_no_dups[i] - river1_nums_no_dups[i+1] == 2:  # 9 7 6
                         two_card_completing_straights_river_1.append([river1_nums_no_dups[i]+1, river1_nums_no_dups[i]-1])
@@ -459,6 +461,8 @@ class FillMyHandOnRiver:
                         two_card_completing_straights_river_2.append(sorted([num for num in range(river2_nums_no_dups[i+2], river2_nums_no_dups[i]) if num not in curr_three], reverse=True))
                     elif river2_nums_no_dups[i] - river2_nums_no_dups[i+1] == 1 and river2_nums_no_dups[i+1] - river2_nums_no_dups[i+2] == 3:  # 9 8 5
                         two_card_completing_straights_river_2.append([river2_nums_no_dups[i]-1, river2_nums_no_dups[i]-2])
+                    elif river2_nums_no_dups[i] - river2_nums_no_dups[i+1] == 2 and river2_nums_no_dups[i+1] - river2_nums_no_dups[i+2] == 2:  # 9 7 5
+                        two_card_completing_straights_river_2.append([river2_nums_no_dups[i] - 1, river2_nums_no_dups[i] - 3])
                 if total_gap == 3:  # 9 7 6
                     if river2_nums_no_dups[i] - river2_nums_no_dups[i+1] == 2:  # 9 7 6
                         two_card_completing_straights_river_2.append([river2_nums_no_dups[i]+1, river2_nums_no_dups[i]-1])
@@ -714,6 +718,7 @@ class FillMyHandOnRiver:
             if self.num_list.count(self.two_card_combi_completing_straight_on_river1[0][1]) + \
                     self.river2_nums.count(self.two_card_combi_completing_straight_on_river1[0][1]) >= 2:
                 two_nut_straight_nums_accounted_for_river1 = True
+
         if self.two_card_combi_completing_straight_on_river2:
             if self.num_list.count(self.two_card_combi_completing_straight_on_river2[0][0]) + \
                                     self.river1_nums.count(self.two_card_combi_completing_straight_on_river2[0][0]):

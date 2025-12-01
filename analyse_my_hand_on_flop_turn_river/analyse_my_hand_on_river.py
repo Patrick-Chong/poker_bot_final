@@ -248,6 +248,28 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                                         # TODO: come back to this scenario
                                         return 'CALL', False
 
+        # DO NOT move further down or other scenairo will hit before this one
+        # snips_scenario6; hit nut straight on turn, and was aggressor in position.
+        # on river I hit some house; there was a closed house already on other turn.
+        if extra_information.get('i_bet_on_turn') and in_position:
+            if (AMHOT.turned_nut_straight_turn1 and AMHOR.did_i_river_straight_on_river1 == 'nut_straight' and AMHOR.did_i_river_quads_or_house_on_river2 and AMHOT.did_board_pair_on_turn2) or \
+                    (AMHOT.turned_nut_straight_turn2 and AMHOR.did_i_river_straight_on_river2 == 'nut_straight' and AMHOR.did_i_river_quads_or_house_on_river1 and AMHOT.did_board_pair_on_turn1):
+                if no_players_in_pot == 2:
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+                    else:
+                        if not has_it_been_three_bet:  # I want to raise, give how it was played
+                            return 'BET', False
+                        else:
+                            return 'CALL', False
+                else:
+                    if in_position:
+                        if not guy_to_right_bet_size:
+                            return 'BET', False
+                        else:
+                            if not has_it_been_three_bet:
+                                return 'CALL', False
+
         # bot_run47_scenario7
         # If on one TURN flush completed and nothing completed on other board and opp bets
         # on river board pairs on flush completed board and opp bets again and I hit some house -> CALL!
@@ -407,7 +429,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     else:
                         return 'CALL', False
                 else:
-                    if guy_to_right_bet_size:
+                    if not guy_to_right_bet_size:
                         return 'BET', False
                     else:
                         return 'CALL', False
@@ -419,7 +441,7 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     else:
                         return 'CALL', False
                 else:
-                    if guy_to_right_bet_size:
+                    if not guy_to_right_bet_size:
                         return 'BET', False
                     else:
                         return 'CALL', False
@@ -802,6 +824,46 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                         if not guy_to_right_bet_size:
                             return 'BET', False
 
+        # snips2_scenario5; rivered nut straight and a boat that wasn't there on the turn
+        if (AMHOR.did_i_river_quads_or_house_on_river1 and not AMHOT.did_board_pair_on_turn1 and AMHOR.did_i_river_straight_on_river2=='nut_straight' and not AMHOT.turned_nut_straight_turn2) or \
+            (AMHOR.did_i_river_quads_or_house_on_river2 and not AMHOT.did_board_pair_on_turn2 and AMHOR.did_i_river_straight_on_river1=='nut_straight' and not AMHOT.turned_nut_straight_turn1):
+            if no_players_in_pot == 2:
+                if extra_information.get('i_bet_on_turn') or extra_information.get('opp_bet_on_turn'):
+                    if not guy_to_right_bet_size:
+                        return 'BET', True
+                    else:
+                        if not has_it_been_three_bet:  # to be clear I want to RAISE if it has not been 3-bet.
+                            return 'BET', False
+                        else:
+                            return 'CALL', False  # call if it has been 3-bet
+            else:
+                if in_position:
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+                    else:
+                        # I THINK should call 3-bet, but I'm not super keen
+                        if not has_it_been_three_bet:
+                            return 'CALL', False
+                        else:
+                            if my_SPR_before_any_betting <= 4:
+                                return 'BET', False
+
+        # SEMI-B + Equity
+        # snips2_scenario7; heads up I am IP and aggressor on turn
+        # On turn I have top two pair on rainbow, two pairs are above 10 and one is Ace
+        # other board I had a big draw, which bricked; board paired on that board, and two of the
+        # board pairing cards accounts for the only nut straight that is on the river where I had top
+        # two on the turn.
+        # Checked to me, as long as SPR is >= 2 -> BET
+        if extra_information.get('i_bet_on_turn'):
+            if (AMHOT.turned_top_two_pair_above_ten_turn1 and AMHOT.turn1_nums[0] == 14 and AMHOR.two_nut_straight_nums_accounted_for_river1 and
+                len(AMHOT.two_card_combi_completing_straight_on_river1) == 1 and not AMHOR.did_flush_completed_on_river1) or \
+                (AMHOT.turned_top_two_pair_above_ten_turn2 and AMHOT.turn2_nums[0] == 14 and AMHOR.two_nut_straight_nums_accounted_for_river2 and
+                 len(AMHOR.two_card_combi_completing_straight_on_river2) == 1 and not AMHOR.did_flush_completed_on_river2):
+                if no_players_in_pot == 2 and in_position:
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
+
         if guy_to_right_bet_size:
             return 'FOLD', False
         else:
@@ -955,6 +1017,25 @@ class AnalyseRiverDecision(FillMyHandOnRiver):
                     else:
                         # TODO: check here nut straights are not made up of same nums**
                         return 'CALL', False, True
+
+        # In the actual scenario board paired, but even if it didn't I would play like this; since it is more for other board*
+        # SEMI-B + Equity
+        # snips2_scenario7; heads up I am IP and aggressor on turn
+        # On turn I have top two pair on rainbow, two pairs are above 10 and one is Ace
+        # other board I had a big draw, which bricked; board paired on that board, and two of the
+        # board pairing cards accounts for the only nut straight that is on the river where I had top
+        # two on the turn.
+        # Checked to me, as long as SPR is >= 2 -> BET
+        if extra_information.get('i_bet_on_turn'):
+            if (AMHOT.turned_top_two_pair_above_ten_turn1 and AMHOT.turn1_nums[
+                0] == 14 and AMHOR.two_nut_straight_nums_accounted_for_river1 and
+                len(AMHOT.two_card_combi_completing_straight_on_river1) == 1 and not AMHOR.did_flush_completed_on_river1) or \
+                    (AMHOT.turned_top_two_pair_above_ten_turn2 and AMHOT.turn2_nums[
+                        0] == 14 and AMHOR.two_nut_straight_nums_accounted_for_river2 and
+                     len(AMHOR.two_card_combi_completing_straight_on_river2) == 1 and not AMHOR.did_flush_completed_on_river2):
+                if no_players_in_pot == 2 and in_position:
+                    if not guy_to_right_bet_size:
+                        return 'BET', False
 
         return 'filler', 'filler', False
 
