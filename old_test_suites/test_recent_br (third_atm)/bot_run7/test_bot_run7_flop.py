@@ -73,7 +73,7 @@ class TestScenarios(TestFlopScenarios):
                                                                        my_SPR_before_any_betting, has_it_been_three_bet,
                                                                        no_players_in_pot, SPR_of_table_not_including_me,
                                                                        am_i_in_position_to_bettor, bet_tracker)
-        breakpoint()
+
         assert action_on_flop == 'CALL'
         assert check_raise_hand_condition
 
@@ -115,7 +115,7 @@ class TestScenarios(TestFlopScenarios):
                                                                        my_SPR_before_any_betting, has_it_been_three_bet,
                                                                        no_players_in_pot, SPR_of_table_not_including_me,
                                                                        am_i_in_position_to_bettor, bet_tracker)
-        breakpoint()
+
         assert action_on_flop == 'CALL'
         assert check_raise_hand_condition
 
@@ -172,7 +172,7 @@ class TestScenarios(TestFlopScenarios):
                                                                        my_SPR_before_any_betting, has_it_been_three_bet,
                                                                        no_players_in_pot, SPR_of_table_not_including_me,
                                                                        am_i_in_position_to_bettor, bet_tracker)
-        breakpoint()
+
         assert action_on_flop == 'CALL'
         assert check_raise_hand_condition
 
@@ -235,7 +235,7 @@ class TestScenarios(TestFlopScenarios):
                                                                        my_SPR_before_any_betting, has_it_been_three_bet,
                                                                        no_players_in_pot, SPR_of_table_not_including_me,
                                                                        am_i_in_position_to_bettor, bet_tracker)
-        breakpoint()
+
         assert action_on_flop == 'CALL'
         assert check_raise_hand_condition
 
@@ -282,7 +282,7 @@ class TestScenarios(TestFlopScenarios):
                                                                        my_SPR_before_any_betting, has_it_been_three_bet,
                                                                        no_players_in_pot, SPR_of_table_not_including_me,
                                                                        am_i_in_position_to_bettor, bet_tracker)
-        breakpoint()
+
         assert action_on_flop == 'CALL'
         assert check_raise_hand_condition
 
@@ -331,7 +331,7 @@ class TestScenarios(TestFlopScenarios):
                                                                        my_SPR_before_any_betting, has_it_been_three_bet,
                                                                        no_players_in_pot, SPR_of_table_not_including_me,
                                                                        am_i_in_position_to_bettor, bet_tracker)
-        breakpoint()
+
         assert action_on_flop == 'CALL'
         assert check_raise_hand_condition
 
@@ -396,6 +396,6 @@ class TestScenarios(TestFlopScenarios):
                                                                        my_SPR_before_any_betting, has_it_been_three_bet,
                                                                        no_players_in_pot, SPR_of_table_not_including_me,
                                                                        am_i_in_position_to_bettor, bet_tracker)
-        breakpoint()
+
         assert action_on_flop == 'CALL'
         assert check_raise_hand_condition

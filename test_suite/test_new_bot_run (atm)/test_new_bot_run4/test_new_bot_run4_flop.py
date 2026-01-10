@@ -103,7 +103,7 @@ class TestScenarios(TestFlopScenarios):
                                                                        no_players_in_pot,
                                                                        SPR_of_table_not_including_me,
                                                                        am_i_in_position_to_bettor, chips_detection)
-        breakpoint()
+
         assert action_on_flop == 'BET'
         assert not check_raise_hand_condition
 
@@ -171,7 +171,7 @@ class TestScenarios(TestFlopScenarios):
                                                                        no_players_in_pot,
                                                                        SPR_of_table_not_including_me,
                                                                        am_i_in_position_to_bettor, chips_detection)
-        breakpoint()
+
         assert action_on_flop == 'BET'
         assert not check_raise_hand_condition
 
@@ -234,7 +234,7 @@ class TestScenarios(TestFlopScenarios):
                                                                        no_players_in_pot,
                                                                        SPR_of_table_not_including_me,
                                                                        am_i_in_position_to_bettor, chips_detection)
-        breakpoint()
+
         assert action_on_flop == 'BET'
         assert not check_raise_hand_condition
 
@@ -301,6 +301,6 @@ class TestScenarios(TestFlopScenarios):
                                                                        no_players_in_pot,
                                                                        SPR_of_table_not_including_me,
                                                                        am_i_in_position_to_bettor, chips_detection)
-        breakpoint()
+
         assert action_on_flop == 'BET'
         assert not check_raise_hand_condition

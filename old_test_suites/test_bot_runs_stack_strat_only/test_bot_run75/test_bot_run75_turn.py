@@ -78,7 +78,7 @@ class TestScenarios(TestTurnScenarios):
                                                                        no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF,
                                                                        SPR_of_table_not_including_me)
 
-        breakpoint()
+
         assert action_on_turn == 'CALL'
         assert not check_raise_hand_condition
 
@@ -129,6 +129,6 @@ class TestScenarios(TestTurnScenarios):
                                                                        no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF,
                                                                        SPR_of_table_not_including_me)
 
-        breakpoint()
+
         assert action_on_turn == 'CALL'
         assert not check_raise_hand_condition

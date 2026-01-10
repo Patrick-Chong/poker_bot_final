@@ -85,7 +85,7 @@ class TestScenarios(TestTurnScenarios):
                                                                        SPR_of_table_not_including_me,
                                                                        extra_information.get('pos_of_bettor_on_flop'),
                                                                        chips_detection)
-        breakpoint()
+
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition
 
@@ -159,7 +159,7 @@ class TestScenarios(TestTurnScenarios):
                                                                        SPR_of_table_not_including_me,
                                                                        extra_information.get('pos_of_bettor_on_flop'),
                                                                        chips_detection)
-        breakpoint()
+
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition
 
@@ -236,7 +236,7 @@ class TestScenarios(TestTurnScenarios):
                                                                        SPR_of_table_not_including_me,
                                                                        extra_information.get('pos_of_bettor_on_flop'),
                                                                        chips_detection)
-        breakpoint()
+
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition
 
@@ -297,6 +297,6 @@ class TestScenarios(TestTurnScenarios):
                                                                        SPR_of_table_not_including_me,
                                                                        extra_information.get('pos_of_bettor_on_flop'),
                                                                        chips_detection)
-        breakpoint()
+
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition

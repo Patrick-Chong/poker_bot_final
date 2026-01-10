@@ -82,7 +82,7 @@ class TestScenarios(TestFlopScenarios):
                                                                          my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
                                                                          no_players_in_pot, total_pot_including_bets, river1, river2, fold_tracker,
                                                                          flop1, flop2, turn1, turn2, SPR_of_table_not_including_me)
-        breakpoint()
+
         assert action_on_river == 'BET'
         assert check_raise_hand_condition
 

@@ -75,7 +75,7 @@ class TestScenarios(TestFlopScenarios):
                                                                        my_SPR_before_any_betting, has_it_been_three_bet,
                                                                        no_players_in_pot, SPR_of_table_not_including_me,
                                                                        am_i_in_position_to_bettor, chips_detection)
-        breakpoint()
+
         assert action_on_flop == 'BET'
         assert not check_raise_hand_condition
 
@@ -124,7 +124,7 @@ class TestScenarios(TestFlopScenarios):
                                                                        my_SPR_before_any_betting, has_it_been_three_bet,
                                                                        no_players_in_pot, SPR_of_table_not_including_me,
                                                                        am_i_in_position_to_bettor, chips_detection)
-        breakpoint()
+
         assert action_on_flop == 'BET'
         assert not check_raise_hand_condition
 
@@ -174,7 +174,7 @@ def test_bot_run_scenario2(self):
                                                                    my_SPR_before_any_betting, has_it_been_three_bet,
                                                                    no_players_in_pot, SPR_of_table_not_including_me,
                                                                    am_i_in_position_to_bettor, chips_detection)
-    breakpoint()
+
     assert action_on_flop == 'BET'
     assert not check_raise_hand_condition
 
@@ -222,7 +222,7 @@ def test_bot_run_scenario3(self):
                                                                    my_SPR_before_any_betting, has_it_been_three_bet,
                                                                    no_players_in_pot, SPR_of_table_not_including_me,
                                                                    am_i_in_position_to_bettor, chips_detection)
-    breakpoint()
+
     assert action_on_flop == 'BET'
     assert not check_raise_hand_condition
 
@@ -272,7 +272,7 @@ def test_bot_run_scenario4(self):
                                                                    my_SPR_before_any_betting, has_it_been_three_bet,
                                                                    no_players_in_pot, SPR_of_table_not_including_me,
                                                                    am_i_in_position_to_bettor, chips_detection)
-    breakpoint()
+
     assert action_on_flop == 'BET'
     assert not check_raise_hand_condition
 
@@ -320,7 +320,7 @@ def test_bot_run_scenario5(self):
                                                                    my_SPR_before_any_betting, has_it_been_three_bet,
                                                                    no_players_in_pot, SPR_of_table_not_including_me,
                                                                    am_i_in_position_to_bettor, chips_detection)
-    breakpoint()
+
     assert action_on_flop == 'BET'
     assert not check_raise_hand_condition
 
@@ -368,7 +368,7 @@ def test_bot_run_scenario6(self):
                                                                    my_SPR_before_any_betting, has_it_been_three_bet,
                                                                    no_players_in_pot, SPR_of_table_not_including_me,
                                                                    am_i_in_position_to_bettor, chips_detection)
-    breakpoint()
+
     assert action_on_flop == 'BET'
     assert not check_raise_hand_condition
 
@@ -416,7 +416,7 @@ def test_bot_run_scenario7(self):
                                                                    my_SPR_before_any_betting, has_it_been_three_bet,
                                                                    no_players_in_pot, SPR_of_table_not_including_me,
                                                                    am_i_in_position_to_bettor, chips_detection)
-    breakpoint()
+
     assert action_on_flop == 'BET'
     assert not check_raise_hand_condition
 
@@ -464,7 +464,7 @@ def test_bot_run_scenario8(self):
                                                                    my_SPR_before_any_betting, has_it_been_three_bet,
                                                                    no_players_in_pot, SPR_of_table_not_including_me,
                                                                    am_i_in_position_to_bettor, chips_detection)
-    breakpoint()
+
     assert action_on_flop == 'BET'
     assert not check_raise_hand_condition
 
@@ -514,7 +514,7 @@ def test_bot_run_scenario9(self):
                                                                    my_SPR_before_any_betting, has_it_been_three_bet,
                                                                    no_players_in_pot, SPR_of_table_not_including_me,
                                                                    am_i_in_position_to_bettor, chips_detection)
-    breakpoint()
+
     assert action_on_flop == 'BET'
     assert not check_raise_hand_condition
 
@@ -562,7 +562,7 @@ def test_bot_run_scenario10(self):
                                                                    my_SPR_before_any_betting, has_it_been_three_bet,
                                                                    no_players_in_pot, SPR_of_table_not_including_me,
                                                                    am_i_in_position_to_bettor, chips_detection)
-    breakpoint()
+
     assert action_on_flop == 'BET'
     assert not check_raise_hand_condition
 
@@ -610,6 +610,6 @@ def test_bot_run_scenario11(self):
                                                                    my_SPR_before_any_betting, has_it_been_three_bet,
                                                                    no_players_in_pot, SPR_of_table_not_including_me,
                                                                    am_i_in_position_to_bettor, chips_detection)
-    breakpoint()
+
     assert action_on_flop == 'BET'
     assert not check_raise_hand_condition

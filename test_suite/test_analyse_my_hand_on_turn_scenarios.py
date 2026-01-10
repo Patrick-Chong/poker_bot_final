@@ -43,7 +43,7 @@ class TestScenarios(TestTurnScenarios):
         """
         scenarios = generate_scenarios(5)
         for scenario in scenarios:
-            breakpoint()
+
             my_position =  scenario['my_position']
             num_list = scenario['num_list']
             suit_list = scenario['suit_list']
