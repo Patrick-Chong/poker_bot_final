@@ -77,6 +77,6 @@ class TestScenarios(TestFlopScenarios):
                                                                        extra_information, no_players_to_act_ahead_of_me, my_SPR,
                                                                        my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table,
                                                                        no_players_in_pot, total_pot_including_bets)
-        breakpoint()
+
         assert action_on_flop == 'CALL'
         assert not check_raise_hand_condition

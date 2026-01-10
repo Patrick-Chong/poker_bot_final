@@ -103,7 +103,7 @@ class TestScenarios(TestFlopScenarios):
                                                                          am_i_in_position_to_bettor,
                                                                          pos_of_bettor_on_turn, chips_detection,
                                                                          biggest_bet)
-        breakpoint()
+
         assert action_on_river == 'BET'
         assert not check_raise_hand_condition
 
@@ -168,7 +168,7 @@ class TestScenarios(TestFlopScenarios):
                                                                          am_i_in_position_to_bettor,
                                                                          pos_of_bettor_on_turn, chips_detection,
                                                                          biggest_bet)
-        breakpoint()
+
         assert action_on_river == 'BET'
         assert not check_raise_hand_condition
 
@@ -239,7 +239,7 @@ class TestScenarios(TestFlopScenarios):
                                                                          am_i_in_position_to_bettor,
                                                                          pos_of_bettor_on_turn, chips_detection,
                                                                          biggest_bet)
-        breakpoint()
+
         assert action_on_river == 'BET'
         assert not check_raise_hand_condition
 
@@ -316,7 +316,7 @@ class TestScenarios(TestFlopScenarios):
                                                                          am_i_in_position_to_bettor,
                                                                          pos_of_bettor_on_turn, chips_detection,
                                                                          biggest_bet)
-        breakpoint()
+
         assert action_on_river == 'BET'
         assert not check_raise_hand_condition
 
@@ -378,7 +378,7 @@ class TestScenarios(TestFlopScenarios):
                                                                          am_i_in_position_to_bettor,
                                                                          pos_of_bettor_on_turn, chips_detection,
                                                                          biggest_bet)
-        breakpoint()
+
         assert action_on_river == 'BET'
         assert not check_raise_hand_condition
 
@@ -439,7 +439,7 @@ class TestScenarios(TestFlopScenarios):
                                                                          am_i_in_position_to_bettor,
                                                                          pos_of_bettor_on_turn, chips_detection,
                                                                          biggest_bet)
-        breakpoint()
+
         assert action_on_river == 'BET'
         assert not check_raise_hand_condition
 
@@ -515,7 +515,7 @@ class TestScenarios(TestFlopScenarios):
                                                                          am_i_in_position_to_bettor,
                                                                          pos_of_bettor_on_turn, chips_detection,
                                                                          biggest_bet)
-        breakpoint()
+
         assert action_on_river == 'BET'
         assert not check_raise_hand_condition
 
@@ -576,7 +576,7 @@ class TestScenarios(TestFlopScenarios):
                                                                          am_i_in_position_to_bettor,
                                                                          pos_of_bettor_on_turn, chips_detection,
                                                                          biggest_bet)
-        breakpoint()
+
         assert action_on_river == 'BET'
         assert not check_raise_hand_condition
 
@@ -637,7 +637,7 @@ class TestScenarios(TestFlopScenarios):
                                                                          am_i_in_position_to_bettor,
                                                                          pos_of_bettor_on_turn, chips_detection,
                                                                          biggest_bet)
-        breakpoint()
+
         assert action_on_river == 'BET'
         assert not check_raise_hand_condition
 
@@ -704,7 +704,7 @@ class TestScenarios(TestFlopScenarios):
                                                                          am_i_in_position_to_bettor,
                                                                          pos_of_bettor_on_turn, chips_detection,
                                                                          biggest_bet)
-        breakpoint()
+
         assert action_on_river == 'BET'
         assert not check_raise_hand_condition
 
@@ -766,6 +766,6 @@ class TestScenarios(TestFlopScenarios):
                                                                          am_i_in_position_to_bettor,
                                                                          pos_of_bettor_on_turn, chips_detection,
                                                                          biggest_bet)
-        breakpoint()
+
         assert action_on_river == 'BET'
         assert not check_raise_hand_condition

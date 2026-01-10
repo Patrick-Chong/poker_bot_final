@@ -100,7 +100,7 @@ class TestScenarios(TestTurnScenarios):
                                                                        extra_information.get('pos_of_bettor_on_flop'),
                                                                        bet_tracker=bet_tracker)
 
-        breakpoint()
+
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition
 
@@ -163,7 +163,7 @@ class TestScenarios(TestTurnScenarios):
                                                                        extra_information.get('pos_of_bettor_on_flop'),
                                                                        bet_tracker=bet_tracker)
 
-        breakpoint()
+
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition
 
@@ -223,7 +223,7 @@ class TestScenarios(TestTurnScenarios):
                                                                        extra_information.get('pos_of_bettor_on_flop'),
                                                                        bet_tracker=bet_tracker)
 
-        breakpoint()
+
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition
 
@@ -286,6 +286,6 @@ class TestScenarios(TestTurnScenarios):
                                                                        extra_information.get('pos_of_bettor_on_flop'),
                                                                        bet_tracker=bet_tracker)
 
-        breakpoint()
+
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition

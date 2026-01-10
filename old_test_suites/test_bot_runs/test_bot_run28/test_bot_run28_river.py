@@ -171,6 +171,6 @@ class TestScenarios(TestFlopScenarios):
                                                                         river1, river2, fold_tracker,
                                                                         flop1, flop2, turn1, turn2,
                                                                         SPR_of_table_not_including_me)
-        breakpoint()
+
         assert action_on_river == 'CALL'
         assert not check_raise_hand_condition

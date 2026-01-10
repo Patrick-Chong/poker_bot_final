@@ -76,7 +76,7 @@ class TestScenarios(TestTurnScenarios):
                                                                        my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table_not_including_me,
                                                                        no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF,
                                                                        SPR_of_table_not_including_me)
-        breakpoint()
+
         assert action_on_turn == 'CALL'
         assert not check_raise_hand_condition
 
@@ -140,7 +140,7 @@ class TestScenarios(TestTurnScenarios):
                                                                        my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table_not_including_me,
                                                                        no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF,
                                                                        SPR_of_table_not_including_me)
-        breakpoint()
+
         assert action_on_turn == 'FOLD'
         assert not check_raise_hand_condition
 
@@ -183,7 +183,7 @@ class TestScenarios(TestTurnScenarios):
                                                                        my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table_not_including_me,
                                                                        no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF,
                                                                        SPR_of_table_not_including_me)
-        breakpoint()
+
         assert action_on_turn == 'FOLD'
         assert not check_raise_hand_condition
 
@@ -229,7 +229,7 @@ class TestScenarios(TestTurnScenarios):
                                                                        my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table_not_including_me,
                                                                        no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF,
                                                                        SPR_of_table_not_including_me)
-        breakpoint()
+
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition
 
@@ -286,7 +286,7 @@ class TestScenarios(TestTurnScenarios):
                                                                        my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table_not_including_me,
                                                                        no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF,
                                                                        SPR_of_table_not_including_me)
-        breakpoint()
+
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition
 
@@ -339,6 +339,6 @@ class TestScenarios(TestTurnScenarios):
                                                                        my_SPR_before_any_betting, has_it_been_three_bet, player_plaques,SPR_of_table_not_including_me,
                                                                        no_players_in_pot, total_pot_including_bets, am_i_in_position_to_bettor, AMHOF,
                                                                        SPR_of_table_not_including_me)
-        breakpoint()
+
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition

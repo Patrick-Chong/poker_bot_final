@@ -92,7 +92,7 @@ class TestScenarios(TestTurnScenarios):
              my_SPR_before_any_betting, has_it_been_three_bet,
              no_players_in_pot, am_i_in_position_to_bettor, AMHOF, SPR_of_table_not_including_me,
              extra_information.get('pos_of_bettor_on_flop'), chips_detection, short_stack_all_in_bet)
-        breakpoint()
+
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition
 
@@ -145,7 +145,7 @@ class TestScenarios(TestTurnScenarios):
             my_SPR_before_any_betting, has_it_been_three_bet,
             no_players_in_pot, am_i_in_position_to_bettor, AMHOF, SPR_of_table_not_including_me,
             extra_information.get('pos_of_bettor_on_flop'), chips_detection, short_stack_all_in_bet)
-        breakpoint()
+
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition
 
@@ -216,7 +216,7 @@ class TestScenarios(TestTurnScenarios):
              my_SPR_before_any_betting, has_it_been_three_bet,
              no_players_in_pot, am_i_in_position_to_bettor, AMHOF, SPR_of_table_not_including_me,
              extra_information.get('pos_of_bettor_on_flop'), chips_detection, short_stack_all_in_bet)
-        breakpoint()
+
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition
 
@@ -283,7 +283,7 @@ class TestScenarios(TestTurnScenarios):
              my_SPR_before_any_betting, has_it_been_three_bet,
              no_players_in_pot, am_i_in_position_to_bettor, AMHOF, SPR_of_table_not_including_me,
              extra_information.get('pos_of_bettor_on_flop'), chips_detection, short_stack_all_in_bet)
-        breakpoint()
+
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition
 
@@ -344,7 +344,7 @@ class TestScenarios(TestTurnScenarios):
              my_SPR_before_any_betting, has_it_been_three_bet,
              no_players_in_pot, am_i_in_position_to_bettor, AMHOF, SPR_of_table_not_including_me,
              extra_information.get('pos_of_bettor_on_flop'), chips_detection, short_stack_all_in_bet)
-        breakpoint()
+
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition
 
@@ -404,7 +404,7 @@ class TestScenarios(TestTurnScenarios):
              my_SPR_before_any_betting, has_it_been_three_bet,
              no_players_in_pot, am_i_in_position_to_bettor, AMHOF, SPR_of_table_not_including_me,
              extra_information.get('pos_of_bettor_on_flop'), chips_detection)
-        breakpoint()
+
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition
 
@@ -465,7 +465,7 @@ class TestScenarios(TestTurnScenarios):
              my_SPR_before_any_betting, has_it_been_three_bet,
              no_players_in_pot, am_i_in_position_to_bettor, AMHOF, SPR_of_table_not_including_me,
              extra_information.get('pos_of_bettor_on_flop'), chips_detection, short_stack_all_in_bet)
-        breakpoint()
+
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition
 
@@ -519,7 +519,7 @@ class TestScenarios(TestTurnScenarios):
              my_SPR_before_any_betting, has_it_been_three_bet,
              no_players_in_pot, am_i_in_position_to_bettor, AMHOF, SPR_of_table_not_including_me,
              extra_information.get('pos_of_bettor_on_flop'), chips_detection, short_stack_all_in_bet)
-        breakpoint()
+
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition
 
@@ -580,7 +580,7 @@ class TestScenarios(TestTurnScenarios):
              my_SPR_before_any_betting, has_it_been_three_bet,
              no_players_in_pot, am_i_in_position_to_bettor, AMHOF, SPR_of_table_not_including_me,
              extra_information.get('pos_of_bettor_on_flop'), chips_detection, short_stack_all_in_bet)
-        breakpoint()
+
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition
 
@@ -646,7 +646,7 @@ class TestScenarios(TestTurnScenarios):
              my_SPR_before_any_betting, has_it_been_three_bet,
              no_players_in_pot, am_i_in_position_to_bettor, AMHOF, SPR_of_table_not_including_me,
              extra_information.get('pos_of_bettor_on_flop'), chips_detection, short_stack_all_in_bet)
-        breakpoint()
+
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition
 
@@ -695,6 +695,6 @@ class TestScenarios(TestTurnScenarios):
              my_SPR_before_any_betting, has_it_been_three_bet,
              no_players_in_pot, am_i_in_position_to_bettor, AMHOF, SPR_of_table_not_including_me,
              extra_information.get('pos_of_bettor_on_flop'), chips_detection, short_stack_all_in_bet)
-        breakpoint()
+
         assert action_on_turn == 'BET'
         assert not check_raise_hand_condition
