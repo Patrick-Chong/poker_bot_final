@@ -1821,11 +1821,10 @@ class FillMyHandOnTurn:
         Because in other functions I reference three_card_wrap_combis_on_turn[0] to be the nut wrap for example.
         So remove any that are not real, i.e. that go above 15.
         """
-        both_turn_nums = [self.turn1_nums, self.turn2_nums]
-        three_card_wrap_combis_on_turn = []
-        three_card_wrap_combis_on_turn1 = []
-        three_card_wrap_combis_on_turn2 = []
-        for turn_nums in both_turn_nums:
+        def candidates(turn_nums, straight, paired, flush):
+            if paired or flush:
+                return []
+            three_card_wrap_combis_on_turn = []
             for indx in range(len(turn_nums) - 1):
                 if turn_nums[indx] - turn_nums[indx + 1] == 1:  # 8 7
                     three_card_wrap_combis_on_turn.append(
@@ -1851,76 +1850,23 @@ class FillMyHandOnTurn:
                 if turn_nums[indx] - turn_nums[indx + 1] == 4:  # 8 4
                     three_card_wrap_combis_on_turn.append(
                         [turn_nums[indx] - 1, turn_nums[indx] - 2, turn_nums[indx] - 3])
-            if turn_nums == self.turn1_nums:
-                # See shallow copy as to why we need [:] at the end, otherwise we are assigning
-                # three_card_wrap_combis_on_turn1 to three_card_wrap_combis_on_turn
-                # so when we change the latter later on, the former changes too!!!
-                three_card_wrap_combis_on_turn1 = three_card_wrap_combis_on_turn[:]
-                three_card_wrap_combis_on_turn = []
-            else:
-                three_card_wrap_combis_on_turn2 = three_card_wrap_combis_on_turn[:]
-                three_card_wrap_combis_on_turn = []
 
-        # Remove any numbers higher than 14;
-        # I reference three_card_wrap_combi[0] in other functions
-        final_three_card_wrap_combis_on_turn1 = []
-        for combi in three_card_wrap_combis_on_turn1:
-            if all(num <= 14 for num in combi):
-                final_three_card_wrap_combis_on_turn1.append(combi)
-        final_three_card_wrap_combis_on_turn2 = []
-        for combi in three_card_wrap_combis_on_turn2:
-            if all(num <= 14 for num in combi):
-                final_three_card_wrap_combis_on_turn2.append(combi)
+            # On a completed straight, retain only the higher redraws.
+            if straight:
+                start = 0 if turn_nums[0] - turn_nums[2] <= 4 else 1
+                high, middle, low = turn_nums[start:start + 3]
+                if high - middle != 1 or not 1 <= middle - low <= 3:
+                    return []
+                three_card_wrap_combis_on_turn = three_card_wrap_combis_on_turn[:middle - low]
 
-        # Nullify SOME draws if straight completed
-        # N.B. Unlike flop, where if straight is completed it must be with 3 cards on flop.
-        # On turn, we need to determine if straight is completed with first three cards or second three cards combi.
-        if self.did_straight_complete_on_turn1:
-            if self.turn1_nums[0] - self.turn1_nums[2] <= 4:  # straight completed with first three cards
-                num = 0
-            else:
-                num = 1
-            if self.turn1_nums[num] - self.turn1_nums[num + 1] == 1:  # 8 7
-                if self.turn1_nums[num + 1] - self.turn1_nums[num + 2] == 1:  # 6
-                    three_card_wrap_combis_on_turn1 = [three_card_wrap_combis_on_turn1[0]]
-                elif self.turn1_nums[num + 1] - self.turn1_nums[num + 2] == 2:  # 5
-                    three_card_wrap_combis_on_turn1 = three_card_wrap_combis_on_turn1[:2]
-                elif self.turn1_nums[num + 1] - self.turn1_nums[num + 2] == 3:  # 4
-                    three_card_wrap_combis_on_turn1 = three_card_wrap_combis_on_turn1[:3]
-                else:
-                    three_card_wrap_combis_on_turn1 = []
-            else:
-                # Think about and consider adding more cases
-                three_card_wrap_combis_on_turn1 = []
-        if self.did_straight_complete_on_turn2:
-            if self.turn2_nums[0] - self.turn2_nums[2] <= 4:  # straight completed with first three cards
-                num = 0
-            else:
-                num = 1
-            if self.turn2_nums[num] - self.turn2_nums[num+1] == 1:  # 8 7
-                if self.turn2_nums[num+1] - self.turn2_nums[num+2] == 1:  # 6
-                    three_card_wrap_combis_on_turn2 = [three_card_wrap_combis_on_turn2[0]]
-                elif self.turn2_nums[num+1] - self.turn2_nums[num+2] == 2:  # 5
-                    three_card_wrap_combis_on_turn2 = three_card_wrap_combis_on_turn2[:2]
-                elif self.turn2_nums[num+1] - self.turn2_nums[num+2] == 3:  # 4
-                    three_card_wrap_combis_on_turn2 = three_card_wrap_combis_on_turn2[:3]
-                else:
-                    three_card_wrap_combis_on_turn2 = []
-            else:
-                # Think about and consider adding more cases
-                three_card_wrap_combis_on_turn2 = []
+            return [combo for combo in three_card_wrap_combis_on_turn
+                    if all(1 <= rank <= 14 for rank in combo)]
 
-        
-        # Nullify if board paired or flush completed
-        if self.did_board_pair_on_turn1 or self.did_flush_completed_on_turn1:
-            final_three_card_wrap_combis_on_turn1 = []
-        if self.did_board_pair_on_turn2 or self.did_flush_completed_on_turn2:
-            final_three_card_wrap_combis_on_turn2 = []
-
-        is_there_wrap_on_turn1 = True if final_three_card_wrap_combis_on_turn1 else False
-        is_there_wrap_on_turn2 = True if final_three_card_wrap_combis_on_turn2 else False
-        return (is_there_wrap_on_turn1, final_three_card_wrap_combis_on_turn1,
-                is_there_wrap_on_turn2, final_three_card_wrap_combis_on_turn2)
+        first = candidates(self.turn1_nums, self.did_straight_complete_on_turn1,
+                           self.did_board_pair_on_turn1, self.did_flush_completed_on_turn1)
+        second = candidates(self.turn2_nums, self.did_straight_complete_on_turn2,
+                            self.did_board_pair_on_turn2, self.did_flush_completed_on_turn2)
+        return bool(first), first, bool(second), second
 
     #--------------------------------------------------------------------------------------------------
     """

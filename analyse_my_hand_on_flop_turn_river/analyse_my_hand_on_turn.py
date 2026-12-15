@@ -803,7 +803,7 @@ class AnalyseTurnDecision:
         # if SPR of myself or opp >= 5.5 then run this
         # TODO: consider on the paired board only doing when lcp or when the third of the paired card comes like it did in this case?
         if (AMHOF.is_board_paired_on_flop1 and AMHOT.turned_nut_straight_turn2 and AMHOF.nothing_completed_flop2 and (AMHOT.turn2_rainbow or AMHOT.turned_nut_flush_draw_turn2)) or \
-                (AMHOF.is_board_paired_on_flop1 and AMHOT.turned_nut_straight_turn2 and AMHOF.nothing_completed_flop2 and (AMHOT.turn2_rainbow or AMHOT.turned_nut_flush_draw_turn2)):
+                (AMHOF.is_board_paired_on_flop2 and AMHOT.turned_nut_straight_turn1 and AMHOF.nothing_completed_flop1 and (AMHOT.turn1_rainbow or AMHOT.turned_nut_flush_draw_turn1)):
             if my_SPR_before_any_betting >= 5.5 or higest_SPR_of_other_players_in_pot >= 5.5:
                 if extra_information.get('checked_on_flop') and not guy_to_right_bet_size:
                     return 'BET', False
@@ -3179,9 +3179,9 @@ class AnalyseTurnDecision:
         # Bot_run25_scenario3_turn_nut_wrap_both_flops_on_any_board_SPR_before_bet_greater_than4_last_to_act_call
         # You have 26% on both flops which is 52% total
         if AMHOT.turned_nut_wrap_draw_turn1 and AMHOT.turned_nut_wrap_draw_turn2:
-            if not has_it_been_three_bet:  # even if OOP sill call with SPR?
+            if guy_to_right_bet_size and not has_it_been_three_bet:  # even if OOP sill call with SPR?
                 if my_SPR_before_any_betting >= 3.5 and (highest_spr_of_bettors_and_callers >= 3.5 or lowest_spr_of_bettors_and_callers >= 3.5):
-                    return True, 'CALL', False
+                    return 'CALL', False
         
         # Special cases
         # bot_run28_scenario3 inside straight draw nut flush draw turn1, wrap on rainbow turn2 ob
@@ -3190,7 +3190,7 @@ class AnalyseTurnDecision:
             (AMHOT.turned_nut_flush_draw_inside_straight_draw_turn2 and AMHOT.turned_some_wrap_draw_turn1 and AMHOT.turn1_rainbow):
             if guy_to_right_bet_size and not has_it_been_three_bet:  # only call in position? I took that away because equity is 50% +
                 if my_SPR_before_any_betting >= 3.5 and (highest_spr_of_bettors_and_callers >= 3.5 or lowest_spr_of_bettors_and_callers >= 3.5):
-                    return 'Call', False
+                    return 'CALL', False
             elif not guy_to_right_bet_size:
                 if in_position:
                     return 'BET', False  # could take free card
