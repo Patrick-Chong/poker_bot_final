@@ -1,0 +1,171 @@
+[
+  {
+    "hand": 2,
+    "state": {
+      "position": 1,
+      "pot": 1.2,
+      "stack": 25.7,
+      "top": "9h7c6d",
+      "bottom": "5dJcTh",
+      "hole": "AcJhJd8s8h7h",
+      "opponents": {
+        "2": 15.7,
+        "4": 21.7,
+        "6": 18.72
+      },
+      "ahead": 3,
+      "bettors": [],
+      "flop_action": "",
+      "flop_pot": 1.2
+    },
+    "baseline": [
+      "BET",
+      false
+    ]
+  },
+  {
+    "hand": 13,
+    "state": {
+      "position": 3,
+      "pot": 3.2,
+      "stack": 25.2,
+      "top": "3hJcQs7c",
+      "bottom": "Qd6c2s9c",
+      "hole": "AcJsTh8h5d3c",
+      "opponents": {
+        "2": 16.73,
+        "5": 18.38,
+        "6": 19.62
+      },
+      "ahead": 2,
+      "bettors": [],
+      "flop_action": "CALL",
+      "flop_pot": 3.2
+    },
+    "baseline": [
+      "CALL",
+      false
+    ]
+  },
+  {
+    "hand": 20,
+    "state": {
+      "position": 4,
+      "pot": 1.8,
+      "stack": 25.2,
+      "top": "7dJdJcAc",
+      "bottom": "ThKs8h6s",
+      "hole": "JhTs7s6c5h5c",
+      "opponents": {
+        "6": 21.19
+      },
+      "ahead": 1,
+      "bettors": [],
+      "flop_action": "BET",
+      "flop_pot": 0.6
+    },
+    "baseline": [
+      "CALL",
+      false
+    ]
+  },
+  {
+    "hand": 20,
+    "state": {
+      "position": 4,
+      "pot": 1.8,
+      "stack": 25.2,
+      "top": "7dJdJcAc",
+      "bottom": "ThKs8h6s",
+      "hole": "JhTs7s6c5h5c",
+      "opponents": {
+        "6": 21.19
+      },
+      "ahead": 0,
+      "bettors": [
+        6
+      ],
+      "flop_action": "BET",
+      "flop_pot": 0.6
+    },
+    "baseline": [
+      "FOLD",
+      false
+    ]
+  },
+  {
+    "hand": 7,
+    "state": {
+      "position": 6,
+      "pot": 1.2,
+      "stack": 25.7,
+      "top": "4d2dTs",
+      "bottom": "Td7d9d",
+      "hole": "AcJhTc8h3h2s",
+      "opponents": {
+        "2": 16.7
+      },
+      "ahead": 0,
+      "bettors": [
+        2
+      ],
+      "flop_action": "",
+      "flop_pot": 1.2,
+      "in_position": true
+    },
+    "baseline": [
+      "FOLD",
+      false
+    ]
+  },
+  {
+    "hand": 15,
+    "state": {
+      "position": 6,
+      "pot": 0.8,
+      "stack": 27.1,
+      "top": "6c4sJh",
+      "bottom": "8d2s8s",
+      "hole": "AhKhTs7s4h4c",
+      "opponents": {
+        "2": 17.28,
+        "3": 21.9
+      },
+      "ahead": 1,
+      "bettors": [
+        3
+      ],
+      "flop_action": "",
+      "flop_pot": 0.8,
+      "in_position": true
+    },
+    "baseline": [
+      "FOLD",
+      false
+    ]
+  },
+  {
+    "hand": 20,
+    "state": {
+      "position": 4,
+      "pot": 0.6,
+      "stack": 25.8,
+      "top": "7dJdJc",
+      "bottom": "ThKs8h",
+      "hole": "JhTs7s6c5h5c",
+      "opponents": {
+        "3": 14.89,
+        "6": 21.79
+      },
+      "ahead": 1,
+      "bettors": [],
+      "flop_action": "",
+      "flop_pot": 0.6,
+      "in_position": false
+    },
+    "baseline": [
+      "BET",
+      false
+    ]
+  }
+]
